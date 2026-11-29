@@ -1782,8 +1782,8 @@ export type XDestination = {
   hint: string;
   status: string;
   ready: boolean;
-  /** The payments provider her details were given to, as AIAIC names it ("cashfree"; a history row's own value for the
-   * provider before Cashfree, `EARLIER`); absent from an AIAIC that names none. A name, never an id. */
+  /** The payments provider her details were given to, as AIAIC names it ("cashfree": since its migration 038 of
+   * 26 Nov 2026 AIAIC holds a destination at Cashfree only); absent from an AIAIC that names none. A name, never an id. */
   provider?: string | null | undefined;
 };
 
@@ -1796,32 +1796,17 @@ export function providerName(code: string | null | undefined): string | null {
   return code === "cashfree" ? "Cashfree" : null;
 }
 
-/**
- * A HISTORY ROW'S PROVIDER (D-294, 15 Nov 2026): the value AIAIC passes through, read and never acted on, for her details
- * given to the provider before Cashfree (AIAIC's migrations keep it). Her words say it as "the earlier provider", never
- * by its name, as AIAIC's own website says it (its `paymentProvider.js`, `EARLIER`).
- */
-export const EARLIER = "razorpay";
-
 /** The key a sentence that names her money's provider is said with: `key` filled with the name AIAIC gave
- * (`providerName`); a history row's provider, the same sentence saying "the earlier provider" (`<key>_earlier`); else
- * the same sentence without a name (`<key>_any`). */
+ * (`providerName`); else the same sentence without a name (`<key>_any`). Since AIAIC's phase A (26 Nov 2026: its
+ * migration 038 holds a destination at Cashfree only) no value of an earlier provider reaches her details, so her app
+ * holds none (29 Nov 2026, lane A2b); one that came all the same is said without a name, never by it. */
 export function providerKey(
   key: string,
   code: string | null | undefined,
 ): { key: string; values: Record<string, string> } {
   const name = providerName(code);
   if (name) return { key, values: { provider: name } };
-  return code === EARLIER
-    ? { key: `${key}_earlier`, values: {} }
-    : { key: `${key}_any`, values: {} };
-}
-
-/** Her details were given to a provider AIAIC no longer sends through (AIAIC's own rule, `destination_other_provider`:
- * its send through Cashfree refuses them), so she is asked to give them again. An AIAIC that names no provider: not
- * said. */
-export function destinationGivenBefore(dest: XDestination | null | undefined): boolean {
-  return Boolean(dest?.ready && typeof dest.provider === "string" && dest.provider !== "cashfree");
+  return { key: `${key}_any`, values: {} };
 }
 
 /** The name on her bank account as Cashfree's rule reads it (`destinationNameOk`) and as it goes to AIAIC: her words
@@ -2342,21 +2327,16 @@ export function askDiffPct(price: number, ask: number | null | undefined): numbe
  * Whether her one thing to do on a group sale's order is to give AIAIC her UPI ID or bank account: her sale stands
  * (AIAIC attaches her money's facts whatever the order's state, `farmer_payout.her_money`, so a sale called off is
  * never asked; the audit of 30 Oct 2026, AUD-2), AIAIC sends her money (it collects, then pays her; or the link's fee
- * is fixed), it holds no destination of hers, or only one given to an earlier provider (`destinationGivenBefore`:
- * AIAIC's send through Cashfree refuses it, `destination_other_provider`; the audit of 4 Nov 2026, AN-6), and her money
- * has not reached her.
+ * is fixed), it holds no destination of hers (since its migration 038 of 26 Nov 2026 every destination AIAIC holds is
+ * Cashfree's, so one it sends is hers to be paid to; the audit of 4 Nov 2026's AN-6 asked again for one given to the
+ * earlier provider, which AIAIC no longer holds), and her money has not reached her.
  */
 export function needsDestination(order: AiaicOrder, mine: AiaicMine): boolean {
   if (order.order_state === "cancelled") return false;
   const fa = (order as { from_aiaic?: FromAiaic | null }).from_aiaic ?? null;
   const dest = (mine as { x_destination?: XDestination | null }).x_destination ?? null;
   const collectThenPay = (mine as { collect_then_pay?: boolean }).collect_then_pay === true;
-  return Boolean(
-    fa &&
-    (collectThenPay || fa.fixed_by_link) &&
-    (!dest || destinationGivenBefore(dest)) &&
-    fa.steps?.reached !== true,
-  );
+  return Boolean(fa && (collectThenPay || fa.fixed_by_link) && !dest && fa.steps?.reached !== true);
 }
 
 /**

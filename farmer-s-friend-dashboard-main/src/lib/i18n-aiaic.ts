@@ -138,23 +138,16 @@ export const AIAIC_EN: Dict = {
   "aiaic.dest.remove": "Remove",
   "aiaic.dest.remove_ask":
     "Remove your UPI ID or bank account from AIAIC and {provider}? AIAIC sends nothing new to it after this.",
-  "aiaic.dest.remove_ask_earlier":
-    "Remove your UPI ID or bank account from AIAIC and its earlier payment company? AIAIC sends nothing new to it after this.",
   "aiaic.dest.remove_ask_any":
     "Remove your UPI ID or bank account from AIAIC? AIAIC sends nothing new to it after this.",
   "aiaic.dest.remove_yes": "Yes, remove them",
   "aiaic.dest.keep": "Keep them",
   "aiaic.dest.removed": "Removed. {provider} has deleted them.",
-  "aiaic.dest.removed_earlier": "Removed. AIAIC's earlier payment company has deleted them.",
   "aiaic.dest.removed_any": "Removed. The payment company has deleted them.",
   "aiaic.dest.removed_pending":
     "Removed here. A person from AIAIC will finish deleting them at {provider}.",
-  "aiaic.dest.removed_pending_earlier":
-    "Removed here. A person from AIAIC will finish deleting them at AIAIC's earlier payment company.",
   "aiaic.dest.removed_pending_any":
     "Removed here. A person from AIAIC will finish removing them at the payment company.",
-  "aiaic.dest.given_before":
-    "These details were given for AIAIC's earlier payment company, so AIAIC cannot send your money to them now. Give them again.",
   "aiaic.money.test": "Test only: no real money moved.",
   "aiaic.problem.sign_in_to_sell":
     "Sign in to sell: your sale and your money are yours, so selling needs your own account. Once you sign in, news of your offers and sales (a new offer, more time to answer, each step) shows at the top of every page.",
@@ -1536,23 +1529,16 @@ export const AIAIC_MR: Dict = {
   "aiaic.dest.remove": "काढा",
   "aiaic.dest.remove_ask":
     "तुमचा UPI आयडी किंवा बँक खाते AIAIC आणि {provider} मधून काढायचे? यानंतर AIAIC तिथे नवे पैसे पाठवत नाही.",
-  "aiaic.dest.remove_ask_earlier":
-    "तुमचा UPI आयडी किंवा बँक खाते AIAIC आणि त्याच्या आधीच्या पेमेंट कंपनीमधून काढायचे? यानंतर AIAIC तिथे नवे पैसे पाठवत नाही.",
   "aiaic.dest.remove_ask_any":
     "तुमचा UPI आयडी किंवा बँक खाते AIAIC मधून काढायचे? यानंतर AIAIC तिथे नवे पैसे पाठवत नाही.",
   "aiaic.dest.remove_yes": "होय, काढा",
   "aiaic.dest.keep": "ठेवा",
   "aiaic.dest.removed": "काढले. {provider} ने ते हटवले.",
-  "aiaic.dest.removed_earlier": "काढले. AIAIC च्या आधीच्या पेमेंट कंपनीने ते हटवले.",
   "aiaic.dest.removed_any": "काढले. पेमेंट कंपनीने ते हटवले.",
   "aiaic.dest.removed_pending":
     "इथून काढले. AIAIC ची व्यक्ती {provider} वरून ते हटवण्याचे काम पूर्ण करेल.",
-  "aiaic.dest.removed_pending_earlier":
-    "इथून काढले. AIAIC ची व्यक्ती AIAIC च्या आधीच्या पेमेंट कंपनीकडून ते हटवण्याचे काम पूर्ण करेल.",
   "aiaic.dest.removed_pending_any":
     "इथून काढले. AIAIC ची व्यक्ती पेमेंट कंपनीकडून ते हटवण्याचे काम पूर्ण करेल.",
-  "aiaic.dest.given_before":
-    "हे तपशील AIAIC च्या आधीच्या पेमेंट कंपनीसाठी दिले होते, म्हणून AIAIC आता त्यावर तुमचे पैसे पाठवू शकत नाही. ते पुन्हा द्या.",
   "aiaic.money.test": "फक्त चाचणी: खरे पैसे पाठवले गेले नाहीत.",
   "aiaic.problem.sign_in_to_sell":
     "विक्रीसाठी साइन इन करा: तुमची विक्री आणि तुमचे पैसे तुमचे आहेत, म्हणून विक्रीसाठी तुमचे स्वतःचे खाते लागते. साइन इन केल्यावर तुमच्या ऑफर आणि विक्रीच्या बातम्या (नवी ऑफर, उत्तरासाठी आणखी वेळ, प्रत्येक टप्पा) प्रत्येक पानाच्या वर दिसतात.",
@@ -2937,23 +2923,16 @@ export const AIAIC_HI: Dict = {
   "aiaic.dest.remove": "हटाएँ",
   "aiaic.dest.remove_ask":
     "अपनी UPI आईडी या बैंक खाता AIAIC और {provider} से हटाएँ? इसके बाद AIAIC वहाँ नया पैसा नहीं भेजता।",
-  "aiaic.dest.remove_ask_earlier":
-    "अपनी UPI आईडी या बैंक खाता AIAIC और उसकी पिछली भुगतान कंपनी से हटाएँ? इसके बाद AIAIC वहाँ नया पैसा नहीं भेजता।",
   "aiaic.dest.remove_ask_any":
     "अपनी UPI आईडी या बैंक खाता AIAIC से हटाएँ? इसके बाद AIAIC वहाँ नया पैसा नहीं भेजता।",
   "aiaic.dest.remove_yes": "हाँ, हटाएँ",
   "aiaic.dest.keep": "रहने दें",
   "aiaic.dest.removed": "हटा दिया। {provider} ने इन्हें मिटा दिया।",
-  "aiaic.dest.removed_earlier": "हटा दिया। AIAIC की पिछली भुगतान कंपनी ने इन्हें मिटा दिया।",
   "aiaic.dest.removed_any": "हटा दिया। भुगतान कंपनी ने इन्हें मिटा दिया।",
   "aiaic.dest.removed_pending":
     "यहाँ से हटा दिया। AIAIC का व्यक्ति {provider} से इन्हें मिटाने का काम पूरा करेगा।",
-  "aiaic.dest.removed_pending_earlier":
-    "यहाँ से हटा दिया। AIAIC का व्यक्ति AIAIC की पिछली भुगतान कंपनी से इन्हें मिटाने का काम पूरा करेगा।",
   "aiaic.dest.removed_pending_any":
     "यहाँ से हटा दिया। AIAIC का व्यक्ति भुगतान कंपनी से इन्हें हटाने का काम पूरा करेगा।",
-  "aiaic.dest.given_before":
-    "यह जानकारी AIAIC की पिछली भुगतान कंपनी के लिए दी गई थी, इसलिए AIAIC अब उस पर आपका पैसा नहीं भेज सकता। इसे फिर से दें।",
   "aiaic.money.test": "सिर्फ़ जाँच: असली पैसा नहीं भेजा गया।",
   "aiaic.problem.sign_in_to_sell":
     "बेचने के लिए साइन इन करें: आपकी बिक्री और आपके पैसे आपके हैं, इसलिए बेचने के लिए अपना खाता चाहिए। साइन इन करने पर आपके ऑफ़र और बिक्री की खबरें (नया ऑफ़र, जवाब के लिए और समय, हर कदम) हर पन्ने के ऊपर दिखती हैं।",

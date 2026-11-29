@@ -32,7 +32,6 @@ import { problemShown, useScanBeforeRefusing } from "@/lib/aiaic-scan";
 import type { DestinationTyped, FromAiaic, XDestination, XNotice } from "@/lib/aiaic-trade";
 import {
   dayOf,
-  destinationGivenBefore,
   destinationName,
   holdsShown,
   moneySteps,
@@ -253,11 +252,6 @@ export function DestinationForm({
           </button>
         </div>
         {largeAmount && dest.kind === "upi_id" ? tooLarge : null}
-        {destinationGivenBefore(dest) ? (
-          <p className="text-sm font-bold text-amber-900" data-testid="aiaic-dest-given-before">
-            {t("aiaic.dest.given_before")}
-          </p>
-        ) : null}
         <RemoveDestination provider={dest.provider} />
       </div>
     );

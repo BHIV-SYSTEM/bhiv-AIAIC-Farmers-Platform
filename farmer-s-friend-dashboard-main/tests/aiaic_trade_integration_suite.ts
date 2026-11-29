@@ -100,12 +100,10 @@ import {
   pressKeyHolder,
   bankBoxWords,
   destinationBoxRefusal,
-  destinationGivenBefore,
   destinationNameOk,
   destinationRefusal,
   destinationSaveOpen,
   destinationWords,
-  EARLIER,
   pressDestination,
   providerKey,
   providerName,
@@ -4359,13 +4357,10 @@ test("B19 her sale's news through this server: one per offer (the newest, more t
 
 // ------------- A and B, the Cashfree switch (4 Nov 2026; AIAIC's design C10): her provider named only as AIAIC names it
 
-/** THE EARLIER PROVIDER'S NAME (D-294, 15 Nov 2026: Cashfree is AIAIC's one provider): her app holds it once, as a history
- * row's value (`EARLIER`, aiaic-trade.ts), and no word, key or screen of hers names it, its payouts product included.
- * The name is held here apart from the code it guards (lane A's skeptic, F2, 18 Nov 2026): AIAIC's own value for a
- * history row's provider (its website's `paymentProvider.js` `EARLIER`; AIAIC passes `x_destination.provider` through
- * as its row holds it), spelled by its letters' codes so that her tracked tree names it on one line only, `EARLIER`'s.
- * Every guard reads this name, never `EARLIER`; A47 holds `EARLIER` to it, and each history row the tests model carries
- * it. */
+/** THE EARLIER PROVIDER'S NAME (D-294, 15 Nov 2026: Cashfree is AIAIC's one provider): no word, key, screen or line of her
+ * app's source names it (29 Nov 2026, lane A2b: since AIAIC's phase A of 26 Nov 2026, its migration 038 holding a
+ * destination at Cashfree only, her app holds no value of it either; the six payment links' history is AIAIC's phase B).
+ * Held here apart from the code it guards, spelled by its letters' codes so that her tracked tree names it nowhere. */
 const EARLIER_NAME = String.fromCharCode(114, 97, 122, 111, 114, 112, 97, 121);
 const EARLIER_NAMED = new RegExp(EARLIER_NAME, "i");
 const sourceOf = (file: string) =>
@@ -4389,18 +4384,35 @@ const inApp = (el: ReactElement, lang: (typeof LANGS)[number] = "en") =>
     }),
   ).replaceAll("<!-- -->", "");
 
-test("A47 her money's provider is named only as AIAIC names it: Cashfree where it says so, a history row's as AIAIC's earlier payment company, none where it names none; the earlier provider by name nowhere", () => {
-  assert.equal(
-    EARLIER,
-    EARLIER_NAME,
-    "her app's value for a history row's provider is AIAIC's own (its website's paymentProvider.js EARLIER)",
-  );
+test("A47 her money's provider is named only as AIAIC names it: Cashfree where it says so, none where it names none or names another; the earlier provider by name nowhere, its value held nowhere in her source (re-derived 29 Nov 2026, lane A2b: AIAIC's phase A)", () => {
   for (const lang of LANGS) {
     const named = Object.entries(DICTS[lang])
       .filter(([k, v]) => EARLIER_NAMED.test(k) || EARLIER_NAMED.test(v))
       .map(([k]) => k);
     assert.deepEqual(named, [], `${lang}: no word or key names the earlier provider (D-294)`);
+    assert.deepEqual(
+      Object.keys(DICTS[lang]).filter(
+        (k) => k.endsWith("_earlier") || k === "aiaic.dest.given_before",
+      ),
+      [],
+      `${lang}: no sentence of a destination given to an earlier provider is left (AIAIC holds none since its 038)`,
+    );
   }
+  // her source holds the earlier provider's value nowhere (lane RZ's list for lane A)
+  const files: string[] = [];
+  const walk = (dir: string): void => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true }))
+      if (e.isDirectory()) walk(path.join(dir, e.name));
+      else if (/\.(ts|tsx)$/.test(e.name)) files.push(path.join(dir, e.name));
+  };
+  walk(path.join(APP, "src"));
+  assert.deepEqual(
+    files
+      .filter((f) => EARLIER_NAMED.test(fs.readFileSync(f, "utf-8")))
+      .map((f) => path.relative(APP, f)),
+    [],
+    "no line of her source names the earlier provider, or holds its value",
+  );
   // AIAIC's real answer on its Cashfree branch: her destination names its provider, and so do her words
   const dest = (mineOf("collect_mine_processing") as { x_destination?: XDestination | null })
     .x_destination;
@@ -4411,33 +4423,9 @@ test("A47 her money's provider is named only as AIAIC names it: Cashfree where i
       const named = providerKey(key, dest?.provider);
       const said = wordsIn(lang)(named.key, named.values);
       assert.ok(said.includes("Cashfree") && !HOLE.test(said), `${lang} ${key}: "${said}"`);
-      // a history row's provider (the value AIAIC passes through for details given before Cashfree): the same sentence
-      // saying AIAIC's earlier payment company, in her app's own words for it (`aiaic.dest.given_before`), never its name
-      const earlier = providerKey(key, EARLIER_NAME);
-      assert.equal(earlier.key, `${key}_earlier`, `${key} for a history row`);
-      const e = wordsIn(lang)(earlier.key, earlier.values);
-      assert.ok(
-        Boolean(DICTS[lang][earlier.key]) &&
-          !HOLE.test(e) &&
-          !/Cashfree/.test(e) &&
-          !EARLIER_NAMED.test(e),
-        `${lang} ${earlier.key}: "${e}"`,
-      );
-      const EARLIER_WORDS = {
-        en: "earlier payment company",
-        mr: "आधीच्या पेमेंट कंपनी",
-        hi: "पिछली भुगतान कंपनी",
-      };
-      assert.ok(
-        e.includes(EARLIER_WORDS[lang]),
-        `${lang} ${earlier.key}: says the earlier payment company`,
-      );
-      assert.ok(
-        (DICTS[lang]["aiaic.dest.given_before"] ?? "").includes(EARLIER_WORDS[lang]),
-        `${lang}: the same words as her app's line for details given before`,
-      );
-      // an AIAIC that names none, or a code this app does not know: the same sentence without a name
-      for (const other of ["a_provider_not_known", undefined, null, ""]) {
+      // an AIAIC that names none, a code this app does not know, or the earlier provider's value all the same: the same
+      // sentence without a name, never a name it does not hold
+      for (const other of ["a_provider_not_known", EARLIER_NAME, undefined, null, ""]) {
         const plain = providerKey(key, other);
         assert.equal(plain.key, `${key}_any`, `${key} for ${String(other)}`);
         const w = wordsIn(lang)(plain.key, plain.values);
@@ -4451,30 +4439,14 @@ test("A47 her money's provider is named only as AIAIC names it: Cashfree where i
       }
     }
   }
-  // details given to an earlier provider (AIAIC's send through Cashfree refuses them): she is asked to give them again
-  const given = dest as XDestination;
-  assert.equal(destinationGivenBefore(given), false, "Cashfree's own details: nothing to say");
-  assert.equal(
-    destinationGivenBefore({ ...given, provider: EARLIER_NAME }),
-    true,
-    "an earlier provider's details: give them again",
-  );
-  assert.equal(destinationGivenBefore({ ...given, provider: undefined }), false, "none named");
-  assert.equal(
-    destinationGivenBefore({ ...given, provider: EARLIER_NAME, ready: false }),
-    false,
-    "not ready: no such line",
-  );
-  for (const lang of LANGS)
-    assert.ok(DICTS[lang]["aiaic.dest.given_before"], `${lang}: words to give them again`);
   const card = sourceOf("FromAiaicCard.tsx");
   assert.ok(
     card.includes("<RemoveDestination provider={dest.provider} />"),
     "the remove press names her destination's provider",
   );
   assert.ok(
-    card.includes("destinationGivenBefore(dest)"),
-    "an earlier provider's details are asked again",
+    !card.includes("aiaic.dest.given_before"),
+    "no line asks again for an earlier provider's details",
   );
 });
 
@@ -5118,14 +5090,14 @@ test("A54 AN-4 no screen of her sale names the earlier provider by its own words
   assert.deepEqual(named, [], "a component names the earlier provider in its own words");
 });
 
-test("A56 AN-6 a group sale asks her to give her details again when they went to an earlier provider, whose details AIAIC's send through Cashfree refuses", () => {
+test("A56 AN-6 a group sale asks her for her details only while AIAIC holds none of hers: every destination AIAIC holds is Cashfree's since its phase A, so one it sends is never asked again, whatever its provider says (re-derived 29 Nov 2026, lane A2b)", () => {
   // AIAIC's real answer: her group order, AIAIC collects then pays her, no destination of hers yet
   const mine = mineOf("connected_farmer_mine_journey");
   const order = mine.orders.find((o) => o.pool);
   assert.ok(order?.pool, "her group order");
   const offer = findOffer(mine, order.offer_id)?.offer ?? null;
   // her destination as AIAIC's Cashfree branch answers it (collect_mine_processing): given to Cashfree; and DERIVED in
-  // memory, only its `provider` changed, as AIAIC says one given to the earlier provider
+  // memory, only its `provider` changed (the earlier provider's value, which AIAIC no longer holds since its 038)
   const cashfree = (mineOf("collect_mine_processing") as { x_destination?: XDestination | null })
     .x_destination;
   assert.ok(cashfree?.ready && cashfree.provider === "cashfree", "AIAIC's Cashfree destination");
@@ -5151,9 +5123,15 @@ test("A56 AN-6 a group sale asks her to give her details again when they went to
   const asked = 'data-testid="aiaic-gs-give-destination"';
   assert.equal(needsDestination(order, withDest(null)), true, "no destination: asked");
   assert.ok(page(null).includes(asked), "no destination: the page asks");
-  assert.equal(destinationGivenBefore(earlier), true);
-  assert.equal(needsDestination(order, withDest(earlier)), true, "an earlier provider's: asked");
-  assert.ok(page(earlier).includes(asked), "an earlier provider's: the page asks again");
+  assert.equal(
+    needsDestination(order, withDest(earlier)),
+    false,
+    "another provider's value: not asked again",
+  );
+  assert.ok(
+    !page(earlier).includes(asked),
+    "another provider's value: the page does not ask again",
+  );
   assert.equal(needsDestination(order, withDest(cashfree)), false, "Cashfree's own: not asked");
   assert.ok(!page(cashfree).includes(asked), "Cashfree's own: the page does not ask");
   assert.equal(
