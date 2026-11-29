@@ -295,7 +295,7 @@ export function TripCard({ trip, names }: { trip: HerTrip; names: Record<string,
           </button>
         )
       ) : null}
-      <TripWhy trip={trip} />
+      <TripWhy trip={trip} names={names} />
     </div>
   );
 }
@@ -333,7 +333,7 @@ function PayAtCashfree({ link, testid }: { link: TripLink; testid: string }) {
 }
 
 /** Everything else, behind one closed "Why?". */
-function TripWhy({ trip }: { trip: HerTrip }) {
+function TripWhy({ trip, names }: { trip: HerTrip; names: Record<string, string> }) {
   const { t } = useI18n();
   const rest = trip.notes.filter((n) => !(TRIP_NOTES_SHOWN as readonly string[]).includes(n.code));
   const m = trip.her_money;
@@ -395,7 +395,8 @@ function TripWhy({ trip }: { trip: HerTrip }) {
             {trip.transporter.district ? (
               <>
                 {" · "}
-                <span data-name="">{trip.transporter.district}</span>
+                {/* its district in her language, as the page names districts (never AIAIC's value as it is) */}
+                <span data-name="">{districtName(names, trip.transporter.district)}</span>
               </>
             ) : null}
           </p>

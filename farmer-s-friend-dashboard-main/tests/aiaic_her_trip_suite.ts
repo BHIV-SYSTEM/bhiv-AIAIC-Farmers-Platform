@@ -1300,6 +1300,29 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
+  test("D9 the transporter's district is said in her language, as the page names districts (AIAIC's own list in her language), never as AIAIC's value", async () => {
+    const trip = tripOf(MINE.assigned);
+    ok(trip.transporter?.district, "the recording names the transporter's district");
+    const names: Record<Lang, Record<string, string>> = {
+      en: { nashik: "Nashik" },
+      mr: { nashik: "नाशिक" },
+      hi: { nashik: "नासिक" },
+    };
+    for (const lang of LANGS) {
+      const p = await mount(lang, () => h(app.TripCard, { trip, names: names[lang] }));
+      try {
+        const line = p.q('[data-testid="aiaic-trip-transporter"]')?.textContent ?? "";
+        ok(
+          line.includes(names[lang]["nashik"] ?? "?"),
+          `${lang}: the district in her language ("${line}")`,
+        );
+        if (lang !== "en") ok(!/Nashik/i.test(line), `${lang}: never AIAIC's value as it is`);
+      } finally {
+        await p.unmount();
+      }
+    }
+  });
+
   test("D8 no raw key and no code on her card: a stage, a note, a payment state and a reason this app holds no words for (derived from AIAIC's recorded trip) are each said by their plain line, never as the code", async () => {
     const raw = sceneTrip(MINE.requested);
     raw["stage"] = { ...(raw["stage"] as object), code: "a_new_stage", sign: "clipboard" };
