@@ -57,6 +57,14 @@ import {
   type MySharing,
   type ShareAnswer,
 } from "./aiaic-trade";
+import {
+  herTripOf,
+  herTripsOf,
+  otherSideOf,
+  type HerTrip,
+  type OtherSideTrip,
+  type TripLink,
+} from "./aiaic-her-trip";
 import { buildKind, demoStoreAllowed } from "./demo-store.server";
 import { isTimeout, outsideFetch } from "./outside-call.server";
 
@@ -591,6 +599,8 @@ export function mineForBrowser(raw: unknown): AiaicMine {
     x_destination: xd && typeof xd === "object" ? pick(xd, X_DEST_KEYS) : null,
     collect_then_pay: r["collect_then_pay"] === true,
     x_notice: noticeOf(r["x_notice"]),
+    // HER TRIPS (29 Nov 2026, lane A2b): each by her own view, field by field (`herTripsOf`); none when AIAIC sends none
+    trips: herTripsOf(r["trips"]),
   });
   return mine;
 }
@@ -1191,6 +1201,164 @@ export async function endDestination(
     data: {
       closure: typeof closure === "string" ? closure : null,
       provider: typeof provider === "string" ? provider : null,
+    },
+  };
+}
+
+// ---------------------------------------------------------- her trip (29 Nov 2026, lane A2b: routes 20, 21, 22, 31)
+
+/** AIAIC's answer to her ask: her trip made, the one she asked already, or the buyer's trip on that order (its stage
+ *  and day only: the other side's view). */
+export type TripAskAnswer =
+  { made: "new" | "already"; trip: HerTrip } | { made: "other_side"; trip: OtherSideTrip };
+
+/** POST /farmer/trade/trips (route 20): her trip for one of her orders, on the day she wants it; one key a press.
+ *  AIAIC decides every refusal (an order the buyer collects, a pickup recorded, a day out of its range, ...). */
+export async function askForTrip(
+  key: string,
+  orderId: string,
+  wantedOn: string,
+): Promise<AiaicResult<TripAskAnswer>> {
+  const r = await write<Record<string, unknown>>("/farmer/trade/trips", key, {
+    order_id: orderId,
+    wanted_on: wantedOn,
+  });
+  if (!r.ok) return r;
+  if (r.data["asked_by_the_other_side"] === true) {
+    const other = otherSideOf(r.data["trip"]);
+    return other
+      ? { ok: true, data: { made: "other_side", trip: other } }
+      : { ok: false, problem: problem("aiaic_answer_unreadable") };
+  }
+  const trip = herTripOf(r.data["trip"]);
+  if (!trip) return { ok: false, problem: problem("aiaic_answer_unreadable") };
+  return { ok: true, data: { made: r.data["already_asked"] === true ? "already" : "new", trip } };
+}
+
+/** AIAIC's answer to her "Pay": her link (its own page at Cashfree, an https page only), whether it was made already,
+ *  and the trip ending while its link was being made (`ended_meanwhile`: nothing to pay). A link Cashfree refused or did
+ *  not answer for is said by its status. */
+export type TripPayAnswer = {
+  link: TripLink | null;
+  status: string | null;
+  already: boolean;
+  ended_meanwhile: boolean;
+};
+
+function payAnswerOf(raw: Record<string, unknown>): TripPayAnswer {
+  const l =
+    raw["link"] && typeof raw["link"] === "object" ? (raw["link"] as Record<string, unknown>) : {};
+  const url = typeof l["short_url"] === "string" ? l["short_url"] : null;
+  return {
+    link:
+      url && url.startsWith("https://")
+        ? {
+            short_url: url,
+            amount_inr: typeof l["amount_inr"] === "number" ? l["amount_inr"] : null,
+            expire_by: typeof l["expire_by"] === "string" ? l["expire_by"] : null,
+            test_mode: l["test_mode"] === true,
+          }
+        : null,
+    status: typeof l["status"] === "string" ? l["status"] : null,
+    already: raw["already_made"] === true,
+    ended_meanwhile: Boolean(raw["ended_meanwhile"]),
+  };
+}
+
+/** The version a press names when no sentence was shown to her (a practice trip): AIAIC holds no such version. */
+export const NO_SENTENCE_SHOWN = "practice";
+
+/**
+ * HER "PAY" ON HER TRIP (route 21; one key a press). A REAL TRIP: her phone (typed once, in memory only: never kept,
+ * logged or sent back by this server) with the version of AIAIC's one sentence she read and its language; a changed
+ * sentence is AIAIC's 409 `unknown_notice_version`, said to her with its new words to read again, never sent again by
+ * itself. A PRACTICE TRIP asks no phone and shows no sentence: AIAIC sends its sentence only for a real trip
+ * (`phone_needed`), and still asks every press for the sentence's version (29 Nov 2026, lane A2b: a design gap said to
+ * the main session). So a practice press names the version `practice` (no sentence shown); AIAIC refuses it before it
+ * writes anything (409 `unknown_notice_version`, its first check: the press's transaction, its key included, rolls back)
+ * with its current sentence's version, and the press goes once more with that version under a second key made from the
+ * first (`<key>:v`), so the same press sent again sends the same two requests and never makes a second link.
+ */
+export async function payMyTrip(
+  key: string,
+  tripId: string,
+  d: {
+    phone?: string | undefined;
+    notice_version?: string | undefined;
+    shown_in: "en" | "mr" | "hi";
+  },
+): Promise<AiaicResult<TripPayAnswer>> {
+  const path = `/farmer/trade/trips/${encodeURIComponent(tripId)}/pay`;
+  if (d.notice_version) {
+    const body: Record<string, unknown> = {
+      notice_version: d.notice_version,
+      shown_in: d.shown_in,
+    };
+    if (d.phone) body["phone"] = d.phone;
+    const r = await write<Record<string, unknown>>(path, key, body);
+    return r.ok ? { ok: true, data: payAnswerOf(r.data) } : r;
+  }
+  const first = await write<Record<string, unknown>>(path, key, {
+    notice_version: NO_SENTENCE_SHOWN,
+    shown_in: d.shown_in,
+  });
+  if (first.ok) return { ok: true, data: payAnswerOf(first.data) };
+  const notice = first.problem.facts?.["notice"];
+  const version =
+    first.problem.code === "unknown_notice_version" && notice && typeof notice === "object"
+      ? (notice as Record<string, unknown>)["version"]
+      : null;
+  if (typeof version !== "string" || !version || version === NO_SENTENCE_SHOWN) return first;
+  const r = await write<Record<string, unknown>>(path, `${key.slice(0, 120)}:v`, {
+    notice_version: version,
+    shown_in: d.shown_in,
+  });
+  return r.ok ? { ok: true, data: payAnswerOf(r.data) } : r;
+}
+
+/** POST /farmer/trade/trips/{id}/word (route 22): "I handed it over", her confirmation of the pickup, kept by AIAIC once
+ *  as her word; said again, AIAIC answers with the first (`already_said`). */
+export async function sayHandedOver(
+  key: string,
+  tripId: string,
+): Promise<AiaicResult<{ at: string | null; already: boolean }>> {
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/trips/${encodeURIComponent(tripId)}/word`,
+    key,
+    { word: "handed_over" },
+  );
+  if (!r.ok) return r;
+  const w =
+    r.data["word"] && typeof r.data["word"] === "object"
+      ? (r.data["word"] as Record<string, unknown>)
+      : {};
+  return {
+    ok: true,
+    data: {
+      at: typeof w["at"] === "string" ? w["at"] : null,
+      already: r.data["already_said"] === true,
+    },
+  };
+}
+
+/** POST /farmer/trade/trips/{id}/call-off (route 31): before the transporter's yes the trip is called off at once (its
+ *  view comes back); after it, AIAIC's team decides (`asked_of_the_team`, 202). */
+export async function callOffMyTrip(
+  key: string,
+  tripId: string,
+  reason: string,
+): Promise<AiaicResult<{ asked_of_the_team: boolean; trip: HerTrip | null }>> {
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/trips/${encodeURIComponent(tripId)}/call-off`,
+    key,
+    { reason_code: reason },
+  );
+  if (!r.ok) return r;
+  return {
+    ok: true,
+    data: {
+      asked_of_the_team: r.data["asked_of_the_team"] === true,
+      trip: herTripOf(r.data["trip"]),
     },
   };
 }

@@ -1,0 +1,34 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/trips/{trip_id}/pay",
+    "at": "2026-11-29T01:10:34+00:00",
+    "status": 409,
+    "request": {
+      "body": {
+        "notice_version": "practice",
+        "shown_in": "en"
+      }
+    },
+    "scene": {
+      "trip_id": "trp_d07a487c546fe9b7f9f9",
+      "order_id": "ord_d436cef6aab3659030c1",
+      "what": "a press with no sentence's version AIAIC holds"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "detail": {
+      "reason_code": "unknown_notice_version",
+      "message": "The phone sentence changed: read it again.",
+      "notice": {
+        "version": "tpn-22236e153094",
+        "words": {
+          "en": "Cashfree, AIAIC's payment company, needs a phone number for its payment page. AIAIC gives it to Cashfree for this payment and keeps none; Cashfree keeps it under its own privacy policy.",
+          "mr": "AIAIC ची पेमेंट कंपनी, कॅशफ्री, हिला तिच्या पेमेंट पानासाठी एक फोन नंबर लागतो. AIAIC तो या पेमेंटसाठी कॅशफ्रीला देते आणि स्वतः कोणताही ठेवत नाही; कॅशफ्री तो तिच्या स्वतःच्या गोपनीयता धोरणानुसार ठेवते.",
+          "hi": "AIAIC की भुगतान कंपनी, कैशफ़्री, को अपने भुगतान पेज के लिए एक फ़ोन नंबर चाहिए। AIAIC इसे इस भुगतान के लिए कैशफ़्री को देता है और ख़ुद कोई नहीं रखता; कैशफ़्री इसे अपनी गोपनीयता नीति के अनुसार रखती है।"
+        }
+      }
+    }
+  }
+}

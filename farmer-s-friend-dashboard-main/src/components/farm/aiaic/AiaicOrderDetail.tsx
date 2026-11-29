@@ -53,6 +53,7 @@ import { SaleStepper } from "./SaleStepper";
 import { FromAiaicCard } from "./FromAiaicCard";
 import { OfferCompareBox } from "./OfferCompareBox";
 import { TransportCostCard } from "./TransportCostCard";
+import { SaleTrip } from "./TripSteps";
 
 /** One offer (`ofr_…`) or one sale (`ord_…`) of hers, from AIAIC. */
 export function AiaicOrderDetail({ id }: { id: string }) {
@@ -467,6 +468,8 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
           calledOff={order.order_state === "cancelled"}
         />
         <MoneyCard order={order} />
+        {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b) */}
+        <SaleTrip order={order} data={data} />
         {listing ? (
           <TransportCostCard
             crop={order.crop}
@@ -535,6 +538,8 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
         calledOff={order.order_state === "cancelled"}
       />
       <MoneyCard order={order} />
+      {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b) */}
+      <SaleTrip order={order} data={data} />
 
       {listing ? (
         <TransportCostCard

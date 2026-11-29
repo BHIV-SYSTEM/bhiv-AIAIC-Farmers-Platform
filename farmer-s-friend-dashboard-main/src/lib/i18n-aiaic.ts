@@ -42,7 +42,7 @@ export const AIAIC_EN: Dict = {
     "The buyer's vehicle collects at your farm or village: no trip for you to pay.",
   "aiaic.ways.aiaic": "AIAIC arranges it (on request)",
   "aiaic.ways.aiaic_tip":
-    "On request: a transporter AIAIC works with. The shared price holds only when other lots go the same way on the same day.",
+    "Ask AIAIC on your sale's page when its order says you deliver: a transporter AIAIC works with, at a price AIAIC confirms before you pay. The shared price holds only when other lots go the same way on the same day.",
   "aiaic.compare.button": "Compare with the mandi",
   "aiaic.compare.hide": "Hide the comparison",
   "aiaic.compare.reading": "Working it out…",
@@ -1223,6 +1223,188 @@ export const AIAIC_EN: Dict = {
   "aiaic.money.holds.waits_for.provider": "AIAIC's payments provider is getting it ready to send.",
   "aiaic.money.holds.waits_for.not_known":
     "AIAIC's team is checking; your money stays with AIAIC until then.",
+  // 29 Nov 2026, lane A2b: her trip (item 1) and the UTR refusal (item 4); the mr and hi lines are drafts
+  "aiaic.trip.title": "Transport for this sale",
+  "aiaic.trip.stage.requested": "You asked AIAIC",
+  "aiaic.trip.stage.confirmed": "Price confirmed",
+  "aiaic.trip.stage.assigned": "The transporter said yes",
+  "aiaic.trip.stage.picked_up": "Picked up",
+  "aiaic.trip.stage.in_transit": "On the way",
+  "aiaic.trip.stage.delivered": "Delivered",
+  "aiaic.trip.stage.problem": "A problem is reported",
+  "aiaic.trip.stage.called_off": "Called off",
+  "aiaic.trip.stage.other": "AIAIC changed this trip",
+  "aiaic.trip.do.team_price": "AIAIC's team confirms the price next; you pay only after that.",
+  "aiaic.trip.do.team_transporter": "AIAIC's team asks a transporter next.",
+  "aiaic.trip.do.transporter_yes": "The transporter says yes or no next.",
+  "aiaic.trip.do.pay": "Pay for the trip now.",
+  "aiaic.trip.do.hand_over": "Paid. Hand your produce to the transporter on the day agreed.",
+  "aiaic.trip.do.team_after_yes": "The transporter said yes; AIAIC's team arranges the rest.",
+  "aiaic.trip.do.on_the_way": "Your produce is on its way.",
+  "aiaic.trip.do.delivered": "Your produce reached the buyer.",
+  "aiaic.trip.do.problem": "AIAIC's team looks at the problem with you.",
+  "aiaic.trip.do.called_off": "This trip is called off.",
+  "aiaic.trip.do.called_off_paid":
+    "This trip is called off after you paid: AIAIC owes you what you paid, and its team makes the refund in Cashfree's dashboard.",
+  "aiaic.trip.do.other": "AIAIC changed this trip: its team tells you what comes next.",
+  "aiaic.trip.route": "{from} to {to}, for {day}",
+  "aiaic.trip.price": "AIAIC's confirmed price: {price}",
+  "aiaic.trip.estimate": "AIAIC's estimate: {low} to {high}. Not a quote.",
+  "aiaic.trip.no_estimate.not_placed":
+    "AIAIC does not hold where one end of the trip is: it gives no estimate.",
+  "aiaic.trip.no_estimate.same_place": "Both ends of the trip are one place: no estimate.",
+  "aiaic.trip.no_estimate.other": "AIAIC gives no estimate for this trip.",
+  "aiaic.trip.covers.loading.in": "loading included",
+  "aiaic.trip.covers.loading.out": "loading not included",
+  "aiaic.trip.covers.tolls.in": "tolls included",
+  "aiaic.trip.covers.tolls.out": "tolls not included",
+  "aiaic.trip.covers.other": "what it covers: ask AIAIC's team",
+  "aiaic.trip.covers.from": "from {point}",
+  "aiaic.trip.point.her_farm": "your farm",
+  "aiaic.trip.point.her_village": "your village",
+  "aiaic.trip.point.collection_point": "the collection point",
+  "aiaic.trip.point.mandi": "the mandi",
+  "aiaic.trip.point.other": "another place agreed",
+  "aiaic.trip.transporter": "Transporter:",
+  "aiaic.trip.arranged": "Agreed: {day}, at {point}",
+  "aiaic.trip.arranged_practice": "Agreed on paper (practice): {day}, at {point}",
+  "aiaic.trip.money.holds": "AIAIC holds {rs} for you on this sale.",
+  "aiaic.trip.money.left": "After this trip's price, {rs} would be left.",
+  "aiaic.trip.note.trip_price_confirmed_before_pay": "AIAIC confirms the price before you pay.",
+  "aiaic.trip.note.trip_is_a_vehicle_of_its_own":
+    "This price is for a vehicle of your own: each trip AIAIC arranges is one vehicle.",
+  "aiaic.trip.note.aiaic_does_not_insure_produce":
+    "AIAIC does not insure produce; if something goes wrong on the way, AIAIC's team looks at it with you.",
+  "aiaic.trip.note.transporter_takes_no_money_from_you":
+    "The transporter must not ask you for money. If it does, tell AIAIC.",
+  "aiaic.trip.note.trip_price_above_share_of_sale":
+    "This trip's price is more than {pct}% of what this sale brings you.",
+  "aiaic.trip.note.other": "AIAIC adds a note to this trip that this app has no words for.",
+  "aiaic.trip.payment.no_link": "Nothing paid for this trip.",
+  "aiaic.trip.payment.link_being_made": "Your link is being made.",
+  "aiaic.trip.payment.link_created": "Your link is made: not paid.",
+  "aiaic.trip.payment.partially_paid": "Part paid.",
+  "aiaic.trip.payment.paid": "Paid.",
+  "aiaic.trip.payment.link_expired": "Your link ran out.",
+  "aiaic.trip.payment.link_cancelled": "Your link was cancelled.",
+  "aiaic.trip.payment.link_refused": "Cashfree did not make your link.",
+  "aiaic.trip.payment.link_not_known": "AIAIC's team checks whether your link was made.",
+  "aiaic.trip.payment.other": "AIAIC's team reads this trip's payment.",
+  "aiaic.trip.why_not.price_not_confirmed": "AIAIC confirms the price before you pay.",
+  "aiaic.trip.why_not.trip_not_assigned": "You pay once the transporter says yes.",
+  "aiaic.trip.why_not.transport_real_not_approved":
+    "Real trips wait for the owner's approvals; practice trips run now.",
+  "aiaic.trip.why_not.live_keys_no_rehearsal": "Practice trips have no payment on this server.",
+  "aiaic.trip.why_not.fee_rule_not_set":
+    "This server has no payment fee rule: AIAIC's team sets it.",
+  "aiaic.trip.why_not.payment_not_configured":
+    "This server takes no payments: AIAIC's team connects Cashfree.",
+  "aiaic.trip.why_not.live_payments_not_approved":
+    "Real payments on this server wait for the owner's approval.",
+  "aiaic.trip.why_not.test_keys_rehearsal_orders_only":
+    "This server takes test payments for practice trips only.",
+  "aiaic.trip.why_not.trip_link_being_made": "Your link is being made: look again in a minute.",
+  "aiaic.trip.why_not.other": "AIAIC says this trip cannot be paid now.",
+  "aiaic.trip.pay.title": "Pay for the trip",
+  "aiaic.trip.pay.press": "Pay {amount} for the trip",
+  "aiaic.trip.pay.link": "Pay {amount} at Cashfree",
+  "aiaic.trip.pay.until": "The link is open until {day}.",
+  "aiaic.trip.pay.amount": "Amount",
+  "aiaic.trip.pay.phone": "Your 10-digit mobile number",
+  "aiaic.trip.pay.phone_title": "Your mobile number",
+  "aiaic.trip.pay.phone_missing": "Type your 10-digit mobile number.",
+  "aiaic.trip.pay.ended": "The trip ended while its link was being made: there is nothing to pay.",
+  "aiaic.trip.pay.refused_link":
+    "Cashfree did not make the link: open this page again to try once more.",
+  "aiaic.trip.pay.no_answer":
+    "Cashfree did not answer: AIAIC's team checks whether the link was made.",
+  "aiaic.trip.check_title": "Check, then press once",
+  "aiaic.trip.handed.open": "I handed it over",
+  "aiaic.trip.handed.ask": "Did this transporter take your produce?",
+  "aiaic.trip.handed.action": "Yes, I handed it over",
+  "aiaic.trip.handed.next": "AIAIC keeps your word: it confirms the pickup.",
+  "aiaic.trip.handed.again": "You said this already: AIAIC keeps your first word.",
+  "aiaic.trip.off.open": "Call it off",
+  "aiaic.trip.off.title": "Call this trip off",
+  "aiaic.trip.off.reason": "Why are you calling it off?",
+  "aiaic.trip.off.r.not_needed_now": "I do not need it now",
+  "aiaic.trip.off.r.found_my_own": "I found my own transport",
+  "aiaic.trip.off.r.price_too_high": "The price is too high",
+  "aiaic.trip.off.r.other": "Another reason",
+  "aiaic.trip.off.keep": "Keep the trip",
+  "aiaic.trip.off.action": "Call this trip off",
+  "aiaic.trip.off.after_yes":
+    "The transporter has said yes: AIAIC's team decides the call-off and tells you.",
+  "aiaic.trip.off.done": "The trip is called off.",
+  "aiaic.trip.off.asked": "AIAIC's team has your call-off and decides it; you are told.",
+  "aiaic.trip.ask.open": "Ask AIAIC for transport",
+  "aiaic.trip.ask.title": "Ask AIAIC for transport",
+  "aiaic.trip.ask.day": "Which day do you want the trip?",
+  "aiaic.trip.ask.day.tomorrow": "Tomorrow",
+  "aiaic.trip.ask.day.in_three": "In three days",
+  "aiaic.trip.ask.day.in_a_week": "In a week",
+  "aiaic.trip.ask.day.other": "Another day",
+  "aiaic.trip.ask.day_list": "Choose the day",
+  "aiaic.trip.ask.day_range": "Choose a day from {from} to {to}.",
+  "aiaic.trip.ask.close": "Close",
+  "aiaic.trip.ask.order": "For your sale",
+  "aiaic.trip.ask.said":
+    "AIAIC's estimate is not a quote: AIAIC confirms the price before you pay.",
+  "aiaic.trip.ask.action": "Ask AIAIC for this trip",
+  "aiaic.trip.ask.next":
+    "AIAIC's team confirms the price next; you pay once a transporter has said yes.",
+  "aiaic.trip.ask.already": "You asked AIAIC for this trip already.",
+  "aiaic.trip.ask.other_side": "The buyer asked AIAIC for this order's trip: {stage}, for {day}.",
+  "aiaic.trip.refused.the_buyer_collects":
+    "Your order says the buyer collects: you pay nothing for transport. If the buyer does not come, tell AIAIC.",
+  "aiaic.trip.refused.order_called_off": "This sale was called off: it takes no trip.",
+  "aiaic.trip.refused.order_delivered": "This sale is delivered: it takes no trip.",
+  "aiaic.trip.refused.order_past_pickup":
+    "Your produce has left on this sale: a trip is asked before the pickup.",
+  "aiaic.trip.refused.collection_point_not_held":
+    "This sale names a collection point AIAIC holds no place for: AIAIC's team arranges the handover.",
+  "aiaic.trip.refused.order_has_a_transporter":
+    "AIAIC's team has already given this sale a transporter: ask AIAIC's team about its trip.",
+  "aiaic.trip.refused.transport_real_not_approved":
+    "Real trips wait for the owner's approvals; practice trips run now.",
+  "aiaic.trip.refused.transport_paused":
+    "AIAIC's team has paused new transport requests here: ask AIAIC's team.",
+  "aiaic.trip.refused.wanted_on_invalid": "Choose a day from today within the days AIAIC allows.",
+  "aiaic.trip.refused.price_not_confirmed": "AIAIC confirms the price before you pay.",
+  "aiaic.trip.refused.trip_not_assigned": "You pay once the transporter says yes.",
+  "aiaic.trip.refused.trip_called_off": "This trip was called off.",
+  "aiaic.trip.refused.already_paid": "This trip is paid already: no other link is made.",
+  "aiaic.trip.refused.fee_rule_not_set":
+    "This server has no payment fee rule: AIAIC's team sets it.",
+  "aiaic.trip.refused.payment_not_configured":
+    "This server takes no payments: AIAIC's team connects Cashfree.",
+  "aiaic.trip.refused.live_payments_not_approved":
+    "Real payments on this server wait for the owner's approval.",
+  "aiaic.trip.refused.test_keys_rehearsal_orders_only":
+    "This server takes test payments for practice trips only.",
+  "aiaic.trip.refused.live_keys_no_rehearsal": "Practice trips have no payment on this server.",
+  "aiaic.trip.refused.unknown_notice_version":
+    "AIAIC's sentence about your phone changed: read it again, then press Pay.",
+  "aiaic.trip.refused.payer_phone_invalid":
+    "Type the 10-digit mobile number Cashfree's page will show.",
+  "aiaic.trip.refused.phone_not_needed_for_practice": "A practice trip asks for no phone number.",
+  "aiaic.trip.refused.trip_link_being_made": "Your link is being made: look again in a minute.",
+  "aiaic.trip.refused.trip_not_found": "AIAIC finds no trip of yours here: open your sale again.",
+  "aiaic.trip.refused.the_buyer_confirms":
+    "On your sale's trip the buyer says it arrived: tell AIAIC's team of a problem.",
+  "aiaic.trip.refused.trip_picked_up":
+    "Your produce has been picked up: tell AIAIC's team of any problem.",
+  "aiaic.notice.trip.confirmed": "AIAIC confirmed your trip's price.",
+  "aiaic.notice.trip.assigned": "The transporter said yes to your trip.",
+  "aiaic.notice.trip.called_off": "Your trip was called off.",
+  "aiaic.notice.trip.picked_up": "Your produce was picked up.",
+  "aiaic.notice.trip.in_transit": "Your produce is on its way.",
+  "aiaic.notice.trip.delivered": "Your trip reached its end.",
+  "aiaic.notice.trip.problem": "A problem is reported on your trip.",
+  "aiaic.notice.trip.paid": "Your trip is paid.",
+  "aiaic.notice.trip.other": "Your trip changed: open your sale to see it.",
+  "aiaic.refused.utr_already_recorded":
+    "This bank reference (UTR) is already recorded for another transfer: AIAIC's team checks it.",
 };
 
 export const AIAIC_MR: Dict = {
@@ -1249,7 +1431,7 @@ export const AIAIC_MR: Dict = {
     "खरेदीदाराचे वाहन तुमच्या शेतातून किंवा गावातून माल नेते: तुम्हाला वाहतुकीचा खर्च नाही.",
   "aiaic.ways.aiaic": "AIAIC व्यवस्था करते (विनंतीवर)",
   "aiaic.ways.aiaic_tip":
-    "विनंतीवर: AIAIC सोबत काम करणारा वाहतूकदार. इतरांचा माल त्याच दिवशी त्याच मार्गाने गेला तरच वाटून घेतलेला दर लागू.",
+    "ऑर्डरनुसार माल तुम्ही पोहोचवत असाल तर तुमच्या विक्रीच्या पानावर AIAIC कडे मागा: AIAIC सोबत काम करणारा वाहतूकदार, तुम्ही पैसे भरण्यापूर्वी AIAIC निश्चित करते त्या किमतीत. इतरांचा माल त्याच दिवशी त्याच मार्गाने गेला तरच वाटून घेतलेला दर लागू.",
   "aiaic.compare.button": "बाजार समितीशी तुलना करा",
   "aiaic.compare.hide": "तुलना लपवा",
   "aiaic.compare.reading": "हिशोब करत आहे…",
@@ -2436,6 +2618,193 @@ export const AIAIC_MR: Dict = {
   "aiaic.money.holds.waits_for.provider": "AIAIC चा पेमेंट पुरवठादार ते पाठवण्याची तयारी करत आहे.",
   "aiaic.money.holds.waits_for.not_known":
     "AIAIC ची टीम तपासत आहे; तोपर्यंत तुमचे पैसे AIAIC कडेच राहतात.",
+  // 29 Nov 2026, lane A2b: her trip (item 1) and the UTR refusal (item 4); the mr and hi lines are drafts
+  "aiaic.trip.title": "या विक्रीसाठी वाहतूक",
+  "aiaic.trip.stage.requested": "तुम्ही AIAIC कडे मागितले",
+  "aiaic.trip.stage.confirmed": "किंमत निश्चित",
+  "aiaic.trip.stage.assigned": "वाहतूकदाराचा होकार",
+  "aiaic.trip.stage.picked_up": "माल उचलला",
+  "aiaic.trip.stage.in_transit": "वाटेत",
+  "aiaic.trip.stage.delivered": "पोहोचले",
+  "aiaic.trip.stage.problem": "अडचण कळवली आहे",
+  "aiaic.trip.stage.called_off": "रद्द",
+  "aiaic.trip.stage.other": "AIAIC ने हा प्रवास बदलला",
+  "aiaic.trip.do.team_price": "AIAIC ची टीम पुढे किंमत निश्चित करते; त्यानंतरच तुम्ही पैसे भरता.",
+  "aiaic.trip.do.team_transporter": "AIAIC ची टीम पुढे एका वाहतूकदाराला विचारते.",
+  "aiaic.trip.do.transporter_yes": "वाहतूकदार पुढे होय किंवा नाही सांगतो.",
+  "aiaic.trip.do.pay": "आता प्रवासाचे पैसे भरा.",
+  "aiaic.trip.do.hand_over": "पैसे भरले. ठरलेल्या दिवशी तुमचा माल वाहतूकदाराकडे द्या.",
+  "aiaic.trip.do.team_after_yes": "वाहतूकदाराने होकार दिला; बाकीची व्यवस्था AIAIC ची टीम करते.",
+  "aiaic.trip.do.on_the_way": "तुमचा माल वाटेत आहे.",
+  "aiaic.trip.do.delivered": "तुमचा माल खरेदीदारापर्यंत पोहोचला.",
+  "aiaic.trip.do.problem": "AIAIC ची टीम तुमच्यासोबत अडचण पाहते.",
+  "aiaic.trip.do.called_off": "हा प्रवास रद्द झाला.",
+  "aiaic.trip.do.called_off_paid":
+    "तुम्ही पैसे भरल्यानंतर हा प्रवास रद्द झाला: तुम्ही भरलेली रक्कम AIAIC ने तुम्हाला परत द्यायची आहे, आणि त्याची टीम Cashfree च्या डॅशबोर्डमध्ये परतावा करते.",
+  "aiaic.trip.do.other": "AIAIC ने हा प्रवास बदलला: पुढे काय ते त्याची टीम सांगते.",
+  "aiaic.trip.route": "{from} ते {to}, {day} साठी",
+  "aiaic.trip.price": "AIAIC ची निश्चित किंमत: {price}",
+  "aiaic.trip.estimate": "AIAIC चा अंदाज: {low} ते {high}. ही ठरलेली किंमत नाही.",
+  "aiaic.trip.no_estimate.not_placed":
+    "प्रवासाचे एक टोक कुठे आहे याची नोंद AIAIC कडे नाही: अंदाज दिलेला नाही.",
+  "aiaic.trip.no_estimate.same_place": "प्रवासाची दोन्ही टोके एकच ठिकाण आहेत: अंदाज नाही.",
+  "aiaic.trip.no_estimate.other": "या प्रवासाचा अंदाज AIAIC देत नाही.",
+  "aiaic.trip.covers.loading.in": "चढवणे समाविष्ट",
+  "aiaic.trip.covers.loading.out": "चढवणे समाविष्ट नाही",
+  "aiaic.trip.covers.tolls.in": "टोल समाविष्ट",
+  "aiaic.trip.covers.tolls.out": "टोल समाविष्ट नाही",
+  "aiaic.trip.covers.other": "यात किती समाविष्ट आहे: AIAIC च्या टीमला विचारा",
+  "aiaic.trip.covers.from": "{point} येथून",
+  "aiaic.trip.point.her_farm": "तुमचे शेत",
+  "aiaic.trip.point.her_village": "तुमचे गाव",
+  "aiaic.trip.point.collection_point": "संकलन केंद्र",
+  "aiaic.trip.point.mandi": "मंडी",
+  "aiaic.trip.point.other": "ठरलेले दुसरे ठिकाण",
+  "aiaic.trip.transporter": "वाहतूकदार:",
+  "aiaic.trip.arranged": "ठरले: {day}, {point} येथे",
+  "aiaic.trip.arranged_practice": "कागदावर ठरले (सराव): {day}, {point} येथे",
+  "aiaic.trip.money.holds": "या विक्रीवर AIAIC तुमच्यासाठी {rs} ठेवते.",
+  "aiaic.trip.money.left": "या प्रवासाच्या किमतीनंतर {rs} उरतील.",
+  "aiaic.trip.note.trip_price_confirmed_before_pay":
+    "तुम्ही पैसे भरण्यापूर्वी AIAIC किंमत निश्चित करते.",
+  "aiaic.trip.note.trip_is_a_vehicle_of_its_own":
+    "ही किंमत तुमच्या स्वतःच्या वाहनाची आहे: AIAIC ठरवत असलेला प्रत्येक प्रवास म्हणजे एक वाहन.",
+  "aiaic.trip.note.aiaic_does_not_insure_produce":
+    "AIAIC मालाचा विमा उतरवत नाही; वाटेत काही बिघडले तर AIAIC ची टीम तुमच्यासोबत ते पाहते.",
+  "aiaic.trip.note.transporter_takes_no_money_from_you":
+    "वाहतूकदाराने तुमच्याकडे पैसे मागू नयेत. मागितले तर AIAIC ला सांगा.",
+  "aiaic.trip.note.trip_price_above_share_of_sale":
+    "या प्रवासाची किंमत या विक्रीतून तुम्हाला मिळणाऱ्या रकमेच्या {pct}% पेक्षा जास्त आहे.",
+  "aiaic.trip.note.other": "AIAIC ने या प्रवासाला एक टीप जोडली आहे जिच्यासाठी या ॲपकडे शब्द नाहीत.",
+  "aiaic.trip.payment.no_link": "या प्रवासासाठी काहीही भरलेले नाही.",
+  "aiaic.trip.payment.link_being_made": "तुमची लिंक बनत आहे.",
+  "aiaic.trip.payment.link_created": "तुमची लिंक बनली: पैसे भरलेले नाहीत.",
+  "aiaic.trip.payment.partially_paid": "अंशतः भरले.",
+  "aiaic.trip.payment.paid": "भरले.",
+  "aiaic.trip.payment.link_expired": "तुमच्या लिंकची मुदत संपली.",
+  "aiaic.trip.payment.link_cancelled": "तुमची लिंक रद्द झाली.",
+  "aiaic.trip.payment.link_refused": "Cashfree ने तुमची लिंक बनवली नाही.",
+  "aiaic.trip.payment.link_not_known": "तुमची लिंक बनली की नाही हे AIAIC ची टीम तपासते.",
+  "aiaic.trip.payment.other": "या प्रवासाचे पेमेंट AIAIC ची टीम पाहते.",
+  "aiaic.trip.why_not.price_not_confirmed": "तुम्ही पैसे भरण्यापूर्वी AIAIC किंमत निश्चित करते.",
+  "aiaic.trip.why_not.trip_not_assigned": "वाहतूकदाराने होकार दिल्यावर तुम्ही पैसे भरता.",
+  "aiaic.trip.why_not.transport_real_not_approved":
+    "खरे प्रवास मालकाच्या मंजुरीची वाट पाहतात; सरावाचे प्रवास आता चालतात.",
+  "aiaic.trip.why_not.live_keys_no_rehearsal": "या सर्व्हरवर सरावाच्या प्रवासांना पेमेंट नाही.",
+  "aiaic.trip.why_not.fee_rule_not_set":
+    "या सर्व्हरवर पेमेंट शुल्काचा नियम नाही: AIAIC ची टीम तो ठरवते.",
+  "aiaic.trip.why_not.payment_not_configured":
+    "हा सर्व्हर पेमेंट घेत नाही: AIAIC ची टीम Cashfree जोडते.",
+  "aiaic.trip.why_not.live_payments_not_approved":
+    "या सर्व्हरवरील खरी पेमेंट मालकाच्या मंजुरीची वाट पाहतात.",
+  "aiaic.trip.why_not.test_keys_rehearsal_orders_only":
+    "हा सर्व्हर फक्त सरावाच्या प्रवासांसाठी चाचणी पेमेंट घेतो.",
+  "aiaic.trip.why_not.trip_link_being_made": "तुमची लिंक बनत आहे: एका मिनिटाने पुन्हा पाहा.",
+  "aiaic.trip.why_not.other": "हा प्रवास आत्ता भरता येत नाही, असे AIAIC सांगते.",
+  "aiaic.trip.pay.title": "प्रवासाचे पैसे भरा",
+  "aiaic.trip.pay.press": "प्रवासासाठी {amount} भरा",
+  "aiaic.trip.pay.link": "Cashfree वर {amount} भरा",
+  "aiaic.trip.pay.until": "लिंक {day} पर्यंत उघडी आहे.",
+  "aiaic.trip.pay.amount": "रक्कम",
+  "aiaic.trip.pay.phone": "तुमचा 10 अंकी मोबाइल नंबर",
+  "aiaic.trip.pay.phone_title": "तुमचा मोबाइल नंबर",
+  "aiaic.trip.pay.phone_missing": "तुमचा 10 अंकी मोबाइल नंबर लिहा.",
+  "aiaic.trip.pay.ended": "लिंक बनत असताना प्रवास संपला: भरायचे काही नाही.",
+  "aiaic.trip.pay.refused_link":
+    "Cashfree ने लिंक बनवली नाही: पुन्हा प्रयत्न करण्यासाठी हे पान पुन्हा उघडा.",
+  "aiaic.trip.pay.no_answer":
+    "Cashfree ने उत्तर दिले नाही: लिंक बनली की नाही हे AIAIC ची टीम तपासते.",
+  "aiaic.trip.check_title": "तपासा, मग एकदाच दाबा",
+  "aiaic.trip.handed.open": "मी माल दिला",
+  "aiaic.trip.handed.ask": "या वाहतूकदाराने तुमचा माल घेतला का?",
+  "aiaic.trip.handed.action": "होय, मी माल दिला",
+  "aiaic.trip.handed.next": "AIAIC तुमचे म्हणणे नोंदवते: त्याने माल उचलल्याची खात्री होते.",
+  "aiaic.trip.handed.again": "तुम्ही हे आधीच सांगितले आहे: AIAIC तुमचे पहिले म्हणणे ठेवते.",
+  "aiaic.trip.off.open": "रद्द करा",
+  "aiaic.trip.off.title": "हा प्रवास रद्द करा",
+  "aiaic.trip.off.reason": "तुम्ही तो का रद्द करत आहात?",
+  "aiaic.trip.off.r.not_needed_now": "आत्ता गरज नाही",
+  "aiaic.trip.off.r.found_my_own": "मला माझी स्वतःची वाहतूक मिळाली",
+  "aiaic.trip.off.r.price_too_high": "किंमत खूप जास्त आहे",
+  "aiaic.trip.off.r.other": "दुसरे कारण",
+  "aiaic.trip.off.keep": "प्रवास ठेवा",
+  "aiaic.trip.off.action": "हा प्रवास रद्द करा",
+  "aiaic.trip.off.after_yes":
+    "वाहतूकदाराने होकार दिला आहे: रद्द करण्याचा निर्णय AIAIC ची टीम घेते आणि तुम्हाला सांगते.",
+  "aiaic.trip.off.done": "प्रवास रद्द झाला.",
+  "aiaic.trip.off.asked":
+    "तुमची रद्द करण्याची विनंती AIAIC च्या टीमकडे आहे आणि ती निर्णय घेते; तुम्हाला कळवले जाते.",
+  "aiaic.trip.ask.open": "AIAIC कडे वाहतूक मागा",
+  "aiaic.trip.ask.title": "AIAIC कडे वाहतूक मागा",
+  "aiaic.trip.ask.day": "तुम्हाला प्रवास कोणत्या दिवशी हवा?",
+  "aiaic.trip.ask.day.tomorrow": "उद्या",
+  "aiaic.trip.ask.day.in_three": "तीन दिवसांनी",
+  "aiaic.trip.ask.day.in_a_week": "एका आठवड्याने",
+  "aiaic.trip.ask.day.other": "दुसरा दिवस",
+  "aiaic.trip.ask.day_list": "दिवस निवडा",
+  "aiaic.trip.ask.day_range": "{from} ते {to} मधील एक दिवस निवडा.",
+  "aiaic.trip.ask.close": "बंद करा",
+  "aiaic.trip.ask.order": "तुमच्या विक्रीसाठी",
+  "aiaic.trip.ask.said":
+    "AIAIC चा अंदाज ठरलेली किंमत नाही: तुम्ही पैसे भरण्यापूर्वी AIAIC किंमत निश्चित करते.",
+  "aiaic.trip.ask.action": "हा प्रवास AIAIC कडे मागा",
+  "aiaic.trip.ask.next":
+    "AIAIC ची टीम पुढे किंमत निश्चित करते; एखाद्या वाहतूकदाराने होकार दिल्यावर तुम्ही पैसे भरता.",
+  "aiaic.trip.ask.already": "तुम्ही हा प्रवास AIAIC कडे आधीच मागितला आहे.",
+  "aiaic.trip.ask.other_side":
+    "खरेदीदाराने या ऑर्डरचा प्रवास AIAIC कडे मागितला आहे: {stage}, {day} साठी.",
+  "aiaic.trip.refused.the_buyer_collects":
+    "तुमच्या ऑर्डरनुसार खरेदीदार माल नेतो: वाहतुकीसाठी तुम्ही काहीही भरत नाही. खरेदीदार आला नाही तर AIAIC ला सांगा.",
+  "aiaic.trip.refused.order_called_off": "ही विक्री रद्द झाली: तिला प्रवास नाही.",
+  "aiaic.trip.refused.order_delivered": "ही विक्री पोहोचली आहे: तिला प्रवास नाही.",
+  "aiaic.trip.refused.order_past_pickup":
+    "या विक्रीवर तुमचा माल निघाला आहे: प्रवास माल उचलण्यापूर्वी मागतात.",
+  "aiaic.trip.refused.collection_point_not_held":
+    "या विक्रीत संकलन केंद्र आहे, पण त्याची जागा AIAIC कडे नाही: हस्तांतरणाची व्यवस्था AIAIC ची टीम करते.",
+  "aiaic.trip.refused.order_has_a_transporter":
+    "AIAIC च्या टीमने या विक्रीला आधीच वाहतूकदार दिला आहे: त्याच्या प्रवासाबद्दल AIAIC च्या टीमला विचारा.",
+  "aiaic.trip.refused.transport_real_not_approved":
+    "खरे प्रवास मालकाच्या मंजुरीची वाट पाहतात; सरावाचे प्रवास आता चालतात.",
+  "aiaic.trip.refused.transport_paused":
+    "AIAIC च्या टीमने इथे नवीन वाहतूक विनंत्या थांबवल्या आहेत: AIAIC च्या टीमला विचारा.",
+  "aiaic.trip.refused.wanted_on_invalid":
+    "आजपासून AIAIC परवानगी देते त्या दिवसांतील एक दिवस निवडा.",
+  "aiaic.trip.refused.price_not_confirmed": "तुम्ही पैसे भरण्यापूर्वी AIAIC किंमत निश्चित करते.",
+  "aiaic.trip.refused.trip_not_assigned": "वाहतूकदाराने होकार दिल्यावर तुम्ही पैसे भरता.",
+  "aiaic.trip.refused.trip_called_off": "हा प्रवास रद्द झाला होता.",
+  "aiaic.trip.refused.already_paid": "या प्रवासाचे पैसे आधीच भरले आहेत: दुसरी लिंक बनत नाही.",
+  "aiaic.trip.refused.fee_rule_not_set":
+    "या सर्व्हरवर पेमेंट शुल्काचा नियम नाही: AIAIC ची टीम तो ठरवते.",
+  "aiaic.trip.refused.payment_not_configured":
+    "हा सर्व्हर पेमेंट घेत नाही: AIAIC ची टीम Cashfree जोडते.",
+  "aiaic.trip.refused.live_payments_not_approved":
+    "या सर्व्हरवरील खरी पेमेंट मालकाच्या मंजुरीची वाट पाहतात.",
+  "aiaic.trip.refused.test_keys_rehearsal_orders_only":
+    "हा सर्व्हर फक्त सरावाच्या प्रवासांसाठी चाचणी पेमेंट घेतो.",
+  "aiaic.trip.refused.live_keys_no_rehearsal": "या सर्व्हरवर सरावाच्या प्रवासांना पेमेंट नाही.",
+  "aiaic.trip.refused.unknown_notice_version":
+    "तुमच्या फोनबद्दलचे AIAIC चे वाक्य बदलले आहे: ते पुन्हा वाचा, मग पैसे भरण्याचे बटण दाबा.",
+  "aiaic.trip.refused.payer_phone_invalid":
+    "Cashfree च्या पानावर दिसणारा 10 अंकी मोबाइल नंबर लिहा.",
+  "aiaic.trip.refused.phone_not_needed_for_practice": "सरावाच्या प्रवासाला फोन नंबर लागत नाही.",
+  "aiaic.trip.refused.trip_link_being_made": "तुमची लिंक बनत आहे: एका मिनिटाने पुन्हा पाहा.",
+  "aiaic.trip.refused.trip_not_found":
+    "AIAIC ला इथे तुमचा प्रवास सापडत नाही: तुमची विक्री पुन्हा उघडा.",
+  "aiaic.trip.refused.the_buyer_confirms":
+    "तुमच्या विक्रीच्या प्रवासात माल पोहोचल्याचे खरेदीदार सांगतो: अडचण असल्यास AIAIC च्या टीमला सांगा.",
+  "aiaic.trip.refused.trip_picked_up":
+    "तुमचा माल उचलला गेला आहे: कोणतीही अडचण AIAIC च्या टीमला सांगा.",
+  "aiaic.notice.trip.confirmed": "AIAIC ने तुमच्या प्रवासाची किंमत निश्चित केली.",
+  "aiaic.notice.trip.assigned": "वाहतूकदाराने तुमच्या प्रवासाला होकार दिला.",
+  "aiaic.notice.trip.called_off": "तुमचा प्रवास रद्द झाला.",
+  "aiaic.notice.trip.picked_up": "तुमचा माल उचलला गेला.",
+  "aiaic.notice.trip.in_transit": "तुमचा माल वाटेत आहे.",
+  "aiaic.notice.trip.delivered": "तुमचा प्रवास पोहोचला.",
+  "aiaic.notice.trip.problem": "तुमच्या प्रवासात अडचण कळवली आहे.",
+  "aiaic.notice.trip.paid": "तुमच्या प्रवासाचे पैसे भरले.",
+  "aiaic.notice.trip.other": "तुमचा प्रवास बदलला: पाहण्यासाठी तुमची विक्री उघडा.",
+  "aiaic.refused.utr_already_recorded":
+    "हा बँक संदर्भ क्रमांक दुसऱ्या हस्तांतरणासाठी आधीच नोंदवला आहे: AIAIC ची टीम तो तपासते.",
 };
 
 export const AIAIC_HI: Dict = {
@@ -2462,7 +2831,7 @@ export const AIAIC_HI: Dict = {
     "खरीदार की गाड़ी आपके खेत या गाँव से माल ले जाती है: आपको ढुलाई का खर्च नहीं।",
   "aiaic.ways.aiaic": "AIAIC इंतज़ाम करता है (अनुरोध पर)",
   "aiaic.ways.aiaic_tip":
-    "अनुरोध पर: AIAIC के साथ काम करने वाला ट्रांसपोर्टर। साझा दर तभी लागू है जब दूसरा माल उसी दिन उसी रास्ते जाए।",
+    "ऑर्डर के अनुसार माल आप पहुँचाते हैं तो अपनी बिक्री के पेज पर AIAIC से माँगें: AIAIC के साथ काम करने वाला ट्रांसपोर्टर, उस कीमत पर जो आपके भुगतान से पहले AIAIC पक्की करता है। साझा दर तभी लागू है जब दूसरा माल उसी दिन उसी रास्ते जाए।",
   "aiaic.compare.button": "मंडी से तुलना करें",
   "aiaic.compare.hide": "तुलना छिपाएँ",
   "aiaic.compare.reading": "हिसाब लगा रहे हैं…",
@@ -3633,4 +4002,197 @@ export const AIAIC_HI: Dict = {
   "aiaic.money.holds.waits_for.provider": "AIAIC का भुगतान प्रदाता इसे भेजने की तैयारी कर रहा है।",
   "aiaic.money.holds.waits_for.not_known":
     "AIAIC की टीम जाँच रही है; तब तक आपका पैसा AIAIC के पास ही रहता है।",
+  // 29 Nov 2026, lane A2b: her trip (item 1) and the UTR refusal (item 4); the mr and hi lines are drafts
+  "aiaic.trip.title": "इस बिक्री के लिए परिवहन",
+  "aiaic.trip.stage.requested": "आपने AIAIC से माँगा",
+  "aiaic.trip.stage.confirmed": "कीमत पक्की",
+  "aiaic.trip.stage.assigned": "परिवहनकर्ता की हाँ",
+  "aiaic.trip.stage.picked_up": "माल उठा लिया गया",
+  "aiaic.trip.stage.in_transit": "रास्ते में",
+  "aiaic.trip.stage.delivered": "पहुँच गया",
+  "aiaic.trip.stage.problem": "समस्या बताई गई है",
+  "aiaic.trip.stage.called_off": "रद्द",
+  "aiaic.trip.stage.other": "AIAIC ने यह यात्रा बदली",
+  "aiaic.trip.do.team_price":
+    "AIAIC की टीम आगे कीमत पक्की करती है; उसके बाद ही आप भुगतान करते हैं।",
+  "aiaic.trip.do.team_transporter": "AIAIC की टीम आगे एक परिवहनकर्ता से पूछती है।",
+  "aiaic.trip.do.transporter_yes": "परिवहनकर्ता आगे हाँ या ना कहता है।",
+  "aiaic.trip.do.pay": "अब यात्रा का भुगतान करें।",
+  "aiaic.trip.do.hand_over": "भुगतान हो गया। तय दिन अपना माल परिवहनकर्ता को सौंपें।",
+  "aiaic.trip.do.team_after_yes": "परिवहनकर्ता ने हाँ कहा; बाकी इंतज़ाम AIAIC की टीम करती है।",
+  "aiaic.trip.do.on_the_way": "आपका माल रास्ते में है।",
+  "aiaic.trip.do.delivered": "आपका माल खरीदार तक पहुँच गया।",
+  "aiaic.trip.do.problem": "AIAIC की टीम आपके साथ समस्या देखती है।",
+  "aiaic.trip.do.called_off": "यह यात्रा रद्द हो गई।",
+  "aiaic.trip.do.called_off_paid":
+    "आपके भुगतान के बाद यह यात्रा रद्द हुई: आपने जो भरा वह AIAIC को आपको लौटाना है, और उसकी टीम Cashfree के डैशबोर्ड में धनवापसी करती है।",
+  "aiaic.trip.do.other": "AIAIC ने यह यात्रा बदली: आगे क्या है, उसकी टीम बताती है।",
+  "aiaic.trip.route": "{from} से {to}, {day} के लिए",
+  "aiaic.trip.price": "AIAIC की पक्की कीमत: {price}",
+  "aiaic.trip.estimate": "AIAIC का अनुमान: {low} से {high}। यह तय कीमत नहीं है।",
+  "aiaic.trip.no_estimate.not_placed":
+    "यात्रा का एक छोर कहाँ है, यह AIAIC के पास नहीं: अनुमान नहीं दिया।",
+  "aiaic.trip.no_estimate.same_place": "यात्रा के दोनों छोर एक ही जगह हैं: अनुमान नहीं।",
+  "aiaic.trip.no_estimate.other": "इस यात्रा का अनुमान AIAIC नहीं देता।",
+  "aiaic.trip.covers.loading.in": "लदाई शामिल",
+  "aiaic.trip.covers.loading.out": "लदाई शामिल नहीं",
+  "aiaic.trip.covers.tolls.in": "टोल शामिल",
+  "aiaic.trip.covers.tolls.out": "टोल शामिल नहीं",
+  "aiaic.trip.covers.other": "इसमें क्या शामिल है: AIAIC की टीम से पूछें",
+  "aiaic.trip.covers.from": "{point} से",
+  "aiaic.trip.point.her_farm": "आपका खेत",
+  "aiaic.trip.point.her_village": "आपका गाँव",
+  "aiaic.trip.point.collection_point": "संग्रह केंद्र",
+  "aiaic.trip.point.mandi": "मंडी",
+  "aiaic.trip.point.other": "तय की गई दूसरी जगह",
+  "aiaic.trip.transporter": "परिवहनकर्ता:",
+  "aiaic.trip.arranged": "तय: {day}, {point} पर",
+  "aiaic.trip.arranged_practice": "कागज़ पर तय (अभ्यास): {day}, {point} पर",
+  "aiaic.trip.money.holds": "इस बिक्री पर AIAIC आपके लिए {rs} रखता है।",
+  "aiaic.trip.money.left": "इस यात्रा की कीमत के बाद {rs} बचेंगे।",
+  "aiaic.trip.note.trip_price_confirmed_before_pay":
+    "आपके भुगतान से पहले AIAIC कीमत पक्की करता है।",
+  "aiaic.trip.note.trip_is_a_vehicle_of_its_own":
+    "यह कीमत आपके अपने वाहन की है: AIAIC की तय की गई हर यात्रा एक वाहन है।",
+  "aiaic.trip.note.aiaic_does_not_insure_produce":
+    "AIAIC माल का बीमा नहीं करता; रास्ते में कुछ गड़बड़ हो तो AIAIC की टीम आपके साथ उसे देखती है।",
+  "aiaic.trip.note.transporter_takes_no_money_from_you":
+    "परिवहनकर्ता को आपसे पैसे नहीं माँगने चाहिए। माँगे तो AIAIC को बताएँ।",
+  "aiaic.trip.note.trip_price_above_share_of_sale":
+    "इस यात्रा की कीमत इस बिक्री से आपको मिलने वाली रकम के {pct}% से ज़्यादा है।",
+  "aiaic.trip.note.other":
+    "AIAIC ने इस यात्रा पर एक टिप्पणी जोड़ी है जिसके लिए इस ऐप के पास शब्द नहीं हैं।",
+  "aiaic.trip.payment.no_link": "इस यात्रा के लिए कुछ भी नहीं भरा गया।",
+  "aiaic.trip.payment.link_being_made": "आपका लिंक बन रहा है।",
+  "aiaic.trip.payment.link_created": "आपका लिंक बन गया: भुगतान नहीं हुआ।",
+  "aiaic.trip.payment.partially_paid": "आंशिक भुगतान।",
+  "aiaic.trip.payment.paid": "भुगतान हो गया।",
+  "aiaic.trip.payment.link_expired": "आपके लिंक की अवधि खत्म हुई।",
+  "aiaic.trip.payment.link_cancelled": "आपका लिंक रद्द हुआ।",
+  "aiaic.trip.payment.link_refused": "Cashfree ने आपका लिंक नहीं बनाया।",
+  "aiaic.trip.payment.link_not_known": "आपका लिंक बना या नहीं, AIAIC की टीम जाँचती है।",
+  "aiaic.trip.payment.other": "इस यात्रा का भुगतान AIAIC की टीम देखती है।",
+  "aiaic.trip.why_not.price_not_confirmed": "आपके भुगतान से पहले AIAIC कीमत पक्की करता है।",
+  "aiaic.trip.why_not.trip_not_assigned": "परिवहनकर्ता के हाँ कहने पर आप भुगतान करते हैं।",
+  "aiaic.trip.why_not.transport_real_not_approved":
+    "असली यात्राएँ मालिक की मंज़ूरी का इंतज़ार करती हैं; अभ्यास वाली यात्राएँ अभी चलती हैं।",
+  "aiaic.trip.why_not.live_keys_no_rehearsal":
+    "इस सर्वर पर अभ्यास वाली यात्राओं का भुगतान नहीं होता।",
+  "aiaic.trip.why_not.fee_rule_not_set":
+    "इस सर्वर पर भुगतान शुल्क का नियम नहीं है: AIAIC की टीम उसे तय करती है।",
+  "aiaic.trip.why_not.payment_not_configured":
+    "यह सर्वर भुगतान नहीं लेता: AIAIC की टीम Cashfree जोड़ती है।",
+  "aiaic.trip.why_not.live_payments_not_approved":
+    "इस सर्वर पर असली भुगतान मालिक की मंज़ूरी का इंतज़ार करते हैं।",
+  "aiaic.trip.why_not.test_keys_rehearsal_orders_only":
+    "यह सर्वर केवल अभ्यास वाली यात्राओं के लिए परीक्षण भुगतान लेता है।",
+  "aiaic.trip.why_not.trip_link_being_made": "आपका लिंक बन रहा है: एक मिनट में फिर देखें।",
+  "aiaic.trip.why_not.other": "AIAIC कहता है कि इस यात्रा का भुगतान अभी नहीं हो सकता।",
+  "aiaic.trip.pay.title": "यात्रा का भुगतान करें",
+  "aiaic.trip.pay.press": "यात्रा के लिए {amount} भरें",
+  "aiaic.trip.pay.link": "Cashfree पर {amount} भरें",
+  "aiaic.trip.pay.until": "लिंक {day} तक खुला है।",
+  "aiaic.trip.pay.amount": "रकम",
+  "aiaic.trip.pay.phone": "आपका 10 अंकों का मोबाइल नंबर",
+  "aiaic.trip.pay.phone_title": "आपका मोबाइल नंबर",
+  "aiaic.trip.pay.phone_missing": "अपना 10 अंकों का मोबाइल नंबर लिखें।",
+  "aiaic.trip.pay.ended": "लिंक बनते समय यात्रा खत्म हो गई: भरने को कुछ नहीं है।",
+  "aiaic.trip.pay.refused_link":
+    "Cashfree ने लिंक नहीं बनाया: फिर से कोशिश करने के लिए यह पेज दोबारा खोलें।",
+  "aiaic.trip.pay.no_answer":
+    "Cashfree ने जवाब नहीं दिया: लिंक बना या नहीं, AIAIC की टीम जाँचती है।",
+  "aiaic.trip.check_title": "जाँचें, फिर एक बार दबाएँ",
+  "aiaic.trip.handed.open": "मैंने माल सौंप दिया",
+  "aiaic.trip.handed.ask": "क्या इस परिवहनकर्ता ने आपका माल लिया?",
+  "aiaic.trip.handed.action": "हाँ, मैंने माल सौंप दिया",
+  "aiaic.trip.handed.next": "AIAIC आपकी बात दर्ज करता है: इससे माल उठाने की पुष्टि होती है।",
+  "aiaic.trip.handed.again": "आप यह पहले ही कह चुके हैं: AIAIC आपकी पहली बात रखता है।",
+  "aiaic.trip.off.open": "रद्द करें",
+  "aiaic.trip.off.title": "यह यात्रा रद्द करें",
+  "aiaic.trip.off.reason": "आप इसे क्यों रद्द कर रहे हैं?",
+  "aiaic.trip.off.r.not_needed_now": "अभी ज़रूरत नहीं",
+  "aiaic.trip.off.r.found_my_own": "मुझे अपना परिवहन मिल गया",
+  "aiaic.trip.off.r.price_too_high": "कीमत बहुत ज़्यादा है",
+  "aiaic.trip.off.r.other": "कोई और कारण",
+  "aiaic.trip.off.keep": "यात्रा रखें",
+  "aiaic.trip.off.action": "यह यात्रा रद्द करें",
+  "aiaic.trip.off.after_yes":
+    "परिवहनकर्ता ने हाँ कह दी है: रद्द करने का निर्णय AIAIC की टीम लेती है और आपको बताती है।",
+  "aiaic.trip.off.done": "यात्रा रद्द हो गई।",
+  "aiaic.trip.off.asked":
+    "आपका रद्द करने का अनुरोध AIAIC की टीम के पास है और वह निर्णय लेती है; आपको बताया जाता है।",
+  "aiaic.trip.ask.open": "AIAIC से परिवहन माँगें",
+  "aiaic.trip.ask.title": "AIAIC से परिवहन माँगें",
+  "aiaic.trip.ask.day": "आपको यात्रा किस दिन चाहिए?",
+  "aiaic.trip.ask.day.tomorrow": "कल",
+  "aiaic.trip.ask.day.in_three": "तीन दिन बाद",
+  "aiaic.trip.ask.day.in_a_week": "एक हफ़्ते बाद",
+  "aiaic.trip.ask.day.other": "कोई और दिन",
+  "aiaic.trip.ask.day_list": "दिन चुनें",
+  "aiaic.trip.ask.day_range": "{from} से {to} के बीच कोई दिन चुनें।",
+  "aiaic.trip.ask.close": "बंद करें",
+  "aiaic.trip.ask.order": "आपकी बिक्री के लिए",
+  "aiaic.trip.ask.said":
+    "AIAIC का अनुमान तय कीमत नहीं है: आपके भुगतान से पहले AIAIC कीमत पक्की करता है।",
+  "aiaic.trip.ask.action": "यह यात्रा AIAIC से माँगें",
+  "aiaic.trip.ask.next":
+    "AIAIC की टीम आगे कीमत पक्की करती है; किसी परिवहनकर्ता के हाँ कहने पर आप भुगतान करते हैं।",
+  "aiaic.trip.ask.already": "आपने यह यात्रा AIAIC से पहले ही माँगी है।",
+  "aiaic.trip.ask.other_side":
+    "खरीदार ने इस ऑर्डर की यात्रा AIAIC से माँगी है: {stage}, {day} के लिए।",
+  "aiaic.trip.refused.the_buyer_collects":
+    "आपके ऑर्डर के अनुसार खरीदार माल ले जाता है: परिवहन के लिए आप कुछ नहीं भरते। खरीदार न आए तो AIAIC को बताएँ।",
+  "aiaic.trip.refused.order_called_off": "यह बिक्री रद्द हुई: इसकी कोई यात्रा नहीं।",
+  "aiaic.trip.refused.order_delivered": "यह बिक्री पहुँच चुकी है: इसकी कोई यात्रा नहीं।",
+  "aiaic.trip.refused.order_past_pickup":
+    "इस बिक्री पर आपका माल निकल चुका है: यात्रा माल उठने से पहले माँगी जाती है।",
+  "aiaic.trip.refused.collection_point_not_held":
+    "इस बिक्री में संग्रह केंद्र है, पर उसकी जगह AIAIC के पास नहीं: सौंपने का इंतज़ाम AIAIC की टीम करती है।",
+  "aiaic.trip.refused.order_has_a_transporter":
+    "AIAIC की टीम ने इस बिक्री को पहले ही परिवहनकर्ता दिया है: उसकी यात्रा के बारे में AIAIC की टीम से पूछें।",
+  "aiaic.trip.refused.transport_real_not_approved":
+    "असली यात्राएँ मालिक की मंज़ूरी का इंतज़ार करती हैं; अभ्यास वाली यात्राएँ अभी चलती हैं।",
+  "aiaic.trip.refused.transport_paused":
+    "AIAIC की टीम ने यहाँ नए परिवहन अनुरोध रोके हैं: AIAIC की टीम से पूछें।",
+  "aiaic.trip.refused.wanted_on_invalid":
+    "आज से उन दिनों में से कोई दिन चुनें जिनकी AIAIC अनुमति देता है।",
+  "aiaic.trip.refused.price_not_confirmed": "आपके भुगतान से पहले AIAIC कीमत पक्की करता है।",
+  "aiaic.trip.refused.trip_not_assigned": "परिवहनकर्ता के हाँ कहने पर आप भुगतान करते हैं।",
+  "aiaic.trip.refused.trip_called_off": "यह यात्रा रद्द हो चुकी थी।",
+  "aiaic.trip.refused.already_paid":
+    "इस यात्रा का भुगतान पहले ही हो चुका है: दूसरा लिंक नहीं बनता।",
+  "aiaic.trip.refused.fee_rule_not_set":
+    "इस सर्वर पर भुगतान शुल्क का नियम नहीं है: AIAIC की टीम उसे तय करती है।",
+  "aiaic.trip.refused.payment_not_configured":
+    "यह सर्वर भुगतान नहीं लेता: AIAIC की टीम Cashfree जोड़ती है।",
+  "aiaic.trip.refused.live_payments_not_approved":
+    "इस सर्वर पर असली भुगतान मालिक की मंज़ूरी का इंतज़ार करते हैं।",
+  "aiaic.trip.refused.test_keys_rehearsal_orders_only":
+    "यह सर्वर केवल अभ्यास वाली यात्राओं के लिए परीक्षण भुगतान लेता है।",
+  "aiaic.trip.refused.live_keys_no_rehearsal":
+    "इस सर्वर पर अभ्यास वाली यात्राओं का भुगतान नहीं होता।",
+  "aiaic.trip.refused.unknown_notice_version":
+    "आपके फ़ोन के बारे में AIAIC का वाक्य बदल गया है: उसे फिर पढ़ें, फिर भुगतान का बटन दबाएँ।",
+  "aiaic.trip.refused.payer_phone_invalid":
+    "Cashfree के पेज पर दिखने वाला 10 अंकों का मोबाइल नंबर लिखें।",
+  "aiaic.trip.refused.phone_not_needed_for_practice":
+    "अभ्यास वाली यात्रा के लिए फ़ोन नंबर नहीं चाहिए।",
+  "aiaic.trip.refused.trip_link_being_made": "आपका लिंक बन रहा है: एक मिनट में फिर देखें।",
+  "aiaic.trip.refused.trip_not_found":
+    "AIAIC को यहाँ आपकी यात्रा नहीं मिलती: अपनी बिक्री फिर से खोलें।",
+  "aiaic.trip.refused.the_buyer_confirms":
+    "आपकी बिक्री की यात्रा में माल पहुँचने की बात खरीदार कहता है: समस्या हो तो AIAIC की टीम को बताएँ।",
+  "aiaic.trip.refused.trip_picked_up":
+    "आपका माल उठा लिया गया है: कोई भी समस्या AIAIC की टीम को बताएँ।",
+  "aiaic.notice.trip.confirmed": "AIAIC ने आपकी यात्रा की कीमत पक्की की।",
+  "aiaic.notice.trip.assigned": "परिवहनकर्ता ने आपकी यात्रा पर हाँ कहा।",
+  "aiaic.notice.trip.called_off": "आपकी यात्रा रद्द हुई।",
+  "aiaic.notice.trip.picked_up": "आपका माल उठा लिया गया।",
+  "aiaic.notice.trip.in_transit": "आपका माल रास्ते में है।",
+  "aiaic.notice.trip.delivered": "आपकी यात्रा पहुँच गई।",
+  "aiaic.notice.trip.problem": "आपकी यात्रा में समस्या बताई गई है।",
+  "aiaic.notice.trip.paid": "आपकी यात्रा का भुगतान हो गया।",
+  "aiaic.notice.trip.other": "आपकी यात्रा बदली: देखने के लिए अपनी बिक्री खोलें।",
+  "aiaic.refused.utr_already_recorded":
+    "यह बैंक संदर्भ नंबर किसी दूसरे भुगतान के लिए पहले ही दर्ज है: AIAIC की टीम इसे जाँचती है।",
 };

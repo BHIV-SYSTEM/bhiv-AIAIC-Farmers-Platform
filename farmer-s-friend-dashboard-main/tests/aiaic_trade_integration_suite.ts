@@ -239,6 +239,8 @@ test("A1 only what the screens show leaves the server (no contact path, no ids o
     "collect_then_pay",
     // the notice she is shown before she gives her UPI ID or bank account (the audit's PRIVACY-03)
     "x_notice",
+    // 29 Nov 2026 (lane A2b): her trips, each by her own view field by field (`herTripsOf`; the her-trip suite's T1)
+    "trips",
   ]);
   for (const name of MINE_FIXTURES) {
     const raw = answer<Record<string, unknown>>(name);
@@ -5736,6 +5738,8 @@ test("A61 RC2-1 every page that takes the shared scan shows its crisis card on t
   // every page that takes the hook today was read
   for (const page of [
     "src/components/farm/aiaic/FromAiaicCard.tsx",
+    // 29 Nov 2026 (lane A2b): her trip's steps (a real trip's phone box, every press)
+    "src/components/farm/aiaic/TripSteps.tsx",
     "src/lib/aiaic-heard.ts",
     "src/routes/help.index.tsx",
     "src/routes/register.tsx",

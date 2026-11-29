@@ -7,6 +7,7 @@
  * and GET /transport/nearby-mandis. Only the fields this app reads are typed here; nothing in this file calls the
  * network, so the browser and the server share it, and the tests read it with recorded answers.
  */
+import type { HerTrip } from "./aiaic-her-trip";
 
 // ------------------------------------------------------------------------------------------------ the answers
 
@@ -259,6 +260,8 @@ export type AiaicMine = {
   party: { party_id: string; synthetic: boolean; district: string; state: string } | null;
   listings: AiaicListing[];
   orders: AiaicOrder[];
+  /** Her trips, each by her own view (`aiaic-her-trip.ts`; 29 Nov 2026, lane A2b): none when AIAIC sends none. */
+  trips?: HerTrip[] | undefined;
 };
 
 /** What the server adds to her answer: the names of crops and districts in her language, from AIAIC's own lists. */
