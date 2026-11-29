@@ -156,9 +156,9 @@ const en: Dict = {
   "plant.take": "Take or choose a photo",
   "plant.working": "Looking at your photo…",
   "plant.photo.alt": "The plant photo you sent",
-  "plant.notconnected.title": "Photo check not connected yet",
+  "plant.notconnected.title": "Photo check not set up on this server",
   "plant.notconnected.body":
-    "The plant photo service is not linked to this demonstration yet, so no photo can be checked. Everything else on this screen still works.",
+    "The plant photo service is not set up on this server, so no photo can be checked. Everything else on this screen still works.",
   "plant.failed.body":
     "The plant photo service did not answer. Nothing is being guessed about your plant. Please try again later.",
   "plant.disclaimer":
@@ -575,9 +575,9 @@ const hi: Dict = {
   "plant.take": "फोटो लें या चुनें",
   "plant.working": "आपकी फोटो देखी जा रही है…",
   "plant.photo.alt": "आपने भेजी पौधे की फोटो",
-  "plant.notconnected.title": "फोटो जाँच अभी जुड़ी नहीं है",
+  "plant.notconnected.title": "इस सर्वर पर फोटो जाँच नहीं जोड़ी गई है",
   "plant.notconnected.body":
-    "पौधे की फोटो देखने वाली सेवा अभी इस डेमो से नहीं जुड़ी है, इसलिए फोटो नहीं जाँची जा सकती। बाकी सब काम कर रहा है।",
+    "पौधे की फोटो देखने वाली सेवा इस सर्वर पर नहीं जोड़ी गई है, इसलिए फोटो नहीं जाँची जा सकती। बाकी सब काम कर रहा है।",
   "plant.failed.body":
     "फोटो सेवा ने जवाब नहीं दिया। आपके पौधे के बारे में कोई अंदाज़ा नहीं लगाया जा रहा। कुछ देर बाद कोशिश करें।",
   "plant.disclaimer":
@@ -983,9 +983,9 @@ const mr: Dict = {
   "plant.take": "फोटो काढा किंवा निवडा",
   "plant.working": "तुमचा फोटो पाहत आहोत…",
   "plant.photo.alt": "तुम्ही पाठवलेला झाडाचा फोटो",
-  "plant.notconnected.title": "फोटो तपासणी अजून जोडलेली नाही",
+  "plant.notconnected.title": "या सर्व्हरवर फोटो तपासणी जोडलेली नाही",
   "plant.notconnected.body":
-    "झाडाचा फोटो पाहणारी सेवा अजून या प्रात्यक्षिकाला जोडलेली नाही, म्हणून फोटो तपासता येत नाही. बाकी सर्व चालू आहे.",
+    "झाडाचा फोटो पाहणारी सेवा या सर्व्हरवर जोडलेली नाही, म्हणून फोटो तपासता येत नाही. बाकी सर्व चालू आहे.",
   "plant.failed.body":
     "फोटो सेवेने उत्तर दिले नाही. तुमच्या झाडाबद्दल काहीही अंदाज बांधला जात नाही. नंतर पुन्हा प्रयत्न करा.",
   "plant.disclaimer":

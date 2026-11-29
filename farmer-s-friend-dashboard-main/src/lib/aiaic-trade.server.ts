@@ -745,7 +745,7 @@ export async function buyersLooking(lang: string): Promise<AiaicResult<BuyersLoo
   });
   const state = typeof src["state"] === "string" ? src["state"] : null;
   const district = typeof src["district"] === "string" ? src["district"] : null;
-  // group sales being gathered near her (AIAIC section 27; an AIAIC not yet updated sends none)
+  // group sales being gathered near her (AIAIC section 27; when absent, none, as before)
   const pools = (Array.isArray(src["pools"]) ? src["pools"] : [])
     .map((p) => poolOf(p))
     .filter((p): p is Record<string, unknown> => p !== null) as unknown as AiaicPool[];
@@ -888,7 +888,7 @@ let pricingKept: { at: number; answer: AiaicResult<AiaicPricing> } | null = null
 /**
  * GET /payments/pricing (AIAIC's contract, section 17c; public, no sign-in, and it sends no key, person or order):
  * AIAIC's commission as its server holds it now, for the pricing page's sentence. Only those facts leave this server.
- * An answer is kept 5 minutes; a refusal (an AIAIC not yet updated answers 404) or an unreadable answer is SAID, and
+ * An answer is kept 5 minutes; a refusal (a 404 where the route is absent) or an unreadable answer is SAID, and
  * asked again next time.
  */
 export async function aiaicPricing(): Promise<AiaicResult<AiaicPricing>> {
@@ -1009,7 +1009,7 @@ const NEARBY_KEYS = [
 
 /**
  * GET /transport/nearby-mandis, kept to what the transport card shows: each mandi's key, place and distance, and its
- * names in Marathi and Hindi when AIAIC sends them (contract section 20; a server not yet updated sends none and the
+ * names in Marathi and Hindi when AIAIC sends them (contract section 20; when absent, the
  * card says the label, as before), and every credit.
  */
 export function nearbyForBrowser(raw: unknown): NearbyMandis {

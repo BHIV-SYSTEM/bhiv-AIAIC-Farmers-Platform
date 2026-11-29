@@ -99,8 +99,8 @@ const NOT_READ =
 
 /**
  * The pricing page's `{{commission_sentence}}`: one whole sentence (or two), ending with a full stop, true of AIAIC's
- * setting as its server says it now. While it is being read, or when it cannot be read (an AIAIC server not yet
- * updated has no `GET /payments/pricing`), the sentence says so and says when a commission is fixed and shown; it
+ * setting as its server says it now. While it is being read, or when it cannot be read (an AIAIC server without
+ * `GET /payments/pricing`), the sentence says so and says when a commission is fixed and shown; it
  * never guesses a rate.
  */
 export function commissionSentence(read: PricingRead): string {

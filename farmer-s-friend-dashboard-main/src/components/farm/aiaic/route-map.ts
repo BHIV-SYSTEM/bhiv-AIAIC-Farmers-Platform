@@ -143,7 +143,7 @@ export const NEARBY_DOTS = 12;
  * never drawn as a road).
  *
  * Every place is labelled in her language `lang` from the names AIAIC sends beside it (`names[lang]`, contract section
- * 20); a server not yet updated sends none, and the label is then as before: her district by the name the page has for
+ * 20); when they are absent, the label is as before: her district by the name the page has for
  * it (`fromName`, AIAIC's district list in her language) else AIAIC's district, a mandi by AIAIC's label. Places are
  * told apart by their identity (`mandiIdentity`: the state, the district and the name AIAIC sends), never by a label:
  * one name AIAIC lists twice is two towns, and the one not chosen is drawn as a dot of its own (the audit of 6 Nov 2026,

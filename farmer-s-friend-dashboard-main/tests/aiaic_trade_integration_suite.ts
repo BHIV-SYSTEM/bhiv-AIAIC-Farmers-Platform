@@ -780,7 +780,7 @@ test("A14 AIAIC's refusals become codes with their facts; a plain detail never b
   assert.equal(client.refusalOf(503, { detail: "database unavailable" }).code, "aiaic_unavailable");
 });
 
-// ---------------------------- A, push 2 audit fix round (24 Oct 2026): ANN-1 to ANN-6 and ENG-01's rule for her screen
+// ---------------------------- A, the audit fix round of 24 Oct 2026: ANN-1 to ANN-6 and ENG-01's rule for her screen
 
 const LANGS = ["en", "mr", "hi"] as const;
 /** This app's `t()` (i18n.tsx) in one language: her words, else English, else the key; only the given blanks filled. */
@@ -1128,10 +1128,10 @@ test("A21 ANN-5 the demo store says where its sales are kept; the doc names its 
   assert.ok(doc.includes(FALLBACK_BASE_URL), "the default address it calls is named");
 });
 
-// ------------------ A, push 2n (24 Oct 2026): places said in her language from AIAIC's names (contract section 20)
+// ------------------ A, 24 Oct 2026: places said in her language from AIAIC's names (contract section 20)
 
 /**
- * AIAIC's push-2n recordings (real answers of its routes as they answer once push 2n is deployed, copied from AIAIC's
+ * AIAIC's recordings of 24 Oct 2026 (real answers of its routes as they answer with section 20, copied from AIAIC's
  * repo unchanged): the mandis near Nashik and a trip from Nashik to Lasalgaon with each place's `names`, and two Get my
  * advice answers whose market card compares mandis with `mandi_shown`, in Marathi (onion, Nashik) and Hindi (soybean,
  * Indore). The answers of the server deployed before it (`transport_nearby_nashik`, `transport_estimate_estimate`)
@@ -1196,7 +1196,7 @@ test("A22 a mandi near her is said in her language from AIAIC's names; its key s
     );
   }
 
-  // a server not yet updated: no names leave this server, and every mandi is said by its label, as before
+  // when AIAIC sends no names (as before): none leave this server, and every mandi is said by its label
   const before = client.nearbyForBrowser(answer("transport_nearby_nashik"));
   assert.ok(
     before.mandis.length > 0,
@@ -1281,7 +1281,7 @@ test("A23 the map names her district and every mandi in her language; places are
   );
   assert.equal(nameBelow(drawn[0]!, drawn.slice(0, 1)), false, "one name alone: above its dot");
 
-  // a server not yet updated: her district by the page's own name, else AIAIC's; a mandi by its label, as before
+  // when AIAIC sends no names (as before): her district by the page's own name, else AIAIC's; a mandi by its label
   const old = est("transport_estimate_estimate");
   const oldNear = client.nearbyForBrowser(answer("transport_nearby_nashik")).mandis;
   for (const lang of LANGS) {
@@ -1773,7 +1773,7 @@ test("A24 the mandis an advice compared: AIAIC's rows[].mandi_shown, the key kep
       const chosen = compare.rows.find((r) => r.role === "chosen");
       assert.ok(chosen, `${lang}: no chosen mandi`);
       assert.ok(compare.headline?.includes(rowShown(chosen)), `${lang}: ${compare.headline}`);
-      // a server not yet updated sends no mandi_shown: each mandi is said by its label, as before
+      // when AIAIC sends no mandi_shown (as before): each mandi is said by its label
       const before = priceCompareOf({
         ...pc,
         rows: pc.rows.map(({ mandi_shown: _shown, ...rest }) => rest),
@@ -2588,7 +2588,7 @@ test("B13 ANN-1 her 'I got the money' goes with no amount, and AIAIC's answer to
   }
 });
 
-test("B14 push 2n: the nearby mandis' names pass through this server; nothing else new leaves it", async () => {
+test("B14 (24 Oct 2026) the nearby mandis' names pass through this server; nothing else new leaves it", async () => {
   const s = await standIn();
   try {
     settings(s.url, null, null);
@@ -2605,7 +2605,7 @@ test("B14 push 2n: the nearby mandis' names pass through this server; nothing el
       assert.ok(!text.includes(word), `${word} left the server`);
     s.nearby = "transport_nearby_nashik";
     const before = await client.nearbyMandis({ district: "nashik", state: "mh", limit: 15 });
-    assert.ok(before.ok, "a server not yet updated is read as before");
+    assert.ok(before.ok, "an answer without names is read as before");
     assert.ok(
       before.data.mandis.every((m) => !("names" in m)),
       "it sends no names: none are made up",
@@ -4625,7 +4625,10 @@ test("A49 her details' refusals on AIAIC's Cashfree branch are worded in en, mr 
   // hint there, and a name that breaks it is refused by the box's own check, after the crisis reader: A59, A62, A65)
   const card = sourceOf("FromAiaicCard.tsx");
   const steps = fs.readFileSync(path.join(APP, "src", "lib", "aiaic-dest-steps.ts"), "utf-8");
-  assert.ok(steps.includes('hint: t("aiaic.dest.name_rule"),'), "the rule is said beside the name box");
+  assert.ok(
+    steps.includes('hint: t("aiaic.dest.name_rule"),'),
+    "the rule is said beside the name box",
+  );
   assert.ok(
     !card.includes("destinationNameOk(") && !steps.includes("destinationNameOk("),
     "the rule never locks a press: a name that breaks it is refused after the distress scan (AN-1: A52)",
@@ -6842,6 +6845,72 @@ test("A65 her details on the kit are refused box by box by the press's own rule:
       `${box} "${typed.slice(0, 24)}": the same code as the press's own rule`,
     );
   }
+});
+
+test("A66 her words (29 Nov 2026, lane A2b, item 3): no note says an AIAIC or a server is not updated yet (ANN-W2); the plant banner says it is not set up on this server, in en, mr and hi, with no word for 'yet' (ANN-W3); each dated report says it is one (ANN-H1); 'push 2', a name the push being built now shares, is never named in her code (ANN-H2)", () => {
+  const files: string[] = [];
+  const walk = (dir: string): void => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true }))
+      if (e.isDirectory()) walk(path.join(dir, e.name));
+      else if (/\.(ts|tsx)$/.test(e.name)) files.push(path.join(dir, e.name));
+  };
+  walk(path.join(APP, "src"));
+  const srcFiles = [...files];
+  for (const f of fs.readdirSync(path.join(APP, "tests")))
+    if (f.endsWith(".ts")) files.push(path.join(APP, "tests", f));
+  const rel = (f: string) => path.relative(APP, f).replaceAll("\\", "/");
+  // ANN-W2 (the words built from parts, so this test never names itself)
+  const notUpdated = new RegExp(["not", "yet", "updated"].join(" "), "i");
+  assert.deepEqual(
+    files.filter((f) => notUpdated.test(fs.readFileSync(f, "utf-8"))).map(rel),
+    [],
+    "no note says an AIAIC or a server is not updated yet: when absent, as before",
+  );
+  // ANN-W3
+  assert.equal(DICTS.en["plant.notconnected.title"], "Photo check not set up on this server");
+  for (const lang of LANGS) {
+    const said = `${DICTS[lang]["plant.notconnected.title"]} ${DICTS[lang]["plant.notconnected.body"]}`;
+    assert.ok(
+      !/\byet\b|अजून|अभी|demonstration|प्रात्यक्षिक|डेमो/.test(said),
+      `${lang}: the banner: no 'yet'`,
+    );
+  }
+  // ANN-H1
+  const root = path.join(APP, "..");
+  for (const doc of [
+    "docs/FRONTEND_BACKEND_INTEGRATION_AUDIT.md",
+    "docs/FARM_TO_RETAIL_IMPLEMENTATION_REPORT.md",
+    "docs/ANNAPOORNA_AIAIC_INTEGRATION_REPORT.md",
+    "docs/CAPABILITY_TRUTH_MATRIX.md",
+    "docs/INTEGRATION_MATRIX.md",
+    "tests/TEST_REPORT.md",
+    "HANDOVER.md",
+    "farmer-s-friend-dashboard-main/docs/FRONTEND_BACKEND_INTEGRATION_AUDIT.md",
+    "farmer-s-friend-dashboard-main/docs/FARM_TO_RETAIL_IMPLEMENTATION_REPORT.md",
+    "farmer-s-friend-dashboard-main/docs/ANNAPOORNA_AIAIC_INTEGRATION_REPORT.md",
+    "farmer-s-friend-dashboard-main/docs/CAPABILITY_TRUTH_MATRIX.md",
+    "farmer-s-friend-dashboard-main/docs/INTEGRATION_MATRIX.md",
+    "farmer-s-friend-dashboard-main/tests/TEST_REPORT.md",
+    "farmer-s-friend-dashboard-main/docs/HANDOVER.md",
+    "farmer-s-friend-dashboard-main/docs/DEMO-SCRIPT.md",
+  ]) {
+    const head = fs
+      .readFileSync(path.join(root, doc), "utf-8")
+      .split(/\r?\n/)
+      .slice(0, 8)
+      .join("\n");
+    assert.ok(
+      head.includes("**A dated record (note of 29 Nov 2026).**"),
+      `${doc}: says it is a dated record`,
+    );
+  }
+  // ANN-H2
+  const pushNamed = new RegExp(["push", "[ -]2(?:n|\\b)"].join(""), "i");
+  assert.deepEqual(
+    srcFiles.filter((f) => pushNamed.test(fs.readFileSync(f, "utf-8"))).map(rel),
+    [],
+    "no push 2 named in her code: by its date",
+  );
 });
 
 test("B20 her details through this server: a name Cashfree refuses is said by AIAIC's code; her removal names its provider", async () => {

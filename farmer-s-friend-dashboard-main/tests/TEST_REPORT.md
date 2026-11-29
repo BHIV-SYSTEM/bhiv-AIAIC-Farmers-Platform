@@ -1,5 +1,10 @@
 # BHIV AIAIC Farm-to-Retail: Final Verification & Test Evidence Report
 
+> **A dated record (note of 29 Nov 2026).** This document records Annapoorna as it stood on its own date, October
+> 2026 (the prototype and its first AIAIC integration): its statuses are of that date, not today's. Today her sale,
+> the buyer's payment, her payout and her transport steps run through AIAIC (real trips stay off until the owner's
+> approval). Today's account is `ANNAPOORNA_INTEGRATION.md`. The text below is kept as it was written.
+
 **Document Version**: 3.1.0 (Post-Lint Cleanup & Repository Reconciliation)  
 **Execution Timestamp**: October 21, 2026  
 **Auditor**: UI/UX & Frontend Integration Support  

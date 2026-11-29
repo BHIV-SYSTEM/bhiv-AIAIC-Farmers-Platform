@@ -21,8 +21,8 @@ import { ModeChip, ProblemCard } from "./AiaicBits";
 /**
  * BUYERS LOOKING FOR PRODUCE NEAR HER (AIAIC, 27 Oct 2026): the demand AIAIC's team chose to show farmers, for her
  * district: the crop, how much, the most the buyer says it pays, by when, and the kind of buyer and its district.
- * Never the buyer's name, and never an offer (said under the list). Nothing to show: no card. An AIAIC not yet updated
- * has no such list (it answers 404): no card either; any other problem is said.
+ * Never the buyer's name, and never an offer (said under the list). Nothing to show: no card. Where AIAIC
+ * answers 404 (its list absent from that server), no card either; any other problem is said.
  */
 export function BuyersLookingCard() {
   const { t } = useI18n();

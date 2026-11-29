@@ -23,6 +23,9 @@ interface PaymentStatusStepperProps {
  *
  * Strictly separates order acceptance (legal commitment) from payment disbursement (bank payout),
  * ensuring farmers understand that contract acceptance does not equal instant bank transfer.
+ * (29 Nov 2026, lane A2b: drawn only by the development server's demo store, `vite dev`: a built server never opens
+ * that store, lane AN of 27 Nov 2026, so no farmer on the deployed app sees this card; AIAIC's own screens stand
+ * in its place: her sale's steps and her money, SaleStepper.tsx and FromAiaicCard.tsx.)
  */
 export function PaymentStatusStepper({ order, className = "" }: PaymentStatusStepperProps) {
   const { t } = useI18n();

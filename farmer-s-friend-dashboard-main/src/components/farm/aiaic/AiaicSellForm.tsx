@@ -87,8 +87,10 @@ import { TransportCostCard } from "./TransportCostCard";
  * the address (`?step=`), so the phone's back button goes back one step; and every press that leaves a box has the words
  * typed in it read for distress first (D-105; the boxes keep what is typed, and only a plain number is ever used).
  *
- * WHAT IS NOT BUILT (said in the commit): DESIGN 2k's "the days" step. AIAIC's listing takes `available_from` and
- * `available_to`, but her app never sent them and no recording holds AIAIC's answer to a sale that names them.
+ * THE DAYS ARE NOT ASKED, BY DESIGN (DESIGN 2k's "the days" step; lane A2b, 29 Nov 2026): the owner's direction of
+ * 21 Oct 2026 is fewer inputs for her (a step she may skip is still one more screen), and AIAIC takes a listing without
+ * `available_from` and `available_to` (both optional in its `SellIn`). Should the owner want the step: one choice of
+ * days before the check, sending both, with AIAIC's answer to such a sale recorded first.
  */
 
 type Estate = "mh" | "mp";

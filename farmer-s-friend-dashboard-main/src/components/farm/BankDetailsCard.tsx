@@ -24,9 +24,12 @@ interface BankDetailsCardProps {
  *
  * CRITICAL SAFETY ASSURANCES:
  * 1. ZERO PERSISTENCE: Does NOT write to localStorage, sessionStorage, data/transactions.json, or backend APIs.
- * 2. PROTOTYPE NOTICE: Explicitly warns that the banking gateway is pending backend deployment.
+ * 2. PROTOTYPE NOTICE: Explicitly says this prototype form sends nothing anywhere.
  * 3. SYNTHETIC DEMO FILL: Allows testing with public RBI test IFSC (SBIN0000001) without exposing real credentials.
  * 4. CLIENT MASKING: Masks sensitive account numbers in preview state.
+ * (29 Nov 2026, lane A2b: drawn only by the development server's demo store, `vite dev`: a built server never opens
+ * that store, lane AN of 27 Nov 2026, so no farmer on the deployed app sees this card; AIAIC's own screens stand
+ * in its place: her UPI ID or bank account, given to Cashfree through AIAIC, FromAiaicCard.tsx.)
  */
 export function BankDetailsCard({ isSandboxDemo = false, className = "" }: BankDetailsCardProps) {
   const { t } = useI18n();

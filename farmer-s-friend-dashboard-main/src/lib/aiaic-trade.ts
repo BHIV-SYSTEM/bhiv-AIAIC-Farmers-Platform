@@ -666,7 +666,7 @@ export function moneySaid(t: Words, say: AiaicSay): string | null {
  * Whether her screen asks "Did the buyer pay you?" with her two buttons: only where AIAIC takes her word
  * (`money.can_report`) AND the money is outside AIAIC (`money.route == "direct"`) or her produce was handed over.
  * Before the handover AIAIC can still make the buyer's payment link: a "Not yet" pressed there would switch the sale to a
- * direct payment, and AIAIC would refuse every link after it (push 2 audit, ENG-01).
+ * direct payment, and AIAIC would refuse every link after it (the audit of 24 Oct 2026, ENG-01).
  */
 export function asksHerWord(order: AiaicOrder): boolean {
   const m = order.money;
@@ -697,7 +697,7 @@ export function districtName(names: Record<string, string>, district: string | n
 }
 
 /**
- * A PLACE'S NAMES, as AIAIC sends them beside the place's key (its contract, section 20, push 2n): `{en, mr, hi,
+ * A PLACE'S NAMES, as AIAIC sends them beside the place's key (its contract, section 20, of 24 Oct 2026): `{en, mr, hi,
  * translated: {mr, hi}}` on `from`/`to` of GET /transport/estimate, on `mandis[]` of GET /transport/nearby-mandis, and
  * elsewhere. Marathi and Hindi come from OpenStreetMap's own `name:mr` and `name:hi`; a town with no name held there
  * stays in Latin letters inside her words ("Lasalgaon बाजार समिती", `translated: false`), never a guessed spelling, and
@@ -736,7 +736,7 @@ export function namesOf(raw: unknown): PlaceNames | null {
 
 /**
  * A place as her page says it: AIAIC's name in her language (`names[lang]`), else `fallback`, the name this page showed
- * before AIAIC sent names (a server not yet updated sends none: the label or the district, as before).
+ * before AIAIC sent names (when absent: the label or the district, as before).
  */
 export function placeShown(
   names: PlaceNames | null | undefined,
@@ -1036,7 +1036,7 @@ export type TransportEstimate = {
     lat: number;
     lon: number;
     place_class?: string | null | undefined;
-    /** Her district's names (contract section 20); absent from a server not yet updated. */
+    /** Her district's names (contract section 20); when absent, as before. */
     names?: PlaceNames | null | undefined;
     /** Her taluka, when her trip starts there (28 Oct 2026): its names in each language AIAIC holds */
     taluka?:
@@ -1641,7 +1641,7 @@ export type FromAiaic = {
   /** Her steps as AIAIC says them (a hand-recorded transfer is "sent", never "reached"). */
   steps?: { buyer_paid: boolean; sent: boolean; reached: boolean } | null;
   /** What AIAIC holds for her now (Round 2, R2-2's `from_aiaic.holds`): null until the buyer has paid in full, on a sale
-   * called off, and once her money left AIAIC; absent from an AIAIC not yet updated. */
+   * called off, and once her money left AIAIC; when absent, as before. */
   holds?: Holds | null;
 };
 

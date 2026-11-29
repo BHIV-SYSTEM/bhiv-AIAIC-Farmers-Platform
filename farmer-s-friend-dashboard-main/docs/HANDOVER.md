@@ -1,5 +1,10 @@
 # AIAIC MP Farmer Interface — Frontend Handover
 
+> **A dated record (note of 29 Nov 2026).** This document records Annapoorna as it stood on its own date, October
+> 2026 (the prototype and its first AIAIC integration): its statuses are of that date, not today's. Today her sale,
+> the buyer's payment, her payout and her transport steps run through AIAIC (real trips stay off until the owner's
+> approval). Today's account is `ANNAPOORNA_INTEGRATION.md`. The text below is kept as it was written.
+
 Farmer-facing UI for the AIAIC decision engine and the **BHIV Farm-to-Retail Mission**. Mobile-first, three languages (English, Hindi, Marathi), built so a 50+ non-technical farmer can read one screen and know what to do — and know how sure the system is.
 
 ## Screens & Routes

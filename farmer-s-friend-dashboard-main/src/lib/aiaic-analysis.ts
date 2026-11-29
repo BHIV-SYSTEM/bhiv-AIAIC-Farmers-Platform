@@ -131,9 +131,9 @@ export type PriceCompareRow = {
   /** AIAIC's label for the mandi: the row's key (matched on, never translated). */
   mandi: string;
   /**
-   * `summary.price_compare.rows[].mandi_shown` (AIAIC's contract, section 20, push 2n): the mandi in the answer's
-   * language ("Lasalgaon बाजार समिती", "नागदा मंडी"; in English the same as `mandi`), or null where AIAIC sends none (a
-   * server not yet updated): the row is then said by its label (`rowShown`).
+   * `summary.price_compare.rows[].mandi_shown` (AIAIC's contract, section 20, of 24 Oct 2026): the mandi in the answer's
+   * language ("Lasalgaon बाजार समिती", "नागदा मंडी"; in English the same as `mandi`), or null where AIAIC sends none
+   * (when absent, as before): the row is then said by its label (`rowShown`).
    */
   mandi_shown: string | null;
   price: number;
