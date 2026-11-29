@@ -110,6 +110,7 @@ import {
   providerKey,
   providerName,
   sendingLine,
+  whyNotAcceptSaid,
   type DestinationTyped,
   type PressRun,
   type XDestination,
@@ -6928,6 +6929,85 @@ test("A67 a UTR already recorded for another transfer (AIAIC's utr_already_recor
     assert.ok(!html.includes("utr_already_recorded"), `${lang}: never the code`);
     if (lang !== "en")
       assert.ok(!/[A-Za-z]{2,}/.test(said.replace(/AIAIC|UTR/g, "")), `${lang}: no English word`);
+  }
+});
+
+test("A68 no raw key, ever (29 Nov 2026, lane A2b, item 5; the main session's decision of 26 Nov 2026): a money sentence, a send's state or a reason she cannot accept an offer that this app has no words for is said by nothing or by a plain line, never as a key: her money card, the Payments page's line, her group sale's money step and Today (moneySaid), her money card's send line, and the reason on the order page and in her group sale's steps", () => {
+  // a sentence of AIAIC's earlier payment provider (a deploy in the wrong order would send it), a send's state and a
+  // refusal code this app has no words for; beside each, one it has words for (the control)
+  const earlier = { key: "farmer.money.settled", values: { amount: 100 } } as never;
+  const known = { key: "farmer.money.direct.buyer_says", values: { amount: 100 } } as never;
+  const paid = mineOf("collect_mine_processing").orders[0] as AiaicOrder & {
+    from_aiaic?: FromAiaic | null;
+  };
+  const fa = paid.from_aiaic;
+  assert.ok(fa?.sending, "the recording holds AIAIC's send");
+  const unknownSend = { ...fa, sending: { ...fa.sending, status: "settled" } } as FromAiaic;
+  const knownCode = Object.keys(DICTS.en).find((k) => k.startsWith("aiaic.refused.")) ?? "";
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    // moneySaid: nothing for a key with no words; its readers then say their own words or nothing
+    assert.equal(moneySaid(t, earlier), null, `${lang}: a money sentence with no words: nothing`);
+    assert.ok(moneySaid(t, known), `${lang}: a money sentence with words is said`);
+    const noAsk = {
+      ...paid,
+      money: { ...(paid.money ?? {}), say: earlier, can_report: false },
+    } as AiaicOrder;
+    assert.equal(moneyCard(t, noAsk), null, `${lang}: her money card: no card, never a key`);
+    const asks = {
+      ...paid,
+      money: { ...(paid.money ?? {}), say: earlier, can_report: true, route: "direct" },
+    } as AiaicOrder;
+    assert.equal(
+      moneyCard(t, asks)?.line,
+      t("aiaic.farmer.money.direct.ask"),
+      `${lang}: where her word is asked: the question, never a key`,
+    );
+    // a send's state with no words: her group sale's and the Payments page's line, and her money card's own line
+    assert.equal(
+      sendingLine(t, { ...paid, from_aiaic: unknownSend } as AiaicOrder),
+      null,
+      `${lang}: the send's line: nothing`,
+    );
+    const html = inApp(
+      createElement(FromAiaicCard, {
+        money: unknownSend,
+        dest: null,
+        collectThenPay: true,
+        notice: null,
+      }),
+      lang,
+    );
+    assert.ok(!/aiaic\.[a-z_]+\.[a-z_.]+/.test(html), `${lang}: her money card prints no key`);
+    const shown = inApp(
+      createElement(FromAiaicCard, { money: fa, dest: null, collectThenPay: true, notice: null }),
+      lang,
+    );
+    assert.ok(
+      shown.includes('data-testid="aiaic-money-status"'),
+      `${lang}: a send with words: its line`,
+    );
+    // a reason she cannot accept, with no words: the plain line, on the order page and in her group sale's steps
+    assert.equal(
+      whyNotAcceptSaid(t, "a_reason_this_app_has_no_words_for"),
+      t("aiaic.offer.why_not.other"),
+      `${lang}: the order page: the plain line`,
+    );
+    assert.equal(
+      groupSaid(t, { key: "aiaic.refused.a_reason_this_app_has_no_words_for", values: {} }),
+      t("aiaic.offer.why_not.other"),
+      `${lang}: her group sale's step: the plain line`,
+    );
+    assert.equal(
+      whyNotAcceptSaid(t, knownCode.slice("aiaic.refused.".length)),
+      t(knownCode),
+      `${lang}: its own words`,
+    );
+    assert.equal(
+      groupSaid(t, { key: knownCode, values: {} }),
+      t(knownCode),
+      `${lang}: its own words in her steps`,
+    );
   }
 });
 

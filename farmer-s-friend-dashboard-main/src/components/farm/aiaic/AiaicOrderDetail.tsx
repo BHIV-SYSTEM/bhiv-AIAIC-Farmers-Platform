@@ -39,6 +39,7 @@ import {
   type AiaicProblem,
   type MineForScreen,
   type OfferView,
+  whyNotAcceptSaid,
 } from "@/lib/aiaic-trade";
 import { answerOffer, reportPayment } from "@/lib/aiaic-trade.functions";
 import { useI18n } from "@/lib/i18n";
@@ -251,7 +252,7 @@ function OfferDetail({ view, data }: { view: OfferView; data: MineForScreen }) {
               />
             ) : !order && o.why_not_accept ? (
               <p className="rounded-2xl border border-border bg-muted p-3 text-sm font-semibold text-foreground">
-                {t(`aiaic.refused.${o.why_not_accept.code}`)}
+                {whyNotAcceptSaid(t, o.why_not_accept.code)}
               </p>
             ) : null}
           </>
@@ -390,7 +391,7 @@ function OfferDetail({ view, data }: { view: OfferView; data: MineForScreen }) {
         )
       ) : o.why_not_accept ? (
         <p className="rounded-2xl border border-border bg-muted p-3 text-sm font-semibold text-foreground">
-          {t(`aiaic.refused.${o.why_not_accept.code}`)}
+          {whyNotAcceptSaid(t, o.why_not_accept.code)}
         </p>
       ) : null}
 

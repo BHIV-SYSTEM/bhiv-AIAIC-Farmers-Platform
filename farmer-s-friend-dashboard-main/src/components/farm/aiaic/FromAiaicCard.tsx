@@ -483,6 +483,10 @@ export function FromAiaicCard({
   // WHAT AIAIC HOLDS FOR HER NOW, only as AIAIC says it (`holds`): her own amount, never the buyer's total (G-20), and
   // never on a sale called off (G-28)
   const holds = holdsShown(money, calledOff);
+  // AIAIC's send in its own state's words, or nothing for a state this app has no words for: never a key (lane A2b)
+  const statusKey = sending ? `aiaic.money.status.${sendingSaid(sending)}` : "";
+  const statusSaid =
+    sending && t(statusKey) !== statusKey ? t(statusKey, { rs: rupees(sending.amount_inr) }) : null;
   return (
     <section
       id="aiaic-from-aiaic"
@@ -560,10 +564,14 @@ export function FromAiaicCard({
           </li>
         ))}
       </ol>
-      {sending ? (
-        <p className="mt-2 text-sm font-semibold text-foreground">
-          {t(`aiaic.money.status.${sendingSaid(sending)}`, { rs: rupees(sending.amount_inr) })}
-          {sending.utr ? <span className="ml-1 font-bold">· UTR {sending.utr}</span> : null}
+      {sending && (statusSaid || sending.utr) ? (
+        <p className="mt-2 text-sm font-semibold text-foreground" data-testid="aiaic-money-status">
+          {statusSaid}
+          {sending.utr ? (
+            <span className="ml-1 font-bold">
+              {statusSaid ? "· " : ""}UTR {sending.utr}
+            </span>
+          ) : null}
         </p>
       ) : null}
       {sending?.test_mode ? (

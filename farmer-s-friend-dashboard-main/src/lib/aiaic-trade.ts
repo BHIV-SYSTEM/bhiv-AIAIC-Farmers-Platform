@@ -655,11 +655,21 @@ export function sayKey(say: AiaicSay): { key: string; values: Record<string, str
 type Words = (key: string, vars?: Record<string, string | number>) => string;
 
 /** Her money's sentence in her words, from AIAIC's key and facts: rupees, India's day, never a hole. Null when AIAIC
- * says nothing. */
+ * says nothing, AND for a key this app has no words for (as `sendingLine`): a deploy in the wrong order, or a sentence of
+ * AIAIC's earlier payment provider (`farmer.money.settled`), never prints a raw key (29 Nov 2026, lane A2b; the main
+ * session's decision of 26 Nov 2026). Every reader says its own words then: her money card its question or nothing, the
+ * Payments page AIAIC's send or nothing, Today her money's state. */
 export function moneySaid(t: Words, say: AiaicSay): string | null {
   const said = sayKey(say);
-  if (!said) return null;
+  if (!said || t(said.key) === said.key) return null;
   return t(said.key, said.values);
+}
+
+/** Why she cannot accept an offer, in her words (`aiaic.refused.<code>`), else one plain line for a code this app has no
+ *  words for: never a key (29 Nov 2026, lane A2b). */
+export function whyNotAcceptSaid(t: Words, code: string): string {
+  const key = `aiaic.refused.${code}`;
+  return t(key) === key ? t("aiaic.offer.why_not.other") : t(key);
 }
 
 /**
@@ -2289,6 +2299,9 @@ export function groupView(
  * (`GROUP_KEY_SLOTS`) in her language, every other blank as given. */
 export function groupSaid(t: Words, say: GroupSay | null): string {
   if (!say) return "";
+  // AIAIC's reason she cannot accept, a code this app has no words for: its plain line, never a key (lane A2b)
+  if (say.key.startsWith("aiaic.refused.") && t(say.key) === say.key)
+    return t("aiaic.offer.why_not.other");
   const values: Record<string, string | number> = {};
   for (const [k, v] of Object.entries(say.values))
     values[k] =

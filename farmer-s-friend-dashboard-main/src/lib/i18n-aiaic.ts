@@ -1137,6 +1137,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.offer.closed.pool_resized":
     "The group sale asked you for another quantity: this invitation closed, and its new one is in your offers.",
   "aiaic.offer.closed.other": "This offer is closed.",
+  "aiaic.offer.why_not.other": "This offer cannot be accepted now.",
   "aiaic.notice.offer": "a new offer, {qty} at {price} a quintal.",
   "aiaic.notice.more_time":
     "more time to answer the offer of {qty} at {price} a quintal: you can answer until {day}.",
@@ -2536,6 +2537,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.offer.closed.pool_resized":
     "गट विक्रीने तुमच्याकडे दुसरे प्रमाण मागितले: हे आमंत्रण बंद झाले, आणि नवे तुमच्या ऑफरमध्ये आहे.",
   "aiaic.offer.closed.other": "ही ऑफर बंद झाली.",
+  "aiaic.offer.why_not.other": "ही ऑफर आता स्वीकारता येत नाही.",
   "aiaic.notice.offer": "नवीन ऑफर, {qty}, क्विंटलला {price}.",
   "aiaic.notice.more_time":
     "{qty} च्या ऑफरला (क्विंटलला {price}) उत्तर द्यायला आणखी वेळ: {day} पर्यंत उत्तर देता येईल.",
@@ -3922,6 +3924,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.offer.closed.pool_resized":
     "समूह बिक्री ने आपसे दूसरी मात्रा माँगी: यह न्योता बंद हुआ, और नया आपके ऑफ़र में है।",
   "aiaic.offer.closed.other": "यह ऑफ़र बंद है।",
+  "aiaic.offer.why_not.other": "यह ऑफ़र इस समय स्वीकार नहीं किया जा सकता।",
   "aiaic.notice.offer": "नया ऑफ़र, {qty}, {price} प्रति क्विंटल।",
   "aiaic.notice.more_time":
     "{qty} के ऑफ़र ({price} प्रति क्विंटल) का जवाब देने के लिए और समय: {day} तक जवाब दिया जा सकता है।",
