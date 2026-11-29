@@ -35,6 +35,8 @@ import { EachSale, Totals } from "../src/components/farm/aiaic/AiaicPayments";
 import { PaymentCard } from "../src/components/farm/aiaic/AiaicOrderDetail";
 import { CrisisOnly } from "../src/components/farm/aiaic/CrisisFirst";
 import { DestinationForm, FromAiaicCard } from "../src/components/farm/aiaic/FromAiaicCard";
+import { destinationBoxes } from "../src/lib/aiaic-dest-steps";
+import { BoxStep } from "../src/components/farm/aiaic/kit/StepFlow";
 import { GroupOfferSteps, GroupSaleSteps } from "../src/components/farm/aiaic/GroupPages";
 import {
   GroupStepsLine,
@@ -97,6 +99,7 @@ import {
   mineShown,
   pressKeyHolder,
   bankBoxWords,
+  destinationBoxRefusal,
   destinationGivenBefore,
   destinationNameOk,
   destinationRefusal,
@@ -4618,11 +4621,14 @@ test("A49 her details' refusals on AIAIC's Cashfree branch are worded in en, mr 
     ["A".repeat(101), false],
   ];
   for (const [name, ok] of NAMES) assert.equal(destinationNameOk(name), ok, `"${name}"`);
+  // (since 29 Nov 2026 her boxes are handed to the step kit from src/lib/aiaic-dest-steps.ts: the rule is the name box's
+  // hint there, and a name that breaks it is refused by the box's own check, after the crisis reader: A59, A62, A65)
   const card = sourceOf("FromAiaicCard.tsx");
-  assert.ok(card.includes('t("aiaic.dest.name_rule")'), "the rule is said beside the name box");
+  const steps = fs.readFileSync(path.join(APP, "src", "lib", "aiaic-dest-steps.ts"), "utf-8");
+  assert.ok(steps.includes('hint: t("aiaic.dest.name_rule"),'), "the rule is said beside the name box");
   assert.ok(
-    !card.includes("destinationNameOk("),
-    "the rule never locks Save: a name that breaks it is refused after the distress scan (AN-1: A52)",
+    !card.includes("destinationNameOk(") && !steps.includes("destinationNameOk("),
+    "the rule never locks a press: a name that breaks it is refused after the distress scan (AN-1: A52)",
   );
   for (const lang of LANGS)
     assert.ok(DICTS[lang]["aiaic.dest.name_rule"], `${lang} says the name's rule`);
@@ -4885,7 +4891,9 @@ test("A52 AN-1 her words in a payout form reach the distress scan before any ref
   } finally {
     globalThis.fetch = realFetch;
   }
-  // the card: the rule a plain hint under the box, always there; Save by her words; the press through the scan
+  // the card (since 29 Nov 2026 on the step kit, lane A2b): a large amount offers the bank first; the name's rule is a plain
+  // hint by her box, always there, the same whatever she typed; her details' Continue reads her words first; her press
+  // goes through the scan
   const notice = (mineOf("collect_mine_paid") as { x_notice?: XNotice | null }).x_notice;
   assert.ok(notice, "the recording holds AIAIC's notice");
   for (const lang of LANGS) {
@@ -4893,18 +4901,41 @@ test("A52 AN-1 her words in a payout form reach the distress scan before any ref
       createElement(DestinationForm, { dest: null, notice, largeAmount: true }),
       lang,
     );
-    const hint = html.match(/<span id="aiaic-dest-name-rule" class="([^"]*)"[^>]*>([^<]*)</);
-    assert.ok(hint, `${lang}: the hint under the name box`);
-    assert.equal(
-      hint[2],
-      escHtml(DICTS[lang]["aiaic.dest.name_rule"] ?? "?"),
-      `${lang}: its words`,
-    );
+    const bank = html.indexOf(escHtml(DICTS[lang]["aiaic.dest.kind.bank_account"] ?? "?"));
+    const upi = html.indexOf(escHtml(DICTS[lang]["aiaic.dest.kind.upi_id"] ?? "?"));
+    assert.ok(bank > 0 && upi > bank, `${lang}: a large amount offers the bank first`);
     assert.ok(
-      hint[1].includes("text-muted-foreground") && !hint[1].includes("destructive"),
-      `${lang}: plain, never red`,
+      html.includes(escHtml(DICTS[lang]["aiaic.dest.upi_one_lakh"] ?? "?")),
+      `${lang}: and says a UPI ID cannot take it`,
     );
-    assert.ok(!html.includes("aria-invalid"), `${lang}: no box marked wrong before a press`);
+    const t = (k: string) => DICTS[lang][k] ?? k;
+    for (const now of [
+      { upi: "", name: "", account: "", ifsc: "" },
+      { upi: "", name: "Ra", account: CRISIS_HI, ifsc: "x" },
+    ]) {
+      const boxes = inApp(
+        createElement(BoxStep, {
+          boxes: destinationBoxes(t, "bank_account", now),
+          read: async () => false,
+          onDone: () => undefined,
+          testid: "boxes",
+        }),
+        lang,
+      );
+      const hint = boxes.match(/<p id="([^"]*-hint)" class="([^"]*)"[^>]*>([^<]*)</);
+      assert.ok(hint, `${lang}: the hint by the name box`);
+      assert.equal(
+        hint[3],
+        escHtml(DICTS[lang]["aiaic.dest.name_rule"] ?? "?"),
+        `${lang}: its words`,
+      );
+      assert.ok(
+        hint[2].includes("text-muted-foreground") && !hint[2].includes("destructive"),
+        `${lang}: plain, never red`,
+      );
+      assert.ok(boxes.includes(`aria-describedby="${hint[1]}"`), `${lang}: the box names its hint`);
+      assert.ok(!boxes.includes("aria-invalid"), `${lang}: no box marked wrong before a press`);
+    }
   }
   assert.ok(
     DICTS.en["aiaic.dest.name_rule"]?.includes("English letters (A-Z)") &&
@@ -4916,7 +4947,11 @@ test("A52 AN-1 her words in a payout form reach the distress scan before any ref
     card.includes("useScanBeforeRefusing()"),
     "the card asks the registration form's own scan",
   );
-  assert.ok(card.includes("const ready = destinationSaveOpen(typed);"), "Save opens on her words");
+  assert.ok(
+    card.includes("const boxes = destinationBoxes(t, kind, { upi, name, account, ifsc });") &&
+      /<BoxStep[^>]*read=\{read\}/.test(card),
+    "her boxes on the kit, read by the shared scan on Continue",
+  );
   assert.ok(
     /pressDestination\(typed, \{\s*refuse: \(words, refusal\) =>\s*scan\.refuse\(words, activeLang, refusal,/.test(
       card,
@@ -5439,71 +5474,88 @@ test("A58 RC-1 RC2-1 the crisis card a payout form shows is its scan's own state
   }
 });
 
-test("A59 RC-2 the bank name's hint never depends on what she typed: one element straight under the name box, every attribute a fixed string, its only words the hint's own line", () => {
-  // the component as the compiler reads it: what the hint is cannot follow the form's state (R08 made its class do so)
-  const file = path.join(APP, "src", "components", "farm", "aiaic", "FromAiaicCard.tsx");
-  const source = ts.createSourceFile(
-    file,
-    fs.readFileSync(file, "utf-8"),
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TSX,
-  );
-  const attribute = (el: ts.JsxOpeningLikeElement, name: string) =>
-    el.attributes.properties.find(
-      (a): a is ts.JsxAttribute => ts.isJsxAttribute(a) && a.name.getText(source) === name,
+test("A59 RC-2 the bank name's hint never depends on what she typed: one element by the name box, every attribute a fixed string or the box's own id, its only words the hint's own line (re-derived for the step kit, 29 Nov 2026, lane A2b)", () => {
+  // the form hands the kit the hint as a fixed line (R08 made its class follow the form's state): the name box's `hint`
+  // (in `destinationBoxes`, src/lib/aiaic-dest-steps.ts) is t("aiaic.dest.name_rule"); no other box, and nothing in the
+  // form's own file, has one
+  const hintsIn = (rel: string) => {
+    const file = path.join(APP, rel);
+    const source = ts.createSourceFile(
+      file,
+      fs.readFileSync(file, "utf-8"),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
     );
-  const fixed = (el: ts.JsxOpeningLikeElement, name: string): string | null => {
-    const init = attribute(el, name)?.initializer;
-    return init && ts.isStringLiteral(init) ? init.text : null;
+    const hints: string[] = [];
+    const visit = (node: ts.Node): void => {
+      if (ts.isPropertyAssignment(node) && node.name.getText(source) === "hint")
+        hints.push(node.initializer.getText(source));
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+    return hints;
   };
-  const hints: ts.JsxElement[] = [];
-  const visit = (node: ts.Node): void => {
-    if (ts.isJsxElement(node) && fixed(node.openingElement, "id") === "aiaic-dest-name-rule")
-      hints.push(node);
-    ts.forEachChild(node, visit);
-  };
-  visit(source);
-  assert.equal(hints.length, 1, "one hint");
-  const hint = hints[0] as ts.JsxElement;
-  for (const a of hint.openingElement.attributes.properties) {
+  assert.deepEqual(
+    hintsIn("src/lib/aiaic-dest-steps.ts"),
+    ['t("aiaic.dest.name_rule")'],
+    "one hint, the name rule's own line",
+  );
+  assert.deepEqual(
+    hintsIn("src/components/farm/aiaic/FromAiaicCard.tsx"),
+    [],
+    "none in the form's own file",
+  );
+  // the kit draws a box's hint as one element: the box's own id, a fixed class (plain, never red), its only words the hint,
+  // shown whenever the box has one (never on what she typed), and the box names it
+  const kit = kitSource();
+  const boxStep = kit.part("BoxStep");
+  const els = kit
+    .elementsOf(boxStep, "p")
+    .filter((p) => (kit.attrOf(p, "id")?.initializer?.getText(kit.source) ?? "").includes("-hint"));
+  assert.equal(els.length, 1, "one hint element");
+  const el = els[0] as ts.JsxOpeningElement;
+  for (const a of el.attributes.properties) {
     assert.ok(ts.isJsxAttribute(a), "nothing spread onto the hint");
+    const name = a.name.getText(kit.source);
+    const init = a.initializer;
     assert.ok(
-      a.initializer && ts.isStringLiteral(a.initializer),
-      `${a.name.getText(source)}: a fixed string, never an expression`,
+      (init !== undefined && ts.isStringLiteral(init)) ||
+        (name === "id" && init?.getText(kit.source) === "{`${id}-hint`}"),
+      `${name}: a fixed string, or the box's own id`,
     );
   }
-  const cls = fixed(hint.openingElement, "className") ?? "";
+  const cls = kit.attrOf(el, "className")?.initializer;
   assert.ok(
-    cls.includes("text-muted-foreground") && !/destructive|danger|red-/.test(cls),
-    `plain, never red: "${cls}"`,
+    cls &&
+      ts.isStringLiteral(cls) &&
+      cls.text.includes("text-muted-foreground") &&
+      !/destructive|danger|red-/.test(cls.text),
+    "plain, never red",
   );
-  assert.equal(attribute(hint.openingElement, "aria-invalid"), undefined, "never marked wrong");
-  // its only words are the hint's own line, by its own key
-  const kids = hint.children.filter((c) => !(ts.isJsxText(c) && c.containsOnlyTriviaWhiteSpaces));
+  assert.equal(kit.attrOf(el, "aria-invalid"), undefined, "never marked wrong");
+  const jsx = el.parent;
+  assert.ok(ts.isJsxElement(jsx), "the hint's element");
+  const kids = jsx.children.filter((c) => !(ts.isJsxText(c) && c.containsOnlyTriviaWhiteSpaces));
   assert.equal(kids.length, 1, "one child");
   const only = kids[0];
-  assert.ok(only && ts.isJsxExpression(only) && only.expression, "a said line");
-  assert.equal(only.expression.getText(source), 't("aiaic.dest.name_rule")', "the hint's own line");
-  // straight in the name box's label, never inside a condition; the box beside it looks like every other box
-  const label = hint.parent;
   assert.ok(
-    ts.isJsxElement(label) && label.openingElement.tagName.getText(source) === "label",
-    "straight in the name box's label",
+    only && ts.isJsxExpression(only) && only.expression?.getText(kit.source) === "b.hint",
+    "its only words, the hint",
   );
-  const box = label.children.find(
-    (c): c is ts.JsxSelfClosingElement =>
-      ts.isJsxSelfClosingElement(c) && c.tagName.getText(source) === "input",
+  let p: ts.Node = jsx;
+  while (p.parent && !ts.isConditionalExpression(p.parent)) p = p.parent;
+  const shownWhen = p.parent;
+  assert.ok(
+    shownWhen &&
+      ts.isConditionalExpression(shownWhen) &&
+      shownWhen.condition.getText(kit.source) === "b.hint",
+    "shown whenever the box has a hint",
   );
-  assert.ok(box, "the name box beside it");
-  assert.equal(fixed(box, "aria-describedby"), "aiaic-dest-name-rule", "the box names its hint");
-  assert.equal(attribute(box, "value")?.initializer?.getText(source), "{name}", "the name box");
-  assert.equal(
-    attribute(box, "className")?.initializer?.getText(source),
-    "{INPUT}",
-    "as every box",
+  assert.ok(
+    kit.flat(boxStep).includes('[b.hint?`${id}-hint`:"",err?`${id}-error`:""]'),
+    "the box names its hint",
   );
-  assert.equal(attribute(box, "aria-invalid"), undefined, "never marked wrong");
 });
 
 test("A60 RC-3 RC2-4 words typed in her account or IFSC box reach the distress scan before any refusal, on her payout form; no digit typed in either box (an account number typed in the IFSC box too), and no well-formed IFSC, ever goes to the scan", async () => {
@@ -5643,10 +5695,12 @@ test("A60 RC-3 RC2-4 words typed in her account or IFSC box reach the distress s
     restore();
   }
   // the boxes keep what she types: the account box its spaces (AIAIC gets the number without them), no IFSC box cut at 11
+  // (since 29 Nov 2026 her boxes are the kit's: its box keeps what she types and hands it to the form's `keep`, which keeps
+  // it as typed; A62 holds both)
   const card = sourceOf("FromAiaicCard.tsx");
-  assert.ok(card.includes("onChange={(e) => setAccount(e.target.value)}"), "the account box");
+  assert.ok(card.includes('else if (box === "account") setAccount(text);'), "the account box");
   assert.ok(card.includes('account_number: account.replace(/\\s/g, ""),'), "AIAIC's number");
-  assert.ok(!card.includes("maxLength={11}"), "the IFSC box cuts nothing");
+  assert.ok(!card.includes("maxLength"), "no box cuts what she types");
 });
 
 test("A61 RC2-1 every page that takes the shared scan shows its crisis card on the scan's own state: a payout form through problemShown, every other page by a crisis branch that opens on inCrisis alone and shows AIAIC's card", () => {
@@ -5752,8 +5806,9 @@ test("A61 RC2-1 every page that takes the shared scan shows its crisis card on t
 /**
  * A PAYOUT FORM AS THE TYPESCRIPT COMPILER READS IT (A62, A64), each name resolved by its checker: the form's component,
  * every node of its body, its own names (its state, what it makes, its press handlers) by their declarations, its press
- * handlers (those of `send`, `give` and `stop` it declares; `send` is her press), and Save, the one button her press runs
- * from (its onClick, or the form's onSubmit for a submit button), with Save's `disabled`.
+ * handlers (`send` and `give`; `send` is her press), and Save. SINCE 29 NOV 2026 (lane A2b, item 2: her details on the step
+ * kit) Save is the kit's check step whose one press is her `send` (`<CheckStep onPress={send}>`), with its `pending`, the
+ * one thing her press may wait on; the boxes she types in are the kit's (`<BoxStep boxes={boxes}>`).
  */
 function compiledForm(form: { file: string; component: string }) {
   const file = path.join(APP, "src", "components", "farm", "aiaic", form.file);
@@ -5830,7 +5885,7 @@ function compiledForm(form: { file: string; component: string }) {
   };
   const elementOf = (a: ts.JsxAttribute) => a.parent.parent;
   // her press (the form has those of these it declares)
-  const PRESS = ["send", "give", "stop"];
+  const PRESS = ["send", "give"];
   const presses = PRESS.filter((p) => own.has(p)).map((p) => {
     const d = own.get(p)?.decl;
     assert.ok(
@@ -5844,27 +5899,22 @@ function compiledForm(form: { file: string; component: string }) {
     `${form.file}: her press`,
   );
   const inPress = (n: ts.Node) => presses.some((p) => inside(n, p.body));
-  // Save: the button her press runs from (its onClick, or the form's onSubmit for a submit button)
+  // Save: the kit's check step her press runs from (`onPress={send}`, her press itself, nothing around it)
   const send = own.get("send")?.symbol;
-  const runsSend = (a: ts.JsxAttribute | undefined) =>
-    a !== undefined &&
-    nodes.some((n) => ts.isIdentifier(n) && inside(n, a) && symbolOf(n) === send);
-  const formOf = (el: ts.Node) => {
-    for (let p = el.parent; p && p !== body; p = p.parent)
-      if (ts.isJsxElement(p) && tagOf(p.openingElement) === "form") return p.openingElement;
-    return undefined;
+  const isSend = (a: ts.JsxAttribute | undefined) => {
+    const e =
+      a?.initializer && ts.isJsxExpression(a.initializer) ? a.initializer.expression : undefined;
+    return e !== undefined && ts.isIdentifier(e) && symbolOf(e) === send;
   };
-  const saves = nodes.filter(
+  const elements = nodes.filter(
     (n): n is ts.JsxOpeningLikeElement =>
-      (ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n)) &&
-      tagOf(n) === "button" &&
-      (runsSend(attrOf(n, "onClick")) ||
-        (attrOf(n, "type")?.initializer?.getText(source) === '"submit"' &&
-          runsSend(attrOf(formOf(n) ?? n, "onSubmit")))),
+      ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n),
   );
-  assert.equal(saves.length, 1, `${form.file}: one Save`);
-  const saveOpen = attrOf(saves[0] as ts.JsxOpeningLikeElement, "disabled");
-  assert.ok(saveOpen, `${form.file}: Save's enablement`);
+  const saves = elements.filter((n) => tagOf(n) === "CheckStep" && isSend(attrOf(n, "onPress")));
+  assert.equal(saves.length, 1, `${form.file}: one Save (the check step's press)`);
+  const save = saves[0] as ts.JsxOpeningLikeElement;
+  const saveOpen = attrOf(save, "pending");
+  assert.ok(saveOpen, `${form.file}: what Save waits on`);
   return {
     source,
     checker,
@@ -5873,6 +5923,7 @@ function compiledForm(form: { file: string; component: string }) {
     component,
     body,
     nodes,
+    elements,
     inside,
     ownerOf,
     symbolOf,
@@ -5884,329 +5935,385 @@ function compiledForm(form: { file: string; component: string }) {
     elementOf,
     presses,
     inPress,
+    save,
     saveOpen,
   };
 }
 
-test("A62 RC2-2 RC3-1 RC3-2 nothing on her payout form says a refusal while she types: what she types is read only by its own box, Save's enablement and the press, each box only keeps it, nothing else of the form's changes while she types, and a refusal shows only through what her press left", () => {
-  // each form as the TypeScript compiler reads it (`compiledForm`), names resolved by its checker (the re-check's S08: a
-  // red refusal line under the name box while she types; S09: the name's label turning red; X06 and X07: the name box's
-  // onChange also setting a validity message of the browser's, or a red line of its own; each passed every suite)
-  const FORMS = [
-    {
-      file: "FromAiaicCard.tsx",
-      component: "DestinationForm",
-      typed: ["upi", "name", "account", "ifsc"],
-      made: ["typed", "ready"],
-    },
-  ];
-  // the problem only a press may leave
-  const SETTERS = ["setProblem", "setBadField"];
-  for (const form of FORMS) {
-    const {
-      source,
-      checker,
-      at,
-      component,
-      body,
-      nodes,
-      inside,
-      ownerOf,
-      symbolOf,
-      own,
-      refs,
-      tagOf,
-      attrOf,
-      attrAround,
-      elementOf,
-      presses,
-      inPress,
-      saveOpen,
-    } = compiledForm(form);
-    const shownOnPage = (n: ts.Node) => {
-      for (let p = n.parent; p && p !== body; p = p.parent)
-        if (ts.isJsxExpression(p) && (ts.isJsxElement(p.parent) || ts.isJsxFragment(p.parent)))
-          return true;
-      return false;
-    };
-    // 1. what she typed, and anything made from it, read only by its own box, Save's enablement and her press
-    const typed = new Map<ts.Symbol, string>();
-    for (const v of form.typed) {
-      const s = own.get(v)?.symbol;
-      assert.ok(s, `${form.file}: the box ${v}`);
-      typed.set(s, v);
-    }
-    const tracked = new Map(typed);
-    const queue = [...typed.keys()];
-    const boxes = new Set<string>();
-    const saveReads: string[] = [];
-    const made: string[] = [];
-    const wrong: string[] = [];
-    for (let s = queue.shift(); s; s = queue.shift()) {
-      const v = tracked.get(s) ?? "?";
-      for (const r of refs(s)) {
-        if (inPress(r)) continue;
-        const attr = attrAround(r);
-        if (attr) {
-          const el = elementOf(attr);
-          const name = attr.name.getText(source);
-          const value = attrOf(el, "value")?.initializer;
-          const itsBox =
-            typed.has(s) &&
-            tagOf(el) === "input" &&
-            value !== undefined &&
-            ts.isJsxExpression(value) &&
-            value.expression !== undefined &&
-            ts.isIdentifier(value.expression) &&
-            symbolOf(value.expression) === s;
-          if (itsBox && (name === "value" || name === "onChange")) {
-            if (name === "value") boxes.add(v);
-            continue;
-          }
-          if (attr === saveOpen) {
-            saveReads.push(v);
-            continue;
-          }
-          wrong.push(`${at(r)} ${v} read by the ${name} of a <${tagOf(el)}>`);
-          continue;
-        }
-        if (shownOnPage(r)) {
-          wrong.push(`${at(r)} ${v} read by what the page shows (JSX text)`);
-          continue;
-        }
-        // made from what she typed: the name it is made into is read by the same rules
-        let into: ts.VariableDeclaration | undefined;
-        for (let p = r.parent; p && p !== body && !into; p = p.parent)
-          if (
-            ts.isVariableDeclaration(p) &&
-            ownerOf(p) === component &&
-            ts.isIdentifier(p.name) &&
-            p.initializer &&
-            inside(r, p.initializer)
-          )
-            into = p;
-        const m = into ? checker.getSymbolAtLocation(into.name) : undefined;
-        if (into && m) {
-          if (!tracked.has(m)) {
-            tracked.set(m, into.name.getText(source));
-            made.push(into.name.getText(source));
-            queue.push(m);
-          }
-          continue;
-        }
-        wrong.push(`${at(r)} ${v} read outside its box, Save and the press`);
-      }
-    }
-    assert.deepEqual(
-      wrong,
-      [],
-      `${form.file}: what she types is read only by its own box, Save's enablement and her press (no className, aria-*, role or JSX text)`,
+/** The step kit's own source, as the compiler reads it (A62, A64): its parts' functions by name. */
+function kitSource() {
+  const file = path.join(APP, "src", "components", "farm", "aiaic", "kit", "StepFlow.tsx");
+  const source = ts.createSourceFile(
+    file,
+    fs.readFileSync(file, "utf-8"),
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  const all: ts.Node[] = [];
+  const collect = (n: ts.Node): void => {
+    all.push(n);
+    ts.forEachChild(n, collect);
+  };
+  collect(source);
+  const part = (name: string) => {
+    const f = all.find(
+      (n): n is ts.FunctionDeclaration => ts.isFunctionDeclaration(n) && n.name?.text === name,
     );
-    for (const v of form.typed)
-      assert.ok(boxes.has(v), `${form.file}: ${v} is its own box's value`);
-    // 1b. every box on the form is one of her boxes or her tick, and each only keeps what she types or ticks: its onChange
-    // is its own state's setter alone, of what she typed (upper-cased for a code) or of her tick, so nothing else runs
-    // while she types (the re-check of 4 Nov 2026, RC3-1 and RC3-2: an onChange that also set a validity message of the
-    // browser's, or a state of the form's own shown as a red line, passed every suite)
-    const setterOf = (state: string) => {
-      const d = own.get(state)?.decl;
-      const pair =
-        d && ts.isBindingElement(d) && ts.isArrayBindingPattern(d.parent) ? d.parent : undefined;
-      const declared = pair?.parent;
-      const second = pair?.elements[1];
-      return pair?.elements[0] === d &&
-        declared !== undefined &&
-        ts.isVariableDeclaration(declared) &&
-        declared.initializer !== undefined &&
-        ts.isCallExpression(declared.initializer) &&
-        declared.initializer.expression.getText(source) === "useState" &&
-        second !== undefined &&
-        ts.isBindingElement(second) &&
-        ts.isIdentifier(second.name)
-        ? { name: second.name.text, symbol: checker.getSymbolAtLocation(second.name) }
-        : undefined;
-    };
-    const kept: string[] = [];
-    for (const box of nodes.filter(
+    assert.ok(f?.body, `the kit's ${name}`);
+    return f;
+  };
+  const inside = (n: ts.Node, container: ts.Node) => {
+    for (let p: ts.Node | undefined = n; p; p = p.parent) if (p === container) return true;
+    return false;
+  };
+  const elementsOf = (f: ts.Node, tag: string) =>
+    all.filter(
       (n): n is ts.JsxOpeningLikeElement =>
         (ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n)) &&
-        ["input", "textarea", "select"].includes(tagOf(n)),
-    )) {
-      const tick = attrOf(box, "type")?.initializer?.getText(source) === '"checkbox"';
-      const holds = attrOf(box, tick ? "checked" : "value")?.initializer?.getText(source);
-      const state = tick
-        ? holds === "{agreed}"
-          ? "agreed"
-          : undefined
-        : form.typed.find((v) => holds === `{${v}}`);
-      const setter = state === undefined ? undefined : setterOf(state);
-      const init = attrOf(box, "onChange")?.initializer;
-      const change = init && ts.isJsxExpression(init) ? init.expression : undefined;
-      const said = change ? change.getText(source).replace(/\s+/g, "") : "none";
-      const keeps =
-        tagOf(box) === "input" &&
-        setter !== undefined &&
-        setter.symbol !== undefined &&
-        change !== undefined &&
-        ts.isArrowFunction(change) &&
-        ts.isCallExpression(change.body) &&
-        ts.isIdentifier(change.body.expression) &&
-        symbolOf(change.body.expression) === setter.symbol &&
-        (tick ? ["e.target.checked"] : ["e.target.value", "e.target.value.toUpperCase()"]).some(
-          (what) => said === `(e)=>${setter.name}(${what})`,
-        );
-      assert.ok(
-        keeps,
-        `${at(box)} a box that only keeps what she types (her boxes ${form.typed.join(", ")} and her tick): its onChange is its own setter alone, not ${said}`,
-      );
-      if (state !== undefined) kept.push(state);
-    }
-    assert.deepEqual(
-      kept.sort(),
-      [...form.typed, "agreed"].sort(),
-      `${form.file}: each of her boxes, and her tick, once`,
+        n.tagName.getText(source) === tag &&
+        inside(n, f),
     );
-    for (const m of form.made) assert.ok(made.includes(m), `${form.file}: ${m} is made from it`);
-    assert.ok(saveReads.length > 0, `${form.file}: Save opens on what she typed`);
-    // 2. the problem a form shows is left only by her press
-    const outside: string[] = [];
-    for (const name of SETTERS) {
-      const s = own.get(name)?.symbol;
-      if (s) for (const r of refs(s)) if (!inPress(r)) outside.push(`${at(r)} ${name}`);
-    }
-    assert.deepEqual(outside, [], `${form.file}: a problem set outside her press`);
-    // 2b. nothing of the form's own changes while she types but what she typed: every setter of its state (useState) runs
-    // only in her press, a button's onClick, the form's onSubmit, a box's onChange (its own setter alone: 1b), or a helper
-    // of the form's that only these run; never in an effect or as the form renders (the re-check of
-    // 4 Nov 2026, RC3-2: a state set while she types, shown as a red line)
-    const pressedBy = (a: ts.JsxAttribute) => {
-      const tag = tagOf(elementOf(a));
-      const name = a.name.getText(source);
-      return (
-        (name === "onClick" && tag === "button") ||
-        (name === "onSubmit" && tag === "form") ||
-        (name === "onChange" && tag === "input")
-      );
-    };
-    const helperOf = (n: ts.Node) => {
-      for (let p = n.parent; p && p !== body; p = p.parent)
+  const attrOf = (el: ts.JsxOpeningLikeElement, name: string) =>
+    el.attributes.properties.find(
+      (a): a is ts.JsxAttribute => ts.isJsxAttribute(a) && a.name.getText(source) === name,
+    );
+  // a node's text, its comments and white space left out
+  const flat = (n: ts.Node) =>
+    n
+      .getText(source)
+      .replace(/\/\/[^\n]*\n/g, "")
+      .replace(/\s+/g, "");
+  return { source, all, part, inside, elementsOf, attrOf, flat };
+}
+
+test("A62 RC2-2 RC3-1 RC3-2 nothing on her payout form says a refusal while she types: what she types is read only by its own box, the check and the press, each box only keeps it, nothing else of the form's changes while she types, and a refusal shows only through what her press left (re-derived for the step kit, 29 Nov 2026, lane A2b)", () => {
+  // the form as the TypeScript compiler reads it (`compiledForm`), names resolved by its checker (the re-check's S08: a
+  // red refusal line under the name box while she types; S09: the name's label turning red; X06 and X07: the name box's
+  // onChange also setting a validity message of the browser's, or a red line of its own; each passed every suite). Since
+  // 29 Nov 2026 her boxes are the step kit's (`destinationBoxes` on a `BoxStep`), so the same rules are held over the
+  // form AND over the kit's box
+  const form = { file: "FromAiaicCard.tsx", component: "DestinationForm" };
+  const TYPED = ["upi", "name", "account", "ifsc"];
+  const {
+    source,
+    checker,
+    at,
+    component,
+    body,
+    nodes,
+    elements,
+    inside,
+    ownerOf,
+    symbolOf,
+    own,
+    refs,
+    tagOf,
+    attrOf,
+    attrAround,
+    elementOf,
+    presses,
+    inPress,
+  } = compiledForm(form);
+  const flat = (n: ts.Node) => n.getText(source).replace(/\s+/g, "");
+  const shownOnPage = (n: ts.Node) => {
+    for (let p = n.parent; p && p !== body; p = p.parent)
+      if (ts.isJsxExpression(p) && (ts.isJsxElement(p.parent) || ts.isJsxFragment(p.parent)))
+        return true;
+    return false;
+  };
+  const inAttr = (n: ts.Node, tag: string, name: string) => {
+    const a = attrAround(n);
+    return a !== null && a.name.getText(source) === name && tagOf(elementOf(a)) === tag;
+  };
+  // 1. what she typed, and anything made from it, read only by her press, her boxes as the kit is handed them (each the
+  // property of its own name in `destinationBoxes`' last argument; `boxes` read only by the BoxStep's `boxes`) and the
+  // check (`parts`, made from `typed`, read only by the CheckStep's `parts`: drawn at the last step, after her Continue)
+  const tracked = new Map<ts.Symbol, string>();
+  for (const v of TYPED) {
+    const s = own.get(v)?.symbol;
+    assert.ok(s, `${form.file}: the box ${v}`);
+    tracked.set(s, v);
+  }
+  const typedSymbols = new Set(tracked.keys());
+  const queue = [...tracked.keys()];
+  const handed: string[] = [];
+  const made: string[] = [];
+  const wrong: string[] = [];
+  for (let s = queue.shift(); s; s = queue.shift()) {
+    const v = tracked.get(s) ?? "?";
+    for (const r of refs(s)) {
+      if (inPress(r)) continue;
+      if (
+        typedSymbols.has(s) &&
+        ts.isShorthandPropertyAssignment(r.parent) &&
+        r.parent.name === r &&
+        ts.isObjectLiteralExpression(r.parent.parent) &&
+        ts.isCallExpression(r.parent.parent.parent) &&
+        r.parent.parent.parent.expression.getText(source) === "destinationBoxes" &&
+        r.parent.parent.parent.arguments[2] === r.parent.parent
+      )
+        handed.push(v);
+      const attr = attrAround(r);
+      if (attr) {
+        if (v === "boxes" && inAttr(r, "BoxStep", "boxes")) continue; // her boxes, drawn by the kit
+        if (v === "parts" && inAttr(r, "CheckStep", "parts")) continue; // the check, after her Continue
+        wrong.push(
+          `${at(r)} ${v} read by the ${attr.name.getText(source)} of a <${tagOf(elementOf(attr))}>`,
+        );
+        continue;
+      }
+      if (shownOnPage(r)) {
+        wrong.push(`${at(r)} ${v} read by what the page shows (JSX text)`);
+        continue;
+      }
+      // made from what she typed: the name it is made into is read by the same rules
+      let into: ts.VariableDeclaration | undefined;
+      for (let p = r.parent; p && p !== body && !into; p = p.parent)
         if (
           ts.isVariableDeclaration(p) &&
           ownerOf(p) === component &&
           ts.isIdentifier(p.name) &&
-          p.initializer !== undefined &&
-          ts.isArrowFunction(p.initializer)
+          p.initializer &&
+          inside(r, p.initializer)
         )
-          return p;
-      return undefined;
-    };
-    const onPress = (n: ts.Node, seen: Set<ts.Node>): boolean => {
-      if (inPress(n)) return true;
-      const attr = attrAround(n);
-      if (attr) return pressedBy(attr);
-      const helper = helperOf(n);
-      if (!helper || seen.has(helper)) return false;
-      seen.add(helper);
-      const s = checker.getSymbolAtLocation(helper.name);
-      const uses = s ? refs(s) : [];
-      return uses.length > 0 && uses.every((u) => onPress(u, seen));
-    };
-    const stateSetters = [...own.entries()].filter(([, { decl }]) => {
-      const pair = ts.isBindingElement(decl) ? decl.parent : undefined;
-      const declared = pair?.parent;
-      return (
-        pair !== undefined &&
-        ts.isArrayBindingPattern(pair) &&
-        pair.elements[1] === decl &&
-        declared !== undefined &&
-        ts.isVariableDeclaration(declared) &&
-        declared.initializer !== undefined &&
-        ts.isCallExpression(declared.initializer) &&
-        declared.initializer.expression.getText(source) === "useState"
-      );
-    });
-    assert.ok(
-      stateSetters.some(([name]) => name === "setBusy"),
-      `${form.file}: the form's own state`,
-    );
-    const whileTyping: string[] = [];
-    for (const [name, { symbol }] of stateSetters)
-      for (const r of refs(symbol))
-        if (!onPress(r, new Set())) whileTyping.push(`${at(r)} ${name}`);
-    assert.deepEqual(
-      whileTyping,
-      [],
-      `${form.file}: a state of the form's set while she types, not by her press or her own box`,
-    );
-    // 3. her press runs only from a press (a click, a submit), or from her press itself
-    for (const p of presses)
-      for (const r of refs(p.symbol as ts.Symbol)) {
-        const by = attrAround(r)?.name.getText(source);
-        assert.ok(
-          by === "onClick" ||
-            by === "onSubmit" ||
-            presses.some((q) => q !== p && inside(r, q.body)),
-          `${at(r)} ${p.name} run by ${by ?? "something that is not a press"}`,
-        );
+          into = p;
+      const m = into ? checker.getSymbolAtLocation(into.name) : undefined;
+      if (into && m) {
+        if (!tracked.has(m)) {
+          tracked.set(m, into.name.getText(source));
+          made.push(into.name.getText(source));
+          queue.push(m);
+        }
+        continue;
       }
-    // 4. the form's page: a refusal only through what her press left. Every problem card shows problemShown's
-    // `shown`; no line names a refusal of its own but a box line under a `badField` state, which only her press sets
-    const tops = body.statements.filter(ts.isReturnStatement);
-    const page = tops[tops.length - 1];
-    assert.ok(
-      page &&
-        nodes.some((n) => ts.isJsxSelfClosingElement(n) && inside(n, page) && tagOf(n) === "input"),
-      `${form.file}: the form's page, with its boxes`,
-    );
-    const shown = own.get("shown");
-    assert.ok(
-      shown &&
-        ts.isVariableDeclaration(shown.decl) &&
-        shown.decl.initializer?.getText(source) === "problemShown(scan, problem)",
-      `${form.file}: shown is problemShown's`,
-    );
-    const badField = own.get("badField")?.symbol;
-    const underBadField = (n: ts.Node) => {
-      for (let p = n.parent; p && p !== page; p = p.parent) {
-        const test = ts.isConditionalExpression(p)
-          ? inside(n, p.whenTrue) && p.condition
-          : ts.isBinaryExpression(p) &&
-            p.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken &&
-            inside(n, p.right) &&
-            p.left;
-        if (test && ts.isIdentifier(test) && badField !== undefined && symbolOf(test) === badField)
-          return true;
-      }
-      return false;
-    };
-    let cards = 0;
-    const lines: string[] = [];
-    for (const n of nodes.filter((x) => inside(x, page))) {
-      if (
-        (ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n)) &&
-        tagOf(n) === "ProblemCard"
-      ) {
-        const given = attrOf(n, "problem")?.initializer;
-        assert.ok(
-          given &&
-            ts.isJsxExpression(given) &&
-            given.expression &&
-            ts.isIdentifier(given.expression) &&
-            symbolOf(given.expression) === shown.symbol,
-          `${at(n)} a problem card not given problemShown's shown`,
-        );
-        cards += 1;
-      }
-      if (
-        (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isTemplateHead(n)) &&
-        n.text.startsWith("aiaic.refused.") &&
-        !underBadField(n)
-      )
-        lines.push(`${at(n)} ${n.text}`);
+      wrong.push(`${at(r)} ${v} read outside its box, the check and the press`);
     }
-    assert.ok(cards > 0, `${form.file}: its problem card`);
-    assert.deepEqual(lines, [], `${form.file}: a refusal said on the form but through her press`);
   }
+  assert.deepEqual(
+    wrong,
+    [],
+    `${form.file}: what she types is read only by her boxes as the kit is handed them, the check and her press (no className, aria-*, role or JSX text)`,
+  );
+  assert.deepEqual(
+    handed.sort(),
+    [...TYPED].sort(),
+    `${form.file}: each box handed to the kit once, as itself`,
+  );
+  for (const m of ["typed", "boxes", "parts"])
+    assert.ok(made.includes(m), `${form.file}: ${m} is made from it`);
+  // 1b. each box only keeps what she types. Her text boxes are the kit's: there a box's onChange keeps the text in the
+  // box's own state and hands it as typed to the page (`onType`), nothing else; here `onType` is `keep`, which only sets
+  // that box's own state to it. The one box of the form's own is her tick, which only keeps her tick (the re-check of
+  // 4 Nov 2026, RC3-1 and RC3-2: an onChange that also set a validity message, or a red line, passed every suite)
+  const domBoxes = elements.filter((n) => ["input", "textarea", "select"].includes(tagOf(n)));
+  assert.deepEqual(
+    domBoxes.map(
+      (b) =>
+        `${tagOf(b)} ${attrOf(b, "type")?.initializer?.getText(source)} ${attrOf(b, "checked")?.initializer?.getText(source)} ${attrOf(b, "onChange")?.initializer ? flat(attrOf(b, "onChange")?.initializer as ts.Node) : "none"}`,
+    ),
+    ['input "checkbox" {agreed} {(e)=>setAgreed(e.target.checked)}'],
+    `${form.file}: the form's own one box is her tick, which only keeps her tick`,
+  );
+  const keepDecl = own.get("keep")?.decl;
+  assert.ok(
+    keepDecl && ts.isVariableDeclaration(keepDecl) && keepDecl.initializer,
+    `${form.file}: keep`,
+  );
+  assert.equal(
+    flat(keepDecl.initializer),
+    '(box:string,text:string)=>{if(box==="upi")setUpi(text);elseif(box==="name")setName(text);elseif(box==="account")setAccount(text);elseif(box==="ifsc")setIfsc(text);}',
+    `${form.file}: keep only sets her box's own state to what she typed`,
+  );
+  const keepSymbol = own.get("keep")?.symbol as ts.Symbol;
+  assert.deepEqual(
+    refs(keepSymbol)
+      .filter((r) => !inAttr(r, "BoxStep", "onType"))
+      .map(at),
+    [],
+    `${form.file}: keep runs only as her boxes' onType`,
+  );
+  const kit = kitSource();
+  const boxStep = kit.part("BoxStep");
+  const kitBoxes = kit.elementsOf(boxStep, "input");
+  assert.equal(kitBoxes.length, 1, "the kit's one box element");
+  const kitChange = kit.attrOf(kitBoxes[0] as ts.JsxOpeningLikeElement, "onChange")?.initializer;
+  assert.ok(kitChange, "the kit's box keeps what she types");
+  assert.equal(
+    kit.flat(kitChange),
+    "{(e)=>{constv=e.target.value;setVals((x)=>({...x,[b.name]:v}));setTypedIn((x)=>(x[b.name]?x:{...x,[b.name]:true}));onType?.(b.name,v);}}",
+    "the kit's box only keeps what she types, and hands it to the page as typed",
+  );
+  // 2. the problem the form shows is left only by her press, or by her Continue on her details (after the crisis reader
+  // and her boxes' own checks: the kit's submit)
+  const outside: string[] = [];
+  const setProblem = own.get("setProblem")?.symbol;
+  assert.ok(setProblem, `${form.file}: setProblem`);
+  for (const r of refs(setProblem))
+    if (!inPress(r) && !inAttr(r, "BoxStep", "onDone")) outside.push(`${at(r)} setProblem`);
+  assert.deepEqual(outside, [], `${form.file}: a problem set outside her press and her Continue`);
+  // 2b. nothing of the form's own changes while she types but her boxes' own text: every setter of its state runs only in
+  // her press, a press (a button's onClick, her tick's onChange, the kit's presses: a choice, Continue, Change, the check's
+  // press), `keep` (her boxes' own text: 1b), or a helper of the form's that only these run; never in an effect or as the
+  // form renders
+  const PRESS_PROPS: Record<string, string[]> = {
+    button: ["onClick"],
+    input: ["onChange"],
+    ChoiceStep: ["onChoose"],
+    BoxStep: ["onDone", "onType"],
+    CheckStep: ["onPress"],
+    ContinueButton: ["onClick"],
+    Step: ["onChange"],
+  };
+  const pressedBy = (a: ts.JsxAttribute) =>
+    (PRESS_PROPS[tagOf(elementOf(a))] ?? []).includes(a.name.getText(source));
+  const helperOf = (n: ts.Node) => {
+    for (let p = n.parent; p && p !== body; p = p.parent)
+      if (
+        ts.isVariableDeclaration(p) &&
+        ownerOf(p) === component &&
+        ts.isIdentifier(p.name) &&
+        p.initializer !== undefined &&
+        ts.isArrowFunction(p.initializer)
+      )
+        return p;
+    return undefined;
+  };
+  const onPress = (n: ts.Node, seen: Set<ts.Node>): boolean => {
+    if (inPress(n)) return true;
+    const attr = attrAround(n);
+    if (attr) return pressedBy(attr);
+    const helper = helperOf(n);
+    if (!helper || seen.has(helper)) return false;
+    seen.add(helper);
+    const s = checker.getSymbolAtLocation(helper.name);
+    const uses = s ? refs(s) : [];
+    return uses.length > 0 && uses.every((u) => onPress(u, seen));
+  };
+  const stateSetters = [...own.entries()].filter(([, { decl }]) => {
+    const pair = ts.isBindingElement(decl) ? decl.parent : undefined;
+    const declared = pair?.parent;
+    return (
+      pair !== undefined &&
+      ts.isArrayBindingPattern(pair) &&
+      pair.elements[1] === decl &&
+      declared !== undefined &&
+      ts.isVariableDeclaration(declared) &&
+      declared.initializer !== undefined &&
+      ts.isCallExpression(declared.initializer) &&
+      declared.initializer.expression.getText(source) === "useState"
+    );
+  });
+  assert.ok(
+    stateSetters.some(([name]) => name === "setBusy"),
+    `${form.file}: the form's own state`,
+  );
+  const whileTyping: string[] = [];
+  for (const [name, { symbol }] of stateSetters)
+    for (const r of refs(symbol)) if (!onPress(r, new Set())) whileTyping.push(`${at(r)} ${name}`);
+  assert.deepEqual(
+    whileTyping,
+    [],
+    `${form.file}: a state of the form's set while she types, not by a press or her own box`,
+  );
+  // 3. her press runs only from the check's press (send), give only from her press
+  for (const p of presses)
+    for (const r of refs(p.symbol as ts.Symbol))
+      assert.ok(
+        (p.name === "send" && inAttr(r, "CheckStep", "onPress")) ||
+          presses.some((q) => q !== p && inside(r, q.body)),
+        `${at(r)} ${p.name} run by something that is not her press`,
+      );
+  // 4. the form's page: a refusal only through what her press (or her Continue) left. Every problem card shows
+  // problemShown's `shown`; the only refusal line of the form's own is her tick's, under `unagreed && !agreed` (set only by
+  // the notice step's Continue); her boxes' own refusals are said by the kit beside each box only on Continue, after the
+  // crisis reader (the kit's submit reads her words first, then the checks: held below)
+  const tops = body.statements.filter(ts.isReturnStatement);
+  const page = tops[tops.length - 1];
+  assert.ok(
+    page && elements.some((n) => inside(n, page) && tagOf(n) === "BoxStep"),
+    `${form.file}: the form's page, with her boxes`,
+  );
+  const shown = own.get("shown");
+  assert.ok(
+    shown &&
+      ts.isVariableDeclaration(shown.decl) &&
+      shown.decl.initializer?.getText(source) === "problemShown(scan, problem)",
+    `${form.file}: shown is problemShown's`,
+  );
+  const unagreed = own.get("unagreed")?.symbol;
+  const setUnagreed = own.get("setUnagreed")?.symbol;
+  assert.ok(unagreed && setUnagreed, `${form.file}: her tick's line`);
+  assert.deepEqual(
+    refs(setUnagreed)
+      .filter((r) => !inAttr(r, "ContinueButton", "onClick"))
+      .map(at),
+    [],
+    `${form.file}: the tick's line is set only by the notice step's Continue`,
+  );
+  const underUnagreed = (n: ts.Node) => {
+    for (let p = n.parent; p && p !== page; p = p.parent)
+      if (
+        ts.isConditionalExpression(p) &&
+        inside(n, p.whenTrue) &&
+        flat(p.condition) === "unagreed&&!agreed"
+      )
+        return true;
+    return false;
+  };
+  let cards = 0;
+  const lines: string[] = [];
+  for (const n of nodes.filter((x) => inside(x, page))) {
+    if (
+      (ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n)) &&
+      tagOf(n) === "ProblemCard"
+    ) {
+      const given = attrOf(n, "problem")?.initializer;
+      assert.ok(
+        given &&
+          ts.isJsxExpression(given) &&
+          given.expression &&
+          ts.isIdentifier(given.expression) &&
+          symbolOf(given.expression) === shown.symbol,
+        `${at(n)} a problem card not given problemShown's shown`,
+      );
+      cards += 1;
+    }
+    if (
+      (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isTemplateHead(n)) &&
+      n.text.startsWith("aiaic.refused.") &&
+      !underUnagreed(n)
+    )
+      lines.push(`${at(n)} ${n.text}`);
+  }
+  assert.ok(cards > 0, `${form.file}: its problem card`);
+  assert.deepEqual(lines, [], `${form.file}: a refusal said on the form but through her press`);
+  // the kit says a box's refusal only on Continue, after her words were read (C.7): its submit reads them first and
+  // returns on a crisis, then runs each box's check; nothing else sets a box's error
+  const submit = kit.all.find(
+    (n): n is ts.VariableDeclaration =>
+      ts.isVariableDeclaration(n) &&
+      n.name.getText(kit.source) === "submit" &&
+      kit.inside(n, boxStep),
+  );
+  assert.ok(submit?.initializer, "the kit's submit");
+  const said = kit.flat(submit.initializer);
+  // a crisis clears every refusal an earlier Continue left beside a box (the card, and no refusal on screen)
+  const read = said.indexOf("if(awaitheard.read()){setErrs({});return;}");
+  const checks = said.indexOf('constcode=b.check?b.check(vals[b.name]??"",vals):null;');
+  assert.ok(read > 0 && checks > read, "the kit reads her words first, then each box's check");
+  const errSetters = kit.all.filter(
+    (n) =>
+      ts.isCallExpression(n) &&
+      n.expression.getText(kit.source) === "setErrs" &&
+      kit.inside(n, boxStep) &&
+      !kit.inside(n, submit),
+  );
+  assert.deepEqual(
+    errSetters.map((n) => kit.flat(n)),
+    ["setErrs((e)=>Object.fromEntries(Object.entries(e).filter(([name])=>!(nameintaken))))"],
+    "nothing but her Continue sets a box's error (a value given later only takes its error away)",
+  );
 });
 
 test("A63 RC2-3 words in her bank boxes reach the distress scan first though nothing here would refuse the form, on her payout form: a crisis gets the helplines and nothing is sent; the account is held to AIAIC's own rule after the scan; Save never waits for good", async () => {
@@ -6382,289 +6489,357 @@ test("A63 RC2-3 words in her bank boxes reach the distress scan first though not
   }
 });
 
-test("A64 RC3-1 nothing on her payout form keeps her press from the distress scan: Save opens by the shared rule alone over her words as she typed them, her press goes straight to the shared press, busy is her press's own, and the browser's own validation never refuses her press", () => {
-  // each form as the TypeScript compiler reads it (`compiledForm`). AN-1's harm (a crisis typed in her own script never
+test("A64 RC3-1 nothing on her payout form keeps her press from the distress scan: Save waits only on her press and the scan, her press goes straight to the shared press, busy is her press's own, and the browser's own validation never refuses her press (re-derived for the step kit, 29 Nov 2026, lane A2b)", () => {
+  // the form as the TypeScript compiler reads it (`compiledForm`). AN-1's harm (a crisis typed in her own script never
   // reaches the scan, and no helplines show) came back with every suite green through one expression: in Save's disabled
   // (the re-check's X08, X09), a validity message set as she types (X23) or a pattern on a box (X24), the browser then
-  // refusing to submit her form. The form is right today; this holds it so
-  const FORMS = [
-    {
-      file: "FromAiaicCard.tsx",
-      component: "DestinationForm",
-      // Save waits only on the shared rule over her form (`ready`), on her press, and while the scan is asked
-      save: ["!ready", "busy", "scan.scanning"],
-      rule: "destinationSaveOpen",
-      ready: "destinationSaveOpen(typed)",
-      // her press: the shared press over her form, with the scan asked in her language
-      press: "pressDestination",
-      pressArgs: ["typed"],
-      lang: "activeLang",
-      // what the rule and her press read: each box's state, as its own property of `typed`
-      into: "typed",
-      typed: {
-        upi: "upi",
-        name: "name",
-        account: "account",
-        ifsc: "ifsc",
-      } as Record<string, string>,
-      // no box cuts what she types
-      cut: {} as Record<string, string>,
-    },
-  ];
-  // the browser's own rules a box can carry: a form with a box that breaks one is not submitted, so her press never runs
+  // refusing to submit her form. Since 29 Nov 2026 her details are on the step kit: Save is the check step's one press,
+  // her boxes the kit's; the same harms are held over the form and over the kit's own parts
+  const form = { file: "FromAiaicCard.tsx", component: "DestinationForm" };
+  const TYPED = ["upi", "name", "account", "ifsc"];
+  const lang = "activeLang";
+  // the browser's own rules a box can carry: a box that breaks one keeps a form from being submitted
   const BROWSER_RULES = ["required", "pattern", "min", "max", "step", "minlength"];
   // the browser's own validity, set or asked from code
   const VALIDITY = ["setCustomValidity", "reportValidity", "checkValidity", "requestSubmit"];
-  for (const form of FORMS) {
-    const {
-      source,
-      checker,
-      at,
-      all,
-      nodes,
-      inside,
-      symbolOf,
-      own,
-      refs,
-      tagOf,
-      attrOf,
-      attrAround,
-      elementOf,
-      inPress,
-      saveOpen,
-    } = compiledForm(form);
-    const flat = (n: ts.Node) => n.getText(source).replace(/\s+/g, "");
-    // a name the form imports under its own name, and where from
-    const importedFrom = (id: ts.Identifier) => {
-      const d = checker.getSymbolAtLocation(id)?.declarations?.[0];
-      if (!d || !ts.isImportSpecifier(d) || (d.propertyName ?? d.name).text !== id.text)
-        return undefined;
-      const from = d.parent.parent.parent.moduleSpecifier;
-      return ts.isStringLiteral(from) ? from.text : undefined;
-    };
-    const declOf = (name: string) => {
-      const d = own.get(name)?.decl;
-      return d && ts.isVariableDeclaration(d) ? d : undefined;
-    };
-    // 1. Save's disabled is the shared rule alone: its `||` operands exactly these, and every name in it the form's own
-    // or the rule imported from @/lib/aiaic-trade (which opens on any words in her boxes: A52, A60)
-    const disabled = saveOpen.initializer;
-    assert.ok(
-      disabled && ts.isJsxExpression(disabled) && disabled.expression,
-      `${form.file}: Save's disabled`,
-    );
-    const operands = (e: ts.Expression): ts.Expression[] => {
-      while (ts.isParenthesizedExpression(e)) e = e.expression;
-      return ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.BarBarToken
-        ? [...operands(e.left), ...operands(e.right)]
-        : [e];
-    };
-    assert.deepEqual(
-      operands(disabled.expression).map(flat).sort(),
-      [...form.save].sort(),
-      `${at(saveOpen)} Save waits only on ${form.save.join(" || ")}`,
-    );
-    for (const n of nodes)
+  const {
+    source,
+    checker,
+    at,
+    all,
+    nodes,
+    elements,
+    own,
+    refs,
+    tagOf,
+    attrOf,
+    attrAround,
+    elementOf,
+    inPress,
+    inside,
+    save,
+    saveOpen,
+  } = compiledForm(form);
+  const flat = (n: ts.Node) => n.getText(source).replace(/\s+/g, "");
+  // a name the form imports under its own name, and where from
+  const importedFrom = (id: ts.Identifier) => {
+    const d = checker.getSymbolAtLocation(id)?.declarations?.[0];
+    if (!d || !ts.isImportSpecifier(d) || (d.propertyName ?? d.name).text !== id.text)
+      return undefined;
+    const from = d.parent.parent.parent.moduleSpecifier;
+    return ts.isStringLiteral(from) ? from.text : undefined;
+  };
+  const declOf = (name: string) => {
+    const d = own.get(name)?.decl;
+    return d && ts.isVariableDeclaration(d) ? d : undefined;
+  };
+  // 1. Save (the check step's one press) waits only on her press and while the scan is asked: its `pending` exactly
+  // `busy || scan.scanning`, the form's own; nothing holds it (no `held`); and her details' Continue is the kit's, which
+  // is never disabled (C.3: "A Continue is never disabled")
+  const pending = saveOpen.initializer;
+  assert.ok(
+    pending && ts.isJsxExpression(pending) && pending.expression,
+    `${form.file}: Save's pending`,
+  );
+  const operands = (e: ts.Expression): ts.Expression[] => {
+    while (ts.isParenthesizedExpression(e)) e = e.expression;
+    return ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.BarBarToken
+      ? [...operands(e.left), ...operands(e.right)]
+      : [e];
+  };
+  assert.deepEqual(
+    operands(pending.expression).map(flat).sort(),
+    ["busy", "scan.scanning"],
+    `${at(saveOpen)} Save waits only on busy || scan.scanning`,
+  );
+  assert.equal(attrOf(save, "held"), undefined, `${at(save)} nothing holds Save shut`);
+  const kit = kitSource();
+  const continueButton = kit.part("ContinueButton");
+  const buttons = kit.elementsOf(continueButton, "button");
+  assert.equal(buttons.length, 1, "the kit's Continue");
+  assert.equal(
+    kit.attrOf(buttons[0] as ts.JsxOpeningLikeElement, "disabled"),
+    undefined,
+    "Continue is never disabled",
+  );
+  const scan = declOf("scan")?.initializer;
+  assert.ok(
+    scan &&
+      ts.isCallExpression(scan) &&
+      ts.isIdentifier(scan.expression) &&
+      flat(scan) === "useScanBeforeRefusing()" &&
+      importedFrom(scan.expression) === "@/lib/aiaic-scan",
+    `${form.file}: scan is the shared hook (its state: A58)`,
+  );
+  // her boxes' crisis reader on Continue is that shared scan: a new read each time, through the kit's readForCrisis
+  const read = declOf("read")?.initializer;
+  assert.equal(
+    read ? flat(read).replace(/,\)/g, ")") : "",
+    "useCallback<CrisisRead>(async(words)=>{scanNow.current.reset();returnreadForCrisis(scanNow.current,words,activeLang);},[activeLang])",
+    `${form.file}: her boxes are read by the shared scan`,
+  );
+  assert.equal(
+    flat(declOf("scanNow")?.initializer as ts.Node),
+    "useRef(scan)",
+    `${form.file}: scanNow`,
+  );
+  const boxStep = elements.filter((n) => tagOf(n) === "BoxStep");
+  assert.equal(boxStep.length, 1, `${form.file}: her boxes`);
+  assert.equal(
+    attrOf(boxStep[0] as ts.JsxOpeningLikeElement, "read")?.initializer?.getText(source),
+    "{read}",
+    `${form.file}: her boxes read by it`,
+  );
+  // 2. her press goes straight to the shared press over her form as typed: send clears the form's problem and the
+  // scan's state, then awaits pressDestination of @/lib/aiaic-trade (A52, A58, A60 and A63 run it), handed the shared
+  // scan's refuse and readFirst and the form's give; nothing in it can end her press unread
+  const sent = declOf("send")?.initializer;
+  assert.ok(sent && ts.isArrowFunction(sent) && ts.isBlock(sent.body), `${form.file}: send`);
+  const steps = sent.body.statements;
+  assert.deepEqual(
+    steps.map((s, i) => (i < 2 ? flat(s) : ts.SyntaxKind[s.kind])),
+    ["setProblem(null);", "scan.reset();", "ExpressionStatement"],
+    `${form.file}: her press clears the form's problem and the scan's state, then the shared press, and nothing else`,
+  );
+  const last = steps[2];
+  const awaited =
+    last && ts.isExpressionStatement(last) && ts.isAwaitExpression(last.expression)
+      ? last.expression.expression
+      : undefined;
+  assert.ok(
+    awaited && ts.isCallExpression(awaited) && ts.isIdentifier(awaited.expression),
+    `${form.file}: her press awaits the shared press`,
+  );
+  assert.equal(awaited.expression.text, "pressDestination", `${form.file}: the shared press`);
+  assert.equal(
+    importedFrom(awaited.expression),
+    "@/lib/aiaic-trade",
+    `${form.file}: pressDestination is the shared press`,
+  );
+  const wired = awaited.arguments[awaited.arguments.length - 1];
+  assert.deepEqual(
+    awaited.arguments.slice(0, -1).map(flat),
+    ["typed"],
+    `${form.file}: the shared press over her form as typed`,
+  );
+  assert.ok(wired && ts.isObjectLiteralExpression(wired), `${form.file}: what the press is handed`);
+  const handed = new Map(
+    wired.properties.map((p) => [
+      ts.isSpreadAssignment(p) ? "..." : p.name.getText(source),
+      ts.isPropertyAssignment(p) ? flat(p.initializer) : ts.SyntaxKind[p.kind],
+    ]),
+  );
+  assert.deepEqual(
+    [...handed.keys()].sort(),
+    ["give", "readFirst", "refuse"],
+    `${form.file}: the press is handed refuse, readFirst and give, nothing else`,
+  );
+  assert.ok(
+    handed.get("refuse")?.startsWith(`(words,refusal)=>scan.refuse(words,${lang},refusal,`),
+    `${form.file}: refuse is the shared scan's, her words read before the refusal is said`,
+  );
+  assert.equal(
+    handed.get("readFirst"),
+    `(words)=>scan.readFirst(words,${lang},give)`,
+    `${form.file}: readFirst is the shared scan's, then give`,
+  );
+  assert.equal(
+    handed.get("give"),
+    "ShorthandPropertyAssignment",
+    `${form.file}: give is the form's own`,
+  );
+  // 3. busy is her press's own: a state of the form's, set only inside her press
+  const busy = own.get("busy")?.decl;
+  assert.ok(
+    busy &&
+      ts.isBindingElement(busy) &&
+      ts.isArrayBindingPattern(busy.parent) &&
+      flat(busy.parent.parent) === "[busy,setBusy]=useState(false)",
+    `${form.file}: busy is a state of the form's own`,
+  );
+  const setBusy = own.get("setBusy")?.symbol;
+  assert.ok(setBusy, `${form.file}: setBusy`);
+  assert.deepEqual(
+    refs(setBusy)
+      .filter((r) => !inPress(r))
+      .map(at),
+    [],
+    `${form.file}: busy set only inside her press`,
+  );
+  // 4. her words reach the shared rule and her press as she typed them: outside her press, each box's state is read only
+  // as itself, twice: into `typed` as its own property, and into the kit's boxes as its own property
+  const into = declOf("typed")?.initializer;
+  const boxesInto = declOf("boxes")?.initializer;
+  assert.ok(into && boxesInto, `${form.file}: typed and boxes`);
+  assert.equal(
+    flat(boxesInto),
+    "destinationBoxes(t,kind,{upi,name,account,ifsc})",
+    `${form.file}: her boxes are the kit's, each holding what she typed`,
+  );
+  const elsewhere: string[] = [];
+  for (const v of TYPED) {
+    const s = own.get(v)?.symbol;
+    assert.ok(s, `${form.file}: the box ${v}`);
+    let carried = 0;
+    for (const r of refs(s)) {
+      if (inPress(r)) continue;
+      const p = r.parent;
       if (
-        ts.isIdentifier(n) &&
-        inside(n, disabled) &&
-        !(ts.isPropertyAccessExpression(n.parent) && n.parent.name === n)
+        ts.isShorthandPropertyAssignment(p) &&
+        p.name === r &&
+        (inside(r, into) || inside(r, boxesInto))
       )
-        assert.ok(
-          (own.has(n.text) && own.get(n.text)?.symbol === symbolOf(n)) ||
-            (n.text === form.rule && importedFrom(n) === "@/lib/aiaic-trade"),
-          `${at(n)} ${n.text} in Save's disabled: the form's own, or the shared rule`,
-        );
-    if (form.ready) {
-      // Cashfree's `ready`: the shared rule over her form as typed, and nothing else
-      const ready = declOf("ready")?.initializer;
-      assert.equal(
-        ready ? flat(ready) : "",
-        form.ready,
-        `${form.file}: ready is the shared rule over her form, nothing else`,
-      );
-      assert.ok(ready && ts.isCallExpression(ready) && ts.isIdentifier(ready.expression));
-      assert.equal(
-        importedFrom(ready.expression),
-        "@/lib/aiaic-trade",
-        `${form.file}: ${form.rule} is the shared rule`,
-      );
+        carried += 1;
+      else elsewhere.push(`${at(r)} ${v}`);
     }
-    const scan = declOf("scan")?.initializer;
-    assert.ok(
-      scan &&
-        ts.isCallExpression(scan) &&
-        ts.isIdentifier(scan.expression) &&
-        flat(scan) === "useScanBeforeRefusing()" &&
-        importedFrom(scan.expression) === "@/lib/aiaic-scan",
-      `${form.file}: scan is the shared hook (its state: A58)`,
-    );
-    // 2. her press goes straight to the shared press over her form as typed: send clears the form's problem and the
-    // scan's state, then awaits pressDestination of @/lib/aiaic-trade (A52, A58, A60 and A63 run it),
-    // handed the shared scan's refuse and readFirst and the form's give; nothing in it can end her press unread
-    const sent = declOf("send")?.initializer;
-    assert.ok(sent && ts.isArrowFunction(sent) && ts.isBlock(sent.body), `${form.file}: send`);
-    const steps = sent.body.statements;
-    assert.deepEqual(
-      steps.map((s, i) => (i < 2 ? flat(s) : ts.SyntaxKind[s.kind])),
-      ["setProblem(null);", "scan.reset();", "ExpressionStatement"],
-      `${form.file}: her press clears the form's problem and the scan's state, then the shared press, and nothing else`,
-    );
-    const last = steps[2];
-    const awaited =
-      last && ts.isExpressionStatement(last) && ts.isAwaitExpression(last.expression)
-        ? last.expression.expression
-        : undefined;
-    assert.ok(
-      awaited && ts.isCallExpression(awaited) && ts.isIdentifier(awaited.expression),
-      `${form.file}: her press awaits the shared press`,
-    );
-    assert.equal(awaited.expression.text, form.press, `${form.file}: the shared press`);
-    assert.equal(
-      importedFrom(awaited.expression),
-      "@/lib/aiaic-trade",
-      `${form.file}: ${form.press} is the shared press`,
-    );
-    const wired = awaited.arguments[awaited.arguments.length - 1];
-    assert.deepEqual(
-      awaited.arguments.slice(0, -1).map(flat),
-      form.pressArgs,
-      `${form.file}: the shared press over her form as typed`,
-    );
-    assert.ok(
-      wired && ts.isObjectLiteralExpression(wired),
-      `${form.file}: what the press is handed`,
-    );
-    const handed = new Map(
-      wired.properties.map((p) => [
-        ts.isSpreadAssignment(p) ? "..." : p.name.getText(source),
-        ts.isPropertyAssignment(p) ? flat(p.initializer) : ts.SyntaxKind[p.kind],
-      ]),
-    );
-    assert.deepEqual(
-      [...handed.keys()].sort(),
-      ["give", "readFirst", "refuse"],
-      `${form.file}: the press is handed refuse, readFirst and give, nothing else`,
-    );
-    assert.ok(
-      handed.get("refuse")?.startsWith(`(words,refusal)=>scan.refuse(words,${form.lang},refusal,`),
-      `${form.file}: refuse is the shared scan's, her words read before the refusal is said`,
-    );
-    assert.equal(
-      handed.get("readFirst"),
-      `(words)=>scan.readFirst(words,${form.lang},give)`,
-      `${form.file}: readFirst is the shared scan's, then give`,
-    );
-    assert.equal(
-      handed.get("give"),
-      "ShorthandPropertyAssignment",
-      `${form.file}: give is the form's own`,
-    );
-    // 3. busy is her press's own: a state of the form's, set only inside her press
-    const busy = own.get("busy")?.decl;
-    assert.ok(
-      busy &&
-        ts.isBindingElement(busy) &&
-        ts.isArrayBindingPattern(busy.parent) &&
-        flat(busy.parent.parent) === "[busy,setBusy]=useState(false)",
-      `${form.file}: busy is a state of the form's own`,
-    );
-    const setBusy = own.get("setBusy")?.symbol;
-    assert.ok(setBusy, `${form.file}: setBusy`);
-    assert.deepEqual(
-      refs(setBusy)
-        .filter((r) => !inPress(r))
-        .map(at),
-      [],
-      `${form.file}: busy set only inside her press`,
-    );
-    // 4. her words reach the rule and her press as she typed them: outside her press and her own box, each box's state is
-    // read only as itself, once, the value of its own property of `typed`
-    const into = declOf(form.into)?.initializer;
-    assert.ok(into, `${form.file}: ${form.into}`);
-    const elsewhere: string[] = [];
-    for (const [v, prop] of Object.entries(form.typed)) {
-      const s = own.get(v)?.symbol;
-      assert.ok(s, `${form.file}: the box ${v}`);
-      let carried = 0;
-      for (const r of refs(s)) {
-        if (inPress(r)) continue;
-        const attr = attrAround(r);
-        if (
-          attr &&
-          attr.name.getText(source) === "value" &&
-          tagOf(elementOf(attr)) === "input" &&
-          attr.initializer !== undefined &&
-          flat(attr.initializer) === `{${v}}`
-        )
-          continue; // its own box
-        const p = r.parent;
-        const itself =
-          (ts.isShorthandPropertyAssignment(p) && p.name === r && prop === v) ||
-          (ts.isPropertyAssignment(p) && p.initializer === r && p.name.getText(source) === prop);
-        if (itself && inside(r, into)) carried += 1;
-        else elsewhere.push(`${at(r)} ${v}`);
-      }
-      assert.equal(
-        carried,
-        1,
-        `${form.file}: ${v} reaches ${form.into} as she typed it, as its ${prop}`,
-      );
-    }
-    assert.deepEqual(
-      elsewhere,
-      [],
-      `${form.file}: what she typed is read outside her press and her box only as itself, into ${form.into}`,
-    );
-    // 5. the browser's own validation never refuses her press: no box carries a rule of the browser's, or a type but text
-    // or a tick, and none cuts what she types but as today; nothing is spread onto an element or handed a ref; no element
-    // handles an event but a button's click, the form's submit and a box's change (each only keeps what she types: A62);
-    // and nothing in the form's file sets or asks a validity of the browser's
-    const refused: string[] = [];
-    for (const el of nodes.filter(
-      (n): n is ts.JsxOpeningLikeElement =>
-        ts.isJsxSelfClosingElement(n) || ts.isJsxOpeningElement(n),
-    )) {
-      const tag = tagOf(el);
-      const box = ["input", "textarea", "select"].includes(tag);
-      for (const a of el.attributes.properties) {
-        if (!ts.isJsxAttribute(a)) {
+    assert.equal(carried, 2, `${form.file}: ${v} reaches typed and her box as she typed it`);
+  }
+  assert.deepEqual(
+    elsewhere,
+    [],
+    `${form.file}: what she typed is read outside her press only as itself, into typed and her box`,
+  );
+  // 5. the browser's own validation never refuses her press. The form's own elements: no box carries a rule of the
+  // browser's or a type but her tick's; nothing is spread onto a page element or handed a ref; a page element handles
+  // only a button's click and her tick's change; a part of the kit is handed only its own presses (a choice, Continue and
+  // her boxes' text, Change, the check's press), and a step only its flow's own props. Her boxes (`destinationBoxes`)
+  // carry no type but text, no length and no rule; the kit's box carries none of the browser's rules. Nothing in the
+  // form's file or the kit's sets or asks a validity of the browser's
+  const KIT_PROPS: Record<string, string[]> = {
+    ChoiceStep: ["onChoose"],
+    BoxStep: ["onDone", "onType"],
+    CheckStep: ["onPress"],
+    ContinueButton: ["onClick"],
+    Step: ["onChange"],
+  };
+  const refused: string[] = [];
+  for (const el of elements) {
+    const tag = tagOf(el);
+    const page = /^[a-z]/.test(tag);
+    const box = ["input", "textarea", "select"].includes(tag);
+    for (const a of el.attributes.properties) {
+      if (!ts.isJsxAttribute(a)) {
+        const spread = flat(a);
+        if (!(tag === "Step" && /^\{\.\.\.flow\.stepProps\("[a-z]+"\)\}$/.test(spread)))
           refused.push(`${at(a)} something spread onto a <${tag}>`);
-          continue;
-        }
-        const name = a.name.getText(source);
-        const value = a.initializer ? flat(a.initializer) : "";
-        if (name === "ref") refused.push(`${at(a)} a ref on a <${tag}>`);
-        else if (
-          /^on[a-z]/i.test(name) &&
-          !(
-            (name === "onClick" && tag === "button") ||
-            (name === "onSubmit" && tag === "form") ||
-            (name === "onChange" && tag === "input")
-          )
-        )
-          refused.push(`${at(a)} ${name} on a <${tag}>`);
-        else if (box && BROWSER_RULES.includes(name.toLowerCase()))
-          refused.push(`${at(a)} ${name} on a box`);
-        else if (box && name === "type" && !['"text"', '"checkbox"'].includes(value))
-          refused.push(`${at(a)} type=${value} on a box`);
-        else if (box && name.toLowerCase() === "maxlength") {
-          const holds = attrOf(el, "value")?.initializer;
-          const v = Object.keys(form.typed).find(
-            (t) => holds !== undefined && flat(holds) === `{${t}}`,
-          );
-          if (v === undefined || form.cut[v] !== value || name !== "maxLength")
-            refused.push(`${at(a)} ${name}=${value} cuts what she types`);
-        }
+        continue;
       }
+      const name = a.name.getText(source);
+      const value = a.initializer ? flat(a.initializer) : "";
+      if (name === "ref") refused.push(`${at(a)} a ref on a <${tag}>`);
+      else if (/^on[A-Z]/.test(name)) {
+        const fine = page
+          ? (name === "onClick" && tag === "button") || (name === "onChange" && tag === "input")
+          : (KIT_PROPS[tag] ?? []).includes(name);
+        if (!fine) refused.push(`${at(a)} ${name} on a <${tag}>`);
+        if (tag === "Step" && name === "onChange" && value !== "{null}")
+          refused.push(`${at(a)} a step's Change not its flow's own`);
+      } else if (box && BROWSER_RULES.includes(name.toLowerCase()))
+        refused.push(`${at(a)} ${name} on a box`);
+      else if (box && name === "type" && value !== '"checkbox"')
+        refused.push(`${at(a)} type=${value} on a box`);
+      else if (box && name.toLowerCase() === "maxlength") refused.push(`${at(a)} ${name} on a box`);
     }
-    for (const n of all)
-      if ((ts.isIdentifier(n) || ts.isStringLiteralLike(n)) && VALIDITY.includes(n.text))
-        refused.push(`${at(n)} ${n.text}`);
-    assert.deepEqual(
-      refused,
-      [],
-      `${form.file}: the browser's own validation never refuses her press, and nothing but a press and her boxes' own setters handles what she does`,
+  }
+  // her boxes as the form hands them to the kit (`destinationBoxes`, src/lib/aiaic-dest-steps.ts)
+  const stepsFile = path.join(APP, "src", "lib", "aiaic-dest-steps.ts");
+  const steps5 = ts.createSourceFile(
+    stepsFile,
+    fs.readFileSync(stepsFile, "utf-8"),
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TS,
+  );
+  const inSteps: ts.Node[] = [];
+  const gather = (n: ts.Node): void => {
+    inSteps.push(n);
+    ts.forEachChild(n, gather);
+  };
+  gather(steps5);
+  const boxesFn = inSteps.find(
+    (n): n is ts.FunctionDeclaration =>
+      ts.isFunctionDeclaration(n) && n.name?.text === "destinationBoxes",
+  );
+  assert.ok(boxesFn?.body, "destinationBoxes");
+  const boxKeys = inSteps
+    .filter((n): n is ts.PropertyAssignment => ts.isPropertyAssignment(n) && inside(n, boxesFn))
+    .map((p) => p.name.getText(steps5));
+  for (const k of boxKeys)
+    if (["type", "maxLength", "pattern", "required", "minLength"].includes(k))
+      refused.push(`destinationBoxes: a box's ${k}`);
+  assert.deepEqual(
+    [...new Set(boxKeys)].sort(),
+    ["check", "hint", "inputMode", "label", "name", "testid", "value", "words"],
+    `${form.file}: each of her boxes is said by these and nothing else`,
+  );
+  // the kit's own box
+  const kitBox = kit.elementsOf(kit.part("BoxStep"), "input")[0] as ts.JsxOpeningLikeElement;
+  for (const a of kitBox.attributes.properties) {
+    if (!ts.isJsxAttribute(a)) {
+      refused.push("the kit's box: something spread onto it");
+      continue;
+    }
+    const name = a.name.getText(kit.source);
+    if (BROWSER_RULES.includes(name.toLowerCase())) refused.push(`the kit's box: ${name}`);
+    if (name === "type" && kit.flat(a.initializer as ts.Node) !== '{b.type??"text"}')
+      refused.push(`the kit's box: type ${kit.flat(a.initializer as ts.Node)}`);
+  }
+  for (const n of all)
+    if ((ts.isIdentifier(n) || ts.isStringLiteralLike(n)) && VALIDITY.includes(n.text))
+      refused.push(`${at(n)} ${n.text}`);
+  for (const n of inSteps)
+    if ((ts.isIdentifier(n) || ts.isStringLiteralLike(n)) && VALIDITY.includes(n.text))
+      refused.push(`aiaic-dest-steps.ts: ${n.text}`);
+  for (const n of kit.all)
+    if ((ts.isIdentifier(n) || ts.isStringLiteralLike(n)) && VALIDITY.includes(n.text))
+      refused.push(`StepFlow.tsx: ${n.text}`);
+  assert.deepEqual(
+    refused,
+    [],
+    `${form.file}: the browser's own validation never refuses her press, and nothing but her presses and her boxes' own text handles what she does`,
+  );
+  void attrAround;
+  void elementOf;
+  void nodes;
+});
+
+test("A65 her details on the kit are refused box by box by the press's own rule: destinationBoxRefusal gives each box the code destinationRefusal gives a form wrong only in that box (29 Nov 2026, lane A2b)", () => {
+  const complete: DestinationTyped = {
+    kind: "bank_account",
+    upi: "",
+    name: "Recording Farmer",
+    ...TEST_BANK,
+    agreed: true,
+    notice: true,
+  };
+  const cases: ["name" | "account" | "ifsc" | "upi", string][] = [
+    ["name", "Ram"],
+    ["name", "R. Kumar"],
+    ["name", " Ra "],
+    ["name", ""],
+    ["name", "Recording Farmer"],
+    ["name", "Recording  Farmer"],
+    ["account", "1234"],
+    ["account", "1 2 3 4"],
+    ["account", "0262 9180 0001 191"],
+    ["account", "A".repeat(36)],
+    ["account", ""],
+    ["ifsc", "YESB000026"],
+    ["ifsc", " YESB0000262 "],
+    ["ifsc", ""],
+    ["upi", "no-at-sign"],
+    ["upi", "success@upi"],
+    ["upi", "  success@upi  "],
+    ["upi", `${"a".repeat(300)}@upi`],
+    ["upi", ""],
+  ];
+  for (const [box, typed] of cases) {
+    const f: DestinationTyped =
+      box === "upi" ? { ...complete, kind: "upi_id", upi: typed } : { ...complete, [box]: typed };
+    assert.equal(
+      destinationBoxRefusal(box, typed),
+      destinationRefusal(f),
+      `${box} "${typed.slice(0, 24)}": the same code as the press's own rule`,
     );
   }
 });

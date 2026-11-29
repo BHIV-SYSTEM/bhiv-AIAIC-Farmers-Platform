@@ -1,0 +1,16 @@
+{
+  "_recorded": {
+    "what": "the body her payout form handed giveMyDestination for each of KA20P's presses (the press key aside)",
+    "form": "FromAiaicCard.tsx DestinationForm, one screen, before the step kit (Annapoorna 4cf6664)",
+    "on": "2026-11-29",
+    "by": "tests/aiaic_sell_kit_dom_suite.ts KA20P with AIAIC_RECORD_PAYOUT_BODIES=1"
+  },
+  "bodies": {
+    "p1": "{\"agreed\":true,\"replace\":false,\"notice_version\":\"xn-3900a20c8640\",\"read_in\":\"en\",\"kind\":\"upi_id\",\"upi_id\":\"success@upi\"}",
+    "p2": "{\"agreed\":true,\"replace\":false,\"notice_version\":\"xn-3900a20c8640\",\"read_in\":\"en\",\"kind\":\"upi_id\",\"upi_id\":\"success@upi\"}",
+    "p3": "{\"agreed\":true,\"replace\":false,\"notice_version\":\"xn-3900a20c8640\",\"read_in\":\"mr\",\"kind\":\"bank_account\",\"name\":\"Recording Farmer\",\"account_number\":\"026291800001191\",\"ifsc\":\"YESB0000262\"}",
+    "p4": "{\"agreed\":true,\"replace\":true,\"notice_version\":\"xn-3900a20c8640\",\"read_in\":\"hi\",\"kind\":\"bank_account\",\"name\":\"Recording Farmer\",\"account_number\":\"026291800001191\",\"ifsc\":\"YESB0000262\"}",
+    "p5": "{\"agreed\":true,\"replace\":true,\"notice_version\":\"xn-3900a20c8640\",\"read_in\":\"mr\",\"kind\":\"upi_id\",\"upi_id\":\"success@upi\"}",
+    "p6": "{\"agreed\":true,\"replace\":false,\"notice_version\":\"xn-3900a20c8640\",\"read_in\":\"hi\",\"kind\":\"bank_account\",\"name\":\"Recording Farmer\",\"account_number\":\"026291800001191\",\"ifsc\":\"YESB0000262\"}"
+  }
+}

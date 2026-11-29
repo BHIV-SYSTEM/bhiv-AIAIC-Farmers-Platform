@@ -129,6 +129,11 @@ export const AIAIC_EN: Dict = {
   "aiaic.dest.ifsc": "IFSC (11 letters and numbers)",
   "aiaic.dest.agree": "I have read the notice above and I agree.",
   "aiaic.dest.save": "Save where my money goes",
+  "aiaic.dest.step.details": "Your UPI ID or bank account",
+  "aiaic.dest.step.notice": "AIAIC's notice",
+  "aiaic.dest.step.check": "Check, then save",
+  "aiaic.dest.no_notice":
+    "AIAIC's notice did not reach this page, so nothing can be saved here. Open this page again.",
   "aiaic.dest.change": "Change",
   "aiaic.dest.remove": "Remove",
   "aiaic.dest.remove_ask":
@@ -1521,6 +1526,11 @@ export const AIAIC_MR: Dict = {
   "aiaic.dest.ifsc": "आयएफएससी (11 अक्षरे व अंक)",
   "aiaic.dest.agree": "वरील सूचना मी वाचली आणि मला मान्य आहे.",
   "aiaic.dest.save": "माझे पैसे कुठे जावे ते जतन करा",
+  "aiaic.dest.step.details": "तुमचा यूपीआय आयडी किंवा बँक खाते",
+  "aiaic.dest.step.notice": "AIAIC ची सूचना",
+  "aiaic.dest.step.check": "तपासा, मग जतन करा",
+  "aiaic.dest.no_notice":
+    "AIAIC ची सूचना या पानावर आली नाही, म्हणून इथे काहीही जतन होऊ शकत नाही. हे पान पुन्हा उघडा.",
   "aiaic.dest.change": "बदला",
   "aiaic.dest.remove": "काढा",
   "aiaic.dest.remove_ask":
@@ -2916,6 +2926,11 @@ export const AIAIC_HI: Dict = {
   "aiaic.dest.ifsc": "आईएफ़एससी (11 अक्षर और अंक)",
   "aiaic.dest.agree": "ऊपर की सूचना मैंने पढ़ी और मुझे मंज़ूर है।",
   "aiaic.dest.save": "मेरे पैसे कहाँ जाएँ, सहेजें",
+  "aiaic.dest.step.details": "आपकी यूपीआई आईडी या बैंक खाता",
+  "aiaic.dest.step.notice": "AIAIC की सूचना",
+  "aiaic.dest.step.check": "जाँचें, फिर सहेजें",
+  "aiaic.dest.no_notice":
+    "AIAIC की सूचना इस पेज पर नहीं आई, इसलिए यहाँ कुछ भी सहेजा नहीं जा सकता। यह पेज फिर से खोलें।",
   "aiaic.dest.change": "बदलें",
   "aiaic.dest.remove": "हटाएँ",
   "aiaic.dest.remove_ask":

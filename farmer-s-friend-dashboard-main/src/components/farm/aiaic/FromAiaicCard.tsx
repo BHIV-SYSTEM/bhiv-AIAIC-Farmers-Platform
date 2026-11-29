@@ -11,10 +11,11 @@
  * provider (since 4 Nov 2026 Cashfree, as AIAIC names it: `x_destination.provider`) and AIAIC keeps only a masked hint.
  * She removes it here by her own press too, and AIAIC asks that provider to delete it (the audit of 28 Oct 2026:
  * MONEY-07, -11; PRIVACY-03, -04, -05, -14). A bank account's name is Cashfree's rule: English letters and spaces
- * only, said as a plain hint under the box, never changed for her (AIAIC's `account_name_letters_only`). NO RULE OF
- * THIS PHONE KEEPS HER WORDS FROM THE DISTRESS SCAN (the audit of 4 Nov 2026, AN-1; the platform's rule D-105): Save
- * can be pressed whenever her box holds words, and a press this phone would refuse has them read for distress first, as
- * the registration form does; a crisis gets AIAIC's crisis card, anything else the refusal in AIAIC's own code. Words
+ * only, said as a plain hint by the box, never changed for her (AIAIC's `account_name_letters_only`). NO RULE OF
+ * THIS PHONE KEEPS HER WORDS FROM THE DISTRESS SCAN (the audit of 4 Nov 2026, AN-1; the platform's rule D-105): since
+ * 29 Nov 2026 her details are on the step kit (`DestinationForm`'s own comment), where Continue reads her words for
+ * distress before any refusal of this phone, and her press, as before, has them read first wherever this phone would
+ * refuse, as the registration form does; a crisis gets AIAIC's crisis card, anything else the refusal in AIAIC's own code. Words
  * in the account or IFSC box are read too, never a digit typed in either box or a well-formed IFSC (the re-check, RC-3,
  * RC2-4): the account box keeps the spaces she types (they leave the number only when it goes to AIAIC), and the IFSC
  * box cuts nothing off.
@@ -25,7 +26,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Circle, IndianRupee, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 
 import { problemShown, useScanBeforeRefusing } from "@/lib/aiaic-scan";
 import type { DestinationTyped, FromAiaic, XDestination, XNotice } from "@/lib/aiaic-trade";
@@ -33,7 +34,6 @@ import {
   dayOf,
   destinationGivenBefore,
   destinationName,
-  destinationSaveOpen,
   holdsShown,
   moneySteps,
   pressDestination,
@@ -43,10 +43,21 @@ import {
   sendingSaid,
 } from "@/lib/aiaic-trade";
 import { endMyDestination, giveMyDestination } from "@/lib/aiaic-trade.functions";
+import { destinationBoxes, destinationParts } from "@/lib/aiaic-dest-steps";
 import { useI18n } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
 
 import { ProblemCard } from "./AiaicBits";
+import {
+  BoxStep,
+  CheckStep,
+  ChoiceStep,
+  ContinueButton,
+  FieldError,
+  Flow,
+  Step,
+  type CrisisRead,
+} from "./kit/StepFlow";
+import { readForCrisis, useStepFlow, type StepDef } from "./kit/useStepFlow";
 
 const rupees = (n: number | null | undefined) =>
   n === null || n === undefined
@@ -57,8 +68,6 @@ const newKey = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
     ? `ann-${crypto.randomUUID()}`
     : `ann-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
-const INPUT =
-  "mt-1 block min-h-12 w-full rounded-xl border-2 border-border bg-background px-3 text-base font-semibold";
 type Problem = Parameters<typeof ProblemCard>[0]["problem"];
 
 function NoticeText({ notice }: { notice: XNotice }) {
@@ -147,6 +156,24 @@ function RemoveDestination({ provider }: { provider: string | null | undefined }
   );
 }
 
+/**
+ * HER PAYOUT DETAILS ON THE STEP KIT (29 Nov 2026; lane A2b, item 2: A-D287, ANN-W5; DESIGN_UPDATE_2026-11-11 C.2 to
+ * C.11; lane A-b's plan of 12 Nov 2026). Four steps, one decision a screen, a fixed count:
+ *   1. KIND: a UPI ID or a bank account (a large amount: the bank first, and the line that a UPI ID cannot take it);
+ *   2. HER DETAILS: the kit's boxes (the UPI ID; or the name with Cashfree's rule as its hint, the account, the IFSC). On
+ *      Continue the CRISIS READER FIRST (the shared scan, D-105): each box's words as the press reads them today
+ *      (`destinationWords`' parts: no digit, and no IFSC in its shape, ever goes to the scan), then each box's own refusal
+ *      beside it (`destinationBoxRefusal`: `destinationRefusal`'s rules by box, the same codes); a crisis gets AIAIC's
+ *      crisis card and nothing moves;
+ *   3. AIAIC'S NOTICE in her language, and her tick (no notice: nothing can be saved, and the step says why);
+ *   4. THE CHECK: what AIAIC will be given, each part with Change, then ONE press, "Save where my money goes".
+ * THE PRESS IS TODAY'S, UNCHANGED: `send` is the shared `pressDestination` over her form as typed (her words read for
+ * distress first wherever this phone would refuse, or her bank boxes hold words), and `give` sends the same body as the
+ * one-screen form did, byte for byte (the sell kit suite's KA20P holds it against the bodies recorded from that form),
+ * under a new key every press. AIAIC decides; its refusal is said under the check, her details kept.
+ * NOTHING SHE TYPED IS LOST: the form keeps each box's text (in memory only) while its step is closed, so Change, a step
+ * back, a refusal or a crisis card opens her boxes as she left them; a kind changed opens her details to check again.
+ */
 export function DestinationForm({
   dest,
   notice,
@@ -162,9 +189,26 @@ export function DestinationForm({
   const qc = useQueryClient();
   const fn = useServerFn(giveMyDestination);
   const scan = useScanBeforeRefusing();
-  const [kind, setKind] = useState<"upi_id" | "bank_account">(
-    largeAmount ? "bank_account" : "upi_id",
+  const formId = useId();
+  const noticeVersion = notice ? notice.version : null;
+  const steps = useMemo<StepDef[]>(
+    () => [
+      { id: "kind" },
+      // her details were given for the kind chosen: another kind opens them to check again
+      { id: "details", fits: (a) => a["details"] === a["kind"] },
+      // her tick was on this notice: a new notice opens it again
+      { id: "notice", fits: (a) => noticeVersion !== null && a["notice"] === noticeVersion },
+      { id: "check" },
+    ],
+    [noticeVersion],
   );
+  const flow = useStepFlow(`dest-${formId}`, steps, {
+    fixedCount: true,
+    param: null,
+    title: t("aiaic.dest.title"),
+  });
+  const kind: "upi_id" | "bank_account" =
+    flow.answers["kind"] === "bank_account" ? "bank_account" : "upi_id";
   const tooLarge = (
     <p className="text-sm font-bold text-amber-900" data-testid="aiaic-dest-upi-too-large">
       {t("aiaic.dest.upi_one_lakh")}
@@ -175,9 +219,21 @@ export function DestinationForm({
   const [account, setAccount] = useState("");
   const [ifsc, setIfsc] = useState("");
   const [agreed, setAgreed] = useState(false);
+  const [unagreed, setUnagreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [changing, setChanging] = useState(false);
+  // THE CRISIS READER HER BOXES ARE READ BY ON CONTINUE (the kit's C.7): the shared scan, each read a new press (the last
+  // crisis card goes, as `send` clears it)
+  const scanNow = useRef(scan);
+  scanNow.current = scan;
+  const read = useCallback<CrisisRead>(
+    async (words) => {
+      scanNow.current.reset();
+      return readForCrisis(scanNow.current, words, activeLang);
+    },
+    [activeLang],
+  );
   if (dest && dest.ready && !changing) {
     return (
       <div className="space-y-2 rounded-2xl bg-muted p-3">
@@ -215,8 +271,6 @@ export function DestinationForm({
     agreed,
     notice: Boolean(notice),
   };
-  // Save opens on any words in her box: no rule of this phone keeps them from the distress scan (AN-1, D-105)
-  const ready = destinationSaveOpen(typed);
   const give = async () => {
     if (!notice) return;
     setBusy(true);
@@ -257,18 +311,21 @@ export function DestinationForm({
       setName("");
       setAgreed(false);
       setChanging(false);
+      flow.reset();
       await qc.invalidateQueries({ queryKey: ["aiaic-mine"] });
     } else {
       setProblem(r.problem);
       if (r.problem.code === "unknown_notice_version") {
+        // the notice changed while she read it: her tick goes, and the notice opens again for her to read
         setAgreed(false);
+        flow.markAgain("notice");
         await qc.invalidateQueries({ queryKey: ["aiaic-mine"] });
       }
     }
   };
-  // a press this phone would refuse, or one whose bank boxes hold words: her words are read for distress BEFORE the
-  // refusal is said or the form is sent, as the registration form does (`useScanBeforeRefusing`); a press with only her
-  // bank's details goes to AIAIC, whose middleware reads every body first
+  // her press (the check step's one button): her words are read for distress BEFORE a refusal is said or the form is
+  // sent, as the registration form does (`useScanBeforeRefusing`); a press with only her bank's details goes to AIAIC,
+  // whose middleware reads every body first
   const send = async () => {
     setProblem(null);
     scan.reset();
@@ -281,102 +338,122 @@ export function DestinationForm({
   };
   // AIAIC's crisis card outranks everything (`ProblemCard` raises it to the page's gate)
   const shown = problemShown(scan, problem);
+  // her boxes as the kit draws them, and the check's parts: what AIAIC will be given (module functions, below)
+  const boxes = destinationBoxes(t, kind, { upi, name, account, ifsc });
+  // her typing, kept by the form while its step is closed (in memory only: never the address, storage or the cache)
+  const keep = (box: string, text: string) => {
+    if (box === "upi") setUpi(text);
+    else if (box === "name") setName(text);
+    else if (box === "account") setAccount(text);
+    else if (box === "ifsc") setIfsc(text);
+  };
+  const toDetails = () => void flow.change("details");
+  const parts = destinationParts(t, typed).map((p) => ({ ...p, onChange: toDetails }));
+  const kindChosen = flow.answers["kind"] ? t(`aiaic.dest.kind.${kind}`) : null;
   return (
     <div
       className="space-y-3 rounded-2xl border-2 border-primary/40 p-3"
       data-testid="aiaic-destination-form"
     >
-      <p className="text-base font-extrabold text-foreground">{t("aiaic.dest.title")}</p>
-      <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t("aiaic.dest.title")}>
-        {(["upi_id", "bank_account"] as const).map((k) => (
-          <button
-            key={k}
-            type="button"
-            role="radio"
-            aria-checked={kind === k}
-            onClick={() => setKind(k)}
-            className={cn(
-              "min-h-14 rounded-xl border-2 px-3 text-base font-extrabold",
-              kind === k ? "border-primary bg-primary/10 text-foreground" : "border-border bg-card",
-            )}
-          >
-            {t(`aiaic.dest.kind.${k}`)}
-          </button>
-        ))}
-      </div>
-      {largeAmount && kind === "upi_id" ? tooLarge : null}
-      {kind === "upi_id" ? (
-        <label className="block text-sm font-bold">
-          {t("aiaic.dest.upi")}
-          <input
-            className={INPUT}
-            value={upi}
-            onChange={(e) => setUpi(e.target.value)}
-            autoComplete="off"
+      <Flow flow={flow} label={t("aiaic.dest.title")} testid="aiaic-dest-flow">
+        <Step
+          {...flow.stepProps("kind")}
+          testid="aiaic-dest-kind-step"
+          title={t("aiaic.dest.title")}
+          summary={kindChosen}
+        >
+          <ChoiceStep<"upi_id" | "bank_account">
+            label={t("aiaic.dest.title")}
+            testid="aiaic-dest-kinds"
+            choices={(largeAmount
+              ? (["bank_account", "upi_id"] as const)
+              : (["upi_id", "bank_account"] as const)
+            ).map((k) => ({
+              value: k,
+              label: t(`aiaic.dest.kind.${k}`),
+              testid: `aiaic-dest-kind-${k}`,
+            }))}
+            pressed={(k) => flow.answers["kind"] === k}
+            onChoose={(k) => void flow.choose("kind", k)}
           />
-        </label>
-      ) : (
-        <>
-          <label className="block text-sm font-bold">
-            {t("aiaic.dest.name")}
+          {largeAmount ? tooLarge : null}
+        </Step>
+        <Step
+          {...flow.stepProps("details")}
+          testid="aiaic-dest-details-step"
+          title={t("aiaic.dest.step.details")}
+          summary={kindChosen}
+        >
+          {largeAmount && kind === "upi_id" ? tooLarge : null}
+          <BoxStep
+            key={kind}
+            testid="aiaic-dest-boxes"
+            read={read}
+            boxRef={flow.stepProps("details").boxRef}
+            boxes={boxes}
+            onType={keep}
+            onDone={() => {
+              // her details read clean and taken: the last press's crisis card goes, as a new press clears it
+              setProblem(null);
+              scan.reset();
+              void flow.choose("details", kind);
+            }}
+          />
+        </Step>
+        <Step
+          {...flow.stepProps("notice")}
+          testid="aiaic-dest-notice-step"
+          title={t("aiaic.dest.step.notice")}
+          summary={t("aiaic.dest.agree")}
+        >
+          {notice ? (
+            <NoticeText notice={notice} />
+          ) : (
+            <p className="text-sm font-bold text-foreground" data-testid="aiaic-dest-no-notice">
+              {t("aiaic.dest.no_notice")}
+            </p>
+          )}
+          <label className="mt-2 flex min-h-12 items-start gap-3 text-sm font-semibold text-foreground">
             <input
-              className={INPUT}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              autoComplete="off"
-              aria-describedby="aiaic-dest-name-rule"
+              type="checkbox"
+              className="mt-0.5 size-6 shrink-0"
+              checked={agreed}
+              disabled={!notice}
+              onChange={(e) => setAgreed(e.target.checked)}
             />
-            {/* Cashfree's rule as a plain hint, always the same: never red, never a lock on Save (AN-1) */}
-            <span
-              id="aiaic-dest-name-rule"
-              className="mt-1 block text-xs font-semibold text-muted-foreground"
-              data-testid="aiaic-dest-name-rule"
-            >
-              {t("aiaic.dest.name_rule")}
-            </span>
+            {t("aiaic.dest.agree")}
           </label>
-          <label className="block text-sm font-bold">
-            {t("aiaic.dest.account")}
-            <input
-              className={INPUT}
-              value={account}
-              inputMode="numeric"
-              onChange={(e) => setAccount(e.target.value)}
-              autoComplete="off"
+          {unagreed && !agreed ? (
+            <FieldError id={`${formId}-agree`} testid="aiaic-dest-agree-error">
+              {t(notice ? "aiaic.refused.payout_consent_required" : "aiaic.dest.no_notice")}
+            </FieldError>
+          ) : null}
+          <div className="mt-2">
+            <ContinueButton
+              testid="aiaic-dest-notice-continue"
+              onClick={() => {
+                if (notice && agreed) void flow.choose("notice", notice.version);
+                else setUnagreed(true);
+              }}
             />
-          </label>
-          <label className="block text-sm font-bold">
-            {t("aiaic.dest.ifsc")}
-            <input
-              className={INPUT}
-              value={ifsc}
-              onChange={(e) => setIfsc(e.target.value.toUpperCase())}
-              autoComplete="off"
-            />
-          </label>
-        </>
-      )}
-      {notice ? <NoticeText notice={notice} /> : null}
-      <label className="flex min-h-12 items-start gap-3 text-sm font-semibold text-foreground">
-        <input
-          type="checkbox"
-          className="mt-0.5 size-6 shrink-0"
-          checked={agreed}
-          disabled={!notice}
-          onChange={(e) => setAgreed(e.target.checked)}
-        />
-        {t("aiaic.dest.agree")}
-      </label>
+          </div>
+        </Step>
+        <Step
+          {...flow.stepProps("check")}
+          testid="aiaic-dest-check-step"
+          title={t("aiaic.dest.step.check")}
+          onChange={null}
+        >
+          <CheckStep
+            testid="aiaic-dest-check"
+            action={t("aiaic.dest.save")}
+            pending={busy || scan.scanning}
+            onPress={send}
+            parts={parts}
+          />
+        </Step>
+      </Flow>
       {shown ? <ProblemCard problem={shown} /> : null}
-      <button
-        type="button"
-        disabled={!ready || busy || scan.scanning}
-        onClick={() => void send()}
-        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-lg font-extrabold text-primary-foreground disabled:opacity-50"
-      >
-        {busy || scan.scanning ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
-        {t("aiaic.dest.save")}
-      </button>
     </div>
   );
 }

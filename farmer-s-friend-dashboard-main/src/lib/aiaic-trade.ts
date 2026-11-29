@@ -1883,6 +1883,23 @@ export function destinationRefusal(f: DestinationTyped): string | null {
   return null;
 }
 
+/** ONE BOX'S PART OF `destinationRefusal` (29 Nov 2026, lane A2b: her details on the step kit, where each refusal is said
+ *  beside its own box on Continue, after the crisis reader has read her words): the same rule for each box, by the same
+ *  code. `destinationRefusal` stays the press's own rule, unchanged; the trade suite's A65 holds the two alike. */
+export function destinationBoxRefusal(
+  box: "upi" | "name" | "account" | "ifsc",
+  text: string,
+): string | null {
+  if (box === "name") {
+    if (!destinationNameOk(text)) return "account_name_letters_only";
+    return text.trim().length < 4 ? "account_name_not_valid" : null;
+  }
+  if (box === "account")
+    return DESTINATION_ACCOUNT_RE.test(text.replace(/\s/g, "")) ? null : "account_number_not_valid";
+  if (box === "ifsc") return text.trim().length === 11 ? null : "ifsc_not_valid";
+  return !text.includes("@") || text.trim().length > UPI_ID_MOST ? "upi_id_not_valid" : null;
+}
+
 /** One press of a payout form's Save, as the form wires it: `refuse` (her words to the scan, then the refusal),
  * `readFirst` (her words to the scan, then `give`) and `give` (her form to AIAIC). */
 export type PressRun = {
