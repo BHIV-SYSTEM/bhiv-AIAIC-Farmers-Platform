@@ -2492,7 +2492,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     ifsc: "aiaic.dest.ifsc",
   };
 
-  test("KA21P her payout details on the kit: nothing she typed is lost (her details opened again from the check keep her typing, another kind and back keeps it, AIAIC's refusal keeps it), and the check shows what AIAIC will be given, as her press sends it", async () => {
+  test("KA21P her payout details on the kit: nothing she typed is lost (her details opened again from the check keep her typing, another kind and back keeps it, AIAIC's refusal keeps it, AIAIC's word that its notice changed keeps it), and the check shows what AIAIC will be given, as her press sends it", async () => {
     await inStart(async () => {
       const f = await mountDestination("en", "first");
       const q = (id: string) => f.scope().querySelector(`[data-testid="${id}"]`);
@@ -2551,6 +2551,42 @@ function suite(app: App, window: Window & typeof globalThis) {
         );
         await tap(q("aiaic-dest-check-change-name"), "Change, after the refusal");
         holds("after AIAIC's refusal");
+        // AIAIC SAYS ITS NOTICE CHANGED WHILE SHE READ IT (`unknown_notice_version`; 29 Nov 2026, the check's A2b-06): her
+        // tick goes and the notice opens again for her to read; her details stay as she typed them, the check shows them
+        // again, and her next press sends them
+        await f.next();
+        ok(f.save(), "her details checked again, then on to the check");
+        giveAnswer = () => ({ ok: false, problem: app.problem("unknown_notice_version") });
+        givenRaw.length = 0;
+        await tap(f.save(), "Save");
+        assert.equal(givenRaw.length, 1, "her press sent once");
+        assert.equal(
+          q("aiaic-dest-notice-step")?.getAttribute("data-state"),
+          "open",
+          "the notice opens again for her to read",
+        );
+        assert.equal(
+          (f.scope().querySelector('input[type="checkbox"]') as HTMLInputElement | null)?.checked,
+          false,
+          "her tick goes with the old notice",
+        );
+        giveAnswer = null;
+        await f.agree();
+        assert.equal(part("name"), "Recording Farmer", "after the notice changed: the name");
+        assert.equal(part("account"), "026291800001191", "after the notice changed: the account");
+        assert.equal(part("ifsc"), "YESB0000262", "after the notice changed: the IFSC");
+        await tap(q("aiaic-dest-check-change-account"), "Change, after the notice changed");
+        holds("after AIAIC said its notice changed");
+        await f.next();
+        givenRaw.length = 0;
+        await tap(f.save(), "Save, on the notice she read again");
+        assert.equal(givenRaw.length, 1, "her next press sent once");
+        const again = givenRaw[0] as Record<string, unknown>;
+        assert.deepEqual(
+          [again["name"], again["account_number"], again["ifsc"]],
+          ["Recording Farmer", "026291800001191", "YESB0000262"],
+          "her next press sends what she typed",
+        );
       } finally {
         giveAnswer = null;
         await f.unmount();
