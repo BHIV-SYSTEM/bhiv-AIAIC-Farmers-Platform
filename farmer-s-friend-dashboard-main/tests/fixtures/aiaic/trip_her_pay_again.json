@@ -1,0 +1,40 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/trips/{trip_id}/pay",
+    "at": "2026-11-29T01:10:35+00:00",
+    "status": 200,
+    "request": {
+      "body": {
+        "notice_version": "tpn-22236e153094",
+        "shown_in": "en"
+      }
+    },
+    "scene": {
+      "trip_id": "trp_d07a487c546fe9b7f9f9",
+      "order_id": "ord_d436cef6aab3659030c1",
+      "what": "her press again: the link made already"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "trip_id": "trp_d07a487c546fe9b7f9f9",
+    "already_made": true,
+    "link": {
+      "attempt_id": "tpl_3ad9853e6b1d5d209890",
+      "status": "created",
+      "short_url": "https://payments-test.cashfree.com/links/577b4c5189b8",
+      "amount_inr": 9652.0,
+      "expire_by": "2026-12-06T01:10:34+00:00",
+      "test_mode": true
+    },
+    "trace": {
+      "request_id": "1d1fe2ceb57e48f4ad85c0edf3d66075",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

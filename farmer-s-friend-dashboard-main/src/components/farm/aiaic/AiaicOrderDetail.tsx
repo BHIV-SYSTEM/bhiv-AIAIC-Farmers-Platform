@@ -39,6 +39,7 @@ import {
   type AiaicProblem,
   type MineForScreen,
   type OfferView,
+  whyNotAcceptSaid,
 } from "@/lib/aiaic-trade";
 import { answerOffer, reportPayment } from "@/lib/aiaic-trade.functions";
 import { useI18n } from "@/lib/i18n";
@@ -53,6 +54,7 @@ import { SaleStepper } from "./SaleStepper";
 import { FromAiaicCard } from "./FromAiaicCard";
 import { OfferCompareBox } from "./OfferCompareBox";
 import { TransportCostCard } from "./TransportCostCard";
+import { SaleTrip } from "./TripSteps";
 
 /** One offer (`ofr_…`) or one sale (`ord_…`) of hers, from AIAIC. */
 export function AiaicOrderDetail({ id }: { id: string }) {
@@ -250,7 +252,7 @@ function OfferDetail({ view, data }: { view: OfferView; data: MineForScreen }) {
               />
             ) : !order && o.why_not_accept ? (
               <p className="rounded-2xl border border-border bg-muted p-3 text-sm font-semibold text-foreground">
-                {t(`aiaic.refused.${o.why_not_accept.code}`)}
+                {whyNotAcceptSaid(t, o.why_not_accept.code)}
               </p>
             ) : null}
           </>
@@ -389,7 +391,7 @@ function OfferDetail({ view, data }: { view: OfferView; data: MineForScreen }) {
         )
       ) : o.why_not_accept ? (
         <p className="rounded-2xl border border-border bg-muted p-3 text-sm font-semibold text-foreground">
-          {t(`aiaic.refused.${o.why_not_accept.code}`)}
+          {whyNotAcceptSaid(t, o.why_not_accept.code)}
         </p>
       ) : null}
 
@@ -467,6 +469,9 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
           calledOff={order.order_state === "cancelled"}
         />
         <MoneyCard order={order} />
+        {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b); where it opens, her ways'
+            AIAIC tile says a vehicle of her own, with no shared price (the check's A2b-01) */}
+        <SaleTrip order={order} data={data} />
         {listing ? (
           <TransportCostCard
             crop={order.crop}
@@ -474,6 +479,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
             quantityQ={order.quantity_q}
             fromState={listing.state}
             fromDistrict={listing.district}
+            tripAskedHere
           />
         ) : null}
       </>
@@ -535,6 +541,9 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
         calledOff={order.order_state === "cancelled"}
       />
       <MoneyCard order={order} />
+      {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b); where it opens, her ways'
+          AIAIC tile says a vehicle of her own, with no shared price (the check's A2b-01) */}
+      <SaleTrip order={order} data={data} />
 
       {listing ? (
         <TransportCostCard
@@ -543,6 +552,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
           quantityQ={order.quantity_q}
           fromState={listing.state}
           fromDistrict={listing.district}
+          tripAskedHere
         />
       ) : null}
     </>

@@ -667,8 +667,13 @@ export function BoxStep({
     if (busy) return;
     setChecking(true);
     try {
-      // 1. THE CRISIS READER FIRST, on every box's words: a crisis gets the helplines, nothing moves
-      if (await heard.read()) return;
+      // 1. THE CRISIS READER FIRST, on every box's words: a crisis gets the helplines, nothing moves, and no refusal an
+      // earlier Continue left beside a box stays beside the card (29 Nov 2026, lane A2b: AN-1's "the card, and no
+      // refusal on screen", carried with the payout details onto the kit)
+      if (await heard.read()) {
+        setErrs({});
+        return;
+      }
       // 2. each box's own check
       const found: Record<string, string> = {};
       for (const b of boxes) {

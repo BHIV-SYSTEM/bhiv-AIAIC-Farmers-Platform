@@ -32,6 +32,7 @@ const offerId = z.string().regex(/^ofr_[0-9a-f]{20}$/);
 const listingId = z.string().regex(/^lst_[0-9a-f]{20}$/);
 const orderId = z.string().regex(/^ord_[0-9a-f]{20}$/);
 const planId = z.string().regex(/^gpl_[0-9a-f]{20}$/);
+const tripId = z.string().regex(/^trp_[0-9a-f]{20}$/);
 const money = z.number().positive().max(1_000_000);
 const qty = z.number().positive().max(100_000);
 
@@ -270,6 +271,83 @@ export const shareMyName = createServerFn({ method: "POST" })
     const { shareMyField } = await import("./aiaic-trade.server");
     const { key, ...body } = data;
     return shareMyField(key, body);
+  });
+
+// ------------------------------------------------- her trip (29 Nov 2026, lane A2b: AIAIC's routes 20, 21, 22, 31)
+/** Her ask: AIAIC's transport for one of her orders, on the day she wants it (India's calendar: AIAIC decides the
+ *  range). */
+export const askMyTrip = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        order_id: orderId,
+        wanted_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { askForTrip } = await import("./aiaic-trade.server");
+    return askForTrip(data.key, data.order_id, data.wanted_on);
+  });
+
+/** Her "Pay" on her trip: a real trip's phone (digits only; AIAIC decides it) with the version of AIAIC's sentence she
+ *  read and its language; a practice trip's press carries neither and says it is one (`practice`: AIAIC's answer said
+ *  the trip asks no phone), so only it takes her server's practice path (29 Nov 2026, the check's A2b-08). */
+export const payMyTrip = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        trip_id: tripId,
+        phone: z
+          .string()
+          .regex(/^[0-9]{6,15}$/)
+          .optional(),
+        notice_version: z.string().trim().min(4).max(40).optional(),
+        practice: z.literal(true).optional(),
+        shown_in: lang,
+      })
+      .refine((v) => (v.phone ? Boolean(v.notice_version) : true), {
+        message: "a phone goes only with the sentence she read",
+      })
+      .refine(
+        (v) =>
+          v.practice === true
+            ? !v.phone && !v.notice_version
+            : Boolean(v.phone && v.notice_version),
+        { message: "a practice press carries no phone and no sentence; any other carries both" },
+      )
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { payMyTrip: pay } = await import("./aiaic-trade.server");
+    const { key, trip_id, ...rest } = data;
+    return pay(key, trip_id, rest);
+  });
+
+/** "I handed it over": her word on her trip, kept by AIAIC once. */
+export const sayHandedOver = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({ key: pressKey, trip_id: tripId }).parse(d))
+  .handler(async ({ data }) => {
+    const { sayHandedOver: say } = await import("./aiaic-trade.server");
+    return say(data.key, data.trip_id);
+  });
+
+/** She calls her trip off, with her reason from AIAIC's list. */
+export const callOffMyTrip = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        trip_id: tripId,
+        reason_code: z.enum(["not_needed_now", "found_my_own", "price_too_high", "other"]),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { callOffMyTrip: off } = await import("./aiaic-trade.server");
+    return off(data.key, data.trip_id, data.reason_code);
   });
 
 /** She removes her UPI ID or bank account by her own press (audit of 28 Oct 2026, PRIVACY-04). */

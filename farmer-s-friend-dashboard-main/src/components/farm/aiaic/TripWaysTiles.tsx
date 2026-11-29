@@ -61,7 +61,15 @@ function Tile({
   );
 }
 
-export function TripWaysTiles({ ways }: { ways: TripWays | null | undefined }) {
+export function TripWaysTiles({
+  ways,
+  askHere = false,
+}: {
+  ways: TripWays | null | undefined;
+  /** Her sale's page, where her ask for AIAIC's transport opens (29 Nov 2026, the check's A2b-01; DESIGN 2n.4, G-11):
+   *  the AIAIC tile says the trip is a vehicle of her own, and neither its shared line nor its shared range is drawn. */
+  askHere?: boolean;
+}) {
   const { t } = useI18n();
   if (!ways || !ways.alone) return null;
   const shared = ways.shared;
@@ -99,14 +107,15 @@ export function TripWaysTiles({ ways }: { ways: TripWays | null | undefined }) {
           tip={t("aiaic.ways.buyer_collects_tip")}
           best={ways.cheapest?.of_all === "buyer_collects"}
         />
-        {/* on request, and the shared price only when lots go together (HONESTY-08): the main figure is hiring alone */}
+        {/* on request, and the shared price only when lots go together (HONESTY-08): the main figure is hiring alone; where
+            her ask opens, a vehicle of her own and no shared price (DESIGN 2n.4: each trip AIAIC arranges is one vehicle) */}
         <Tile
           icon={Package}
           title={t("aiaic.ways.aiaic")}
           total={ways.aiaic_arranges.cost}
-          tip={t("aiaic.ways.aiaic_tip")}
+          tip={t(askHere ? "aiaic.ways.aiaic_tip_sale" : "aiaic.ways.aiaic_tip")}
         >
-          {ways.aiaic_arranges.shared_cost ? (
+          {ways.aiaic_arranges.shared_cost && !askHere ? (
             <p className="text-xs font-semibold text-foreground">
               {t("aiaic.ways.aiaic_shared", { range: range(ways.aiaic_arranges.shared_cost) })}
             </p>

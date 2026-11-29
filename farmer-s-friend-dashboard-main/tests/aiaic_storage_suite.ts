@@ -1163,17 +1163,16 @@ const BOXES: Record<string, [count: number, how: "heard" | "demo" | "secret", wh
   "components/farm/BigSelect.tsx": [
     [1, "heard", "words that match nothing go to onUnmatched: useHearWords, or the page's scan"],
   ],
-  "components/farm/aiaic/FromAiaicCard.tsx": [
-    [4, "heard", "the payout destination: an AIAIC route, by `press`"],
-  ],
   // R2-3 lane A (12 Nov 2026): the storage page's Other box moved into the step kit's BoxStep, its one box drawn for every
   // flow; each flow gives its boxes the page's crisis reader (`read`; the storage page's is onWords: its scan). Part A-b:
-  // the sale's two boxes (Other's quintals and the price, AiaicSellForm.tsx's useNumberBoxHeard until then) moved there too
+  // the sale's two boxes (Other's quintals and the price, AiaicSellForm.tsx's useNumberBoxHeard until then) moved there too;
+  // lane A2b (29 Nov 2026): the payout details' four boxes (FromAiaicCard.tsx's, heard by `press` until then) and the
+  // trip's phone box (TripSteps.tsx), each through the shared scan (readForCrisis); the payout press as before by `press`
   "components/farm/aiaic/kit/StepFlow.tsx": [
     [
       1,
       "heard",
-      "BoxStep: the page's crisis reader (the storage page's: onWords; the sale's: its scan, readForCrisis)",
+      "BoxStep: the page's crisis reader (the storage page's: onWords; the sale's, the payout details' and the trip's phone: their scan, readForCrisis)",
     ],
   ],
   "components/farm/BankDetailsCard.tsx": [

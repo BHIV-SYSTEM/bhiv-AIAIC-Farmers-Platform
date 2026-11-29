@@ -98,14 +98,17 @@ export type QueryResult =
   { ok: true; query: HelpQuery } | { ok: false; code: string; crisis?: Crisis | null };
 
 /** AIAIC's trade notices this app says (AIAIC's `trade.notices`, 30 Oct 2026): an offer on her lot (or more time to
- * answer it), a step recorded on her order, her order called off; and (Round 2, R2-3; DESIGN 2h, A6) her buyer has paid
- * in full (`trade_buyer_paid`: once per order, with HER OWN amount AIAIC now holds for her, never the buyer's total). A
- * kind not listed here is never shown. */
+ * answer it), a step recorded on her order, her order called off; (Round 2, R2-3; DESIGN 2h, A6) her buyer has paid
+ * in full (`trade_buyer_paid`: once per order, with HER OWN amount AIAIC now holds for her, never the buyer's total); and
+ * (29 Nov 2026, lane A2b; DESIGN 2i "Notices", A6) her trip moved (`trade_trip`: its price confirmed, the transporter's
+ * yes, called off, and on her lot's trip each stage of its handover; `payment: paid` once her link is paid; a farmer
+ * always, never a switch). A kind not listed here is never shown. */
 export const TRADE_NOTICE_KINDS = [
   "trade_offer",
   "trade_order_step",
   "trade_order_cancelled",
   "trade_buyer_paid",
+  "trade_trip",
 ] as const;
 export type TradeNoticeKind = (typeof TRADE_NOTICE_KINDS)[number];
 
@@ -114,6 +117,9 @@ export type TradeNoticeKind = (typeof TRADE_NOTICE_KINDS)[number];
 export type TradeNotice = {
   offerId: string | null;
   orderId: string | null;
+  /** Her trip (`trade_trip`), and whether its link is paid (`payment: paid`); null on every other kind. */
+  tripId?: string | null;
+  tripPaid?: boolean;
   crop: string | null;
   /** The crop's name in the reader's language, AIAIC's own, or null: never its code. */
   cropName?: string | null;
@@ -193,10 +199,14 @@ const numberOf = (v: unknown): number | null =>
 export function tradeFactsOf(kind: string, body: Record<string, unknown>): TradeNotice | null {
   const offerId = kind === "trade_offer" ? textOf(body["offer_id"]) : null;
   const orderId = kind === "trade_offer" ? null : textOf(body["order_id"]);
-  if (!offerId && !orderId) return null;
+  // her trip's notice is about the trip (her lot's trip has no order)
+  const tripId = kind === "trade_trip" ? textOf(body["trip_id"]) : null;
+  if (kind === "trade_trip" ? !tripId : !offerId && !orderId) return null;
   return {
     offerId,
     orderId,
+    tripId,
+    tripPaid: kind === "trade_trip" && body["payment"] === "paid",
     crop: textOf(body["crop"]),
     quantityQ: numberOf(body["quantity_q"]),
     pricePerQ: numberOf(body["price_per_q"]),
@@ -204,7 +214,8 @@ export function tradeFactsOf(kind: string, body: Record<string, unknown>): Trade
     moreTime: body["more_time"] === true,
     stage: textOf(body["stage"]),
     status: textOf(body["status"]),
-    simulated: body["simulated"] === true,
+    // a trip's notice says practice as `synthetic` (AIAIC's trip notices), a step's as `simulated`
+    simulated: body["simulated"] === true || (kind === "trade_trip" && body["synthetic"] === true),
     problemKind: textOf(body["problem_kind"]),
     reasonCode: textOf(body["reason_code"]),
     listingStatus: textOf(body["listing_status"]),
@@ -264,6 +275,14 @@ function tradeNoticeWords(t: Words, kind: TradeNoticeKind, n: TradeNotice): stri
         ? t("aiaic.notice.buyer_paid", { rs: rupees(n.toHerInr) })
         : t("aiaic.notice.buyer_paid_no_rs");
     return line + (n.testMode ? ` ${t("aiaic.money.test")}` : "");
+  }
+  if (kind === "trade_trip") {
+    // HER TRIP MOVED (DESIGN 2i "Notices"): its stage in her words, or that it is paid; a stage this app has no words
+    // for is said as her trip changing, never as its code
+    const line = n.tripPaid
+      ? t("aiaic.notice.trip.paid")
+      : (wordsOr(t, `aiaic.notice.trip.${n.stage}`) ?? t("aiaic.notice.trip.other"));
+    return line + (n.simulated ? ` ${t("aiaic.notice.practice")}` : "");
   }
   if (kind === "trade_order_step") {
     // the buyer's own "It arrived" recorded the delivery (Round 2, R2-2's `buyer_confirmed`): said as the buyer's word

@@ -36,11 +36,12 @@
  * English (Nashik from her profile, held by AIAIC's English list) and from the crop on in Marathi, after her language is
  * changed on the page: a real path of her app, and one that keeps every answer given (C.6).
  *
- * HER PAYOUT DETAILS, AS THE FORM IS TODAY (KA7P, KA11P): the REAL `DestinationForm` of FromAiaicCard.tsx, not yet on
- * the kit (its distress guards, the trade suite's A52 to A64 and the payout forms' DOM suite, hold its present shape; its
- * conversion is left for a part of its own, as part A-b's progress file says), driven as the DOM suite drives it: AIAIC's
- * notice of `collect_mine_paid` and the destination given before of `collect_mine_processing`, through `mineForBrowser`;
- * her press given to `giveMyDestination`'s own validator, its handler never run (AIAIC is never asked).
+ * HER PAYOUT DETAILS ON THE STEP KIT (KA7P, KA11P, KA20P, KA21P; lane A2b, 29 Nov 2026): the REAL `DestinationForm` of
+ * FromAiaicCard.tsx, its kind, details, AIAIC's notice and the check each a step (its distress guards: the trade suite's
+ * A52 to A65 and the payout forms' DOM suite), driven as the DOM suite drives it: AIAIC's notice of `collect_mine_paid`
+ * and the destination given before of `collect_mine_processing`, through `mineForBrowser`; her press given to
+ * `giveMyDestination`'s own validator, its handler never run (AIAIC is never asked); KA20P holds her press's body to what
+ * the one-screen form sent before (tests/fixtures/payout_form_bodies.json).
  */
 process.env["AIAIC_BASE_URL"] = "http://127.0.0.1:9";
 // THE ROUTER'S BROWSER HALF IN JSDOM (as the kit suite): under Node, TanStack Router's `isServer` is true unless NODE_ENV is
@@ -304,6 +305,9 @@ function suite(app: App, window: Window & typeof globalThis) {
   /** Her sale's answer held until a case lets it land (R2-4's AP4-06: a press on its way); null, it lands at once. The
    *  sale is kept in `sales` when it is sent, before this. */
   let saleHeld: Promise<void> | null = null;
+  /** AIAIC's answer to her payout press when a case sets it (KA21P: a refusal); null, taken. Set back to null in its
+   *  `finally`. */
+  let giveAnswer: ((sent: Record<string, unknown>) => unknown) | null = null;
   /** Her price read's answer held until a case lets it land (R2-4's VAP404-1: a slow read, or a crop changed at the check
    *  step, answered with the price step open); null, it lands at once. What it answers is taken when it is asked. */
   let priceHeld: Promise<void> | null = null;
@@ -349,11 +353,13 @@ function suite(app: App, window: Window & typeof globalThis) {
     // her payout details: its OWN validator has let them through (above); its handler never runs, so AIAIC is never asked
     giveMyDestination: (sent: Record<string, unknown>) => {
       given.push(sent);
-      return { ok: true, data: { status: null } };
+      return giveAnswer ? giveAnswer(sent) : { ok: true, data: { status: null } };
     },
   } as const;
   /** Each payout destination she gave, as its validator let it through. */
   const given: Record<string, unknown>[] = [];
+  /** Each payout press as her page handed it to `giveMyDestination`, before its validator: what her form sends (KA20P). */
+  const givenRaw: unknown[] = [];
   /** Each read the page asked, in order, with what it sent. */
   const asked: { read: string; sent: Record<string, unknown> }[] = [];
 
@@ -395,6 +401,8 @@ function suite(app: App, window: Window & typeof globalThis) {
             },
           };
         if (name && name in answers) {
+          // her payout press exactly as her page hands it to its server function, before any validator (KA20P)
+          if (name === "giveMyDestination") givenRaw.push(ctx["data"]);
           // the call's own validator first, as Start's RPC runs it on this server
           const sent = (await shared.inProcess(
             named[name as keyof typeof named],
@@ -2215,7 +2223,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     });
   });
 
-  // ======================================================= her payout details, as the form is today (not yet on the kit)
+  // ============================================== her payout details on the step kit (29 Nov 2026, lane A2b, item 2)
   const NOTICE = (
     app.mineForBrowser(recorded("collect_mine_paid")["answer"]) as { x_notice?: unknown }
   ).x_notice;
@@ -2224,7 +2232,9 @@ function suite(app: App, window: Window & typeof globalThis) {
   ).x_destination;
   type DestState = "first" | "replace" | "nonotice";
   /** The REAL `DestinationForm`, as the DOM suite opens it: her first destination, her replacement (Change tapped on the
-   *  one given before) or a form AIAIC sent no notice for; inside a router at "/" (its memory history kept). */
+   *  one given before) or a form AIAIC sent no notice for; inside a router at "/" (its memory history kept). Since 29 Nov
+   *  2026 it is on the step kit: her kind (a choice), her details (the kit's boxes, then Continue), AIAIC's notice (her
+   *  tick, then Continue) and the check (Save). */
   const mountDestination = async (lang: Lang, state: DestState = "first") => {
     window.localStorage.clear();
     window.sessionStorage.clear();
@@ -2269,14 +2279,27 @@ function suite(app: App, window: Window & typeof globalThis) {
       qc,
       entries,
       scope,
-      box: (key: string) =>
-        [...scope().querySelectorAll("label")]
-          .find((l) => (l.firstChild?.textContent ?? "").trim() === t(key))
-          ?.querySelector("input") as HTMLInputElement | null,
+      // a box of the kit's: its label names it (`for`), as a screen reader finds it
+      box: (key: string) => {
+        const label = [...scope().querySelectorAll("label")].find(
+          (l) => (l.textContent ?? "").trim() === t(key),
+        );
+        const id = label?.getAttribute("for");
+        return id ? (scope().querySelector(`[id="${id}"]`) as HTMLInputElement | null) : null;
+      },
       choose: (kind: "upi_id" | "bank_account") =>
-        tap(byText('[role="radio"]', t(`aiaic.dest.kind.${kind}`)), kind),
+        tap(byText('[data-kit="choices"] button', t(`aiaic.dest.kind.${kind}`)), kind),
+      /** her details' Continue: the crisis reader first, then each box's own check */
+      next: () =>
+        tap(scope().querySelector('[data-testid="aiaic-dest-boxes-continue"]'), "Continue"),
       tick: () => tap(scope().querySelector('input[type="checkbox"]'), "her tick"),
-      save: () => byText("button", t("aiaic.dest.save")) as HTMLButtonElement | undefined,
+      /** AIAIC's notice: her tick, then Continue */
+      agree: async () => {
+        await tap(scope().querySelector('input[type="checkbox"]'), "her tick");
+        await tap(scope().querySelector('[data-testid="aiaic-dest-notice-continue"]'), "Continue");
+      },
+      save: () =>
+        scope().querySelector('[data-testid="aiaic-dest-check-press"]') as HTMLButtonElement | null,
       unmount: async () => {
         await act(async () => reactRoot.unmount());
         container.remove();
@@ -2288,7 +2311,7 @@ function suite(app: App, window: Window & typeof globalThis) {
    *  codes of a payment's kinds and a bank's branch, as the trade suite's word tests hold them (UPI, IFSC, PAN). */
   const PAYOUT_LATIN = new Set(["AIAIC", "Cashfree", "UPI", "IFSC", "PAN"]);
 
-  test("KA11P her payout details, as the form is today: her UPI ID, account number, IFSC and name are kept nowhere, never in the address, localStorage, sessionStorage or the query cache, after her press as before it", async () => {
+  test("KA11P her payout details on the kit: her UPI ID, account number, IFSC and name are kept nowhere, never in the address, localStorage, sessionStorage or the query cache, while she goes through the steps, after her press as before it", async () => {
     await inStart(async () => {
       const VALUES = {
         name: "Recording Farmer",
@@ -2331,9 +2354,12 @@ function suite(app: App, window: Window & typeof globalThis) {
             ok(box, `${kind}: the box ${key}`);
             await type(box, value as string);
           }
-          await f.tick();
           const typedValues = fill.map(([, v]) => v as string);
           for (const v of typedValues) ok(!kept().includes(v), `${kind}, typed: ${v} kept nowhere`);
+          await f.next();
+          await f.agree();
+          for (const v of typedValues)
+            ok(!kept().includes(v), `${kind}, at the check: ${v} kept nowhere`);
           await tap(f.save(), "Save");
           assert.equal(given.length, 1, `${kind}: her details given to AIAIC's route, once`);
           for (const v of typedValues)
@@ -2349,7 +2375,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     });
   });
 
-  test("KA7P her payout details, as the form is today: on Marathi and Hindi screens no English word, hidden text included, in each of its states (her first, a replacement, no notice), for a UPI ID and a bank, and with a refusal said", async () => {
+  test("KA7P her payout details on the kit: on Marathi and Hindi screens no English word, hidden text included, in each of its states (her first, a replacement, no notice), for a UPI ID and a bank, with a refusal said beside her box, and at the notice and the check", async () => {
     await inStart(async () => {
       for (const lang of ["mr", "hi"] as const)
         for (const state of ["first", "replace", "nonotice"] as const)
@@ -2357,13 +2383,12 @@ function suite(app: App, window: Window & typeof globalThis) {
             const f = await mountDestination(lang, state);
             try {
               await f.choose(kind);
-              if (state !== "nonotice") await f.tick();
               // a UPI ID with no @, or a name of two letters (Cashfree's rule takes it; AIAIC's four letters do not):
-              // this phone's own refusal, said after the scan
+              // this phone's own refusal, said beside her box after the scan, on her Continue
               const box = f.box(kind === "upi_id" ? "aiaic.dest.upi" : "aiaic.dest.name");
               ok(box, `${lang} ${state} ${kind}: her box`);
               await type(box, kind === "upi_id" ? "abc" : "Ra");
-              await tap(f.save(), "Save");
+              await f.next();
               const refusal = words(
                 lang,
                 kind === "upi_id"
@@ -2378,10 +2403,251 @@ function suite(app: App, window: Window & typeof globalThis) {
                 (s.match(/[A-Za-z]{2,}/g) ?? []).filter((w) => !PAYOUT_LATIN.has(w)),
               );
               assert.deepEqual(english, [], `${lang} ${state} ${kind}: no English word`);
+              // her details corrected: on to AIAIC's notice (and, with one, the check): no English word there either
+              await clear(box);
+              await type(box, kind === "upi_id" ? "success@upi" : "Recording Farmer");
+              if (kind === "bank_account") {
+                const account = f.box("aiaic.dest.account");
+                const ifsc = f.box("aiaic.dest.ifsc");
+                ok(account && ifsc, `${lang} ${state}: the bank's boxes`);
+                await type(account, shared.TEST_BANK.account);
+                await type(ifsc, shared.TEST_BANK.ifsc);
+              }
+              await f.next();
+              if (state === "nonotice")
+                ok(
+                  (f.scope().textContent ?? "").includes(words(lang, "aiaic.dest.no_notice")),
+                  `${lang} ${kind}: no notice, said in her words`,
+                );
+              else {
+                await f.agree();
+                ok(f.save(), `${lang} ${state} ${kind}: the check's Save`);
+              }
+              // what she typed (shown back at the check) is hers, not the app's words
+              const hers =
+                kind === "upi_id"
+                  ? ["success@upi"]
+                  : ["Recording Farmer", shared.TEST_BANK.account, shared.TEST_BANK.ifsc];
+              const later = everyText(f.container).flatMap((s) =>
+                (hers.reduce((x, v) => x.replaceAll(v, ""), s).match(/[A-Za-z]{2,}/g) ?? []).filter(
+                  (w) => !PAYOUT_LATIN.has(w),
+                ),
+              );
+              assert.deepEqual(later, [], `${lang} ${state} ${kind}: no English word, further on`);
             } finally {
               await f.unmount();
             }
           }
+    });
+  });
+
+  /** KA20P's presses (29 Nov 2026, lane A2b, item 2): what she types in each, in her language, on her first destination
+   *  or a replacement; spaces in the account, a lower-case IFSC, a doubled or outer space in the name, spaces around a
+   *  UPI ID: everything her form's own press changes before it sends. */
+  const PAYOUT_PRESSES: {
+    id: string;
+    lang: Lang;
+    state: DestState;
+    kind: "upi_id" | "bank_account";
+    typed: Record<string, string>;
+  }[] = [
+    { id: "p1", lang: "en", state: "first", kind: "upi_id", typed: { upi: "success@upi" } },
+    { id: "p2", lang: "en", state: "first", kind: "upi_id", typed: { upi: "  success@upi  " } },
+    {
+      id: "p3",
+      lang: "mr",
+      state: "first",
+      kind: "bank_account",
+      typed: { name: "Recording Farmer", account: "0262 9180 0001 191", ifsc: "yesb0000262" },
+    },
+    {
+      id: "p4",
+      lang: "hi",
+      state: "replace",
+      kind: "bank_account",
+      typed: {
+        name: "Recording  Farmer",
+        account: shared.TEST_BANK.account,
+        ifsc: shared.TEST_BANK.ifsc,
+      },
+    },
+    { id: "p5", lang: "mr", state: "replace", kind: "upi_id", typed: { upi: "success@upi" } },
+    {
+      id: "p6",
+      lang: "hi",
+      state: "first",
+      kind: "bank_account",
+      typed: {
+        name: " Recording Farmer ",
+        account: shared.TEST_BANK.account,
+        ifsc: " YESB0000262 ",
+      },
+    },
+  ];
+  const BODIES = path.join(here, "fixtures", "payout_form_bodies.json");
+  const BOX_KEY: Record<string, string> = {
+    upi: "aiaic.dest.upi",
+    name: "aiaic.dest.name",
+    account: "aiaic.dest.account",
+    ifsc: "aiaic.dest.ifsc",
+  };
+
+  test("KA21P her payout details on the kit: nothing she typed is lost (her details opened again from the check keep her typing, another kind and back keeps it, AIAIC's refusal keeps it, AIAIC's word that its notice changed keeps it), and the check shows what AIAIC will be given, as her press sends it", async () => {
+    await inStart(async () => {
+      const f = await mountDestination("en", "first");
+      const q = (id: string) => f.scope().querySelector(`[data-testid="${id}"]`);
+      const typed = {
+        name: " Recording  Farmer ",
+        account: "0262 9180 0001 191",
+        ifsc: "yesb0000262",
+      };
+      const holds = (what: string) => {
+        for (const [b, v] of Object.entries(typed))
+          assert.equal(f.box(BOX_KEY[b] ?? b)?.value, v, `${what}: her ${b} box as she typed it`);
+      };
+      try {
+        await f.choose("bank_account");
+        for (const [b, v] of Object.entries(typed)) {
+          const box = f.box(BOX_KEY[b] ?? b);
+          ok(box, `the box ${b}`);
+          await type(box, v);
+        }
+        await f.next();
+        await f.agree();
+        // the check: what AIAIC will be given, each part as her press sends it
+        const part = (key: string) =>
+          (q(`aiaic-dest-check-part-${key}`)?.querySelector("dd")?.textContent ?? "").trim();
+        assert.equal(part("name"), "Recording Farmer", "the name as her press sends it");
+        assert.equal(part("account"), "026291800001191", "the account as AIAIC gets it");
+        assert.equal(part("ifsc"), "YESB0000262", "the IFSC as her press sends it");
+        // Change from the check: her details as she left them
+        await tap(q("aiaic-dest-check-change-account"), "Change, from the check");
+        holds("her details opened again from the check");
+        // another kind, then back: her bank's boxes keep her typing
+        await tap(q("aiaic-dest-kind-step-change"), "Change on her kind");
+        await f.choose("upi_id");
+        ok(f.box("aiaic.dest.upi"), "the UPI box");
+        await tap(q("aiaic-dest-kind-step-change"), "Change on her kind");
+        await f.choose("bank_account");
+        holds("another kind, then back");
+        await f.next();
+        ok(
+          f.save(),
+          "her details checked again, then on to the check (her tick kept on the same notice)",
+        );
+        // AIAIC refuses: said under the check, her details kept
+        giveAnswer = () => ({
+          ok: false,
+          problem: app.problem("account_name_letters_only", { field: "name" }),
+        });
+        givenRaw.length = 0;
+        await tap(f.save(), "Save");
+        assert.equal(givenRaw.length, 1, "her press sent once");
+        ok(
+          (f.scope().textContent ?? "").includes(
+            words("en", "aiaic.refused.account_name_letters_only"),
+          ),
+          "AIAIC's refusal, said",
+        );
+        await tap(q("aiaic-dest-check-change-name"), "Change, after the refusal");
+        holds("after AIAIC's refusal");
+        // AIAIC SAYS ITS NOTICE CHANGED WHILE SHE READ IT (`unknown_notice_version`; 29 Nov 2026, the check's A2b-06): her
+        // tick goes and the notice opens again for her to read; her details stay as she typed them, the check shows them
+        // again, and her next press sends them
+        await f.next();
+        ok(f.save(), "her details checked again, then on to the check");
+        giveAnswer = () => ({ ok: false, problem: app.problem("unknown_notice_version") });
+        givenRaw.length = 0;
+        await tap(f.save(), "Save");
+        assert.equal(givenRaw.length, 1, "her press sent once");
+        assert.equal(
+          q("aiaic-dest-notice-step")?.getAttribute("data-state"),
+          "open",
+          "the notice opens again for her to read",
+        );
+        assert.equal(
+          (f.scope().querySelector('input[type="checkbox"]') as HTMLInputElement | null)?.checked,
+          false,
+          "her tick goes with the old notice",
+        );
+        giveAnswer = null;
+        await f.agree();
+        assert.equal(part("name"), "Recording Farmer", "after the notice changed: the name");
+        assert.equal(part("account"), "026291800001191", "after the notice changed: the account");
+        assert.equal(part("ifsc"), "YESB0000262", "after the notice changed: the IFSC");
+        await tap(q("aiaic-dest-check-change-account"), "Change, after the notice changed");
+        holds("after AIAIC said its notice changed");
+        await f.next();
+        givenRaw.length = 0;
+        await tap(f.save(), "Save, on the notice she read again");
+        assert.equal(givenRaw.length, 1, "her next press sent once");
+        const again = givenRaw[0] as Record<string, unknown>;
+        assert.deepEqual(
+          [again["name"], again["account_number"], again["ifsc"]],
+          ["Recording Farmer", "026291800001191", "YESB0000262"],
+          "her next press sends what she typed",
+        );
+      } finally {
+        giveAnswer = null;
+        await f.unmount();
+      }
+    });
+  });
+
+  test("KA20P her payout press sends what her form sent before it was on the kit, byte for byte: each recorded press (her first destination and a replacement; UPI and bank; en, mr, hi; spaces, a lower-case IFSC) hands giveMyDestination the same body, its keys in the same order, under a new key each press", async () => {
+    await inStart(async () => {
+      const recording = process.env["AIAIC_RECORD_PAYOUT_BODIES"] === "1";
+      const sent: Record<string, string> = {};
+      const keys = new Set<string>();
+      for (const p of PAYOUT_PRESSES) {
+        const f = await mountDestination(p.lang, p.state);
+        try {
+          givenRaw.length = 0;
+          await f.choose(p.kind);
+          for (const [b, v] of Object.entries(p.typed)) {
+            const box = f.box(BOX_KEY[b] ?? b);
+            ok(box, `${p.id}: the box ${b}`);
+            await type(box, v);
+          }
+          await f.next();
+          await f.agree();
+          await tap(f.save(), "Save");
+          assert.equal(givenRaw.length, 1, `${p.id}: one press, given once`);
+          const { key, ...body } = givenRaw[0] as Record<string, unknown>;
+          ok(typeof key === "string" && /^ann-/.test(key), `${p.id}: a press key of her form's`);
+          ok(!keys.has(String(key)), `${p.id}: a new key for this press`);
+          keys.add(String(key));
+          sent[p.id] = JSON.stringify(body);
+        } finally {
+          await f.unmount();
+        }
+      }
+      if (recording) {
+        // made once, from the form as it was before the kit (lane A2b, 29 Nov 2026), and never made again: a file
+        // already there is never written over (the kit's form must match it, not replace it)
+        ok(!fs.existsSync(BODIES), `${BODIES}: recorded once already, never written over`);
+        const out = {
+          _recorded: {
+            what: "the body her payout form handed giveMyDestination for each of KA20P's presses (the press key aside)",
+            form: "FromAiaicCard.tsx DestinationForm, one screen, before the step kit (Annapoorna 4cf6664)",
+            on: "2026-11-29",
+            by: "tests/aiaic_sell_kit_dom_suite.ts KA20P with AIAIC_RECORD_PAYOUT_BODIES=1",
+          },
+          bodies: sent,
+        };
+        fs.writeFileSync(BODIES, `${JSON.stringify(out, null, 2)}\n`);
+        return;
+      }
+      const held = JSON.parse(fs.readFileSync(BODIES, "utf-8")) as {
+        bodies: Record<string, string>;
+      };
+      assert.deepEqual(
+        Object.keys(held.bodies).sort(),
+        PAYOUT_PRESSES.map((p) => p.id).sort(),
+        "every recorded press is pressed",
+      );
+      for (const p of PAYOUT_PRESSES)
+        assert.equal(sent[p.id], held.bodies[p.id], `${p.id}: the same body, byte for byte`);
     });
   });
 

@@ -12,6 +12,7 @@ import {
   MessageCircleReply,
   PackageCheck,
   Trash2,
+  Truck,
   UserRound,
   Wallet,
 } from "lucide-react";
@@ -178,6 +179,8 @@ const TRADE_ICONS = {
   trade_order_cancelled: Ban,
   // the buyer has paid in full: AIAIC holds her money (Round 2, R2-3; A6)
   trade_buyer_paid: Wallet,
+  // her trip moved (29 Nov 2026, lane A2b; DESIGN 2i "Notices", A6)
+  trade_trip: Truck,
 } as const;
 
 /**

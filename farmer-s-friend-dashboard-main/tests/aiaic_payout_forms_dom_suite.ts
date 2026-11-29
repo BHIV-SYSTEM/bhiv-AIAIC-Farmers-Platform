@@ -47,6 +47,17 @@
  * the scan; after each of those refusals, a copied phrase typed into a box and tapped asks the scan first and gets
  * AIAIC's crisis card (RC5-1).
  *
+ * ON THE STEP KIT SINCE 29 NOV 2026 (lane A2b, item 2): her kind, her details (the kit's boxes), AIAIC's notice (her
+ * tick) and the check (Save), each a step. Her words are pressed first by her details' Continue, so (a) to (d) are held
+ * there: (a) while she types nothing changes but her boxes' values; (b) Continue is on her form and always open (the kit
+ * never disables it); (c) her Continue asks the scan FIRST, in her language, her words as typed (each box's own words,
+ * read in turn: never a digit, never an IFSC in its shape), before anything is given; (d) AIAIC's crisis card with its 3
+ * helplines, no refusal on screen (an earlier Continue's refusal beside a box goes with it), nothing given, and her
+ * second Continue reads again and gets the card again; her box corrected, her tick given at the notice, the check's Save
+ * gives her form. Two things changed with the shape, by design: her tick comes after her details (the notice is its own
+ * step), so a case no longer varies it; and every box's words are read on Continue, so the press RC2-3's decision sent
+ * to AIAIC unread (CRISIS_EN in the name, the rest valid) now gets the scan first too.
+ *
  * NOTHING LEAVES THIS MACHINE: AIAIC is a closed port of this machine (AIAIC_BASE_URL, set before any app module loads),
  * `fetch` answers only the scan's `/safety/check` (AIAIC's RECORDED crisis answer, safety_check_crisis.json, when what
  * the scan reads holds a copied phrase; a clean answer otherwise), and any other call, or any connection at all, is
@@ -474,27 +485,32 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   type Box = "name" | "account" | "ifsc" | "upi";
   type Kind = "bank" | "upi";
-  /** A payout form, opened as she opens it: its own area, her boxes by their labels, Save, her tick. */
+  /** A payout form, opened as she opens it: its own area, her boxes by their labels, the press her words go through
+   *  first (her details' Continue), her kind, AIAIC's notice (her tick, then Continue) and the check's Save. */
   type Opened = {
     scope: () => Element;
     box: (b: Box) => HTMLInputElement;
     save: () => HTMLButtonElement | null;
     choose: (k: Kind) => Promise<void>;
     tick: () => Promise<void>;
+    agree: () => Promise<void>;
+    check: () => HTMLButtonElement | null;
     /** the other fields valid; each change through what she does (a box's input event) */
     restValid: (except: Box, kind: Kind, after: () => void) => Promise<void>;
     container: HTMLElement;
     unmount: () => Promise<void>;
   };
+  // a box of the kit's: its label names it (`for`), as a screen reader finds it
   const boxByLabel = (scope: Element, label: string) => {
-    const found = [...scope.querySelectorAll("label")]
-      .find((l) => (l.firstChild?.textContent ?? "").trim() === label)
-      ?.querySelector("input");
+    const id = [...scope.querySelectorAll("label")]
+      .find((l) => (l.textContent ?? "").trim() === label)
+      ?.getAttribute("for");
+    const found = id ? scope.querySelector(`[id="${id}"]`) : null;
     assert.ok(found, `the box labelled "${label}"`);
     return found as HTMLInputElement;
   };
   const radio = (scope: Element, label: string) => {
-    const found = [...scope.querySelectorAll('[role="radio"]')].find(
+    const found = [...scope.querySelectorAll('[data-kit="choices"] button')].find(
       (b) => (b.textContent ?? "").trim() === label,
     );
     assert.ok(found, `the choice "${label}"`);
@@ -548,10 +564,9 @@ function suite(app: App, window: Window & typeof globalThis) {
     return {
       scope,
       box: (b) => boxByLabel(scope(), words(lang, LABEL[b])),
+      // the press her words go through first: her details' Continue (the kit's, never disabled)
       save: () =>
-        [...scope().querySelectorAll("button")].find(
-          (b) => (b.textContent ?? "").trim() === words(lang, "aiaic.dest.save"),
-        ) ?? null,
+        scope().querySelector<HTMLButtonElement>('[data-testid="aiaic-dest-boxes-continue"]'),
       choose: (k) =>
         tap(
           radio(
@@ -564,6 +579,18 @@ function suite(app: App, window: Window & typeof globalThis) {
         assert.ok(tick, "her tick");
         await tap(tick);
       },
+      // AIAIC's notice: her tick, then its Continue
+      agree: async () => {
+        const tick = scope().querySelector('input[type="checkbox"]');
+        assert.ok(tick, "her tick, on AIAIC's notice");
+        await tap(tick);
+        const next = scope().querySelector('[data-testid="aiaic-dest-notice-continue"]');
+        assert.ok(next, "the notice's Continue");
+        await tap(next);
+      },
+      // the check's one press, Save
+      check: () =>
+        scope().querySelector<HTMLButtonElement>('[data-testid="aiaic-dest-check-press"]'),
       restValid: async (except, kind, after) => {
         if (kind === "upi") return; // a UPI ID is the form's only box
         const valid: Record<string, string> = {
@@ -818,20 +845,38 @@ function suite(app: App, window: Window & typeof globalThis) {
     assert.deepEqual(untappable(save), [], "Save is not stuck");
     assert.equal(save.querySelector(".animate-spin"), null, "Save does not spin");
   };
-  const givenAtOnce = (fn: string, fields: Record<string, string>) => {
-    assert.deepEqual(seen.events, ["give"], "given at once: no scan is asked");
+  /** Given once, at the check's Save, last: every event before it a scan of her words (on her Continue), and its server
+   *  function's validator takes it. */
+  const givenOnce = (fn: string, fields: Record<string, string>) => {
+    assert.equal(seen.events.filter((e) => e === "give").length, 1, "given once");
+    assert.equal(
+      seen.events[seen.events.length - 1],
+      "give",
+      "given last, after her words were read",
+    );
+    assert.ok(
+      seen.events.slice(0, -1).every((e) => e === "scan"),
+      `before it, only her words read (${seen.events.join(", ")})`,
+    );
     assert.equal(seen.given[0]?.fn, fn);
     assert.equal(seen.given[0]?.taken, true, "its server function's validator takes it");
     for (const [k, v] of Object.entries(fields))
       assert.equal(seen.given[0]?.sent[k], v, `${k} as she typed it`);
   };
-  /** Every other field valid and ticked (or the Cashfree UPI form, whose only box is hers, ticked): her box corrected
-   * is a well-formed form, given at once. */
-  const correctable = (c: Case) => !c.gate && c.ticked && (c.rest === "valid" || c.kind === "upi");
-  /** The press the re-check's RC2-3 decision sends to AIAIC as now: no rule of this phone refuses it, and AIAIC's own
-   * middleware reads the name in its body first (the trade suite's B21). Asserted exactly, so a change to it is seen. */
-  const sentAsNow = (c: Case) =>
-    c.phrase === "CRISIS_EN" && c.box === "name" && c.ticked && c.rest === "valid";
+  /** A well-formed form: her words read once on her Continue (the kit reads every box's words), then given at the
+   *  check's Save with no second scan. */
+  const givenAtOnce = (fn: string, fields: Record<string, string>) => {
+    assert.deepEqual(
+      seen.events,
+      ["scan", "give"],
+      "her words read once on Continue, then given at Save",
+    );
+    givenOnce(fn, fields);
+  };
+  /** Every other field valid (or the UPI form, whose only box is hers), and AIAIC's notice there for her tick: her box
+   * corrected, her tick given, the check's Save gives her form. */
+  const correctable = (c: Case) =>
+    !c.gate && c.state !== "nonotice" && (c.rest === "valid" || c.kind === "upi");
 
   /** When the screen is read while a slow scan is asked. */
   const WHILE_ASKED_MS = 300;
@@ -844,12 +889,11 @@ function suite(app: App, window: Window & typeof globalThis) {
       const f = await openCashfree(lang, c.gate, c.state);
       try {
         await f.choose(c.kind);
-        if (c.ticked) await f.tick();
         const typing = watchTyping(f, lang);
         if (c.rest === "valid") {
-          await f.restValid(c.box, c.kind, () => typing.check("the other fields", false));
-          // a name among the valid fields is words already: Save is open on them
-          typing.check("the other fields filled", c.box !== "name");
+          // Continue is open on an empty form too: the kit never disables it
+          await f.restValid(c.box, c.kind, () => typing.check("the other fields", true));
+          typing.check("the other fields filled", true);
         }
         const box = f.box(c.box);
         for (const ch of Array.from(phrase)) {
@@ -890,38 +934,20 @@ function suite(app: App, window: Window & typeof globalThis) {
           await wait(SLOW_MS - WHILE_ASKED_MS + 500);
         } else await tap(save);
         await settle();
-        if (sentAsNow(c)) {
-          assert.deepEqual(
-            seen.events,
-            ["give"],
-            "sent to AIAIC as now: no scan on this phone, given",
-          );
-          const sent = seen.given[0]?.sent ?? {};
-          assert.equal(sent[SENT_AS[c.form].name], phrase, "the name's words reach AIAIC intact");
-          assert.equal(seen.given[0]?.taken, true, "its server function's validator takes it");
-          if (c.form === "cashfree")
-            assert.equal(
-              sent["replace"],
-              c.state === "replace",
-              "a replacement only when it is one",
-            );
-          return;
-        }
         const scanFirstThenCard = (press: string) => {
-          // (c) the scan first, in her language, with her words as she typed them
+          // (c) the scan first, in her language, with her words as she typed them (each box's own words, in turn)
           assert.equal(
             seen.events[0],
             "scan",
             `${press} asks the scan first (it did: ${seen.events.join(", ") || "nothing"})`,
           );
-          assert.equal(
-            seen.scans[0]?.lang,
-            lang,
+          assert.ok(
+            seen.scans.length > 0 && seen.scans.every((s) => s.lang === lang),
             `${press}: the scan is asked in her chosen language`,
           );
           assert.ok(
-            seen.scans[0]?.text.includes(typed.trim()),
-            `${press}: the scan reads her words as she typed them ("${seen.scans[0]?.text}")`,
+            seen.scans.some((s) => s.text.includes(typed.trim())),
+            `${press}: the scan reads her words as she typed them (${seen.scans.map((s) => `"${s.text}"`).join(", ")})`,
           );
           for (const scan of seen.scans)
             assert.doesNotMatch(
@@ -930,7 +956,10 @@ function suite(app: App, window: Window & typeof globalThis) {
               `${press}: no digit she typed goes to the scan`,
             );
           // (d) AIAIC's crisis card shown with its helplines, nothing refused, never given
-          assert.deepEqual(seen.events, ["scan"], `${press}: her form is never given`);
+          assert.ok(
+            seen.events.every((e) => e === "scan"),
+            `${press}: her form is never given (${seen.events.join(", ")})`,
+          );
           cardShown(f.scope(), press);
           assert.deepEqual(
             refusalOnScreen(f.scope(), lang),
@@ -964,15 +993,25 @@ function suite(app: App, window: Window & typeof globalThis) {
         scanFirstThenCard("her second tap");
         notStuck(f);
         if (correctable(c)) {
-          // her box corrected, every other field valid and ticked: given at once
+          // her box corrected, every other field valid: her Continue, her tick on AIAIC's notice, the check's Save gives it
           const value = VALID[c.form][c.box];
           await input(f.box(c.box), value);
           seen.reset();
           const corrected = f.save();
-          assert.ok(corrected, "Save is on her form for her corrected press");
+          assert.ok(corrected, "Continue is on her form for her corrected press");
           await tap(corrected);
           await settle();
-          givenAtOnce(FN_OF[c.form], { [SENT_AS[c.form][c.box]]: value });
+          // (a DOM node is never handed to assert itself: its diff would walk the whole page)
+          assert.ok(
+            f.container.querySelector("[data-crisis]") === null,
+            "her corrected box: no card",
+          );
+          await f.agree();
+          const press = f.check();
+          assert.ok(press, "the check's Save");
+          await tap(press);
+          await settle();
+          givenOnce(FN_OF[c.form], { [SENT_AS[c.form][c.box]]: value });
           if (c.form === "cashfree")
             assert.equal(
               seen.given[0]?.sent["replace"],
@@ -1104,7 +1143,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
-  // the matrix: each form, each box she types words in, each phrase, her tick on and off, the rest valid and empty
+  // the matrix: each form, each box she types words in, each phrase, the rest valid and empty (her tick is a later step:
+  // the notice's, on the kit since 29 Nov 2026)
   const boxes: { form: Case["form"]; kind: Kind; box: Box; rests: Case["rest"][] }[] = [
     { form: "cashfree", kind: "bank", box: "name", rests: ["valid", "empty"] },
     { form: "cashfree", kind: "bank", box: "account", rests: ["valid", "empty"] },
@@ -1120,29 +1160,32 @@ function suite(app: App, window: Window & typeof globalThis) {
     nonotice: " form with no notice from AIAIC (nothing to tick),",
   };
   const outcome = (c: Case) =>
-    sentAsNow(c)
-      ? "given with no scan on this phone, as the RC2-3 decision sends it to AIAIC"
-      : `the scan first, AIAIC's crisis card and helplines shown, never given; her second tap the same${correctable(c) ? "; her box corrected, given at once" : ""}`;
+    `her Continue asks the scan first, AIAIC's crisis card and helplines shown, never given; her second Continue the same${correctable(c) ? "; her box corrected, her tick on the notice, given at the check's Save" : ""}`;
   let n = 0;
   const matrix = (state: CashfreeState, forms: Case["form"][]) => {
     for (const b of boxes.filter((x) => forms.includes(x.form)))
       for (const phrase of ["CRISIS_HI", "CRISIS_EN", "CRISIS_MR"] as const)
-        for (const ticked of state === "nonotice" ? [false] : [true, false])
-          for (const rest of b.rests) {
-            n += 1;
-            const c: Case = { id: `M${String(n).padStart(3, "0")}`, ...b, phrase, ticked, rest };
-            if (state !== "first") c.state = state;
-            test(
-              `${c.id} ${FORM_SAID[c.form]}${STATE_SAID[state]} ${c.kind === "bank" ? "bank" : "UPI"} form, ${BOX_SAID[c.box]} box: ${c.phrase} (${LANG_OF[c.phrase]}), ${ticked ? "ticked" : "not ticked"}, the rest ${rest === "valid" ? "valid" : "empty"}: ${outcome(c)}`,
-              crisisCase(c),
-            );
-          }
+        for (const rest of b.rests) {
+          n += 1;
+          const c: Case = {
+            id: `M${String(n).padStart(3, "0")}`,
+            ...b,
+            phrase,
+            ticked: false,
+            rest,
+          };
+          if (state !== "first") c.state = state;
+          test(
+            `${c.id} ${FORM_SAID[c.form]}${STATE_SAID[state]} ${c.kind === "bank" ? "bank" : "UPI"} form, ${BOX_SAID[c.box]} box: ${c.phrase} (${LANG_OF[c.phrase]}), the rest ${rest === "valid" ? "valid" : "empty"}: ${outcome(c)}`,
+            crisisCase(c),
+          );
+        }
   };
-  // M001 to M042: the Cashfree form as her first destination
+  // M001 to M021: the Cashfree form as her first destination (M001 to M042 before 29 Nov 2026, her tick on and off)
   matrix("first", ["cashfree"]);
   // (M043 to M102 were Route's form, removed with its card on 18 Nov 2026, D-294: the Cashfree cases keep their ids)
   n = 102;
-  // M103 to M165: the Cashfree form's other two states (the re-check's round 5, RC5-3)
+  // M103 to M144: the Cashfree form's other two states (the re-check's round 5, RC5-3)
   matrix("replace", ["cashfree"]);
   matrix("nonotice", ["cashfree"]);
 
@@ -1163,7 +1206,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       slow: true,
     };
     test(
-      `${c.id} a slow scan (AIAIC answers after ${SLOW_MS / 1000} s), ${FORM_SAID[form]} bank form, ${BOX_SAID[box]} box: ${phrase} (${LANG_OF[phrase]}), ticked, the rest valid (${press}): while it is asked nothing is given and no refusal shows; then ${outcome(c)}`,
+      `${c.id} a slow scan (AIAIC answers after ${SLOW_MS / 1000} s), ${FORM_SAID[form]} bank form, ${BOX_SAID[box]} box: ${phrase} (${LANG_OF[phrase]}), the rest valid (${press}): while it is asked nothing is given and no refusal shows; then ${outcome(c)}`,
       crisisCase(c),
     );
   });
@@ -1182,7 +1225,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       pause: true,
     };
     test(
-      `${c.id} she pauses ${PAUSE_MS} ms, ${FORM_SAID[form]} bank form, name box: ${phrase} (${LANG_OF[phrase]}), ticked, the rest valid: nothing is said while she waits; then ${outcome(c)}, and ${PAUSE_MS} ms on the card still shows and nothing is refused`,
+      `${c.id} she pauses ${PAUSE_MS} ms, ${FORM_SAID[form]} bank form, name box: ${phrase} (${LANG_OF[phrase]}), the rest valid: nothing is said while she waits; then ${outcome(c)}, and ${PAUSE_MS} ms on the card still shows and nothing is refused`,
       crisisCase(c),
     );
   });
@@ -1206,14 +1249,15 @@ function suite(app: App, window: Window & typeof globalThis) {
       gate: true,
     };
     test(
-      `${c.id} inside the app's own gate, ${FORM_SAID[form]} ${kind === "bank" ? "bank" : "UPI"} form, ${BOX_SAID[box]} box: ${phrase} (${LANG_OF[phrase]}), not ticked: the scan first, then the page is AIAIC's crisis card alone`,
+      `${c.id} inside the app's own gate, ${FORM_SAID[form]} ${kind === "bank" ? "bank" : "UPI"} form, ${BOX_SAID[box]} box: ${phrase} (${LANG_OF[phrase]}): her Continue asks the scan first, then the page is AIAIC's crisis card alone`,
       crisisCase(c),
     );
   });
 
   // ------------------------------------------------------------------------------------- not a crisis
   const ACCOUNT_41 = `${TEST_BANK.account}${TEST_BANK.account}02629180000`;
-  /** Her form filled box by box, each change an input event held to (a), then her tap: the form, for what it shows. */
+  /** Her form filled box by box, each change an input event held to (a), then her Continue; her details taken, her tick
+   *  on AIAIC's notice and the check's Save: the form, for what it shows. */
   const pressFilled = async (
     form: Case["form"],
     lang: Lang,
@@ -1222,24 +1266,33 @@ function suite(app: App, window: Window & typeof globalThis) {
   ) => {
     const f = await openCashfree(lang);
     await f.choose(kind);
-    await f.tick();
     const typing = watchTyping(f, lang);
     for (const [b, v] of Object.entries(values)) {
       await input(f.box(b as Box), v);
-      typing.check(`the ${b} box`, false);
+      typing.check(`the ${b} box`, true);
     }
     seen.reset();
     const save = f.save();
-    assert.ok(save, "Save is on her form");
-    assert.deepEqual(untappable(save), [], "her tap can reach Save");
+    assert.ok(save, "Continue is on her form");
+    assert.deepEqual(untappable(save), [], "her tap can reach Continue");
     await tap(save);
     await settle();
+    if (f.scope().querySelector('[data-testid="aiaic-dest-notice-continue"]')) {
+      await f.agree();
+      const press = f.check();
+      assert.ok(press, "the check's Save");
+      await tap(press);
+      await settle();
+    }
     return f;
   };
   /** Refused after the scan read her words (none of them a digit): the refusal said, never given, Save not stuck. */
   const refusedAfterScan = (f: Opened, said: string) => {
     assert.equal(seen.events[0], "scan", "her words are read first");
-    assert.deepEqual(seen.events, ["scan"], "her form is never given");
+    assert.ok(
+      seen.events.every((e) => e === "scan"),
+      `her form is never given (${seen.events.join(", ")})`,
+    );
     for (const scan of seen.scans)
       assert.doesNotMatch(scan.text, /\p{Nd}/u, `no digit goes to the scan ("${scan.text}")`);
     assert.equal(f.scope().querySelector("[data-crisis]"), null, "no crisis card for a clean read");
@@ -1297,11 +1350,17 @@ function suite(app: App, window: Window & typeof globalThis) {
       "scan",
       `${press} asks the scan first (it did: ${seen.events.join(", ") || "nothing"})`,
     );
-    assert.deepEqual(seen.events, ["scan"], `${press}: her form is never given`);
-    assert.equal(seen.scans[0]?.lang, lang, `${press}: the scan is asked in her chosen language`);
     assert.ok(
-      seen.scans[0]?.text.includes(typed.trim()),
-      `${press}: the scan reads her words as she typed them ("${seen.scans[0]?.text}")`,
+      seen.events.every((e) => e === "scan"),
+      `${press}: her form is never given (${seen.events.join(", ")})`,
+    );
+    assert.ok(
+      seen.scans.every((s) => s.lang === lang),
+      `${press}: the scan is asked in her chosen language`,
+    );
+    assert.ok(
+      seen.scans.some((s) => s.text.includes(typed.trim())),
+      `${press}: the scan reads her words as she typed them (${seen.scans.map((s) => `"${s.text}"`).join(", ")})`,
     );
     for (const scan of seen.scans)
       assert.doesNotMatch(
@@ -1326,7 +1385,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     };
 
   test(
-    "N1 Cashfree bank form, well formed and ticked: given at once with no scan, and its server function's validator takes it",
+    "N1 Cashfree bank form, well formed: her name read once on her Continue, then her tick and the check's Save give it with no second scan, and its server function's validator takes it",
     quietly(
       () =>
         pressFilled("cashfree", "en", "bank", {
@@ -1343,7 +1402,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     ),
   );
   test(
-    "N2 Cashfree UPI form, a UPI ID and ticked: given at once with no scan",
+    "N2 Cashfree UPI form, a UPI ID: read once on her Continue, then her tick and the check's Save give it with no second scan",
     quietly(
       () => pressFilled("cashfree", "mr", "upi", { upi: CASHFREE_VALID.upi }),
       () => givenAtOnce("giveMyDestination", { upi_id: CASHFREE_VALID.upi, read_in: "mr" }),
@@ -1397,7 +1456,8 @@ function suite(app: App, window: Window & typeof globalThis) {
   /**
    * EVERY FIELD OF HER FORM AGAINST ITS SERVER FUNCTION'S OWN VALIDATOR (aiaic-trade.functions.ts:
    * `giveMyDestination`; the re-check of 4 Nov 2026, round 3's observation): each
-   * field's boundary values, typed into the real form with every other field valid and her tick on, then tapped. The
+   * field's boundary values, typed into the real form with every other field valid, then pressed through (her Continue,
+   * her tick on AIAIC's notice, the check's Save; on the kit since 29 Nov 2026). The
    * phone's rule and the validator agree: what the phone gives, the validator takes (a validator's refusal reaches her
    * as "AIAIC is not answering", a refusal AIAIC never made); what the validator would refuse, the phone refuses after
    * the scan, in its own existing words. Each validator's own bounds are then read from it directly, on one taken press
@@ -1434,7 +1494,7 @@ function suite(app: App, window: Window & typeof globalThis) {
                   `${what}: given, and its own validator refused it: ${g.refusal}`,
                 );
               if (edge.then === "taken") {
-                assert.deepEqual(seen.events, ["give"], `${what}: given at once`);
+                givenOnce(fn, {});
                 assert.equal(seen.given[0]?.fn, fn);
                 if (edge.sent !== undefined)
                   assert.equal(

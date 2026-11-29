@@ -7,6 +7,7 @@
  * and GET /transport/nearby-mandis. Only the fields this app reads are typed here; nothing in this file calls the
  * network, so the browser and the server share it, and the tests read it with recorded answers.
  */
+import type { HerTrip } from "./aiaic-her-trip";
 
 // ------------------------------------------------------------------------------------------------ the answers
 
@@ -259,6 +260,8 @@ export type AiaicMine = {
   party: { party_id: string; synthetic: boolean; district: string; state: string } | null;
   listings: AiaicListing[];
   orders: AiaicOrder[];
+  /** Her trips, each by her own view (`aiaic-her-trip.ts`; 29 Nov 2026, lane A2b): none when AIAIC sends none. */
+  trips?: HerTrip[] | undefined;
 };
 
 /** What the server adds to her answer: the names of crops and districts in her language, from AIAIC's own lists. */
@@ -652,18 +655,28 @@ export function sayKey(say: AiaicSay): { key: string; values: Record<string, str
 type Words = (key: string, vars?: Record<string, string | number>) => string;
 
 /** Her money's sentence in her words, from AIAIC's key and facts: rupees, India's day, never a hole. Null when AIAIC
- * says nothing. */
+ * says nothing, AND for a key this app has no words for (as `sendingLine`): a deploy in the wrong order, or a sentence of
+ * AIAIC's earlier payment provider (`farmer.money.settled`), never prints a raw key (29 Nov 2026, lane A2b; the main
+ * session's decision of 26 Nov 2026). Every reader says its own words then: her money card its question or nothing, the
+ * Payments page AIAIC's send or nothing, Today her money's state. */
 export function moneySaid(t: Words, say: AiaicSay): string | null {
   const said = sayKey(say);
-  if (!said) return null;
+  if (!said || t(said.key) === said.key) return null;
   return t(said.key, said.values);
+}
+
+/** Why she cannot accept an offer, in her words (`aiaic.refused.<code>`), else one plain line for a code this app has no
+ *  words for: never a key (29 Nov 2026, lane A2b). */
+export function whyNotAcceptSaid(t: Words, code: string): string {
+  const key = `aiaic.refused.${code}`;
+  return t(key) === key ? t("aiaic.offer.why_not.other") : t(key);
 }
 
 /**
  * Whether her screen asks "Did the buyer pay you?" with her two buttons: only where AIAIC takes her word
  * (`money.can_report`) AND the money is outside AIAIC (`money.route == "direct"`) or her produce was handed over.
  * Before the handover AIAIC can still make the buyer's payment link: a "Not yet" pressed there would switch the sale to a
- * direct payment, and AIAIC would refuse every link after it (push 2 audit, ENG-01).
+ * direct payment, and AIAIC would refuse every link after it (the audit of 24 Oct 2026, ENG-01).
  */
 export function asksHerWord(order: AiaicOrder): boolean {
   const m = order.money;
@@ -694,7 +707,7 @@ export function districtName(names: Record<string, string>, district: string | n
 }
 
 /**
- * A PLACE'S NAMES, as AIAIC sends them beside the place's key (its contract, section 20, push 2n): `{en, mr, hi,
+ * A PLACE'S NAMES, as AIAIC sends them beside the place's key (its contract, section 20, of 24 Oct 2026): `{en, mr, hi,
  * translated: {mr, hi}}` on `from`/`to` of GET /transport/estimate, on `mandis[]` of GET /transport/nearby-mandis, and
  * elsewhere. Marathi and Hindi come from OpenStreetMap's own `name:mr` and `name:hi`; a town with no name held there
  * stays in Latin letters inside her words ("Lasalgaon बाजार समिती", `translated: false`), never a guessed spelling, and
@@ -733,7 +746,7 @@ export function namesOf(raw: unknown): PlaceNames | null {
 
 /**
  * A place as her page says it: AIAIC's name in her language (`names[lang]`), else `fallback`, the name this page showed
- * before AIAIC sent names (a server not yet updated sends none: the label or the district, as before).
+ * before AIAIC sent names (when absent: the label or the district, as before).
  */
 export function placeShown(
   names: PlaceNames | null | undefined,
@@ -1033,7 +1046,7 @@ export type TransportEstimate = {
     lat: number;
     lon: number;
     place_class?: string | null | undefined;
-    /** Her district's names (contract section 20); absent from a server not yet updated. */
+    /** Her district's names (contract section 20); when absent, as before. */
     names?: PlaceNames | null | undefined;
     /** Her taluka, when her trip starts there (28 Oct 2026): its names in each language AIAIC holds */
     taluka?:
@@ -1638,7 +1651,7 @@ export type FromAiaic = {
   /** Her steps as AIAIC says them (a hand-recorded transfer is "sent", never "reached"). */
   steps?: { buyer_paid: boolean; sent: boolean; reached: boolean } | null;
   /** What AIAIC holds for her now (Round 2, R2-2's `from_aiaic.holds`): null until the buyer has paid in full, on a sale
-   * called off, and once her money left AIAIC; absent from an AIAIC not yet updated. */
+   * called off, and once her money left AIAIC; when absent, as before. */
   holds?: Holds | null;
 };
 
@@ -1769,8 +1782,8 @@ export type XDestination = {
   hint: string;
   status: string;
   ready: boolean;
-  /** The payments provider her details were given to, as AIAIC names it ("cashfree"; a history row's own value for the
-   * provider before Cashfree, `EARLIER`); absent from an AIAIC that names none. A name, never an id. */
+  /** The payments provider her details were given to, as AIAIC names it ("cashfree": since its migration 038 of
+   * 26 Nov 2026 AIAIC holds a destination at Cashfree only); absent from an AIAIC that names none. A name, never an id. */
   provider?: string | null | undefined;
 };
 
@@ -1783,32 +1796,17 @@ export function providerName(code: string | null | undefined): string | null {
   return code === "cashfree" ? "Cashfree" : null;
 }
 
-/**
- * A HISTORY ROW'S PROVIDER (D-294, 15 Nov 2026): the value AIAIC passes through, read and never acted on, for her details
- * given to the provider before Cashfree (AIAIC's migrations keep it). Her words say it as "the earlier provider", never
- * by its name, as AIAIC's own website says it (its `paymentProvider.js`, `EARLIER`).
- */
-export const EARLIER = "razorpay";
-
 /** The key a sentence that names her money's provider is said with: `key` filled with the name AIAIC gave
- * (`providerName`); a history row's provider, the same sentence saying "the earlier provider" (`<key>_earlier`); else
- * the same sentence without a name (`<key>_any`). */
+ * (`providerName`); else the same sentence without a name (`<key>_any`). Since AIAIC's phase A (26 Nov 2026: its
+ * migration 038 holds a destination at Cashfree only) no value of an earlier provider reaches her details, so her app
+ * holds none (29 Nov 2026, lane A2b); one that came all the same is said without a name, never by it. */
 export function providerKey(
   key: string,
   code: string | null | undefined,
 ): { key: string; values: Record<string, string> } {
   const name = providerName(code);
   if (name) return { key, values: { provider: name } };
-  return code === EARLIER
-    ? { key: `${key}_earlier`, values: {} }
-    : { key: `${key}_any`, values: {} };
-}
-
-/** Her details were given to a provider AIAIC no longer sends through (AIAIC's own rule, `destination_other_provider`:
- * its send through Cashfree refuses them), so she is asked to give them again. An AIAIC that names no provider: not
- * said. */
-export function destinationGivenBefore(dest: XDestination | null | undefined): boolean {
-  return Boolean(dest?.ready && typeof dest.provider === "string" && dest.provider !== "cashfree");
+  return { key: `${key}_any`, values: {} };
 }
 
 /** The name on her bank account as Cashfree's rule reads it (`destinationNameOk`) and as it goes to AIAIC: her words
@@ -1878,6 +1876,23 @@ export function destinationRefusal(f: DestinationTyped): string | null {
   } else if (!f.upi.includes("@") || f.upi.trim().length > UPI_ID_MOST) return "upi_id_not_valid";
   if (!f.notice || !f.agreed) return "payout_consent_required";
   return null;
+}
+
+/** ONE BOX'S PART OF `destinationRefusal` (29 Nov 2026, lane A2b: her details on the step kit, where each refusal is said
+ *  beside its own box on Continue, after the crisis reader has read her words): the same rule for each box, by the same
+ *  code. `destinationRefusal` stays the press's own rule, unchanged; the trade suite's A65 holds the two alike. */
+export function destinationBoxRefusal(
+  box: "upi" | "name" | "account" | "ifsc",
+  text: string,
+): string | null {
+  if (box === "name") {
+    if (!destinationNameOk(text)) return "account_name_letters_only";
+    return text.trim().length < 4 ? "account_name_not_valid" : null;
+  }
+  if (box === "account")
+    return DESTINATION_ACCOUNT_RE.test(text.replace(/\s/g, "")) ? null : "account_number_not_valid";
+  if (box === "ifsc") return text.trim().length === 11 ? null : "ifsc_not_valid";
+  return !text.includes("@") || text.trim().length > UPI_ID_MOST ? "upi_id_not_valid" : null;
 }
 
 /** One press of a payout form's Save, as the form wires it: `refuse` (her words to the scan, then the refusal),
@@ -2269,6 +2284,9 @@ export function groupView(
  * (`GROUP_KEY_SLOTS`) in her language, every other blank as given. */
 export function groupSaid(t: Words, say: GroupSay | null): string {
   if (!say) return "";
+  // AIAIC's reason she cannot accept, a code this app has no words for: its plain line, never a key (lane A2b)
+  if (say.key.startsWith("aiaic.refused.") && t(say.key) === say.key)
+    return t("aiaic.offer.why_not.other");
   const values: Record<string, string | number> = {};
   for (const [k, v] of Object.entries(say.values))
     values[k] =
@@ -2309,21 +2327,16 @@ export function askDiffPct(price: number, ask: number | null | undefined): numbe
  * Whether her one thing to do on a group sale's order is to give AIAIC her UPI ID or bank account: her sale stands
  * (AIAIC attaches her money's facts whatever the order's state, `farmer_payout.her_money`, so a sale called off is
  * never asked; the audit of 30 Oct 2026, AUD-2), AIAIC sends her money (it collects, then pays her; or the link's fee
- * is fixed), it holds no destination of hers, or only one given to an earlier provider (`destinationGivenBefore`:
- * AIAIC's send through Cashfree refuses it, `destination_other_provider`; the audit of 4 Nov 2026, AN-6), and her money
- * has not reached her.
+ * is fixed), it holds no destination of hers (since its migration 038 of 26 Nov 2026 every destination AIAIC holds is
+ * Cashfree's, so one it sends is hers to be paid to; the audit of 4 Nov 2026's AN-6 asked again for one given to the
+ * earlier provider, which AIAIC no longer holds), and her money has not reached her.
  */
 export function needsDestination(order: AiaicOrder, mine: AiaicMine): boolean {
   if (order.order_state === "cancelled") return false;
   const fa = (order as { from_aiaic?: FromAiaic | null }).from_aiaic ?? null;
   const dest = (mine as { x_destination?: XDestination | null }).x_destination ?? null;
   const collectThenPay = (mine as { collect_then_pay?: boolean }).collect_then_pay === true;
-  return Boolean(
-    fa &&
-    (collectThenPay || fa.fixed_by_link) &&
-    (!dest || destinationGivenBefore(dest)) &&
-    fa.steps?.reached !== true,
-  );
+  return Boolean(fa && (collectThenPay || fa.fixed_by_link) && !dest && fa.steps?.reached !== true);
 }
 
 /**

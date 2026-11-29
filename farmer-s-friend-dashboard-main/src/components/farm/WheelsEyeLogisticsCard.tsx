@@ -12,7 +12,11 @@ interface WheelsEyeLogisticsCardProps {
  * Honest, farmer-friendly logistics status component.
  *
  * Discloses the advisory transport estimate, its derivation basis, and explicitly clarifies
- * that direct live API quoting from WheelsEye or external carriers is not yet connected.
+ * that no live quote or booking from WheelsEye or another carrier is connected (by design: AIAIC builds no WheelsEye
+ * integration; its own trips are AIAIC's transport steps).
+ * (29 Nov 2026, lane A2b: drawn only by the development server's demo store, `vite dev`: a built server never opens
+ * that store, lane AN of 27 Nov 2026, so no farmer on the deployed app sees this card; AIAIC's own screens stand
+ * in its place: the transport estimate and her trip's steps, TransportCostCard.tsx and TripSteps.tsx.)
  */
 export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogisticsCardProps) {
   const { t } = useI18n();
