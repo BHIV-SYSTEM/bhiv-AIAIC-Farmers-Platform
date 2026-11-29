@@ -47,6 +47,13 @@ export function LocalStoreLine({ className = "" }: { className?: string }) {
   );
 }
 
+/** A problem whose next step is to sign in: a guest asked to sign in to sell, or a server not connected to AIAIC's sale
+ * service where a farmer can still sign in (her own sales are AIAIC's: lane AN's fix round, AN-05). */
+function signInIsNext(problem: AiaicProblem): boolean {
+  if (problem.code === "sign_in_to_sell") return true;
+  return problem.code === "aiaic_not_connected" && problem.facts?.["sign_in"] === true;
+}
+
 /** A problem, said in one line, with "try again" when trying again can help. AIAIC's crisis card is raised to the page
  * instead (`CrisisFirst`): the page then shows it alone. */
 export function ProblemCard({
@@ -72,7 +79,7 @@ export function ProblemCard({
         <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden />
         <p className="min-w-0 break-words text-sm font-bold text-foreground">{say(problem)}</p>
       </div>
-      {problem.code === "sign_in_to_sell" ? (
+      {signInIsNext(problem) ? (
         <Link
           to="/signin"
           className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground"
@@ -179,8 +186,10 @@ export function WithMine({
 
 /**
  * A trade page's switch: AIAIC's screens when this server is set up for AIAIC (inside the page's crisis gate,
- * `CrisisFirst`), else the app's own demo-store page with one line that says so. While the server is asked, a loader
- * (never the demo store, which would then vanish).
+ * `CrisisFirst`); on a built server without AIAIC's farmer settings, the one line that says it is not connected to
+ * AIAIC's sale service (lane AN, item 1: never the demo store); on the development server without them, the app's own
+ * demo-store page with one line that says so. While the server is asked, a loader (never the demo store, which would
+ * then vanish).
  */
 export function TradeSwitch({
   aiaic,
@@ -215,7 +224,15 @@ export function TradeSwitch({
       </div>
     );
   }
-  if (mode.data.mode === "aiaic") return <CrisisFirst>{aiaic()}</CrisisFirst>;
+  if (mode.data.mode === "aiaic") {
+    if (mode.data.problem?.code === "aiaic_not_connected")
+      return (
+        <div className={cn("mx-auto w-full px-4 pt-6", width)} data-testid="aiaic-not-connected">
+          <ProblemCard problem={mode.data.problem} />
+        </div>
+      );
+    return <CrisisFirst>{aiaic()}</CrisisFirst>;
+  }
   return (
     <>
       <div className={cn("mx-auto w-full px-3.5 pt-5 sm:px-4", width)}>

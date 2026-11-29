@@ -57,6 +57,8 @@ import {
   type MySharing,
   type ShareAnswer,
 } from "./aiaic-trade";
+import { buildKind, demoStoreAllowed } from "./demo-store.server";
+import { isTimeout, outsideFetch } from "./outside-call.server";
 
 export const USERNAME_ENV = "AIAIC_FARMER_USERNAME";
 export const PASSWORD_ENV = "AIAIC_FARMER_PASSWORD";
@@ -78,7 +80,19 @@ export { signInAllowed };
 export function tradeMode(): TradeMode {
   const hasUser = settingSet(USERNAME_ENV);
   const hasPassword = settingSet(PASSWORD_ENV);
-  if (!hasUser && !hasPassword) return { mode: "local" };
+  // THE DEMO STORE IS FOR DEVELOPMENT ONLY (lane AN, item 1): without the settings, a built server says it is not
+  // connected to AIAIC's sale service; only the development server keeps the demo store (`demo-store.server.ts`).
+  // Where a farmer can sign in here (`signInAllowed`), the line carries her Sign in button (`sign_in`; lane AN's fix
+  // round, AN-05): a signed-in farmer's sales are her own in AIAIC whatever these settings say (`tradeModeNow`)
+  if (!hasUser && !hasPassword)
+    return demoStoreAllowed()
+      ? { mode: "local" }
+      : {
+          mode: "aiaic",
+          problem: problem("aiaic_not_connected", {
+            facts: signInAllowed(resolveBaseUrl().baseUrl) ? { sign_in: true } : null,
+          }),
+        };
   if (!hasUser)
     return { mode: "aiaic", problem: problem("aiaic_setting_missing", { setting: USERNAME_ENV }) };
   if (!hasPassword)
@@ -97,6 +111,16 @@ export function tradeModeNow(): TradeMode {
 }
 
 // ------------------------------------------------------------------------------------------------ what is kept
+
+/** Each call's time limit: `CALL_TIMEOUT_MS`, unless a suite run from source shortened it (`callLimitForTests`). */
+let callLimitMs = CALL_TIMEOUT_MS;
+
+/** FOR HER SUITES ONLY, run from source: a shorter time limit for each call (null: `CALL_TIMEOUT_MS` again). */
+export function callLimitForTests(ms: number | null): void {
+  if (buildKind() !== "source")
+    throw new Error("callLimitForTests is for the suites run from source only");
+  callLimitMs = ms ?? CALL_TIMEOUT_MS;
+}
 
 /** For the tests only: forget what was kept. */
 export function resetForTests(): void {
@@ -192,14 +216,22 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
     if (opts.key) headers["idempotency-key"] = opts.key;
     let res: Response;
     try {
-      res = await fetch(url, {
+      // one time limit over the whole call, its answer included (lane AN, item 4: `outside-call.server.ts`)
+      res = await outsideFetch("aiaic", url, {
         method: opts.method ?? "GET",
         headers,
         ...(opts.body === undefined ? {} : { body: JSON.stringify(opts.body) }),
-        signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
+        limitMs: callLimitMs,
+        // the same read, running now as the same asker, is shared (item 5); a write never is
+        share: (opts.method ?? "GET") === "GET",
       });
-    } catch {
-      return { ok: false, problem: problem("aiaic_unavailable") };
+    } catch (error) {
+      // a call past its limit is said as such: AIAIC may have taken a write it did not answer, so never "nothing was
+      // changed"; the same press goes again with its same key (`answerLanded`)
+      return {
+        ok: false,
+        problem: problem(isTimeout(error) ? "aiaic_timed_out" : "aiaic_unavailable"),
+      };
     }
     const text = await res.text();
     if (isTunnelErrorBody(text))
