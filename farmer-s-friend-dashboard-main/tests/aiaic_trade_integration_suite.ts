@@ -1743,6 +1743,66 @@ test("A71 N6 her ways mark as the cheapest only the way AIAIC sends as cheapest 
   }
 });
 
+test("A74 where her ask for AIAIC's transport opens (her sale's page), her ways' AIAIC tile says the trip is a vehicle of her own and draws neither its shared line nor its shared range, in en, mr and hi; elsewhere the tile is as before; and both of her sale pages draw the transport card so, under her trip and her ask (29 Nov 2026, lane A2b's fix round, the check's A2b-01; DESIGN 2n.4, G-11)", () => {
+  const ways = (est("transport_estimate_road") as TransportEstimate & { ways: TripWays }).ways;
+  assert.ok(
+    ways.aiaic_arranges.shared_cost,
+    "AIAIC's recorded answer holds a shared range for its arranging",
+  );
+  for (const lang of LANGS) {
+    const tile = (askHere: boolean) => {
+      const tiles = inApp(createElement(TripWaysTiles, { ways, askHere }), lang)
+        .split("<li ")
+        .slice(1);
+      const title = escHtml(DICTS[lang]["aiaic.ways.aiaic"] ?? "?");
+      const found = tiles.find((x) => x.includes(title));
+      assert.ok(found, `${lang}: the AIAIC tile`);
+      return found;
+    };
+    const words = (key: string) => escHtml(DICTS[lang][key] ?? "?");
+    const sharedRange = escHtml(
+      (DICTS[lang]["aiaic.ways.aiaic_shared"] ?? "?").split("{range}")[0] ?? "?",
+    );
+    const here = tile(true);
+    assert.ok(DICTS[lang]["aiaic.ways.aiaic_tip_sale"], `${lang}: its own words`);
+    assert.ok(
+      here.includes(words("aiaic.ways.aiaic_tip_sale")),
+      `${lang}: a vehicle of her own there`,
+    );
+    assert.ok(!here.includes(words("aiaic.ways.aiaic_tip")), `${lang}: no shared line there`);
+    assert.ok(!here.includes(sharedRange), `${lang}: no shared range there`);
+    const elsewhere = tile(false);
+    assert.ok(
+      elsewhere.includes(words("aiaic.ways.aiaic_tip")),
+      `${lang}: elsewhere, the tip as before`,
+    );
+    assert.ok(
+      elsewhere.includes(sharedRange),
+      `${lang}: elsewhere, AIAIC's shared range as before`,
+    );
+  }
+  // BOTH SALE PAGES draw the transport card with the ask's rule, right after her trip and her ask (`SaleTrip`)
+  const page = fs.readFileSync(
+    path.join(APP, "src", "components", "farm", "aiaic", "AiaicOrderDetail.tsx"),
+    "utf-8",
+  );
+  const afterTrip = page.split("<SaleTrip ").slice(1);
+  assert.equal(afterTrip.length, 2, "her trip and her ask on both sale pages");
+  for (const after of afterTrip) {
+    const at = after.indexOf("<TransportCostCard");
+    assert.ok(at >= 0, "the transport card under her ask");
+    assert.ok(
+      after.slice(at, after.indexOf("/>", at)).includes("tripAskedHere"),
+      "the transport card under her ask says it is where her ask opens",
+    );
+  }
+  const card = fs.readFileSync(
+    path.join(APP, "src", "components", "farm", "aiaic", "TransportCostCard.tsx"),
+    "utf-8",
+  );
+  assert.ok(/askHere=\{tripAskedHere\}/.test(card), "the transport card hands it to her ways");
+});
+
 test("A24 the mandis an advice compared: AIAIC's rows[].mandi_shown, the key kept; mr and hi say no APMC", () => {
   type RawCompare = {
     headline: string;
@@ -7273,8 +7333,10 @@ test("A77 AE4-03-V3 her privacy page names the officers of an organisation worki
   // THE PAGE'S OWN DATE (its words changed since the other pages'): said at its top by its own route
   // 17 Nov 2026 (the night audit's AUD-ANN-F1): her device list names the sale she started and the registration's boxes
   // and, the same day (AIAIC's adhtiya re-check RCK-02), her partners' line names the adhtiya; 18 Nov 2026: her
-  // officers' item says AIAIC's re-copied rule ("the payment route"), and the earlier provider's payout form's lines go
-  assert.equal(PAGE_UPDATED.privacy, "18 November 2026");
+  // officers' item says AIAIC's re-copied rule ("the payment route"), and the earlier provider's payout form's lines go;
+  // 29 Nov 2026 (lane A2b's fix round, the check's A2b-02): her screens' line and her trip's paragraph (her phone at a
+  // real trip's Pay; what the transporter sees), held by the her-trip suite's P1
+  assert.equal(PAGE_UPDATED.privacy, "29 November 2026");
   // HER DEVICE LIST NAMES HER UNFINISHED WORK HER PHONE KEEPS (AUD-ANN-F1): the sale she started and did not finish, for
   // her account only and until when, and the registration's boxes, in this tab only; never her password
   const device =

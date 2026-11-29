@@ -63,6 +63,7 @@ export function TransportCostCard({
   fromText,
   toMandi,
   fromTaluka,
+  tripAskedHere = false,
   className = "",
 }: {
   crop: string;
@@ -78,6 +79,9 @@ export function TransportCostCard({
   toMandi?: string | null | undefined;
   /** Her taluka (28 Oct 2026): her trip starts at its main town; only the distance and the cost change. */
   fromTaluka?: string | null | undefined;
+  /** Her sale's page, where her ask for AIAIC's transport opens (29 Nov 2026, the check's A2b-01): her ways' AIAIC tile
+   *  says a vehicle of her own and draws no shared price (`TripWaysTiles`'s `askHere`). */
+  tripAskedHere?: boolean;
   className?: string;
 }) {
   const { t, lang } = useI18n();
@@ -323,7 +327,10 @@ export function TransportCostCard({
         <>
           <VehicleCard est={est} lang={lang} />
           {/* HER WAYS, priced from the same trip (28 Oct 2026): alone, shared, the buyer collecting, AIAIC arranging */}
-          <TripWaysTiles ways={(est as TransportEstimate & { ways?: TripWays | null }).ways} />
+          <TripWaysTiles
+            ways={(est as TransportEstimate & { ways?: TripWays | null }).ways}
+            askHere={tripAskedHere}
+          />
         </>
       ) : null}
 

@@ -292,7 +292,8 @@ export const askMyTrip = createServerFn({ method: "POST" })
   });
 
 /** Her "Pay" on her trip: a real trip's phone (digits only; AIAIC decides it) with the version of AIAIC's sentence she
- *  read and its language; a practice trip's press carries neither (no phone is asked, no sentence is shown). */
+ *  read and its language; a practice trip's press carries neither and says it is one (`practice`: AIAIC's answer said
+ *  the trip asks no phone), so only it takes her server's practice path (29 Nov 2026, the check's A2b-08). */
 export const payMyTrip = createServerFn({ method: "POST" })
   .validator((d: unknown) =>
     z
@@ -304,11 +305,19 @@ export const payMyTrip = createServerFn({ method: "POST" })
           .regex(/^[0-9]{6,15}$/)
           .optional(),
         notice_version: z.string().trim().min(4).max(40).optional(),
+        practice: z.literal(true).optional(),
         shown_in: lang,
       })
       .refine((v) => (v.phone ? Boolean(v.notice_version) : true), {
         message: "a phone goes only with the sentence she read",
       })
+      .refine(
+        (v) =>
+          v.practice === true
+            ? !v.phone && !v.notice_version
+            : Boolean(v.phone && v.notice_version),
+        { message: "a practice press carries no phone and no sentence; any other carries both" },
+      )
       .parse(d),
   )
   .handler(async ({ data }) => {

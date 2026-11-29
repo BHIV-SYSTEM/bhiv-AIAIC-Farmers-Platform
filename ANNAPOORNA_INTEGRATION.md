@@ -102,11 +102,12 @@ build as follows:
   `payment_route_is_link` by its earlier name only).
 - **This app on an AIAIC before that release** (the order to avoid): no card, which is right, and a link being made
   reads "No payment yet". But an order that holds a payout of the earlier provider (from its test-mode time; whether
-  AIAIC's live database holds one is not measured) has its money worded by keys this app no longer has words for: her
-  sale's money card, its line on the Payments page and her group sale's money step print the key itself (such as
-  `aiaic.farmer.money.settled`). A refusal of her press with the code's earlier name shows that name, which holds the
-  earlier provider's, inside "That did not work (...)" (only in a race: her two buttons show only where AIAIC takes her
-  word). Her guided home shows neither: it says only the sentences it has words for.
+  AIAIC's live database holds one is not measured) has its money worded by keys this app no longer has words for. Since
+  29 Nov 2026 (lane A2b, item 5) no screen prints such a key: her sale's money card then shows its question where her
+  word is asked, else no card; the Payments page shows AIAIC's send line or nothing; her group sale's money step says its
+  own words; her guided home says only the sentences it has words for. A refusal of her press with the code's earlier
+  name shows that name, which holds the earlier provider's, inside "That did not work (...)" (only in a race: her two
+  buttons show only where AIAIC takes her word).
 
 AIAIC's payments moved to Cashfree on 4 Nov 2026 (its design C1 to C10): the buyer pays AIAIC through a Cashfree payment
 link, and once the link is paid in full and her produce has left her, AIAIC sends the farmer her amount through Cashfree
@@ -115,30 +116,31 @@ card, its form, its server functions, its words and its recorded answers. This a
 field by field; nothing to set:
 
 - **The provider is named only as AIAIC names it.** Her destination names its provider (`x_destination.provider`,
-  `cashfree`): the words for removing it say Cashfree. A destination given to the earlier provider is a history row:
-  AIAIC passes its provider's value through, read and never acted on (`EARLIER` in `src/lib/aiaic-trade.ts`), and this
-  app says it as AIAIC's earlier payment company, never by its name, with a line asking her to give her details again
-  (AIAIC refuses its send to it), as AIAIC's own website says it. Where AIAIC's answer names no provider (an order's own
-  payment state, a refusal), the words name none ("the payment company").
+  `cashfree`): the words for removing it say Cashfree, and any other value AIAIC sends is said without a name
+  (`providerKey`'s `_any` words). AIAIC holds a destination only at Cashfree since its migration 038 (its phase A), so
+  since 29 Nov 2026 (lane A2b, item 6) this app holds no value of the earlier provider and never asks her to give her
+  details again for one. Where AIAIC's answer names no provider (an order's own payment state, a refusal), the words
+  name none ("the payment company").
 - **Her money, step by step, from AIAIC's own steps** (`from_aiaic.steps` and `sending.status`): each of Cashfree's
   states as AIAIC maps them is said in plain words (asked for and not reached yet; waiting for a confirmation, which
   covers a transfer held for an approval; on its way; reached her bank; did not go through or came back, on AIAIC's team's
   list). Only `processed` says it reached her bank. Her sale's step bar and the Payments page's totals count AIAIC's own
   send too.
-- **Her bank account's name**: Cashfree takes English letters and spaces only; the form says so in a plain hint under
-  the box, never as a lock on Save. Save opens on any words in the box, and a press this phone would refuse (that rule,
-  a length, her tick) has her words read by AIAIC's distress scan first, as the registration form does (the platform's
-  rule D-105): a crisis gets the helplines, anything else AIAIC's refusal by its code (`account_name_letters_only`).
-  Words typed in the account or IFSC box are read with it: each box's words once its digits, spaces and hyphens are
-  taken out, the IFSC box's only when it is not in an IFSC's shape; no digit typed in either box (an account number
-  typed in the IFSC box too), and no well-formed IFSC, ever goes to the scan. A press whose account or IFSC box holds
-  words has them read first even when nothing here would refuse it (AIAIC gets the number without its spaces, and its
-  own reader misses her words joined); a press with only her bank's details goes straight to AIAIC, whose middleware
-  reads the name in its body. The account box keeps the spaces she
-  types (AIAIC gets the number without them) and is held to AIAIC's own rule (5 to 35 letters and digits) after the
-  scan, so a press never sends more than AIAIC takes; the IFSC box cuts nothing off at 11. Every code AIAIC's Cashfree
-  branch answers her form with (`cashfree_*`, `live_keys_no_rehearsal`, ...) has words in English, Marathi and Hindi
-  (drafts for a native reader).
+- **Her payout details, step by step** (on the step kit since 29 Nov 2026, lane A2b, item 2): her kind (a UPI ID or a
+  bank account; for a large amount the bank first, with the one-lakh line), her details (the kit's boxes), AIAIC's
+  notice with her tick, then the check with ONE Save. On her details' Continue every box's words are read by AIAIC's
+  distress scan first, as the registration form does (the platform's rule D-105): a crisis gets the helplines and
+  nothing moves, and no refusal stays beside it. Only then does each box say its own refusal beside it
+  (`destinationBoxRefusal`: AIAIC's own rules box by box, with AIAIC's codes, such as `account_name_letters_only`); the
+  name's rule (Cashfree takes English letters and spaces only) is a plain hint under the box, never a lock. Words typed
+  in the account or IFSC box are read with it: each box's words once its digits, spaces and hyphens are taken out, the
+  IFSC box's only when it is not in an IFSC's shape; no digit typed in either box, and no well-formed IFSC, ever goes to
+  the scan. The check shows what AIAIC will be given, and its Save sends the same body as the one-screen form did
+  (recorded in `tests/fixtures/payout_form_bodies.json` before the change, held byte for byte by the sell kit suite's
+  KA20P): the account without its spaces, the IFSC in capitals, the name's words joined by single spaces. What she typed
+  is kept in memory only while a step is closed (Change, another kind and back, AIAIC's refusal, AIAIC's word that its
+  notice changed), never in the address or the phone's storage. Every code AIAIC's Cashfree branch answers her form with
+  (`cashfree_*`, `live_keys_no_rehearsal`, ...) has words in English, Marathi and Hindi (drafts for a native reader).
 - **The policy pages** (Pricing, Privacy, Refund) name Cashfree as AIAIC's payment processor, the collect-then-pay flow,
   and the refund time as AIAIC's own Refund page states it (Cashfree's 7 to 10 business days).
 
@@ -150,4 +152,42 @@ field by field; nothing to set:
   `payment_route_is_link`, is said in English, Marathi and Hindi.
 
 The recorded answers the tests replay (`tests/fixtures/aiaic/`) are recorded again from AIAIC's branch by one command;
-`trade_recording_manifest.json` beside them names the AIAIC commit they came from and that command.
+`trade_recording_manifest.json` beside them names the AIAIC commit they came from and that command. Her trip's answers
+have their own recorder and manifest (next section).
+
+## Her transport steps: AIAIC arranges her trip (since 29 Nov 2026, lane A2b)
+
+On her sale's page (an order she delivers: its terms `farmer_delivers`, or a group sale's `collection_point`; an order
+the buyer collects is the buyer's to ask), her trip's card and her ask for AIAIC's transport. Every line is said from
+AIAIC's answer, field by field (`src/lib/aiaic-her-trip.ts`, `src/components/farm/aiaic/TripSteps.tsx`); this app works
+no stage, price, payment or refusal out. Nothing to set.
+
+- **Her trips** come in `GET /farmer/trade`'s `trips`: each trip she asked by her own view (its stage with whom it waits
+  on and its sign, its places and day, AIAIC's estimate, the confirmed price and what it covers, the payment as AIAIC
+  says it can be made, the transporter once it said yes, the day and place AIAIC's staff agreed, the notes by code, her
+  money beside it); a trip the buyer asked on one of her orders comes by the other side's view (its stage and day only)
+  and is said only as AIAIC's answer to her ask. Her card: the stage, ONE line of what happens now, the price, what she
+  reads before Pay (what the price covers, what AIAIC holds for her on that sale and what would be left, the payment's
+  state, the day and place agreed), two warnings, and only explanations behind one closed Why?.
+- **Her ask** (route 20, `POST /farmer/trade/trips` `{order_id, wanted_on}`): the day, then a check that says AIAIC's
+  estimate is not a quote, the price is for a vehicle of her own and AIAIC does not insure produce, then one press. On
+  her sale's page her ways' AIAIC tile draws no shared price (`TransportCostCard`'s `tripAskedHere`).
+- **Her Pay** (route 21, `POST /farmer/trade/trips/{trip_id}/pay`), only while AIAIC says she can (`pay_possible`): its
+  open link, else her press. A REAL trip asks her phone once, after AIAIC's one sentence in her language, and sends it
+  with that sentence's version (`{phone, notice_version, shown_in}`); with no sentence there is no phone box and no
+  press. A PRACTICE trip asks no phone: AIAIC sends its sentence only for a real trip and still asks every press for a
+  version, so her server sends a practice press twice (the version `practice`, which AIAIC refuses before it writes
+  anything, then AIAIC's own version under the key `<key>:v`), and only for a press her page says is practice. The
+  phone is kept nowhere: not in the address, the phone's storage, the page's cache or a log.
+- **"I handed it over"** (route 22, `.../word` `{word: handed_over}`) at the pickup, once the trip is paid; **"Call it
+  off"** (route 31, `.../call-off` `{reason_code}`) before the pickup (after the transporter's yes AIAIC's team decides
+  it, `asked_of_the_team`).
+- **Her trip's notices** (`trade_trip`): its price confirmed, the transporter's yes, paid, called off, and on her lot's
+  trip its stages from the pickup on, each in her words; a stage with no words is said by a plain line.
+- **Real trips** stay off until AIAIC's own setting (`AIAIC_TRANSPORT_REAL_APPROVED`) opens them: no deploy of this app is
+  needed then, so her privacy page already says what a real trip's Pay asks (her phone, given to Cashfree through AIAIC
+  for that payment, kept by neither app).
+- **The recordings** her suites replay (`trip_her_*.json`) are recorded by `tests/tools/record_her_trip_answers.py`
+  from a `git archive` of one AIAIC commit, on a `*_test` database, practice records only (its header says how to run
+  it); `trip_recording_manifest.json` names that commit and each file's sha256, and the her-trip suite holds every file
+  to it. Never edit them by hand: run the recorder again.

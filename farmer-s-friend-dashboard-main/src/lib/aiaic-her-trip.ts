@@ -13,8 +13,8 @@
  * waiting_on, sign}`, `trips.stage_of`), whether she can pay is AIAIC's (`payment.pay_possible`, `why_not_pay`), and each is
  * said in her words from its code; a code this app has no words for is said by a plain line of its own, never as the code.
  * What she can press follows the trip's stage alone, as the website's pages read the same routes (lane W-T2): her ask on
- * an open order she delivers with no live trip; "Pay" while AIAIC says she can; "I handed it over" once the transporter
- * said yes; "Call it off" before the pickup (after the transporter's yes AIAIC's team decides it).
+ * an open order she delivers with no live trip; "Pay" while AIAIC says she can; "I handed it over" at the pickup, once the
+ * trip is paid; "Call it off" before the pickup (after the transporter's yes AIAIC's team decides it).
  *
  * HER LOT'S OWN TRIP (to a mandi, before any order) is asked through lane R7's route: AIAIC's answer may carry one
  * (`for: "lot"`), and its card says it as AIAIC does; her "It arrived" and "a problem" on it are R7's steps and are not
@@ -345,10 +345,14 @@ export function callOffOffered(trip: HerTrip): boolean {
   return ["requested", "confirmed", "assigned"].includes(trip.stage.code);
 }
 
-/** "I handed it over" once the transporter said yes, while the produce has not reached the buyer: her word confirms the
- *  pickup (AIAIC keeps it once, as her word). Her order's trip only: her lot's trip is lane R7's. */
+/** "I handed it over" AT THE PICKUP (DESIGN's farmer row, 2n.2): once her trip is paid (AIAIC's payment state `paid`; its
+ *  stage then waits on the transporter, the pickup next), and on while the produce is picked up or on its way, never
+ *  before payment nor on a trip AIAIC says cannot be paid (29 Nov 2026, the check's A2b-04). Her word confirms the pickup
+ *  (AIAIC keeps it once, as her word). Her order's trip only: her lot's trip is lane R7's. */
 export function handOverOffered(trip: HerTrip): boolean {
-  return trip.for === "order" && ["assigned", "picked_up", "in_transit"].includes(trip.stage.code);
+  if (trip.for !== "order") return false;
+  if (trip.stage.code === "picked_up" || trip.stage.code === "in_transit") return true;
+  return trip.stage.code === "assigned" && trip.payment.state === "paid";
 }
 
 /** The trip's link took money (`trips.LINK_TOOK_MONEY`). */
@@ -393,11 +397,21 @@ export function doLine(trip: HerTrip): { key: string; values: Record<string, str
   if (st === "picked_up" || st === "in_transit")
     return { key: "aiaic.trip.do.on_the_way", values: {} };
   if (pay.kind === "link" || pay.kind === "press") return { key: "aiaic.trip.do.pay", values: {} };
-  if (st === "assigned")
-    return {
-      key: tripMoneyTaken(trip) ? "aiaic.trip.do.hand_over" : "aiaic.trip.do.team_after_yes",
-      values: {},
-    };
+  if (st === "assigned") {
+    // 29 Nov 2026 (the check's A2b-04): "Paid" only for the paid state, and "the day agreed" only once AIAIC's staff
+    // agreed one (`arranged.day`; DESIGN 2n.3 step 5: they arrange the day and the point after the payment)
+    if (trip.payment.state === "paid")
+      return {
+        key: trip.arranged?.day ? "aiaic.trip.do.hand_over" : "aiaic.trip.do.paid_next",
+        values: {},
+      };
+    if (trip.payment.state === "partially_paid")
+      return { key: "aiaic.trip.do.part_paid", values: {} };
+    // AIAIC says this trip cannot be paid (a practice trip on a production server, the owner's approvals, the server's
+    // payment rules: `why_not_pay`, said in the line under it), so it stops after the transporter's yes
+    if (pay.kind === "none" && pay.why) return { key: "aiaic.trip.do.stopped", values: {} };
+    return { key: "aiaic.trip.do.team_after_yes", values: {} };
+  }
   if (st === "confirmed")
     return {
       key:
@@ -432,7 +446,8 @@ export function tripWordsOr(
   return said && said !== key ? said : t(other, vars);
 }
 
-/** The notes said outside "Why?" (each a warning before she pays or hands over); every other note is behind it. */
+/** The notes said outside "Why?" (each a warning before she pays or hands over); every other note is behind it (AIAIC's
+ *  insurance line and "a vehicle of your own" are said on her ask, before she asks: DESIGN 2n.4, 2n.12). */
 export const TRIP_NOTES_SHOWN = [
   "trip_price_above_share_of_sale",
   "transporter_takes_no_money_from_you",

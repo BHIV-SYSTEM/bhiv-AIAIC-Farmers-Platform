@@ -3,20 +3,26 @@
  * 2n.6, 2n.13; its routes 20, 21, 22 and 31; the pages lane W-T2 built on the same routes are the pattern).
  *
  * ON AN ORDER SHE DELIVERS (its terms), OPEN, WITH NO LIVE TRIP: "Ask AIAIC for transport", one decision a screen (the
- * day she wants it, then a check step and one press). AIAIC's answer is said: her trip, the one she asked already, or the
- * buyer's trip on that order (its stage and day only).
+ * day she wants it, then a check step and one press). Before her press the check says what DESIGN has her read before she
+ * asks: AIAIC's estimate is not a quote, the price is for a vehicle of her own (2n.4, G-11) and AIAIC does not insure
+ * produce (2n.12, the owner's Q33 default). AIAIC's answer is said: her trip, the one she asked already, or the buyer's
+ * trip on that order (its stage and day only).
  *
  * HER TRIP'S CARD, EVERY LINE FROM AIAIC'S ANSWER (`aiaic-her-trip.ts`): its stage as AIAIC's sign and words, then ONE
- * LINE OF WHAT HAPPENS NOW (lane AD's rule), the price (AIAIC's confirmed price, or its estimate, never a quote), the
- * warnings to read before she pays or hands over, and what she can press:
+ * LINE OF WHAT HAPPENS NOW (lane AD's rule), the price (AIAIC's confirmed price, or its estimate, never a quote) and, as
+ * DESIGN has her read them BEFORE PAY (29 Nov 2026, the check's A2b-01): what the price covers (2n.4), what AIAIC holds
+ * for her on that sale and what would be left after the trip (2n.13, when AIAIC sends them), the payment's state (lane
+ * AD's money rule) and the day and place AIAIC's staff agreed; the warnings to read before she pays or hands over; and
+ * what she can press:
  *   - "PAY" only while AIAIC says she can (`pay_possible`): its open link (its own page at Cashfree, TEST said on a test
  *     link), else her press, which makes her link. A REAL trip asks her phone after AIAIC's one sentence in her language,
- *     her phone typed once, in memory only (never in the address, this phone's storage or the page's cache); a PRACTICE
- *     trip asks none. Else AIAIC's reason in her words (`why_not_pay`), and nothing once paid but the payment's state;
- *   - "I HANDED IT OVER" once the transporter said yes (her word confirms the pickup; AIAIC keeps it once);
+ *     her phone typed once, in memory only (never in the address, this phone's storage or the page's cache), and no phone
+ *     box at all when that sentence did not arrive; a PRACTICE trip asks none. Else AIAIC's reason in her words
+ *     (`why_not_pay`), and nothing once paid but the payment's state;
+ *   - "I HANDED IT OVER" at the pickup, once the trip is paid (her word confirms the pickup; AIAIC keeps it once);
  *   - "CALL IT OFF" before the pickup, by the stage alone (after the transporter's yes AIAIC's team decides it).
- * The rest (AIAIC's estimate's range, what the price covers, the transporter, the day and place agreed, the other notes,
- * her money beside the trip as facts, the payment's state) is behind one closed "Why?".
+ * Only explanations are behind one closed "Why?": AIAIC's estimate's range, why it gives none, the transporter, the
+ * other notes (the insurance line and "a vehicle of your own" said on her ask), the quantity.
  *
  * NO RULE HERE KEEPS HER WORDS FROM THE CRISIS READER: the one box (a real trip's phone) is read by AIAIC's crisis reader
  * on its Continue (the kit's `BoxStep`), and every press goes through `usePress`, which raises AIAIC's crisis card.
@@ -107,6 +113,18 @@ function placeWords(p: TripPlace, lang: Lang, names: Record<string, string>): st
   if (p.name && ["mandi", "warehouse", "collection_point"].includes(p.kind ?? "")) return p.name;
   const own = p.names ? (p.names[lang] ?? p.names.en) : null;
   return own ?? districtName(names, p.district) ?? p.district ?? "—";
+}
+
+/** What AIAIC's confirmed price covers, in her words (DESIGN 2n.4: loading, tolls, from where), each part by its code
+ *  and a plain line for a code this app has no words for. */
+function coversWords(t: Words, covers: NonNullable<HerTrip["covers"]>): string {
+  return [
+    wordsOr(t, `aiaic.trip.covers.loading.${covers.loading}`, "aiaic.trip.covers.other"),
+    wordsOr(t, `aiaic.trip.covers.tolls.${covers.tolls}`, "aiaic.trip.covers.other"),
+    t("aiaic.trip.covers.from", {
+      point: wordsOr(t, `aiaic.trip.point.${covers.from_point}`, "aiaic.trip.point.other"),
+    }),
+  ].join(" · ");
 }
 
 /** A refusal of a trip press in her words when this app holds them for its code; else the card of every refusal (which
@@ -208,6 +226,7 @@ export function TripCard({ trip, names }: { trip: HerTrip; names: Record<string,
   const shownNotes = trip.notes.filter((n) =>
     (TRIP_NOTES_SHOWN as readonly string[]).includes(n.code),
   );
+  const m = trip.her_money;
   return (
     <div
       className="space-y-3"
@@ -246,6 +265,43 @@ export function TripCard({ trip, names }: { trip: HerTrip; names: Record<string,
           {t("aiaic.trip.estimate", {
             low: rupees(trip.estimate.low_rs),
             high: rupees(trip.estimate.high_rs),
+          })}
+        </p>
+      ) : null}
+      {/* WHAT SHE READS BEFORE PAY, ON THE CARD (29 Nov 2026, the check's A2b-01; DESIGN 2n.4, 2n.13, lane AD's money
+          rule): what the price covers, her money beside it as facts, the payment's state, the day and place agreed */}
+      {trip.covers ? (
+        <p className="text-sm font-bold text-foreground" data-testid="aiaic-trip-covers">
+          {coversWords(t, trip.covers)}
+        </p>
+      ) : null}
+      {m && (m.holds_inr !== null || m.left_inr !== null) ? (
+        <p className="text-sm font-semibold text-foreground" data-testid="aiaic-trip-money">
+          {m.holds_inr !== null ? (
+            <span data-testid="aiaic-trip-money-holds">
+              {t("aiaic.trip.money.holds", { rs: rupees(m.holds_inr) })}
+            </span>
+          ) : null}
+          {m.holds_inr !== null && m.left_inr !== null ? " " : null}
+          {m.left_inr !== null ? (
+            <span data-testid="aiaic-trip-money-left">
+              {t("aiaic.trip.money.left", { rs: rupees(m.left_inr) })}
+            </span>
+          ) : null}
+        </p>
+      ) : null}
+      <p
+        className="text-sm font-semibold text-foreground"
+        data-testid="aiaic-trip-payment-state"
+        data-state={trip.payment.state}
+      >
+        {wordsOr(t, `aiaic.trip.payment.${trip.payment.state}`, "aiaic.trip.payment.other")}
+      </p>
+      {trip.arranged ? (
+        <p className="text-sm font-bold text-foreground" data-testid="aiaic-trip-arranged">
+          {t(trip.arranged.practice ? "aiaic.trip.arranged_practice" : "aiaic.trip.arranged", {
+            day: dayOf(trip.arranged.day),
+            point: wordsOr(t, `aiaic.trip.point.${trip.arranged.point}`, "aiaic.trip.point.other"),
           })}
         </p>
       ) : null}
@@ -332,11 +388,10 @@ function PayAtCashfree({ link, testid }: { link: TripLink; testid: string }) {
   );
 }
 
-/** Everything else, behind one closed "Why?". */
+/** The explanations, behind one closed "Why?" (what she reads before Pay is on the card). */
 function TripWhy({ trip, names }: { trip: HerTrip; names: Record<string, string> }) {
   const { t } = useI18n();
   const rest = trip.notes.filter((n) => !(TRIP_NOTES_SHOWN as readonly string[]).includes(n.code));
-  const m = trip.her_money;
   return (
     <details className="group rounded-2xl border-2 border-border" data-testid="aiaic-trip-why">
       <summary
@@ -351,9 +406,6 @@ function TripWhy({ trip, names }: { trip: HerTrip; names: Record<string, string>
         />
       </summary>
       <div className="space-y-1.5 px-3 pb-3 text-sm text-foreground">
-        <p data-testid="aiaic-trip-payment-state" data-state={trip.payment.state}>
-          {wordsOr(t, `aiaic.trip.payment.${trip.payment.state}`, "aiaic.trip.payment.other")}
-        </p>
         {trip.estimate && trip.estimate.low_rs !== null && trip.estimate.high_rs !== null ? (
           <p data-testid="aiaic-trip-why-estimate">
             {t("aiaic.trip.estimate", {
@@ -370,25 +422,6 @@ function TripWhy({ trip, names }: { trip: HerTrip; names: Record<string, string>
             )}
           </p>
         ) : null}
-        {trip.covers ? (
-          <p data-testid="aiaic-trip-covers">
-            {[
-              wordsOr(
-                t,
-                `aiaic.trip.covers.loading.${trip.covers.loading}`,
-                "aiaic.trip.covers.other",
-              ),
-              wordsOr(t, `aiaic.trip.covers.tolls.${trip.covers.tolls}`, "aiaic.trip.covers.other"),
-              t("aiaic.trip.covers.from", {
-                point: wordsOr(
-                  t,
-                  `aiaic.trip.point.${trip.covers.from_point}`,
-                  "aiaic.trip.point.other",
-                ),
-              }),
-            ].join(" · ")}
-          </p>
-        ) : null}
         {trip.transporter ? (
           <p data-testid="aiaic-trip-transporter">
             {t("aiaic.trip.transporter")} <span data-name="">{trip.transporter.display_name}</span>
@@ -399,28 +432,6 @@ function TripWhy({ trip, names }: { trip: HerTrip; names: Record<string, string>
                 <span data-name="">{districtName(names, trip.transporter.district)}</span>
               </>
             ) : null}
-          </p>
-        ) : null}
-        {trip.arranged ? (
-          <p data-testid="aiaic-trip-arranged">
-            {t(trip.arranged.practice ? "aiaic.trip.arranged_practice" : "aiaic.trip.arranged", {
-              day: dayOf(trip.arranged.day),
-              point: wordsOr(
-                t,
-                `aiaic.trip.point.${trip.arranged.point}`,
-                "aiaic.trip.point.other",
-              ),
-            })}
-          </p>
-        ) : null}
-        {m && m.holds_inr !== null ? (
-          <p data-testid="aiaic-trip-money-holds">
-            {t("aiaic.trip.money.holds", { rs: rupees(m.holds_inr) })}
-          </p>
-        ) : null}
-        {m && m.left_inr !== null ? (
-          <p data-testid="aiaic-trip-money-left">
-            {t("aiaic.trip.money.left", { rs: rupees(m.left_inr) })}
           </p>
         ) : null}
         {rest.length ? (
@@ -478,8 +489,9 @@ function TripPay({
   } | null>(null);
   // her phone, in memory only (this component's state): never in the address, storage or the query cache
   const [typed, setTyped] = useState("");
-  // AIAIC's sentence: the trip's own, or a newer one AIAIC's refusal named (she reads it, then presses again)
-  const [sentence, setSentence] = useState<PhoneNotice | null>(notice);
+  // AIAIC's sentence: a newer one AIAIC's refusal named (she reads it, then presses again), else the trip's own
+  const [newer, setSentence] = useState<PhoneNotice | null>(null);
+  const sentence = newer ?? notice;
   const flow = useStepFlow(
     `trip-pay-${trip.trip_id}`,
     phone ? [{ id: "phone" }, { id: "check" }] : [{ id: "check" }],
@@ -490,6 +502,15 @@ function TripPay({
     },
   );
   const send = async () => {
+    // A REAL TRIP'S PRESS carries her phone with the version of the sentence she read; a PRACTICE trip's press says it is
+    // one (no phone asked, no sentence shown), and only it takes her server's practice path (29 Nov 2026, the check's
+    // A2b-08). A real trip with no sentence sends nothing (no press is drawn then: below).
+    const what = phone
+      ? sentence
+        ? { phone: typed, notice_version: sentence.version }
+        : null
+      : { practice: true as const };
+    if (!what) return;
     setBusy(true);
     setRefusal(null);
     try {
@@ -499,7 +520,7 @@ function TripPay({
             key: key.now(),
             trip_id: trip.trip_id,
             shown_in: l,
-            ...(phone && sentence ? { phone: typed, notice_version: sentence.version } : {}),
+            ...what,
           },
         }),
       );
@@ -551,6 +572,18 @@ function TripPay({
       </p>
     );
   }
+  // A REAL TRIP WHOSE SENTENCE DID NOT ARRIVE (29 Nov 2026, the check's A2b-08): her phone is asked only after AIAIC's one
+  // sentence (DESIGN 2i), so no phone box and no press; she is told, as her payout form says a notice that did not arrive
+  if (phone && !sentence)
+    return (
+      <p
+        role="status"
+        className="text-base font-bold text-foreground"
+        data-testid="aiaic-trip-pay-no-notice"
+      >
+        {t("aiaic.trip.refused.phone_notice_missing")}
+      </p>
+    );
   const action = t("aiaic.trip.pay.press", { amount: rupees(amount) });
   const check = (
     <CheckStep
@@ -985,9 +1018,19 @@ function TripAsk({
             },
           ]}
         >
-          <p className="text-sm font-semibold text-foreground" data-testid="aiaic-trip-ask-said">
-            {t("aiaic.trip.ask.said")}
-          </p>
+          {/* WHAT SHE READS BEFORE SHE ASKS (29 Nov 2026, the check's A2b-01): not a quote; a vehicle of her own (DESIGN
+              2n.4, G-11: the request screen says it); AIAIC does not insure produce (2n.12, the owner's Q33 default:
+              "her app says before she asks"), in AIAIC's own words for its note */}
+          <ul
+            className="space-y-1 text-sm font-semibold text-foreground"
+            data-testid="aiaic-trip-ask-before"
+          >
+            <li data-testid="aiaic-trip-ask-said">{t("aiaic.trip.ask.said")}</li>
+            <li data-testid="aiaic-trip-ask-own-vehicle">{t("aiaic.trip.ask.own_vehicle")}</li>
+            <li data-testid="aiaic-trip-ask-not-insured">
+              {t("aiaic.trip.note.aiaic_does_not_insure_produce")}
+            </li>
+          </ul>
           {range && typeof range["from"] === "string" && typeof range["to"] === "string" ? (
             <p
               role="alert"

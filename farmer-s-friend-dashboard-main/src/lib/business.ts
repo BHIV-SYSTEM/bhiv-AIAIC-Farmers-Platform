@@ -38,9 +38,11 @@ export const BUSINESS = {
  * the same day, its partners' line names the adhtiya (a commission agent at the mandi), the partner kind AIAIC added
  * that day, and when an adhtiya sees the buyer (AIAIC's adhtiya re-check RCK-02). 18 Nov 2026: its officers' item says
  * AIAIC's officers' rule as AIAIC now words it ("the payment route", without its timing), and its lines of the earlier
- * provider's payout form go with the form (D-294).
+ * provider's payout form go with the form (D-294). 29 Nov 2026 (lane A2b's fix round, the check's A2b-02): its screens'
+ * line says a phone number is asked only to pay for a real trip, and its Selling part says her trip: her phone typed once
+ * at Pay and given to Cashfree through AIAIC for that payment, kept by neither app, and what the transporter sees.
  */
-export const PAGE_UPDATED = { privacy: "18 November 2026" } as const;
+export const PAGE_UPDATED = { privacy: "29 November 2026" } as const;
 
 /** Krishi Sampada (AIAIC), where real sales and their payments are made. Its home page links all its own policies. */
 export const AIAIC_SITE_URL = "https://krishisampada.blackholeinfiverse.com/";

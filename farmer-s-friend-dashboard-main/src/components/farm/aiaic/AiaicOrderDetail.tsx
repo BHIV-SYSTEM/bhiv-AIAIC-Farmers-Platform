@@ -469,7 +469,8 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
           calledOff={order.order_state === "cancelled"}
         />
         <MoneyCard order={order} />
-        {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b) */}
+        {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b); where it opens, her ways'
+            AIAIC tile says a vehicle of her own, with no shared price (the check's A2b-01) */}
         <SaleTrip order={order} data={data} />
         {listing ? (
           <TransportCostCard
@@ -478,6 +479,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
             quantityQ={order.quantity_q}
             fromState={listing.state}
             fromDistrict={listing.district}
+            tripAskedHere
           />
         ) : null}
       </>
@@ -539,7 +541,8 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
         calledOff={order.order_state === "cancelled"}
       />
       <MoneyCard order={order} />
-      {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b) */}
+      {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b); where it opens, her ways'
+          AIAIC tile says a vehicle of her own, with no shared price (the check's A2b-01) */}
       <SaleTrip order={order} data={data} />
 
       {listing ? (
@@ -549,6 +552,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
           quantityQ={order.quantity_q}
           fromState={listing.state}
           fromDistrict={listing.district}
+          tripAskedHere
         />
       ) : null}
     </>

@@ -21,7 +21,14 @@
  * DERIVED, IN MEMORY, AND SAID IN EACH TEST: a REAL trip's view (no recording holds one: real trips stay off) is AIAIC's
  * recorded practice trip after the transporter's yes with `synthetic` false, `phone_needed` true and AIAIC's phone sentence
  * as AIAIC's own refusal of route 21 holds it (`trip_her_pay_notice_unknown`); a stage, a note, a payment state and a reason
- * this app holds no words for (a code AIAIC may add), to show none is said as its code.
+ * this app holds no words for (a code AIAIC may add), to show none is said as its code. Since the fix round of 29 Nov 2026
+ * (the check's A2b-01 to A2b-08): a trip paid with the day and place agreed, a trip part paid, AIAIC's held money beside
+ * a trip, a real trip whose phone sentence did not arrive, and a press refused by a code this app holds no words for.
+ *
+ * AIAIC'S CRISIS READER (`POST /safety/check`, since the fix round): answered in this process as the kit suites answer it,
+ * with AIAIC's recorded crisis answer (`safety_check_crisis.json`, the recording those suites read) when what is read holds
+ * one of AIAIC's own crisis phrases (copied, `aiaic_shared_scan.ts`), else a clean read; each text read is kept apart
+ * from the trip requests, and the page's crisis gate (`CrisisFirst`) is mounted where a case reads a box.
  */
 process.env["AIAIC_BASE_URL"] = "http://127.0.0.1:9";
 // THE ROUTER'S BROWSER HALF IN JSDOM (as the kit suites): under Node, TanStack Router's `isServer` is true unless NODE_ENV is
@@ -72,6 +79,8 @@ net.Socket.prototype.connect = function guarded(this: net.Socket, ...args: unkno
 type Queued = { method: string; path: string; status: number; body: unknown };
 type Sent = { method: string; path: string; key: string | null; body: unknown; raw: string };
 const aiaic = { queue: [] as Queued[], sent: [] as Sent[] };
+/** AIAIC's crisis reader (the header): its recorded crisis answer, AIAIC's own phrases, and each text read. */
+const scan = { crisis: null as unknown, phrases: [] as string[], read: [] as string[] };
 globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
   const url = new URL(
     typeof input === "string" ? input : input instanceof URL ? input.href : input.url,
@@ -82,6 +91,15 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
     throw new TypeError("refused by the suite's guard");
   }
   const raw = typeof init?.body === "string" ? init.body : "";
+  if (method === "POST" && url.pathname === "/safety/check") {
+    const text = String(((raw ? JSON.parse(raw) : {}) as { text?: unknown }).text ?? "");
+    scan.read.push(text);
+    const hit = scan.phrases.some((p) => text.toLowerCase().includes(p.toLowerCase()));
+    return new Response(JSON.stringify(hit ? scan.crisis : { distress: false }), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  }
   const headers = new Headers(init?.headers ?? {});
   aiaic.sent.push({
     method,
@@ -228,8 +246,14 @@ async function loadApp() {
   const accountServer = await import("../src/lib/aiaic-account.server");
   const identity = await import("../src/lib/aiaic-identity.server");
   const { TripCard, SaleTrip } = await import("../src/components/farm/aiaic/TripSteps");
+  const { CrisisFirst } = await import("../src/components/farm/aiaic/CrisisFirst");
+  const { TripWaysTiles } = await import("../src/components/farm/aiaic/TripWaysTiles");
+  const { scanFirst } = await import("../src/lib/aiaic-account.functions");
   const shared = await import("./aiaic_shared_scan");
   return {
+    CrisisFirst,
+    TripWaysTiles,
+    scanFirst,
     React,
     createRoot,
     QueryClient,
@@ -314,7 +338,11 @@ function suite(app: App, window: Window & typeof globalThis) {
     ok(x, "her trip read");
     return x;
   };
-  /** The do-line, the pay control and the presses each recorded stage must give (AIAIC's stage and payment, read). */
+  /** The do-line, the pay control and the presses each recorded stage must give (AIAIC's stage and payment, read). Since
+   *  the fix round of 29 Nov 2026 (the check's A2b-04): "I handed it over" only once the trip is paid (DESIGN: at the
+   *  pickup), "Paid" only for the paid state, "the day agreed" only once AIAIC's staff agreed one (no recorded trip has
+   *  one: `paid_next`), and a trip AIAIC says cannot be paid after the yes (a practice trip on a production server) is
+   *  said to stop there, with no hand-over. */
   const EXPECT: Record<
     Stage,
     {
@@ -346,19 +374,42 @@ function suite(app: App, window: Window & typeof globalThis) {
       handed: false,
       off: true,
     },
-    assigned: { line: "pay", pay: "press", why: null, handed: true, off: true },
-    link_made: { line: "pay", pay: "link", why: null, handed: true, off: true },
-    paid: { line: "hand_over", pay: "none", why: null, handed: true, off: true },
+    assigned: { line: "pay", pay: "press", why: null, handed: false, off: true },
+    link_made: { line: "pay", pay: "link", why: null, handed: false, off: true },
+    paid: { line: "paid_next", pay: "none", why: null, handed: true, off: true },
     picked_up: { line: "on_the_way", pay: "none", why: null, handed: true, off: false },
     last: { line: "on_the_way", pay: "none", why: null, handed: true, off: false },
     called_off: { line: "called_off", pay: "none", why: null, handed: false, off: false },
     production: {
-      line: "team_after_yes",
+      line: "stopped",
       pay: "none",
       why: "live_keys_no_rehearsal",
-      handed: true,
+      handed: false,
       off: true,
     },
+  };
+  // AIAIC's crisis answer and its own phrases (the header): read as the kit suites read them
+  const crisisFile = path.join(FIXTURES, "safety_check_crisis.json");
+  scan.crisis = (JSON.parse(fs.readFileSync(crisisFile, "utf-8")) as { answer: unknown }).answer;
+  scan.phrases.push(shared.CRISIS_EN, shared.CRISIS_MR, shared.CRISIS_HI);
+  readFrom["safety_check_crisis"] =
+    "her fixtures (AIAIC's recorded crisis answer, as the sell kit and step kit suites read it)";
+  const HELPLINES = (
+    (scan.crisis as { talk_to_someone?: { phone: string }[] }).talk_to_someone ?? []
+  ).map((x) => x.phone);
+  /** A REAL trip (no recording holds one: real trips stay off): AIAIC's recorded trip after the yes with `synthetic`
+   *  false and `phone_needed` true; AIAIC's sentence from its own refusal of route 21, or none (`notice: false`). */
+  const realTrip = (notice = true) => {
+    const sentence = (PAY.unknown.answer["detail"] as Record<string, unknown>)["notice"];
+    const raw = sceneTrip(MINE.assigned);
+    const payment = raw["payment"] as Record<string, unknown>;
+    Object.assign(raw, { synthetic: false });
+    Object.assign(payment, { phone_needed: true });
+    if (notice) payment["phone_notice"] = sentence;
+    else delete payment["phone_notice"];
+    const trip = T.herTripOf(raw);
+    ok(trip, "the derived real trip");
+    return trip;
   };
   const asHer = () =>
     app.identity.sessionForTests({
@@ -380,6 +431,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     payMyTrip: app.fns.payMyTrip,
     sayHandedOver: app.fns.sayHandedOver,
     callOffMyTrip: app.fns.callOffMyTrip,
+    // AIAIC's crisis reader as every page asks it (the REAL `scanFirst`, its validator and its handler; the header)
+    scanFirst: app.scanFirst,
   };
   const presses: { name: string; sent: Record<string, unknown> }[] = [];
   const unanswered: string[] = [];
@@ -388,6 +441,13 @@ function suite(app: App, window: Window & typeof globalThis) {
     options: {
       client: async (ctx: Record<string, unknown>) => {
         const name = handlers.get(ctx["extractedFn"]);
+        if (name === "scanFirst")
+          return {
+            ...ctx,
+            result: await shared.askScanFirst({
+              data: ctx["data"] as { text: string; lang: Lang },
+            }),
+          };
         if (name && name in named) {
           const fn = named[name as keyof typeof named];
           const sent = (await shared.inProcess(fn as never, ctx["data"], "validator")) as Record<
@@ -403,6 +463,7 @@ function suite(app: App, window: Window & typeof globalThis) {
                 ? await server.payMyTrip(s["key"] ?? "", s["trip_id"] ?? "", {
                     phone: s["phone"],
                     notice_version: s["notice_version"],
+                    practice: sent["practice"] === true ? true : undefined,
                     shown_in: (s["shown_in"] ?? "en") as Lang,
                   })
                 : name === "sayHandedOver"
@@ -689,7 +750,10 @@ function suite(app: App, window: Window & typeof globalThis) {
       queue(PAY.unknown);
       queue(PAY.made);
       const tid = PAY.made._recorded.scene["trip_id"] ?? "";
-      const got = await server.payMyTrip("ann-practice-press-01", tid, { shown_in: "en" });
+      const got = await server.payMyTrip("ann-practice-press-01", tid, {
+        shown_in: "en",
+        practice: true,
+      });
       assert.equal(aiaic.sent.length, 2, `round ${round}: two requests`);
       const [a, b] = aiaic.sent as [Sent, Sent];
       assert.equal(a.path, `/farmer/trade/trips/${tid}/pay`, "route 21");
@@ -726,9 +790,55 @@ function suite(app: App, window: Window & typeof globalThis) {
     fresh();
     queue(PAY.before);
     const tid = PAY.before._recorded.scene["trip_id"] ?? "";
-    const got = await server.payMyTrip("ann-practice-press-02", tid, { shown_in: "en" });
+    const got = await server.payMyTrip("ann-practice-press-02", tid, {
+      shown_in: "en",
+      practice: true,
+    });
     assert.equal(aiaic.sent.length, 1, "a refusal that names no newer sentence: one request");
     ok(!got.ok && got.problem.code === "trip_not_assigned", "said by its code");
+  });
+
+  test("T7 the practice path only for a press her page says is practice (the check's A2b-08): a press with no sentence's version that does not say so is refused by her server before AIAIC is asked; her server's door takes a practice press (no phone, no version) or a real one (both), never a press with neither or a practice press with either", async () => {
+    fresh();
+    const tid = PAY.made._recorded.scene["trip_id"] ?? "";
+    const got = await server.payMyTrip("ann-no-sentence-01", tid, { shown_in: "en" });
+    ok(
+      !got.ok && got.problem.code === "phone_notice_missing",
+      "refused by her server, by its code",
+    );
+    assert.equal(
+      aiaic.sent.length,
+      0,
+      "AIAIC never asked: no version named for a sentence never shown",
+    );
+    const door = (data: Record<string, unknown>) =>
+      shared.inProcess(app.fns.payMyTrip, data, "validator").then(
+        () => "taken",
+        () => "refused",
+      );
+    const base = { key: "ann-door-000000001", trip_id: tid, shown_in: "mr" };
+    assert.equal(await door({ ...base, practice: true }), "taken", "a practice press");
+    assert.equal(
+      await door({ ...base, phone: "9812345670", notice_version: "tpn-22236e153094" }),
+      "taken",
+      "a real press: her phone with the sentence's version",
+    );
+    assert.equal(await door(base), "refused", "a press with neither");
+    assert.equal(
+      await door({ ...base, practice: true, notice_version: "tpn-22236e153094" }),
+      "refused",
+      "a practice press naming a version",
+    );
+    assert.equal(
+      await door({ ...base, practice: true, phone: "9812345670", notice_version: "tpn-x000" }),
+      "refused",
+      "a practice press with a phone",
+    );
+    assert.equal(
+      await door({ ...base, notice_version: "tpn-22236e153094" }),
+      "refused",
+      "a version with no phone and no practice",
+    );
   });
 
   test("T4 a real trip's press: ONE request with her phone and the version of the sentence she read; a changed sentence comes back to her and is never sent again by itself; her phone is never logged by her server", async () => {
@@ -885,7 +995,7 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   // ======================================================================================== D: her card
 
-  test("D1 her card at each recorded stage: AIAIC's sign and stage, then ONE line of what happens now, the price (the confirmed one, else the estimate, never a quote), and everything else behind one closed Why?; in en, mr and hi, no English word on a Marathi or Hindi card (hidden text included)", async () => {
+  test("D1 her card at each recorded stage: AIAIC's sign and stage, then ONE line of what happens now, the price (the confirmed one, else the estimate, never a quote), what she reads before Pay on the card itself (what the price covers, the payment's state: the check's A2b-01), and only explanations behind one closed Why?; in en, mr and hi, no English word on a Marathi or Hindi card (hidden text included)", async () => {
     for (const [stage, r] of Object.entries(MINE) as [Stage, Recording][]) {
       const trip = tripOf(r);
       const want = EXPECT[stage];
@@ -930,10 +1040,45 @@ function suite(app: App, window: Window & typeof globalThis) {
           }
           const why = p.q('[data-testid="aiaic-trip-why"]') as HTMLDetailsElement | null;
           ok(why && !why.open, `${stage} ${lang}: Why? closed`);
-          ok(
-            why.querySelector('[data-testid="aiaic-trip-payment-state"]'),
-            `${stage}: the payment's state behind Why?`,
+          // WHAT SHE READS BEFORE PAY IS ON THE CARD, never behind Why? (the check's A2b-01; DESIGN 2n.4, 2n.13, lane AD's
+          // money rule): the payment's state always, what the price covers once AIAIC confirmed it
+          const onCard = (id: string) => {
+            const el = p.q(`[data-testid="${id}"]`);
+            return el && !el.closest('[data-testid="aiaic-trip-why"]') ? el : null;
+          };
+          assert.equal(
+            onCard("aiaic-trip-payment-state")?.textContent,
+            words(lang, `aiaic.trip.payment.${trip.payment.state}`),
+            `${stage} ${lang}: the payment's state on the card, in her words`,
           );
+          if (trip.covers) {
+            const covers = onCard("aiaic-trip-covers")?.textContent ?? "";
+            for (const key of [
+              `aiaic.trip.covers.loading.${trip.covers.loading}`,
+              `aiaic.trip.covers.tolls.${trip.covers.tolls}`,
+              `aiaic.trip.point.${trip.covers.from_point}`,
+            ])
+              ok(
+                covers.includes(words(lang, key)),
+                `${stage} ${lang}: what the price covers: ${key}`,
+              );
+          } else
+            assert.equal(
+              p.q('[data-testid="aiaic-trip-covers"]'),
+              null,
+              `${stage}: no price, no covers`,
+            );
+          for (const id of [
+            "aiaic-trip-payment-state",
+            "aiaic-trip-covers",
+            "aiaic-trip-money",
+            "aiaic-trip-arranged",
+          ])
+            assert.equal(
+              why.querySelector(`[data-testid="${id}"]`),
+              null,
+              `${stage} ${lang}: ${id} is never behind Why?`,
+            );
           if (lang !== "en")
             assert.deepEqual(
               englishIn(everyText(p.container)),
@@ -993,7 +1138,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
-  test("D3 her practice press, pressed once: her server's door gets her key and trip only (no phone, no version), her server asks AIAIC twice as it must, and the link AIAIC made opens from the button that names its amount", async () => {
+  test("D3 her practice press, pressed once: her server's door gets her key and trip and that it is practice (no phone, no version: the check's A2b-08), her server asks AIAIC twice as it must, and the link AIAIC made opens from the button that names its amount", async () => {
     fresh();
     queue(PAY.unknown);
     queue(PAY.made);
@@ -1006,9 +1151,10 @@ function suite(app: App, window: Window & typeof globalThis) {
       const sent = presses[0]?.sent as Record<string, unknown>;
       assert.deepEqual(
         Object.keys(sent).sort(),
-        ["key", "shown_in", "trip_id"],
-        "her key, her trip, her language",
+        ["key", "practice", "shown_in", "trip_id"],
+        "her key, her trip, her language, and that it is practice",
       );
+      assert.equal(sent["practice"], true, "a practice press, said so");
       assert.equal(aiaic.sent.length, 2, "her server: two requests (the practice press's rule)");
       assert.equal(
         made.getAttribute("href"),
@@ -1116,7 +1262,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
-  test("D5 I handed it over: offered once the transporter said yes and before the produce reaches the buyer; her press sends her key and trip once; AIAIC's answer is said, and said again as her first word", async () => {
+  test("D5 I handed it over: offered at the pickup, once the trip is paid, and before the produce reaches the buyer (never from the yes before payment, nor on a trip AIAIC says cannot be paid: the check's A2b-04); her press sends her key and trip once; AIAIC's answer is said, and said again as her first word", async () => {
     for (const [stage, r] of Object.entries(MINE) as [Stage, Recording][]) {
       const p = await card("en", tripOf(r));
       try {
@@ -1356,6 +1502,348 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
+  // ================================================= the fix round of 29 Nov 2026 (the one check's findings A2b-01 to -08)
+  const onTheCard = (p: { q: (s: string) => Element | null }, id: string) => {
+    const el = p.q(`[data-testid="${id}"]`);
+    return el && !el.closest('[data-testid="aiaic-trip-why"]') ? el : null;
+  };
+  /** Node's DOCUMENT_POSITION_FOLLOWING: `b` comes after `a` on the page. */
+  const before = (a: Element | null | undefined, b: Element | null | undefined) =>
+    Boolean(a && b && a.compareDocumentPosition(b) & 4);
+
+  test("D10 before Pay her card says as facts what AIAIC holds for her on that sale and what would be left after the trip, and the day and place AIAIC's staff agreed, on the card and never behind Why? (derived, in memory: AIAIC's recorded trip after the yes with `her_money` holding an amount, as AIAIC sends it once it holds one; a paid trip with `arranged` set, as AIAIC's staff record it); in en, mr and hi (the check's A2b-01)", async () => {
+    const raw = sceneTrip(MINE.assigned);
+    raw["her_money"] = { ...(raw["her_money"] as object), holds_inr: 20000, left_inr: 10348 };
+    const trip = T.herTripOf(raw);
+    ok(trip && trip.her_money?.holds_inr === 20000, "the derived trip holds her money");
+    const paidRaw = sceneTrip(MINE.paid);
+    paidRaw["arranged"] = { day: "2026-10-02", point: "her_farm", practice: true };
+    const paid = T.herTripOf(paidRaw);
+    ok(paid && paid.arranged?.day === "2026-10-02", "the derived paid trip: its day agreed");
+    for (const lang of LANGS) {
+      const p = await card(lang, trip);
+      try {
+        for (const [id, key, rs] of [
+          ["aiaic-trip-money-holds", "aiaic.trip.money.holds", 20000],
+          ["aiaic-trip-money-left", "aiaic.trip.money.left", 10348],
+        ] as const) {
+          assert.equal(
+            onTheCard(p, id)?.textContent,
+            fill(lang, key, { rs: app.trade.rupees(rs) }),
+            `${lang}: ${id} on the card, in her words`,
+          );
+          ok(DICTS[lang][key], `${lang}: ${key} has its own words`);
+        }
+        ok(
+          before(
+            p.q('[data-testid="aiaic-trip-money"]'),
+            p.q('[data-testid="aiaic-trip-pay-check-press"]'),
+          ),
+          `${lang}: her money is said before her press`,
+        );
+        ok(
+          before(
+            p.q('[data-testid="aiaic-trip-covers"]'),
+            p.q('[data-testid="aiaic-trip-pay-check-press"]'),
+          ),
+          `${lang}: what the price covers is said before her press`,
+        );
+      } finally {
+        await p.unmount();
+      }
+      const q = await card(lang, paid);
+      try {
+        assert.equal(
+          onTheCard(q, "aiaic-trip-arranged")?.textContent,
+          fill(lang, "aiaic.trip.arranged_practice", {
+            day: app.trade.dayOf("2026-10-02"),
+            point: words(lang, "aiaic.trip.point.her_farm"),
+          }),
+          `${lang}: the day and place agreed, on the card`,
+        );
+      } finally {
+        await q.unmount();
+      }
+    }
+  });
+
+  test("D11 her ask says, before her press, what DESIGN has her read before she asks: AIAIC's estimate is not a quote, the price is for a vehicle of her own (2n.4, G-11) and AIAIC does not insure produce (2n.12, the owner's Q33 default), each in her own words, in en, mr and hi (the check's A2b-01)", async () => {
+    const mine = server.mineForBrowser(MINE.requested.answer);
+    const data = { mine, cropNames: { onion: "Onion" }, districtNames: {} };
+    const order = mine.orders.find(
+      (o) => o.order_id === MINE.requested._recorded.scene["lone_order_id"],
+    );
+    ok(order, "her order with no trip");
+    for (const lang of LANGS) {
+      const p = await mount(lang, () => h(app.SaleTrip, { order, data }));
+      try {
+        await tap(p.q('[data-testid="aiaic-trip-ask-open"]'), "Ask AIAIC for transport");
+        await tap(p.q('[data-testid="aiaic-trip-ask-day-tomorrow"]'), "Tomorrow");
+        const press = await waitFor(
+          () => p.q('[data-testid="aiaic-trip-ask-check-press"]'),
+          "the check",
+        );
+        for (const [id, key] of [
+          ["aiaic-trip-ask-said", "aiaic.trip.ask.said"],
+          ["aiaic-trip-ask-own-vehicle", "aiaic.trip.ask.own_vehicle"],
+          ["aiaic-trip-ask-not-insured", "aiaic.trip.note.aiaic_does_not_insure_produce"],
+        ] as const) {
+          const el = p.q(`[data-testid="${id}"]`);
+          assert.equal(el?.textContent, words(lang, key), `${lang}: ${key}`);
+          ok(DICTS[lang][key], `${lang}: ${key} has its own words`);
+          ok(before(el, press), `${lang}: ${key} is said before her press`);
+        }
+        assert.equal(presses.length, 0, `${lang}: nothing sent before her press`);
+      } finally {
+        await p.unmount();
+      }
+    }
+  });
+
+  test("D12 her card's one line and I handed it over say only what AIAIC's answer holds (derived, in memory, from AIAIC's recorded paid trip): paid with a day agreed, hand it over on the day agreed; paid with none (or a place and no day), AIAIC's team agrees it next; part paid, never 'Paid' and no hand-over; in en, mr and hi (the check's A2b-04)", async () => {
+    const paidRaw = sceneTrip(MINE.paid);
+    const cases: [string, Record<string, unknown>, string, boolean][] = [
+      [
+        "paid, a day agreed",
+        { ...paidRaw, arranged: { day: "2026-10-02", point: "her_farm", practice: true } },
+        "hand_over",
+        true,
+      ],
+      ["paid, no day agreed", paidRaw, "paid_next", true],
+      [
+        "paid, a place and no day",
+        { ...paidRaw, arranged: { day: null, point: "her_farm", practice: true } },
+        "paid_next",
+        true,
+      ],
+      [
+        "part paid (AIAIC: `already_paid`, waiting on the team)",
+        {
+          ...paidRaw,
+          payment: { ...(paidRaw["payment"] as object), state: "partially_paid" },
+          stage: { ...(paidRaw["stage"] as object), waiting_on: "team" },
+        },
+        "part_paid",
+        false,
+      ],
+    ];
+    for (const [what, raw, line, handed] of cases) {
+      const trip = T.herTripOf(JSON.parse(JSON.stringify(raw)));
+      ok(trip, `${what}: the derived trip`);
+      assert.equal(T.doLine(trip).key, `aiaic.trip.do.${line}`, `${what}: the one line's rule`);
+      assert.equal(T.handOverOffered(trip), handed, `${what}: the hand-over's rule`);
+      for (const lang of LANGS) {
+        const p = await card(lang, trip);
+        try {
+          assert.equal(
+            (p.q('[data-testid="aiaic-trip-do"]')?.textContent ?? "").trim(),
+            words(lang, `aiaic.trip.do.${line}`),
+            `${what} ${lang}: the one line`,
+          );
+          ok(DICTS[lang][`aiaic.trip.do.${line}`], `${what} ${lang}: its own words`);
+          assert.equal(
+            Boolean(p.q('[data-testid="aiaic-trip-handed-open"]')),
+            handed,
+            `${what} ${lang}: I handed it over offered or not`,
+          );
+        } finally {
+          await p.unmount();
+        }
+      }
+    }
+  });
+
+  test("D13 a trip press refused by a code her app holds no words for (derived, in memory: AIAIC's recorded refusals of routes 20 and 21 with a code AIAIC may add) is said by her card of every refusal, never as a key nor as a line of her trip's words, in en, mr and hi (the check's A2b-05)", async () => {
+    const CODE = "a_new_refusal";
+    const derive = (r: Recording, tripId?: string): Recording => ({
+      _recorded: {
+        ...r._recorded,
+        scene: { ...r._recorded.scene, ...(tripId ? { trip_id: tripId } : {}) },
+      },
+      answer: { detail: { reason_code: CODE, message: "A refusal this app holds no words for." } },
+    });
+    const mine = server.mineForBrowser(MINE.requested.answer);
+    const data = { mine, cropNames: { onion: "Onion" }, districtNames: {} };
+    const order = mine.orders.find(
+      (o) => o.order_id === MINE.requested._recorded.scene["lone_order_id"],
+    );
+    ok(order, "her order with no trip");
+    const trip = tripOf(MINE.assigned);
+    for (const lang of LANGS) {
+      const plain = fill(lang, "aiaic.problem.other", { code: CODE });
+      // her ask (route 20)
+      fresh();
+      queue(derive(ASK.buyer));
+      const p = await mount(lang, () => h(app.SaleTrip, { order, data }));
+      try {
+        await tap(p.q('[data-testid="aiaic-trip-ask-open"]'), "Ask AIAIC for transport");
+        await tap(p.q('[data-testid="aiaic-trip-ask-day-tomorrow"]'), "Tomorrow");
+        await tap(
+          await waitFor(() => p.q('[data-testid="aiaic-trip-ask-check-press"]'), "the check"),
+          "press",
+        );
+        await waitFor(() => p.text().includes(plain), `${lang}: the ask's refusal said`);
+        assert.equal(presses.length, 1, `${lang}: one press`);
+        assert.equal(p.q('[data-testid="aiaic-trip-ask-refused"]'), null, `${lang}: no trip line`);
+        ok(!everyText(p.container).join("\n").includes("aiaic."), `${lang}: the ask: never a key`);
+      } finally {
+        await p.unmount();
+      }
+      // her practice Pay (route 21): AIAIC refuses its first request by the new code, said as it is
+      fresh();
+      queue(derive(PAY.before, trip.trip_id));
+      const q = await card(lang, trip);
+      try {
+        await tap(q.q('[data-testid="aiaic-trip-pay-check-press"]'), "Pay");
+        await waitFor(() => q.text().includes(plain), `${lang}: Pay's refusal said`);
+        assert.equal(aiaic.sent.length, 1, `${lang}: one request (a refusal naming no sentence)`);
+        assert.equal(q.q('[data-testid="aiaic-trip-pay-refused"]'), null, `${lang}: no trip line`);
+        ok(!everyText(q.container).join("\n").includes("aiaic."), `${lang}: Pay: never a key`);
+      } finally {
+        await q.unmount();
+      }
+    }
+  });
+
+  test("D14 a REAL trip whose phone sentence did not arrive (derived as D4's, AIAIC's sentence taken out, or sent without its Hindi): no phone box and no press; she is told the sentence did not reach the page, in en, mr and hi; nothing is sent (the check's A2b-08)", async () => {
+    const partialRaw = sceneTrip(MINE.assigned);
+    const sentence = (PAY.unknown.answer["detail"] as Record<string, unknown>)["notice"] as {
+      version: string;
+      words: Record<string, string>;
+    };
+    Object.assign(partialRaw, { synthetic: false });
+    Object.assign(partialRaw["payment"] as object, {
+      phone_needed: true,
+      phone_notice: {
+        version: sentence.version,
+        words: { en: sentence.words["en"], mr: sentence.words["mr"] },
+      },
+    });
+    const partial = T.herTripOf(partialRaw);
+    ok(partial, "the derived trip whose sentence has no Hindi");
+    for (const [what, trip] of [
+      ["no sentence", realTrip(false)],
+      ["a sentence without its Hindi", partial],
+    ] as const) {
+      ok(trip.payment.phone_needed && !trip.payment.phone_notice, `${what}: no sentence read`);
+      for (const lang of LANGS) {
+        fresh();
+        const p = await card(lang, trip);
+        try {
+          assert.equal(
+            p.q('[data-testid="aiaic-trip-pay-no-notice"]')?.textContent,
+            words(lang, "aiaic.trip.refused.phone_notice_missing"),
+            `${what} ${lang}: the sentence did not arrive, said`,
+          );
+          ok(DICTS[lang]["aiaic.trip.refused.phone_notice_missing"], `${lang}: its own words`);
+          assert.equal(
+            p.container.querySelector('[data-testid="aiaic-trip-pay-phone"] input'),
+            null,
+            `${what} ${lang}: no phone box`,
+          );
+          assert.equal(
+            p.q('[data-testid="aiaic-trip-pay-check-press"]'),
+            null,
+            `${what} ${lang}: no press`,
+          );
+          assert.equal(presses.length + aiaic.sent.length, 0, `${what} ${lang}: nothing sent`);
+        } finally {
+          await p.unmount();
+        }
+      }
+    }
+  });
+
+  test("D15 a crisis typed in a REAL trip's phone box (derived as D4's) gets AIAIC's helplines first, on its Continue, under the page's crisis gate: her words go to AIAIC's crisis reader, and nothing else is sent (no press, no trip request); in mr, hi and en, AIAIC's own phrases (the check's A2b-07)", async () => {
+    const trip = realTrip();
+    for (const [lang, phrase] of [
+      ["mr", shared.CRISIS_MR],
+      ["hi", shared.CRISIS_HI],
+      ["en", shared.CRISIS_EN],
+    ] as const) {
+      fresh();
+      const p = await mount(lang, () =>
+        h(app.CrisisFirst, { children: h(app.TripCard, { trip, names: {} }) }),
+      );
+      try {
+        const box = p.container.querySelector(
+          '[data-testid="aiaic-trip-pay-phone"] input',
+        ) as HTMLInputElement | null;
+        ok(box, `${lang}: her phone's box`);
+        await type(box, phrase);
+        await tap(
+          p.q('[data-testid="aiaic-trip-pay-phone-continue"]') ??
+            p.container.querySelector('[data-testid="aiaic-trip-pay-phone"] button'),
+          "Continue",
+        );
+        const gate = await waitFor(() => p.q("[data-crisis]"), `${lang}: AIAIC's crisis card`);
+        for (const phone of HELPLINES)
+          ok(
+            [...gate.querySelectorAll("a[href^='tel:']")].some((a) =>
+              (a.textContent ?? "").includes(phone),
+            ),
+            `${lang}: the helpline ${phone}`,
+          );
+        ok(HELPLINES.length > 0, "AIAIC's recorded answer names its helplines");
+        ok(
+          scan.read.some((s) => s.includes(phrase)),
+          `${lang}: her words went to AIAIC's crisis reader`,
+        );
+        assert.equal(presses.length, 0, `${lang}: no press`);
+        assert.deepEqual(aiaic.sent, [], `${lang}: no trip request`);
+        assert.equal(
+          p.q('[data-testid="aiaic-trip-pay-check-press"]'),
+          null,
+          `${lang}: the check step never opened`,
+        );
+      } finally {
+        await p.unmount();
+      }
+    }
+  });
+
+  test("P1 her privacy page says what her trip's Pay asks and where it goes (the check's A2b-02): a phone number only to pay for a real trip, typed once at Pay after AIAIC's sentence, sent through Annapoorna's server to AIAIC, given to Cashfree for that payment and kept by neither app; a practice trip asks none; what the transporter sees of her trip, never her name or number; no line says the app asks for no phone number; the one phone box of her AIAIC screens is the trip's; the page's own date", async () => {
+    const APP_DIR = path.join(here, "..");
+    const page = fs
+      .readFileSync(path.join(APP_DIR, "src", "content", "policies", "privacy.md"), "utf-8")
+      .replace(/\r\n/g, "\n");
+    ok(
+      !/the app asks for no phone number/.test(page),
+      "no line says the app asks for no phone number",
+    );
+    const lines = page.split("\n");
+    const screens = lines.find((l) => l.startsWith("- On the screens connected to AIAIC")) ?? "";
+    ok(
+      screens.includes("asks for a phone number only to pay for a real trip"),
+      "her screens' line: a phone only for a real trip's payment",
+    );
+    ok(screens.includes("never for an Aadhaar number"), "and never an Aadhaar number");
+    const trip = lines.find((l) => l.startsWith("- **Transport AIAIC arranges**"));
+    ok(trip, "her page's trip paragraph");
+    for (const part of [
+      "typed by you once, on the Pay step, after AIAIC's sentence about it",
+      "through Annapoorna's server to AIAIC, which gives it to Cashfree for that payment",
+      "Neither Annapoorna nor AIAIC keeps it",
+      "Cashfree keeps it under its own privacy policy",
+      "A practice trip asks for no phone number",
+      "**What the transporter sees:**",
+      "never your name or phone number",
+    ])
+      ok(trip.includes(part), `her trip paragraph says: ${part}`);
+    // her page says it as her app does it: the one phone box of her AIAIC screens is a real trip's Pay (TripSteps.tsx)
+    const dir = path.join(APP_DIR, "src", "components", "farm", "aiaic");
+    const tel = fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith(".tsx"))
+      .filter((f) => /type: "tel"|type="tel"/.test(fs.readFileSync(path.join(dir, f), "utf-8")));
+    assert.deepEqual(tel, ["TripSteps.tsx"], "the one phone box of her AIAIC screens");
+    const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
+    ok(
+      business.includes('PAGE_UPDATED = { privacy: "29 November 2026" }'),
+      "the page's own date: its words changed on 29 November 2026",
+    );
+  });
+
   return learn;
 }
 
@@ -1394,6 +1882,7 @@ async function main() {
       rejections.length = 0;
       aiaic.queue.length = 0;
       aiaic.sent.length = 0;
+      scan.read.length = 0;
       try {
         await (around ? around(t.run) : t.run());
         assert.deepEqual(unansweredCalls(), [], "no server function this suite does not answer");

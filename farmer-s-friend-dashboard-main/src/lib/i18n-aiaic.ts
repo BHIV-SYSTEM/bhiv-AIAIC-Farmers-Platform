@@ -7,9 +7,9 @@
  * reader before a real farmer reads it.
  *
  * THE PAYMENTS PROVIDER IS NAMED ONLY AS AIAIC NAMES IT (Cashfree, AIAIC's one provider since 15 Nov 2026, D-294): a
- * `{provider}` line is filled from AIAIC's own name for it (`providerKey`); its `_earlier` twin says a history row's
- * provider as AIAIC's earlier payment company, never by its name; its `_any` twin says the same without a name; and a line
- * about a fact AIAIC names no provider for names none.
+ * `{provider}` line is filled from AIAIC's own name for it (`providerKey`); its `_any` twin says the same without a name,
+ * for any other value AIAIC sends (this app holds no value of the earlier provider since 29 Nov 2026: lane A2b, item 6);
+ * and a line about a fact AIAIC names no provider for names none.
  *
  * `aiaic.farmer.money.direct.*` word AIAIC's own keys for people's word of a payment made outside AIAIC (`say.key` in its
  * answers): said as people's word, never as a fact AIAIC saw. Her money AIAIC collects and then sends (`aiaic.money.*`,
@@ -43,6 +43,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.ways.aiaic": "AIAIC arranges it (on request)",
   "aiaic.ways.aiaic_tip":
     "Ask AIAIC on your sale's page when its order says you deliver: a transporter AIAIC works with, at a price AIAIC confirms before you pay. The shared price holds only when other lots go the same way on the same day.",
+  "aiaic.ways.aiaic_tip_sale":
+    "A vehicle of your own, with a transporter AIAIC works with, at a price AIAIC confirms before you pay.",
   "aiaic.compare.button": "Compare with the mandi",
   "aiaic.compare.hide": "Hide the comparison",
   "aiaic.compare.reading": "Working it out…",
@@ -1239,6 +1241,10 @@ export const AIAIC_EN: Dict = {
   "aiaic.trip.do.pay": "Pay for the trip now.",
   "aiaic.trip.do.hand_over": "Paid. Hand your produce to the transporter on the day agreed.",
   "aiaic.trip.do.team_after_yes": "The transporter said yes; AIAIC's team arranges the rest.",
+  "aiaic.trip.do.paid_next": "Paid. AIAIC's team agrees the day and the place of the pickup next.",
+  "aiaic.trip.do.part_paid": "Part paid: AIAIC's team looks at this trip's payment with you.",
+  "aiaic.trip.do.stopped":
+    "The transporter said yes, but this trip cannot be paid now, so it stops here.",
   "aiaic.trip.do.on_the_way": "Your produce is on its way.",
   "aiaic.trip.do.delivered": "Your produce reached the buyer.",
   "aiaic.trip.do.problem": "AIAIC's team looks at the problem with you.",
@@ -1349,6 +1355,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.trip.ask.order": "For your sale",
   "aiaic.trip.ask.said":
     "AIAIC's estimate is not a quote: AIAIC confirms the price before you pay.",
+  "aiaic.trip.ask.own_vehicle":
+    "The price AIAIC confirms is for a vehicle of your own: each trip AIAIC arranges is one vehicle.",
   "aiaic.trip.ask.action": "Ask AIAIC for this trip",
   "aiaic.trip.ask.next":
     "AIAIC's team confirms the price next; you pay once a transporter has said yes.",
@@ -1387,6 +1395,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.trip.refused.payer_phone_invalid":
     "Type the 10-digit mobile number Cashfree's page will show.",
   "aiaic.trip.refused.phone_not_needed_for_practice": "A practice trip asks for no phone number.",
+  "aiaic.trip.refused.phone_notice_missing":
+    "AIAIC's sentence about your phone did not reach this page, so nothing can be paid here. Open this page again.",
   "aiaic.trip.refused.trip_link_being_made": "Your link is being made: look again in a minute.",
   "aiaic.trip.refused.trip_not_found": "AIAIC finds no trip of yours here: open your sale again.",
   "aiaic.trip.refused.the_buyer_confirms":
@@ -1431,6 +1441,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.ways.aiaic": "AIAIC व्यवस्था करते (विनंतीवर)",
   "aiaic.ways.aiaic_tip":
     "ऑर्डरनुसार माल तुम्ही पोहोचवत असाल तर तुमच्या विक्रीच्या पानावर AIAIC कडे मागा: AIAIC सोबत काम करणारा वाहतूकदार, तुम्ही पैसे भरण्यापूर्वी AIAIC निश्चित करते त्या किमतीत. इतरांचा माल त्याच दिवशी त्याच मार्गाने गेला तरच वाटून घेतलेला दर लागू.",
+  "aiaic.ways.aiaic_tip_sale":
+    "तुमचे स्वतःचे वाहन, AIAIC सोबत काम करणाऱ्या वाहतूकदारासोबत, तुम्ही पैसे भरण्यापूर्वी AIAIC निश्चित करते त्या किमतीत.",
   "aiaic.compare.button": "बाजार समितीशी तुलना करा",
   "aiaic.compare.hide": "तुलना लपवा",
   "aiaic.compare.reading": "हिशोब करत आहे…",
@@ -2633,6 +2645,10 @@ export const AIAIC_MR: Dict = {
   "aiaic.trip.do.pay": "आता प्रवासाचे पैसे भरा.",
   "aiaic.trip.do.hand_over": "पैसे भरले. ठरलेल्या दिवशी तुमचा माल वाहतूकदाराकडे द्या.",
   "aiaic.trip.do.team_after_yes": "वाहतूकदाराने होकार दिला; बाकीची व्यवस्था AIAIC ची टीम करते.",
+  "aiaic.trip.do.paid_next": "पैसे भरले. माल उचलण्याचा दिवस आणि ठिकाण AIAIC ची टीम पुढे ठरवते.",
+  "aiaic.trip.do.part_paid": "काही पैसे भरले: या प्रवासाचे पैसे AIAIC ची टीम तुमच्यासोबत पाहते.",
+  "aiaic.trip.do.stopped":
+    "वाहतूकदाराने होकार दिला, पण या प्रवासाचे पैसे आता भरता येत नाहीत, म्हणून प्रवास इथेच थांबतो.",
   "aiaic.trip.do.on_the_way": "तुमचा माल वाटेत आहे.",
   "aiaic.trip.do.delivered": "तुमचा माल खरेदीदारापर्यंत पोहोचला.",
   "aiaic.trip.do.problem": "AIAIC ची टीम तुमच्यासोबत अडचण पाहते.",
@@ -2745,6 +2761,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.trip.ask.order": "तुमच्या विक्रीसाठी",
   "aiaic.trip.ask.said":
     "AIAIC चा अंदाज ठरलेली किंमत नाही: तुम्ही पैसे भरण्यापूर्वी AIAIC किंमत निश्चित करते.",
+  "aiaic.trip.ask.own_vehicle":
+    "AIAIC निश्चित करते ती किंमत तुमच्या स्वतःच्या वाहनाची आहे: AIAIC ठरवत असलेला प्रत्येक प्रवास म्हणजे एक वाहन.",
   "aiaic.trip.ask.action": "हा प्रवास AIAIC कडे मागा",
   "aiaic.trip.ask.next":
     "AIAIC ची टीम पुढे किंमत निश्चित करते; एखाद्या वाहतूकदाराने होकार दिल्यावर तुम्ही पैसे भरता.",
@@ -2785,6 +2803,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.trip.refused.payer_phone_invalid":
     "Cashfree च्या पानावर दिसणारा 10 अंकी मोबाइल नंबर लिहा.",
   "aiaic.trip.refused.phone_not_needed_for_practice": "सरावाच्या प्रवासाला फोन नंबर लागत नाही.",
+  "aiaic.trip.refused.phone_notice_missing":
+    "तुमच्या फोनबद्दलचे AIAIC चे वाक्य या पानावर आले नाही, म्हणून इथे पैसे भरता येत नाहीत. हे पान पुन्हा उघडा.",
   "aiaic.trip.refused.trip_link_being_made": "तुमची लिंक बनत आहे: एका मिनिटाने पुन्हा पाहा.",
   "aiaic.trip.refused.trip_not_found":
     "AIAIC ला इथे तुमचा प्रवास सापडत नाही: तुमची विक्री पुन्हा उघडा.",
@@ -2830,6 +2850,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.ways.aiaic": "AIAIC इंतज़ाम करता है (अनुरोध पर)",
   "aiaic.ways.aiaic_tip":
     "ऑर्डर के अनुसार माल आप पहुँचाते हैं तो अपनी बिक्री के पेज पर AIAIC से माँगें: AIAIC के साथ काम करने वाला ट्रांसपोर्टर, उस कीमत पर जो आपके भुगतान से पहले AIAIC पक्की करता है। साझा दर तभी लागू है जब दूसरा माल उसी दिन उसी रास्ते जाए।",
+  "aiaic.ways.aiaic_tip_sale":
+    "आपका अपना वाहन, AIAIC के साथ काम करने वाले ट्रांसपोर्टर के साथ, उस कीमत पर जो आपके भुगतान से पहले AIAIC पक्की करता है।",
   "aiaic.compare.button": "मंडी से तुलना करें",
   "aiaic.compare.hide": "तुलना छिपाएँ",
   "aiaic.compare.reading": "हिसाब लगा रहे हैं…",
@@ -4017,6 +4039,10 @@ export const AIAIC_HI: Dict = {
   "aiaic.trip.do.pay": "अब यात्रा का भुगतान करें।",
   "aiaic.trip.do.hand_over": "भुगतान हो गया। तय दिन अपना माल परिवहनकर्ता को सौंपें।",
   "aiaic.trip.do.team_after_yes": "परिवहनकर्ता ने हाँ कहा; बाकी इंतज़ाम AIAIC की टीम करती है।",
+  "aiaic.trip.do.paid_next": "भुगतान हो गया। माल उठाने का दिन और जगह AIAIC की टीम आगे तय करती है।",
+  "aiaic.trip.do.part_paid": "कुछ भुगतान हुआ: इस यात्रा का भुगतान AIAIC की टीम आपके साथ देखती है।",
+  "aiaic.trip.do.stopped":
+    "परिवहनकर्ता ने हाँ कहा, पर इस समय इस यात्रा का भुगतान नहीं हो सकता, इसलिए यात्रा यहीं रुकती है।",
   "aiaic.trip.do.on_the_way": "आपका माल रास्ते में है।",
   "aiaic.trip.do.delivered": "आपका माल खरीदार तक पहुँच गया।",
   "aiaic.trip.do.problem": "AIAIC की टीम आपके साथ समस्या देखती है।",
@@ -4131,6 +4157,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.trip.ask.order": "आपकी बिक्री के लिए",
   "aiaic.trip.ask.said":
     "AIAIC का अनुमान तय कीमत नहीं है: आपके भुगतान से पहले AIAIC कीमत पक्की करता है।",
+  "aiaic.trip.ask.own_vehicle":
+    "AIAIC जो कीमत पक्की करता है वह आपके अपने वाहन की है: AIAIC की तय की गई हर यात्रा एक वाहन है।",
   "aiaic.trip.ask.action": "यह यात्रा AIAIC से माँगें",
   "aiaic.trip.ask.next":
     "AIAIC की टीम आगे कीमत पक्की करती है; किसी परिवहनकर्ता के हाँ कहने पर आप भुगतान करते हैं।",
@@ -4174,6 +4202,8 @@ export const AIAIC_HI: Dict = {
     "Cashfree के पेज पर दिखने वाला 10 अंकों का मोबाइल नंबर लिखें।",
   "aiaic.trip.refused.phone_not_needed_for_practice":
     "अभ्यास वाली यात्रा के लिए फ़ोन नंबर नहीं चाहिए।",
+  "aiaic.trip.refused.phone_notice_missing":
+    "आपके फ़ोन के बारे में AIAIC का वाक्य इस पेज पर नहीं आया, इसलिए यहाँ भुगतान नहीं हो सकता। यह पेज फिर से खोलें।",
   "aiaic.trip.refused.trip_link_being_made": "आपका लिंक बन रहा है: एक मिनट में फिर देखें।",
   "aiaic.trip.refused.trip_not_found":
     "AIAIC को यहाँ आपकी यात्रा नहीं मिलती: अपनी बिक्री फिर से खोलें।",

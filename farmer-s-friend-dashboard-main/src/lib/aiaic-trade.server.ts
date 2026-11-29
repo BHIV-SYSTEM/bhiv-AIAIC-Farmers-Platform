@@ -1278,6 +1278,9 @@ export const NO_SENTENCE_SHOWN = "practice";
  * writes anything (409 `unknown_notice_version`, its first check: the press's transaction, its key included, rolls back)
  * with its current sentence's version, and the press goes once more with that version under a second key made from the
  * first (`<key>:v`), so the same press sent again sends the same two requests and never makes a second link.
+ * THAT PATH IS TAKEN ONLY BY A PRESS HER PAGE SAYS IS PRACTICE (`practice`: AIAIC's answer said the trip asks no phone;
+ * 29 Nov 2026, the check's A2b-08): any other press with no sentence's version is refused here, before AIAIC is asked
+ * (`phone_notice_missing`), so no version is ever named for a real trip's sentence she was not shown.
  */
 export async function payMyTrip(
   key: string,
@@ -1285,6 +1288,7 @@ export async function payMyTrip(
   d: {
     phone?: string | undefined;
     notice_version?: string | undefined;
+    practice?: true | undefined;
     shown_in: "en" | "mr" | "hi";
   },
 ): Promise<AiaicResult<TripPayAnswer>> {
@@ -1298,6 +1302,7 @@ export async function payMyTrip(
     const r = await write<Record<string, unknown>>(path, key, body);
     return r.ok ? { ok: true, data: payAnswerOf(r.data) } : r;
   }
+  if (d.practice !== true) return { ok: false, problem: problem("phone_notice_missing") };
   const first = await write<Record<string, unknown>>(path, key, {
     notice_version: NO_SENTENCE_SHOWN,
     shown_in: d.shown_in,
