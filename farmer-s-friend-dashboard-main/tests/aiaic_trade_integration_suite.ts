@@ -6913,6 +6913,24 @@ test("A66 her words (29 Nov 2026, lane A2b, item 3): no note says an AIAIC or a 
   );
 });
 
+test("A67 a UTR already recorded for another transfer (AIAIC's utr_already_recorded, raised on the team's record of a hand transfer, hers or a transporter's) is said in her words in en, mr and hi wherever a problem reaches her, never as its code (29 Nov 2026, lane A2b, item 4)", () => {
+  // AIAIC raises it only on its team's routes (her send recorded by hand, a transporter's payout recorded by hand): no
+  // route of hers answers it, and what she meets is its effect, her money still held, in her existing words. Her app holds
+  // its words all the same, so a problem with that code is never said as the code
+  for (const lang of LANGS) {
+    const said = DICTS[lang]["aiaic.refused.utr_already_recorded"] ?? "";
+    assert.ok(said, `${lang}: her words for it`);
+    const html = inApp(
+      createElement(ProblemCard, { problem: problem("utr_already_recorded") }),
+      lang,
+    );
+    assert.ok(html.includes(escHtml(said)), `${lang}: her problem card says them`);
+    assert.ok(!html.includes("utr_already_recorded"), `${lang}: never the code`);
+    if (lang !== "en")
+      assert.ok(!/[A-Za-z]{2,}/.test(said.replace(/AIAIC|UTR/g, "")), `${lang}: no English word`);
+  }
+});
+
 test("B20 her details through this server: a name Cashfree refuses is said by AIAIC's code; her removal names its provider", async () => {
   const s = await standIn();
   try {
