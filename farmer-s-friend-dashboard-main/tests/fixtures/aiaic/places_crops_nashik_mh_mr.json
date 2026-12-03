@@ -1,15 +1,15 @@
 {
  "_recorded": {
-  "by": "reports/handover_tools/record_plan_answers.py",
+  "by": "reports/handover_tools/record_platform_place_answers.py",
   "route": "GET /places/crops",
-  "at": "2026-10-21T22:43:18+00:00",
-  "evidence": "sha256c:dc92a61b08a3b8e146b0e8438ca246eb(5306)",
+  "at": "2026-12-03T12:18:20+00:00",
   "request": {
    "state": "mh",
    "lang": "mr",
    "district": "Nashik"
   },
-  "note": "A real answer of the real route on the committed evidence. Never edited by hand."
+  "status": 200,
+  "note": "A real answer of the platform's own route, asked of the working tree's app in-process on a *_test database (an empty evidence overlay, the price clock at the committed price slice's day 2026-09-29, no Geoapify key, a dead proxy: nothing left the machine), its trace set aside. Replayed by the tests, never edited by hand: asked again by its recorder."
  },
  "answer": {
   "district": "नाशिक",
@@ -2818,21 +2818,21 @@
   ],
   "grown_not_answered": [],
   "na_reasons": {
-   "no_mandi_reported": "No mandi in this district reported this crop on the latest price day we hold.",
-   "not_assessed_here": "This service holds no assessment for this crop in this district.",
-   "outside_service_scope": "This service does not advise on this crop.",
-   "no_forecast_held": "No weather forecast is held for this district.",
-   "nearby_mandis_only": "No mandi in this district reported it. The answer compares the mandis within 150 km, or says that none of them reported it.",
-   "statewide_only": "Answered for the crop across the state (a representative mandi's price), not for this district's own mandis."
+   "no_mandi_reported": "आमच्याकडील सर्वात नव्या भाव-दिवशी या जिल्ह्यातील कोणत्याही मंडीने या पिकाचा भाव कळवला नाही.",
+   "not_assessed_here": "या सेवेकडे या जिल्ह्यातील या पिकाचे कोणतेही मूल्यांकन नाही.",
+   "outside_service_scope": "ही सेवा या पिकाबद्दल सल्ला देत नाही.",
+   "no_forecast_held": "या जिल्ह्यासाठी हवामानाचा कोणताही अंदाज आमच्याकडे नाही.",
+   "nearby_mandis_only": "या जिल्ह्यातील कोणत्याही मंडीने त्याचा भाव कळवला नाही. उत्तर 150 किमीच्या आतील मंड्यांची तुलना करते, किंवा त्यांपैकी एकीनेही तो कळवला नाही असे सांगते.",
+   "statewide_only": "हे उत्तर राज्यभरातील पिकासाठी आहे (एका प्रातिनिधिक मंडीचा भाव), या जिल्ह्याच्या स्वतःच्या मंड्यांसाठी नव्हे."
   },
   "bases": {
-   "grown_in_district": "Official statistics record this crop as grown in this district.",
-   "grown_in_state_sold_here": "Official statistics record this crop as grown in this state, and this district's own mandis sell it.",
-   "sold_here_no_district_record": "Official statistics record this crop as grown in this state and this district's mandis sell it, but we hold no record of ANY crop being grown in this district, so its mandis selling a crop does not show the crop is grown here.",
-   "sold_here_no_growing_record": "This district's mandis sell it, but we hold no official record of it being grown in this district or this state: it may be brought from elsewhere.",
-   "sold_here_every_year_no_table": "No growing table we hold covers this crop at all, and this district's own mandis sold it in every one of the last 3 crop years: that trade is the only record we hold of it here.",
-   "processed_form": "The market sells this crop's processed form (milled rice, split pulses), not what a farmer brings to the mandi; the farm produce (paddy, the whole pulse) is offered under its own name.",
-   "assessed_only": "Only our water, crop or weather assessments hold it for this district; we hold no record of it being grown or sold here."
+   "grown_in_district": "अधिकृत आकडेवारीत हे पीक या जिल्ह्यात घेतले जाते अशी नोंद आहे.",
+   "grown_in_state_sold_here": "अधिकृत आकडेवारीत हे पीक या राज्यात घेतले जाते अशी नोंद आहे, आणि या जिल्ह्याच्या स्वतःच्या मंड्यांमध्ये ते विकले जाते.",
+   "sold_here_no_district_record": "अधिकृत आकडेवारीत हे पीक या राज्यात घेतले जाते अशी नोंद आहे आणि या जिल्ह्याच्या मंड्यांमध्ये ते विकले जाते, पण या जिल्ह्यात कोणतेही पीक घेतले जाते अशी एकही नोंद आमच्याकडे नाही, म्हणून इथल्या मंड्यांमध्ये पीक विकले जाणे म्हणजे ते इथे घेतले जाते असे दिसत नाही.",
+   "sold_here_no_growing_record": "या जिल्ह्याच्या मंड्यांमध्ये ते विकले जाते, पण ते या जिल्ह्यात किंवा या राज्यात घेतले जाते अशी अधिकृत नोंद आमच्याकडे नाही: ते बाहेरून आणलेले असू शकते.",
+   "sold_here_every_year_no_table": "आमच्याकडील कोणतीही लागवड-तालिका हे पीक अजिबात समाविष्ट करत नाही, आणि या जिल्ह्याच्या स्वतःच्या मंड्यांमध्ये मागील 3 पीक-वर्षांपैकी प्रत्येक वर्षी ते विकले गेले: हा व्यापार हीच इथली त्याची आमच्याकडील एकमेव नोंद आहे.",
+   "processed_form": "बाजारात या पिकाचे प्रक्रिया केलेले रूप विकले जाते (भरडलेला तांदूळ, डाळी), शेतकरी मंडीत आणतो ते नव्हे; शेतातील माल (भात, अख्खे कडधान्य) त्याच्या स्वतःच्या नावाने दिला आहे.",
+   "assessed_only": "या जिल्ह्यासाठी फक्त आमच्या पाणी, पीक किंवा हवामान मूल्यांकनांत ते आहे; ते इथे घेतले जाते किंवा विकले जाते अशी कोणतीही नोंद आमच्याकडे नाही."
   },
   "first_page": [
    "onion",
@@ -2900,6 +2900,10 @@
   ],
   "state": "maharashtra",
   "lang": "mr",
-  "district_key": "nashik"
+  "district_key": "nashik",
+  "english_only": [
+   "sources",
+   "crops.evidence"
+  ]
  }
 }

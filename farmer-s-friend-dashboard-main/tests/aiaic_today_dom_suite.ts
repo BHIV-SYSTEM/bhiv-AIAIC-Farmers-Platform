@@ -18,8 +18,9 @@
  * after her word "I got the money" sent without an amount (the trade suite's A16 re-derives it field by field); it is held
  * to the manifest's sha256 too, and to the recording the manifest says it comes from. AIAIC's Marathi crop and district
  * names come from its recorded
- * `GET /places/crops` for Nashik in Marathi (`places_crops_nashik_mh_mr.json`, in no manifest: held here to the sha256 it
- * has at 11e7c1a).
+ * `GET /places/crops` for Nashik in Marathi (`places_crops_nashik_mh_mr.json`, in no manifest: held here to the sha256 of
+ * AIAIC e716bbbc's `recorded_platform` copy, re-made by AIAIC's M1-URLLIB and copied byte for byte by lane A4's A4-RECOPY,
+ * 4 Dec 2026: its bases and reasons in Marathi, its English-only fields named in `english_only`; before, 11e7c1a's).
  *
  * DERIVED, IN MEMORY, AND SAID IN EACH TEST: a failed read (`aiaic_unavailable`, `aiaic_signed_out`: this app's own
  * problem codes; a read that throws, the phone's network lost), AIAIC's crisis answer as her server reads it
@@ -148,15 +149,16 @@ function derived(name: string): Record<string, unknown> {
   readFrom[name] = `her fixtures (DERIVED from ${held.derived_from}; the trade manifest's sha256)`;
   return r["answer"] as Record<string, unknown>;
 }
-/** AIAIC's Marathi crop and district names for Nashik (its recorded GET /places/crops), held to its bytes at 11e7c1a. */
-const MR_CROPS_SHA = "b063d73d68e8834737016791e3e6e6019d7ff22d80a1b4f3b12da11b87387798";
+/** AIAIC's Marathi crop and district names for Nashik (its recorded GET /places/crops), held to the bytes of AIAIC
+ * e716bbbcaab4's `recorded_platform/places_crops_nashik_mh_mr.json` (copied byte for byte: lane A4, 4 Dec 2026). */
+const MR_CROPS_SHA = "cf3589a13b8024e059e146ed0bc2f1d472ef82f6002c9c21f91c555f53c2660f";
 function marathiNames(): { crops: Record<string, string>; districts: Record<string, string> } {
   const file = path.join(FIXTURES, "places_crops_nashik_mh_mr.json");
   ok(fs.existsSync(file), "places_crops_nashik_mh_mr.json is not in her fixtures");
   assert.equal(
     lfSha(file),
     MR_CROPS_SHA,
-    "places_crops_nashik_mh_mr.json is the recording of 11e7c1a",
+    "places_crops_nashik_mh_mr.json is AIAIC e716bbbc's recorded_platform copy",
   );
   const a = (JSON.parse(fs.readFileSync(file, "utf-8")) as { answer: Record<string, unknown> })
     .answer as { district: string; crops: { crop: string; name: string }[] };
