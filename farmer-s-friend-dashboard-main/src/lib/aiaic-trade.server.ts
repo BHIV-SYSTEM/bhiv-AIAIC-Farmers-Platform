@@ -35,6 +35,8 @@ import {
   namesOf,
   pricingOf,
   problem,
+  REFUND_CODES,
+  type RefundNoteCode,
   type AiaicCrisis,
   type AiaicMine,
   type AiaicPool,
@@ -471,13 +473,24 @@ function groupPlanOf(x: unknown): Record<string, unknown> | null {
   out["goes_to"] = Array.isArray(goes) ? goes.map((g) => pick(g, GOES_TO_KEYS)) : [];
   return out;
 }
-const PAYMENT_KEYS = [
-  "state",
-  "link_made",
-  "not_onward",
-  "refund_owed_inr",
-  "refund_note",
-] as const;
+/** Her order's payment, field by field (AIAIC's English `refund_note`, which names the payment company's references,
+ * and `refund_recorded` stay on this server: her app words the refund line by its code, `refundNoteCodeOf`). */
+const PAYMENT_KEYS = ["state", "link_made", "not_onward", "refund_owed_inr"] as const;
+/** The refund line's code (AIAIC's `refund_note_code`, lane D1's F1), field by field: its code from AIAIC's closed list
+ * and the record's day; a code outside the list is none; the payment company's references stay on this server. */
+function refundNoteCodeOf(raw: unknown): RefundNoteCode | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const code = r["code"];
+  if (typeof code !== "string" || !(REFUND_CODES as readonly string[]).includes(code)) return null;
+  const values =
+    r["values"] && typeof r["values"] === "object" ? (r["values"] as Record<string, unknown>) : {};
+  const day = values["day"];
+  return {
+    code: code as RefundNoteCode["code"],
+    values: { day: typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null },
+  };
+}
 /** Her order's money as people said it (AIAIC's `payout_store.money_for_her`): the keys passed on. AIAIC also sends
  * `settlement_state` (the order's own: `not_connected`, `direct`, or a history order's earlier value); nothing here
  * reads it, and it stays on this server. */
@@ -604,7 +617,15 @@ export function mineForBrowser(raw: unknown): AiaicMine {
       order["fulfilment"] = Array.isArray(src["fulfilment"])
         ? src["fulfilment"].map((s) => stepOf(s))
         : [];
-      order["payment"] = pick(src["payment"], PAYMENT_KEYS);
+      order["payment"] = {
+        ...pick(src["payment"], PAYMENT_KEYS),
+        // THE REFUND LINE'S CODE (lane D1's F1; lane A3): the team's record of the buyer's refund, part or all, with its day
+        refund_note_code: refundNoteCodeOf(
+          src["payment"] && typeof src["payment"] === "object"
+            ? (src["payment"] as Record<string, unknown>)["refund_note_code"]
+            : null,
+        ),
+      };
       order["pooled"] = pooledOf(src["pooled"]);
       order["pool"] = poolOf(src["pool"]);
       // WHERE IT STANDS AND WHOM IT WAITS ON, AIAIC's own word (Crowe EOD, 16 Nov 2026: her guided home), field by field

@@ -4281,6 +4281,67 @@ function suite(app: App, window: Window & typeof globalThis) {
       }
   });
 
+  test("TD35 her sale called off after its buyer paid says on her home what goes back to the buyer, as her sale's page says it, never 'No money moves on this sale' (the Crowe round's AUD-ANN-F10, read again against AIAIC's Cashfree refund line; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings at 44ca2501 (sale_her_mine_refund_owed, _part, _recorded) her money line says the amount owed back to the buyer from AIAIC's payment account, not from her, and once AIAIC's team recorded all of it, that record and its day; in English, Marathi and Hindi", async () => {
+    const saleRecording = (name: string) => {
+      const file = path.join(FIXTURES, `${name}.json`);
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(FIXTURES, "sale_recording_manifest.json"), "utf-8"),
+      ) as { files: Record<string, { sha256?: string }> };
+      assert.equal(
+        lfSha(file),
+        manifest.files[`${name}.json`]?.sha256,
+        `${name}: the file its manifest names`,
+      );
+      return JSON.parse(fs.readFileSync(file, "utf-8")) as {
+        _recorded: { route: string; scene: { order_id: string } };
+        answer: Record<string, unknown>;
+      };
+    };
+    for (const [name, kind] of [
+      ["sale_her_mine_refund_owed", "owed"],
+      ["sale_her_mine_refund_part", "owed"],
+      ["sale_her_mine_refund_recorded", "recorded"],
+    ] as const) {
+      const rec = saleRecording(name);
+      assert.equal(rec._recorded.route, "GET /farmer/trade", `${name}: AIAIC's recorded records`);
+      const id = rec._recorded.scene.order_id;
+      const raw = (rec.answer["orders"] as Record<string, unknown>[]).find(
+        (o) => o["order_id"] === id,
+      );
+      ok(raw, `${name}: her sale`);
+      const pay = raw["payment"] as {
+        refund_owed_inr: number;
+        refund_recorded: { made_on: string } | null;
+      };
+      for (const lang of ["en", "mr", "hi"] as const) {
+        const p = await mount(lang, screenOf(rec.answer, lang));
+        try {
+          await ready(p);
+          const money = statusOf(saleCard(p, id), "today-state-money");
+          assert.deepEqual(money.codes, ["stopped"], `${lang} ${name}: called off`);
+          const want =
+            kind === "recorded"
+              ? fill(lang, "aiaic.today.money.refund_recorded", {
+                  day: pay.refund_recorded?.made_on ?? "?",
+                })
+              : fill(lang, "aiaic.today.money.refund_owed", { amount: inr(pay.refund_owed_inr) });
+          assert.equal(money.text, want, `${lang} ${name}: what goes back to the buyer`);
+          ok(
+            !money.text.includes(words(lang, "aiaic.today.money.stopped")),
+            `${lang} ${name}: never No money moves on this sale`,
+          );
+          if (lang !== "en")
+            ok(
+              !/[A-Za-z]{2,}/.test(money.text.replace(/AIAIC/g, "")),
+              `${lang} ${name}: no English word but AIAIC's name: ${money.text}`,
+            );
+        } finally {
+          await p.unmount();
+        }
+      }
+    }
+  });
+
   test("TD34 her registration and her sign-in pressed while the phone has no network say so in her words, never as AIAIC not answering and never a wait on Please wait: each is tried at her press, her boxes stay as she typed them, nothing is sent by itself when the network is back, and her next press sends it (lane A3, builder 2, 3 Dec 2026: the Crowe round's T2-ANN-02)", async () => {
     const SECRET = "Practice-Pass-7731";
     const nav = window.navigator;

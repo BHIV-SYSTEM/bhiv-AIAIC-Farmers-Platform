@@ -148,8 +148,40 @@ export type AiaicPayment = {
   link_made: boolean;
   not_onward?: string | null | undefined;
   refund_owed_inr?: number | null | undefined;
-  refund_note?: string | null | undefined;
+  /** THE REFUND LINE BY ITS CODE (AIAIC's `refund_said`, lane D1's F1, 30 Nov 2026), read by her server field by field:
+   *  `refund_owed` (nothing recorded), `refund_part_recorded` (the team recorded part of the buyer's refund, made in the
+   *  payment company's dashboard: the rest owed), `refund_recorded` (all of it recorded), with that record's day; its
+   *  references (the payment company's) stay on her server. None from an AIAIC before it, or on a sale not called off
+   *  after its buyer paid. */
+  refund_note_code?: RefundNoteCode | null | undefined;
 };
+
+/** AIAIC's refund codes her app words (AIAIC's `REFUND_NOTES`, a closed list). */
+export const REFUND_CODES = ["refund_owed", "refund_part_recorded", "refund_recorded"] as const;
+export type RefundNoteCode = {
+  code: (typeof REFUND_CODES)[number];
+  values: { day: string | null };
+};
+
+/**
+ * HER SALE CALLED OFF AFTER ITS BUYER PAID: WHAT IS OWED BACK TO THE BUYER (the Crowe round's AUD-ANN-F10; lane D1's
+ * refund line; lane A3, 3 Dec 2026), only as AIAIC says it: the amount still owed back (`refund_owed_inr`, never below
+ * nothing) and whether AIAIC's team recorded part or all of the buyer's refund, with its day. Null when AIAIC says no
+ * refund is owed on the sale (it was not called off after its buyer paid). Never her money: nothing of it is hers.
+ */
+export type RefundSaid = { owedInr: number; recorded: "part" | "all" | null; day: string | null };
+export function refundSaid(payment: AiaicPayment | null | undefined): RefundSaid | null {
+  const owed = payment?.refund_owed_inr;
+  if (typeof owed !== "number" || !Number.isFinite(owed)) return null;
+  const code = payment?.refund_note_code?.code ?? null;
+  const recorded =
+    code === "refund_recorded" ? "all" : code === "refund_part_recorded" ? "part" : null;
+  return {
+    owedInr: Math.max(owed, 0),
+    recorded,
+    day: recorded ? (payment?.refund_note_code?.values.day ?? null) : null,
+  };
+}
 
 export type AiaicSay = { key: string; values: Record<string, Json> } | null;
 
@@ -465,6 +497,18 @@ export function rupeeRange(
 export function quintals(n: number | null | undefined): string {
   if (typeof n !== "number" || !Number.isFinite(n)) return "—";
   return n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+}
+
+/** Her refund line on her sale's page (lane D1's refund line; lane A3, 3 Dec 2026): what is owed back to the buyer, and
+ * the team's record of part or all of the buyer's refund with its day, in her words; none when no refund is owed. */
+export function refundLines(t: Words, payment: AiaicPayment | null | undefined): string[] {
+  const r = refundSaid(payment);
+  if (!r) return [];
+  const lines: string[] = [];
+  if (r.owedInr > 0) lines.push(t("aiaic.pay.refund_owed", { amount: rupees(r.owedInr) }));
+  if (r.recorded === "part") lines.push(t("aiaic.pay.refund_part_recorded", { day: r.day ?? "—" }));
+  if (r.recorded === "all") lines.push(t("aiaic.pay.refund_recorded", { day: r.day ?? "—" }));
+  return lines;
 }
 
 /** A sale's short reference: the last six letters and digits of AIAIC's own order id (the night run's A5), the same on her

@@ -33,6 +33,7 @@ import {
   paymentLine,
   quintalWords,
   quintals,
+  refundLines,
   rupees,
   sendingSaid,
   type AiaicOrder,
@@ -582,11 +583,17 @@ export function PaymentCard({ order }: { order: AiaicOrder }) {
       {line.notOnward ? (
         <p className="text-xs text-muted-foreground">{t("aiaic.pay.not_onward")}</p>
       ) : null}
-      {typeof order.payment.refund_owed_inr === "number" && order.payment.refund_owed_inr > 0 ? (
-        <p className="text-xs font-semibold text-foreground">
-          {t("aiaic.pay.refund_owed", { amount: rupees(order.payment.refund_owed_inr) })}
+      {/* what is owed back to the buyer, and the team's record of the buyer's refund, part or all (lane D1's refund
+          line), as AIAIC says them: never her money */}
+      {refundLines(t, order.payment).map((line) => (
+        <p
+          key={line}
+          className="text-xs font-semibold text-foreground"
+          data-testid="aiaic-pay-refund"
+        >
+          {line}
         </p>
-      ) : null}
+      ))}
     </section>
   );
 }

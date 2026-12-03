@@ -747,6 +747,11 @@ export const AIAIC_EN: Dict = {
     "This link pays AIAIC's payment account, not you: it does not send your money on.",
   "aiaic.pay.refund_owed":
     "{amount} is owed back to the buyer, from AIAIC's payment account, not from you.",
+  // lane D1's refund line (lane A3, 3 Dec 2026): the team's record of the buyer's refund, part or all, with its day
+  "aiaic.pay.refund_part_recorded":
+    "AIAIC's team recorded a refund of part of it to the buyer, made in the payment company's dashboard on {day} (the team's record). The rest is owed back to the buyer.",
+  "aiaic.pay.refund_recorded":
+    "AIAIC's team recorded the buyer's refund, all of it, made in the payment company's dashboard on {day} (the team's record). Nothing more is owed back to the buyer.",
 
   "aiaic.money.title": "Your money",
   "aiaic.money.got": "I got the money",
@@ -869,6 +874,11 @@ export const AIAIC_EN: Dict = {
   "aiaic.today.money.buyer_paid": "The buyer paid",
   "aiaic.today.money.not_paid": "The buyer has not paid",
   "aiaic.today.money.stopped": "No money moves on this sale",
+  // the Crowe round's AUD-ANN-F10 (lane A3, 3 Dec 2026): a sale called off after its buyer paid
+  "aiaic.today.money.refund_owed":
+    "Called off after the buyer paid: {amount} goes back to the buyer, from AIAIC's payment account, not from you",
+  "aiaic.today.money.refund_recorded":
+    "Called off after the buyer paid: AIAIC's team recorded the buyer's refund on {day}",
   "aiaic.today.money.gross": "Agreed price: {amount}",
   "aiaic.today.money.transport": "Transport: no part of AIAIC's figures for this sale",
   "aiaic.today.money.none_due": "Nothing is due to you on this sale: it was called off.",
@@ -2242,6 +2252,10 @@ export const AIAIC_MR: Dict = {
     "ही लिंक AIAIC च्या पेमेंट खात्यात पैसे भरते, तुमच्या नाही: ती तुमचे पैसे पुढे पाठवत नाही.",
   "aiaic.pay.refund_owed":
     "खरेदीदाराला {amount} परत देणे बाकी आहे, AIAIC च्या पेमेंट खात्यातून, तुमच्याकडून नाही.",
+  "aiaic.pay.refund_part_recorded":
+    "AIAIC च्या टीमने खरेदीदाराच्या परताव्याचा काही भाग नोंदवला आहे, जो पेमेंट कंपनीच्या डॅशबोर्डमध्ये {day} रोजी केला (टीमची नोंद). उरलेली रक्कम खरेदीदाराला परत देणे बाकी आहे.",
+  "aiaic.pay.refund_recorded":
+    "AIAIC च्या टीमने खरेदीदाराचा संपूर्ण परतावा नोंदवला आहे, जो पेमेंट कंपनीच्या डॅशबोर्डमध्ये {day} रोजी केला (टीमची नोंद). खरेदीदाराला आणखी काहीही परत देणे बाकी नाही.",
 
   "aiaic.money.title": "तुमचे पैसे",
   "aiaic.money.got": "मला पैसे मिळाले",
@@ -2365,6 +2379,10 @@ export const AIAIC_MR: Dict = {
   "aiaic.today.money.buyer_paid": "खरेदीदाराने भरले",
   "aiaic.today.money.not_paid": "खरेदीदाराने भरलेले नाही",
   "aiaic.today.money.stopped": "या विक्रीवर पैसे हलत नाहीत",
+  "aiaic.today.money.refund_owed":
+    "खरेदीदाराने पैसे दिल्यानंतर विक्री रद्द झाली: {amount} खरेदीदाराला परत जातात, AIAIC च्या पेमेंट खात्यातून, तुमच्याकडून नाही",
+  "aiaic.today.money.refund_recorded":
+    "खरेदीदाराने पैसे दिल्यानंतर विक्री रद्द झाली: AIAIC च्या टीमने {day} रोजी खरेदीदाराचा परतावा नोंदवला",
   "aiaic.today.money.gross": "ठरलेली किंमत: {amount}",
   "aiaic.today.money.transport": "वाहतूक: या विक्रीसाठी AIAIC च्या आकड्यांमध्ये नाही",
   "aiaic.today.money.none_due": "या विक्रीतून तुम्हाला काहीही येणे नाही: ती रद्द झाली.",
@@ -3729,6 +3747,10 @@ export const AIAIC_HI: Dict = {
     "यह लिंक AIAIC के भुगतान खाते में पैसा भरता है, आपके नहीं: यह आपका पैसा आगे नहीं भेजता।",
   "aiaic.pay.refund_owed":
     "खरीदार को {amount} लौटाने बाकी हैं, AIAIC के भुगतान खाते से, आपसे नहीं।",
+  "aiaic.pay.refund_part_recorded":
+    "AIAIC की टीम ने खरीदार के रिफ़ंड का कुछ हिस्सा दर्ज किया है, जो पेमेंट कंपनी के डैशबोर्ड में {day} को किया गया (टीम का रिकॉर्ड)। बाकी रकम खरीदार को लौटानी बाकी है।",
+  "aiaic.pay.refund_recorded":
+    "AIAIC की टीम ने खरीदार का पूरा रिफ़ंड दर्ज किया है, जो पेमेंट कंपनी के डैशबोर्ड में {day} को किया गया (टीम का रिकॉर्ड)। खरीदार को और कुछ लौटाना बाकी नहीं है।",
 
   "aiaic.money.title": "आपका पैसा",
   "aiaic.money.got": "मुझे पैसा मिल गया",
@@ -3851,6 +3873,10 @@ export const AIAIC_HI: Dict = {
   "aiaic.today.money.buyer_paid": "खरीदार ने भुगतान किया",
   "aiaic.today.money.not_paid": "खरीदार ने भुगतान नहीं किया",
   "aiaic.today.money.stopped": "इस बिक्री पर पैसा नहीं चलता",
+  "aiaic.today.money.refund_owed":
+    "खरीदार के भुगतान के बाद बिक्री रद्द हुई: {amount} खरीदार को वापस जाते हैं, AIAIC के भुगतान खाते से, आपसे नहीं",
+  "aiaic.today.money.refund_recorded":
+    "खरीदार के भुगतान के बाद बिक्री रद्द हुई: AIAIC की टीम ने {day} को खरीदार का रिफ़ंड दर्ज किया",
   "aiaic.today.money.gross": "तय कीमत: {amount}",
   "aiaic.today.money.transport": "परिवहन: इस बिक्री के लिए AIAIC के आँकड़ों में नहीं",
   "aiaic.today.money.none_due": "इस बिक्री से आपको कुछ नहीं मिलना है: यह रद्द हो गई।",

@@ -145,7 +145,14 @@ const MONEY: Record<MoneyState, { icon: LucideIcon; tone: Tone }> = {
  *  money moves on this sale" (RC2-ANN-1); else her money state's word. */
 function moneyWords(t: (k: string, v?: Record<string, string | number>) => string, m: MoneyNow) {
   const said = m.told ? moneySaid(t, m.told) : null;
-  return said ?? t(`aiaic.today.money.${m.state}`);
+  if (said) return said;
+  // A SALE CALLED OFF AFTER ITS BUYER PAID (the Crowe round's AUD-ANN-F10; lane A3, 3 Dec 2026): what goes back to the
+  // buyer, as her sale's own page says it, never "No money moves on this sale"; the team's record once all of it is
+  if (m.state === "stopped" && m.refund?.recorded === "all")
+    return t("aiaic.today.money.refund_recorded", { day: m.refund.day ?? "—" });
+  if (m.state === "stopped" && m.refund && m.refund.owedInr > 0)
+    return t("aiaic.today.money.refund_owed", { amount: rupees(m.refund.owedInr) });
+  return t(`aiaic.today.money.${m.state}`);
 }
 function payTone(state: string): { icon: LucideIcon; tone: Tone } {
   if (state === "paid") return { icon: Banknote, tone: "good" };

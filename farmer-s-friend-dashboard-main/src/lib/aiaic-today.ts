@@ -56,6 +56,7 @@ import {
   holdsShown,
   offerViews,
   paymentLine,
+  refundSaid,
   saleSteps,
   type AiaicListing,
   type AiaicMine,
@@ -65,6 +66,7 @@ import {
   type FromAiaic,
   type Holds,
   type LaneCode,
+  type RefundSaid,
   type SaleStep,
   type WaitingOn,
 } from "./aiaic-trade";
@@ -144,6 +146,9 @@ export type MoneyNow = {
   /** state `told`: AIAIC's own sentence of people's word of a payment made outside it, said word for word as her sale's
    *  own money card says it (`toldOf`, RC-ANN-3); null in every other state */
   told: ToldSay | null;
+  /** a sale called off after its buyer paid: what is owed back to the buyer and the team's record of its refund, as her
+   *  sale's own page says them (`refundSaid`; the Crowe round's AUD-ANN-F10); null on every other sale */
+  refund: RefundSaid | null;
 };
 /** Where her sale is on the five steps her sale's own page draws (`saleSteps`): "step n of m", the step in progress
  *  (never said as reached: "Step 2 of 5: the buyer's payment"), or every step done. Only on a sale she sells alone whose
@@ -324,6 +329,7 @@ export function moneyNow(order: AiaicOrder): MoneyNow {
     noneDue,
     holds,
     told: state === "told" ? told : null,
+    refund: calledOff ? refundSaid(order.payment) : null,
   };
 }
 

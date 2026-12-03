@@ -67,6 +67,8 @@ import {
   pressed,
   problem,
   rateSources,
+  refundLines,
+  refundSaid,
   routeSketch,
   rupees,
   saleSteps,
@@ -3735,6 +3737,104 @@ test("A79 what AIAIC's team did on her contact path (AIAIC's recorded notices, `
     "utf-8",
   );
   assert.ok(/trade_contact_action:\s*PhoneCall/.test(chip), "drawn with its own icon");
+});
+
+test("A81 her sale called off after its buyer paid says what goes back to the buyer only as AIAIC says it (lane D1's refund line; the Crowe round's AUD-ANN-F10; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings at 44ca2501 (sale_her_mine_refund_owed, _part, _recorded) her server keeps the amount owed back and the refund line's code with its day, never AIAIC's English nor the payment company's references; her sale's payment card says the amount owed back, the team's record of part of the refund with the rest owed, or of all of it; a sale not called off after its buyer paid says none; in en, mr and hi", () => {
+  type Scene = { _recorded: { route: string; scene: { order_id: string } } };
+  const sceneOf = (name: string) => {
+    const rec = recorded(name) as unknown as Scene;
+    assert.equal(rec._recorded.route, "GET /farmer/trade", `${name}: AIAIC's recorded records`);
+    const id = rec._recorded.scene.order_id;
+    const raw = answer<{ orders: { order_id: string; payment: Record<string, unknown> }[] }>(
+      name,
+    ).orders.find((o) => o.order_id === id);
+    const order = mineOf(name).orders.find((o) => o.order_id === id) as AiaicOrder;
+    assert.ok(raw && order, `${name}: her called-off sale`);
+    assert.equal(order.order_state, "cancelled", `${name}: called off`);
+    return { raw: raw.payment, order };
+  };
+  const owed = sceneOf("sale_her_mine_refund_owed");
+  const part = sceneOf("sale_her_mine_refund_part");
+  const all = sceneOf("sale_her_mine_refund_recorded");
+  const dayOfRecord = (p: Record<string, unknown>) =>
+    (p["refund_recorded"] as { made_on: string }).made_on;
+  for (const [s, code] of [
+    [owed, "refund_owed"],
+    [part, "refund_part_recorded"],
+    [all, "refund_recorded"],
+  ] as const) {
+    assert.equal(s.order.payment.refund_note_code?.code, code, `${code}: AIAIC's code, kept`);
+    assert.equal(
+      s.order.payment.refund_owed_inr,
+      s.raw["refund_owed_inr"],
+      `${code}: the amount owed back`,
+    );
+    const sent = JSON.stringify(s.order.payment);
+    assert.ok(
+      !sent.includes("cf_refund") &&
+        !("refund_note" in s.order.payment) &&
+        !("refund_recorded" in s.order.payment),
+      `${code}: AIAIC's English and the payment company's references stay on her server: ${sent}`,
+    );
+  }
+  assert.equal(owed.order.payment.refund_note_code?.values.day, null, "nothing recorded: no day");
+  assert.equal(
+    part.order.payment.refund_note_code?.values.day,
+    dayOfRecord(part.raw),
+    "the record's day",
+  );
+  assert.deepEqual(refundSaid(owed.order.payment), {
+    owedInr: Number(owed.raw["refund_owed_inr"]),
+    recorded: null,
+    day: null,
+  });
+  assert.deepEqual(refundSaid(all.order.payment), {
+    owedInr: 0,
+    recorded: "all",
+    day: dayOfRecord(all.raw),
+  });
+  // her other sales in the same records: none called off after its buyer paid, so no refund line
+  for (const o of mineOf("sale_her_mine_refund_owed").orders.filter(
+    (x) => x.order_state !== "cancelled",
+  ))
+    assert.equal(refundSaid(o.payment), null, `${o.order_id}: no refund line`);
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const lines = (o: AiaicOrder) =>
+      [
+        ...inApp(createElement(PaymentCard, { order: o }), lang).matchAll(
+          /data-testid="aiaic-pay-refund">([^<]*)</g,
+        ),
+      ].map((m) => m[1]);
+    const owedLine = (n: unknown) =>
+      escHtml(t("aiaic.pay.refund_owed", { amount: rupees(Number(n)) }));
+    assert.deepEqual(
+      lines(owed.order),
+      [owedLine(owed.raw["refund_owed_inr"])],
+      `${lang}: the amount owed back`,
+    );
+    assert.deepEqual(
+      lines(part.order),
+      [
+        owedLine(part.raw["refund_owed_inr"]),
+        escHtml(t("aiaic.pay.refund_part_recorded", { day: dayOfRecord(part.raw) })),
+      ],
+      `${lang}: the rest owed back, and the team's record of part of the refund`,
+    );
+    assert.deepEqual(
+      lines(all.order),
+      [escHtml(t("aiaic.pay.refund_recorded", { day: dayOfRecord(all.raw) }))],
+      `${lang}: the team's record of all of it, nothing more owed`,
+    );
+    assert.deepEqual(
+      refundLines(t, all.order.payment),
+      [t("aiaic.pay.refund_recorded", { day: dayOfRecord(all.raw) })],
+      `${lang}: one rule`,
+    );
+    if (lang !== "en")
+      for (const l of [...lines(owed.order), ...lines(part.order), ...lines(all.order)])
+        assert.deepEqual(latinIn(unescHtml(l ?? "")), [], `${lang}: no English word: ${l}`);
+  }
 });
 
 test("A80 two sales of one crop to one buyer are told apart on her money page and in her notices (the Crowe round's AUD-ANN-F6; lane A3, builder 2, 3 Dec 2026): on AIAIC's recorded sales (buyer_farmer_mine_more_time: two of onion, 3 quintals, to one buyer, at one price) each card on her Payments page says its own day and the short reference her home says, marked as a code, and no two cards read alike; her notices of two sales (AIAIC's recorded step notice and a copy DERIVED in memory for her other sale, said so) each name the sale by the same reference; in en, mr and hi, no English but the code", () => {
