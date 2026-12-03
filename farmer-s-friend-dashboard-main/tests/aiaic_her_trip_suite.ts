@@ -807,43 +807,29 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
-  test("T3 her practice press: no phone and no sentence, so her server sends route 21 twice, the first refused by AIAIC before anything is written and the second with AIAIC's own version under a key made from the press's; a press sent again sends the same two", async () => {
+  test("T3 her practice press: no phone and no sentence, so her server sends route 21 ONCE, the press alone (no version, no language: AIAIC's lane D2, ROUTE21; lane A3, 3 Dec 2026), under the press's key, and AIAIC's recording answers it with her link; a press sent again sends the same one", async () => {
+    const PRACTICE = recording("trip_her_pay_practice_no_version");
+    assert.deepEqual(
+      PRACTICE._recorded.request.body,
+      {},
+      "AIAIC's recording took a practice press with no body",
+    );
     for (const round of [1, 2]) {
       fresh();
-      queue(PAY.unknown);
-      queue(PAY.made);
-      const tid = PAY.made._recorded.scene["trip_id"] ?? "";
+      queue(PRACTICE);
+      const tid = PRACTICE._recorded.scene["trip_id"] ?? "";
       const got = await server.payMyTrip("ann-practice-press-01", tid, {
         shown_in: "en",
         practice: true,
       });
-      assert.equal(aiaic.sent.length, 2, `round ${round}: two requests`);
-      const [a, b] = aiaic.sent as [Sent, Sent];
+      assert.equal(aiaic.sent.length, 1, `round ${round}: one request`);
+      const [a] = aiaic.sent as [Sent];
       assert.equal(a.path, `/farmer/trade/trips/${tid}/pay`, "route 21");
-      assert.deepEqual(
-        a.body,
-        { notice_version: "practice", shown_in: "en" },
-        "the first: no sentence shown",
-      );
-      assert.equal(a.key, "ann-practice-press-01", "the first under the press's key");
-      assert.deepEqual(
-        b.body,
-        PAY.made._recorded.request.body,
-        "the second: the body AIAIC's recording answered",
-      );
-      assert.equal(
-        (b.body as Record<string, unknown>)["notice_version"],
-        manifest.phone_notice_version,
-        "the second carries AIAIC's own version, from its refusal",
-      );
-      assert.equal(b.key, "ann-practice-press-01:v", "the second under a key made from the first");
-      ok(
-        !("phone" in (a.body as object)) && !("phone" in (b.body as object)),
-        "no phone on a practice trip",
-      );
+      assert.equal(a.raw, "{}", "the press alone: no version, no language, no phone");
+      assert.equal(a.key, "ann-practice-press-01", "under the press's key");
       ok(got.ok, "her link");
       if (got.ok) {
-        const link = PAY.made.answer["link"] as Record<string, unknown>;
+        const link = PRACTICE.answer["link"] as Record<string, unknown>;
         assert.equal(got.data.link?.short_url, link["short_url"], "its page, as AIAIC answered");
         assert.equal(got.data.link?.amount_inr, link["amount_inr"], "its amount");
         assert.equal(got.data.link?.test_mode, true, "a TEST link");
@@ -1201,10 +1187,9 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
-  test("D3 her practice press, pressed once: her server's door gets her key and trip and that it is practice (no phone, no version: the check's A2b-08), her server asks AIAIC twice as it must, and the link AIAIC made opens from the button that names its amount", async () => {
+  test("D3 her practice press, pressed once: her server's door gets her key and trip and that it is practice (no phone, no version: the check's A2b-08), her server asks AIAIC once (AIAIC's ROUTE21; lane A3), and the link AIAIC made opens from the button that names its amount", async () => {
     fresh();
-    queue(PAY.unknown);
-    queue(PAY.made);
+    queue({ ...PAY.made, answer: recording("trip_her_pay_practice_no_version").answer });
     const trip = tripOf(MINE.assigned);
     const p = await card("en", trip);
     try {
@@ -1218,10 +1203,13 @@ function suite(app: App, window: Window & typeof globalThis) {
         "her key, her trip, her language, and that it is practice",
       );
       assert.equal(sent["practice"], true, "a practice press, said so");
-      assert.equal(aiaic.sent.length, 2, "her server: two requests (the practice press's rule)");
+      assert.equal(aiaic.sent.length, 1, "her server: one request (AIAIC's ROUTE21)");
+      assert.equal(aiaic.sent[0]?.raw, "{}", "the press alone");
       assert.equal(
         made.getAttribute("href"),
-        (PAY.made.answer["link"] as Record<string, unknown>)["short_url"],
+        (recording("trip_her_pay_practice_no_version").answer["link"] as Record<string, unknown>)[
+          "short_url"
+        ],
         "AIAIC's page",
       );
     } finally {

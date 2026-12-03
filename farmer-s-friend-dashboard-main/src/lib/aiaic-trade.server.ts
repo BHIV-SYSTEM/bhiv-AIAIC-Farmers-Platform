@@ -1318,22 +1318,19 @@ function payAnswerOf(raw: Record<string, unknown>): TripPayAnswer {
   };
 }
 
-/** The version a press names when no sentence was shown to her (a practice trip): AIAIC holds no such version. */
-export const NO_SENTENCE_SHOWN = "practice";
-
 /**
  * HER "PAY" ON HER TRIP (route 21; one key a press). A REAL TRIP: her phone (typed once, in memory only: never kept,
  * logged or sent back by this server) with the version of AIAIC's one sentence she read and its language; a changed
  * sentence is AIAIC's 409 `unknown_notice_version`, said to her with its new words to read again, never sent again by
- * itself. A PRACTICE TRIP asks no phone and shows no sentence: AIAIC sends its sentence only for a real trip
- * (`phone_needed`), and still asks every press for the sentence's version (29 Nov 2026, lane A2b: a design gap said to
- * the main session). So a practice press names the version `practice` (no sentence shown); AIAIC refuses it before it
- * writes anything (409 `unknown_notice_version`, its first check: the press's transaction, its key included, rolls back)
- * with its current sentence's version, and the press goes once more with that version under a second key made from the
- * first (`<key>:v`), so the same press sent again sends the same two requests and never makes a second link.
- * THAT PATH IS TAKEN ONLY BY A PRESS HER PAGE SAYS IS PRACTICE (`practice`: AIAIC's answer said the trip asks no phone;
- * 29 Nov 2026, the check's A2b-08): any other press with no sentence's version is refused here, before AIAIC is asked
- * (`phone_notice_missing`), so no version is ever named for a real trip's sentence she was not shown.
+ * itself (AIAIC's 422 `shown_in_required` for a real press without its language is said too). A PRACTICE TRIP asks no
+ * phone and shows no sentence, so its press is the press alone: ONE request with no version and no language (AIAIC's
+ * route 21 takes it at once since its lane D2, ROUTE21, 2 Dec 2026; lane A3, 3 Dec 2026, took away the earlier two
+ * requests, a named version `practice` refused and sent again with AIAIC's own). DEPLOY ORDER: AIAIC's route first; an
+ * AIAIC before it refuses the practice press (it asks every press for a version), said to her as AIAIC's refusal, no link
+ * made and no money moved (practice only).
+ * THE PRACTICE PATH IS TAKEN ONLY BY A PRESS HER PAGE SAYS IS PRACTICE (`practice`: AIAIC's answer said the trip asks no
+ * phone; 29 Nov 2026, the check's A2b-08): any other press with no sentence's version is refused here, before AIAIC is
+ * asked (`phone_notice_missing`), so no version is ever named for a real trip's sentence she was not shown.
  */
 export async function payMyTrip(
   key: string,
@@ -1356,21 +1353,7 @@ export async function payMyTrip(
     return r.ok ? { ok: true, data: payAnswerOf(r.data) } : r;
   }
   if (d.practice !== true) return { ok: false, problem: problem("phone_notice_missing") };
-  const first = await write<Record<string, unknown>>(path, key, {
-    notice_version: NO_SENTENCE_SHOWN,
-    shown_in: d.shown_in,
-  });
-  if (first.ok) return { ok: true, data: payAnswerOf(first.data) };
-  const notice = first.problem.facts?.["notice"];
-  const version =
-    first.problem.code === "unknown_notice_version" && notice && typeof notice === "object"
-      ? (notice as Record<string, unknown>)["version"]
-      : null;
-  if (typeof version !== "string" || !version || version === NO_SENTENCE_SHOWN) return first;
-  const r = await write<Record<string, unknown>>(path, `${key.slice(0, 120)}:v`, {
-    notice_version: version,
-    shown_in: d.shown_in,
-  });
+  const r = await write<Record<string, unknown>>(path, key, {});
   return r.ok ? { ok: true, data: payAnswerOf(r.data) } : r;
 }
 

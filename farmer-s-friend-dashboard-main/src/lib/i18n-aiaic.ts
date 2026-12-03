@@ -1401,6 +1401,9 @@ export const AIAIC_EN: Dict = {
   "aiaic.trip.refused.transport_paused":
     "AIAIC's team has paused new transport requests here: ask AIAIC's team.",
   "aiaic.trip.refused.wanted_on_invalid": "Choose a day from today within the days AIAIC allows.",
+  // route 21 since AIAIC's lane D2 (3 Dec 2026, lane A3): a real trip's press without its language
+  "aiaic.trip.refused.shown_in_required":
+    "AIAIC needs to know the language you read its sentence in: open this page again and pay from it.",
   // her lot's own trip (3 Dec 2026, lane A3; AIAIC's lane R7)
   "aiaic.trip.lot.title": "A vehicle for this lot",
   "aiaic.trip.lot.ask_open": "Ask AIAIC for a vehicle to take this lot to a mandi",
@@ -2894,6 +2897,8 @@ export const AIAIC_MR: Dict = {
     "AIAIC च्या टीमने इथे नवीन वाहतूक विनंत्या थांबवल्या आहेत: AIAIC च्या टीमला विचारा.",
   "aiaic.trip.refused.wanted_on_invalid":
     "आजपासून AIAIC परवानगी देते त्या दिवसांतील एक दिवस निवडा.",
+  "aiaic.trip.refused.shown_in_required":
+    "तुम्ही AIAIC चे वाक्य कोणत्या भाषेत वाचले ते AIAIC ला माहीत हवे: हे पान पुन्हा उघडा आणि तिथून पैसे भरा.",
   "aiaic.trip.lot.title": "या लॉटसाठी वाहन",
   "aiaic.trip.lot.ask_open": "हा लॉट बाजारात नेण्यासाठी AIAIC कडे वाहन मागा",
   "aiaic.trip.lot.place": "कोणता बाजार?",
@@ -4371,6 +4376,8 @@ export const AIAIC_HI: Dict = {
     "AIAIC की टीम ने यहाँ नए परिवहन अनुरोध रोके हैं: AIAIC की टीम से पूछें।",
   "aiaic.trip.refused.wanted_on_invalid":
     "आज से उन दिनों में से कोई दिन चुनें जिनकी AIAIC अनुमति देता है।",
+  "aiaic.trip.refused.shown_in_required":
+    "आपने AIAIC का वाक्य किस भाषा में पढ़ा, यह AIAIC को जानना है: यह पेज फिर से खोलें और वहीं से भुगतान करें।",
   "aiaic.trip.lot.title": "इस लॉट के लिए वाहन",
   "aiaic.trip.lot.ask_open": "यह लॉट मंडी ले जाने के लिए AIAIC से वाहन माँगें",
   "aiaic.trip.lot.place": "कौन सी मंडी?",

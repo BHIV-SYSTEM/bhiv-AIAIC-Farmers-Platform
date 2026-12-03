@@ -175,10 +175,18 @@ no stage, price, payment or refusal out. Nothing to set.
 - **Her Pay** (route 21, `POST /farmer/trade/trips/{trip_id}/pay`), only while AIAIC says she can (`pay_possible`): its
   open link, else her press. A REAL trip asks her phone once, after AIAIC's one sentence in her language, and sends it
   with that sentence's version (`{phone, notice_version, shown_in}`); with no sentence there is no phone box and no
-  press. A PRACTICE trip asks no phone: AIAIC sends its sentence only for a real trip and still asks every press for a
-  version, so her server sends a practice press twice (the version `practice`, which AIAIC refuses before it writes
-  anything, then AIAIC's own version under the key `<key>:v`), and only for a press her page says is practice. The
-  phone is kept nowhere: not in the address, the phone's storage, the page's cache or a log.
+  press. A PRACTICE trip asks no phone and shows no sentence, so her server sends its press once with nothing but the
+  press (`{}`: AIAIC's route 21 takes a practice press with no version and no language since its lane D2 of 2 Dec 2026;
+  this app's two requests of 29 Nov 2026 went on 3 Dec 2026, lane A3), and only for a press her page says is practice.
+  Deploy AIAIC's route first: an AIAIC before it refuses the practice press (said to her as AIAIC's refusal; no link,
+  no money moved). The phone is kept nowhere: not in the address, the phone's storage, the page's cache or a log.
+- **Her lot's own trip** (lane A3, 3 Dec 2026; AIAIC's lane R7): asked from her open lot's page (route 20 `{listing_id,
+  to: {kind: mandi, name, state, district}, wanted_on}`: a mandi from AIAIC's own nearby list, sent as AIAIC lists it),
+  the day, a check that says a practice account's trip is practice (or that AIAIC arranges real trips only while its
+  owner has opened them), then one press; after the transporter's yes her card offers "It arrived" (route 22 `{word:
+  arrived}`: the delivery once a pickup is recorded, her word only before it) and "a problem on the road" (`{word:
+  problem, kind}`). A WDRA warehouse as the place is not offered by her ask; her lot trip's contact (the trip edition, not
+  published while real trips are off) is not drawn.
 - **"I handed it over"** (route 22, `.../word` `{word: handed_over}`) at the pickup, once the trip is paid; **"Call it
   off"** (route 31, `.../call-off` `{reason_code}`) before the pickup (after the transporter's yes AIAIC's team decides
   it, `asked_of_the_team`).
