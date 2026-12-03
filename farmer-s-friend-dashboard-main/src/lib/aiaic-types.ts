@@ -32,13 +32,16 @@ export const intelligenceItemSchema = z.object({
   known_unknowns: z.array(z.string()).optional(),
   supporting_evidence: z
     .object({
-      decision_id: z.string().optional(),
+      // null on an answer that decided nothing (INFORMATION_ONLY): AIAIC's contract, section 10 (3 Dec 2026)
+      decision_id: z.string().nullish(),
       confidence_score: z.number().optional(),
     })
     .optional(),
   sources_used: z.array(sourceSchema).optional(),
   calibrated: z.boolean().optional(),
-  decision_id: z.string().optional(),
+  // AN ANSWER THAT DECIDED NOTHING (INFORMATION_ONLY) CARRIES NO DECISION: AIAIC sends `decision_id: null` (its contract,
+  // section 10, 3 Dec 2026); the card is still shown, never "Answer not understood" (lane A3, 3 Dec 2026)
+  decision_id: z.string().nullish(),
 });
 
 export type Source = z.infer<typeof sourceSchema>;

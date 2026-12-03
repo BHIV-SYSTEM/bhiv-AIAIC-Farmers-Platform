@@ -1432,6 +1432,49 @@ async function withFetch(stand: (url: unknown) => Promise<Response>, run: () => 
 
 const ASK = { crop: "soybean", district: "nashik", state: "mh", lang: "en" };
 
+test("S76 an answer of AIAIC that decided nothing (INFORMATION_ONLY: AIAIC's contract says its decision_id is null, lane D2 of push 2b-3) is read and shown as AIAIC's answer, never as an answer not understood; a decision's id is kept as before (lane A3, builder 2, 3 Dec 2026: lane AD's open item, /advice/market said 'Answer not understood' on the deployed engine)", async () => {
+  // TEST DATA, labelled: an item in the shape AIAIC's contract gives an answer that decided nothing (its summary's
+  // decision_id null, here also under supporting_evidence), with the abstention's own words; no recording in the app's
+  // fixtures holds one (they hold no /intelligence answer)
+  const item = {
+    recommendation: "No decision: the mandi prices AIAIC holds are too old to decide on.",
+    confidence: "LOW",
+    abstained: true,
+    subject: { crop: "onion", region: "Nashik" },
+    supporting_evidence: { decision_id: null, confidence_score: 0 },
+    decision_id: null,
+  };
+  const read = async (body: unknown) => {
+    let out: Awaited<ReturnType<typeof fetchService>> | null = null;
+    await withFetch(
+      async () => new Response(JSON.stringify(body), { status: 200 }),
+      async () => {
+        out = await fetchService({
+          baseUrl: "http://aiaic.test",
+          service: "market",
+          region: "nashik",
+          crop: "onion",
+          mandi: undefined,
+          state: "mh",
+          limit: 3,
+        });
+      },
+    );
+    return out as unknown as Awaited<ReturnType<typeof fetchService>>;
+  };
+  const none = await read({ items: [item] });
+  ok(none.ok, `an answer that decided nothing is read: ${JSON.stringify(none).slice(0, 200)}`);
+  if (none.ok) {
+    assert.equal(none.items.length, 1, "its one item");
+    assert.equal(none.items[0]?.decision_id ?? null, null, "no decision id, as AIAIC says");
+    assert.equal(none.items[0]?.abstained, true, "said as AIAIC's abstention");
+  }
+  const decided = await read({ items: [{ ...item, abstained: false, decision_id: "dec_0001" }] });
+  ok(decided.ok && decided.items[0]?.decision_id === "dec_0001", "a decision's id is kept");
+  const odd = await read({ items: [{ ...item, decision_id: 42 }] });
+  ok(!odd.ok, "an id that is not text is still refused");
+});
+
 test("S37 the plan is asked of /storage/plan with only its declared boxes, needs no sign-in, and is kept like the card", async () => {
   await withAiaic(
     () => ({ status: 200, body: SOY }),
