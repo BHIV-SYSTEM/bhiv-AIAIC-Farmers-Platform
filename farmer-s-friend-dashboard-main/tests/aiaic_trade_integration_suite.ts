@@ -7141,6 +7141,67 @@ test("B21 AN-1 a form this phone would not refuse goes to AIAIC, whose crisis mi
   }
 });
 
+test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its own (AIAIC's website rule, its 4b743b02): her Selling section, as her own parser draws it, is its seven items by their leads, in order, and nothing else; officers are named only in their own item, in her sharing list's pointer to it, and as the grievance officer, each in its own words (lane A3, 3 Dec 2026)", () => {
+  const page = fs
+    .readFileSync(path.join(APP, "src", "content", "policies", "privacy.md"), "utf-8")
+    .replace(/\r\n/g, "\n");
+  const wordsOf = (inline: Inline[]): string =>
+    inline.map((n) => (n.kind === "text" ? n.text : wordsOf(n.children))).join("");
+  const blocks = parsePolicy(page);
+  const start = blocks.findIndex((b) => b.kind === "h2" && wordsOf(b.inline) === "Selling");
+  assert.ok(start > -1, "her page's Selling section");
+  const next = blocks.findIndex((b, i) => i > start && (b.kind === "h2" || b.kind === "h1"));
+  const section = blocks.slice(start + 1, next < 0 ? blocks.length : next);
+  // THE SECTION IS ITS ITEMS AND NOTHING ELSE: a paragraph, or a second list, after the officers' item could contradict it
+  assert.deepEqual(
+    section.map((b) => b.kind),
+    ["ul"],
+    "the Selling section is one list and nothing else",
+  );
+  const LEADS = [
+    "As a guest,",
+    "Signed in,",
+    "What officers see of your sales:",
+    "What partners see of your sales:",
+    "Where AIAIC sends your money",
+    "Transport AIAIC arranges",
+    "What buyers see of you",
+  ];
+  const items = (section[0] as { kind: "ul"; items: Inline[][] }).items.map(wordsOf);
+  assert.deepEqual(
+    items.map(
+      (item) =>
+        LEADS.find((lead) => item.startsWith(lead)) ??
+        `NOT AN ITEM OF THE SECTION: ${item.slice(0, 80)}`,
+    ),
+    LEADS,
+    "its items by their leads, in order, and nothing else",
+  );
+  // OFFICERS ARE NAMED ONLY WHERE THE PAGE SAYS WHAT THEY SEE: their own item, the sharing list's pointer to it, and the
+  // grievance officer (a person of the operator's, named above)
+  const POINTER =
+    "the officers of an organisation working with AIAIC (only what is described under Selling)";
+  const said = blocks.flatMap((b) =>
+    b.kind === "ul" ? b.items.map(wordsOf) : [wordsOf(b.inline)],
+  );
+  for (const text of said.filter((t) => /officer/i.test(t))) {
+    if (text.startsWith("What officers see of your sales:")) continue;
+    const rest = text
+      .replace(POINTER, "")
+      .replace(/grievance officer/g, "")
+      .replace(/\{\{grievance_officer_[a-z_]+\}\}/g, "");
+    assert.ok(
+      !/officer/i.test(rest),
+      `officers are named outside their own item: ${text.slice(0, 160)}`,
+    );
+  }
+  assert.equal(
+    said.filter((t) => t.includes(POINTER)).length,
+    1,
+    "the sharing list points to the officers' item, once",
+  );
+});
+
 test("A77 AE4-03-V3 her privacy page names the officers of an organisation working with AIAIC and what they read of her sale, AIAIC's fixed rule list for list and both ways (its words her own fixture's, held by their sha256), never her name; and the partners, every kind her app knows (the adhtiya too, 17 Nov 2026), and when an adhtiya sees the buyer; her Only list holds both; the page's own date", () => {
   // AIAIC'S RULE, AS AIAIC'S GET /trade/settings ANSWERS IT (her fixture, copied from AIAIC's recording with its commit
   // and sha256; never read from AIAIC's tree): its words are the ones copied
