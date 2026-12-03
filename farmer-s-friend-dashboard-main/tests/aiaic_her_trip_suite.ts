@@ -2085,6 +2085,55 @@ function suite(app: App, window: Window & typeof globalThis) {
     );
   });
 
+  test("Q5 her It reached me is said as HER word by its meaning, not only by its key (the check's A3C-06, 3 Dec 2026: Q3 held each drawn line to the dictionary's own value, so a line saying AIAIC checked it passed): in en, mr and hi the note says it is her own word, that AIAIC does not check it with her bank and that it moves no money; her word said says it is her own and not checked by AIAIC; no line of it says AIAIC checked, verified or confirmed anything", () => {
+    const MEANING = {
+      en: {
+        own: /your own word/,
+        notChecked: /does not check|not checked/,
+        noMoney: /moves no money/,
+        checked: /\bAIAIC (has )?(checked|verified|confirmed)\b|\bverified\b|\bconfirmed\b/i,
+      },
+      mr: {
+        own: /तुमचा स्वतःचा शब्द/,
+        notChecked: /तपासत नाही|न तपासलेला/,
+        noMoney: /पैसे हलत नाहीत/,
+        checked: /AIAIC ने (तपासले|तपासलेले|तपासला)|पुष्टी|सत्यापित/,
+      },
+      hi: {
+        own: /आपका अपना शब्द/,
+        notChecked: /नहीं जाँचता|न जाँचा गया/,
+        noMoney: /पैसा नहीं हिलता/,
+        checked: /AIAIC ने (जाँचा|जाँच लिया|जाँच की)|पुष्टि|सत्यापित/,
+      },
+    } as const;
+    for (const lang of ["en", "mr", "hi"] as const) {
+      const m = MEANING[lang];
+      const note = words(lang, "aiaic.reached.note");
+      ok(
+        m.own.test(note) && m.notChecked.test(note) && m.noMoney.test(note),
+        `${lang}: the note says her own word, never checked, moving no money: "${note}"`,
+      );
+      const said = words(lang, "aiaic.reached.said");
+      ok(
+        m.own.test(said) && m.notChecked.test(said),
+        `${lang}: her word said as hers, not checked by AIAIC: "${said}"`,
+      );
+      for (const key of [
+        "aiaic.reached.ask",
+        "aiaic.reached.note",
+        "aiaic.reached.press",
+        "aiaic.reached.said",
+        "aiaic.reached.off",
+      ]) {
+        const line = words(lang, key);
+        ok(
+          !m.checked.test(line),
+          `${lang} ${key}: never says AIAIC checked, verified or confirmed it: "${line}"`,
+        );
+      }
+    }
+  });
+
   // ======================================================== her lot's own trip (lane A3, 3 Dec 2026; AIAIC's lane R7)
   const LOTREC = {
     ask: recording("trip_her_lot_ask_answer"),
