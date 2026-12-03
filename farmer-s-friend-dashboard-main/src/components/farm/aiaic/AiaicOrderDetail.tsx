@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { pageRef } from "@/lib/aiaic-contact";
 import { usePress } from "@/lib/aiaic-crisis";
 import { useDistrictPrice, useMyNotices } from "@/lib/aiaic-hooks";
 import {
@@ -494,7 +495,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
       <section className="rounded-3xl border-2 border-border bg-card p-4 shadow-sm sm:p-5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="font-mono text-xs font-bold text-primary">
-            {t("aiaic.sale.ref", { ref: order.order_id })}
+            {t("aiaic.sale.ref", { ref: pageRef(order.order_id) })}
           </span>
           {order.synthetic ? <ModeChip kind="practice" /> : null}
         </div>

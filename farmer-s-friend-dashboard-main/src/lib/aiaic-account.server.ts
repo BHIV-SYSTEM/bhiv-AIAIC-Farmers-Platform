@@ -262,8 +262,10 @@ export async function register(q: {
 // ------------------------------------------------------------------------------------------------ her notices
 
 /** The farmer's unread notices this app says (their approval, a reply from the team, AIAIC's send of their money, their
- * sale's news; a crop named in the reader's language `lang`), then the READ notices that said an offer was given more
- * time (`read: true`, never shown as news); none for a guest. */
+ * sale's news; a crop named in the reader's language `lang`), then the notices kept as no news (`read: true`, never shown
+ * as news): a READ one that said an offer was given more time, and (lane A4's fix round, the check's A4C-06) every notice
+ * of what AIAIC's team did on her contact path that is read, or read with newer news of its sale, so her sale's contact
+ * card keeps saying it (`teamNoticesFor`); none for a guest. */
 export async function myNotices(lang = "en"): Promise<Notice[]> {
   const her = herSession();
   if (!her) return [];
@@ -292,21 +294,24 @@ export async function myNotices(lang = "en"): Promise<Notice[]> {
     const body =
       n["body"] && typeof n["body"] === "object" ? (n["body"] as Record<string, unknown>) : {};
     // HER SALE'S NEWS (30 Oct 2026): an offer on her lot or more time to answer it, a step on her order, her order called
-    // off; facts field by field (`tradeFactsOf`). A READ notice is kept only when it says an offer was given more time
-    // (her step bar says so beside the offer's own last day); it is never shown as news again.
+    // off; facts field by field (`tradeFactsOf`). A READ notice is kept, as no news (`read: true`, never shown as news
+    // again), only when it says an offer was given more time (her step bar says so beside the offer's own last day), or
+    // (lane A4's fix round, the check's A4C-06) when it says what AIAIC's team did on her contact path: her sale's contact
+    // card keeps saying it, as it does one read with newer news of its sale (below).
     if (trade) {
       const facts = tradeFactsOf(kind, body);
       if (!facts) continue;
+      const teamDid = kind === "trade_contact_action";
+      const asNoNews = (): Notice => ({
+        id: Number(n["notification_id"]),
+        kind: kind as TradeNoticeKind,
+        queryId: null,
+        at: String(n["created_at"] ?? ""),
+        trade: facts,
+        read: true,
+      });
       if (n["read_at"]) {
-        if (kind === "trade_offer" && facts.moreTime)
-          kept.push({
-            id: Number(n["notification_id"]),
-            kind: kind as TradeNoticeKind,
-            queryId: null,
-            at: String(n["created_at"] ?? ""),
-            trade: facts,
-            read: true,
-          });
+        if ((kind === "trade_offer" && facts.moreTime) || teamDid) kept.push(asNoNews());
         continue;
       }
       // one notice per offer or per order: the newest (AIAIC lists the newest first); an older one is read with it. The
@@ -323,6 +328,7 @@ export async function myNotices(lang = "en"): Promise<Notice[]> {
       );
       if (newerNews) {
         newerNews.alsoIds = [...(newerNews.alsoIds ?? []), Number(n["notification_id"])];
+        if (teamDid) kept.push(asNoNews());
         continue;
       }
       out.push({

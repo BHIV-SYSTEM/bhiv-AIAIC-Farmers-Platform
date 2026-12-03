@@ -74,7 +74,7 @@ net.Socket.prototype.connect = function guarded(this: net.Socket, ...args: unkno
 } as typeof net.Socket.prototype.connect;
 
 /** An answer queued for AIAIC's route: its JSON body; or `text` sent as it is (a proxy's error page); or `throws` (the
- * call lost on its way: no answer at all). */
+ * call lost on its way: no answer at all); `hold`: the answer waits for it (a press still on its way: C9). */
 type Queued = {
   method: string;
   path: string;
@@ -82,6 +82,7 @@ type Queued = {
   body: unknown;
   text?: string;
   throws?: boolean;
+  hold?: Promise<void>;
 };
 type Sent = { method: string; path: string; key: string | null; body: unknown; raw: string };
 const aiaic = { queue: [] as Queued[], sent: [] as Sent[] };
@@ -120,6 +121,7 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
     throw new TypeError("no answer queued");
   }
   const [a] = aiaic.queue.splice(i, 1) as [Queued];
+  if (a.hold) await a.hold;
   if (a.throws) throw new TypeError("the connection was lost on its way (the suite's stand-in)");
   return new Response(a.text ?? JSON.stringify(a.body), {
     status: a.status,
@@ -1076,7 +1078,7 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   // ================================================================================== A4-CHOOSE, her card
 
-  test("C3 on her sale's page, before her choice: the notice in full in her language, both parts as AIAIC wrote them with its reference filled by AIAIC's own rule, its version; Listen reads exactly AIAIC's parts for listening in her language on her phone's own speech, and with no voice says so; the two options as AIAIC offers them, neither chosen for her; Not now closes it and sends nothing (en, mr, hi)", async () => {
+  test("C3 on her sale's page, before her choice: the notice in full in her language, both parts as AIAIC wrote them with its reference filled by AIAIC's own rule, its version; Listen reads exactly AIAIC's parts for listening in her language on her phone's own speech, and with no voice says so; the two options as AIAIC offers them, neither chosen for her, their first presses drawn alike (a practice sale's too); Not now closes it and sends nothing (en, mr, hi)", async () => {
     fresh();
     const rec = MINE.mine_none;
     const oid = orderOf(rec);
@@ -1118,6 +1120,12 @@ function suite(app: App, window: Window & typeof globalThis) {
         );
         ok(tid(m, "aiaic-contact-go-with_buyer"), `${lang}: (A)'s press`);
         ok(tid(m, "aiaic-contact-start"), `${lang}: (B)'s first press`);
+        // (the check's A4C-05) neither drawn heavier: both first presses carry the same weight
+        assert.equal(
+          tid(m, "aiaic-contact-go-with_buyer")?.className,
+          tid(m, "aiaic-contact-start")?.className,
+          `${lang}: both choices' first presses drawn alike (nothing pushed)`,
+        );
         ok(
           !m.q("[aria-checked=true],[aria-pressed=true],input:checked"),
           `${lang}: nothing chosen for her`,
@@ -1146,6 +1154,18 @@ function suite(app: App, window: Window & typeof globalThis) {
       } finally {
         await m.unmount();
       }
+    }
+    // a practice sale: its two first presses drawn alike too (the check's A4C-05)
+    const p = await mount("en", MINE.practice_mine_none);
+    try {
+      ok(tid(p, "aiaic-contact-go-practice"), "a practice sale's (B) press");
+      assert.equal(
+        tid(p, "aiaic-contact-go-with_buyer")?.className,
+        tid(p, "aiaic-contact-go-practice")?.className,
+        "a practice sale's two presses drawn alike",
+      );
+    } finally {
+      await p.unmount();
     }
     // no voice on the phone: no button, and the line that says so
     noSpeech();
@@ -1321,7 +1341,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
-  test('C6 her number is checked as AIAIC checks it before it is shown back: a number that is no ten-digit mobile number is said so and nothing is sent; "No, change it" goes back to her box and sends nothing; the consent press never shows before the read-back', async () => {
+  test('C6 her number is checked as AIAIC checks it before it is shown back: a number that is no ten-digit mobile number is said so and nothing is sent; "No, change it" goes back to her box and sends nothing; the consent press never shows before the read-back; "Not now" with her number typed or shown back keeps nothing: opened again, her box is empty', async () => {
     fresh();
     const m = await mount("hi", MINE.mine_none);
     try {
@@ -1343,6 +1363,35 @@ function suite(app: App, window: Window & typeof globalThis) {
       ok(tid(m, "aiaic-contact-give"), "the consent press, after the read-back");
       await tap(tid(m, "aiaic-contact-change-it"), "No, change it");
       ok(tid(m, "aiaic-contact-number") && !tid(m, "aiaic-contact-give"), "back to her box");
+      assert.equal(aiaic.sent.length + presses.length, 0, "nothing sent");
+      // (the check's A4C-03) "Not now" with her number typed, and again from its read-back: the choice closes, and opened
+      // again (by her, or by whoever holds the phone next) her box is empty: the card kept nothing of it
+      for (const from of ["her box", "the read-back"] as const) {
+        if (from === "the read-back") {
+          await tap(tid(m, "aiaic-contact-open"), "the choice opened again");
+          await tap(tid(m, "aiaic-contact-start"), "(B)'s first press");
+          await type(tid(m, "aiaic-contact-number") as HTMLInputElement, HER_TYPED);
+          await tap(tid(m, "aiaic-contact-next"), "Next");
+          ok(tid(m, "aiaic-contact-read-back"), "her number shown back");
+        } else
+          assert.equal(
+            (tid(m, "aiaic-contact-number") as HTMLInputElement).value,
+            HER_TYPED,
+            "her number in her box",
+          );
+        await tap(tid(m, "aiaic-contact-not-now"), `Not now, from ${from}`);
+        ok(!tid(m, "aiaic-contact-choice"), `Not now from ${from}: the choice closed`);
+        ok(!holdsHerNumber(m.container.innerHTML), `Not now from ${from}: no form of her number`);
+        await tap(tid(m, "aiaic-contact-open"), "the choice opened again");
+        await tap(tid(m, "aiaic-contact-start"), "(B)'s first press again");
+        assert.equal(
+          (tid(m, "aiaic-contact-number") as HTMLInputElement).value,
+          "",
+          `Not now from ${from}: her box is empty when opened again`,
+        );
+        ok(!tid(m, "aiaic-contact-read-back"), `Not now from ${from}: nothing shown back`);
+        if (from === "her box") await tap(tid(m, "aiaic-contact-not-now"), "Not now");
+      }
       assert.equal(aiaic.sent.length + presses.length, 0, "nothing sent");
       for (const [typed, digits] of [
         ["+91 99887 76610", HER_DIGITS],
@@ -1467,7 +1516,7 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   // ================================================================================== A4-STATE
 
-  test("C8 her card says each state from AIAIC's records only (AIAIC's recordings, en, mr, hi): waiting, tried (its day), talking, arranged (the pickup's day), could not reach her, stopped, stopped by her report, a practice sale's (A) and (B) in her words (never AIAIC's English), the path off (no report), a buyer who is a person, (A) not offered with why, a called-off sale (nothing to choose); AIAIC's notices of what its team did beside it; no English on a Marathi or Hindi card", async () => {
+  test("C8 her card says each state from AIAIC's records only (AIAIC's recordings, en, mr, hi): waiting, tried (its day), talking, arranged (the pickup's day), could not reach her, stopped, stopped by her report, a practice sale's (A) and (B) in her words (never AIAIC's English), the path off (no report), a buyer who is a person, (A) not offered with why, a called-off sale (nothing to choose); AIAIC's count of the staff's looks at her number in every state once a look happened, and after her share ended; a practice sale's end in its own words; each of AIAIC's notices of what its team did beside it; no English on a Marathi or Hindi card", async () => {
     fresh();
     const expect: Record<string, string[]> = {
       mine_aiaic_tried: [
@@ -1490,8 +1539,9 @@ function suite(app: App, window: Window & typeof globalThis) {
         "aiaic.contact.call_code",
         "aiaic.contact.seen.none",
       ],
-      mine_ended_she_stopped: ["aiaic.contact.ended.stopped"],
-      mine_ended_report_stop: ["aiaic.contact.ended.stopped"],
+      // (the check's A4C-02) once her share ended, AIAIC's count of the staff's looks at her number is still said
+      mine_ended_she_stopped: ["aiaic.contact.ended.stopped", "aiaic.contact.seen.none"],
+      mine_ended_report_stop: ["aiaic.contact.ended.stopped", "aiaic.contact.seen.one"],
       practice_mine_with_buyer: ["aiaic.contact.state.with_buyer_practice"],
       practice_mine_aiaic_arranges: ["aiaic.contact.state.aiaic_practice"],
       mine_path_off: ["aiaic.contact.state.off"],
@@ -1535,7 +1585,22 @@ function suite(app: App, window: Window & typeof globalThis) {
             );
             const notes = tid(m, "aiaic-contact-notices");
             ok(notes, `${lang}: AIAIC's notices of what its team did, beside it`);
-            ok((notes?.textContent ?? "").length > 0, "its newest notice's line");
+            // (the check's A4C-06) every one of the sale's, not only the newest, the newest first
+            const rows = (
+              R("notices").answer["notifications"] as {
+                notification_id: number;
+                kind: string;
+                body: Record<string, unknown>;
+              }[]
+            ).filter(
+              (r) => r.kind === "trade_contact_action" && r.body["order_id"] === orderOf(rec),
+            );
+            ok(rows.length >= 2, "AIAIC's recording holds the team's several actions on this sale");
+            assert.equal(
+              m.container.querySelectorAll('[data-testid="aiaic-contact-notice"]').length,
+              rows.length,
+              `${lang}: each of the team's actions on this sale`,
+            );
           }
           if (name === "mine_path_off")
             ok(!tid(m, "aiaic-contact-report"), "the path off: no report (AIAIC says so)");
@@ -1577,11 +1642,65 @@ function suite(app: App, window: Window & typeof globalThis) {
           records.notices = null;
         }
       }
+    // THE STAFF'S LOOKS AT HER NUMBER, A LOOK NEVER HIDDEN (the check's A4C-02), and a practice sale's end in its own
+    // words (the check's A4C-09): DERIVED in memory from AIAIC's recorded blocks, said here
+    const blockOf = (r: Recording) =>
+      server.mineForBrowser(copy(r.answer), "en").orders.find((o) => o.order_id === orderOf(r))!
+        .contact!;
+    const keysOf = (c: ReturnType<typeof blockOf>) =>
+      K.contactStateParts(c, null).map((p) => p.key);
+    const looked = { count: 2, last_at: "2026-12-03T19:42:35.242930+00:00" };
+    // her (A) live after an earlier (B) on the sale that was looked at: the looks are said
+    assert.deepEqual(
+      keysOf({ ...blockOf(MINE.mine_with_buyer), seen_by_staff: looked }),
+      [
+        "aiaic.contact.state.with_buyer_no_number",
+        "aiaic.contact.buyer_keeps_it",
+        "aiaic.contact.seen.many",
+      ],
+      "(A) live, looks at her number on the sale: said",
+    );
+    assert.deepEqual(
+      keysOf(blockOf(MINE.mine_with_buyer)),
+      ["aiaic.contact.state.with_buyer_no_number", "aiaic.contact.buyer_keeps_it"],
+      "(A) live, no look: no line of looks (no number of hers held)",
+    );
+    assert.deepEqual(
+      keysOf({ ...blockOf(MINE.mine_ended_she_stopped), seen_by_staff: looked }),
+      ["aiaic.contact.ended.stopped", "aiaic.contact.seen.many"],
+      "ended, looked at twice: said",
+    );
+    assert.deepEqual(
+      keysOf({ ...blockOf(MINE.mine_ended_she_stopped), seen_by_staff: null }),
+      ["aiaic.contact.ended.stopped"],
+      "a count AIAIC did not send is unknown: unsaid, never 0",
+    );
+    const practiceEnded = {
+      ...blockOf(MINE.practice_mine_aiaic_arranges),
+      state: "ended" as const,
+      choice: null,
+      her_number_hint: null,
+      call_code: null,
+      ended_at: "2026-12-03T19:42:31.060184+00:00",
+      ended_why: "she_stopped",
+      can_stop: false,
+      seen_by_staff: looked,
+    };
+    assert.deepEqual(
+      keysOf(practiceEnded),
+      ["aiaic.contact.ended.practice"],
+      "a practice sale's end: its own line, never a number's, never looks",
+    );
+    for (const lang of LANGS)
+      ok(
+        !/delet|हटव|काढून|मिटा/.test(words(lang, "aiaic.contact.ended.practice")),
+        `${lang}: a practice sale's end says nothing deleted`,
+      );
   });
 
   // ================================================================================== A4-STOP
 
-  test('C9 "Stop sharing my number" is shown on every record AIAIC says she may stop (a practice (B) too), one press sends {} once under its key with nothing asked first, and AIAIC\'s answer is said: stopped, or nothing shared; it is never shown where AIAIC holds nothing of hers to stop', async () => {
+  test('C9 "Stop sharing my number" is shown on every record AIAIC says she may stop (a practice (B) too), one press sends {} once under its key with nothing asked first, and AIAIC\'s answer is said: stopped, or nothing shared, or on a practice sale that no number was kept; it is never shown where AIAIC holds nothing of hers to stop; it stays shown and pressable with the choice open and while a choice press is on its way', async () => {
     fresh();
     for (const name of MINE_NAMES) {
       const rec = MINE[name];
@@ -1622,13 +1741,80 @@ function suite(app: App, window: Window & typeof globalThis) {
           ok(m.text().includes(words(lang, key)), `${lang} ${name}: AIAIC's answer said`);
           assert.deepEqual(
             stateLines(m).map((l) => l.key),
-            ["aiaic.contact.ended.stopped"],
-            "then AIAIC's records",
+            ["aiaic.contact.ended.stopped", "aiaic.contact.seen.none"],
+            "then AIAIC's records (the staff's looks at her number still said: A4C-02)",
           );
         } finally {
           await m.unmount();
         }
       }
+    // (the check's A4C-03) STOP STAYS IN REACH: on her live (B) with "Change how I am reached" open, and while a choice
+    // press is on its way (its answer held), Stop is shown and pressable, and its one press goes at once
+    const live = MINE.mine_aiaic_waiting;
+    const oid = orderOf(live);
+    const m = await mount("en", live);
+    let release: () => void = () => undefined;
+    try {
+      await tap(tid(m, "aiaic-contact-open"), "Change how I am reached");
+      ok(tid(m, "aiaic-contact-choice"), "the choice is open on her live (B)");
+      const stopNow = () => tid(m, "aiaic-contact-stop") as HTMLButtonElement | null;
+      ok(stopNow(), "Stop is shown while the choice is open");
+      ok(!stopNow()?.disabled, "and pressable");
+      aiaic.sent.length = 0;
+      const held = new Promise<void>((done) => {
+        release = () => done();
+      });
+      aiaic.queue.push({
+        method: "POST",
+        path: `/farmer/trade/orders/${oid}/contact`,
+        status: R("choose_with_buyer")._recorded.status,
+        body: R("choose_with_buyer").answer,
+        hold: held,
+      });
+      await tap(tid(m, "aiaic-contact-go-with_buyer"), "(A)'s press, its answer held on its way");
+      ok(
+        aiaic.sent.some((s) => s.path === `/farmer/trade/orders/${oid}/contact`),
+        "the choice press is on its way",
+      );
+      ok(stopNow(), "Stop is shown while a choice press is on its way");
+      ok(!stopNow()?.disabled, "and never held by that press");
+      queue(R("stop"), oid);
+      await tap(stopNow(), "Stop sharing my number, the choice press still on its way");
+      assert.deepEqual(
+        aiaic.sent.map((s) => s.path),
+        [`/farmer/trade/orders/${oid}/contact`, `/farmer/trade/orders/${oid}/contact/stop`],
+        "her Stop went at once, beside the choice press still on its way",
+      );
+      release();
+      await settle(200);
+    } finally {
+      release();
+      await m.unmount();
+    }
+    // (the check's A4C-09) on a practice sale's (B), Stop says what is true: AIAIC kept no number, nothing was deleted
+    const practice = MINE.practice_mine_aiaic_arranges;
+    for (const lang of LANGS) {
+      aiaic.sent.length = 0;
+      const pm = await mount(lang, practice);
+      try {
+        ok(tid(pm, "aiaic-contact-stop"), `${lang}: Stop on a practice (B), as AIAIC offers it`);
+        queue(R("stop"), orderOf(practice));
+        await tap(tid(pm, "aiaic-contact-stop"), "Stop on a practice sale");
+        assert.equal(aiaic.sent.length, 1, `${lang}: one request`);
+        const said = tid(pm, "aiaic-contact-said")?.textContent ?? "";
+        assert.equal(
+          said,
+          words(lang, "aiaic.contact.stopped_practice"),
+          `${lang}: a practice sale's stop in its own words`,
+        );
+        ok(
+          !said.includes(words(lang, "aiaic.contact.stopped")),
+          `${lang}: never "AIAIC has deleted it" of a number it never held`,
+        );
+      } finally {
+        await pm.unmount();
+      }
+    }
   });
 
   // ================================================================================== A4-REPORT
@@ -1803,7 +1989,7 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   // ================================================================================== A4-WORDS
 
-  test("C12 every word of her contact card is in en, mr and hi, and no English word sits in a Marathi or Hindi line (AIAIC's name, and slots, aside); her card's numbers and AIAIC's line are drawn as codes (lang=en, translate=no)", async () => {
+  test("C12 every word of her contact card is in en, mr and hi, and no English word sits in a Marathi or Hindi line (AIAIC's name, and slots, aside); no line speaks of a server; her card's numbers and AIAIC's line are drawn as codes (lang=en, translate=no)", async () => {
     fresh();
     const keys = Object.keys(DICTS.en).filter((k) => k.startsWith("aiaic.contact."));
     ok(keys.length >= 100, `her contact words (${keys.length})`);
@@ -1816,6 +2002,11 @@ function suite(app: App, window: Window & typeof globalThis) {
         );
         assert.deepEqual(latin, [], `${lang} ${k}: no English word`);
       }
+    // (the check's A4C-08) her words, never an operator's: no line of her card speaks of a server
+    const SERVER: Record<Lang, RegExp> = { en: /\bserver\b/i, mr: /सर्व्हर/, hi: /सर्वर/ };
+    for (const k of keys)
+      for (const lang of LANGS)
+        ok(!SERVER[lang].test(DICTS[lang][k] ?? ""), `${lang} ${k}: no word of a server`);
     for (const part of K.contactStateParts(
       server
         .mineForBrowser(copy(MINE.mine_aiaic_waiting.answer), "hi")
@@ -1838,7 +2029,7 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   // ================================================================================== distress first
 
-  test("C14 her number box is heard first: words typed in it (AIAIC's own crisis phrases, en, mr, hi) are read by the page's crisis reader before anything else, her digits taken out so that no number is ever sent to be read; a crisis raises AIAIC's card to the page (its helplines, the card alone) and nothing is sent to the contact route; a plain mistyped number is never sent to be read", async () => {
+  test("C14 her number box is heard first: words typed in it (AIAIC's own crisis phrases, en, mr, hi) are read by the page's crisis reader before anything else, her digits of any script (Devanagari's too) taken out so that no number is ever sent to be read; a crisis raises AIAIC's card to the page (its helplines, the card alone) and nothing is sent to the contact route; a plain mistyped number is never sent to be read", async () => {
     fresh();
     const helplines = (
       (scan.crisis as { talk_to_someone?: { phone: string }[] }).talk_to_someone ?? []
@@ -1867,6 +2058,38 @@ function suite(app: App, window: Window & typeof globalThis) {
         assert.equal(aiaic.sent.length, 0, `${lang}: nothing sent to the contact route`);
       } finally {
         await m.unmount();
+      }
+    }
+    // (the check's A4C-04) her number typed in Devanagari digits (a Marathi or Hindi keyboard's number row) beside words:
+    // every digit of any script is taken out before the words are read; a crisis still raises AIAIC's card, and words
+    // that are none ask her to check her number (AIAIC's own number rule takes the digits 0-9 only)
+    const devanagari = (s: string) =>
+      s.replace(/[0-9]/g, (d) => String.fromCharCode(0x0966 + Number(d)));
+    for (const [lang, typed, read, crisis] of [
+      ["mr", `माझा नंबर ${devanagari(HER_DIGITS)}`, "माझा नंबर", false],
+      ["mr", `${devanagari(HER_DIGITS)} ${shared.CRISIS_MR}`, shared.CRISIS_MR, true],
+      ["hi", `${devanagari(HER_DIGITS)} ${shared.CRISIS_HI}`, shared.CRISIS_HI, true],
+    ] as const) {
+      scan.read.length = 0;
+      const d = await mount(lang, before);
+      try {
+        await tap(tid(d, "aiaic-contact-start"), "(B)'s first press");
+        await type(tid(d, "aiaic-contact-number") as HTMLInputElement, typed);
+        await tap(tid(d, "aiaic-contact-next"), "Next");
+        assert.deepEqual(
+          scan.read,
+          [read],
+          `${lang}: her words read, her Devanagari digits taken out`,
+        );
+        ok(
+          scan.read.every((text) => !/\p{N}/u.test(text)),
+          `${lang}: no digit of any script sent to be read`,
+        );
+        if (crisis) ok(!tid(d, "aiaic-contact"), `${lang}: a crisis: AIAIC's card alone`);
+        else ok(tid(d, "aiaic-contact-number-bad"), `${lang}: asked to check her number`);
+        assert.equal(aiaic.sent.length, 0, `${lang}: nothing sent to the contact route`);
+      } finally {
+        await d.unmount();
       }
     }
     // a mistyped number holds no words: nothing is read, and she is asked to check it
@@ -2003,6 +2226,241 @@ function suite(app: App, window: Window & typeof globalThis) {
         records.lostOnItsWay = false;
         await m2.unmount();
       }
+    }
+  });
+
+  // ================================================================================== a press's key (A4C-01)
+
+  /** A second mobile number for her (B), typed as she would: AIAIC's own tests' value `9000000000`, no person's. */
+  const OTHER_TYPED = "90000 00000";
+  const OTHER_DIGITS = "9000000000";
+
+  test("C17 a press that carries her number goes under a new key every time (the design's 3.6; the check's A4C-01): after her (B)'s answer did not come back, her (B) with another number, or with the same one, is a new request under a new key, so AIAIC never answers it with her earlier press (its replay keeps no number) and the card's \"Your choice reached AIAIC\" is AIAIC's answer to the number she gave; a kept key goes again only with its own press and only as the next one: a lost Stop goes again under its key, but never after another press; a lost (A)'s key never goes with another choice", async () => {
+    fresh();
+    const choose = R("choose_aiaic_arranges");
+    const oid = orderOf(choose);
+    const route = `/farmer/trade/orders/${oid}/contact`;
+    const keysTo = (p: string) => aiaic.sent.filter((s) => s.path === p).map((s) => s.key);
+    /** Her (B): her number typed, read back, and given; AIAIC's answer queued (`lost`: none comes back). */
+    const giveB = async (m: Mounted, typed: string, lost: boolean) => {
+      await tap(tid(m, "aiaic-contact-start"), "(B)'s first press");
+      await type(tid(m, "aiaic-contact-number") as HTMLInputElement, typed);
+      await tap(tid(m, "aiaic-contact-next"), "Next");
+      if (lost)
+        aiaic.queue.push({ method: "POST", path: route, status: 0, body: null, throws: true });
+      else queue(choose);
+      await tap(tid(m, "aiaic-contact-give"), "Yes, give this number to AIAIC");
+    };
+    // (B) lost, then (B) with ANOTHER number: two requests, two keys, each with the number she gave
+    for (const [again, digits] of [
+      [OTHER_TYPED, OTHER_DIGITS],
+      [HER_TYPED, HER_DIGITS],
+    ] as const) {
+      aiaic.sent.length = 0;
+      const m = await mount("en", beforeHerChoice(oid), oid);
+      try {
+        await giveB(m, HER_TYPED, true);
+        ok(
+          m.text().includes(words("en", "aiaic.problem.aiaic_answer_lost")),
+          "her (B)'s answer did not come back: said so",
+        );
+        ok(tid(m, "aiaic-contact-choice"), "the choice is still open, her box empty");
+        records.now = MINE.mine_aiaic_waiting;
+        await giveB(m, again, false);
+        const keys = keysTo(route);
+        assert.equal(keys.length, 2, `${digits}: her (B), then her (B) again`);
+        ok(
+          keys.every((k) => k && app.trade.PRESS_KEY_RE.test(k)),
+          "each under a key",
+        );
+        ok(
+          keys[0] !== keys[1],
+          `${digits}: her (B) again goes under a NEW key, never the lost one's`,
+        );
+        assert.deepEqual(
+          aiaic.sent.map((s) => (s.body as Record<string, unknown>)["phone"]),
+          [HER_DIGITS, digits],
+          "each request with the number she gave then",
+        );
+        ok(
+          m.text().includes(words("en", "aiaic.contact.saved")),
+          "AIAIC's answer to that press said",
+        );
+      } finally {
+        await m.unmount();
+      }
+    }
+    // a lost Stop goes again under its key as the next press; after another press, never
+    const live = MINE.mine_aiaic_waiting;
+    const stopRoute = `${route}/stop`;
+    aiaic.sent.length = 0;
+    const m = await mount("en", live);
+    try {
+      for (let i = 0; i < 2; i++) {
+        aiaic.queue.push({ method: "POST", path: stopRoute, status: 0, body: null, throws: true });
+        await tap(tid(m, "aiaic-contact-stop"), "Stop, its answer lost");
+      }
+      await tap(tid(m, "aiaic-contact-open"), "Change how I am reached");
+      await giveB(m, HER_TYPED, false);
+      queue(R("stop"), oid);
+      await tap(tid(m, "aiaic-contact-stop"), "Stop, after her (B) again");
+      const keys = keysTo(stopRoute);
+      assert.equal(keys.length, 3, "three Stop requests");
+      assert.equal(keys[1], keys[0], "the same Stop sent next goes under its same key");
+      ok(
+        keys[2] !== keys[0],
+        "after another press, Stop goes under a new key (never replays the lost one)",
+      );
+    } finally {
+      await m.unmount();
+    }
+    // a lost (A)'s key never goes with another choice
+    const a = R("choose_with_buyer");
+    const aid = orderOf(a);
+    aiaic.sent.length = 0;
+    const m3 = await mount("en", beforeHerChoice(aid), aid);
+    try {
+      aiaic.queue.push({
+        method: "POST",
+        path: `/farmer/trade/orders/${aid}/contact`,
+        status: 0,
+        body: null,
+        throws: true,
+      });
+      await tap(tid(m3, "aiaic-contact-go-with_buyer"), "(A), its answer lost");
+      queue(choose, aid);
+      await tap(tid(m3, "aiaic-contact-start"), "(B)'s first press");
+      await type(tid(m3, "aiaic-contact-number") as HTMLInputElement, HER_TYPED);
+      await tap(tid(m3, "aiaic-contact-next"), "Next");
+      await tap(tid(m3, "aiaic-contact-give"), "Yes, give this number to AIAIC");
+      const keys = keysTo(`/farmer/trade/orders/${aid}/contact`);
+      assert.equal(keys.length, 2, "(A), then (B)");
+      ok(keys[0] !== keys[1], "another choice never goes under the lost (A)'s key");
+    } finally {
+      await m3.unmount();
+    }
+  });
+
+  // ================================================================================== the team's notices (A4C-06)
+
+  test("C18 AIAIC's notices of what its team did stay beside her card (the check's A4C-06): her server keeps each of the sale's, read ones too and ones read with newer news of the sale, as no news (never on her news strip); her card shows each once, the newest first, with its day, as recorded, once read, and after newer news of the sale (AIAIC's recorded notices; the read marks and the newer notice DERIVED in memory, said here)", async () => {
+    fresh();
+    const acct = await import("../src/lib/aiaic-account");
+    const rec = R("notices");
+    const oid = orderOf(rec);
+    type Row = {
+      notification_id: number;
+      kind: string;
+      read_at: string | null;
+      created_at: string;
+      body: Record<string, unknown>;
+    };
+    const rows = rec.answer["notifications"] as Row[];
+    const team = rows.filter(
+      (r) => r.kind === "trade_contact_action" && r.body["order_id"] === oid,
+    );
+    ok(team.length >= 2, "AIAIC's recording holds the team's several actions on this sale");
+    const said = (lang: Lang) =>
+      [...team]
+        .sort((x, y) => Date.parse(y.created_at) - Date.parse(x.created_at))
+        .map(
+          (r) =>
+            `${K.indiaDay(r.created_at)} · ${acct.tradeNoticeLine(
+              (key, vars) => fill(lang, key, vars ?? {}),
+              "trade_contact_action",
+              acct.tradeFactsOf("trade_contact_action", r.body)!,
+              {},
+            )}`,
+        );
+    const asRead = copy(rec);
+    for (const r of asRead.answer["notifications"] as Row[])
+      if (r.kind === "trade_contact_action") r.read_at = "2026-12-03T20:00:00+00:00";
+    const newer = copy(rec);
+    (newer.answer["notifications"] as Row[]).unshift({
+      notification_id: 999_201,
+      kind: "trade_order_cancelled",
+      read_at: null,
+      created_at: "2026-12-03T21:00:00+00:00",
+      body: { order_id: oid, crop: "onion", reason_code: "buyer_called_off" },
+    });
+    const readBy = async (r: Recording) => {
+      queue(r, "");
+      for (let i = 0; i < 2; i++)
+        aiaic.queue.push({
+          method: "GET",
+          path: "/catalog",
+          status: 200,
+          body: { crop_names: {} },
+        });
+      const got = await app.accountServer.myNotices("en");
+      for (let i = aiaic.queue.length - 1; i >= 0; i--)
+        if (aiaic.queue[i]?.path === "/catalog") aiaic.queue.splice(i, 1);
+      return got;
+    };
+    for (const [how, r] of [
+      ["as recorded, all unread", rec],
+      ["each read (DERIVED)", asRead],
+      ["newer news of the sale (DERIVED: its call-off)", newer],
+    ] as const) {
+      const got = await readBy(r);
+      assert.deepEqual(
+        K.teamNoticesFor(got, oid).map((n) => n.id),
+        [...team]
+          .sort((x, y) => Date.parse(y.created_at) - Date.parse(x.created_at))
+          .map((x) => x.notification_id),
+        `${how}: her server keeps each of the team's notices of the sale, the newest first`,
+      );
+      const strip = acct.newsShown(got, null).filter((n) => n.kind === "trade_contact_action");
+      ok(
+        strip.length <= 1 && strip.every((n) => !n.read),
+        `${how}: her news strip shows at most the sale's newest, never one kept as no news`,
+      );
+      if (how !== "as recorded, all unread")
+        assert.equal(strip.length, 0, `${how}: none of them is news`);
+      for (const lang of ["en", "hi"] as const) {
+        records.notices = r;
+        const m = await mount(lang, MINE.mine_aiaic_arranged);
+        try {
+          assert.deepEqual(
+            [...m.container.querySelectorAll('[data-testid="aiaic-contact-notice"]')].map(
+              (e) => e.textContent ?? "",
+            ),
+            said(lang),
+            `${how} ${lang}: her card says each of them, the newest first, with its day`,
+          );
+        } finally {
+          await m.unmount();
+          records.notices = null;
+        }
+      }
+    }
+  });
+
+  // ================================================================================== her sale's reference (A4C-07)
+
+  test("C19 her sale's page names the sale by AIAIC's own reference, the one AIAIC's notice names and its staff see (the check's A4C-07): both branches of her sale's page (a sale, a group's sale) say it at their top, never AIAIC's database id; it is the very reference her card fills in the notice", async () => {
+    for (const r of [MINE.mine_none, MINE.mine_aiaic_waiting, MINE.practice_mine_none]) {
+      const oid = orderOf(r);
+      const ref = K.pageRef(oid);
+      ok(/^\d{4} \d{4}$/.test(ref), `${oid}: AIAIC's reference, two groups of four digits`);
+      assert.equal(ref, K.orderRef(oid), "AIAIC's own rule");
+      const cp = server.mineForBrowser(copy(r.answer), "en").contact_path!;
+      ok(
+        K.noticeForOrder(cp.notice!, oid).aiaic_arranges.includes(ref),
+        "the notice names the same reference",
+      );
+    }
+    for (const page of ["AiaicOrderDetail.tsx", "GroupPages.tsx"]) {
+      const src = fs.readFileSync(
+        path.join(APP_DIR, "src", "components", "farm", "aiaic", page),
+        "utf-8",
+      );
+      const lines = src.split(/\r?\n/).filter((l) => l.includes('"aiaic.sale.ref"'));
+      assert.equal(lines.length, 1, `${page}: its one reference line`);
+      ok(
+        lines.every((l) => l.includes("{ ref: pageRef(order.order_id) }")),
+        `${page}: the sale named by AIAIC's own reference, never its database id`,
+      );
     }
   });
 

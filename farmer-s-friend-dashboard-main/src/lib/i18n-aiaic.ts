@@ -1598,7 +1598,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.contact.line": "AIAIC's line: {line} ({days}, {hours}).",
   "aiaic.contact.help_line":
     "To stop sharing your number or to report the buyer, you can also call {line} ({days}, {hours}).",
-  "aiaic.contact.why_not.path_off_here": "AIAIC does not offer this for this sale on this server.",
+  "aiaic.contact.why_not.path_off_here": "AIAIC does not offer this for this sale.",
   "aiaic.contact.why_not.buyer_is_a_person":
     "This buyer is a person buying for themselves: AIAIC keeps no way to reach them, so nobody can arrange the pickup or the payment with you through AIAIC.",
   "aiaic.contact.why_not.buyer_has_no_business_phone":
@@ -1609,9 +1609,9 @@ export const AIAIC_EN: Dict = {
   "aiaic.contact.why_not_choose.order_closed":
     "This sale is over or was called off: there is nothing to choose for it.",
   "aiaic.contact.why_not_choose.contact_path_off":
-    "AIAIC does not offer a way to reach you for a sale on this server.",
+    "AIAIC does not offer a way to reach you about this sale.",
   "aiaic.contact.why_not_choose.contact_not_configured":
-    "AIAIC does not offer a way to reach you for a sale on this server.",
+    "AIAIC does not offer a way to reach you about this sale.",
   "aiaic.contact.why_not_choose.aiaic_not_offered": "Neither way is offered for this sale.",
   "aiaic.contact.why_not_choose.other": "No choice can be made for this sale now.",
   "aiaic.contact.state.off":
@@ -1659,9 +1659,13 @@ export const AIAIC_EN: Dict = {
   "aiaic.contact.ended.number_unreadable":
     "Your number for this sale could not be read, so this ended. Choose again to be reached.",
   "aiaic.contact.ended.other": "How you were reached about this sale has ended.",
+  "aiaic.contact.ended.practice":
+    "How you were reached about this practice sale has ended. AIAIC kept no number for it.",
   "aiaic.contact.stop": "Stop sharing my number",
   "aiaic.contact.stopped":
     "You stopped sharing your number. AIAIC has deleted it from its records.",
+  "aiaic.contact.stopped_practice":
+    "You stopped it. This is a practice sale: AIAIC kept no number for it.",
   "aiaic.contact.not_sharing": "You are not sharing your number for this sale.",
   "aiaic.contact.report": "Report the buyer",
   "aiaic.contact.report.title": "Report a problem with this buyer",
@@ -1690,9 +1694,9 @@ export const AIAIC_EN: Dict = {
     "AIAIC already has your reports about this sale from the last day, so this one was not kept.",
   "aiaic.contact.report.stopped_too": "You stopped sharing your number.",
   "aiaic.contact.refused.contact_path_off":
-    "AIAIC does not take a choice of how you are reached for a sale on this server. Nothing was kept.",
+    "AIAIC does not take a choice of how you are reached for this sale. Nothing was kept.",
   "aiaic.contact.refused.contact_not_configured":
-    "AIAIC does not take a choice of how you are reached for a sale on this server. Nothing was kept.",
+    "AIAIC does not take a choice of how you are reached for this sale. Nothing was kept.",
   "aiaic.contact.refused.with_buyer_not_offered":
     "Calling the buyer yourself is not offered for this sale: {why}",
   "aiaic.contact.refused.aiaic_not_offered":
@@ -3292,7 +3296,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.contact.line": "AIAIC चा नंबर: {line} ({days}, {hours}).",
   "aiaic.contact.help_line":
     "तुमचा नंबर देणे थांबवण्यासाठी किंवा खरेदीदाराची तक्रार करण्यासाठी तुम्ही {line} वरही फोन करू शकता ({days}, {hours}).",
-  "aiaic.contact.why_not.path_off_here": "या सर्व्हरवर या विक्रीसाठी AIAIC हे देत नाही.",
+  "aiaic.contact.why_not.path_off_here": "या विक्रीसाठी AIAIC हे देत नाही.",
   "aiaic.contact.why_not.buyer_is_a_person":
     "हा खरेदीदार स्वतःसाठी खरेदी करणारी व्यक्ती आहे: त्यांच्याशी संपर्काचा कोणताही मार्ग AIAIC ठेवत नाही, म्हणून AIAIC मार्फत तुमच्यासोबत माल उचलणे किंवा पैसे देणे कोणीही ठरवू शकत नाही.",
   "aiaic.contact.why_not.buyer_has_no_business_phone":
@@ -3303,9 +3307,9 @@ export const AIAIC_MR: Dict = {
   "aiaic.contact.why_not_choose.order_closed":
     "ही विक्री संपली आहे किंवा रद्द झाली आहे: तिच्यासाठी काहीही निवडायचे नाही.",
   "aiaic.contact.why_not_choose.contact_path_off":
-    "या सर्व्हरवर विक्रीसाठी AIAIC तुमच्याशी संपर्काचा मार्ग देत नाही.",
+    "या विक्रीसाठी AIAIC तुमच्याशी संपर्काचा मार्ग देत नाही.",
   "aiaic.contact.why_not_choose.contact_not_configured":
-    "या सर्व्हरवर विक्रीसाठी AIAIC तुमच्याशी संपर्काचा मार्ग देत नाही.",
+    "या विक्रीसाठी AIAIC तुमच्याशी संपर्काचा मार्ग देत नाही.",
   "aiaic.contact.why_not_choose.aiaic_not_offered": "या विक्रीसाठी कोणताही मार्ग दिला जात नाही.",
   "aiaic.contact.why_not_choose.other": "या विक्रीसाठी आत्ता काहीही निवडता येत नाही.",
   "aiaic.contact.state.off":
@@ -3354,9 +3358,13 @@ export const AIAIC_MR: Dict = {
   "aiaic.contact.ended.number_unreadable":
     "या विक्रीसाठीचा तुमचा नंबर वाचता आला नाही, म्हणून हे संपले. संपर्कासाठी पुन्हा निवडा.",
   "aiaic.contact.ended.other": "या विक्रीबद्दल तुमच्याशी संपर्काची पद्धत संपली आहे.",
+  "aiaic.contact.ended.practice":
+    "या सरावाच्या विक्रीबद्दल तुमच्याशी संपर्काची पद्धत संपली आहे. AIAIC ने तिच्यासाठी कोणताही नंबर ठेवला नव्हता.",
   "aiaic.contact.stop": "माझा नंबर देणे थांबवा",
   "aiaic.contact.stopped":
     "तुम्ही तुमचा नंबर देणे थांबवले. AIAIC ने तो आपल्या नोंदींमधून काढून टाकला आहे.",
+  "aiaic.contact.stopped_practice":
+    "तुम्ही हे थांबवले. ही सरावाची विक्री आहे: AIAIC ने तिच्यासाठी कोणताही नंबर ठेवला नव्हता.",
   "aiaic.contact.not_sharing": "या विक्रीसाठी तुम्ही तुमचा नंबर देत नाही आहात.",
   "aiaic.contact.report": "खरेदीदाराची तक्रार करा",
   "aiaic.contact.report.title": "या खरेदीदाराबद्दल तक्रार करा",
@@ -3384,9 +3392,9 @@ export const AIAIC_MR: Dict = {
     "गेल्या एका दिवसातील या विक्रीबद्दलच्या तुमच्या तक्रारी AIAIC कडे आधीच आहेत, म्हणून ही ठेवली गेली नाही.",
   "aiaic.contact.report.stopped_too": "तुम्ही तुमचा नंबर देणे थांबवले.",
   "aiaic.contact.refused.contact_path_off":
-    "या सर्व्हरवर विक्रीसाठी संपर्काची तुमची निवड AIAIC घेत नाही. काहीही ठेवले नाही.",
+    "या विक्रीसाठी संपर्काची तुमची निवड AIAIC घेत नाही. काहीही ठेवले नाही.",
   "aiaic.contact.refused.contact_not_configured":
-    "या सर्व्हरवर विक्रीसाठी संपर्काची तुमची निवड AIAIC घेत नाही. काहीही ठेवले नाही.",
+    "या विक्रीसाठी संपर्काची तुमची निवड AIAIC घेत नाही. काहीही ठेवले नाही.",
   "aiaic.contact.refused.with_buyer_not_offered":
     "खरेदीदाराला स्वतः फोन करणे या विक्रीसाठी दिले जात नाही: {why}",
   "aiaic.contact.refused.aiaic_not_offered":
@@ -4978,7 +4986,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.contact.line": "AIAIC का नंबर: {line} ({days}, {hours})।",
   "aiaic.contact.help_line":
     "अपना नंबर देना बंद करने या खरीदार की शिकायत करने के लिए आप {line} पर भी फ़ोन कर सकते हैं ({days}, {hours})।",
-  "aiaic.contact.why_not.path_off_here": "इस सर्वर पर इस बिक्री के लिए AIAIC यह नहीं देता।",
+  "aiaic.contact.why_not.path_off_here": "इस बिक्री के लिए AIAIC यह नहीं देता।",
   "aiaic.contact.why_not.buyer_is_a_person":
     "यह खरीदार अपने लिए खरीदने वाला व्यक्ति है: AIAIC उनसे संपर्क का कोई ज़रिया नहीं रखता, इसलिए AIAIC के ज़रिए आपके साथ माल उठाना या भुगतान कोई तय नहीं कर सकता।",
   "aiaic.contact.why_not.buyer_has_no_business_phone":
@@ -4989,9 +4997,9 @@ export const AIAIC_HI: Dict = {
   "aiaic.contact.why_not_choose.order_closed":
     "यह बिक्री पूरी हो गई है या रद्द हो गई है: इसके लिए कुछ चुनना नहीं है।",
   "aiaic.contact.why_not_choose.contact_path_off":
-    "इस सर्वर पर बिक्री के लिए AIAIC आपसे संपर्क का कोई तरीका नहीं देता।",
+    "इस बिक्री के लिए AIAIC आपसे संपर्क का कोई तरीका नहीं देता।",
   "aiaic.contact.why_not_choose.contact_not_configured":
-    "इस सर्वर पर बिक्री के लिए AIAIC आपसे संपर्क का कोई तरीका नहीं देता।",
+    "इस बिक्री के लिए AIAIC आपसे संपर्क का कोई तरीका नहीं देता।",
   "aiaic.contact.why_not_choose.aiaic_not_offered": "इस बिक्री के लिए कोई भी तरीका नहीं दिया जाता।",
   "aiaic.contact.why_not_choose.other": "इस बिक्री के लिए इस समय कुछ चुना नहीं जा सकता।",
   "aiaic.contact.state.off":
@@ -5039,9 +5047,13 @@ export const AIAIC_HI: Dict = {
   "aiaic.contact.ended.number_unreadable":
     "इस बिक्री के लिए आपका नंबर पढ़ा नहीं जा सका, इसलिए यह ख़त्म हुआ। संपर्क के लिए फिर से चुनें।",
   "aiaic.contact.ended.other": "इस बिक्री के बारे में आपसे संपर्क का तरीका ख़त्म हो गया है।",
+  "aiaic.contact.ended.practice":
+    "इस अभ्यास की बिक्री के बारे में आपसे संपर्क का तरीका ख़त्म हो गया है। AIAIC ने इसके लिए कोई नंबर नहीं रखा था।",
   "aiaic.contact.stop": "मेरा नंबर देना बंद करें",
   "aiaic.contact.stopped":
     "आपने अपना नंबर देना बंद किया। AIAIC ने उसे अपने रिकॉर्ड से मिटा दिया है।",
+  "aiaic.contact.stopped_practice":
+    "आपने इसे बंद किया। यह अभ्यास की बिक्री है: AIAIC ने इसके लिए कोई नंबर नहीं रखा था।",
   "aiaic.contact.not_sharing": "इस बिक्री के लिए आपका नंबर नहीं दिया जा रहा है।",
   "aiaic.contact.report": "खरीदार की शिकायत करें",
   "aiaic.contact.report.title": "इस खरीदार के बारे में शिकायत करें",
@@ -5069,9 +5081,9 @@ export const AIAIC_HI: Dict = {
     "पिछले एक दिन की इस बिक्री के बारे में आपकी शिकायतें AIAIC के पास पहले से हैं, इसलिए यह दर्ज नहीं की गई।",
   "aiaic.contact.report.stopped_too": "आपने अपना नंबर देना बंद किया।",
   "aiaic.contact.refused.contact_path_off":
-    "इस सर्वर पर बिक्री के लिए AIAIC संपर्क की आपकी पसंद नहीं लेता। कुछ भी रखा नहीं गया।",
+    "इस बिक्री के लिए AIAIC संपर्क की आपकी पसंद नहीं लेता। कुछ भी रखा नहीं गया।",
   "aiaic.contact.refused.contact_not_configured":
-    "इस सर्वर पर बिक्री के लिए AIAIC संपर्क की आपकी पसंद नहीं लेता। कुछ भी रखा नहीं गया।",
+    "इस बिक्री के लिए AIAIC संपर्क की आपकी पसंद नहीं लेता। कुछ भी रखा नहीं गया।",
   "aiaic.contact.refused.with_buyer_not_offered":
     "ख़ुद खरीदार को फ़ोन करना इस बिक्री के लिए नहीं दिया जाता: {why}",
   "aiaic.contact.refused.aiaic_not_offered":

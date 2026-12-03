@@ -8,11 +8,13 @@ import {
   aiaicLive,
   contactStateParts,
   grouped,
+  indiaDay,
   mobileDigits,
   noticeForOrder,
   orderRef,
   reasonsFor,
   reportOffered,
+  teamNoticesFor,
   type ContactChoice,
   type ContactNotice,
   type ContactPath,
@@ -29,6 +31,7 @@ import {
   problem,
   type AiaicOrder,
   type AiaicProblem,
+  type AiaicResult,
 } from "@/lib/aiaic-trade";
 import { chooseMyContact, reportMyBuyer, stopSharingMyNumber } from "@/lib/aiaic-trade.functions";
 import { useI18n, type Lang } from "@/lib/i18n";
@@ -57,17 +60,20 @@ function useCrisisRead(lang: Lang) {
  * language with its version (and read aloud on her own phone, `ListenButton`, from AIAIC's parts for listening).
  *
  * - (A) "Show me the buyer's number": one press, no number of hers. (B) she types her mobile number, it is shown back to
- *   her in two groups of five, and "Yes, give this number to AIAIC" sends it once with her read-back, under the press's
- *   key. On a practice sale AIAIC holds no number: (B) asks for none.
- * - NEITHER IS CHOSEN FOR HER: no option is marked or ordered by anything but AIAIC's answer; "Not now" closes the choice
- *   and sends nothing. An option AIAIC does not offer says why, in her words.
+ *   her in two groups of five, and "Yes, give this number to AIAIC" sends it once with her read-back, under a NEW key
+ *   every time (the design's 3.6: a changed number never meets an old key; `keyFor`). On a practice sale AIAIC holds no
+ *   number: (B) asks for none.
+ * - NEITHER IS CHOSEN FOR HER: no option is marked or ordered by anything but AIAIC's answer, and both choices' first
+ *   presses are drawn alike (`CHOICE_PRESS`); "Not now" closes the choice, empties her box and sends nothing. An option
+ *   AIAIC does not offer says why, in her words.
  * - HER NUMBER lives only in this card's own state while she types and reads it back, and is emptied when the answer
  *   comes, whatever it is (never storage, a query cache, a log, an error message or a recording). The box is in no form,
  *   has no name and asks the browser to remember nothing (`autoComplete="off"`).
  * - THE STATE IS AIAIC'S: every line after her press is read from AIAIC's answer (`contactStateParts`), with AIAIC's
- *   notices of what its team did on this sale beside it. "Stop sharing my number" is one press, shown whenever AIAIC
- *   says she may stop, never held by another press. "Report the buyer": AIAIC's closed reasons only, her own answer
- *   whether AIAIC may speak to the buyer, and whether to stop sharing too; no free text.
+ *   notices of what its team did on this sale beside it, read ones too (`teamNoticesFor`). "Stop sharing my number" is
+ *   one press, shown whenever AIAIC says she may stop (the choice open or not), never held by another press. "Report the
+ *   buyer": AIAIC's closed reasons only, her own answer whether AIAIC may speak to the buyer, and whether to stop sharing
+ *   too; no free text. A practice sale is said as one: AIAIC kept no number for it, so nothing is said deleted.
  * - A refusal is said in her words (`aiaic.contact.refused.<code>`); `notice_changed` shows AIAIC's current notice to be
  *   read again, and nothing is sent again by itself.
  */
@@ -85,6 +91,12 @@ export function ContactCard({
   if (!c) return null;
   return <ContactCardFor order={order} c={c} path={path ?? null} crops={crops} />;
 }
+
+/** Each choice's first press, drawn alike (the design's 6.4 and 6.5: the same two choices, nothing ranked, recommended
+ * or pushed; lane A4's fix round, the check's A4C-05): "Show me the buyer's number", "An AIAIC person calls me" and a
+ * practice sale's (B) carry the same weight. */
+const CHOICE_PRESS =
+  "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border-2 border-primary bg-card px-4 text-base font-bold text-primary disabled:opacity-60";
 
 /** A sentence with its slots: plain words, or a code (a number, AIAIC's line) marked as one, never translated. */
 export function Said({ text, vars = {} }: { text: string; vars?: Record<string, Slot> }) {
@@ -184,10 +196,16 @@ function ContactCardFor({
   const [stopping, setStopping] = useState(false);
   const [refused, setRefused] = useState<AiaicProblem | null>(null);
   const [said, setSaid] = useState<string[]>([]);
-  // each press keeps its key until AIAIC's answer lands (a lost answer: the same press goes again with the same key)
-  const [chooseKey, setChooseKey] = useState(newPressKey);
-  const [stopKey, setStopKey] = useState(newPressKey);
-  const [reportKey, setReportKey] = useState(newPressKey);
+  // A KEPT KEY GOES AGAIN ONLY WITH ITS OWN PRESS, AND ONLY AS THE NEXT ONE (the design's 3.6; lane A4's fix round, the
+  // check's A4C-01): a press whose answer did not come back keeps its key for the very same press sent next (the same
+  // choice, notice and language; Stop; the same report), so AIAIC answers it once, never twice; any other press drops it.
+  // A press that carries her number never keeps one: each goes under a new key, so a changed number never meets an old
+  // key (AIAIC's replay keeps no number, so an old key would answer with her earlier press and drop the new number).
+  const [held, setHeld] = useState<{ press: string; key: string } | null>(null);
+  const keyFor = (press: string | null) =>
+    press !== null && held?.press === press ? held.key : newPressKey();
+  const afterPress = (press: string | null, key: string, r: AiaicResult<unknown>) =>
+    setHeld(press !== null && !answerLanded(r) ? { press, key } : null);
   // her report: AIAIC's closed reasons, her two answers, nothing typed
   const [reporting, setReporting] = useState(false);
   const [reason, setReason] = useState<ReportReason | null>(null);
@@ -206,9 +224,7 @@ function ContactCardFor({
     path?.grievance && /[A-Za-z0-9]/.test(path.grievance) ? path.grievance : "",
   ];
   const parts = c.state === "none" && !c.can_choose ? [] : contactStateParts(c, path);
-  const contactNotices = (notices.data ?? []).filter(
-    (n) => n.kind === "trade_contact_action" && n.trade?.orderId === order.order_id,
-  );
+  const contactNotices = teamNoticesFor(notices.data, order.order_id);
   const line =
     path?.aiaic_line && path.line_days && path.line_hours && !c.rehearsal
       ? { line: { code: path.aiaic_line }, days: path.line_days, hours: path.line_hours }
@@ -216,13 +232,15 @@ function ContactCardFor({
 
   const reread = () => qc.invalidateQueries({ queryKey: ["aiaic-mine"] });
 
-  /** Her choice, sent once under the press's key: her number only for (B) on a real sale, after her read-back. */
+  /** Her choice, sent once under the press's key: her number only for (B) on a real sale, after her read-back, under a
+   * new key every time (`keyFor`). */
   const choose = async (choice: ContactChoice, phone: string | null) => {
     if (!notice || busy) return;
     setBusy(true);
     setRefused(null);
     setSaid([]);
-    const key = chooseKey;
+    const what = phone ? null : `choose ${choice} ${notice.version} ${notice.lang}`;
+    const key = keyFor(what);
     const r = await press(() =>
       chooseFn({
         data: {
@@ -241,7 +259,7 @@ function ContactCardFor({
     setTyping(false);
     setBad(false);
     setBusy(false);
-    if (answerLanded(r)) setChooseKey(newPressKey());
+    afterPress(what, key, r);
     if (r.ok) {
       setSaid(["aiaic.contact.saved"]);
       setOpen(false);
@@ -250,8 +268,9 @@ function ContactCardFor({
   };
 
   /** "Next": her number checked as AIAIC checks it, then shown back to her; nothing is sent. Anything else she typed may
-   * be words: AIAIC's crisis reader hears them first (distress outranks everything), her digits taken out so that a
-   * number is never sent to be read; a crisis raises AIAIC's card to the page, else she is asked to check her number. */
+   * be words: AIAIC's crisis reader hears them first (distress outranks everything), every digit of any script taken out
+   * first (Devanagari's too: lane A4's fix round, the check's A4C-04) so that a number is never sent to be read; a crisis
+   * raises AIAIC's card to the page, else she is asked to check her number. */
   const next = async () => {
     const digits = mobileDigits(typed);
     if (digits) {
@@ -259,7 +278,7 @@ function ContactCardFor({
       setReadBack(digits);
       return;
     }
-    const words = typed.replace(/[0-9]/g, " ").replace(/\s+/g, " ").trim();
+    const words = typed.replace(/\p{N}/gu, " ").replace(/\s+/g, " ").trim();
     if (/\p{L}/u.test(words) && (await crisisRead(words))) {
       setTyped("");
       return;
@@ -267,17 +286,25 @@ function ContactCardFor({
     setBad(true);
   };
 
-  /** "Stop sharing my number": one press; AIAIC never refuses it; its own state, never held by another press. */
+  /** "Stop sharing my number": one press; AIAIC never refuses it; its own state, never held by another press. On a
+   * practice sale AIAIC kept no number, so nothing is said deleted (lane A4's fix round, the check's A4C-09). */
   const stop = async () => {
     if (stopping) return;
     setStopping(true);
     setRefused(null);
     setSaid([]);
-    const key = stopKey;
+    const key = keyFor("stop");
     const r = await press(() => stopFn({ data: { key, order_id: order.order_id } }));
     setStopping(false);
-    if (answerLanded(r)) setStopKey(newPressKey());
-    if (r.ok) setSaid([r.data.stopped ? "aiaic.contact.stopped" : "aiaic.contact.not_sharing"]);
+    afterPress("stop", key, r);
+    if (r.ok)
+      setSaid([
+        !r.data.stopped
+          ? "aiaic.contact.not_sharing"
+          : c.rehearsal
+            ? "aiaic.contact.stopped_practice"
+            : "aiaic.contact.stopped",
+      ]);
     else setRefused(r.problem);
     await reread();
   };
@@ -288,7 +315,9 @@ function ContactCardFor({
     setSending(true);
     setRefused(null);
     setSaid([]);
-    const key = reportKey;
+    const stopSharing = c.can_stop && stopToo;
+    const what = `report ${reason} ${speak} ${stopSharing}`;
+    const key = keyFor(what);
     const r = await press(() =>
       reportFn({
         data: {
@@ -296,12 +325,12 @@ function ContactCardFor({
           order_id: order.order_id,
           reason,
           may_speak_to_buyer: speak,
-          stop_sharing: c.can_stop && stopToo,
+          stop_sharing: stopSharing,
         },
       }),
     );
     setSending(false);
-    if (answerLanded(r)) setReportKey(newPressKey());
+    afterPress(what, key, r);
     if (r.ok) {
       const lines: string[] = [];
       if (r.data.report_kept) {
@@ -435,7 +464,7 @@ function ContactCardFor({
                 type="button"
                 disabled={busy || !notice}
                 onClick={() => void choose("with_buyer", null)}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-base font-bold text-primary-foreground disabled:opacity-60"
+                className={CHOICE_PRESS}
                 data-testid="aiaic-contact-go-with_buyer"
               >
                 {busy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
@@ -493,7 +522,7 @@ function ContactCardFor({
                 type="button"
                 disabled={busy || !notice}
                 onClick={() => void choose("aiaic_arranges", null)}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-base font-bold text-primary-foreground disabled:opacity-60"
+                className={CHOICE_PRESS}
                 data-testid="aiaic-contact-go-practice"
               >
                 {busy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
@@ -508,7 +537,7 @@ function ContactCardFor({
                   setReadBack(null);
                   setBad(false);
                 }}
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-2xl border-2 border-primary bg-card px-4 text-base font-bold text-primary disabled:opacity-60"
+                className={CHOICE_PRESS}
                 data-testid="aiaic-contact-start"
               >
                 {t("aiaic.contact.opt.aiaic.start")}
@@ -757,7 +786,12 @@ function ContactCardFor({
         <ul className="space-y-1.5" data-testid="aiaic-contact-notices">
           {contactNotices.map((n) =>
             n.trade ? (
-              <li key={n.id} className="rounded-xl bg-muted p-2.5 text-sm text-foreground">
+              <li
+                key={n.id}
+                className="rounded-xl bg-muted p-2.5 text-sm text-foreground"
+                data-testid="aiaic-contact-notice"
+              >
+                {indiaDay(n.at) ? `${indiaDay(n.at)} · ` : ""}
                 {tradeNoticeLine(t, "trade_contact_action", n.trade, crops)}
               </li>
             ) : null,

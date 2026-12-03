@@ -205,7 +205,9 @@ export type Notice = {
   at: string;
   /** Her sale's news (`TRADE_NOTICE_KINDS`): its facts. */
   trade?: TradeNotice | null;
-  /** Already read: kept only to say an offer was given more time (`moreTimeGiven`); never shown as news again. */
+  /** No news (already read, or read with newer news of its sale): kept only to say an offer was given more time
+   * (`moreTimeGiven`) and what AIAIC's team did on her contact path (her sale's contact card, `teamNoticesFor`); never
+   * shown as news again. */
   read?: boolean;
   /** AIAIC's send of her money moved (the payment buttons of 28 Oct 2026): the sale, its crop, the state, the amount. */
   money?: {

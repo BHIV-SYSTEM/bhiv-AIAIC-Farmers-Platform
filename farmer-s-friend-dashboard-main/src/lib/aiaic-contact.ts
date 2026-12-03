@@ -17,9 +17,11 @@
  *
  * This module holds AIAIC's closed lists, the two blocks of `GET /farmer/trade` as her pages read them (field by field
  * and typed, in her language only: `contactPathOf`, `herContactOf`, `contactNoticeOf`; her server applies them), AIAIC's
- * own order reference (`orderRef`, which fills the notice's `{ref}` slot), her number's check and read-back
- * (`mobileDigits`, `grouped`), and what her card says of a state (`contactStateParts`), from AIAIC's answer only.
+ * own order reference (`orderRef`, which fills the notice's `{ref}` slot and names her sale on its page: `pageRef`), her
+ * number's check and read-back (`mobileDigits`, `grouped`), what her card says of a state (`contactStateParts`), from
+ * AIAIC's answer only, and AIAIC's notices of what its team did on the sale (`teamNoticesFor`).
  */
+import type { Notice } from "./aiaic-account";
 import type { Lang } from "./i18n";
 
 export const CONTACT_CHOICES = ["with_buyer", "aiaic_arranges"] as const;
@@ -324,6 +326,13 @@ export function orderRef(id: string): string | null {
   return `${digits.slice(0, 4)} ${digits.slice(4)}`;
 }
 
+/** HER SALE'S REFERENCE ON ITS OWN PAGE (lane A4's fix round, the check's A4C-07): AIAIC's own (`orderRef`, as AIAIC's
+ * website and phone app say an order since B4-05), the number AIAIC's notice names and AIAIC's staff see, so what a caller
+ * or the notice quotes is found on her sale's page; an id it cannot read is said as it is. */
+export function pageRef(orderId: string): string {
+  return orderRef(orderId) ?? orderId;
+}
+
 /** AIAIC's notice for one order: its `{ref}` slot filled with AIAIC's reference, in the parts shown and the parts read
  * aloud alike (nothing else of AIAIC's words is changed). */
 export function noticeForOrder(notice: ContactNotice, orderId: string): ContactNotice {
@@ -383,13 +392,46 @@ export function aiaicLive(c: HerContact): boolean {
   );
 }
 
+/** AIAIC's count of its staff's looks at HER number on this sale, in her words: none, once (its day), or how many (the
+ * last one's day). */
+function seenPart(seen: { count: number; last_at: string | null }): Part {
+  if (seen.count === 0) return part("aiaic.contact.seen.none");
+  if (seen.count === 1) return part("aiaic.contact.seen.one", { day: indiaDay(seen.last_at) });
+  return part("aiaic.contact.seen.many", { n: String(seen.count), day: indiaDay(seen.last_at) });
+}
+
+/**
+ * WHETHER HER CARD SAYS AIAIC'S COUNT OF ITS STAFF'S LOOKS AT HER NUMBER (lane A4's fix round, the check's A4C-02; AIAIC's
+ * notice (B): "your order shows how many times"; her privacy page: "each look recorded and counted on your sale's
+ * screen"). AIAIC sends the count in every state; A LOOK IS NEVER HIDDEN: on a real sale every count above 0 is said, in
+ * every state, and "not looked at" is said where her number is or was held: her (B) live, her (B)'s number unreadable, and
+ * once a share ended (the moment she stopped, by her own press or with a report, is when she may most want to know).
+ * Never on a practice sale (AIAIC keeps no number on it); a count AIAIC did not send is unknown, never 0, and unsaid.
+ */
+function seenSaid(c: HerContact): Part | null {
+  const seen = c.seen_by_staff;
+  if (!seen || c.rehearsal) return null;
+  const held =
+    aiaicLive(c) ||
+    c.state === "ended" ||
+    (c.state === "number_unreadable" && c.choice === "aiaic_arranges");
+  return seen.count > 0 || held ? seenPart(seen) : null;
+}
+
 /**
  * WHAT HER CARD SAYS OF HER SALE'S CONTACT, FROM AIAIC'S ANSWER ONLY (the design's 8.2 and Appendix B.3): one sentence
  * per fact, each a key of her dictionaries with its slots; never a state worked out here, never a code on the screen.
- * A practice sale says AIAIC keeps no number on it. The buyer's number, her number's last digits, her call code and
- * AIAIC's line are codes (drawn as such by the card).
+ * A practice sale says AIAIC keeps no number on it, whatever its state (lane A4's fix round, the check's A4C-09). The
+ * buyer's number, her number's last digits, her call code and AIAIC's line are codes (drawn as such by the card); the
+ * staff's looks at her number close the lines wherever they are said (`seenSaid`).
  */
 export function contactStateParts(c: HerContact, path: ContactPath | null): Part[] {
+  const lines = stateLines(c, path);
+  const seen = seenSaid(c);
+  return seen ? [...lines, seen] : lines;
+}
+
+function stateLines(c: HerContact, path: ContactPath | null): Part[] {
   const hint: Slot = { code: c.her_number_hint ?? UNSET };
   switch (c.state) {
     case "off":
@@ -441,18 +483,6 @@ export function contactStateParts(c: HerContact, path: ContactPath | null): Part
         );
       else out.push(part("aiaic.contact.state.aiaic_gave_up", { hint }));
       if (c.call_code) out.push(part("aiaic.contact.call_code", { code: { code: c.call_code } }));
-      const seen = c.seen_by_staff;
-      if (seen)
-        out.push(
-          seen.count === 0
-            ? part("aiaic.contact.seen.none")
-            : seen.count === 1
-              ? part("aiaic.contact.seen.one", { day: indiaDay(seen.last_at) })
-              : part("aiaic.contact.seen.many", {
-                  n: String(seen.count),
-                  day: indiaDay(seen.last_at),
-                }),
-        );
       return out;
     }
     case "number_unreadable":
@@ -464,10 +494,28 @@ export function contactStateParts(c: HerContact, path: ContactPath | null): Part
         ),
       ];
     case "ended":
+      // a practice sale held no number: never "you stopped sharing your number" nor "deletes it" there
+      if (c.rehearsal) return [part("aiaic.contact.ended.practice")];
       return [part(endedKey(c.ended_why), { day: indiaDay(c.ended_at) })];
     default:
       return [part("aiaic.contact.state.other")];
   }
+}
+
+/** AIAIC'S NOTICES OF WHAT ITS TEAM DID ON THIS SALE'S CONTACT PATH, for her card (lane A4's fix round, the check's
+ * A4C-06): every one AIAIC still lists (its newest 50 notices), read ones too and ones read with newer news of the sale
+ * (her server keeps them as no news: `myNotices`), each once, the newest first. */
+export function teamNoticesFor(notices: readonly Notice[] | undefined, orderId: string): Notice[] {
+  const ids = new Set<number>();
+  const at = (n: Notice) => Date.parse(n.at) || 0;
+  return (notices ?? [])
+    .filter((n) => n.kind === "trade_contact_action" && n.trade?.orderId === orderId)
+    .filter((n) => {
+      if (ids.has(n.id)) return false;
+      ids.add(n.id);
+      return true;
+    })
+    .sort((a, b) => at(b) - at(a) || b.id - a.id);
 }
 
 /** Whether her card offers "Report the buyer" on this sale: AIAIC's own word for it (`can_report`), read here, so a
