@@ -3107,8 +3107,44 @@ function suite(app: App, window: Window & typeof globalThis) {
     assert.deepEqual(tel, ["TripSteps.tsx"], "the one phone box of her AIAIC screens");
     const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
     ok(
-      business.includes('PAGE_UPDATED = { privacy: "29 November 2026" }'),
-      "the page's own date: its words changed on 29 November 2026",
+      business.includes('PAGE_UPDATED = { privacy: "3 December 2026" }'),
+      "the page's own date: its words changed last on 3 December 2026 (lane A3's fix round: P2)",
+    );
+  });
+
+  test("P2 her privacy page says what lane A3 adds to her records (the check's A3C-09, 3 Dec 2026), each inside its own item: her lot's own trip (asked on her lot's page: the lot, the mandi or WDRA-registered warehouse, the day; her It arrived and a problem on the road with its kind), her It reached me (kept as her own word with its day, only while AIAIC's team allows it, never checked with her bank, moving no money), and the version of the listing sentence kept with each lot; the page's own date moved with its words", () => {
+    const APP_DIR = path.join(here, "..");
+    const page = fs
+      .readFileSync(path.join(APP_DIR, "src", "content", "policies", "privacy.md"), "utf-8")
+      .replace(/\r\n/g, "\n");
+    const lines = page.split("\n");
+    const item = (lead: string) => lines.find((l) => l.startsWith(`- **${lead}`)) ?? "";
+    const trip = item("Transport AIAIC arranges");
+    for (const part of [
+      "or on your lot's page, for a lot of yours",
+      "for a lot: the lot, the mandi or WDRA-registered warehouse it goes to, and the day",
+      "on your lot's trip your \"It arrived\" and a problem on the road you tell AIAIC's team (with its kind)",
+    ])
+      ok(trip.includes(part), `her trip item says: ${part}`);
+    const money = item("Where AIAIC sends your money");
+    for (const part of [
+      '**Your "It reached me":**',
+      "only while AIAIC's team allows it",
+      "as your own word, with its day",
+      "never checks it with your bank",
+      "it moves no money",
+    ])
+      ok(money.includes(part), `her money item says: ${part}`);
+    ok(
+      item("Signed in,").includes(
+        'each with the version of the "By listing, you agree" sentence you were shown when you listed it',
+      ),
+      "her listings item says the listing sentence's version kept with each lot",
+    );
+    const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
+    ok(
+      business.includes('PAGE_UPDATED = { privacy: "3 December 2026" }'),
+      "the page's own date: its words changed on 3 December 2026",
     );
   });
 

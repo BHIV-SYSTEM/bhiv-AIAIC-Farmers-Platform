@@ -7974,8 +7974,9 @@ test("A77 AE4-03-V3 her privacy page names the officers of an organisation worki
   // and, the same day (AIAIC's adhtiya re-check RCK-02), her partners' line names the adhtiya; 18 Nov 2026: her
   // officers' item says AIAIC's re-copied rule ("the payment route"), and the earlier provider's payout form's lines go;
   // 29 Nov 2026 (lane A2b's fix round, the check's A2b-02): her screens' line and her trip's paragraph (her phone at a
-  // real trip's Pay; what the transporter sees), held by the her-trip suite's P1
-  assert.equal(PAGE_UPDATED.privacy, "29 November 2026");
+  // real trip's Pay; what the transporter sees), held by the her-trip suite's P1; 3 Dec 2026 (lane A3's fix round, the
+  // check's A3C-09): her lot's own trip, her "It reached me" and the listing sentence's version, held by its P2
+  assert.equal(PAGE_UPDATED.privacy, "3 December 2026");
   // HER DEVICE LIST NAMES HER UNFINISHED WORK HER PHONE KEEPS (AUD-ANN-F1): the sale she started and did not finish, for
   // her account only and until when, and the registration's boxes, in this tab only; never her password
   const device =
