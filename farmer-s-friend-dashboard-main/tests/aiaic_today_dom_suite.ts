@@ -216,7 +216,7 @@ function domGlobals(window: Record<string, unknown>) {
 async function loadApp() {
   const React = await import("react");
   const { createRoot } = await import("react-dom/client");
-  const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+  const { QueryClient, QueryClientProvider, onlineManager } = await import("@tanstack/react-query");
   const router = await import("@tanstack/react-router");
   const { runWithStartContext } = await import("@tanstack/start-storage-context");
   const { DICTS, I18nProvider } = await import("../src/lib/i18n");
@@ -270,6 +270,7 @@ async function loadApp() {
     createRoot,
     QueryClient,
     QueryClientProvider,
+    onlineManager,
     router,
     runWithStartContext,
     DICTS,
@@ -4278,6 +4279,142 @@ function suite(app: App, window: Window & typeof globalThis) {
           await page.unmount();
         }
       }
+  });
+
+  test("TD34 her registration and her sign-in pressed while the phone has no network say so in her words, never as AIAIC not answering and never a wait on Please wait: each is tried at her press, her boxes stay as she typed them, nothing is sent by itself when the network is back, and her next press sends it (lane A3, builder 2, 3 Dec 2026: the Crowe round's T2-ANN-02)", async () => {
+    const SECRET = "Practice-Pass-7731";
+    const nav = window.navigator;
+    // the phone says it has no network, and the page's query library hears it go (its `offline` event)
+    const offline = (off: boolean) => {
+      if (off) Object.defineProperty(nav, "onLine", { configurable: true, get: () => false });
+      else delete (nav as unknown as Record<string, unknown>)["onLine"];
+      app.onlineManager.setOnline(!off);
+    };
+    let tries = 0;
+    const lost = () => {
+      tries += 1;
+      throw new TypeError("Failed to fetch");
+    };
+    try {
+      for (const lang of ["en", "mr"] as const) {
+        // her registration
+        tries = 0;
+        world.register = lost;
+        window.localStorage.clear();
+        window.sessionStorage.clear();
+        window.localStorage.setItem(
+          "aiaic.farm",
+          JSON.stringify({ region: "nashik", state: "mh" }),
+        );
+        const reg = await mount(lang, screenOf(EMPTY), {
+          at: "/register",
+          keep: true,
+          signedIn: false,
+        });
+        try {
+          await waitFor(
+            () => reg.q('[data-testid="register-username"]'),
+            `${lang}: the registration`,
+          );
+          await typeInto(
+            reg.q('[data-testid="register-username"]'),
+            "practice-offline-1",
+            "her username",
+          );
+          await typeInto(reg.q('[data-testid="register-password"]'), SECRET, "her password");
+          await typeInto(reg.q('[data-testid="register-password-again"]'), SECRET, "its repeat");
+          await press(reg.q('[data-testid="register-agree"]'), "her tick");
+          offline(true);
+          await press(reg.q('[data-testid="register-submit"]'), "Register");
+          const said = await waitFor(
+            () => reg.q('[data-testid="register-refused"]'),
+            `${lang}: her press said`,
+          );
+          assert.equal(
+            said.textContent,
+            words(lang, "aiaic.account.code.phone_offline"),
+            `${lang}: said as the phone's`,
+          );
+          assert.equal(tries, 1, `${lang}: tried at her press`);
+          const button = reg.q('[data-testid="register-submit"]') as HTMLButtonElement;
+          ok(!button.disabled, `${lang}: her button given back`);
+          ok(
+            (button.textContent ?? "").includes(words(lang, "aiaic.account.submit_register")),
+            `${lang}: never Please wait`,
+          );
+          assert.equal(
+            (reg.q('[data-testid="register-username"]') as HTMLInputElement).value,
+            "practice-offline-1",
+            `${lang}: her username stays`,
+          );
+          assert.equal(
+            (reg.q('[data-testid="register-password"]') as HTMLInputElement).value,
+            SECRET,
+            `${lang}: her password stays in its box`,
+          );
+          offline(false);
+          await settle(300);
+          assert.equal(tries, 1, `${lang}: nothing sent by itself when the network is back`);
+          world.register = () => ({ ok: true });
+          await press(reg.q('[data-testid="register-submit"]'), "Register again");
+          await waitFor(
+            () => reg.q('[data-testid="register-done"]'),
+            `${lang}: her next press sends it`,
+          );
+        } finally {
+          offline(false);
+          world.register = null;
+          world.sent.length = 0;
+          await reg.unmount();
+        }
+        // her sign-in
+        tries = 0;
+        world.signIn = lost;
+        const sign = await mount(lang, screenOf(EMPTY), {
+          at: "/signin",
+          keep: true,
+          signedIn: false,
+        });
+        try {
+          await waitFor(() => sign.q('[data-testid="signin-username"]'), `${lang}: sign in`);
+          await typeInto(
+            sign.q('[data-testid="signin-username"]'),
+            "practice-farmer",
+            "her username",
+          );
+          await typeInto(sign.q('[data-testid="signin-password"]'), SECRET, "her password");
+          offline(true);
+          await press(sign.q('[data-testid="signin-submit"]'), "Sign in");
+          const said = await waitFor(
+            () => sign.q('[data-testid="signin-refused"]'),
+            `${lang}: her press said`,
+          );
+          assert.equal(
+            said.textContent,
+            words(lang, "aiaic.account.code.phone_offline"),
+            `${lang}: said as the phone's`,
+          );
+          assert.equal(tries, 1, `${lang}: tried at her press`);
+          assert.equal(
+            (sign.q('[data-testid="signin-password"]') as HTMLInputElement).value,
+            SECRET,
+            `${lang}: her password stays in its box`,
+          );
+          offline(false);
+          await settle(300);
+          assert.equal(tries, 1, `${lang}: nothing sent by itself when the network is back`);
+        } finally {
+          offline(false);
+          world.signIn = null;
+          world.sent.length = 0;
+          await sign.unmount();
+        }
+      }
+    } finally {
+      offline(false);
+      window.localStorage.clear();
+      window.sessionStorage.clear();
+    }
   });
 
   return learn;

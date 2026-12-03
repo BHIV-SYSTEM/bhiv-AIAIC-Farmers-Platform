@@ -565,7 +565,7 @@ function SellForm({
   const total = qty !== null && price !== null ? Math.round(qty * price * 100) / 100 : null;
   const refusedAt = refusal ? (stepOfRefusal(refusal) ?? "check") : null;
   const problemIn = (id: string) =>
-    refusal && refusedAt === id ? <ProblemCard problem={refusal} /> : null;
+    refusal && refusedAt === id ? <ProblemCard problem={refusal} kept /> : null;
 
   if (listed) {
     return (

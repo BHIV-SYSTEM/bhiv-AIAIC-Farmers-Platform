@@ -5,12 +5,12 @@ import { Clock, Eye, EyeOff, LogIn, XCircle } from "lucide-react";
 import { useState } from "react";
 
 import { CrisisCard } from "@/components/farm/aiaic/CrisisFirst";
-import { accountWords, wordsToScan } from "@/lib/aiaic-account";
+import { accountWords, wordsToScan, type AccountOutcome } from "@/lib/aiaic-account";
 import { signInFarmer } from "@/lib/aiaic-account.functions";
 import { forgetPersonalReads } from "@/lib/aiaic-hooks";
 import { accountMark, forgetOthersSellStart } from "@/lib/aiaic-today";
 import { useScanBeforeRefusing } from "@/lib/aiaic-scan";
-import { problem } from "@/lib/aiaic-trade";
+import { lostCallCode, problem } from "@/lib/aiaic-trade";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/signin")({
@@ -39,6 +39,9 @@ function SignInPage() {
   const scan = useScanBeforeRefusing();
   const activeLang = lang === "mr" || lang === "hi" ? lang : "en";
   const go = useMutation({
+    // sent only when she presses; a call this phone could not send said as the phone's (the Crowe
+    // round's T2-ANN-02, as her registration: `lostCallCode`)
+    networkMode: "always",
     mutationFn: () =>
       signFn({
         data: {
@@ -46,7 +49,7 @@ function SignInPage() {
           password,
           lang: activeLang,
         },
-      }),
+      }).catch((): AccountOutcome => ({ ok: false, code: lostCallCode() })),
     onSuccess: async (r) => {
       if (r.ok) {
         setPassword("");

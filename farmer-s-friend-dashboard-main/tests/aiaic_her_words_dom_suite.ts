@@ -124,7 +124,11 @@ async function loadApp() {
   const { BUSINESS } = await import("../src/lib/business");
   const { ListenButton } = await import("../src/components/farm/aiaic/ListenButton");
   const listen = await import("../src/lib/aiaic-listen");
+  const { ProblemCard } = await import("../src/components/farm/aiaic/AiaicBits");
+  const trade = await import("../src/lib/aiaic-trade");
   return {
+    ProblemCard,
+    trade,
     React,
     createRoot,
     router,
@@ -644,6 +648,126 @@ function suite(app: App, window: Window & typeof globalThis) {
       ),
       "her contact path's news drawn with Listen, reading its own line",
     );
+  });
+
+  // ====================================== P: the Crowe round's T2-ANN-02 and T1-12 D6 (lane A3, builder 2, 3 Dec 2026)
+
+  /** This phone saying it has no network (`navigator.onLine` false), or its own value again. */
+  const phoneOffline = (off: boolean) => {
+    if (off)
+      Object.defineProperty(window.navigator, "onLine", { configurable: true, get: () => false });
+    else delete (window.navigator as unknown as Record<string, unknown>)["onLine"];
+  };
+
+  test("P1 a call this phone could not send is said as the phone's when it says it has no network, else as AIAIC not answering; the press keeps its key (nothing landed); the words in en, mr and hi (the Crowe round's T2-ANN-02)", async () => {
+    const lost = () => Promise.reject(new TypeError("Failed to fetch"));
+    try {
+      phoneOffline(true);
+      assert.equal(app.trade.lostCallCode(), "phone_offline", "the phone says it has no network");
+      const r = await app.trade.pressed(lost);
+      ok(!r.ok && r.problem.code === "phone_offline", "a press said as the phone's");
+      ok(!app.trade.answerLanded(r), "nothing landed: the same press keeps its key");
+      phoneOffline(false);
+      assert.equal(
+        app.trade.lostCallCode(),
+        "aiaic_unavailable",
+        "a phone online: AIAIC not answering",
+      );
+      const s = await app.trade.pressed(lost);
+      ok(!s.ok && s.problem.code === "aiaic_unavailable", "said as AIAIC not answering, as before");
+    } finally {
+      phoneOffline(false);
+    }
+    assert.equal(window.navigator.onLine, true, "the phone's own value back");
+    for (const lang of LANGS)
+      for (const key of [
+        "aiaic.problem.phone_offline",
+        "aiaic.account.code.phone_offline",
+        "aiaic.problem.kept",
+        "aiaic.problem.person",
+      ]) {
+        const said = DICTS[lang][key] ?? "";
+        ok(said && said !== key, `${lang} ${key}: her words`);
+        // its blank ({phone}) is filled with digits on the screen
+        const shown = said.replace(/\{[a-z_]+\}/g, "");
+        if (lang !== "en") ok(!LATIN.test(shown), `${lang} ${key}: no English word: ${said}`);
+      }
+  });
+
+  test("P2 the problem card says what stays on the page when its form says so, and names a person to call (the operator's support line, as her contact page names it) in her language; never on AIAIC's crisis card, which leads with its own helplines, nor where her next step is to sign in (the Crowe round's T1-12 D6)", async () => {
+    const { problem } = app.trade;
+    const person = (lang: Lang) =>
+      words(lang, "aiaic.problem.person").replace("{phone}", app.BUSINESS.supportPhone);
+    for (const lang of LANGS) {
+      const card = await mountRouted(lang, () =>
+        h(app.ProblemCard, { problem: problem("phone_offline"), kept: true }),
+      );
+      try {
+        const alert = card.container.querySelector('[role="alert"]');
+        ok(alert, `${lang}: the card`);
+        const text = alert.textContent ?? "";
+        ok(text.includes(words(lang, "aiaic.problem.phone_offline")), `${lang}: the phone's words`);
+        assert.equal(
+          card.container.querySelector('[data-testid="problem-kept"]')?.textContent,
+          words(lang, "aiaic.problem.kept"),
+          `${lang}: what stays on the page`,
+        );
+        const call = card.container.querySelector('[data-testid="problem-person"]');
+        assert.equal(
+          call?.getAttribute("href"),
+          `tel:${app.BUSINESS.supportPhoneDial}`,
+          `${lang}: a call to the support line`,
+        );
+        assert.equal(call?.textContent, person(lang), `${lang}: the person's line in her words`);
+        if (lang !== "en") ok(!LATIN.test(text), `${lang}: no English word on the card: ${text}`);
+      } finally {
+        await card.unmount();
+      }
+    }
+    // its form saying nothing of what is kept: no such line; a person to call still
+    const plain = await mountRouted("en", () =>
+      h(app.ProblemCard, { problem: problem("aiaic_unavailable") }),
+    );
+    try {
+      ok(
+        !plain.container.querySelector('[data-testid="problem-kept"]'),
+        "no kept line unless its form says so",
+      );
+      ok(plain.container.querySelector('[data-testid="problem-person"]'), "a person to call");
+    } finally {
+      await plain.unmount();
+    }
+    // AIAIC's crisis card: its own helplines lead, never the support line beside them
+    const crisis = await mountRouted("en", () =>
+      h(app.ProblemCard, {
+        problem: problem("crisis", {
+          crisis: {
+            answer: null,
+            message: null,
+            helplines: [{ name: "Tele-MANAS", phone: "14416" }],
+          },
+        }),
+      }),
+    );
+    try {
+      ok(crisis.container.querySelector("[data-crisis]"), "the crisis card");
+      ok(!crisis.container.querySelector('[data-testid="problem-person"]'), "its helplines alone");
+    } finally {
+      await crisis.unmount();
+    }
+    // a guest asked to sign in: signing in is her next step
+    const guest = await mountRouted("en", () =>
+      h(app.ProblemCard, { problem: problem("sign_in_to_sell") }),
+    );
+    try {
+      ok(guest.container.querySelector('a[href="/signin"]'), "Sign in");
+      ok(
+        !guest.container.querySelector('[data-testid="problem-person"]'),
+        "no call beside Sign in",
+      );
+    } finally {
+      await guest.unmount();
+    }
   });
 
   return () => undefined;

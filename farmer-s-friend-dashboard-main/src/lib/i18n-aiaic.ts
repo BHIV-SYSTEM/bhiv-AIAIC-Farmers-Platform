@@ -308,6 +308,12 @@ export const AIAIC_EN: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "The AIAIC account set on this server is a real farmer's. A guest's selling screens use only AIAIC's practice account.",
   "aiaic.problem.aiaic_unavailable": "AIAIC is not answering right now. Nothing was changed.",
+  // the Crowe round's T2-ANN-02 and T1-12 D6 (lane A3, 3 Dec 2026): a press this phone could not send, what stays on the
+  // page, and a person to call
+  "aiaic.problem.phone_offline":
+    "This phone has no network right now: nothing was sent. Press again when the network is back.",
+  "aiaic.problem.kept": "Your answers on this page are kept.",
+  "aiaic.problem.person": "Need a person? Call our support: {phone}",
   // lane AN, item 4 (27 Nov 2026): a call past its time limit (AIAIC may have taken a write it did not answer)
   "aiaic.problem.aiaic_timed_out": "AIAIC took too long to answer. Try again in a moment.",
   "aiaic.problem.aiaic_answer_unreadable": "AIAIC's answer could not be read. Try again.",
@@ -381,6 +387,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.account.code.registrations_paused":
     "Registrations are paused for now. Please try again later.",
   "aiaic.account.code.aiaic_unavailable": "AIAIC is not answering right now. Please try again.",
+  "aiaic.account.code.phone_offline":
+    "This phone has no network right now: nothing was sent. What you typed is still here: press again when the network is back.",
   "aiaic.account.code.aiaic_sign_in_needs_https": "Signing in is not available on this server yet.",
   "aiaic.account.code.aiaic_answer_unreadable":
     "AIAIC's answer could not be read. Please try again.",
@@ -1798,6 +1806,10 @@ export const AIAIC_MR: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "या सर्व्हरवर दिलेले AIAIC खाते खऱ्या शेतकऱ्याचे आहे. पाहुण्यासाठी विक्रीच्या स्क्रीन फक्त AIAIC चे सरावाचे खाते वापरतात.",
   "aiaic.problem.aiaic_unavailable": "AIAIC आत्ता उत्तर देत नाही. काहीही बदलले नाही.",
+  "aiaic.problem.phone_offline":
+    "या फोनला आत्ता नेटवर्क नाही: काहीही पाठवले नाही. नेटवर्क परत आल्यावर पुन्हा दाबा.",
+  "aiaic.problem.kept": "या पानावरील तुमची उत्तरे जपून ठेवली आहेत.",
+  "aiaic.problem.person": "व्यक्तीशी बोलायचे आहे? आमच्या मदत क्रमांकावर फोन करा: {phone}",
   "aiaic.problem.aiaic_timed_out":
     "AIAIC ला उत्तर द्यायला खूप वेळ लागला. थोड्या वेळाने पुन्हा प्रयत्न करा.",
   "aiaic.problem.aiaic_answer_unreadable": "AIAIC चे उत्तर वाचता आले नाही. पुन्हा प्रयत्न करा.",
@@ -1872,6 +1884,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.account.code.registrations_paused":
     "नोंदणी सध्या थांबवली आहे. कृपया नंतर पुन्हा प्रयत्न करा.",
   "aiaic.account.code.aiaic_unavailable": "AIAIC आत्ता उत्तर देत नाही. कृपया पुन्हा प्रयत्न करा.",
+  "aiaic.account.code.phone_offline":
+    "या फोनला आत्ता नेटवर्क नाही: काहीही पाठवले नाही. तुम्ही लिहिलेले इथेच आहे: नेटवर्क परत आल्यावर पुन्हा दाबा.",
   "aiaic.account.code.aiaic_sign_in_needs_https": "या सर्व्हरवर अजून साइन इन उपलब्ध नाही.",
   "aiaic.account.code.aiaic_answer_unreadable":
     "AIAIC चे उत्तर वाचता आले नाही. कृपया पुन्हा प्रयत्न करा.",
@@ -3283,6 +3297,10 @@ export const AIAIC_HI: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "इस सर्वर पर दिया गया AIAIC खाता असली किसान का है। अतिथि के लिए बिक्री की स्क्रीन सिर्फ़ AIAIC का अभ्यास खाता इस्तेमाल करती हैं।",
   "aiaic.problem.aiaic_unavailable": "AIAIC अभी जवाब नहीं दे रहा। कुछ भी नहीं बदला।",
+  "aiaic.problem.phone_offline":
+    "इस फ़ोन में अभी नेटवर्क नहीं है: कुछ भी नहीं भेजा गया। नेटवर्क वापस आने पर फिर से दबाएँ।",
+  "aiaic.problem.kept": "इस पन्ने पर आपके जवाब रखे हुए हैं।",
+  "aiaic.problem.person": "किसी व्यक्ति से बात करनी है? हमारे सहायता नंबर पर फ़ोन करें: {phone}",
   "aiaic.problem.aiaic_timed_out":
     "AIAIC को जवाब देने में बहुत देर लगी। थोड़ी देर बाद फिर से कोशिश करें।",
   "aiaic.problem.aiaic_answer_unreadable": "AIAIC का जवाब पढ़ा नहीं जा सका। फिर से कोशिश करें।",
@@ -3356,6 +3374,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.account.code.registrations_paused":
     "पंजीकरण अभी रुका हुआ है। कृपया बाद में फिर से कोशिश करें।",
   "aiaic.account.code.aiaic_unavailable": "AIAIC अभी उत्तर नहीं दे रहा। कृपया फिर से कोशिश करें।",
+  "aiaic.account.code.phone_offline":
+    "इस फ़ोन में अभी नेटवर्क नहीं है: कुछ भी नहीं भेजा गया। आपने जो लिखा वह यहीं है: नेटवर्क वापस आने पर फिर से दबाएँ।",
   "aiaic.account.code.aiaic_sign_in_needs_https": "इस सर्वर पर अभी साइन इन उपलब्ध नहीं है।",
   "aiaic.account.code.aiaic_answer_unreadable":
     "AIAIC का उत्तर पढ़ा नहीं जा सका। कृपया फिर से कोशिश करें।",

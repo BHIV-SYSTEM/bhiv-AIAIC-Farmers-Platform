@@ -347,6 +347,8 @@ export const APP_PROBLEMS = [
   "aiaic_answer_unreadable",
   "aiaic_busy",
   "aiaic_server_busy",
+  // a call this phone could not send, the phone saying it has no network (the Crowe round's T2-ANN-02; `lostCallCode`)
+  "phone_offline",
 ] as const;
 
 export function problem(
@@ -405,15 +407,28 @@ export function pressKeyHolder() {
 }
 
 /**
+ * WHOSE IS A CALL THAT NEVER CAME BACK (the Crowe round's T2-ANN-02; lane A3, 3 Dec 2026): this phone's when the browser
+ * says it has no network now (`navigator.onLine` false: the phone knows it is offline), said as such (`phone_offline`),
+ * never as AIAIC not answering; else AIAIC's (`aiaic_unavailable`), as before. Nothing is sent by itself when the network
+ * is back: she presses again (the same press keeps its key: `answerLanded`).
+ */
+export function lostCallCode(): "phone_offline" | "aiaic_unavailable" {
+  return typeof navigator !== "undefined" && navigator.onLine === false
+    ? "phone_offline"
+    : "aiaic_unavailable";
+}
+
+/**
  * One press's call to this app's server, never left hanging: a call that throws (this server not reached, the page
- * offline, an input this server refuses) is said as "AIAIC is not answering", so the screen says it and gives the
- * buttons back. Every press of the AIAIC screens goes through it (`usePress`).
+ * offline, an input this server refuses) is said as "AIAIC is not answering", or as this phone having no network when
+ * the phone says so (`lostCallCode`), so the screen says it and gives the buttons back. Every press of the AIAIC screens
+ * goes through it (`usePress`).
  */
 export async function pressed<T>(run: () => Promise<AiaicResult<T>>): Promise<AiaicResult<T>> {
   try {
     return await run();
   } catch {
-    return { ok: false, problem: problem("aiaic_unavailable") };
+    return { ok: false, problem: problem(lostCallCode()) };
   }
 }
 

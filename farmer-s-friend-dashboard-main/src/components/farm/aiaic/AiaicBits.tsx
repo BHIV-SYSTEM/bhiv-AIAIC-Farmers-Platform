@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useRaiseCrisis } from "@/lib/aiaic-crisis";
 import { useMine, useProblemText, useTradeMode } from "@/lib/aiaic-hooks";
 import { mineShown, type AiaicProblem, type MineForScreen, type MinePace } from "@/lib/aiaic-trade";
+import { BUSINESS } from "@/lib/business";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -55,13 +56,18 @@ function signInIsNext(problem: AiaicProblem): boolean {
 }
 
 /** A problem, said in one line, with "try again" when trying again can help. AIAIC's crisis card is raised to the page
- * instead (`CrisisFirst`): the page then shows it alone. */
+ * instead (`CrisisFirst`): the page then shows it alone, with its own helplines. Under the line (the Crowe round's T1-12
+ * D6; lane A3, 3 Dec 2026: the card said neither what was kept nor a human route): what stays on the page when the
+ * caller says so (`kept`: her answers on a form whose press did not go through), and a person to call, the operator's
+ * support line as her contact page names it (`BUSINESS`), on every card but one whose next step is to sign in. */
 export function ProblemCard({
   problem,
   onRetry,
+  kept = false,
 }: {
   problem: AiaicProblem;
   onRetry?: (() => void) | undefined;
+  kept?: boolean | undefined;
 }) {
   const { t } = useI18n();
   const say = useProblemText();
@@ -77,7 +83,26 @@ export function ProblemCard({
     >
       <div className="flex min-w-0 items-start gap-2.5">
         <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden />
-        <p className="min-w-0 break-words text-sm font-bold text-foreground">{say(problem)}</p>
+        <div className="min-w-0 space-y-1">
+          <p className="min-w-0 break-words text-sm font-bold text-foreground">{say(problem)}</p>
+          {kept ? (
+            <p
+              className="min-w-0 break-words text-sm font-semibold text-foreground"
+              data-testid="problem-kept"
+            >
+              {t("aiaic.problem.kept")}
+            </p>
+          ) : null}
+          {signInIsNext(problem) ? null : (
+            <a
+              href={`tel:${BUSINESS.supportPhoneDial}`}
+              className="inline-flex min-h-11 min-w-0 items-center break-words text-sm font-bold text-primary underline"
+              data-testid="problem-person"
+            >
+              {t("aiaic.problem.person", { phone: BUSINESS.supportPhone })}
+            </a>
+          )}
+        </div>
       </div>
       {signInIsNext(problem) ? (
         <Link

@@ -2521,6 +2521,106 @@ function suite(app: App, window: Window & typeof globalThis) {
     });
   });
 
+  test("KA25 her sale's press made while the phone has no network says so in her words, never as AIAIC not answering; her answers stay on the page and the card says so, with a person to call; nothing is sent by itself when the network is back, and her next press is the same press, under the same key (lane A3, builder 2, 3 Dec 2026: the Crowe round's T2-ANN-02 and T1-12 D6)", async () => {
+    const A = "practice-farmer";
+    const nav = window.navigator;
+    const offline = (off: boolean) => {
+      if (off) Object.defineProperty(nav, "onLine", { configurable: true, get: () => false });
+      else delete (nav as unknown as Record<string, unknown>)["onLine"];
+    };
+    await inStart(async () => {
+      try {
+        for (const lang of ["en", "mr"] as const) {
+          window.localStorage.clear();
+          window.sessionStorage.clear();
+          // her sale kept at its check step (AIAIC's recorded sale: onion, 40 quintals at Rs 3,930, Nashik)
+          app.today.keepSellAnswers(
+            app.today.accountMark(A) as string,
+            {
+              state: "mh",
+              district: "nashik",
+              taluka: null,
+              crop: "onion",
+              quantity: 40,
+              grade: "none",
+              price: 3930,
+              step: "check",
+            },
+            "",
+            Date.now() - 30_000,
+          );
+          const p = await mountSale("/listing/new?step=check", lang, { keep: true });
+          try {
+            await openSettled(p, "check");
+            const answers = () => p.q('[data-testid="sell-check"] dl')?.textContent ?? "";
+            const before = answers();
+            ok(before.length > 0, `${lang}: her answers at the check`);
+            sales.length = 0;
+            offline(true);
+            saleAnswer = () => {
+              throw new TypeError("Failed to fetch");
+            };
+            await tap(press(p), "her sale's button");
+            await settle(300);
+            assert.equal(sales.length, 1, `${lang}: tried once, at her press`);
+            const kept = await waitFor(
+              () => p.q('[data-testid="problem-kept"]'),
+              `${lang}: what stays, said`,
+            );
+            const card = kept.closest('[role="alert"]');
+            ok(card, `${lang}: on the problem card`);
+            const text = card.textContent ?? "";
+            ok(
+              text.includes(words(lang, "aiaic.problem.phone_offline")),
+              `${lang}: said as the phone's: ${text}`,
+            );
+            ok(
+              !text.includes(words(lang, "aiaic.problem.aiaic_unavailable")),
+              `${lang}: never as AIAIC not answering`,
+            );
+            assert.equal(
+              kept.textContent,
+              words(lang, "aiaic.problem.kept"),
+              `${lang}: her answers kept`,
+            );
+            ok(
+              p.q('[data-testid="problem-person"]')?.getAttribute("href")?.startsWith("tel:"),
+              `${lang}: a person to call`,
+            );
+            assert.equal(answers(), before, `${lang}: her answers on the page, as they were`);
+            noEl(p.q('[data-testid="sell-listed"]'), `${lang}: nothing listed`);
+            // the network back: nothing goes by itself; her next press is the same press
+            offline(false);
+            saleAnswer = null;
+            await settle(300);
+            assert.equal(
+              sales.length,
+              1,
+              `${lang}: nothing sent by itself when the network is back`,
+            );
+            await tap(press(p), "her sale's button, again");
+            await waitFor(() => p.q('[data-testid="sell-listed"]'), `${lang}: her sale listed`);
+            assert.equal(sales.length, 2, `${lang}: her next press sends it`);
+            assert.equal(
+              sales[1]?.["key"],
+              sales[0]?.["key"],
+              `${lang}: the same press, under the same key`,
+            );
+          } finally {
+            offline(false);
+            saleAnswer = null;
+            await p.unmount();
+          }
+        }
+      } finally {
+        offline(false);
+        saleAnswer = null;
+        window.localStorage.clear();
+        window.sessionStorage.clear();
+      }
+    });
+  });
+
   // ============================================== her payout details on the step kit (29 Nov 2026, lane A2b, item 2)
   const NOTICE = (
     app.mineForBrowser(recorded("collect_mine_paid")["answer"]) as { x_notice?: unknown }
