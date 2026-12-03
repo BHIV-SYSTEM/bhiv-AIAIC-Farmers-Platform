@@ -780,6 +780,21 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
+  test("P3 a call that never came back while the phone said it had no network is said without claiming what was or was not sent (the check's A3C-11, 3 Dec 2026: her server may have taken a call whose answer the network lost, and AIAIC may hold it): the phone has no network now, and to press again when it is back; on a press, and on her registration and sign-in; in en, mr and hi", () => {
+    const SENT = { en: /\bsent\b/i, mr: /पाठव/, hi: /भेज/ };
+    const AGAIN = { en: /press again/i, mr: /पुन्हा दाबा/, hi: /फिर से दबाएँ/ };
+    const NETWORK = { en: /no network/i, mr: /नेटवर्क नाही/, hi: /नेटवर्क नहीं/ };
+    for (const lang of ["en", "mr", "hi"] as const)
+      for (const key of ["aiaic.problem.phone_offline", "aiaic.account.code.phone_offline"]) {
+        const said = words(lang, key);
+        ok(
+          NETWORK[lang].test(said) && AGAIN[lang].test(said),
+          `${lang} ${key}: no network now, and press again: "${said}"`,
+        );
+        ok(!SENT[lang].test(said), `${lang} ${key}: no claim of what was sent: "${said}"`);
+      }
+  });
+
   return () => undefined;
 }
 
