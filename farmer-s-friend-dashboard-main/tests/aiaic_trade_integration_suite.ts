@@ -3740,6 +3740,39 @@ test("A79 what AIAIC's team did on her contact path (AIAIC's recorded notices, `
   assert.ok(/trade_contact_action:\s*PhoneCall/.test(chip), "drawn with its own icon");
 });
 
+test("A84 her money card names a send's bank reference in her words (`aiaic.money.utr`; lane A3's builder 3, found by lane AD's English scan: a fixed English UTR on her Marathi and Hindi cards since lane A2b), the reference itself marked as a code (lang en, never translated); on AIAIC's recording of the team's hand transfer (sale_her_mine_reached_can_say); in en, mr and hi, no English word on a Marathi or Hindi line but the marked reference", () => {
+  type Scene = { _recorded: { route: string; scene: { order_id: string } } };
+  const name = "sale_her_mine_reached_can_say";
+  const rec = recorded(name) as unknown as Scene;
+  assert.equal(rec._recorded.route, "GET /farmer/trade", `${name}: AIAIC's recorded records`);
+  const id = rec._recorded.scene.order_id;
+  const order = mineOf(name).orders.find((o) => o.order_id === id) as AiaicOrder;
+  const fa = (order as { from_aiaic?: FromAiaic | null }).from_aiaic as FromAiaic;
+  const utr = (fa as unknown as { sending?: { utr?: string | null } | null }).sending?.utr ?? "";
+  assert.ok(/^[A-Za-z0-9]+$/.test(utr), "the recording: a send with its bank reference");
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const html = inApp(
+      createElement(FromAiaicCard, { money: fa, dest: null, collectThenPay: true, notice: null }),
+      lang,
+    );
+    const m = /data-testid="aiaic-money-status"[^>]*>([\s\S]*?)<\/p>/.exec(html);
+    assert.ok(m, `${lang}: the send's line`);
+    const inner = m?.[1] ?? "";
+    const line = unescHtml(inner.replace(/<[^>]+>/g, " "));
+    assert.ok(line.includes(t("aiaic.money.utr")), `${lang}: the reference named in her words`);
+    assert.ok(
+      inner.includes(`<span lang="en" translate="no">${utr}</span>`),
+      `${lang}: the reference marked as a code, never translated`,
+    );
+    if (lang !== "en")
+      assert.ok(
+        !/[A-Za-z]{2,}/.test(line.replace(utr, "").replace(/AIAIC/g, "")),
+        `${lang}: no English word but the marked reference: ${line}`,
+      );
+  }
+});
+
 test("A83 her money line reads the team's record of a smaller send to her (lane D1's WI-A11, AIAIC 44ca2501; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings (sale_her_mine_smaller_send, _corrected) her server keeps the send's amount, day and the payment company's references, never who recorded it; her money card says it as the team's record with its references marked as codes, her Payments page's sale card says it and counts that amount as sent to her, never her whole amount; once the team marked it in error, none of it; in en, mr and hi", () => {
   type Scene = { _recorded: { route: string; scene: { order_id: string } } };
   const sceneOf = (name: string) => {

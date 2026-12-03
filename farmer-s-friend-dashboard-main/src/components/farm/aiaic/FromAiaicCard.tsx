@@ -638,7 +638,13 @@ export function FromAiaicCard({
           {statusSaid}
           {sending.utr ? (
             <span className="ml-1 font-bold">
-              {statusSaid ? "· " : ""}UTR {sending.utr}
+              {/* the bank reference named in her words (lane A3's builder 3: a fixed English "UTR" stood on her Marathi
+                  and Hindi cards); the reference itself is a code, marked so and never translated */}
+              {statusSaid ? "· " : ""}
+              {t("aiaic.money.utr")}{" "}
+              <span lang="en" translate="no">
+                {sending.utr}
+              </span>
             </span>
           ) : null}
         </p>

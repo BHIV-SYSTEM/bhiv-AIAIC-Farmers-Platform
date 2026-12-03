@@ -1275,6 +1275,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.money.smaller_send":
     "AIAIC's team recorded a send of {rs} to you, made in the payment company's dashboard on {day}. This is the team's record: check your bank's message.",
   "aiaic.money.smaller_send_ref": "Its reference, to give your bank:",
+  "aiaic.money.utr": "UTR",
   "aiaic.money.holds.line_no_rs":
     "The buyer has paid. AIAIC has received your money and holds it. It is not in your account yet.",
   "aiaic.money.holds.since": "With AIAIC since {day}.",
@@ -2812,6 +2813,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.money.smaller_send":
     "AIAIC च्या टीमने तुम्हाला {rs} पाठवल्याची नोंद केली आहे, जे पेमेंट कंपनीच्या डॅशबोर्डमधून {day} रोजी पाठवले. ही टीमची नोंद आहे: तुमच्या बँकेचा संदेश तपासा.",
   "aiaic.money.smaller_send_ref": "त्याचा संदर्भ, तुमच्या बँकेला सांगण्यासाठी:",
+  "aiaic.money.utr": "बँक संदर्भ",
   "aiaic.money.holds.line_no_rs":
     "खरेदीदाराने पैसे भरले. AIAIC कडे तुमचे पैसे आले आहेत आणि ते AIAIC कडेच आहेत. ते अजून तुमच्या खात्यात नाहीत.",
   "aiaic.money.holds.since": "{day} पासून AIAIC कडे.",
@@ -4333,6 +4335,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.money.smaller_send":
     "AIAIC की टीम ने आपको {rs} भेजने का रिकॉर्ड दर्ज किया है, जो पेमेंट कंपनी के डैशबोर्ड से {day} को भेजे गए। यह टीम का रिकॉर्ड है: अपने बैंक का संदेश देखें।",
   "aiaic.money.smaller_send_ref": "इसका संदर्भ, अपने बैंक को बताने के लिए:",
+  "aiaic.money.utr": "बैंक संदर्भ",
   "aiaic.money.holds.line_no_rs":
     "खरीदार ने पैसे भर दिए। AIAIC को आपका पैसा मिल गया है और वह AIAIC के पास है। वह अभी आपके खाते में नहीं है।",
   "aiaic.money.holds.since": "{day} से AIAIC के पास।",
