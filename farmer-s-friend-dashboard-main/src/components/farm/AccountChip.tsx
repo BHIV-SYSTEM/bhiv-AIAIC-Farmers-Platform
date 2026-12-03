@@ -34,6 +34,7 @@ import { useMe } from "@/lib/aiaic-me";
 import { forgetSellStart } from "@/lib/aiaic-today";
 import { offerViews } from "@/lib/aiaic-trade";
 import { useI18n } from "@/lib/i18n";
+import { ListenButton } from "@/components/farm/aiaic/ListenButton";
 
 /**
  * THE ACCOUNT CHIP in the top bar (push 4b, 25 Oct 2026): a signed-in farmer's name and Sign out; a guest, Sign in.
@@ -288,6 +289,13 @@ export function AccountNotices() {
                   {tradeNoticeLine(t, kind, n.trade, crops)}
                 </span>
               </span>
+              {/* her contact path's news read aloud on her own phone (lane A3, A-LISTEN; the text stays on screen) */}
+              {kind === "trade_contact_action" ? (
+                <ListenButton
+                  text={tradeNoticeLine(t, kind, n.trade, crops)}
+                  testid={`notice-listen-${n.id}`}
+                />
+              ) : null}
               <button
                 type="button"
                 className="min-h-11 shrink-0 rounded-xl bg-primary px-4 font-bold text-primary-foreground"

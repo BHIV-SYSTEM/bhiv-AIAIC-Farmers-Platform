@@ -1457,6 +1457,10 @@ export const AIAIC_EN: Dict = {
   "aiaic.notice.contact.outcome.nothing_found": "Nothing was found.",
   "aiaic.notice.contact.other":
     "AIAIC's team did something about calls on this sale: open your sale to see it.",
+  // Listen: read aloud by the phone's own voice (3 Dec 2026, lane A3, A-LISTEN); each language names itself
+  "aiaic.listen.play": "Listen",
+  "aiaic.listen.stop": "Stop",
+  "aiaic.listen.no_voice": "This phone has no voice to read this aloud in English.",
   "aiaic.refused.utr_already_recorded":
     "This bank reference (UTR) is already recorded for another transfer: AIAIC's team checks it.",
 };
@@ -2910,6 +2914,9 @@ export const AIAIC_MR: Dict = {
   "aiaic.notice.contact.outcome.nothing_found": "काहीही आढळले नाही.",
   "aiaic.notice.contact.other":
     "AIAIC च्या टीमने या विक्रीच्या फोनबद्दल काही केले: पाहण्यासाठी तुमची विक्री उघडा.",
+  "aiaic.listen.play": "ऐका",
+  "aiaic.listen.stop": "थांबवा",
+  "aiaic.listen.no_voice": "हे मोठ्याने वाचून दाखवण्यासाठी या फोनमध्ये मराठी आवाज नाही.",
   "aiaic.refused.utr_already_recorded":
     "हा बँक संदर्भ क्रमांक दुसऱ्या हस्तांतरणासाठी आधीच नोंदवला आहे: AIAIC ची टीम तो तपासते.",
 };
@@ -4353,6 +4360,9 @@ export const AIAIC_HI: Dict = {
   "aiaic.notice.contact.outcome.nothing_found": "कुछ नहीं मिला।",
   "aiaic.notice.contact.other":
     "AIAIC की टीम ने इस बिक्री के फ़ोन के बारे में कुछ किया: देखने के लिए अपनी बिक्री खोलें।",
+  "aiaic.listen.play": "सुनें",
+  "aiaic.listen.stop": "रोकें",
+  "aiaic.listen.no_voice": "इसे पढ़कर सुनाने के लिए इस फ़ोन में हिंदी आवाज़ नहीं है।",
   "aiaic.refused.utr_already_recorded":
     "यह बैंक संदर्भ नंबर किसी दूसरे भुगतान के लिए पहले ही दर्ज है: AIAIC की टीम इसे जाँचती है।",
 };

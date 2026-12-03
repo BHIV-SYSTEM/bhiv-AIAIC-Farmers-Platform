@@ -122,6 +122,8 @@ async function loadApp() {
   const { SimpleAdviceHero } = await import("../src/components/farm/SimpleAdviceHero");
   const { farmerAdviceOf } = await import("../src/lib/farmer-advice.functions");
   const { BUSINESS } = await import("../src/lib/business");
+  const { ListenButton } = await import("../src/components/farm/aiaic/ListenButton");
+  const listen = await import("../src/lib/aiaic-listen");
   return {
     React,
     createRoot,
@@ -134,6 +136,8 @@ async function loadApp() {
     SimpleAdviceHero,
     farmerAdviceOf,
     BUSINESS,
+    ListenButton,
+    listen,
   };
 }
 type App = Awaited<ReturnType<typeof loadApp>>;
@@ -426,6 +430,220 @@ function suite(app: App, window: Window & typeof globalThis) {
         ok(said.includes(byLang[lang]), `${lang} ${key} says the next thing: ${said}`);
         if (lang !== "en") ok(!LATIN.test(said), `${lang} ${key}: no English word: ${said}`);
       }
+  });
+
+  // ============================================================ A-LISTEN (lane A3; the main session's C3)
+
+  /** The phone's speech, stood in for (jsdom has none): the voices it lists, what it was asked to say, its stops. */
+  type Said = { text: string; lang: string; voice: unknown };
+  const speech = (voices: { lang: string; name: string }[]) => {
+    const heard = new Set<() => void>();
+    const s = {
+      list: voices.slice(),
+      spoken: [] as Said[],
+      cancels: 0,
+      getVoices: () => s.list,
+      speak: (u: Said) => {
+        s.spoken.push({ text: u.text, lang: u.lang, voice: u.voice });
+      },
+      cancel: () => {
+        s.cancels += 1;
+      },
+      addEventListener: (k: string, f: () => void) => {
+        if (k === "voiceschanged") heard.add(f);
+      },
+      removeEventListener: (_k: string, f: () => void) => {
+        heard.delete(f);
+      },
+      more: (v: { lang: string; name: string }[]) => {
+        s.list.push(...v);
+        for (const f of heard) f();
+      },
+    };
+    class Utterance {
+      text: string;
+      lang = "";
+      voice: unknown = null;
+      onend: unknown = null;
+      onerror: unknown = null;
+      constructor(text: string) {
+        this.text = text;
+      }
+    }
+    const g = globalThis as unknown as Record<string, unknown>;
+    for (const target of [g, window as unknown as Record<string, unknown>]) {
+      target["speechSynthesis"] = s;
+      target["SpeechSynthesisUtterance"] = Utterance;
+    }
+    return s;
+  };
+  const noSpeech = () => {
+    const g = globalThis as unknown as Record<string, unknown>;
+    for (const target of [g, window as unknown as Record<string, unknown>]) {
+      delete target["speechSynthesis"];
+      delete target["SpeechSynthesisUtterance"];
+    }
+  };
+  const VOICES = [
+    { lang: "en-IN", name: "English (India)" },
+    { lang: "mr-IN", name: "Marathi (India)" },
+    { lang: "hi-IN", name: "Hindi (India)" },
+  ];
+  const TEXT = "Onion: AIAIC's team arranged the pickup with the buyer.";
+
+  test("L1 Listen reads the text aloud on her own phone in the page's language (en-IN, mr-IN, hi-IN) with the phone's voice for it; a second press stops it; the button's words are hers", async () => {
+    for (const lang of LANGS) {
+      const s = speech(VOICES);
+      const page = await mount(lang, () => h(app.ListenButton, { text: TEXT }));
+      try {
+        const button = page.container.querySelector(
+          '[data-testid="listen"]',
+        ) as HTMLButtonElement | null;
+        ok(button, `${lang}: Listen, the phone holding a voice for it`);
+        assert.equal(button.textContent, words(lang, "aiaic.listen.play"), `${lang}: its words`);
+        await act(async () => button.click());
+        assert.equal(s.spoken.length, 1, `${lang}: read aloud once`);
+        assert.equal(s.spoken[0]?.text, TEXT, `${lang}: the text itself`);
+        assert.equal(
+          s.spoken[0]?.lang,
+          app.listen.SPEECH_LANG[lang],
+          `${lang}: in the page's language`,
+        );
+        assert.equal(
+          (s.spoken[0]?.voice as { lang?: string } | null)?.lang,
+          app.listen.SPEECH_LANG[lang],
+          `${lang}: by the phone's voice for it`,
+        );
+        assert.equal(
+          button.textContent,
+          words(lang, "aiaic.listen.stop"),
+          `${lang}: Stop while it reads`,
+        );
+        const before = s.cancels;
+        await act(async () => button.click());
+        assert.equal(s.cancels, before + 1, `${lang}: a second press stops it`);
+        assert.equal(s.spoken.length, 1, `${lang}: and says nothing more`);
+        assert.equal(button.textContent, words(lang, "aiaic.listen.play"), `${lang}: Listen again`);
+        if (lang !== "en")
+          for (const key of ["aiaic.listen.play", "aiaic.listen.stop", "aiaic.listen.no_voice"])
+            ok(!LATIN.test(words(lang, key)), `${lang} ${key}: no English word`);
+      } finally {
+        await page.unmount();
+        noSpeech();
+      }
+    }
+  });
+
+  test("L2 with no voice for the page's language the button is not offered and one line says so in her language; a voice the phone lists a moment later (its voiceschanged) offers it; a phone that lists no voice at all says so once it has waited", async () => {
+    const s = speech([{ lang: "en-US", name: "English (US)" }]);
+    const page = await mount("mr", () => h(app.ListenButton, { text: TEXT }));
+    try {
+      ok(
+        !page.container.querySelector('[data-testid="listen"]'),
+        "mr: no button, no Marathi voice",
+      );
+      assert.equal(
+        page.container.querySelector('[data-testid="listen-no-voice"]')?.textContent,
+        words("mr", "aiaic.listen.no_voice"),
+        "mr: said in her language",
+      );
+      await act(async () => s.more([{ lang: "mr-IN", name: "Marathi (India)" }]));
+      ok(
+        page.container.querySelector('[data-testid="listen"]'),
+        "mr: offered once the phone lists a Marathi voice",
+      );
+    } finally {
+      await page.unmount();
+      noSpeech();
+    }
+    speech([]);
+    const none = await mount("hi", () => h(app.ListenButton, { text: TEXT }));
+    try {
+      ok(
+        !none.container.querySelector('[data-testid="listen-no-voice"]'),
+        "nothing said before the phone's list settles",
+      );
+      await settle(app.listen.VOICES_WAIT_MS + 200);
+      ok(!none.container.querySelector('[data-testid="listen"]'), "hi: no button");
+      assert.equal(
+        none.container.querySelector('[data-testid="listen-no-voice"]')?.textContent,
+        words("hi", "aiaic.listen.no_voice"),
+        "hi: no voice at all, said",
+      );
+    } finally {
+      await none.unmount();
+      noSpeech();
+    }
+    // a browser with no speech at all: the same line
+    const bare = await mount("en", () => h(app.ListenButton, { text: TEXT }));
+    try {
+      ok(bare.container.querySelector('[data-testid="listen-no-voice"]'), "no speech: said");
+    } finally {
+      await bare.unmount();
+    }
+  });
+
+  test("L3 leaving the page stops the reading: the part taken away (another page opened) or the page hidden", async () => {
+    const s = speech(VOICES);
+    const page = await mount("hi", () => h(app.ListenButton, { text: TEXT }));
+    const before = s.cancels;
+    await act(async () =>
+      (page.container.querySelector('[data-testid="listen"]') as HTMLButtonElement).click(),
+    );
+    const started = s.cancels;
+    await page.unmount();
+    assert.equal(s.cancels, started + 1, "another page opened while it read: stopped");
+    ok(started >= before, "the counts read in order");
+    const again = await mount("en", () => h(app.ListenButton, { text: TEXT }));
+    try {
+      await act(async () =>
+        (again.container.querySelector('[data-testid="listen"]') as HTMLButtonElement).click(),
+      );
+      const reading = s.cancels;
+      await act(async () => {
+        window.dispatchEvent(new window.Event("pagehide"));
+      });
+      assert.equal(s.cancels, reading + 1, "the page hidden or closed while it read: stopped");
+    } finally {
+      await again.unmount();
+      noSpeech();
+    }
+  });
+
+  test("L4 nothing leaves the phone and nothing is added to her app: the reader asks no server and no address, imports only React, its icons and her own modules, and her package names no new dependency; her contact path's news (what AIAIC's team did) is drawn with Listen beside its text", () => {
+    for (const file of ["components/farm/aiaic/ListenButton.tsx", "lib/aiaic-listen.ts"]) {
+      const src = sourceOf(file);
+      for (const m of src.matchAll(/^import .* from "([^"]+)";$/gm))
+        ok(
+          ["react", "lucide-react"].includes(m[1]!) || m[1]!.startsWith("@/lib/"),
+          `${file}: imports ${m[1]}`,
+        );
+      for (const word of [
+        "fetch(",
+        "createServerFn",
+        "useServerFn",
+        "XMLHttpRequest",
+        "http",
+        "Audio(",
+      ])
+        ok(!src.includes(word), `${file}: no "${word}"`);
+    }
+    const pkg = JSON.parse(fs.readFileSync(path.join(APP, "package.json"), "utf-8")) as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    };
+    const names = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
+    ok(
+      !names.some((n) => /speech|tts|voice|audio|sound/i.test(n)),
+      `no speech or audio dependency: ${names.filter((n) => /speech|tts|voice|audio|sound/i.test(n))}`,
+    );
+    const chip = sourceOf("components/farm/AccountChip.tsx");
+    ok(
+      /kind === "trade_contact_action" \? \(\s*<ListenButton\s+text=\{tradeNoticeLine\(t, kind, n\.trade, crops\)\}/.test(
+        chip,
+      ),
+      "her contact path's news drawn with Listen, reading its own line",
+    );
   });
 
   return () => undefined;
