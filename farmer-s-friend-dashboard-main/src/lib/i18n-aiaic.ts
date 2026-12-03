@@ -1448,10 +1448,12 @@ export const AIAIC_EN: Dict = {
     "AIAIC needs to know the language you read its sentence in: open this page again and pay from it.",
   // her lot's own trip (3 Dec 2026, lane A3; AIAIC's lane R7)
   "aiaic.trip.lot.title": "A vehicle for this lot",
-  "aiaic.trip.lot.ask_open": "Ask AIAIC for a vehicle to take this lot to a mandi",
+  "aiaic.trip.lot.ask_open": "Ask AIAIC for a vehicle to take this lot to a mandi or a warehouse",
   "aiaic.trip.lot.place": "Where should it go?",
   "aiaic.trip.lot.place_reading": "Reading AIAIC's list of mandis…",
   "aiaic.trip.lot.place_none": "AIAIC lists no mandi near this lot's district.",
+  "aiaic.trip.lot.place_again":
+    "The place you chose is no longer in AIAIC's list: choose where it goes again.",
   "aiaic.trip.lot.place_mandis": "A mandi near your lot",
   "aiaic.trip.lot.place_warehouses":
     "A registered warehouse in your lot's district (WDRA's list; each name as WDRA prints it)",
@@ -1461,11 +1463,14 @@ export const AIAIC_EN: Dict = {
     "AIAIC arranges a real trip only while its owner has opened real trips: if they are closed, AIAIC says so when you ask.",
   "aiaic.trip.lot.action": "Ask for this trip",
   "aiaic.trip.lot.arrived.open": "It arrived",
-  "aiaic.trip.lot.arrived.ask": "Your lot reached the mandi",
+  "aiaic.trip.lot.arrived.ask": "Your lot reached the place it was going to",
   "aiaic.trip.lot.arrived.action": "Yes, it arrived",
   "aiaic.trip.lot.arrived.done": "AIAIC recorded your lot as delivered.",
   "aiaic.trip.lot.arrived.word_only":
     "AIAIC keeps your word. The delivery is recorded once the transporter's pickup is.",
+  "aiaic.trip.lot.arrived.already_delivered":
+    "AIAIC keeps your word. Your lot's delivery was recorded already.",
+  "aiaic.trip.lot.arrived.kept": "AIAIC keeps your word.",
   "aiaic.trip.lot.arrived.again": "You said this before: AIAIC kept your word then.",
   "aiaic.trip.lot.problem.open": "A problem on the road",
   "aiaic.trip.lot.problem.kind": "What went wrong?",
@@ -2988,10 +2993,12 @@ export const AIAIC_MR: Dict = {
   "aiaic.trip.refused.shown_in_required":
     "तुम्ही AIAIC चे वाक्य कोणत्या भाषेत वाचले ते AIAIC ला माहीत हवे: हे पान पुन्हा उघडा आणि तिथून पैसे भरा.",
   "aiaic.trip.lot.title": "या लॉटसाठी वाहन",
-  "aiaic.trip.lot.ask_open": "हा लॉट बाजारात नेण्यासाठी AIAIC कडे वाहन मागा",
+  "aiaic.trip.lot.ask_open": "हा लॉट बाजारात किंवा गोदामात नेण्यासाठी AIAIC कडे वाहन मागा",
   "aiaic.trip.lot.place": "माल कुठे जायचा?",
   "aiaic.trip.lot.place_reading": "AIAIC ची बाजारांची यादी वाचत आहे…",
   "aiaic.trip.lot.place_none": "या लॉटच्या जिल्ह्याजवळ AIAIC च्या यादीत कोणताही बाजार नाही.",
+  "aiaic.trip.lot.place_again":
+    "तुम्ही निवडलेली जागा आता AIAIC च्या यादीत नाही: माल कुठे जायचा ते पुन्हा निवडा.",
   "aiaic.trip.lot.place_mandis": "तुमच्या लॉटजवळचा बाजार",
   "aiaic.trip.lot.place_warehouses":
     "तुमच्या लॉटच्या जिल्ह्यातील नोंदणीकृत गोदाम (प्राधिकरणाची यादी; प्रत्येक नाव यादीत छापल्याप्रमाणे)",
@@ -3001,11 +3008,14 @@ export const AIAIC_MR: Dict = {
     "AIAIC खरा प्रवास फक्त त्याच्या मालकाने खरे प्रवास सुरू केले असतील तेव्हाच ठरवते: ते बंद असतील तर तुम्ही मागताच AIAIC तसे सांगते.",
   "aiaic.trip.lot.action": "हा प्रवास मागा",
   "aiaic.trip.lot.arrived.open": "माल पोहोचला",
-  "aiaic.trip.lot.arrived.ask": "तुमचा लॉट बाजारात पोहोचला",
+  "aiaic.trip.lot.arrived.ask": "तुमचा लॉट जिथे जायचा होता तिथे पोहोचला",
   "aiaic.trip.lot.arrived.action": "हो, पोहोचला",
   "aiaic.trip.lot.arrived.done": "AIAIC ने तुमचा लॉट पोहोचला म्हणून नोंदवला.",
   "aiaic.trip.lot.arrived.word_only":
     "AIAIC तुमचा शब्द ठेवते. वाहतूकदाराने माल उचलल्याची नोंद झाली की पोहोचल्याची नोंद होते.",
+  "aiaic.trip.lot.arrived.already_delivered":
+    "AIAIC तुमचा शब्द ठेवते. तुमचा लॉट पोहोचला म्हणून आधीच नोंदवलेला आहे.",
+  "aiaic.trip.lot.arrived.kept": "AIAIC तुमचा शब्द ठेवते.",
   "aiaic.trip.lot.arrived.again": "तुम्ही हे आधी सांगितले आहे: AIAIC ने तेव्हाच तुमचा शब्द ठेवला.",
   "aiaic.trip.lot.problem.open": "रस्त्यावर अडचण",
   "aiaic.trip.lot.problem.kind": "काय चुकले?",
@@ -4513,10 +4523,12 @@ export const AIAIC_HI: Dict = {
   "aiaic.trip.refused.shown_in_required":
     "आपने AIAIC का वाक्य किस भाषा में पढ़ा, यह AIAIC को जानना है: यह पेज फिर से खोलें और वहीं से भुगतान करें।",
   "aiaic.trip.lot.title": "इस लॉट के लिए वाहन",
-  "aiaic.trip.lot.ask_open": "यह लॉट मंडी ले जाने के लिए AIAIC से वाहन माँगें",
+  "aiaic.trip.lot.ask_open": "यह लॉट मंडी या गोदाम ले जाने के लिए AIAIC से वाहन माँगें",
   "aiaic.trip.lot.place": "माल कहाँ जाए?",
   "aiaic.trip.lot.place_reading": "AIAIC की मंडियों की सूची पढ़ रहे हैं…",
   "aiaic.trip.lot.place_none": "इस लॉट के ज़िले के पास AIAIC की सूची में कोई मंडी नहीं है।",
+  "aiaic.trip.lot.place_again":
+    "आपकी चुनी हुई जगह अब AIAIC की सूची में नहीं है: माल कहाँ जाए, यह फिर से चुनें।",
   "aiaic.trip.lot.place_mandis": "आपके लॉट के पास की मंडी",
   "aiaic.trip.lot.place_warehouses":
     "आपके लॉट के ज़िले का पंजीकृत गोदाम (प्राधिकरण की सूची; हर नाम सूची में छपे अनुसार)",
@@ -4526,11 +4538,14 @@ export const AIAIC_HI: Dict = {
     "AIAIC असली यात्रा तभी तय करता है जब उसके मालिक ने असली यात्राएँ खोली हों: वे बंद हों तो माँगने पर AIAIC यह बताता है।",
   "aiaic.trip.lot.action": "यह यात्रा माँगें",
   "aiaic.trip.lot.arrived.open": "माल पहुँच गया",
-  "aiaic.trip.lot.arrived.ask": "आपका लॉट मंडी पहुँच गया",
+  "aiaic.trip.lot.arrived.ask": "आपका लॉट जहाँ जाना था, वहाँ पहुँच गया",
   "aiaic.trip.lot.arrived.action": "हाँ, पहुँच गया",
   "aiaic.trip.lot.arrived.done": "AIAIC ने आपका लॉट पहुँचा हुआ दर्ज किया।",
   "aiaic.trip.lot.arrived.word_only":
     "AIAIC आपका शब्द रखता है। ट्रांसपोर्टर के माल उठाने के दर्ज होते ही पहुँचना दर्ज होता है।",
+  "aiaic.trip.lot.arrived.already_delivered":
+    "AIAIC आपका शब्द रखता है। आपका लॉट पहले ही पहुँचा हुआ दर्ज है।",
+  "aiaic.trip.lot.arrived.kept": "AIAIC आपका शब्द रखता है।",
   "aiaic.trip.lot.arrived.again": "आपने यह पहले कहा था: AIAIC ने तभी आपका शब्द रखा।",
   "aiaic.trip.lot.problem.open": "रास्ते में दिक्कत",
   "aiaic.trip.lot.problem.kind": "क्या गड़बड़ हुई?",

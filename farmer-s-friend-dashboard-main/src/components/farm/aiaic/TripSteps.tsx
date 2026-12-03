@@ -41,7 +41,7 @@ import {
   TriangleAlert,
   Truck,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 
 import {
   askOffered,
@@ -71,6 +71,7 @@ import {
   cropName,
   dayOf,
   districtName,
+  lostCallCode,
   newPressKey,
   problem,
   quintalWords,
@@ -92,7 +93,7 @@ import {
 } from "@/lib/aiaic-trade.functions";
 import { useI18n } from "@/lib/i18n";
 
-import { ModeChip, ProblemCard } from "./AiaicBits";
+import { ModeChip, NotRefreshedLine, ProblemCard } from "./AiaicBits";
 import {
   BoxStep,
   CheckStep,
@@ -126,6 +127,42 @@ function placeWords(p: TripPlace, lang: Lang, names: Record<string, string>): st
   if (p.name && ["mandi", "warehouse", "collection_point"].includes(p.kind ?? "")) return p.name;
   const own = p.names ? (p.names[lang] ?? p.names.en) : null;
   return own ?? districtName(names, p.district) ?? p.district ?? "—";
+}
+
+/** A trip's route in her words (the check's A3C-10, 3 Dec 2026): a mandi's or a warehouse's own name is the English AIAIC
+ *  and WDRA send (AIAIC sends no other), so it is marked as English and never translated: her phone's speech and a screen
+ *  reader then read it as English, never as her language. Her sentence is drawn with its {from} and {to} left in place,
+ *  then each place is put where it stands in her language's order. */
+function RouteLine({
+  trip,
+  lang,
+  names,
+}: {
+  trip: HerTrip;
+  lang: Lang;
+  names: Record<string, string>;
+}) {
+  const { t } = useI18n();
+  const shown = (p: TripPlace) => {
+    const words = placeWords(p, lang, names);
+    return p.name && (p.kind === "mandi" || p.kind === "warehouse") ? (
+      <span data-name="" lang="en" translate="no">
+        {words}
+      </span>
+    ) : (
+      words
+    );
+  };
+  const line = t("aiaic.trip.route", { day: dayOf(trip.wanted_on) });
+  return (
+    <>
+      {line.split(/(\{from\}|\{to\})/).map((part, i) => (
+        <Fragment key={i}>
+          {part === "{from}" ? shown(trip.from) : part === "{to}" ? shown(trip.to) : part}
+        </Fragment>
+      ))}
+    </>
+  );
 }
 
 /** What AIAIC's confirmed price covers, in her words (DESIGN 2n.4: loading, tolls, from where), each part by its code
@@ -263,11 +300,7 @@ export function TripCard({ trip, names }: { trip: HerTrip; names: Record<string,
         {t(line.key, line.values)}
       </p>
       <p className="text-sm font-semibold text-muted-foreground" data-testid="aiaic-trip-route">
-        {t("aiaic.trip.route", {
-          from: placeWords(trip.from, l, names),
-          to: placeWords(trip.to, l, names),
-          day: dayOf(trip.wanted_on),
-        })}
+        <RouteLine trip={trip} lang={l} names={names} />
       </p>
       {trip.price_inr !== null ? (
         <p className="text-xl font-black text-primary" data-testid="aiaic-trip-price">
@@ -755,6 +788,20 @@ function TripHandedOver({ trip }: { trip: HerTrip }) {
       >
         {refusal ? <TripRefusal problem={refusal} testid="aiaic-trip-handed-refused" /> : null}
       </CheckStep>
+      {/* a tap on the wrong button is taken back here, never only by its press or by leaving the page (the kit's Back; the
+          check's A3C-04 weighed for this card too, 3 Dec 2026): nothing is sent */}
+      <button
+        type="button"
+        onClick={() => {
+          if (busy) return;
+          setRefusal(null);
+          setOpen(false);
+        }}
+        className="mt-2 min-h-11 rounded-xl border-2 border-border bg-card px-3 text-sm font-bold"
+        data-testid="aiaic-trip-handed-close"
+      >
+        {t("aiaic.trip.ask.close")}
+      </button>
     </div>
   );
 }
@@ -819,6 +866,9 @@ function TripLotWord({ trip }: { trip: HerTrip }) {
         setSaid({
           word,
           at: a.at,
+          // her It arrived said as AIAIC answered it (the check's A3C-12, 3 Dec 2026): the delivery recorded; else AIAIC's
+          // reason why not (`why_not_recorded`): no pickup recorded yet, or the delivery recorded already (by AIAIC's team
+          // while her page was open); a reason this app holds no words for says only that her word is kept
           next:
             word === "problem"
               ? t("aiaic.trip.lot.problem.done")
@@ -826,7 +876,11 @@ function TripLotWord({ trip }: { trip: HerTrip }) {
                 ? t("aiaic.trip.lot.arrived.again")
                 : a.delivery_recorded
                   ? t("aiaic.trip.lot.arrived.done")
-                  : t("aiaic.trip.lot.arrived.word_only"),
+                  : a.why_not_recorded === "not_picked_up"
+                    ? t("aiaic.trip.lot.arrived.word_only")
+                    : a.why_not_recorded === "already_delivered"
+                      ? t("aiaic.trip.lot.arrived.already_delivered")
+                      : t("aiaic.trip.lot.arrived.kept"),
         });
         await qc.invalidateQueries({ queryKey: ["aiaic-mine"] });
       } else setRefusal(r.problem);
@@ -896,6 +950,21 @@ function TripLotWord({ trip }: { trip: HerTrip }) {
           {refusal ? <TripRefusal problem={refusal} testid="aiaic-trip-lot-refused" /> : null}
         </CheckStep>
       ) : null}
+      {/* BACK TO THE TWO CHOICES (the check's A3C-04, 3 Dec 2026; the kit's Back): a tap on the wrong one is taken back
+          here, never only by its press or by leaving the page; nothing is sent */}
+      <button
+        type="button"
+        onClick={() => {
+          if (busy) return;
+          setRefusal(null);
+          setKind(null);
+          setOpen(null);
+        }}
+        className="mt-2 min-h-11 rounded-xl border-2 border-border bg-card px-3 text-sm font-bold"
+        data-testid="aiaic-trip-lot-close"
+      >
+        {t("aiaic.trip.ask.close")}
+      </button>
     </div>
   );
 }
@@ -1269,7 +1338,21 @@ function LotTripAsk({
       nearbyFn({ data: { state: estateOf(lot.state), district: lot.district, limit: 8 } }),
     staleTime: 5 * 60_000,
   });
-  const listed = mandis.data && mandis.data.ok ? mandis.data.data.mandis : [];
+  // A READ THAT FAILED IS NEVER SAID AS AIAIC'S LIST (the check's A3C-05, 3 Dec 2026): each list is AIAIC's newest
+  // answer, else the last one AIAIC gave on this page (a read again that failed keeps it, said by a quiet line with Try
+  // again); a first read that failed is said as the problem it is, with Try again, never as "AIAIC lists no mandi"
+  const mandisNow = mandis.data && mandis.data.ok ? mandis.data.data.mandis : null;
+  const [mandisHeld, setMandisHeld] = useState<typeof mandisNow>(null);
+  useEffect(() => {
+    if (mandisNow) setMandisHeld(mandisNow);
+  }, [mandisNow]);
+  const listed = mandisNow ?? mandisHeld ?? [];
+  const mandisFailed =
+    mandis.data && !mandis.data.ok
+      ? mandis.data.problem
+      : mandis.isError
+        ? problem(lostCallCode())
+        : null;
   // AIAIC's second list (route 20 takes a WDRA registration too): the WDRA-registered warehouses of her lot's district,
   // asked in her language (AIAIC's caveat in her words; each name as WDRA prints it)
   const stores = useQuery({
@@ -1278,19 +1361,64 @@ function LotTripAsk({
       wdraFn({ data: { state: estateOf(lot.state), district: lot.district, lang: l } }),
     staleTime: 5 * 60_000,
   });
-  const wdra = stores.data && stores.data.ok && stores.data.data.held ? stores.data.data : null;
+  const storesNow = stores.data && stores.data.ok ? stores.data.data : null;
+  const [storesHeld, setStoresHeld] = useState<typeof storesNow>(null);
+  useEffect(() => {
+    if (storesNow) setStoresHeld(storesNow);
+  }, [storesNow]);
+  const storesShown = storesNow ?? storesHeld;
+  const wdra = storesShown && storesShown.held ? storesShown : null;
   const houses = wdra ? wdra.warehouses : [];
+  const storesFailed =
+    stores.data && !stores.data.ok
+      ? stores.data.problem
+      : stores.isError
+        ? problem(lostCallCode())
+        : null;
+  // one card for a list that failed with nothing of it held (its Try again reads each failed list again); a quiet line
+  // under a list kept from AIAIC's last answer
+  const listFailed =
+    !listed.length && mandisFailed
+      ? mandisFailed
+      : !storesShown && storesFailed
+        ? storesFailed
+        : null;
+  const listStale =
+    listed.length > 0 && mandisFailed
+      ? mandisFailed
+      : storesShown && storesFailed
+        ? storesFailed
+        : null;
+  const readAgain = () => {
+    if (mandisFailed) void mandis.refetch();
+    if (storesFailed) void stores.refetch();
+  };
   const flow = useStepFlow(
     `lot-trip-ask-${lot.listing_id}`,
     [{ id: "place" }, { id: "day" }, { id: "check" }],
     { fixedCount: true, param: null, title: t("aiaic.trip.lot.title") },
   );
+  // THE PLACE SHE CHOSE, BY ITS IDENTITY (A3C-05): a mandi by AIAIC's listed name, state and district (route 20's key), a
+  // warehouse by its WDRA registration; never by its place in a list, so a list read again never moves her choice
+  const mandiKey = (m: (typeof listed)[number]) =>
+    `m:${m.mandi}|${m.state}|${m.district_key ?? ""}`;
+  const houseKey = (w: (typeof houses)[number]) => `w:${w.id}`;
   const placeAt = (flow.answers["place"] as string | undefined) ?? null;
-  // a warehouse's answer is `w` and its place in AIAIC's WDRA list; a mandi's, its place in AIAIC's nearby list
-  const house = placeAt?.startsWith("w") ? (houses[Number(placeAt.slice(1))] ?? null) : null;
-  const place =
-    placeAt === null || placeAt.startsWith("w") ? null : (listed[Number(placeAt)] ?? null);
+  const house = houses.find((w) => houseKey(w) === placeAt) ?? null;
+  const place = listed.find((m) => mandiKey(m) === placeAt) ?? null;
   const day = (flow.answers["day"] as string | undefined) ?? null;
+  // a warehouse by its WDRA registration only; a mandi as AIAIC lists it (route 20); none when the place she chose is no
+  // longer in AIAIC's list (her press is then held, and says so)
+  const to = house
+    ? { kind: "warehouse" as const, wdra_id: house.id }
+    : place
+      ? {
+          kind: "mandi" as const,
+          name: place.mandi,
+          state: place.state,
+          ...(place.district_key ? { district: place.district_key } : {}),
+        }
+      : null;
   const [busy, setBusy] = useState(false);
   const [refusal, setRefusal] = useState<AiaicProblem | null>(null);
   const [said, setSaid] = useState<Awaited<ReturnType<typeof fn>> | null>(null);
@@ -1321,14 +1449,14 @@ function LotTripAsk({
             label={t("aiaic.trip.lot.place_mandis")}
             testid="aiaic-lot-trip-ask-places"
             choices={listed.map((m, i) => ({
-              value: String(i),
+              value: mandiKey(m),
               label: nameOf(m),
               testid: `aiaic-lot-trip-ask-place-${i}`,
             }))}
             pressed={(v) => placeAt === v}
             onChoose={(v) => void flow.choose("place", v)}
           />
-        ) : (
+        ) : mandisFailed ? null : (
           <p
             className="text-sm font-semibold text-foreground"
             data-testid="aiaic-lot-trip-ask-no-place"
@@ -1353,7 +1481,7 @@ function LotTripAsk({
               label={t("aiaic.trip.lot.place_warehouses")}
               testid="aiaic-lot-trip-ask-warehouse-list"
               choices={houses.map((w, i) => ({
-                value: `w${i}`,
+                value: houseKey(w),
                 label: w.name,
                 lang: "en",
                 testid: `aiaic-lot-trip-ask-warehouse-${i}`,
@@ -1361,6 +1489,15 @@ function LotTripAsk({
               pressed={(v) => placeAt === v}
               onChoose={(v) => void flow.choose("place", v)}
             />
+          </div>
+        ) : null}
+        {listFailed ? (
+          <div className="mt-3" data-testid="aiaic-lot-trip-ask-list-failed">
+            <ProblemCard problem={listFailed} onRetry={readAgain} />
+          </div>
+        ) : listStale ? (
+          <div className="mt-2" data-testid="aiaic-lot-trip-ask-list-stale">
+            <NotRefreshedLine problem={listStale} onRetry={readAgain} />
           </div>
         ) : null}
         <button
@@ -1400,18 +1537,8 @@ function LotTripAsk({
           testid="aiaic-lot-trip-ask-check"
           action={t("aiaic.trip.lot.action")}
           pending={busy}
+          held={to && day ? null : t("aiaic.trip.lot.place_again")}
           onPress={async () => {
-            // a warehouse by its WDRA registration only; a mandi as AIAIC lists it (route 20)
-            const to = house
-              ? { kind: "warehouse" as const, wdra_id: house.id }
-              : place
-                ? {
-                    kind: "mandi" as const,
-                    name: place.mandi,
-                    state: place.state,
-                    ...(place.district_key ? { district: place.district_key } : {}),
-                  }
-                : null;
             if (!to || !day) return;
             setBusy(true);
             setRefusal(null);
