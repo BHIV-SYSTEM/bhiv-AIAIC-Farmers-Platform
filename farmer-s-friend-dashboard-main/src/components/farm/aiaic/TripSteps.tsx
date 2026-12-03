@@ -28,7 +28,7 @@
  * on its Continue (the kit's `BoxStep`), and every press goes through `usePress`, which raises AIAIC's crisis card.
  */
 import { useServerFn } from "@tanstack/react-start";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Ban,
   ChevronDown,
@@ -49,6 +49,8 @@ import {
   doLine,
   handOverOffered,
   indiaDay,
+  lotTripLive,
+  lotWordOffered,
   payShown,
   tripMoneyTaken,
   tripOfOrder,
@@ -62,6 +64,7 @@ import {
   type TripPlace,
 } from "@/lib/aiaic-her-trip";
 import { usePress, useRaiseCrisis } from "@/lib/aiaic-crisis";
+import { estateOf } from "@/lib/aiaic-trip";
 import { useScanBeforeRefusing } from "@/lib/aiaic-scan";
 import {
   answerLanded,
@@ -72,11 +75,20 @@ import {
   problem,
   quintalWords,
   rupees,
+  type AiaicListing,
   type AiaicOrder,
   type AiaicProblem,
   type MineForScreen,
 } from "@/lib/aiaic-trade";
-import { askMyTrip, callOffMyTrip, payMyTrip, sayHandedOver } from "@/lib/aiaic-trade.functions";
+import {
+  askMyLotTrip,
+  askMyTrip,
+  callOffMyTrip,
+  getNearbyMandis,
+  payMyTrip,
+  sayHandedOver,
+  sayOfMyLotTrip,
+} from "@/lib/aiaic-trade.functions";
 import { useI18n } from "@/lib/i18n";
 
 import { ModeChip, ProblemCard } from "./AiaicBits";
@@ -337,6 +349,7 @@ export function TripCard({ trip, names }: { trip: HerTrip; names: Record<string,
         </p>
       ) : null}
       {handOverOffered(trip) ? <TripHandedOver trip={trip} /> : null}
+      {lotWordOffered(trip) ? <TripLotWord trip={trip} /> : null}
       {callOffOffered(trip) ? (
         off ? (
           <TripCallOff trip={trip} onClose={() => setOff(false)} />
@@ -745,6 +758,147 @@ function TripHandedOver({ trip }: { trip: HerTrip }) {
   );
 }
 
+// ==================================================================== her word on her lot's trip (lane A3)
+
+/** AIAIC's kinds of a problem on the road (`store.STEP_FIELDS["delivery_exception"].kind`), each with her words. */
+const ROAD_PROBLEMS = [
+  "delay",
+  "damage",
+  "shortage",
+  "quality_rejection",
+  "dispute",
+  "other",
+] as const;
+
+/** "IT ARRIVED" AND "A PROBLEM ON THE ROAD" ON HER LOT'S TRIP (route 22; AIAIC's lane R7): after the transporter's yes. Her
+ *  "It arrived" records the delivery once AIAIC holds the pickup (before it, AIAIC keeps her word only, and says so); a
+ *  problem is told to AIAIC's team with its kind. Each a check and one press; AIAIC's refusals in her words. */
+function TripLotWord({ trip }: { trip: HerTrip }) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const fn = useServerFn(sayOfMyLotTrip);
+  const press = usePress();
+  const key = usePressKey();
+  const [open, setOpen] = useState<"arrived" | "problem" | null>(null);
+  const [kind, setKind] = useState<(typeof ROAD_PROBLEMS)[number] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [refusal, setRefusal] = useState<AiaicProblem | null>(null);
+  const [said, setSaid] = useState<{
+    word: "arrived" | "problem";
+    next: string;
+    at: string | null;
+  } | null>(null);
+  if (said)
+    return (
+      <div data-testid="aiaic-trip-lot-said" data-word={said.word}>
+        <DoneNote
+          testid="aiaic-trip-lot-done"
+          day={said.at ? dayOf(said.at) : null}
+          next={said.next}
+        />
+      </div>
+    );
+  const send = async (word: "arrived" | "problem") => {
+    setBusy(true);
+    setRefusal(null);
+    try {
+      const r = await press(() =>
+        fn({
+          data: {
+            key: key.now(),
+            trip_id: trip.trip_id,
+            word,
+            ...(word === "problem" && kind ? { kind } : {}),
+          },
+        }),
+      );
+      key.after(r);
+      if (r.ok) {
+        const a = r.data;
+        setSaid({
+          word,
+          at: a.at,
+          next:
+            word === "problem"
+              ? t("aiaic.trip.lot.problem.done")
+              : a.already
+                ? t("aiaic.trip.lot.arrived.again")
+                : a.delivery_recorded
+                  ? t("aiaic.trip.lot.arrived.done")
+                  : t("aiaic.trip.lot.arrived.word_only"),
+        });
+        await qc.invalidateQueries({ queryKey: ["aiaic-mine"] });
+      } else setRefusal(r.problem);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (!open)
+    return (
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => setOpen("arrived")}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-primary bg-card px-4 text-base font-extrabold text-foreground"
+          data-testid="aiaic-trip-lot-arrived-open"
+        >
+          <PackageCheck className="size-5" aria-hidden />
+          {t("aiaic.trip.lot.arrived.open")}
+        </button>
+        <button
+          type="button"
+          onClick={() => setOpen("problem")}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-border bg-card px-4 text-base font-bold text-foreground"
+          data-testid="aiaic-trip-lot-problem-open"
+        >
+          <TriangleAlert className="size-5" aria-hidden />
+          {t("aiaic.trip.lot.problem.open")}
+        </button>
+      </div>
+    );
+  return (
+    <div data-testid={`aiaic-trip-lot-${open}`}>
+      {open === "problem" ? (
+        <ChoiceStep<(typeof ROAD_PROBLEMS)[number]>
+          label={t("aiaic.trip.lot.problem.kind")}
+          testid="aiaic-trip-lot-kinds"
+          choices={ROAD_PROBLEMS.map((k) => ({
+            value: k,
+            label: t(`aiaic.journey.kind.${k}`),
+            testid: `aiaic-trip-lot-kind-${k}`,
+          }))}
+          pressed={(v) => kind === v}
+          onChoose={(v) => setKind(v)}
+        />
+      ) : null}
+      {open === "arrived" || kind ? (
+        <CheckStep
+          testid="aiaic-trip-lot-check"
+          action={t(
+            open === "arrived" ? "aiaic.trip.lot.arrived.action" : "aiaic.trip.lot.problem.action",
+          )}
+          pending={busy}
+          onPress={() => send(open)}
+          parts={[
+            {
+              key: "what",
+              label: t(
+                open === "arrived" ? "aiaic.trip.lot.arrived.ask" : "aiaic.trip.lot.problem.kind",
+              ),
+              value:
+                open === "arrived"
+                  ? t("aiaic.trip.lot.arrived.open")
+                  : t(`aiaic.journey.kind.${kind}`),
+            },
+          ]}
+        >
+          {refusal ? <TripRefusal problem={refusal} testid="aiaic-trip-lot-refused" /> : null}
+        </CheckStep>
+      ) : null}
+    </div>
+  );
+}
+
 // ================================================================================================ her call-off
 
 /** "CALL IT OFF" (route 31): her reason, a check, one press; after the transporter's yes AIAIC's team decides it. */
@@ -1042,6 +1196,219 @@ function TripAsk({
           ) : refusal ? (
             <TripRefusal problem={refusal} testid="aiaic-trip-ask-refused" />
           ) : null}
+        </CheckStep>
+      </Step>
+    </Flow>
+  );
+}
+
+// ============================================================ her lot's own trip (lane A3, 3 Dec 2026; AIAIC's lane R7)
+
+/** HER LOT'S OWN TRIP ON HER LOT'S PAGE: each trip AIAIC holds for this lot (its card, the live one first), else, while the
+ *  lot is open, her ask. One trip carries a lot at a time (AIAIC's rule): no ask while one is live. */
+export function LotTrip({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
+  const { t } = useI18n();
+  const [asking, setAsking] = useState(false);
+  const trips = (data.mine.trips ?? []).filter(
+    (x) => x.for === "lot" && x.listing_id === lot.listing_id,
+  );
+  const live = trips.filter((x) => lotTripLive(x));
+  if (!trips.length && lot.status !== "open") return null;
+  return (
+    <section className="space-y-3" data-testid="aiaic-lot-trip">
+      <h2 className="text-lg font-bold text-foreground">{t("aiaic.trip.lot.title")}</h2>
+      {[...live, ...trips.filter((x) => !lotTripLive(x))].map((x) => (
+        <TripCard key={x.trip_id} trip={x} names={data.districtNames} />
+      ))}
+      {!live.length && lot.status === "open" ? (
+        asking ? (
+          <LotTripAsk lot={lot} data={data} onClose={() => setAsking(false)} />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setAsking(true)}
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-primary bg-card px-4 text-base font-extrabold text-foreground"
+            data-testid="aiaic-lot-trip-ask-open"
+          >
+            <Truck className="size-5" aria-hidden />
+            {t("aiaic.trip.lot.ask_open")}
+          </button>
+        )
+      ) : null}
+    </section>
+  );
+}
+
+/** HER ASK FOR HER LOT'S TRIP (route 20 with her lot): where to (a mandi from AIAIC's own list near her lot's district, by
+ *  its name in her language), the day, a check that says before the press what she reads before she asks (a practice
+ *  trip, or that AIAIC arranges real trips only while its owner has opened them; AIAIC's estimate is no quote; a vehicle
+ *  of her own; AIAIC does not insure produce), one press. AIAIC's refusals in her words. */
+function LotTripAsk({
+  lot,
+  data,
+  onClose,
+}: {
+  lot: AiaicListing;
+  data: MineForScreen;
+  onClose: () => void;
+}) {
+  const { t, lang } = useI18n();
+  const l: Lang = lang === "mr" || lang === "hi" ? lang : "en";
+  const qc = useQueryClient();
+  const fn = useServerFn(askMyLotTrip);
+  const nearbyFn = useServerFn(getNearbyMandis);
+  const press = usePress();
+  const key = usePressKey();
+  const mandis = useQuery({
+    queryKey: ["aiaic-lot-trip-mandis", lot.state, lot.district],
+    // AIAIC's state name of her lot as the nearby route takes it (mh, mp), as her transport card asks it
+    queryFn: () =>
+      nearbyFn({ data: { state: estateOf(lot.state), district: lot.district, limit: 8 } }),
+    staleTime: 5 * 60_000,
+  });
+  const listed = mandis.data && mandis.data.ok ? mandis.data.data.mandis : [];
+  const flow = useStepFlow(
+    `lot-trip-ask-${lot.listing_id}`,
+    [{ id: "place" }, { id: "day" }, { id: "check" }],
+    { fixedCount: true, param: null, title: t("aiaic.trip.lot.title") },
+  );
+  const placeAt = (flow.answers["place"] as string | undefined) ?? null;
+  const place = placeAt === null ? null : (listed[Number(placeAt)] ?? null);
+  const day = (flow.answers["day"] as string | undefined) ?? null;
+  const [busy, setBusy] = useState(false);
+  const [refusal, setRefusal] = useState<AiaicProblem | null>(null);
+  const [said, setSaid] = useState<Awaited<ReturnType<typeof fn>> | null>(null);
+  if (said && said.ok)
+    return (
+      <DoneNote
+        testid="aiaic-lot-trip-ask-done"
+        day={said.data.trip.stage.since ? dayOf(said.data.trip.stage.since) : null}
+        next={t(said.data.made === "already" ? "aiaic.trip.ask.already" : "aiaic.trip.ask.next")}
+      />
+    );
+  const nameOf = (m: (typeof listed)[number]) => m.names?.[l] ?? m.names?.["en"] ?? m.mandi;
+  return (
+    <Flow flow={flow} label={t("aiaic.trip.lot.title")} testid="aiaic-lot-trip-ask">
+      <Step
+        {...flow.stepProps("place")}
+        testid="aiaic-lot-trip-ask-place"
+        title={t("aiaic.trip.lot.place")}
+        summary={place ? nameOf(place) : null}
+      >
+        {mandis.isPending ? (
+          <p className="text-sm font-semibold text-muted-foreground">
+            {t("aiaic.trip.lot.place_reading")}
+          </p>
+        ) : listed.length ? (
+          <ChoiceStep<string>
+            label={t("aiaic.trip.lot.place")}
+            testid="aiaic-lot-trip-ask-places"
+            choices={listed.map((m, i) => ({
+              value: String(i),
+              label: nameOf(m),
+              testid: `aiaic-lot-trip-ask-place-${i}`,
+            }))}
+            pressed={(v) => placeAt === v}
+            onChoose={(v) => void flow.choose("place", v)}
+          />
+        ) : (
+          <p
+            className="text-sm font-semibold text-foreground"
+            data-testid="aiaic-lot-trip-ask-no-place"
+          >
+            {t("aiaic.trip.lot.place_none")}
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={() => void flow.leave(onClose)}
+          className="mt-2 min-h-11 rounded-xl border-2 border-border bg-card px-3 text-sm font-bold"
+          data-testid="aiaic-lot-trip-ask-close"
+        >
+          {t("aiaic.trip.ask.close")}
+        </button>
+      </Step>
+      <Step
+        {...flow.stepProps("day")}
+        testid="aiaic-lot-trip-ask-day"
+        title={t("aiaic.trip.ask.day")}
+        summary={day}
+      >
+        <ChoiceStep<string>
+          label={t("aiaic.trip.ask.day")}
+          testid="aiaic-lot-trip-ask-days"
+          choices={DAYS.map(([k, n]) => ({
+            value: indiaDay(n),
+            label: t(`aiaic.trip.ask.day.${k}`),
+            testid: `aiaic-lot-trip-ask-day-${k}`,
+          }))}
+          pressed={(v) => day === v}
+          onChoose={(v) => void flow.choose("day", v)}
+        />
+      </Step>
+      <Step
+        {...flow.stepProps("check")}
+        testid="aiaic-lot-trip-ask-check-step"
+        title={t("aiaic.trip.check_title")}
+        onChange={null}
+      >
+        <CheckStep
+          testid="aiaic-lot-trip-ask-check"
+          action={t("aiaic.trip.lot.action")}
+          pending={busy}
+          onPress={async () => {
+            if (!place || !day) return;
+            setBusy(true);
+            setRefusal(null);
+            try {
+              const r = await press(() =>
+                fn({
+                  data: {
+                    key: key.now(),
+                    listing_id: lot.listing_id,
+                    to: {
+                      kind: "mandi",
+                      name: place.mandi,
+                      state: place.state,
+                      ...(place.district_key ? { district: place.district_key } : {}),
+                    },
+                    wanted_on: day,
+                  },
+                }),
+              );
+              key.after(r);
+              if (r.ok) {
+                setSaid(r);
+                await qc.invalidateQueries({ queryKey: ["aiaic-mine"] });
+              } else setRefusal(r.problem);
+            } finally {
+              setBusy(false);
+            }
+          }}
+          parts={[
+            {
+              key: "place",
+              label: t("aiaic.trip.lot.place"),
+              value: place ? <span data-name="">{nameOf(place)}</span> : "—",
+              onChange: () => void flow.change("place"),
+            },
+            {
+              key: "day",
+              label: t("aiaic.trip.ask.day"),
+              value: day ?? "—",
+              onChange: () => void flow.change("day"),
+            },
+          ]}
+        >
+          <p className="text-sm font-bold text-foreground" data-testid="aiaic-lot-trip-ask-mode">
+            {t(data.mine.practice ? "aiaic.trip.lot.practice" : "aiaic.trip.lot.real")}
+          </p>
+          <p className="text-sm text-foreground">{t("aiaic.trip.ask.said")}</p>
+          <p className="text-sm text-foreground">{t("aiaic.trip.ask.own_vehicle")}</p>
+          <p className="text-sm text-foreground">
+            {t("aiaic.trip.note.aiaic_does_not_insure_produce")}
+          </p>
+          {refusal ? <TripRefusal problem={refusal} testid="aiaic-lot-trip-ask-refused" /> : null}
         </CheckStep>
       </Step>
     </Flow>

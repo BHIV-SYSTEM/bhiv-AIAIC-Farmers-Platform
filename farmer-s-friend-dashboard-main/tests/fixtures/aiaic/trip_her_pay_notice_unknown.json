@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/trade/trips/{trip_id}/pay",
-    "at": "2026-11-29T01:10:34+00:00",
+    "at": "2026-12-03T05:01:02+00:00",
     "status": 409,
     "request": {
       "body": {
@@ -11,8 +11,8 @@
       }
     },
     "scene": {
-      "trip_id": "trp_d07a487c546fe9b7f9f9",
-      "order_id": "ord_d436cef6aab3659030c1",
+      "trip_id": "trp_0c6cc2cd1417856784f0",
+      "order_id": "ord_e354163c7c5a0ac8259a",
       "what": "a press with no sentence's version AIAIC holds"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."

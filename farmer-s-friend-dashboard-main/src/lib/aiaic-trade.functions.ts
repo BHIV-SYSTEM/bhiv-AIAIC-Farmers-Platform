@@ -337,6 +337,51 @@ export const payMyTrip = createServerFn({ method: "POST" })
   });
 
 /** "I handed it over": her word on her trip, kept by AIAIC once. */
+/** Her lot's own trip asked (lane A3): her lot, a mandi from AIAIC's list (its name, state and district) and the day. */
+export const askMyLotTrip = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        listing_id: z.string().regex(/^lst_[0-9a-f]{20}$/),
+        to: z
+          .object({
+            kind: z.literal("mandi"),
+            name: z.string().trim().min(1).max(120),
+            state: z.string().trim().max(80).optional(),
+            district: z.string().trim().max(80).optional(),
+          })
+          .strict(),
+        wanted_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { askForLotTrip } = await import("./aiaic-trade.server");
+    return askForLotTrip(data.key, data.listing_id, data.to, data.wanted_on);
+  });
+
+/** Her word on her lot's trip (lane A3): "It arrived", or "a problem" with its kind (AIAIC's list). */
+export const sayOfMyLotTrip = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        trip_id: tripId,
+        word: z.enum(["arrived", "problem"]),
+        kind: z
+          .enum(["delay", "damage", "shortage", "quality_rejection", "dispute", "other"])
+          .optional(),
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { sayOfMyLotTrip: say } = await import("./aiaic-trade.server");
+    return say(data.key, data.trip_id, data.word, data.kind);
+  });
+
 export const sayHandedOver = createServerFn({ method: "POST" })
   .validator((d: unknown) => z.object({ key: pressKey, trip_id: tripId }).parse(d))
   .handler(async ({ data }) => {

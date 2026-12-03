@@ -16,9 +16,9 @@
  * an open order she delivers with no live trip; "Pay" while AIAIC says she can; "I handed it over" at the pickup, once the
  * trip is paid; "Call it off" before the pickup (after the transporter's yes AIAIC's team decides it).
  *
- * HER LOT'S OWN TRIP (to a mandi, before any order) is asked through lane R7's route: AIAIC's answer may carry one
- * (`for: "lot"`), and its card says it as AIAIC does; her "It arrived" and "a problem" on it are R7's steps and are not
- * offered here.
+ * HER LOT'S OWN TRIP (to a mandi, before any order; AIAIC's lane R7, built here by lane A3 on 3 Dec 2026): asked from her
+ * open lot (a mandi from AIAIC's own list, the day); its card says it as AIAIC does; after the transporter's yes she may
+ * say "It arrived" (AIAIC records the delivery once a pickup is recorded) or "a problem" on the road (`lotWordOffered`).
  */
 import type { Json } from "./aiaic-trade";
 
@@ -353,6 +353,18 @@ export function handOverOffered(trip: HerTrip): boolean {
   if (trip.for !== "order") return false;
   if (trip.stage.code === "picked_up" || trip.stage.code === "in_transit") return true;
   return trip.stage.code === "assigned" && trip.payment.state === "paid";
+}
+
+/** HER WORD ON HER LOT'S TRIP (lane A3): "It arrived" and "a problem", once a transporter said yes and until the trip is
+ *  delivered or called off (AIAIC refuses "It arrived" before the yes: `trip_not_accepted`). Her lot's trip only: on an
+ *  order's trip they are the buyer's. */
+export function lotWordOffered(trip: HerTrip): boolean {
+  return trip.for === "lot" && ["assigned", "picked_up", "in_transit"].includes(trip.stage.code);
+}
+
+/** Her live lot's trip: not delivered and not called off (one trip carries a lot at a time). */
+export function lotTripLive(trip: HerTrip): boolean {
+  return trip.for === "lot" && !["delivered", "called_off"].includes(trip.stage.code);
 }
 
 /** The trip's link took money (`trips.LINK_TOOK_MONEY`). */

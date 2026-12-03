@@ -18,6 +18,7 @@ import { ModeChip, ProblemCard, WithMine } from "./AiaicBits";
 import { OfferRow, SaleRow } from "./AiaicOrders";
 import { GroupPlanCard } from "./GroupPlanCard";
 import { PooledLine } from "./PooledLine";
+import { LotTrip } from "./TripSteps";
 
 /**
  * ONE OF HER LISTINGS, IN FULL (push 4; the owner: "in the listings the crops listed are static, can we make them
@@ -116,6 +117,8 @@ function LotDetail({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
         {lot.pooled_in ? <PooledLine pooled={lot.pooled_in} /> : null}
         {lot.group_plan ? <GroupPlanCard plan={lot.group_plan} data={data} /> : null}
       </article>
+      {/* her lot's own trip to a mandi: its card, or her ask while the lot is open (lane A3; AIAIC's lane R7) */}
+      <LotTrip lot={lot} data={data} />
 
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-foreground">{t("aiaic.offers.title")}</h2>

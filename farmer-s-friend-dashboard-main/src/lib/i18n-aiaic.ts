@@ -1401,6 +1401,43 @@ export const AIAIC_EN: Dict = {
   "aiaic.trip.refused.transport_paused":
     "AIAIC's team has paused new transport requests here: ask AIAIC's team.",
   "aiaic.trip.refused.wanted_on_invalid": "Choose a day from today within the days AIAIC allows.",
+  // her lot's own trip (3 Dec 2026, lane A3; AIAIC's lane R7)
+  "aiaic.trip.lot.title": "A vehicle for this lot",
+  "aiaic.trip.lot.ask_open": "Ask AIAIC for a vehicle to take this lot to a mandi",
+  "aiaic.trip.lot.place": "Which mandi?",
+  "aiaic.trip.lot.place_reading": "Reading AIAIC's list of mandis…",
+  "aiaic.trip.lot.place_none": "AIAIC lists no mandi near this lot's district.",
+  "aiaic.trip.lot.practice":
+    "Your account is a practice account: this trip is practice, no vehicle comes and no money moves.",
+  "aiaic.trip.lot.real":
+    "AIAIC arranges a real trip only while its owner has opened real trips: if they are closed, AIAIC says so when you ask.",
+  "aiaic.trip.lot.action": "Ask for this trip",
+  "aiaic.trip.lot.arrived.open": "It arrived",
+  "aiaic.trip.lot.arrived.ask": "Your lot reached the mandi",
+  "aiaic.trip.lot.arrived.action": "Yes, it arrived",
+  "aiaic.trip.lot.arrived.done": "AIAIC recorded your lot as delivered.",
+  "aiaic.trip.lot.arrived.word_only":
+    "AIAIC keeps your word. The delivery is recorded once the transporter's pickup is.",
+  "aiaic.trip.lot.arrived.again": "You said this before: AIAIC kept your word then.",
+  "aiaic.trip.lot.problem.open": "A problem on the road",
+  "aiaic.trip.lot.problem.kind": "What went wrong?",
+  "aiaic.trip.lot.problem.action": "Tell AIAIC's team",
+  "aiaic.trip.lot.problem.done": "AIAIC's team is told of the problem on your lot's trip.",
+  "aiaic.trip.refused.lot_trips_off": "AIAIC's team has turned off trips for a lot here.",
+  "aiaic.trip.refused.lot_not_open":
+    "This lot is not open for sale, so no trip can be asked for it.",
+  "aiaic.trip.refused.place_not_held":
+    "AIAIC does not hold that place: choose a mandi from AIAIC's list.",
+  "aiaic.trip.refused.mandi_not_held":
+    "AIAIC's list holds no mandi of that name: choose one from the list.",
+  "aiaic.trip.refused.mandi_ambiguous":
+    "Two mandis in AIAIC's list share that name: choose the one in your district.",
+  "aiaic.trip.refused.warehouse_not_held": "AIAIC's list holds no such warehouse.",
+  "aiaic.trip.refused.lot_not_found": "This lot is no longer here.",
+  "aiaic.trip.refused.trip_not_accepted":
+    "No transporter has said yes to this trip: your lot can arrive only after one carries it.",
+  "aiaic.trip.refused.lot_on_its_trip":
+    "This lot is on its own trip, so it cannot be sold through AIAIC now.",
   "aiaic.trip.refused.price_not_confirmed": "AIAIC confirms the price before you pay.",
   "aiaic.trip.refused.trip_not_assigned": "You pay once the transporter says yes.",
   "aiaic.trip.refused.trip_called_off": "This trip was called off.",
@@ -2857,6 +2894,40 @@ export const AIAIC_MR: Dict = {
     "AIAIC च्या टीमने इथे नवीन वाहतूक विनंत्या थांबवल्या आहेत: AIAIC च्या टीमला विचारा.",
   "aiaic.trip.refused.wanted_on_invalid":
     "आजपासून AIAIC परवानगी देते त्या दिवसांतील एक दिवस निवडा.",
+  "aiaic.trip.lot.title": "या लॉटसाठी वाहन",
+  "aiaic.trip.lot.ask_open": "हा लॉट बाजारात नेण्यासाठी AIAIC कडे वाहन मागा",
+  "aiaic.trip.lot.place": "कोणता बाजार?",
+  "aiaic.trip.lot.place_reading": "AIAIC ची बाजारांची यादी वाचत आहे…",
+  "aiaic.trip.lot.place_none": "या लॉटच्या जिल्ह्याजवळ AIAIC च्या यादीत कोणताही बाजार नाही.",
+  "aiaic.trip.lot.practice":
+    "तुमचे खाते सरावाचे आहे: हा प्रवास सरावाचा आहे, कोणतेही वाहन येत नाही आणि पैसे हलत नाहीत.",
+  "aiaic.trip.lot.real":
+    "AIAIC खरा प्रवास फक्त त्याच्या मालकाने खरे प्रवास सुरू केले असतील तेव्हाच ठरवते: ते बंद असतील तर तुम्ही मागताच AIAIC तसे सांगते.",
+  "aiaic.trip.lot.action": "हा प्रवास मागा",
+  "aiaic.trip.lot.arrived.open": "माल पोहोचला",
+  "aiaic.trip.lot.arrived.ask": "तुमचा लॉट बाजारात पोहोचला",
+  "aiaic.trip.lot.arrived.action": "हो, पोहोचला",
+  "aiaic.trip.lot.arrived.done": "AIAIC ने तुमचा लॉट पोहोचला म्हणून नोंदवला.",
+  "aiaic.trip.lot.arrived.word_only":
+    "AIAIC तुमचा शब्द ठेवते. वाहतूकदाराने माल उचलल्याची नोंद झाली की पोहोचल्याची नोंद होते.",
+  "aiaic.trip.lot.arrived.again": "तुम्ही हे आधी सांगितले आहे: AIAIC ने तेव्हाच तुमचा शब्द ठेवला.",
+  "aiaic.trip.lot.problem.open": "रस्त्यावर अडचण",
+  "aiaic.trip.lot.problem.kind": "काय चुकले?",
+  "aiaic.trip.lot.problem.action": "AIAIC च्या टीमला सांगा",
+  "aiaic.trip.lot.problem.done": "तुमच्या लॉटच्या प्रवासातील अडचण AIAIC च्या टीमला कळवली आहे.",
+  "aiaic.trip.refused.lot_trips_off": "AIAIC च्या टीमने इथे लॉटसाठीचे प्रवास बंद केले आहेत.",
+  "aiaic.trip.refused.lot_not_open":
+    "हा लॉट विक्रीसाठी खुला नाही, म्हणून त्यासाठी प्रवास मागता येत नाही.",
+  "aiaic.trip.refused.place_not_held": "AIAIC कडे ते ठिकाण नाही: AIAIC च्या यादीतून बाजार निवडा.",
+  "aiaic.trip.refused.mandi_not_held": "AIAIC च्या यादीत त्या नावाचा बाजार नाही: यादीतून एक निवडा.",
+  "aiaic.trip.refused.mandi_ambiguous":
+    "AIAIC च्या यादीत त्या नावाचे दोन बाजार आहेत: तुमच्या जिल्ह्यातील निवडा.",
+  "aiaic.trip.refused.warehouse_not_held": "AIAIC च्या यादीत असे गोदाम नाही.",
+  "aiaic.trip.refused.lot_not_found": "हा लॉट आता इथे नाही.",
+  "aiaic.trip.refused.trip_not_accepted":
+    "या प्रवासाला कोणत्याही वाहतूकदाराने होकार दिलेला नाही: एखाद्याने नेल्यानंतरच तुमचा लॉट पोहोचू शकतो.",
+  "aiaic.trip.refused.lot_on_its_trip":
+    "हा लॉट त्याच्या स्वतःच्या प्रवासावर आहे, म्हणून आता तो AIAIC मार्फत विकता येत नाही.",
   "aiaic.trip.refused.price_not_confirmed": "तुम्ही पैसे भरण्यापूर्वी AIAIC किंमत निश्चित करते.",
   "aiaic.trip.refused.trip_not_assigned": "वाहतूकदाराने होकार दिल्यावर तुम्ही पैसे भरता.",
   "aiaic.trip.refused.trip_called_off": "हा प्रवास रद्द झाला होता.",
@@ -4300,6 +4371,41 @@ export const AIAIC_HI: Dict = {
     "AIAIC की टीम ने यहाँ नए परिवहन अनुरोध रोके हैं: AIAIC की टीम से पूछें।",
   "aiaic.trip.refused.wanted_on_invalid":
     "आज से उन दिनों में से कोई दिन चुनें जिनकी AIAIC अनुमति देता है।",
+  "aiaic.trip.lot.title": "इस लॉट के लिए वाहन",
+  "aiaic.trip.lot.ask_open": "यह लॉट मंडी ले जाने के लिए AIAIC से वाहन माँगें",
+  "aiaic.trip.lot.place": "कौन सी मंडी?",
+  "aiaic.trip.lot.place_reading": "AIAIC की मंडियों की सूची पढ़ रहे हैं…",
+  "aiaic.trip.lot.place_none": "इस लॉट के ज़िले के पास AIAIC की सूची में कोई मंडी नहीं है।",
+  "aiaic.trip.lot.practice":
+    "आपका खाता अभ्यास का है: यह यात्रा अभ्यास की है, कोई वाहन नहीं आता और कोई पैसा नहीं हिलता।",
+  "aiaic.trip.lot.real":
+    "AIAIC असली यात्रा तभी तय करता है जब उसके मालिक ने असली यात्राएँ खोली हों: वे बंद हों तो माँगने पर AIAIC यह बताता है।",
+  "aiaic.trip.lot.action": "यह यात्रा माँगें",
+  "aiaic.trip.lot.arrived.open": "माल पहुँच गया",
+  "aiaic.trip.lot.arrived.ask": "आपका लॉट मंडी पहुँच गया",
+  "aiaic.trip.lot.arrived.action": "हाँ, पहुँच गया",
+  "aiaic.trip.lot.arrived.done": "AIAIC ने आपका लॉट पहुँचा हुआ दर्ज किया।",
+  "aiaic.trip.lot.arrived.word_only":
+    "AIAIC आपका शब्द रखता है। ट्रांसपोर्टर के माल उठाने के दर्ज होते ही पहुँचना दर्ज होता है।",
+  "aiaic.trip.lot.arrived.again": "आपने यह पहले कहा था: AIAIC ने तभी आपका शब्द रखा।",
+  "aiaic.trip.lot.problem.open": "रास्ते में दिक्कत",
+  "aiaic.trip.lot.problem.kind": "क्या गड़बड़ हुई?",
+  "aiaic.trip.lot.problem.action": "AIAIC की टीम को बताएँ",
+  "aiaic.trip.lot.problem.done": "आपके लॉट की यात्रा की दिक्कत AIAIC की टीम को बताई गई है।",
+  "aiaic.trip.refused.lot_trips_off": "AIAIC की टीम ने यहाँ लॉट की यात्राएँ बंद की हैं।",
+  "aiaic.trip.refused.lot_not_open":
+    "यह लॉट बिक्री के लिए खुला नहीं है, इसलिए इसके लिए यात्रा नहीं माँगी जा सकती।",
+  "aiaic.trip.refused.place_not_held": "AIAIC के पास वह जगह नहीं है: AIAIC की सूची से मंडी चुनें।",
+  "aiaic.trip.refused.mandi_not_held":
+    "AIAIC की सूची में उस नाम की कोई मंडी नहीं है: सूची से एक चुनें।",
+  "aiaic.trip.refused.mandi_ambiguous":
+    "AIAIC की सूची में उस नाम की दो मंडियाँ हैं: अपने ज़िले वाली चुनें।",
+  "aiaic.trip.refused.warehouse_not_held": "AIAIC की सूची में ऐसा कोई गोदाम नहीं है।",
+  "aiaic.trip.refused.lot_not_found": "यह लॉट अब यहाँ नहीं है।",
+  "aiaic.trip.refused.trip_not_accepted":
+    "इस यात्रा के लिए किसी ट्रांसपोर्टर ने हाँ नहीं कहा है: कोई ले जाए तभी आपका लॉट पहुँच सकता है।",
+  "aiaic.trip.refused.lot_on_its_trip":
+    "यह लॉट अपनी ही यात्रा पर है, इसलिए अभी इसे AIAIC से बेचा नहीं जा सकता।",
   "aiaic.trip.refused.price_not_confirmed": "आपके भुगतान से पहले AIAIC कीमत पक्की करता है।",
   "aiaic.trip.refused.trip_not_assigned": "परिवहनकर्ता के हाँ कहने पर आप भुगतान करते हैं।",
   "aiaic.trip.refused.trip_called_off": "यह यात्रा रद्द हो चुकी थी।",

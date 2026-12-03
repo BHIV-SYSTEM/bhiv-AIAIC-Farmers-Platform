@@ -1376,6 +1376,69 @@ export async function payMyTrip(
 
 /** POST /farmer/trade/trips/{id}/word (route 22): "I handed it over", her confirmation of the pickup, kept by AIAIC once
  *  as her word; said again, AIAIC answers with the first (`already_said`). */
+/**
+ * HER LOT'S OWN TRIP ASKED (route 20 with her lot: AIAIC's lane R7, 2 Dec 2026; lane A3, 3 Dec 2026): her open lot, where
+ * it goes (a mandi from AIAIC's own list, sent by its listed name with its state and district so no two share it), and the
+ * day. AIAIC decides the rest: its refusals (`lot_trips_off`, `lot_not_open`, `mandi_not_held` with suggestions,
+ * `mandi_ambiguous` with candidates, `wanted_on_invalid` with its range, ...) come back as AIAIC's problem.
+ */
+export async function askForLotTrip(
+  key: string,
+  listingId: string,
+  to: { kind: "mandi"; name: string; state?: string | undefined; district?: string | undefined },
+  wantedOn: string,
+): Promise<AiaicResult<TripAskAnswer>> {
+  const place: Record<string, unknown> = { kind: "mandi", name: to.name };
+  if (to.state) place["state"] = to.state;
+  if (to.district) place["district"] = to.district;
+  const r = await write<Record<string, unknown>>("/farmer/trade/trips", key, {
+    listing_id: listingId,
+    to: place,
+    wanted_on: wantedOn,
+  });
+  if (!r.ok) return r;
+  const trip = herTripOf(r.data["trip"]);
+  if (!trip) return { ok: false, problem: problem("aiaic_answer_unreadable") };
+  return { ok: true, data: { made: r.data["already_asked"] === true ? "already" : "new", trip } };
+}
+
+/** HER WORD ON HER LOT'S TRIP (route 22): "It arrived" (AIAIC records the delivery once a pickup is recorded; before it,
+ *  her word only: `why_not_recorded`) or "a problem" on the road with its kind; said once (`already`). */
+export async function sayOfMyLotTrip(
+  key: string,
+  tripId: string,
+  word: "arrived" | "problem",
+  kind?: string | undefined,
+): Promise<
+  AiaicResult<{
+    at: string | null;
+    already: boolean;
+    delivery_recorded: boolean;
+    why_not_recorded: string | null;
+  }>
+> {
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/trips/${encodeURIComponent(tripId)}/word`,
+    key,
+    word === "problem" && kind ? { word, kind } : { word },
+  );
+  if (!r.ok) return r;
+  const w =
+    r.data["word"] && typeof r.data["word"] === "object"
+      ? (r.data["word"] as Record<string, unknown>)
+      : {};
+  const why = r.data["why_not_recorded"];
+  return {
+    ok: true,
+    data: {
+      at: typeof w["at"] === "string" ? w["at"] : null,
+      already: r.data["already_said"] === true,
+      delivery_recorded: r.data["delivery_recorded"] === true,
+      why_not_recorded: typeof why === "string" ? why : null,
+    },
+  };
+}
+
 export async function sayHandedOver(
   key: string,
   tripId: string,

@@ -1,298 +1,502 @@
 {
   "_about": "AIAIC's answers to a farmer's own trip, recorded by tests/tools/record_her_trip_answers.py from a git archive of the AIAIC commit below; each file's sha256 is of its bytes as written (LF).",
-  "aiaic_commit": "936b029d66cfabdc0706a519a63caa96f6e0265a",
-  "recorded_at": "2026-11-29T01:10:38+00:00",
-  "database": "aiaic_a2b_test (a *_test database: AIAIC's schema and the committed price slice)",
+  "aiaic_commit": "44ca250186e50425e5f8581404f8d407b14bc91b",
+  "recorded_at": "2026-12-03T05:01:06+00:00",
+  "database": "aiaic_a3_test (a *_test database: AIAIC's schema and the committed price slice)",
   "phone_notice_version": "tpn-22236e153094",
   "files": {
     "trip_her_ask_already.json": {
       "route": "POST /farmer/trade/trips",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her ask again: the trip she asked already"
       },
-      "sha256": "ffa5278fac97b78deef89be6e2c60c7f11d8580e5b899c557466435a68d050ee",
+      "sha256": "64b8484c71cfabf3d3d52f1bf4bc524f46a506b27dabacf48425b613e2031f41",
       "bytes": 4238
     },
     "trip_her_ask_answer.json": {
       "route": "POST /farmer/trade/trips",
       "status": 201,
       "scene": {
-        "order_id": "ord_d436cef6aab3659030c1",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her ask, made"
       },
-      "sha256": "8062c036ff844a5389bc44718519bf7d7988e6b13ac7c4fe6ff26c79d063b030",
+      "sha256": "c73490dec444c1105c6caf386aa7bb9388209e0d90c5c703ebfc27f01b9f47ac",
       "bytes": 4225
     },
     "trip_her_ask_buyer_collects.json": {
       "route": "POST /farmer/trade/trips",
       "status": 409,
       "scene": {
-        "order_id": "ord_74f088d5f4c7d4a864ae",
+        "order_id": "ord_63f6d051fa4ec3e3fa21",
         "what": "an order the buyer collects"
       },
-      "sha256": "a1af4dd20b3b9b31b346daba1c27a5fcc86188baa7f9e9dde9da8cf4956377dd",
+      "sha256": "17b44b2273486ec05754ad3b72bf1dcc9f92afc639071ac8035f1aae2b0fb84e",
       "bytes": 1199
     },
     "trip_her_ask_day_refused.json": {
       "route": "POST /farmer/trade/trips",
       "status": 422,
       "scene": {
-        "order_id": "ord_40843fe18690c7f0b18a",
+        "order_id": "ord_ce770631aff0d45a33e4",
         "what": "a day past the days the owner set"
       },
-      "sha256": "f10db7aa49253dbe331f91c0ed587a833d320103d1df5bb336675498569dce12",
+      "sha256": "f00f542b91a4e9a8f6d40bd97e049fdd3979e63ea3d3fe44476257391254c353",
       "bytes": 1244
     },
     "trip_her_ask_other_side.json": {
       "route": "POST /farmer/trade/trips",
       "status": 200,
       "scene": {
-        "trip_id": "trp_14657b863b1f72d4a9b2",
-        "order_id": "ord_253b75b0bb0615fa8a3d",
+        "trip_id": "trp_29bc7e3bc29ed039b431",
+        "order_id": "ord_f5c2365b6545880f0bea",
         "what": "the buyer's trip on her order"
       },
-      "sha256": "d29b05498378683337fb464f4c74caa17a0b4e703c5d054b76c58821baa1909e",
+      "sha256": "fc31fa8f21ebdeff43fa49ffbe2afb2d7526732c68d7d7560a25413abe68cce5",
       "bytes": 1604
     },
     "trip_her_call_off_answer.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/call-off",
       "status": 200,
       "scene": {
-        "trip_id": "trp_cd894d8fa236b427fe63",
-        "order_id": "ord_6ea3e392af918489655b",
+        "trip_id": "trp_9e4f98740045794c6ad0",
+        "order_id": "ord_5a0adba2ac78bdb1cfbb",
         "what": "her call-off before any transporter's yes"
       },
-      "sha256": "76d56ebc071e8524a19cbb8280371c6d4267958bc3f397e850d222732bc29cc8",
+      "sha256": "d45b70f962b513690ea504d63f21be5bdbb94e4abfe4ffbce14a4915ffc48bd8",
       "bytes": 4246
     },
     "trip_her_call_off_asked.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/call-off",
       "status": 202,
       "scene": {
-        "trip_id": "trp_dc46c7ff4089c9e4a201",
-        "order_id": "ord_6781bd8b37b48082641e",
+        "trip_id": "trp_3268165d2676026a7144",
+        "order_id": "ord_09226d1d972436d314a9",
         "what": "her call-off after the transporter's yes"
       },
-      "sha256": "e1157681042c16c50ca089310f198329ad17bc3a56ec0bea4352ebb0fb95d563",
+      "sha256": "aeea9d2f455b7b94b53c4fe460648404d144fec5efec36b83c43779866cfe4e6",
       "bytes": 1338
     },
     "trip_her_call_off_picked_up.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/call-off",
       "status": 409,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her call-off after the pickup"
       },
-      "sha256": "fc9c3b3896d1dc866bb2b3579ae31eed37f87ece5dacd16bf1d9c210002dbd3c",
+      "sha256": "38beb64ce52ef6606f0b5dba1c7510838b17331fa9278dece5d5a5af733c4ace",
       "bytes": 1178
     },
     "trip_her_handed_over.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/word",
       "status": 201,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her word"
       },
-      "sha256": "b025627b2e1d0eae09b161d88707f7f0bf3322747440733c636cf74a4c0639b5",
+      "sha256": "dac9a083bebf0ca1cb3d9ef2bd5f3cea025e4a0db1d83fa1619f7db9447e4607",
       "bytes": 1423
     },
     "trip_her_handed_over_again.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/word",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her word again"
       },
-      "sha256": "cba015cd6bc03e0c2cdf138b9e2988cd2f59a0328b9428b06e61a8bb0534bfb5",
+      "sha256": "e18e53e9b3545f5e71c864f9ac57d3f8882d34eb9b0fcba15316c8e46914b05f",
       "bytes": 1455
+    },
+    "trip_her_lot_arrived.json": {
+      "route": "POST /farmer/trade/trips/{trip_id}/word",
+      "status": 201,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her It arrived after the pickup: the delivery"
+      },
+      "sha256": "82f312de2aae8fe63c2a40e2701200d6fa6d3b8879c60ef366e9656697efe826",
+      "bytes": 1515
+    },
+    "trip_her_lot_arrived_again.json": {
+      "route": "POST /farmer/trade/trips/{trip_id}/word",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her It arrived again"
+      },
+      "sha256": "9c2797a3243ab1123b01055ffd6ccdfe1a4bf7fceb7e8144699580353e5f150b",
+      "bytes": 1532
+    },
+    "trip_her_lot_arrived_before_pickup.json": {
+      "route": "POST /farmer/trade/trips/{trip_id}/word",
+      "status": 201,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her It arrived before any pickup: her word only"
+      },
+      "sha256": "f244cd5f14f905ed2cd8f9d118cf176269c27109dccd74277106606d1b006f71",
+      "bytes": 1529
+    },
+    "trip_her_lot_arrived_before_yes.json": {
+      "route": "POST /farmer/trade/trips/{trip_id}/word",
+      "status": 409,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her It arrived before the transporter's yes"
+      },
+      "sha256": "fd005a6eacb527212aec59614d3647643c683da63ec1f132d05d86ea9200810e",
+      "bytes": 1209
+    },
+    "trip_her_lot_ask_already.json": {
+      "route": "POST /farmer/trade/trips",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her lot's ask again: the trip she asked"
+      },
+      "sha256": "3c778bc6f547adb98e8d8d6137dd4004002ccf4afef379917c6904f79119bfda",
+      "bytes": 4700
+    },
+    "trip_her_lot_ask_answer.json": {
+      "route": "POST /farmer/trade/trips",
+      "status": 201,
+      "scene": {
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her lot's trip, asked"
+      },
+      "sha256": "e583d7129cf3f86188eea8f506deed6a7ca208ad2fd648a8faf35a472c2805f9",
+      "bytes": 4699
+    },
+    "trip_her_lot_ask_day_refused.json": {
+      "route": "POST /farmer/trade/trips",
+      "status": 422,
+      "scene": {
+        "listing_id": "lst_7ef49a0c09c0a944d70e",
+        "what": "a day past the days the owner set"
+      },
+      "sha256": "bf6659ff4719a5e13ac3a9183e5e9957c8282811bd2b206851a1929a1449c7ab",
+      "bytes": 1332
+    },
+    "trip_her_lot_ask_mandi_ambiguous.json": {
+      "route": "POST /farmer/trade/trips",
+      "status": 409,
+      "scene": {
+        "listing_id": "lst_7ef49a0c09c0a944d70e",
+        "what": "a mandi name AIAIC lists twice"
+      },
+      "sha256": "b7e6e1844999ae7ddc2a0416636838d870ece546af7586d1c71aab69ae048d7d",
+      "bytes": 2679
+    },
+    "trip_her_lot_ask_mandi_not_held.json": {
+      "route": "POST /farmer/trade/trips",
+      "status": 422,
+      "scene": {
+        "listing_id": "lst_7ef49a0c09c0a944d70e",
+        "what": "a mandi AIAIC lists none of"
+      },
+      "sha256": "26236e904155272e629c69463b645c68d00a2fd01eb3f44c1541e82689a5524e",
+      "bytes": 4770
+    },
+    "trip_her_lot_mine_assigned.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "the transporter's yes on her lot's trip"
+      },
+      "sha256": "d1daed1868c45add00b617d2e9c9feaefdb4b586df60f98e7be8a8024b4ba871",
+      "bytes": 90851
+    },
+    "trip_her_lot_mine_before_withdrawal.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_3e3ffd0b0c58d47f0f25",
+        "listing_id": "lst_d38775eb50e9ef8c158f",
+        "what": "her lot with its live trip, before Stop selling this"
+      },
+      "sha256": "a4c0835dd12d19606ef09c187b3d0cd0b3e93d12868208fff132e01e404ee0d0",
+      "bytes": 66317
+    },
+    "trip_her_lot_mine_delivered.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her lot's trip delivered"
+      },
+      "sha256": "091bcdc134f2175ff477e56e11e194804a339cbce46bd09a2ec146171848fb60",
+      "bytes": 91052
+    },
+    "trip_her_lot_mine_picked_up.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "the pickup of her lot recorded"
+      },
+      "sha256": "5a3a392fc43b2ab82fedacbbff43dc1ab3ae30a896affe7608626c68262482b8",
+      "bytes": 91055
+    },
+    "trip_her_lot_mine_requested.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her lot's trip asked: AIAIC's estimate"
+      },
+      "sha256": "b35a0362d97be3953ff54fd7086cc09998a25ac296bb0e454c6738ae8779fa6e",
+      "bytes": 90886
+    },
+    "trip_her_lot_nearby.json": {
+      "route": "GET /transport/nearby-mandis",
+      "status": 200,
+      "scene": {
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "the mandis nearest her lot's district, her ask's places"
+      },
+      "sha256": "659aa406145b35e9c70627684200d3b36d959d7ffee0728bf235e94aa36853d9",
+      "bytes": 9750
+    },
+    "trip_her_lot_notices.json": {
+      "route": "GET /notifications",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her lot's trip notices"
+      },
+      "sha256": "baa343de39332db13821bbe7c2f8dd76a257508f58ff5a5d032f4552a87e23d8",
+      "bytes": 11931
+    },
+    "trip_her_lot_problem.json": {
+      "route": "POST /farmer/trade/trips/{trip_id}/word",
+      "status": 201,
+      "scene": {
+        "trip_id": "trp_dfc8094b9d4950711bc0",
+        "listing_id": "lst_3478ae6fcaa46743b4a7",
+        "what": "her word: a problem on the road (a delay)"
+      },
+      "sha256": "2d231a67fd067a2573d3abefc585a8f30fbaa5c8589a184b6c39d06f27d3e323",
+      "bytes": 1478
+    },
+    "trip_her_lot_withdrawn.json": {
+      "route": "POST /farmer/trade/listings/{listing_id}/withdraw",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_3e3ffd0b0c58d47f0f25",
+        "listing_id": "lst_d38775eb50e9ef8c158f",
+        "what": "her lot withdrawn: its trip called off with it"
+      },
+      "sha256": "d7d63940c4daa9ec80fc3c23c03d6f62c0c8a112a27ed58952379eafec2a08e7",
+      "bytes": 4322
     },
     "trip_her_mine_asked.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "a transporter asked; its yes waited for"
       },
-      "sha256": "27f91b51bd3feb74433418495e51dd8b01124d3a6dcca2b25f933af645e62544",
-      "bytes": 69762
+      "sha256": "ff524c234e800febc2fbae2c00776b55d2f885fe565bfff63072757937a0f7d8",
+      "bytes": 70998
     },
     "trip_her_mine_assigned.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "the transporter's yes: her Pay"
       },
-      "sha256": "a24834acbd31f674dd23f4148ff265b3fd8e87bf08687899215e35d5ba351f00",
-      "bytes": 69692
+      "sha256": "afaf10531613a688e8a2f669a07bba24e0e9904d917899fa7c8123974b4d820d",
+      "bytes": 70928
     },
     "trip_her_mine_called_off.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_cd894d8fa236b427fe63",
-        "order_id": "ord_6ea3e392af918489655b",
+        "trip_id": "trp_9e4f98740045794c6ad0",
+        "order_id": "ord_5a0adba2ac78bdb1cfbb",
         "what": "called off by her",
-        "asked_of_the_team_trip_id": "trp_dc46c7ff4089c9e4a201"
+        "asked_of_the_team_trip_id": "trp_3268165d2676026a7144"
       },
-      "sha256": "580117fe4355ac5c6d15df4051098bf88aabc8648ae18ced3e8e3514dad1fce5",
-      "bytes": 55065
+      "sha256": "c8eb60ef31c2d0077ef83e6b38fbfefcbfdea081ef5ab1acac116131d1a84d9b",
+      "bytes": 55957
     },
     "trip_her_mine_confirmed.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "the price confirmed; no transporter asked"
       },
-      "sha256": "dd82247af241fb9d3ffabab5e19a4dabe347cd66188270b06c8e45c37618b576",
-      "bytes": 69744
+      "sha256": "cc0489872c4445d9d19d3aa76c5cd67f267cd67febe04309ca05060ffd087b1b",
+      "bytes": 70980
     },
     "trip_her_mine_last.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "picked up, her word said",
-        "called_off_trip_id": "trp_f1e0b740fc29985e3770"
+        "called_off_trip_id": "trp_e2473dd57196d5015fa3"
       },
-      "sha256": "080bd35902bf9155a0449cdfe97ea33fb8f34ee6c53f984133837c96edd7baff",
-      "bytes": 82550
+      "sha256": "059766ee66c2a298ef4af051c7e73a85db202275a9f8ee6aa1f85d70aa5a45f2",
+      "bytes": 83958
     },
     "trip_her_mine_link_made.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her link made, not paid"
       },
-      "sha256": "bb6c3745dd7926c058cf524896c778732105a987baadf15715f07be9334b0d4f",
-      "bytes": 69899
+      "sha256": "00c9cecf004df6b81612420edd3fec4c52277655bb2f83ca5b8885b561cb0e3a",
+      "bytes": 71135
     },
     "trip_her_mine_paid.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "paid by Cashfree's verified word"
       },
-      "sha256": "967cad473831ff0ddf8b307ff3ba49b9df0ab10398198a6287ba89a77e03d546",
-      "bytes": 69812
+      "sha256": "c339313678bad855547738005fc941602e1c2fe9e5f907d05e18de026e8b0e1f",
+      "bytes": 71048
     },
     "trip_her_mine_picked_up.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "the transporter's pickup recorded"
       },
-      "sha256": "398a38909695bd8881d31aa1672d07a21f774bb5cd43a6b47a4fe216d2cc111d",
-      "bytes": 70328
+      "sha256": "13384b5674739eaf08f322a8cf3a0a1e1f8839e6b5c97b3c83e58123562a3dbd",
+      "bytes": 71564
     },
     "trip_her_mine_production.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_dc46c7ff4089c9e4a201",
-        "order_id": "ord_6781bd8b37b48082641e",
+        "trip_id": "trp_3268165d2676026a7144",
+        "order_id": "ord_09226d1d972436d314a9",
         "what": "a practice trip after the yes, on a production server"
       },
-      "sha256": "ea030473e7fc9baa5d350423f1bf941fd85cd8f378d40e49b69784112a099aab",
-      "bytes": 55341
+      "sha256": "bfd91dbdd12b4a2773beb274a3124337cab196d8306d7a5550ffaa5dd313755d",
+      "bytes": 56233
     },
     "trip_her_mine_requested.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "asked: AIAIC's estimate, the price not confirmed",
-        "lone_order_id": "ord_40843fe18690c7f0b18a",
-        "buyer_collects_order_id": "ord_74f088d5f4c7d4a864ae",
-        "other_side_trip_id": "trp_14657b863b1f72d4a9b2"
+        "lone_order_id": "ord_ce770631aff0d45a33e4",
+        "buyer_collects_order_id": "ord_63f6d051fa4ec3e3fa21",
+        "other_side_trip_id": "trp_29bc7e3bc29ed039b431"
       },
-      "sha256": "ec9b309923c7d262eea443214c652a8c6fbae7550c68b66f0e37905469dd1b9f",
-      "bytes": 69899
+      "sha256": "be92b40c57cbaf34e2b4801dbeb4839a34eb6056c1659a76d8224a799ef13460",
+      "bytes": 71135
     },
     "trip_her_notices.json": {
       "route": "GET /notifications",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her trip's notices: confirmed, the yes, paid",
-        "called_off_trip_id": "trp_f1e0b740fc29985e3770"
+        "called_off_trip_id": "trp_e2473dd57196d5015fa3"
       },
-      "sha256": "84d31f5caa76724a3e756cb9ec77bdf7cf0bf57b78c6425c2b6483d5469a3e5e",
-      "bytes": 8492
+      "sha256": "3a46f2f6a5eb509fc159de15694b2bdf3b532587c8ecd360972fd2f84d8e992c",
+      "bytes": 8581
     },
     "trip_her_pay_again.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/pay",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her press again: the link made already"
       },
-      "sha256": "2ca18dbf4004cd07ab30605141b30cf563e246ef046c218124f640b1218604ac",
+      "sha256": "afb2e09094d5a86f587f21e4597bf7e41c9bdc34bf7fae710bab281f6ee8c526",
       "bytes": 1629
     },
     "trip_her_pay_answer.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/pay",
       "status": 200,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her press: her link made"
       },
-      "sha256": "6dc05226f5f5c727013e82bccd1873141105a6f450a88a0d3e1611dbe4ec2dc3",
+      "sha256": "fce50a466d48473bd5d711f14e17e496d9b19a52a367af58c70cca28b7f3015c",
       "bytes": 1589
     },
     "trip_her_pay_before_yes.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/pay",
       "status": 409,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "her Pay before the transporter's yes"
       },
-      "sha256": "8b18a54cfc007c928d7e148fc8e7bec94b4ddcc5799b87eb8e2176db129eba7f",
+      "sha256": "e973cd22fd12f81729009940f9f66e914201739265996d2f91167b508fe87e8a",
       "bytes": 1221
     },
     "trip_her_pay_notice_unknown.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/pay",
       "status": 409,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "a press with no sentence's version AIAIC holds"
       },
-      "sha256": "8953e57381d431f1c838c43b5314d08ae52040cf5f7f805d6fdde921c5d3d74f",
+      "sha256": "0f9fb79744f8232b27f51b470dffa2687a1e91e164f6e13b83509f941d151aad",
       "bytes": 2542
     },
     "trip_her_pay_phone_refused.json": {
       "route": "POST /farmer/trade/trips/{trip_id}/pay",
       "status": 422,
       "scene": {
-        "trip_id": "trp_d07a487c546fe9b7f9f9",
-        "order_id": "ord_d436cef6aab3659030c1",
+        "trip_id": "trp_0c6cc2cd1417856784f0",
+        "order_id": "ord_e354163c7c5a0ac8259a",
         "what": "a phone typed on a practice trip"
       },
-      "sha256": "d669da6105a1d7df8cec949be589ce21ada78f696f86e98e8341026a9c500a6a",
+      "sha256": "281986ddfbb4f4421a0ed04b1898da2b3c1221c8874583803e87cd93c63299c2",
       "bytes": 1224
+    },
+    "trip_her_pay_practice_no_version.json": {
+      "route": "POST /farmer/trade/trips/{trip_id}/pay",
+      "status": 200,
+      "scene": {
+        "trip_id": "trp_139f480cfcc60541b6eb",
+        "listing_id": "lst_3062cc5551cfaa7fb716",
+        "what": "her practice Pay with no sentence's version and no language: taken at once"
+      },
+      "sha256": "b056050088da063f0f4eb182960de1bf060c83f43d625794d5d4bed1e1ac64f3",
+      "bytes": 1563
     }
   }
 }

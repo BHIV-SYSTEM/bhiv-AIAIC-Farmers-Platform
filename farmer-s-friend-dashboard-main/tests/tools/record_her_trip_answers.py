@@ -1,4 +1,5 @@
-"""RECORD AIAIC'S ANSWERS TO A FARMER'S OWN TRIP, AS ANNAPOORNA'S TRIP STEPS READ THEM (29 Nov 2026; lane A2b, item 1).
+"""RECORD AIAIC'S ANSWERS TO A FARMER'S OWN TRIP, AS ANNAPOORNA'S TRIP STEPS READ THEM (29 Nov 2026; lane A2b, item 1;
+her LOT's own trip and the practice Pay with no sentence since 3 Dec 2026, lane A3).
 
 WHY THIS FILE: Annapoorna's suites replay real answers of AIAIC's real routes (`tests/fixtures/aiaic/`). AIAIC's own
 recorders record the trips as AIAIC's team, a buyer and a transporter read them (AIAIC's
@@ -206,6 +207,8 @@ def world() -> None:
 
 
 ASK = "/farmer/trade/trips"
+WORD = "/farmer/trade/trips/{trip_id}/word"
+PAY = "/farmer/trade/trips/{trip_id}/pay"
 
 
 def her_trip(f: dict, scene: str) -> dict:
@@ -269,7 +272,6 @@ def main() -> None:
     # ---------------------------------------------- the team confirms her price, asks a transporter, the transporter's yes
     tid = a["trip_id"]
     pay = f"/farmer/trade/trips/{tid}/pay"
-    PAY = "/farmer/trade/trips/{trip_id}/pay"
     K.confirm(client, W, a["trip"], price_confirmed=True)
     get("trip_her_mine_confirmed", "/farmer/trade", f1["token"], sc(a, "the price confirmed; no transporter asked"))
     K.assign(client, W, tid, t1)
@@ -303,7 +305,6 @@ def main() -> None:
          {"stage": "pickup", "status": "done", "detail": {"quantity_q": 20}}, 201)
     get("trip_her_mine_picked_up", "/farmer/trade", f1["token"], sc(a, "the transporter's pickup recorded"))
     word = f"/farmer/trade/trips/{tid}/word"
-    WORD = "/farmer/trade/trips/{trip_id}/word"
     post("trip_her_handed_over", f1["token"], word, WORD, {"word": "handed_over"}, 201, sc(a, "her word"))
     post("trip_her_handed_over_again", f1["token"], word, WORD, {"word": "handed_over"}, 200, sc(a, "her word again"))
     off = "/farmer/trade/trips/{trip_id}/call-off"
@@ -345,6 +346,73 @@ def main() -> None:
             os.environ.pop(k, None)
         for k, v in SANDBOX.items():
             os.environ[k] = v
+
+    # ------------------------- HER LOT'S OWN TRIP (route 20 with her lot and where it goes: lane R7 of AIAIC, 2 Dec 2026;
+    # recorded here since 3 Dec 2026, lane A3): asked, again, refused by AIAIC's lists and its days, the mandis her ask
+    # offers, the transporter's yes, her practice Pay with no sentence (route 21 since AIAIC's lane D2: one request), her
+    # "It arrived" before and after the pickup, a problem on the road, her notices, her lot withdrawn with its live trip
+    lot = K.her_lot(client, f1, q=12)
+    LOT = {"listing_id": lot, "to": K.TO_MANDI, "wanted_on": K.day(3)}
+    la = post("trip_her_lot_ask_answer", f1["token"], ASK, ASK, LOT, 201,
+              {"listing_id": lot, "what": "her lot's trip, asked"})
+    lt = {"trip_id": la["trip_id"], "order_id": "", "listing_id": lot}
+    lsc = lambda what: {"trip_id": lt["trip_id"], "listing_id": lot, "what": what}  # noqa: E731
+    post("trip_her_lot_ask_already", f1["token"], ASK, ASK, LOT, 200, lsc("her lot's ask again: the trip she asked"))
+    lot2 = K.her_lot(client, f2, q=8)
+    for name, to, status, what in (
+            ("trip_her_lot_ask_mandi_not_held", {"kind": "mandi", "name": "No Such Mandi"}, 422, "a mandi AIAIC lists none of"),
+            ("trip_her_lot_ask_mandi_ambiguous", {"kind": "mandi", "name": "Ramnagar APMC"}, 409,
+             "a mandi name AIAIC lists twice")):
+        post(name, f2["token"], ASK, ASK, {"listing_id": lot2, "to": to, "wanted_on": K.day(3)}, status,
+             {"listing_id": lot2, "what": what})
+    post("trip_her_lot_ask_day_refused", f2["token"], ASK, ASK,
+         {"listing_id": lot2, "to": K.TO_MANDI, "wanted_on": K.day(400)}, 422,
+         {"listing_id": lot2, "what": "a day past the days the owner set"})
+    near = client.get("/transport/nearby-mandis", params={"state": "mh", "district": "Nashik", "limit": 8},
+                      headers={"Authorization": f"Bearer {f1['token']}"})
+    assert near.status_code == 200, near.text[:300]
+    save("trip_her_lot_nearby", "GET /transport/nearby-mandis",
+         {"params": {"state": "mh", "district": "Nashik", "limit": 8}}, near,
+         {"listing_id": lot, "what": "the mandis nearest her lot's district, her ask's places"})
+    get("trip_her_lot_mine_requested", "/farmer/trade", f1["token"], lsc("her lot's trip asked: AIAIC's estimate"))
+    ltid = lt["trip_id"]
+    lword = f"/farmer/trade/trips/{ltid}/word"
+    K.confirm(client, W, la["trip"], price_confirmed=True)
+    K.assign(client, W, ltid, t1)
+    post("trip_her_lot_arrived_before_yes", f1["token"], lword, WORD, {"word": "arrived"}, 409,
+         lsc("her It arrived before the transporter's yes"))
+    K.yes(client, t1, ltid)
+    get("trip_her_lot_mine_assigned", "/farmer/trade", f1["token"], lsc("the transporter's yes on her lot's trip"))
+    post("trip_her_pay_practice_no_version", f1["token"], f"/farmer/trade/trips/{ltid}/pay", PAY, {}, 200,
+         lsc("her practice Pay with no sentence's version and no language: taken at once"))
+    post("trip_her_lot_arrived_before_pickup", f1["token"], lword, WORD, {"word": "arrived"}, 201,
+         lsc("her It arrived before any pickup: her word only"))
+    send(W["admin"], f"/trade/trips/{ltid}/steps", {"tenant_id": TENANT, "stage": "pickup", "status": "done",
+                                                    "evidence_kind": "operator_observed"}, 201)
+    get("trip_her_lot_mine_picked_up", "/farmer/trade", f1["token"], lsc("the pickup of her lot recorded"))
+    post("trip_her_lot_arrived", f1["token"], lword, WORD, {"word": "arrived"}, 201,
+         lsc("her It arrived after the pickup: the delivery"))
+    post("trip_her_lot_arrived_again", f1["token"], lword, WORD, {"word": "arrived"}, 200,
+         lsc("her It arrived again"))
+    get("trip_her_lot_mine_delivered", "/farmer/trade", f1["token"], lsc("her lot's trip delivered"))
+    # a problem on the road on another lot's trip
+    lot3 = K.her_lot(client, f1, q=6)
+    p3 = send(f1["token"], ASK, {"listing_id": lot3, "to": K.TO_MANDI, "wanted_on": K.day(4)}, 201)
+    K.confirm(client, W, p3["trip"], price_confirmed=True)
+    K.assign(client, W, p3["trip_id"], t2)
+    K.yes(client, t2, p3["trip_id"])
+    post("trip_her_lot_problem", f1["token"], f"/farmer/trade/trips/{p3['trip_id']}/word", WORD,
+         {"word": "problem", "kind": "delay"}, 201,
+         {"trip_id": p3["trip_id"], "listing_id": lot3, "what": "her word: a problem on the road (a delay)"})
+    get("trip_her_lot_notices", "/notifications", f1["token"], lsc("her lot's trip notices"))
+    # her lot withdrawn while its trip is live: AIAIC calls the trip off with it and says so
+    lot4 = K.her_lot(client, f2, q=5)
+    w4 = send(f2["token"], ASK, {"listing_id": lot4, "to": K.TO_MANDI, "wanted_on": K.day(5)}, 201)
+    get("trip_her_lot_mine_before_withdrawal", "/farmer/trade", f2["token"],
+        {"trip_id": w4["trip_id"], "listing_id": lot4, "what": "her lot with its live trip, before Stop selling this"})
+    post("trip_her_lot_withdrawn", f2["token"], f"/farmer/trade/listings/{lot4}/withdraw",
+         "/farmer/trade/listings/{listing_id}/withdraw", {}, 200,
+         {"trip_id": w4["trip_id"], "listing_id": lot4, "what": "her lot withdrawn: its trip called off with it"})
 
     manifest()
     _empty()

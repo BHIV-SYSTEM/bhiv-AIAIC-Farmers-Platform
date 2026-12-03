@@ -1,0 +1,154 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/trips",
+    "at": "2026-12-03T05:01:04+00:00",
+    "status": 422,
+    "request": {
+      "body": {
+        "listing_id": "lst_7ef49a0c09c0a944d70e",
+        "to": {
+          "kind": "mandi",
+          "name": "No Such Mandi"
+        },
+        "wanted_on": "2026-12-06"
+      }
+    },
+    "scene": {
+      "listing_id": "lst_7ef49a0c09c0a944d70e",
+      "what": "a mandi AIAIC lists none of"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "detail": {
+      "reason_code": "mandi_not_held",
+      "message": "No mandi of that name is in AIAIC's list of mandis: pick one from the list (suggestions).",
+      "suggestions": [
+        {
+          "mandi": "Nashik(Devlali) APMC",
+          "state": "maharashtra",
+          "district": "Nashik",
+          "district_key": "nashik",
+          "names": {
+            "en": "Nashik(Devlali) APMC",
+            "translated": {
+              "mr": false,
+              "hi": false
+            },
+            "mr": "नाशिक (Devlali) बाजार समिती",
+            "hi": "नासिक (Devlali) मंडी"
+          },
+          "district_names": {
+            "en": "Nashik",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "नाशिक",
+            "hi": "नासिक"
+          }
+        },
+        {
+          "mandi": "APMC Dindori",
+          "state": "maharashtra",
+          "district": "Nashik",
+          "district_key": "nashik",
+          "names": {
+            "en": "APMC Dindori",
+            "translated": {
+              "mr": false,
+              "hi": false
+            },
+            "mr": "Dindori बाजार समिती",
+            "hi": "Dindori मंडी"
+          },
+          "district_names": {
+            "en": "Nashik",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "नाशिक",
+            "hi": "नासिक"
+          }
+        },
+        {
+          "mandi": "APMC Pimpalgaon Baswant",
+          "state": "maharashtra",
+          "district": "Nashik",
+          "district_key": "nashik",
+          "names": {
+            "en": "APMC Pimpalgaon Baswant",
+            "translated": {
+              "mr": false,
+              "hi": false
+            },
+            "mr": "Pimpalgaon Baswant बाजार समिती",
+            "hi": "Pimpalgaon Baswant मंडी"
+          },
+          "district_names": {
+            "en": "Nashik",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "नाशिक",
+            "hi": "नासिक"
+          }
+        },
+        {
+          "mandi": "APMC Ghoti",
+          "state": "maharashtra",
+          "district": "Nashik",
+          "district_key": "nashik",
+          "names": {
+            "en": "APMC Ghoti",
+            "translated": {
+              "mr": true,
+              "hi": false
+            },
+            "mr": "घोटी बाजार समिती",
+            "hi": "Ghoti मंडी"
+          },
+          "district_names": {
+            "en": "Nashik",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "नाशिक",
+            "hi": "नासिक"
+          }
+        },
+        {
+          "mandi": "Dindori(Vani)",
+          "state": "maharashtra",
+          "district": "Nashik",
+          "district_key": "nashik",
+          "names": {
+            "en": "Dindori(Vani)",
+            "translated": {
+              "mr": false,
+              "hi": false
+            },
+            "mr": "Dindori (Vani) बाजार समिती",
+            "hi": "Dindori (Vani) मंडी"
+          },
+          "district_names": {
+            "en": "Nashik",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "नाशिक",
+            "hi": "नासिक"
+          }
+        }
+      ],
+      "values": {
+        "field": "to.name"
+      }
+    }
+  }
+}
