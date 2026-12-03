@@ -536,7 +536,6 @@ const SENDING_KEYS = [
   "stale",
 ] as const;
 
-/** Her steps as AIAIC says them (audit of 28 Oct 2026, MONEY-11): three facts, never worked out here. */
 /** Her word after a hand transfer as AIAIC says it may be said (Q37, `from_aiaic.reached_word`), field by field: null when
  * AIAIC sends none (her newest send is no hand transfer, or an AIAIC without it). AIAIC's English sentence and its code
  * are read only as "said" (her app words it). */
@@ -586,6 +585,7 @@ function smallerSendOf(raw: unknown): SmallerSend | null {
   };
 }
 
+/** Her steps as AIAIC says them (audit of 28 Oct 2026, MONEY-11): three facts, never worked out here. */
 function stepsOf(raw: unknown): { buyer_paid: boolean; sent: boolean; reached: boolean } | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
@@ -1479,13 +1479,13 @@ export async function payMyTrip(
   return r.ok ? { ok: true, data: payAnswerOf(r.data) } : r;
 }
 
-/** POST /farmer/trade/trips/{id}/word (route 22): "I handed it over", her confirmation of the pickup, kept by AIAIC once
- *  as her word; said again, AIAIC answers with the first (`already_said`). */
 /**
  * HER LOT'S OWN TRIP ASKED (route 20 with her lot: AIAIC's lane R7, 2 Dec 2026; lane A3, 3 Dec 2026): her open lot, where
- * it goes (a mandi from AIAIC's own list, sent by its listed name with its state and district so no two share it), and the
- * day. AIAIC decides the rest: its refusals (`lot_trips_off`, `lot_not_open`, `mandi_not_held` with suggestions,
- * `mandi_ambiguous` with candidates, `wanted_on_invalid` with its range, ...) come back as AIAIC's problem.
+ * it goes (a mandi from AIAIC's own list, sent by its listed name with its state and district so no two share it; or a
+ * WDRA-registered warehouse from AIAIC's WDRA list, sent by its registration alone: lane A3's builder 3), and the day.
+ * AIAIC decides the rest: its refusals (`lot_trips_off`, `lot_not_open`, `mandi_not_held` with suggestions,
+ * `mandi_ambiguous` with candidates, `warehouse_not_held`, `wanted_on_invalid` with its range, ...) come back as AIAIC's
+ * problem.
  */
 export async function askForLotTrip(
   key: string,
@@ -1551,6 +1551,8 @@ export async function sayOfMyLotTrip(
   };
 }
 
+/** POST /farmer/trade/trips/{id}/word (route 22): "I handed it over", her confirmation of the pickup, kept by AIAIC once
+ *  as her word; said again, AIAIC answers with the first (`already_said`). */
 export async function sayHandedOver(
   key: string,
   tripId: string,

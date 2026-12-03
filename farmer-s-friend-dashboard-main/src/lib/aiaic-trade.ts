@@ -315,7 +315,6 @@ export type AiaicMine = {
   sell_notice?: SellNotice | null | undefined;
 };
 
-/** What the server adds to her answer: the names of crops and districts in her language, from AIAIC's own lists. */
 /** AIAIC's sell sentence (`GET /farmer/trade` `sell_notice`, its E-DR11): the version she must be shown now and every
  *  version AIAIC still takes on a sale (the lot keeps the version of the words she was shown). AIAIC's own English
  *  stays on her server: her app words each version it holds in her language (`aiaic.sell.notice.<version>`). */
@@ -341,6 +340,7 @@ export function sellNoticeShown(sn: SellNotice | null | undefined): {
   return held ? { version: held, held: false } : { version: null, held: true };
 }
 
+/** What the server adds to her answer: the names of crops and districts in her language, from AIAIC's own lists. */
 export type MineForScreen = {
   mine: AiaicMine;
   cropNames: Record<string, string>;

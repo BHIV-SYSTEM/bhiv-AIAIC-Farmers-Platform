@@ -351,8 +351,8 @@ export const payMyTrip = createServerFn({ method: "POST" })
     return pay(key, trip_id, rest);
   });
 
-/** "I handed it over": her word on her trip, kept by AIAIC once. */
-/** Her lot's own trip asked (lane A3): her lot, a mandi from AIAIC's list (its name, state and district) and the day. */
+/** Her lot's own trip asked (lane A3): her lot, where it goes (a mandi from AIAIC's list by its name, state and district,
+ *  or a warehouse of AIAIC's WDRA list by its registration) and the day. */
 export const askMyLotTrip = createServerFn({ method: "POST" })
   .validator((d: unknown) =>
     z
@@ -403,6 +403,7 @@ export const sayOfMyLotTrip = createServerFn({ method: "POST" })
     return say(data.key, data.trip_id, data.word, data.kind);
   });
 
+/** "I handed it over": her word on her trip, kept by AIAIC once. */
 export const sayHandedOver = createServerFn({ method: "POST" })
   .validator((d: unknown) => z.object({ key: pressKey, trip_id: tripId }).parse(d))
   .handler(async ({ data }) => {
