@@ -2578,6 +2578,11 @@ function suite(app: App, window: Window & typeof globalThis) {
               !text.includes(words(lang, "aiaic.problem.aiaic_unavailable")),
               `${lang}: never as AIAIC not answering`,
             );
+            // lane A4 (A4-UNAVAILABLE): nor as a press whose answer did not come back (its own code since 4 Dec 2026)
+            ok(
+              !text.includes(words(lang, "aiaic.problem.aiaic_answer_lost")),
+              `${lang}: never as AIAIC's answer not come back`,
+            );
             assert.equal(
               kept.textContent,
               words(lang, "aiaic.problem.kept"),

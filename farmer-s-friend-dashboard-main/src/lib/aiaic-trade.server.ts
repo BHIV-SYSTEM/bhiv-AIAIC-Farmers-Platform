@@ -238,6 +238,11 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
   // A SALE CALL IS HERS OR NONE (audit of 28 Oct 2026, PRIVACY-09): it never falls back to a shared account, so her
   // payment details or her sale can never go under another account's record
   if (opts.as === "trade" && !her) return { ok: false, problem: problem("sign_in_to_sell") };
+  // A WRITE WHOSE ANSWER DID NOT COME BACK (lane A4, A4-UNAVAILABLE): its call thrown, a proxy's error page, or a 5xx
+  // with no reason of AIAIC's: AIAIC may have taken it, so it is never said as "nothing was changed" (a read is: it
+  // changes nothing); the same press goes again with its same key (`answerLanded`)
+  const isWrite = (opts.method ?? "GET") === "POST";
+  const lost = isWrite ? "aiaic_answer_lost" : "aiaic_unavailable";
   const url = new URL(`${baseUrl}${opts.path}`);
   for (const [k, v] of Object.entries(opts.query ?? {})) {
     if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, String(v));
@@ -268,12 +273,12 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
       // changed"; the same press goes again with its same key (`answerLanded`)
       return {
         ok: false,
-        problem: problem(isTimeout(error) ? "aiaic_timed_out" : "aiaic_unavailable"),
+        problem: problem(isTimeout(error) ? "aiaic_timed_out" : lost),
       };
     }
     const text = await res.text();
     if (isTunnelErrorBody(text))
-      return { ok: false, problem: problem("aiaic_unavailable", { status: res.status }) };
+      return { ok: false, problem: problem(lost, { status: res.status }) };
     if (res.status === 401 && her) {
       // HER token is no longer taken (expired, or her account is no longer in use): her session is dropped and the app
       // says so once. A public read goes again as this device (its answer does not depend on who asked); her sale is
@@ -305,11 +310,16 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
         }),
       };
     }
-    if (!res.ok)
+    if (!res.ok) {
+      const refused = refusalOf(res.status, json, res.headers.get("x-aiaic-refused"));
       return {
         ok: false,
-        problem: refusalOf(res.status, json, res.headers.get("x-aiaic-refused")),
+        problem:
+          isWrite && refused.code === "aiaic_unavailable"
+            ? problem("aiaic_answer_lost", { status: refused.status })
+            : refused,
       };
+    }
     return { ok: true, data: json as T };
   }
   return { ok: false, problem: problem("aiaic_unavailable") };

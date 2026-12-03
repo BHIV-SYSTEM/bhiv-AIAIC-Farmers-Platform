@@ -1080,7 +1080,9 @@ test("A19 ANN-3 MSRTC's official chart is said in her language; its full English
 
 test("A20 ANN-4/ANN-6 a press never hangs, and AIAIC's crisis card turns the whole page into it", async () => {
   const thrown = await pressed<true>(() => Promise.reject(new Error("this server not reached")));
-  assert.equal(!thrown.ok ? thrown.problem.code : "", "aiaic_unavailable");
+  // lane A4 (A4-UNAVAILABLE, 4 Dec 2026): a press lost may have reached AIAIC: said as its answer not come back, never
+  // "Nothing was changed" (the contact suite's C15)
+  assert.equal(!thrown.ok ? thrown.problem.code : "", "aiaic_answer_lost");
   assert.deepEqual(await pressed(() => Promise.resolve({ ok: true as const, data: 7 })), {
     ok: true,
     data: 7,

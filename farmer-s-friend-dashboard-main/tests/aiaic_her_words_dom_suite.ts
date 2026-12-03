@@ -681,10 +681,16 @@ function suite(app: App, window: Window & typeof globalThis) {
       assert.equal(
         app.trade.lostCallCode(),
         "aiaic_unavailable",
-        "a phone online: AIAIC not answering",
+        "a phone online: a read lost is AIAIC not answering",
       );
       const s = await app.trade.pressed(lost);
-      ok(!s.ok && s.problem.code === "aiaic_unavailable", "said as AIAIC not answering, as before");
+      // lane A4 (A4-UNAVAILABLE, 4 Dec 2026): a press lost with the phone online may have reached AIAIC, so it is said as
+      // its answer not come back, never "Nothing was changed" (the contact suite's C15 and C16)
+      ok(
+        !s.ok && s.problem.code === "aiaic_answer_lost",
+        "a press lost: its answer did not come back",
+      );
+      ok(!app.trade.answerLanded(s), "nothing landed: the same press keeps its key");
     } finally {
       phoneOffline(false);
     }

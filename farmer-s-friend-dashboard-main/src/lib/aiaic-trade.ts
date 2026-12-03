@@ -400,6 +400,9 @@ export const APP_PROBLEMS = [
   "aiaic_account_not_a_farmer",
   "aiaic_account_not_practice",
   "aiaic_unavailable",
+  // a PRESS whose answer did not come back (lane A4, A4-UNAVAILABLE): AIAIC may have taken it, so nothing is claimed of
+  // what it recorded (a read lost is `aiaic_unavailable`: a read changes nothing)
+  "aiaic_answer_lost",
   "aiaic_timed_out",
   "aiaic_answer_unreadable",
   "aiaic_busy",
@@ -466,26 +469,29 @@ export function pressKeyHolder() {
 /**
  * WHOSE IS A CALL THAT NEVER CAME BACK (the Crowe round's T2-ANN-02; lane A3, 3 Dec 2026): this phone's when the browser
  * says it has no network now (`navigator.onLine` false: the phone knows it is offline), said as such (`phone_offline`),
- * never as AIAIC not answering; else AIAIC's (`aiaic_unavailable`), as before. Nothing is sent by itself when the network
- * is back: she presses again (the same press keeps its key: `answerLanded`).
+ * never as AIAIC not answering; else AIAIC's. Nothing is sent by itself when the network is back: she presses again (the
+ * same press keeps its key: `answerLanded`). A READ lost is `aiaic_unavailable` ("Nothing was changed": a read changes
+ * nothing); A PRESS lost is `aiaic_answer_lost` (lane A4, A4-UNAVAILABLE): her server may have taken the call and AIAIC
+ * recorded it, so nothing is claimed of what AIAIC recorded; she looks at the page again before pressing again.
  */
-export function lostCallCode(): "phone_offline" | "aiaic_unavailable" {
-  return typeof navigator !== "undefined" && navigator.onLine === false
-    ? "phone_offline"
-    : "aiaic_unavailable";
+export function lostCallCode(
+  kind: "read" | "press" = "read",
+): "phone_offline" | "aiaic_unavailable" | "aiaic_answer_lost" {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return "phone_offline";
+  return kind === "press" ? "aiaic_answer_lost" : "aiaic_unavailable";
 }
 
 /**
  * One press's call to this app's server, never left hanging: a call that throws (this server not reached, the page
- * offline, an input this server refuses) is said as "AIAIC is not answering", or as this phone having no network when
- * the phone says so (`lostCallCode`), so the screen says it and gives the buttons back. Every press of the AIAIC screens
- * goes through it (`usePress`).
+ * offline, an input this server refuses) is said as a press whose answer did not come back (`aiaic_answer_lost`: it
+ * may have reached AIAIC; lane A4), or as this phone having no network when the phone says so (`lostCallCode`), so the
+ * screen says it and gives the buttons back. Every press of the AIAIC screens goes through it (`usePress`).
  */
 export async function pressed<T>(run: () => Promise<AiaicResult<T>>): Promise<AiaicResult<T>> {
   try {
     return await run();
   } catch {
-    return { ok: false, problem: problem(lostCallCode()) };
+    return { ok: false, problem: problem(lostCallCode("press")) };
   }
 }
 

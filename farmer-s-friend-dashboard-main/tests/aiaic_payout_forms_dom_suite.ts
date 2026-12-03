@@ -612,7 +612,13 @@ function suite(app: App, window: Window & typeof globalThis) {
   // ----------------------------------------------------------------------------------------- what is on screen
   const refusalLines = (lang: Lang) =>
     Object.entries(DICTS[lang])
-      .filter(([k]) => k.startsWith("aiaic.refused.") || k === "aiaic.problem.aiaic_unavailable")
+      .filter(
+        ([k]) =>
+          k.startsWith("aiaic.refused.") ||
+          k === "aiaic.problem.aiaic_unavailable" ||
+          // lane A4: a press lost is said by its own code since A4-UNAVAILABLE (4 Dec 2026)
+          k === "aiaic.problem.aiaic_answer_lost",
+      )
       .map(([k, v]) => [k, String(v).split("{")[0]?.trim() ?? ""] as const)
       .filter(([, v]) => v.length >= 8);
   const RED = (cls: string) =>
@@ -1487,6 +1493,11 @@ function suite(app: App, window: Window & typeof globalThis) {
               assert.ok(
                 !shown.includes(words(lang, "aiaic.problem.aiaic_unavailable")),
                 `${what}: never "AIAIC is not answering" for a refusal AIAIC never made`,
+              );
+              // lane A4 (A4-UNAVAILABLE): nor as a press whose answer did not come back, its own code since 4 Dec 2026
+              assert.ok(
+                !shown.includes(words(lang, "aiaic.problem.aiaic_answer_lost")),
+                `${what}: never "AIAIC's answer did not come back" for a refusal AIAIC never made`,
               );
               for (const g of seen.given)
                 assert.ok(

@@ -73,7 +73,16 @@ net.Socket.prototype.connect = function guarded(this: net.Socket, ...args: unkno
   return this;
 } as typeof net.Socket.prototype.connect;
 
-type Queued = { method: string; path: string; status: number; body: unknown };
+/** An answer queued for AIAIC's route: its JSON body; or `text` sent as it is (a proxy's error page); or `throws` (the
+ * call lost on its way: no answer at all). */
+type Queued = {
+  method: string;
+  path: string;
+  status: number;
+  body: unknown;
+  text?: string;
+  throws?: boolean;
+};
 type Sent = { method: string; path: string; key: string | null; body: unknown; raw: string };
 const aiaic = { queue: [] as Queued[], sent: [] as Sent[] };
 /** AIAIC's crisis reader (as her trip suite stands it in): its recorded crisis answer, AIAIC's own phrases, each text read. */
@@ -110,10 +119,11 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
     outside.push(`no answer queued for ${method} ${url.pathname}`);
     throw new TypeError("no answer queued");
   }
-  const [a] = aiaic.queue.splice(i, 1);
-  return new Response(JSON.stringify((a as Queued).body), {
-    status: (a as Queued).status,
-    headers: { "content-type": "application/json" },
+  const [a] = aiaic.queue.splice(i, 1) as [Queued];
+  if (a.throws) throw new TypeError("the connection was lost on its way (the suite's stand-in)");
+  return new Response(a.text ?? JSON.stringify(a.body), {
+    status: a.status,
+    headers: { "content-type": a.text === undefined ? "application/json" : "text/html" },
   });
 }) as typeof fetch;
 const rejections: string[] = [];
@@ -370,7 +380,13 @@ function suite(app: App, window: Window & typeof globalThis) {
     scanFirst: app.scanFirst,
   };
   /** What her records' read answers now (a recording of AIAIC's `GET /farmer/trade`), and how often it was read. */
-  const records = { now: null as Recording | null, reads: 0, notices: null as Recording | null };
+  const records = {
+    now: null as Recording | null,
+    reads: 0,
+    notices: null as Recording | null,
+    /** her next press's call to her server fails on its way (her server not reached): C16 */
+    lostOnItsWay: false,
+  };
   const presses: { name: string; sent: unknown }[] = [];
   const unanswered: string[] = [];
   unansweredCalls = () => unanswered.splice(0);
@@ -429,6 +445,10 @@ function suite(app: App, window: Window & typeof globalThis) {
         }
         if (name && name in named) {
           presses.push({ name, sent: copy(data) });
+          if (records.lostOnItsWay) {
+            records.lostOnItsWay = false;
+            throw new TypeError("Failed to fetch (her server not reached: the suite's stand-in)");
+          }
           const fn = named[name as keyof typeof named];
           return { ...ctx, result: await shared.inProcess(fn as never, data, "handler") };
         }
@@ -1860,6 +1880,129 @@ function suite(app: App, window: Window & typeof globalThis) {
       ok(tid(m, "aiaic-contact-number-bad"), "she is asked to check it");
     } finally {
       await m.unmount();
+    }
+  });
+
+  // ================================================================================== A4-UNAVAILABLE
+
+  const SAID_UNCHANGED: Record<Lang, string> = {
+    en: "Nothing was changed.",
+    mr: "काहीही बदलले नाही.",
+    hi: "कुछ भी नहीं बदला।",
+  };
+  const NOT_KNOWN: Record<Lang, string> = { en: "not known", mr: "माहीत नाही", hi: "पता नहीं" };
+
+  test("C15 a press whose answer did not come back is never said as \"Nothing was changed\" (lane A4, A4-UNAVAILABLE): her server's write lost on its way, met by a proxy's error page, or answered 5xx with no reason of AIAIC's, and her browser's press lost before her server, are each `aiaic_answer_lost`, whose words (en, mr, hi) say it is not known whether it reached AIAIC and to look at the page again; its key is kept (nothing landed); AIAIC's own refusal before any change keeps its own code; a timed-out write keeps its own words; a read lost is still AIAIC not answering, and nothing changed (true of a read)", async () => {
+    fresh();
+    const key = "ann-0123456789abcdef01234567";
+    const choose = R("choose_with_buyer");
+    const oid = orderOf(choose);
+    const route = `/farmer/trade/orders/${oid}/contact`;
+    const body = {
+      choice: "with_buyer" as const,
+      notice_version: "ctn-1fc1ac2646e4",
+      shown_in: "en" as const,
+    };
+    const lostWrite = async (q: Partial<Queued>) => {
+      aiaic.queue.push({ method: "POST", path: route, status: 502, body: null, ...q });
+      return server.chooseContact(key, oid, body);
+    };
+    for (const [how, q] of [
+      ["lost on its way", { throws: true }],
+      ["a proxy's error page", { status: 502, text: "<html><body>502 Bad Gateway</body></html>" }],
+      [
+        "a 5xx with no reason of AIAIC's",
+        { status: 500, body: { detail: "Internal Server Error" } },
+      ],
+    ] as const) {
+      const r = await lostWrite(q);
+      ok(
+        !r.ok && r.problem.code === "aiaic_answer_lost",
+        `a write ${how}: its answer lost, never "nothing was changed"`,
+      );
+      ok(!app.trade.answerLanded(r), `a write ${how}: nothing landed, the press keeps its key`);
+    }
+    const own = await lostWrite({
+      status: 503,
+      body: { detail: { reason_code: "database_unavailable", message: "AIAIC's own refusal" } },
+    });
+    ok(
+      !own.ok && own.problem.code === "database_unavailable",
+      "AIAIC's own refusal keeps its own code",
+    );
+    aiaic.queue.push({ method: "GET", path: "/farmer/trade", status: 0, body: null, throws: true });
+    const read = await server.getMine("en");
+    ok(
+      !read.ok && read.problem.code === "aiaic_unavailable",
+      "a read lost: AIAIC not answering, as before",
+    );
+    const press = await app.trade.pressed(() => Promise.reject(new TypeError("Failed to fetch")));
+    ok(
+      !press.ok && press.problem.code === "aiaic_answer_lost",
+      "her browser's press lost before her server",
+    );
+    ok(!app.trade.answerLanded(press), "its key kept");
+    assert.equal(app.trade.lostCallCode(), "aiaic_unavailable", "a read's lost call, by default");
+    assert.equal(app.trade.lostCallCode("press"), "aiaic_answer_lost", "a press's");
+    ok(app.trade.APP_PROBLEMS.includes("aiaic_answer_lost"), "one of this app's own codes");
+    for (const lang of LANGS) {
+      const lost = words(lang, "aiaic.problem.aiaic_answer_lost");
+      ok(lost !== "aiaic.problem.aiaic_answer_lost", `${lang}: her words for it`);
+      ok(!lost.includes(SAID_UNCHANGED[lang]), `${lang}: never "Nothing was changed"`);
+      ok(lost.includes(NOT_KNOWN[lang]), `${lang}: it says it is not known`);
+      ok(
+        words(lang, "aiaic.problem.aiaic_unavailable").includes(SAID_UNCHANGED[lang]),
+        `${lang}: a read's line keeps it`,
+      );
+      if (lang !== "en")
+        ok(!/[A-Za-z]{2,}/.test(lost.replace(/AIAIC/g, "")), `${lang}: no English word`);
+    }
+  });
+
+  test('C16 on her card, her press whose answer did not come back is said in those words, never "Nothing was changed" (en, mr, hi), and her same press goes again with its same key', async () => {
+    fresh();
+    const choose = R("choose_with_buyer");
+    const oid = orderOf(choose);
+    for (const lang of LANGS) {
+      aiaic.sent.length = 0;
+      const m = await mount(lang, beforeHerChoice(oid), oid);
+      try {
+        aiaic.queue.push({
+          method: "POST",
+          path: `/farmer/trade/orders/${oid}/contact`,
+          status: 0,
+          body: null,
+          throws: true,
+        });
+        await tap(tid(m, "aiaic-contact-go-with_buyer"), "(A)'s press");
+        const text = m.card()?.textContent ?? "";
+        ok(
+          text.includes(words(lang, "aiaic.problem.aiaic_answer_lost")),
+          `${lang}: said as an answer that did not come back`,
+        );
+        ok(!text.includes(SAID_UNCHANGED[lang]), `${lang}: never "Nothing was changed"`);
+        queue(choose);
+        await tap(tid(m, "aiaic-contact-go-with_buyer"), "(A)'s press again");
+        assert.equal(aiaic.sent.length, 2, `${lang}: her press, then the same press again`);
+        assert.equal(aiaic.sent[1]?.key, aiaic.sent[0]?.key, `${lang}: with its same key`);
+      } finally {
+        await m.unmount();
+      }
+      // her press lost before her server (the server function's own call fails on its way): the same words
+      const m2 = await mount(lang, beforeHerChoice(oid), oid);
+      try {
+        records.lostOnItsWay = true;
+        await tap(tid(m2, "aiaic-contact-go-with_buyer"), "(A)'s press, her server not reached");
+        const text = m2.card()?.textContent ?? "";
+        ok(
+          text.includes(words(lang, "aiaic.problem.aiaic_answer_lost")),
+          `${lang}: her server not reached: the same words`,
+        );
+        ok(!text.includes(SAID_UNCHANGED[lang]), `${lang}: never "Nothing was changed"`);
+      } finally {
+        records.lostOnItsWay = false;
+        await m2.unmount();
+      }
     }
   });
 

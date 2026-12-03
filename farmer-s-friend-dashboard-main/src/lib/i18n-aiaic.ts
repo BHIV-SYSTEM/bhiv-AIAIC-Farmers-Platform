@@ -314,6 +314,9 @@ export const AIAIC_EN: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "The AIAIC account set on this server is a real farmer's. A guest's selling screens use only AIAIC's practice account.",
   "aiaic.problem.aiaic_unavailable": "AIAIC is not answering right now. Nothing was changed.",
+  // lane A4 (A4-UNAVAILABLE): a press whose answer did not come back: AIAIC may have taken it, so nothing is claimed
+  "aiaic.problem.aiaic_answer_lost":
+    "AIAIC's answer did not come back, so it is not known whether this reached AIAIC. Look at this page again before you press again.",
   // the Crowe round's T2-ANN-02 and T1-12 D6 (lane A3, 3 Dec 2026): a press this phone could not send, what stays on the
   // page, and a person to call
   "aiaic.problem.phone_offline":
@@ -2013,6 +2016,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "या सर्व्हरवर दिलेले AIAIC खाते खऱ्या शेतकऱ्याचे आहे. पाहुण्यासाठी विक्रीच्या स्क्रीन फक्त AIAIC चे सरावाचे खाते वापरतात.",
   "aiaic.problem.aiaic_unavailable": "AIAIC आत्ता उत्तर देत नाही. काहीही बदलले नाही.",
+  "aiaic.problem.aiaic_answer_lost":
+    "AIAIC चे उत्तर परत आले नाही, म्हणून हे AIAIC कडे पोहोचले का ते माहीत नाही. पुन्हा दाबण्यापूर्वी हे पान पुन्हा पाहा.",
   "aiaic.problem.phone_offline": "या फोनला आत्ता नेटवर्क नाही. नेटवर्क परत आल्यावर पुन्हा दाबा.",
   "aiaic.problem.kept": "या पानावरील तुमची उत्तरे जपून ठेवली आहेत.",
   "aiaic.problem.person": "व्यक्तीशी बोलायचे आहे? आमच्या मदत क्रमांकावर फोन करा: {phone}",
@@ -3698,6 +3703,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "इस सर्वर पर दिया गया AIAIC खाता असली किसान का है। अतिथि के लिए बिक्री की स्क्रीन सिर्फ़ AIAIC का अभ्यास खाता इस्तेमाल करती हैं।",
   "aiaic.problem.aiaic_unavailable": "AIAIC अभी जवाब नहीं दे रहा। कुछ भी नहीं बदला।",
+  "aiaic.problem.aiaic_answer_lost":
+    "AIAIC का जवाब वापस नहीं आया, इसलिए पता नहीं कि यह AIAIC तक पहुँचा या नहीं। फिर से दबाने से पहले यह पन्ना फिर से देखें।",
   "aiaic.problem.phone_offline":
     "इस फ़ोन में अभी नेटवर्क नहीं है। नेटवर्क वापस आने पर फिर से दबाएँ।",
   "aiaic.problem.kept": "इस पन्ने पर आपके जवाब रखे हुए हैं।",
