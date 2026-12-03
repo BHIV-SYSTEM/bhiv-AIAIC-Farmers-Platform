@@ -1532,7 +1532,7 @@ export const AIAIC_EN: Dict = {
   // what AIAIC's team did on her contact path (3 Dec 2026, lane A3; AIAIC's E-CONTACT-NOTICE)
   "aiaic.notice.contact.farmer_reached": "AIAIC's team spoke with you about this sale.",
   "aiaic.notice.contact.farmer_no_answer":
-    "AIAIC's team called you about this sale; nobody answered.",
+    "AIAIC's team tried to call you about this sale and could not reach you.",
   "aiaic.notice.contact.farmer_wrong_number":
     "AIAIC's team could not call you about this sale: the number given did not reach you.",
   "aiaic.notice.contact.buyer_reached": "AIAIC's team spoke with the buyer about this sale.",
@@ -1540,7 +1540,8 @@ export const AIAIC_EN: Dict = {
     "AIAIC's team called the buyer about this sale; nobody answered.",
   "aiaic.notice.contact.arranged": "AIAIC's team arranged the pickup with the buyer.",
   "aiaic.notice.contact.arranged_day": "AIAIC's team arranged the pickup with the buyer for {day}.",
-  "aiaic.notice.contact.could_not_reach": "AIAIC's team could not reach the buyer about this sale.",
+  "aiaic.notice.contact.could_not_reach":
+    "AIAIC's team could not reach you about this sale. Check the number you gave for it.",
   "aiaic.notice.contact.report_looked_into":
     "AIAIC's team looked into your report about the buyer.",
   "aiaic.notice.contact.outcome.buyer_spoken_to": "AIAIC's team spoke to the buyer.",
@@ -3070,7 +3071,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.notice.trip.other": "तुमचा प्रवास बदलला: पाहण्यासाठी तुमची विक्री उघडा.",
   "aiaic.notice.contact.farmer_reached": "AIAIC च्या टीमने या विक्रीबद्दल तुमच्याशी बोलणे केले.",
   "aiaic.notice.contact.farmer_no_answer":
-    "AIAIC च्या टीमने या विक्रीबद्दल तुम्हाला फोन केला; कोणी उत्तर दिले नाही.",
+    "AIAIC च्या टीमने या विक्रीबद्दल तुम्हाला फोन करण्याचा प्रयत्न केला, पण तुमच्याशी संपर्क झाला नाही.",
   "aiaic.notice.contact.farmer_wrong_number":
     "AIAIC ची टीम या विक्रीबद्दल तुम्हाला फोन करू शकली नाही: दिलेला नंबर तुमच्यापर्यंत पोहोचला नाही.",
   "aiaic.notice.contact.buyer_reached": "AIAIC च्या टीमने या विक्रीबद्दल खरेदीदाराशी बोलणे केले.",
@@ -3080,7 +3081,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.notice.contact.arranged_day":
     "AIAIC च्या टीमने खरेदीदारासोबत {day} साठी माल उचलण्याची व्यवस्था केली.",
   "aiaic.notice.contact.could_not_reach":
-    "AIAIC ची टीम या विक्रीबद्दल खरेदीदारापर्यंत पोहोचू शकली नाही.",
+    "AIAIC ची टीम या विक्रीबद्दल तुमच्याशी संपर्क करू शकली नाही. या विक्रीसाठी दिलेला तुमचा नंबर तपासा.",
   "aiaic.notice.contact.report_looked_into":
     "AIAIC च्या टीमने खरेदीदाराबद्दलची तुमची तक्रार तपासली.",
   "aiaic.notice.contact.outcome.buyer_spoken_to": "AIAIC च्या टीमने खरेदीदाराशी बोलणे केले.",
@@ -4599,7 +4600,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.notice.trip.other": "आपकी यात्रा बदली: देखने के लिए अपनी बिक्री खोलें।",
   "aiaic.notice.contact.farmer_reached": "AIAIC की टीम ने इस बिक्री के बारे में आपसे बात की।",
   "aiaic.notice.contact.farmer_no_answer":
-    "AIAIC की टीम ने इस बिक्री के बारे में आपको फ़ोन किया; किसी ने जवाब नहीं दिया।",
+    "AIAIC की टीम ने इस बिक्री के बारे में आपको फ़ोन करने की कोशिश की, पर आपसे बात नहीं हो पाई।",
   "aiaic.notice.contact.farmer_wrong_number":
     "AIAIC की टीम इस बिक्री के बारे में आपको फ़ोन नहीं कर सकी: दिया गया नंबर आप तक नहीं पहुँचा।",
   "aiaic.notice.contact.buyer_reached": "AIAIC की टीम ने इस बिक्री के बारे में खरीदार से बात की।",
@@ -4609,7 +4610,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.notice.contact.arranged_day":
     "AIAIC की टीम ने खरीदार के साथ {day} के लिए माल उठाने की व्यवस्था की।",
   "aiaic.notice.contact.could_not_reach":
-    "AIAIC की टीम इस बिक्री के बारे में खरीदार तक नहीं पहुँच सकी।",
+    "AIAIC की टीम इस बिक्री के बारे में आपसे संपर्क नहीं कर सकी। इस बिक्री के लिए दिया गया अपना नंबर जाँचें।",
   "aiaic.notice.contact.report_looked_into":
     "AIAIC की टीम ने खरीदार के बारे में आपकी शिकायत जाँची।",
   "aiaic.notice.contact.outcome.buyer_spoken_to": "AIAIC की टीम ने खरीदार से बात की।",

@@ -3717,6 +3717,45 @@ test("A79 what AIAIC's team did on her contact path (AIAIC's recorded notices, `
         );
     }
   }
+  // WHOSE CALL EACH LINE IS ABOUT (the check's A3C-01, 3 Dec 2026: AIAIC's `could_not_reach` is its team giving up on
+  // reaching HER, `contacts._FARMER_CALLS` and the design's 725 and 1751, "AIAIC could not reach you ... Check the
+  // number"; her line said the buyer, and this test held each line only to its own key's words): each call to her names
+  // her and never the buyer, each call to the buyer names the buyer, the team giving up on her says to check the number
+  // she gave, and a try that did not reach her never says nobody answered (AIAIC records `farmer_no_answer` also when
+  // someone else answered and she was not there, the design's 721)
+  const HER = { en: /\byou\b/, mr: /तुम/, hi: /आप/ };
+  const BUYER = { en: /buyer/i, mr: /खरेदीदार/, hi: /खरीदार/ };
+  const NUMBER = { en: /\bnumber\b/, mr: /नंबर/, hi: /नंबर/ };
+  const NOBODY = { en: /nobody answered|no one answered/i, mr: /कोणी उत्तर/, hi: /किसी ने जवाब/ };
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    for (const a of [
+      "farmer_reached",
+      "farmer_no_answer",
+      "farmer_wrong_number",
+      "could_not_reach",
+    ]) {
+      const said = t(`aiaic.notice.contact.${a}`);
+      assert.ok(
+        HER[lang].test(said) && !BUYER[lang].test(said),
+        `${lang} ${a}: about her, never the buyer: "${said}"`,
+      );
+    }
+    for (const a of ["buyer_reached", "buyer_no_answer"]) {
+      const said = t(`aiaic.notice.contact.${a}`);
+      assert.ok(BUYER[lang].test(said), `${lang} ${a}: about the buyer: "${said}"`);
+    }
+    const gaveUp = t("aiaic.notice.contact.could_not_reach");
+    assert.ok(
+      NUMBER[lang].test(gaveUp),
+      `${lang}: AIAIC giving up on her says to check her number: "${gaveUp}"`,
+    );
+    const tried = t("aiaic.notice.contact.farmer_no_answer");
+    assert.ok(
+      !NOBODY[lang].test(tried),
+      `${lang}: a try that did not reach her never says nobody answered: "${tried}"`,
+    );
+  }
   // DERIVED in memory (AIAIC may add an action; no recording holds a report looked into): said, never as a code
   const base = rows[0]?.body ?? {};
   for (const lang of LANGS) {
