@@ -96,7 +96,7 @@ export const STAGES = [
 ] as const;
 export type Stage = (typeof STAGES)[number];
 /** A step's status as AIAIC records it (its table's check: done, pending, failed). */
-export const STEP_STATUSES = ["done", "pending", "failed"] as const;
+export const STEP_STATUSES = ["done", "corrected", "pending", "failed"] as const;
 export type StepStatus = (typeof STEP_STATUSES)[number];
 
 export type DeliveryStep = {
@@ -107,6 +107,8 @@ export type DeliveryStep = {
   /** how AIAIC knows it (its closed list), or null */
   evidence: string | null;
   at: string;
+  /** a step AIAIC's team marked as recorded in error (status `corrected`, the Crowe round's T2B-09): why, AIAIC's code */
+  reason: string | null;
 };
 
 export type MoneyState =
@@ -248,6 +250,7 @@ export function deliverySteps(order: AiaicOrder): DeliveryStep[] {
     simulated: s.simulated === true,
     evidence: evidenceKindOf(s.evidence_kind),
     at: s.created_at,
+    reason: s.status === "corrected" ? (s.correction?.reason ?? null) : null,
   }));
 }
 

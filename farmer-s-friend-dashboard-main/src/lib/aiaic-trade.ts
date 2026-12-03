@@ -116,7 +116,23 @@ export type AiaicStep = {
   /** How the step is known, AIAIC's code (`evidence_kind`, Round 2): `buyer_confirmed` is the buyer's own "It arrived";
    * null when AIAIC sent none or a code not in its list (`EVIDENCE_KINDS`). */
   evidence_kind?: string | null | undefined;
+  /** A step AIAIC's team marked as recorded in error (the Crowe round's T2B-09, AIAIC's `correction`, status
+   *  `corrected`): why, from AIAIC's closed list (`CORRECTION_REASONS`; a code outside it is none), and when. */
+  correction?: { reason: string | null; at: string | null } | null | undefined;
 };
+
+/** Why AIAIC's team marked a step as recorded in error (AIAIC's `trade.store.CORRECTION_REASONS`, a closed list). */
+export const CORRECTION_REASONS = ["wrong_order", "did_not_happen", "wrong_stage"] as const;
+
+/** A corrected step's reason in her words, or null (none sent, or a code outside AIAIC's list). */
+export function correctionWords(
+  t: (key: string, vars?: Record<string, string | number>) => string,
+  reason: string | null | undefined,
+): string | null {
+  return reason && (CORRECTION_REASONS as readonly string[]).includes(reason)
+    ? t(`aiaic.step.correction.${reason}`)
+    : null;
+}
 
 /** HOW A STEP IS KNOWN, AIAIC's closed list (its `trade.store.EVIDENCE_KINDS`, Round 2): a code not in it is none. */
 export const EVIDENCE_KINDS = [

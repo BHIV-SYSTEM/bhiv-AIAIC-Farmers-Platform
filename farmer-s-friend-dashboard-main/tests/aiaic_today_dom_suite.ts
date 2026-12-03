@@ -4281,6 +4281,56 @@ function suite(app: App, window: Window & typeof globalThis) {
       }
   });
 
+  test("TD37 a step of her sale that AIAIC's team marked as recorded in error is said so on her home, with why, never as done (the Crowe round's T2B-09; lane A3, builder 2, 3 Dec 2026): on AIAIC's recording at 44ca2501 (sale_her_mine_step_corrected) her sale's delivery list says the pickup as recorded in error, corrected by AIAIC's team, with its reason; in English, Marathi and Hindi", async () => {
+    const file = path.join(FIXTURES, "sale_her_mine_step_corrected.json");
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(FIXTURES, "sale_recording_manifest.json"), "utf-8"),
+    ) as { files: Record<string, { sha256?: string }> };
+    assert.equal(
+      lfSha(file),
+      manifest.files["sale_her_mine_step_corrected.json"]?.sha256,
+      "the file its manifest names",
+    );
+    const rec = JSON.parse(fs.readFileSync(file, "utf-8")) as {
+      _recorded: { scene: { order_id: string; event_id: string } };
+      answer: Record<string, unknown>;
+    };
+    const id = rec._recorded.scene.order_id;
+    const raw = (rec.answer["orders"] as Record<string, unknown>[]).find(
+      (o) => o["order_id"] === id,
+    );
+    const step = ((raw?.["fulfilment"] ?? []) as Record<string, unknown>[]).find(
+      (s) => s["event_id"] === rec._recorded.scene.event_id,
+    );
+    ok(step && step["status"] === "corrected", "AIAIC's recorded corrected step");
+    const reason = String((step["correction"] as { reason: string }).reason);
+    for (const lang of ["en", "mr", "hi"] as const) {
+      const p = await mount(lang, screenOf(rec.answer, lang));
+      try {
+        await ready(p);
+        const li = saleCard(p, id).querySelector(
+          '[data-testid="today-state-delivery"] li[data-stage="pickup"]',
+        );
+        ok(li, `${lang}: the pickup on her delivery list`);
+        assert.equal(
+          li.getAttribute("data-step-status"),
+          "corrected",
+          `${lang}: never drawn as done`,
+        );
+        const said = (li.textContent ?? "").replace(/\s+/g, " ");
+        const want = `${words(lang, "aiaic.today.stage.pickup")}: ${words(lang, "aiaic.today.step.corrected")} (${words(lang, `aiaic.step.correction.${reason}`)})`;
+        ok(said.includes(want), `${lang}: said as recorded in error, with why: "${said}"`);
+        if (lang !== "en")
+          ok(
+            !/[A-Za-z]{2,}/.test(want.replace(/AIAIC/g, "")),
+            `${lang}: no English word but AIAIC's name`,
+          );
+      } finally {
+        await p.unmount();
+      }
+    }
+  });
+
   test("TD36 a group sale with no link made, where AIAIC holds people's word of a payment made outside it, says on her home's payment line what the group sale's own page says at its money step, AIAIC's sentence for her word, never the buyer's terms in its place (the Crowe round's AUD-ANN-F11; lane A3, builder 2, 3 Dec 2026): on AIAIC's recorded group journey (connected_farmer_mine_journey) given, DERIVED in memory and said, the money block AIAIC recorded for her word that she got the money (payout_mine_dlite_direct's direct sale: route direct, said_got); the recording as AIAIC sent it keeps the buyer's terms; in English, Marathi and Hindi", async () => {
     const direct = (DIRECT as Raw).orders.find(
       (o) => (o["money"] as Record<string, unknown> | undefined)?.["route"] === "direct",

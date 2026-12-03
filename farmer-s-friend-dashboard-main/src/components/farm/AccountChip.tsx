@@ -12,6 +12,7 @@ import {
   MessageCircleReply,
   PackageCheck,
   PhoneCall,
+  RotateCcw,
   Trash2,
   Truck,
   UserRound,
@@ -185,6 +186,8 @@ const TRADE_ICONS = {
   trade_trip: Truck,
   // what AIAIC's team did on her contact path (3 Dec 2026, lane A3)
   trade_contact_action: PhoneCall,
+  // a step of her sale marked by AIAIC's team as recorded in error (3 Dec 2026, lane A3; the Crowe round's T2B-09)
+  trade_step_corrected: RotateCcw,
 } as const;
 
 /**

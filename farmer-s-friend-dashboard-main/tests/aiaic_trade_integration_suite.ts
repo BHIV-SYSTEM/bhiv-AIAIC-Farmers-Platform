@@ -3739,6 +3739,100 @@ test("A79 what AIAIC's team did on her contact path (AIAIC's recorded notices, `
   assert.ok(/trade_contact_action:\s*PhoneCall/.test(chip), "drawn with its own icon");
 });
 
+test("A82 a step of her sale that AIAIC's team marked as recorded in error (the Crowe round's T2B-09, AIAIC 44ca2501; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings (sale_her_mine_step_corrected, sale_her_step_corrected_notices) her server keeps the step's status and why and when it was corrected, never who nor the request's trace; her sale's journey says the step as recorded in error, corrected by AIAIC's team, with why, never as done and never a key; a status her app holds no words for is said as AIAIC recorded it (DERIVED); her notice of it says the stage and why in her words, with its own icon, never a code; in en, mr and hi", () => {
+  type Scene = { _recorded: { route: string; scene: { order_id: string; event_id: string } } };
+  const rec = recorded("sale_her_mine_step_corrected") as unknown as Scene;
+  assert.equal(rec._recorded.route, "GET /farmer/trade", "AIAIC's recorded records");
+  const { order_id: id, event_id: ev } = rec._recorded.scene;
+  const raw = answer<{ orders: { order_id: string; fulfilment: Record<string, unknown>[] }[] }>(
+    "sale_her_mine_step_corrected",
+  ).orders.find((o) => o.order_id === id);
+  const rawStep = raw?.fulfilment.find((s) => s["event_id"] === ev);
+  assert.equal(rawStep?.["status"], "corrected", "AIAIC's recorded step, corrected");
+  const fix = rawStep?.["correction"] as { reason: string; at: string; by: string };
+  const order = mineOf("sale_her_mine_step_corrected").orders.find(
+    (o) => o.order_id === id,
+  ) as AiaicOrder;
+  const step = order.fulfilment.find((s) => s.event_id === ev);
+  assert.equal(step?.status, "corrected", "her server keeps the status");
+  assert.deepEqual(step?.correction, { reason: fix.reason, at: fix.at }, "why and when, kept");
+  assert.ok(
+    !JSON.stringify(step).includes("trace") && !JSON.stringify(step).includes(fix.by),
+    "never who corrected it nor the request's trace",
+  );
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const html = unescHtml(inApp(createElement(SaleJourney, { order }), lang));
+    const want = `${t("aiaic.journey.stage.pickup")} · ${t("aiaic.journey.status.corrected")} (${t(`aiaic.step.correction.${fix.reason}`)})`;
+    assert.ok(html.includes(want), `${lang}: said as recorded in error, with why: ${want}`);
+    assert.ok(
+      !html.includes("aiaic.journey") && !html.includes("aiaic.step"),
+      `${lang}: never a key`,
+    );
+    if (lang !== "en") assert.deepEqual(latinIn(want), [], `${lang}: no English word: ${want}`);
+  }
+  // DERIVED in memory: a status her app holds no words for, said as AIAIC recorded it
+  const odd = {
+    ...order,
+    fulfilment: order.fulfilment.map((s) => ({ ...s, status: "a_new_status", correction: null })),
+  } as AiaicOrder;
+  const oddHtml = unescHtml(inApp(createElement(SaleJourney, { order: odd })));
+  assert.ok(
+    oddHtml.includes(`· ${wordsIn("en")("aiaic.journey.status.other")}`) &&
+      !oddHtml.includes("aiaic.journey"),
+    "a status with no words: as AIAIC recorded it, never its key",
+  );
+  // her notice of it
+  const rows = answer<{
+    notifications: { notification_id: number; kind: string; body: Record<string, unknown> }[];
+  }>("sale_her_step_corrected_notices").notifications;
+  const row = rows.find((r) => r.kind === "trade_step_corrected");
+  assert.ok(row, "AIAIC's recorded notice of the correction");
+  assert.ok(
+    (TRADE_NOTICE_KINDS as readonly string[]).includes("trade_step_corrected"),
+    "a kind her app says",
+  );
+  const facts = tradeFactsOf("trade_step_corrected", row.body);
+  assert.ok(facts, "the notice keeps its facts");
+  assert.deepEqual(
+    [facts.orderId, facts.stage, facts.correctionReason, facts.simulated],
+    [id, "pickup", fix.reason, true],
+    "her sale, the stage, why, practice",
+  );
+  assert.ok(!("farmer_id" in facts) && !("event_id" in facts), "no record id leaves her server");
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const line = tradeNoticeLine(t, "trade_step_corrected", facts, { onion: ONION[lang] });
+    assert.equal(
+      line,
+      `${ONION[lang]}: ${t("aiaic.notice.step_corrected", { stage: t("aiaic.journey.stage.pickup") })} (${t(`aiaic.step.correction.${fix.reason}`)}) ${t("aiaic.notice.practice")}`,
+      `${lang}: the stage, recorded in error and corrected, why`,
+    );
+    assert.ok(
+      !HOLE.test(line) && !line.includes("aiaic.") && !line.includes(fix.reason),
+      `${lang}: never a code or a key`,
+    );
+    if (lang !== "en") assert.deepEqual(latinIn(line), [], `${lang}: no English word: ${line}`);
+    const notice = {
+      id: 1,
+      kind: "trade_step_corrected",
+      queryId: null,
+      at: "2026-12-03T06:00:00+00:00",
+      trade: facts,
+    } as Notice;
+    const el = noticeHtml(stripOf([notice], lang), "notice-trade_step_corrected");
+    assert.ok(
+      el && el.includes('data-testid="notice-trade-open"'),
+      `${lang}: on her news strip, with Open`,
+    );
+  }
+  const chip = fs.readFileSync(
+    path.join(APP, "src", "components", "farm", "AccountChip.tsx"),
+    "utf-8",
+  );
+  assert.ok(/trade_step_corrected:\s*RotateCcw/.test(chip), "drawn with its own icon");
+});
+
 test("A81 her sale called off after its buyer paid says what goes back to the buyer only as AIAIC says it (lane D1's refund line; the Crowe round's AUD-ANN-F10; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings at 44ca2501 (sale_her_mine_refund_owed, _part, _recorded) her server keeps the amount owed back and the refund line's code with its day, never AIAIC's English nor the payment company's references; her sale's payment card says the amount owed back, the team's record of part of the refund with the rest owed, or of all of it; a sale not called off after its buyer paid says none; in en, mr and hi", () => {
   type Scene = { _recorded: { route: string; scene: { order_id: string } } };
   const sceneOf = (name: string) => {

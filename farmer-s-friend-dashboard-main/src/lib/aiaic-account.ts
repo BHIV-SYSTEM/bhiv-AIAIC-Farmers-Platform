@@ -2,7 +2,14 @@
  * HER ACCOUNT AND HER HELP QUERIES, the shapes the screens read (push 4b, 25 Oct 2026; AIAIC_BACKEND_CONTRACT.md
  * sections 22 and 24). Shared by the server (`aiaic-account.server.ts`) and the screens; nothing secret is in here.
  */
-import { buyerSaidItArrived, dayOf, evidenceKindOf, quintals, rupees } from "./aiaic-trade";
+import {
+  buyerSaidItArrived,
+  CORRECTION_REASONS,
+  dayOf,
+  evidenceKindOf,
+  quintals,
+  rupees,
+} from "./aiaic-trade";
 
 /** The registration notice's version this app shows (AIAIC refuses another with `notice_changed`). Tied to the
  * notice's words: `tests/aiaic_account_suite.ts` checks `NOTICE_WORDS_SHA256` against the three languages' text, so the
@@ -112,6 +119,9 @@ export const TRADE_NOTICE_KINDS = [
   // (3 Dec 2026, lane A3; AIAIC's E-CONTACT-NOTICE) what AIAIC's team did on her contact path for a sale: once per action,
   // facts only (the action's code, the pickup day of an arrangement, a report's outcome), a farmer always
   "trade_contact_action",
+  // (3 Dec 2026, lane A3; the Crowe round's T2B-09) a step of her sale that AIAIC's team marked as recorded in error:
+  // the stage, why (a closed code), once per step
+  "trade_step_corrected",
 ] as const;
 export type TradeNoticeKind = (typeof TRADE_NOTICE_KINDS)[number];
 /** The operator's actions AIAIC tells her of (`trade.contacts.B_ACTIONS` and `report_looked_into`, AIAIC's closed list);
@@ -169,6 +179,9 @@ export type TradeNotice = {
   contactAction?: string | null;
   pickupOn?: string | null;
   outcome?: string | null;
+  /** Why AIAIC's team marked a step as recorded in error (`trade_step_corrected`'s `reason`, AIAIC's closed list); a code
+   * not in it is none. */
+  correctionReason?: string | null;
 };
 
 /** A notice AIAIC keeps for her (only the kinds this app says): her approval, a reply from the team, her money, her
@@ -261,6 +274,15 @@ export function tradeFactsOf(kind: string, body: Record<string, unknown>): Trade
             : null,
         }
       : {}),
+    ...(kind === "trade_step_corrected"
+      ? {
+          correctionReason: (CORRECTION_REASONS as readonly string[]).includes(
+            String(body["reason"]),
+          )
+            ? String(body["reason"])
+            : null,
+        }
+      : {}),
   };
 }
 
@@ -313,6 +335,19 @@ function tradeNoticeWords(t: Words, kind: TradeNoticeKind, n: TradeNotice): stri
         ? t("aiaic.notice.buyer_paid", { rs: rupees(n.toHerInr) })
         : t("aiaic.notice.buyer_paid_no_rs");
     return line + (n.testMode ? ` ${t("aiaic.money.test")}` : "");
+  }
+  if (kind === "trade_step_corrected") {
+    // A STEP RECORDED IN ERROR (the Crowe round's T2B-09): its stage in her words, said as corrected by AIAIC's team,
+    // with why; never its code
+    const stage = wordsOr(t, `aiaic.journey.stage.${n.stage}`) ?? t("aiaic.notice.step_other");
+    const why = n.correctionReason
+      ? wordsOr(t, `aiaic.step.correction.${n.correctionReason}`)
+      : null;
+    return (
+      t("aiaic.notice.step_corrected", { stage }) +
+      (why ? ` (${why})` : "") +
+      (n.simulated ? ` ${t("aiaic.notice.practice")}` : "")
+    );
   }
   if (kind === "trade_contact_action") {
     // WHAT AIAIC'S TEAM DID ON HER CONTACT PATH (lane A3; AIAIC's E-CONTACT-NOTICE): the action in her words, with the

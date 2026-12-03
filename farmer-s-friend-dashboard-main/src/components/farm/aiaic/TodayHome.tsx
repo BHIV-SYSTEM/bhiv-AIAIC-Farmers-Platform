@@ -55,6 +55,7 @@ import {
 } from "@/lib/aiaic-today";
 import {
   buyerLine,
+  correctionWords,
   cropName,
   dayOf,
   groupPaidWords,
@@ -228,6 +229,8 @@ function stepLook(s: DeliveryStep): { icon: LucideIcon; tone: Tone; sayStatus: b
     return { icon: AlertTriangle, tone: "warn", sayStatus: s.status !== "done" };
   if (s.status === "done") return { icon: CheckCheck, tone: "good", sayStatus: true };
   if (s.status === "failed") return { icon: XCircle, tone: "stop", sayStatus: true };
+  // recorded in error and corrected by AIAIC's team (the Crowe round's T2B-09): never drawn as done
+  if (s.status === "corrected") return { icon: RotateCcw, tone: "todo", sayStatus: true };
   return { icon: Clock, tone: "todo", sayStatus: true };
 }
 
@@ -461,6 +464,9 @@ function SaleCard({ item, data }: { item: SaleNow; data: MineForScreen }) {
                       <Status icon={look.icon} tone={look.tone} code={`${s.stage}:${s.status}`}>
                         {t(`aiaic.today.stage.${s.stage}`)}
                         {look.sayStatus ? `: ${t(`aiaic.today.step.${s.status}`)}` : null}
+                        {s.status === "corrected" && correctionWords(t, s.reason)
+                          ? ` (${correctionWords(t, s.reason)})`
+                          : null}
                         {s.simulated ? (
                           <span data-testid="today-practice-step">
                             {" "}

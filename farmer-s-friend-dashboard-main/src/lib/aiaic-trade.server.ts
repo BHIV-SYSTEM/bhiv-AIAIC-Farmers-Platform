@@ -35,6 +35,7 @@ import {
   namesOf,
   pricingOf,
   problem,
+  CORRECTION_REASONS,
   REFUND_CODES,
   type RefundNoteCode,
   type AiaicCrisis,
@@ -409,6 +410,18 @@ function stepOf(x: unknown): Record<string, unknown> {
   out["evidence_kind"] = evidenceKindOf(src["evidence_kind"]);
   const loss = src["loss"];
   out["loss"] = loss && typeof loss === "object" ? pick(loss, ["q", "pct"] as const) : null;
+  // A STEP AIAIC'S TEAM MARKED AS RECORDED IN ERROR (the Crowe round's T2B-09): why (AIAIC's closed list) and when; never
+  // who, nor the request's trace
+  const fix = src["correction"];
+  if (src["status"] === "corrected" && fix && typeof fix === "object") {
+    const f = fix as Record<string, unknown>;
+    out["correction"] = {
+      reason: (CORRECTION_REASONS as readonly string[]).includes(String(f["reason"]))
+        ? String(f["reason"])
+        : null,
+      at: typeof f["at"] === "string" ? f["at"] : null,
+    };
+  } else out["correction"] = null;
   return out;
 }
 /** A group sale (AIAIC section 27): counts, the place, the price and the days; never another farmer, never the buyer's record. */
