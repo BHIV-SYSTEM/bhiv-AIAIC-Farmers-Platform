@@ -277,6 +277,8 @@ async function loadApp() {
   const accountServer = await import("../src/lib/aiaic-account.server");
   const identity = await import("../src/lib/aiaic-identity.server");
   const { TripCard, SaleTrip, LotTrip } = await import("../src/components/farm/aiaic/TripSteps");
+  // her lot on her lots' page, with Stop selling this (lane A3's builder 3; AIAIC's R7C-07)
+  const { Lot } = await import("../src/components/farm/aiaic/AiaicListings");
   const { FromAiaicCard } = await import("../src/components/farm/aiaic/FromAiaicCard");
   const { CrisisFirst } = await import("../src/components/farm/aiaic/CrisisFirst");
   const { TripWaysTiles } = await import("../src/components/farm/aiaic/TripWaysTiles");
@@ -304,6 +306,7 @@ async function loadApp() {
     TripCard,
     SaleTrip,
     LotTrip,
+    Lot,
     FromAiaicCard,
     shared,
   };
@@ -473,6 +476,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     getNearbyMandis: app.fns.getNearbyMandis,
     // her lot trip's second list: AIAIC's WDRA-registered warehouses (lane A3's builder 3)
     getLotWarehouses: app.fns.getLotWarehouses,
+    // her lot taken off sale (lane A3's builder 3; AIAIC's R7C-07)
+    stopSelling: app.fns.stopSelling,
     // AIAIC's crisis reader as every page asks it (the REAL `scanFirst`, its validator and its handler; the header)
     scanFirst: app.scanFirst,
   };
@@ -535,11 +540,13 @@ function suite(app: App, window: Window & typeof globalThis) {
                           ? await server.nearbyMandis(sent as never)
                           : name === "getLotWarehouses"
                             ? await server.lotWarehouses(sent as never)
-                            : await server.callOffMyTrip(
-                                s["key"] ?? "",
-                                s["trip_id"] ?? "",
-                                s["reason_code"] ?? "",
-                              );
+                            : name === "stopSelling"
+                              ? await server.stopSelling(s["key"] ?? "", s["listing_id"] ?? "")
+                              : await server.callOffMyTrip(
+                                  s["key"] ?? "",
+                                  s["trip_id"] ?? "",
+                                  s["reason_code"] ?? "",
+                                );
           return { ...ctx, result };
         }
         unanswered.push(String(name ?? "a server function this suite does not know"));
@@ -2106,6 +2113,10 @@ function suite(app: App, window: Window & typeof globalThis) {
     // an offer on her lot held while its own trip carries it, and her yes refused (AIAIC's lane R7 fix round)
     offerHeld: recording("trip_her_lot_mine_offer_held"),
     offerRefused: recording("trip_her_lot_offer_refused"),
+    // her lot withdrawn with its live trip: her records before, AIAIC's answer, her notices after (R7C-07)
+    beforeWithdrawal: recording("trip_her_lot_mine_before_withdrawal"),
+    withdrawn: recording("trip_her_lot_withdrawn"),
+    withdrawnNotices: recording("trip_her_lot_withdrawn_notices"),
   };
   const lotTripOf = (r: Recording) => {
     const mine = server.mineForBrowser(r.answer) as { trips?: ReturnType<typeof tripOf>[] };
@@ -2557,6 +2568,157 @@ function suite(app: App, window: Window & typeof globalThis) {
     });
     const yes = await server.answerOffer("ann-offer-yes-001", scene["offer_id"] ?? "", "accept");
     ok(!yes.ok && yes.problem.code === "lot_on_its_trip", "her yes refused: AIAIC's code, kept");
+  });
+
+  test("LT8 a called-off trip's notice says why AIAIC called it off (AIAIC's closed list: her lot taken off sale, no transporter, ...) and, when AIAIC says so, that what she paid for it is owed back to her; from AIAIC's recorded notices (her lot withdrawn with its trip; an order's trip with no transporter) in en, mr and hi; the owed line DERIVED in memory (no recording holds a paid trip called off); a reason this app holds no words for adds nothing, never its code (lane A3's builder 3; AIAIC's R7C-07)", () => {
+    const offOf = (r: Recording) =>
+      (r.answer["notifications"] as Record<string, unknown>[])
+        .map((n) => (n["kind"] === "trade_trip" ? (n["body"] as Record<string, unknown>) : null))
+        .find((b) => b?.["stage"] === "called_off") ?? null;
+    const lotOff = offOf(LOTREC.withdrawnNotices);
+    const orderOff = offOf(NOTICES);
+    assert.equal(
+      lotOff?.["reason_code"],
+      "listing_withdrawn",
+      "AIAIC's recorded reason: her lot off sale",
+    );
+    assert.equal(
+      orderOff?.["reason_code"],
+      "no_transporter",
+      "AIAIC's recorded reason: no transporter",
+    );
+    for (const lang of LANGS) {
+      const t = tOf(lang);
+      for (const body of [lotOff, orderOff]) {
+        const facts = app.account.tradeFactsOf("trade_trip", body ?? {});
+        ok(facts, "a called-off trip's facts");
+        const line = app.account.tradeNoticeLine(t, "trade_trip", facts, {});
+        ok(line.includes(words(lang, "aiaic.notice.trip.called_off")), `${lang}: called off`);
+        ok(
+          line.includes(words(lang, `aiaic.notice.trip.why.${String(body?.["reason_code"])}`)),
+          `${lang}: why, in her words: ${line}`,
+        );
+        ok(
+          !line.includes(words(lang, "aiaic.notice.trip.refund_owed")),
+          `${lang}: nothing owed where AIAIC says none`,
+        );
+        ok(!line.includes("aiaic.") && !line.includes("_"), `${lang}: no key or code: ${line}`);
+        if (lang !== "en")
+          ok(!/[A-Za-z]{2,}/.test(line.replace(/AIAIC|Cashfree/g, "")), `${lang}: no English word`);
+      }
+      const owed = app.account.tradeFactsOf("trade_trip", { ...lotOff, refund_owed: true });
+      ok(owed, "DERIVED: the same notice, its payment owed back");
+      const said = app.account.tradeNoticeLine(t, "trade_trip", owed, {});
+      ok(said.includes(words(lang, "aiaic.notice.trip.refund_owed")), `${lang}: owed back, said`);
+      const odd = app.account.tradeFactsOf("trade_trip", {
+        ...lotOff,
+        reason_code: "a_reason_not_held",
+      });
+      ok(odd, "DERIVED: a reason AIAIC may add");
+      const plain = app.account.tradeNoticeLine(t, "trade_trip", odd, {});
+      ok(
+        plain.includes(words(lang, "aiaic.notice.trip.called_off")) && !plain.includes("a_reason"),
+        `${lang}: called off, never the reason's code`,
+      );
+    }
+  });
+
+  test("LT9 Stop selling this on her lot with its live trip says before the press that stopping calls that trip off unless its produce was picked up; her press sends the withdrawal once and says AIAIC's answer: its trip called off with it and, only when AIAIC says so, that what she paid is owed back (DERIVED in memory: no recording holds a paid lot's trip); a lot with no live trip says none of it (DERIVED: the same records without her lot's trips); in en, mr and hi (lane A3's builder 3; AIAIC's R7C-07)", async () => {
+    const lotId = LOTREC.beforeWithdrawal._recorded.scene["listing_id"];
+    const mine = server.mineForBrowser(LOTREC.beforeWithdrawal.answer) as unknown as {
+      listings: { listing_id: string }[];
+      trips?: ReturnType<typeof tripOf>[];
+    };
+    const lot = mine.listings.find((x) => x.listing_id === lotId);
+    ok(lot, "her lot in AIAIC's recorded records");
+    ok(
+      (mine.trips ?? []).some((x) => x.listing_id === lotId && app.trip.lotTripLive(x)),
+      "the recording: her lot's live trip",
+    );
+    const answer = LOTREC.withdrawn.answer;
+    const off = answer["trip_called_off"] as Record<string, unknown>;
+    ok(
+      off && off["refund_owed"] === false,
+      "AIAIC's recorded answer: its trip called off, nothing owed",
+    );
+    const stopOnce = async (lang: Lang, records: unknown, body: Record<string, unknown>) => {
+      fresh();
+      aiaic.queue.push({
+        method: "POST",
+        path: `/farmer/trade/listings/${lotId}/withdraw`,
+        status: LOTREC.withdrawn._recorded.status,
+        body,
+      });
+      return mount(lang, () =>
+        h(app.Lot, {
+          lot: lot as never,
+          data: { mine: records as never, cropNames: {}, districtNames: {} },
+        }),
+      );
+    };
+    for (const [lang, owed] of [
+      ["en", false],
+      ["mr", false],
+      ["hi", true],
+    ] as const) {
+      const body = owed ? { ...answer, trip_called_off: { ...off, refund_owed: true } } : answer;
+      const p = await stopOnce(lang, mine, body);
+      try {
+        await tap(p.q('[data-testid="aiaic-lots-stop-open"]'), "Stop selling this");
+        assert.equal(
+          p.q('[data-testid="aiaic-lots-stop-trip"]')?.textContent,
+          words(lang, "aiaic.lots.stop.trip"),
+          `${lang}: her lot's trip said before the press`,
+        );
+        await tap(p.q('[data-testid="aiaic-lots-stop-yes"]'), "Yes, stop");
+        await settle(200);
+        assert.deepEqual(
+          aiaic.sent.filter((s) => s.method === "POST").map((s) => [s.path, s.raw]),
+          [[`/farmer/trade/listings/${lotId}/withdraw`, "{}"]],
+          `${lang}: one request, the press alone`,
+        );
+        const said = p.q('[data-testid="aiaic-lots-trip-called-off"]')?.textContent ?? "";
+        ok(
+          said.includes(words(lang, "aiaic.lots.stop.trip_called_off")),
+          `${lang}: its trip called off, said`,
+        );
+        assert.equal(
+          said.includes(words(lang, "aiaic.lots.stop.trip_refund_owed")),
+          owed,
+          `${lang}: owed back only where AIAIC says so${owed ? " (DERIVED)" : ""}`,
+        );
+        if (lang !== "en")
+          ok(!/[A-Za-z]{2,}/.test(said.replace(/AIAIC|Cashfree/g, "")), `${lang}: no English word`);
+      } finally {
+        await p.unmount();
+      }
+    }
+    const bare = JSON.parse(JSON.stringify(LOTREC.beforeWithdrawal.answer)) as Record<
+      string,
+      unknown
+    >;
+    bare["trips"] = ((bare["trips"] ?? []) as Record<string, unknown>[]).filter(
+      (x) => x["listing_id"] !== lotId,
+    );
+    const p = await stopOnce("en", server.mineForBrowser(bare), {
+      ...answer,
+      trip_called_off: null,
+    });
+    try {
+      await tap(p.q('[data-testid="aiaic-lots-stop-open"]'), "Stop selling this");
+      ok(
+        !p.q('[data-testid="aiaic-lots-stop-trip"]'),
+        "no trip: nothing of a trip before the press",
+      );
+      await tap(p.q('[data-testid="aiaic-lots-stop-yes"]'), "Yes, stop");
+      await settle(200);
+      ok(
+        !p.q('[data-testid="aiaic-lots-trip-called-off"]'),
+        "no trip called off: nothing said of one",
+      );
+    } finally {
+      await p.unmount();
+    }
   });
 
   test("P1 her privacy page says what her trip's Pay asks and where it goes (the check's A2b-02): a phone number only to pay for a real trip, typed once at Pay after AIAIC's sentence, sent through Annapoorna's server to AIAIC, given to Cashfree for that payment and kept by neither app; a practice trip asks none; what the transporter sees of her trip, never her name or number; no line says the app asks for no phone number; the one phone box of her AIAIC screens is the trip's; the page's own date", async () => {

@@ -124,6 +124,16 @@ export const TRADE_NOTICE_KINDS = [
   "trade_step_corrected",
 ] as const;
 export type TradeNoticeKind = (typeof TRADE_NOTICE_KINDS)[number];
+/** Why AIAIC called her trip off, said on its notice (AIAIC's `trips.CALL_OFF_REASONS`; lane A3's builder 3, AIAIC's
+ *  R7C-07): a reason not here (`other`, an erased account's) adds nothing to the line, never its code. */
+export const TRIP_CALL_OFF_REASONS = [
+  "requester_called_off",
+  "no_transporter",
+  "order_called_off",
+  "consent_withdrawn",
+  "transporter_declined",
+  "listing_withdrawn",
+] as const;
 /** The operator's actions AIAIC tells her of (`trade.contacts.B_ACTIONS` and `report_looked_into`, AIAIC's closed list);
  *  a code not here is said as news of her contact path, never as its code. */
 export const CONTACT_ACTIONS = [
@@ -152,6 +162,8 @@ export type TradeNotice = {
   /** Her trip (`trade_trip`), and whether its link is paid (`payment: paid`); null on every other kind. */
   tripId?: string | null;
   tripPaid?: boolean;
+  /** Her called-off trip's payment is owed back to her (`refund_owed`, AIAIC's notice since lane R7). */
+  tripRefundOwed?: boolean;
   crop: string | null;
   /** The crop's name in the reader's language, AIAIC's own, or null: never its code. */
   cropName?: string | null;
@@ -247,6 +259,7 @@ export function tradeFactsOf(kind: string, body: Record<string, unknown>): Trade
     orderId,
     tripId,
     tripPaid: kind === "trade_trip" && body["payment"] === "paid",
+    tripRefundOwed: kind === "trade_trip" && body["refund_owed"] === true,
     crop: textOf(body["crop"]),
     quantityQ: numberOf(body["quantity_q"]),
     pricePerQ: numberOf(body["price_per_q"]),
@@ -371,7 +384,15 @@ function tradeNoticeWords(t: Words, kind: TradeNoticeKind, n: TradeNotice): stri
     const line = n.tripPaid
       ? t("aiaic.notice.trip.paid")
       : (wordsOr(t, `aiaic.notice.trip.${n.stage}`) ?? t("aiaic.notice.trip.other"));
-    return line + (n.simulated ? ` ${t("aiaic.notice.practice")}` : "");
+    // (lane A3's builder 3; AIAIC's R7C-07) a called-off trip says why (AIAIC's closed list) and whether what she paid
+    // for it is owed back to her, whoever called it off
+    const off = !n.tripPaid && n.stage === "called_off";
+    const why =
+      off && (TRIP_CALL_OFF_REASONS as readonly string[]).includes(n.reasonCode ?? "")
+        ? ` ${t(`aiaic.notice.trip.why.${n.reasonCode}`)}`
+        : "";
+    const owed = off && n.tripRefundOwed ? ` ${t("aiaic.notice.trip.refund_owed")}` : "";
+    return line + why + owed + (n.simulated ? ` ${t("aiaic.notice.practice")}` : "");
   }
   if (kind === "trade_order_step") {
     // the buyer's own "It arrived" recorded the delivery (Round 2, R2-2's `buyer_confirmed`): said as the buyer's word

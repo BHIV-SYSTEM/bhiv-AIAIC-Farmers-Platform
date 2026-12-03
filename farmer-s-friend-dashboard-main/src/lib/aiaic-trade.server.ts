@@ -941,13 +941,30 @@ export async function answerOffer(
   };
 }
 
-export async function stopSelling(key: string, listingId: string): Promise<AiaicResult<true>> {
-  const r = await write<unknown>(
+/** What her "Stop selling this" did beyond her lot (AIAIC's withdrawal answer): the trip AIAIC called off with her lot
+ *  (before its pickup: lane R7, C2-06) and whether what she paid for it is owed back to her; null when none was. */
+export type StopSold = { trip_called_off: { trip_id: string; refund_owed: boolean } | null };
+
+/** Her lot taken off sale (`POST /farmer/trade/listings/{id}/withdraw`): AIAIC's `trip_called_off` read field by field
+ *  (`trip_id`, `refund_owed`), so her page says it after her press (AIAIC's R7C-07; lane A3's builder 3). */
+export async function stopSelling(key: string, listingId: string): Promise<AiaicResult<StopSold>> {
+  const r = await write<Record<string, unknown>>(
     `/farmer/trade/listings/${encodeURIComponent(listingId)}/withdraw`,
     key,
     {},
   );
-  return r.ok ? { ok: true, data: true } : r;
+  if (!r.ok) return r;
+  const off = r.data && typeof r.data === "object" ? r.data["trip_called_off"] : null;
+  const o = off && typeof off === "object" ? (off as Record<string, unknown>) : null;
+  const tripId = o && typeof o["trip_id"] === "string" && o["trip_id"] ? o["trip_id"] : null;
+  return {
+    ok: true,
+    data: {
+      trip_called_off: tripId
+        ? { trip_id: tripId, refund_owed: o?.["refund_owed"] === true }
+        : null,
+    },
+  };
 }
 
 /** Her answer to a group's sale plan with her lot (AIAIC section 26): she joins, or not this time. */

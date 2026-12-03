@@ -104,7 +104,7 @@ export const answerOffer = createServerFn({ method: "POST" })
 
 export const stopSelling = createServerFn({ method: "POST" })
   .validator((d: unknown) => z.object({ key: pressKey, listing_id: listingId }).parse(d))
-  .handler(async ({ data }): Promise<AiaicResult<true>> => {
+  .handler(async ({ data }) => {
     const { stopSelling: stop } = await import("./aiaic-trade.server");
     return stop(data.key, data.listing_id);
   });
