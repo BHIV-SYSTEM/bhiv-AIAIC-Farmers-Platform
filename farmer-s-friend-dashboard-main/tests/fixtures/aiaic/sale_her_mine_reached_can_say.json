@@ -2,13 +2,13 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
     "route": "GET /farmer/trade",
-    "at": "2026-12-03T04:27:11+00:00",
+    "at": "2026-12-03T05:56:26+00:00",
     "status": 200,
     "request": {
       "params": {}
     },
     "scene": {
-      "order_id": "ord_7e03e1a862a3f468deb3",
+      "order_id": "ord_956627a00aeec4b618fa",
       "what": "the team's hand transfer recorded: her word may be said"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in sale_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: a practice farmer and a practice buyer (rehearsal data), Cashfree stood in for on the recording machine (its sandbox, test-only keys), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
@@ -22,7 +22,7 @@
     "practice": true,
     "practice_note": "This is a practice account: what it sells is kept as rehearsal data (synthetic, marked so on the operators' dashboard too). No real money moves for it: a payment link for its orders is made only with Cashfree's test keys. Nothing of it counts as a farmer's income.",
     "party": {
-      "party_id": "frm_657d42ec4d571f5bfad2",
+      "party_id": "frm_c24293db512f34fd4a35",
       "kind": "farmer",
       "buyer_type": null,
       "tenant_id": "rec-her-sale",
@@ -34,16 +34,16 @@
       "consent_withdrawn_at": null,
       "interests": {},
       "synthetic": true,
-      "trace_id": "05a9b0191c2e4683bb6f707228222962",
-      "created_at": "2026-12-03T04:27:03.904690+00:00",
+      "trace_id": "253f8638fc3443c9a91daa27bb7cfa47",
+      "created_at": "2026-12-03T05:56:19.573309+00:00",
       "from_the_app": true
     },
     "listings": [
       {
-        "listing_id": "lst_559cf04493466217e1af",
-        "lot_id": "lot_a07dce1cdf398f3ce46a",
+        "listing_id": "lst_90b105e0cad0120e1097",
+        "lot_id": "lot_876a3012809575bdb78a",
         "tenant_id": "rec-her-sale",
-        "farmer_id": "frm_657d42ec4d571f5bfad2",
+        "farmer_id": "frm_c24293db512f34fd4a35",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -137,16 +137,16 @@
           "middle_of_all_per_q": 3930.0
         },
         "synthetic": true,
-        "trace_id": "05a9b0191c2e4683bb6f707228222962",
-        "created_at": "2026-12-03T04:27:03.904690+00:00",
-        "updated_at": "2026-12-03T04:27:10.623489+00:00",
+        "trace_id": "253f8638fc3443c9a91daa27bb7cfa47",
+        "created_at": "2026-12-03T05:56:19.573309+00:00",
+        "updated_at": "2026-12-03T05:56:25.911999+00:00",
         "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_f34605ba9bc4f03e8016",
+            "offer_id": "ofr_b5f27b8ab0b30509efcc",
             "tenant_id": "rec-her-sale",
-            "listing_id": "lst_559cf04493466217e1af",
-            "buyer_id": "byr_f34e066de9ea271b6344",
+            "listing_id": "lst_90b105e0cad0120e1097",
+            "buyer_id": "byr_08bc3a70cf89febc5f9c",
             "price_per_q": 2500.0,
             "quantity_q": 4.0,
             "delivery_terms": "Collected",
@@ -155,9 +155,9 @@
             "status": "accepted",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "64492b0c988d445cbbbb1b2ec57fdd1a",
-            "created_at": "2026-12-03T04:27:10.533874+00:00",
-            "updated_at": "2026-12-03T04:27:10.623489+00:00",
+            "trace_id": "81c1b9754f3547df8b78e4df1b53b071",
+            "created_at": "2026-12-03T05:56:25.859739+00:00",
+            "updated_at": "2026-12-03T05:56:25.911999+00:00",
             "pool_id": null,
             "expired": false,
             "can_accept": false,
@@ -191,14 +191,14 @@
     ],
     "orders": [
       {
-        "order_id": "ord_7e03e1a862a3f468deb3",
-        "transaction_id": "txn_8f0899c0e68ce9b7a320",
+        "order_id": "ord_956627a00aeec4b618fa",
+        "transaction_id": "txn_48fc6fd8fc2e2a341a00",
         "tenant_id": "rec-her-sale",
-        "offer_id": "ofr_f34605ba9bc4f03e8016",
-        "listing_id": "lst_559cf04493466217e1af",
-        "lot_id": "lot_a07dce1cdf398f3ce46a",
-        "farmer_id": "frm_657d42ec4d571f5bfad2",
-        "buyer_id": "byr_f34e066de9ea271b6344",
+        "offer_id": "ofr_b5f27b8ab0b30509efcc",
+        "listing_id": "lst_90b105e0cad0120e1097",
+        "lot_id": "lot_876a3012809575bdb78a",
+        "farmer_id": "frm_c24293db512f34fd4a35",
+        "buyer_id": "byr_08bc3a70cf89febc5f9c",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -217,23 +217,23 @@
         "fee_state": "buyer_pays_gateway_fee",
         "payment_route": "none",
         "synthetic": true,
-        "trace_id": "9fd482bbe4d844f69f203d6fc6007218",
-        "created_at": "2026-12-03T04:27:10.623489+00:00",
-        "updated_at": "2026-12-03T04:27:10.964262+00:00",
+        "trace_id": "9a2665cd9ce5447b87124c3a17582ca9",
+        "created_at": "2026-12-03T05:56:25.911999+00:00",
+        "updated_at": "2026-12-03T05:56:26.188989+00:00",
         "pool_id": null,
         "buyer_name": "Recording Traders (test)",
         "buyer_type": "wholesaler",
         "buyer_district": "Pune",
         "lane": {
           "code": "on_the_way",
-          "since": "2026-12-03T04:27:10.964262+00:00",
+          "since": "2026-12-03T05:56:26.188989+00:00",
           "waiting_on": "team",
           "synthetic": true
         },
         "fulfilment": [
           {
-            "event_id": "ful_dae2e496cbeb3fb82b98",
-            "order_id": "ord_7e03e1a862a3f468deb3",
+            "event_id": "ful_25cc630940197b59c62e",
+            "order_id": "ord_956627a00aeec4b618fa",
             "stage": "pickup",
             "status": "done",
             "reference": null,
@@ -242,8 +242,8 @@
             },
             "evidence_kind": "simulated",
             "simulated": true,
-            "trace_id": "b9ffe0ba571b496fa08ef011bd5e4d3c",
-            "created_at": "2026-12-03T04:27:10.964262+00:00"
+            "trace_id": "c6e2623045af47e9b77cabe713fe8662",
+            "created_at": "2026-12-03T05:56:26.188989+00:00"
           }
         ],
         "reconciliation": null,
@@ -324,7 +324,7 @@
             "rail": "recorded",
             "amount_inr": 9882.0,
             "utr": "UTR0000A3REC1",
-            "updated_at": "2026-12-03T04:27:11.146004+00:00",
+            "updated_at": "2026-12-03T05:56:26.343415+00:00",
             "test_mode": true,
             "stale": false,
             "stage": "sent"
@@ -411,7 +411,7 @@
     },
     "trips": [],
     "x_destination": {
-      "destination_id": "xds_f7443abbd52fe8dd65cf",
+      "destination_id": "xds_37b149785714ae361ec7",
       "kind": "upi_id",
       "hint": "su***@upi",
       "status": "ready",
@@ -420,7 +420,7 @@
       "refused_code": null,
       "closure": "none",
       "consent_basis": "her_own_press",
-      "created_at": "2026-12-03T04:27:11.095519+00:00",
+      "created_at": "2026-12-03T05:56:26.311026+00:00",
       "provider": "cashfree"
     },
     "collect_then_pay": true,
@@ -461,7 +461,7 @@
     },
     "states_note": "Payment, VAJRA, settlement and fee are separate states. The payment moves only on Cashfree's verified word about a payment link made for the order's buyer (each order says whether one was made); VAJRA only on TANTRA's answer. AIAIC collects, then pays, on this server: the buyer pays their whole total, the payment fee with it, through a Cashfree payment link into AIAIC's account, and AIAIC sends the farmer their amount (the link's own figure) to their UPI ID or bank account through Cashfree Payouts on an operator's press, once per order and only after their produce has left them, or AIAIC's team records a bank transfer it made by hand, with its UTR. Each order's from_aiaic says its step: being prepared, not sent yet, while Cashfree holds the transfer (queued or pending); sent once the money has left AIAIC's account (Cashfree sent it to the farmer's bank) or a transfer made by hand is recorded; reached only on Cashfree's word that the farmer's bank credited it. The farmer's mobile number is kept only for an order where they asked an AIAIC person to call them, sealed, and deleted when that sale ends; only the staff the owner names see it, and each look is recorded.",
     "trace": {
-      "request_id": "2ef093321c234b4a9f644ed422c2855b",
+      "request_id": "d419509c38bd4c17bf37fed4b8cfa962",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

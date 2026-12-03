@@ -1,5 +1,6 @@
 """RECORD AIAIC'S ANSWERS TO HER SALE'S NEWER STEPS, AS ANNAPOORNA READS THEM (3 Dec 2026; lane A3: A-Q37, A-DR11,
-A-CONTACT-NOTICE).
+A-CONTACT-NOTICE; builder 2: lane D1's halves of her money and steps, the refund line of a sale called off after the
+buyer paid, the team's record of a smaller send to her and its correction, a step the team corrected and its notice).
 
 WHY THIS FILE: Annapoorna's suites replay real answers of AIAIC's real routes (`tests/fixtures/aiaic/`). Three of AIAIC's
 push 2b-3 steps reach her and no recording of hers held them: her "It reached me" after a hand transfer (Q37: route
@@ -304,6 +305,57 @@ def main() -> None:
              "what": "her notices of what AIAIC's team did on her contact path"}, REAL_NOTE)
     finally:
         ck.path_off(Env)
+
+    # ------------- lane A3, builder 2 (3 Dec 2026): lane D1's halves of her money and her steps, at the same commit
+    today = price_clock.indian_today().isoformat()
+
+    def mine_order(order_id: str) -> dict:
+        mine = client.get("/farmer/trade", headers=kit.headers(people["farmer"], None)).json()
+        return next(o for o in mine["orders"] if o["order_id"] == order_id)
+
+    # the refund line (D1's F1; the Crowe round's AUD-ANN-F10): her sale called off after the buyer paid AIAIC's link,
+    # then the team's records of the buyer's refund made in Cashfree's dashboard, part of it and then the rest
+    rf = kit.her_sale(client, people, TENANT, qty=4, price=2500)
+    ro = rf["order_id"]
+    link = kit.send(client, people, TENANT, f"/trade/orders/{ro}/payment-link", {}, 200)
+    hook = CashfreeStandIn.send_gateway(client, STAND.pay(link["link"]["link_id"]))
+    assert hook.status_code == 200 and hook.json()["applied"], hook.text[:300]
+    kit.send(client, people, TENANT, f"/trade/orders/{ro}/cancel",
+             {"reason": "The buyer called the sale off.", "reason_code": "buyer_called_off", "while_paid": True}, 200)
+    get("sale_her_mine_refund_owed", "/farmer/trade", people["farmer"],
+        {"order_id": ro, "what": "her sale called off after the buyer paid: the refund owed to the buyer"})
+    owed = float(mine_order(ro)["payment"]["refund_owed_inr"])
+    part = float(int(owed * 0.4))
+    kit.send(client, people, TENANT, f"/trade/orders/{ro}/money-records",
+             {"kind": "refund", "reference": "cf_refund_rec_a3_1", "amount_inr": part, "made_on": today}, 201)
+    get("sale_her_mine_refund_part", "/farmer/trade", people["farmer"],
+        {"order_id": ro, "what": "the team recorded part of the buyer's refund: the rest still owed"})
+    kit.send(client, people, TENANT, f"/trade/orders/{ro}/money-records",
+             {"kind": "refund", "reference": "cf_refund_rec_a3_2", "amount_inr": round(owed - part, 2),
+              "made_on": today}, 201)
+    get("sale_her_mine_refund_recorded", "/farmer/trade", people["farmer"],
+        {"order_id": ro, "what": "the team recorded the buyer's refund, all of it"})
+
+    # WI-A11: the team's record of a smaller send to her made in Cashfree's dashboard, then marked as recorded in error
+    so = paid(people)["order_id"]
+    rec = kit.send(client, people, TENANT, f"/trade/orders/{so}/money-records",
+                   {"kind": "smaller_send", "reference": "cf_send_rec_a3_1", "amount_inr": 5000.0, "made_on": today},
+                   201)
+    get("sale_her_mine_smaller_send", "/farmer/trade", people["farmer"],
+        {"order_id": so, "what": "the team's record of a smaller send to her, made in Cashfree's dashboard"})
+    kit.send(client, people, TENANT, f"/trade/orders/{so}/money-records/{rec['record']['record_id']}/correction",
+             {"reason": "did_not_happen"}, 200)
+    get("sale_her_mine_smaller_send_corrected", "/farmer/trade", people["farmer"],
+        {"order_id": so, "what": "that record marked by the team as recorded in error: it holds nothing"})
+
+    # CROWE-T2B-09: a done step of her sale marked by the team as recorded in error, and her notice of it
+    co = paid(people)["order_id"]
+    ev = next(s["event_id"] for s in mine_order(co)["fulfilment"] if s["stage"] == "pickup")
+    kit.send(client, people, TENANT, f"/trade/orders/{co}/steps/{ev}/correction", {"reason": "wrong_order"}, 200)
+    get("sale_her_mine_step_corrected", "/farmer/trade", people["farmer"],
+        {"order_id": co, "event_id": ev, "what": "her pickup step marked by the team as recorded in error"})
+    get("sale_her_step_corrected_notices", "/notifications", people["farmer"],
+        {"order_id": co, "event_id": ev, "what": "her notices, the step's correction among them"})
 
     manifest()
 

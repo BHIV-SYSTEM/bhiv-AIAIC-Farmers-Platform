@@ -2,19 +2,19 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/trade/orders/{order_id}/it-reached-me",
-    "at": "2026-12-03T04:27:11+00:00",
+    "at": "2026-12-03T05:56:26+00:00",
     "status": 200,
     "request": {
       "body": {}
     },
     "scene": {
-      "order_id": "ord_7e03e1a862a3f468deb3",
+      "order_id": "ord_956627a00aeec4b618fa",
       "what": "her press again: said once"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in sale_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: a practice farmer and a practice buyer (rehearsal data), Cashfree stood in for on the recording machine (its sandbox, test-only keys), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
   },
   "answer": {
-    "order_id": "ord_7e03e1a862a3f468deb3",
+    "order_id": "ord_956627a00aeec4b618fa",
     "reached_word": {
       "can_say": false,
       "why_not": {
@@ -22,12 +22,12 @@
         "why": "She said it reached her."
       },
       "said": "Her own word that the money reached her: never the bank's or Cashfree's, and never checked by AIAIC. It moved no money.",
-      "said_at": "2026-12-03T04:27:11.244710+00:00",
+      "said_at": "2026-12-03T05:56:26.449046+00:00",
       "code": "farmer.money.she_said_it_reached"
     },
     "already_said": true,
     "trace": {
-      "request_id": "af70b40a3b9e49338e663867cdd449db",
+      "request_id": "5a8caf5110024bd6adaea400b67c6cc3",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

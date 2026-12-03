@@ -1,0 +1,536 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "GET /notifications",
+    "at": "2026-12-03T05:56:33+00:00",
+    "status": 200,
+    "request": {
+      "params": {}
+    },
+    "scene": {
+      "order_id": "ord_19f2ae77258a567d8dba",
+      "event_id": "ful_a90a82eb6a1c2a1da5a6",
+      "what": "her notices, the step's correction among them"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in sale_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: a practice farmer and a practice buyer (rehearsal data), Cashfree stood in for on the recording machine (its sandbox, test-only keys), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "unread": 21,
+    "notifications": [
+      {
+        "notification_id": 175,
+        "rule_id": null,
+        "kind": "trade_step_corrected",
+        "body": {
+          "crop": "onion",
+          "stage": "pickup",
+          "reason": "wrong_order",
+          "event_id": "ful_a90a82eb6a1c2a1da5a6",
+          "order_id": "ord_19f2ae77258a567d8dba",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "simulated": true,
+          "listing_id": "lst_08188100225d8f7a4f9d",
+          "order_state": "in_fulfilment"
+        },
+        "created_at": "2026-12-03T05:56:33.649480+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 174,
+        "rule_id": null,
+        "kind": "trade_order_step",
+        "body": {
+          "crop": "onion",
+          "stage": "pickup",
+          "status": "done",
+          "event_id": "ful_a90a82eb6a1c2a1da5a6",
+          "order_id": "ord_19f2ae77258a567d8dba",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "simulated": true,
+          "listing_id": "lst_08188100225d8f7a4f9d",
+          "order_state": "in_fulfilment",
+          "evidence_kind": "simulated"
+        },
+        "created_at": "2026-12-03T05:56:33.530376+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 173,
+        "rule_id": null,
+        "kind": "trade_buyer_paid",
+        "body": {
+          "crop": "onion",
+          "order_id": "ord_19f2ae77258a567d8dba",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "test_mode": true,
+          "listing_id": "lst_08188100225d8f7a4f9d",
+          "quantity_q": 4.0,
+          "to_her_inr": 9882.0
+        },
+        "created_at": "2026-12-03T05:56:33.497785+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 172,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_ecceb6d8229f64070325",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_08188100225d8f7a4f9d",
+          "quantity_q": 4.0,
+          "price_per_q": 2500.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T05:56:33.330065+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 171,
+        "rule_id": null,
+        "kind": "trade_order_step",
+        "body": {
+          "crop": "onion",
+          "stage": "pickup",
+          "status": "done",
+          "event_id": "ful_254468cac0b681616765",
+          "order_id": "ord_1c04499359fa787e5615",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "simulated": true,
+          "listing_id": "lst_7b9de280949ff92eef83",
+          "order_state": "in_fulfilment",
+          "evidence_kind": "simulated"
+        },
+        "created_at": "2026-12-03T05:56:32.824105+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 170,
+        "rule_id": null,
+        "kind": "trade_buyer_paid",
+        "body": {
+          "crop": "onion",
+          "order_id": "ord_1c04499359fa787e5615",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "test_mode": true,
+          "listing_id": "lst_7b9de280949ff92eef83",
+          "quantity_q": 4.0,
+          "to_her_inr": 9882.0
+        },
+        "created_at": "2026-12-03T05:56:32.798114+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 169,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_2f02472ab1fee3d21a75",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_7b9de280949ff92eef83",
+          "quantity_q": 4.0,
+          "price_per_q": 2500.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T05:56:32.702190+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 168,
+        "rule_id": null,
+        "kind": "trade_order_cancelled",
+        "body": {
+          "crop": "onion",
+          "order_id": "ord_baaa9c8379fae811f079",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "listing_id": "lst_0ec013d4c1273dd5d0c4",
+          "quantity_q": 4.0,
+          "reason_code": "buyer_called_off",
+          "listing_status": "open"
+        },
+        "created_at": "2026-12-03T05:56:32.141821+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 167,
+        "rule_id": null,
+        "kind": "trade_buyer_paid",
+        "body": {
+          "crop": "onion",
+          "order_id": "ord_baaa9c8379fae811f079",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "test_mode": true,
+          "listing_id": "lst_0ec013d4c1273dd5d0c4",
+          "quantity_q": 4.0,
+          "to_her_inr": 9882.0
+        },
+        "created_at": "2026-12-03T05:56:32.067677+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 166,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_81b91d05814716b1723b",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_0ec013d4c1273dd5d0c4",
+          "quantity_q": 4.0,
+          "price_per_q": 2500.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T05:56:31.923346+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 156,
+        "rule_id": null,
+        "kind": "trade_order_step",
+        "body": {
+          "crop": "onion",
+          "stage": "pickup",
+          "status": "done",
+          "event_id": "ful_c2c65d123c2192e252c0",
+          "order_id": "ord_96bfcd5909b286a3b40c",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "simulated": true,
+          "listing_id": "lst_e530f648805efb342d31",
+          "order_state": "in_fulfilment",
+          "evidence_kind": "simulated"
+        },
+        "created_at": "2026-12-03T05:56:27.679369+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 155,
+        "rule_id": null,
+        "kind": "trade_buyer_paid",
+        "body": {
+          "crop": "onion",
+          "order_id": "ord_96bfcd5909b286a3b40c",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "test_mode": true,
+          "listing_id": "lst_e530f648805efb342d31",
+          "quantity_q": 4.0,
+          "to_her_inr": 9882.0
+        },
+        "created_at": "2026-12-03T05:56:27.649617+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 154,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_68f2a33418711e60bc12",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_e530f648805efb342d31",
+          "quantity_q": 4.0,
+          "price_per_q": 2500.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T05:56:27.519293+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 153,
+        "rule_id": null,
+        "kind": "trade_farmer_paid",
+        "body": {
+          "utr": "UTR0000A3REC2",
+          "crop": "onion",
+          "rail": "recorded",
+          "status": "recorded",
+          "order_id": "ord_3a0a8264be97285a77bb",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "test_mode": true,
+          "amount_inr": 9882.0
+        },
+        "created_at": "2026-12-03T05:56:27.052681+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 152,
+        "rule_id": null,
+        "kind": "trade_order_step",
+        "body": {
+          "crop": "onion",
+          "stage": "pickup",
+          "status": "done",
+          "event_id": "ful_39f96aa66a56d44b34ef",
+          "order_id": "ord_3a0a8264be97285a77bb",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "simulated": true,
+          "listing_id": "lst_e65e2d169a74b967b2f9",
+          "order_state": "in_fulfilment",
+          "evidence_kind": "simulated"
+        },
+        "created_at": "2026-12-03T05:56:27.005554+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 151,
+        "rule_id": null,
+        "kind": "trade_buyer_paid",
+        "body": {
+          "crop": "onion",
+          "order_id": "ord_3a0a8264be97285a77bb",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "test_mode": true,
+          "listing_id": "lst_e65e2d169a74b967b2f9",
+          "quantity_q": 4.0,
+          "to_her_inr": 9882.0
+        },
+        "created_at": "2026-12-03T05:56:26.973862+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 150,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_9169c79b836a99b1c202",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_e65e2d169a74b967b2f9",
+          "quantity_q": 4.0,
+          "price_per_q": 2500.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T05:56:26.884232+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 149,
+        "rule_id": null,
+        "kind": "trade_farmer_paid",
+        "body": {
+          "utr": "UTR0000A3REC1",
+          "crop": "onion",
+          "rail": "recorded",
+          "status": "recorded",
+          "order_id": "ord_956627a00aeec4b618fa",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "test_mode": true,
+          "amount_inr": 9882.0
+        },
+        "created_at": "2026-12-03T05:56:26.365201+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 148,
+        "rule_id": null,
+        "kind": "trade_order_step",
+        "body": {
+          "crop": "onion",
+          "stage": "pickup",
+          "status": "done",
+          "event_id": "ful_25cc630940197b59c62e",
+          "order_id": "ord_956627a00aeec4b618fa",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "simulated": true,
+          "listing_id": "lst_90b105e0cad0120e1097",
+          "order_state": "in_fulfilment",
+          "evidence_kind": "simulated"
+        },
+        "created_at": "2026-12-03T05:56:26.198105+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 147,
+        "rule_id": null,
+        "kind": "trade_buyer_paid",
+        "body": {
+          "crop": "onion",
+          "order_id": "ord_956627a00aeec4b618fa",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "test_mode": true,
+          "listing_id": "lst_90b105e0cad0120e1097",
+          "quantity_q": 4.0,
+          "to_her_inr": 9882.0
+        },
+        "created_at": "2026-12-03T05:56:26.162885+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 146,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_b5f27b8ab0b30509efcc",
+          "farmer_id": "frm_c24293db512f34fd4a35",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_90b105e0cad0120e1097",
+          "quantity_q": 4.0,
+          "price_per_q": 2500.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T05:56:25.886380+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      }
+    ]
+  }
+}

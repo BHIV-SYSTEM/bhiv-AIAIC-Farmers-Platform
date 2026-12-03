@@ -1,7 +1,7 @@
 {
   "_about": "AIAIC's answers to her sale's newer steps (her word after a hand transfer, the versioned sell sentence, her contact path's notices), recorded by tests/tools/record_her_sale_answers.py from a git archive of the AIAIC commit below; each file's sha256 is of its bytes as written (LF).",
   "aiaic_commit": "44ca250186e50425e5f8581404f8d407b14bc91b",
-  "recorded_at": "2026-12-03T04:27:16+00:00",
+  "recorded_at": "2026-12-03T05:56:34+00:00",
   "database": "aiaic_a3_test (a *_test database: AIAIC's schema and the committed price slice)",
   "sell_notice_version": "sell-2",
   "files": {
@@ -9,43 +9,73 @@
       "route": "GET /notifications",
       "status": 200,
       "scene": {
-        "order_id": "ord_f2846aa2159bda27349d",
-        "other_order_id": "ord_4c80f1be64b628c7fcc8",
+        "order_id": "ord_c723bc8b4daeb917fb5f",
+        "other_order_id": "ord_bce54407bd657378aafa",
         "what": "her notices of what AIAIC's team did on her contact path"
       },
-      "sha256": "9d1d759c1f1f3a811e7944a0b92d6845c104e70b8773f1ca9b17fee557f4d3aa",
-      "bytes": 7568
+      "sha256": "1353f9fba1ea81ac2f5ffebf01df110abb9c9320e53118063945c7091b7305ca",
+      "bytes": 7569
     },
     "sale_her_mine_reached_can_say.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "order_id": "ord_7e03e1a862a3f468deb3",
+        "order_id": "ord_956627a00aeec4b618fa",
         "what": "the team's hand transfer recorded: her word may be said"
       },
-      "sha256": "96e1ca0473ba5a03ad20c57f74deec85680627f149e048c158828d08f63ebdde",
+      "sha256": "68cc1287a67190ec237bd91b4e0da7cc5df95fc6adf768ec6a115c39ebe1d91c",
       "bytes": 41422
     },
     "sale_her_mine_reached_off.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "order_id": "ord_4bb28fd8931b7f4c16d8",
-        "said_order_id": "ord_7e03e1a862a3f468deb3",
+        "order_id": "ord_3a0a8264be97285a77bb",
+        "said_order_id": "ord_956627a00aeec4b618fa",
         "what": "the setting off: her word refused; her earlier word stays"
       },
-      "sha256": "2f5e7ecafb3da84f976b72e3d7a3f8838d1aae6730350b6f4edc34d6ea808722",
+      "sha256": "9e94060f79f7ea12c7146d9ecf544dd4f6e5ce191ac5357e1fea498b5d88d9eb",
       "bytes": 51935
     },
     "sale_her_mine_reached_said.json": {
       "route": "GET /farmer/trade",
       "status": 200,
       "scene": {
-        "order_id": "ord_7e03e1a862a3f468deb3",
+        "order_id": "ord_956627a00aeec4b618fa",
         "what": "her word said: hers, never checked"
       },
-      "sha256": "9adaca15e87c757dccbe74bd04726fc391e22fae57e44cdeb4759f14dadd4b7f",
+      "sha256": "b7a2d00bcba282056ee8f9f8d6689e76bf5ac468419b1fc88fda09be103563d9",
       "bytes": 41676
+    },
+    "sale_her_mine_refund_owed.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_baaa9c8379fae811f079",
+        "what": "her sale called off after the buyer paid: the refund owed to the buyer"
+      },
+      "sha256": "66f5383322ce3db92276950e5959e089152bc9cae8d11614156e09422ddf52bd",
+      "bytes": 74134
+    },
+    "sale_her_mine_refund_part.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_baaa9c8379fae811f079",
+        "what": "the team recorded part of the buyer's refund: the rest still owed"
+      },
+      "sha256": "0215c385781a891f3c6a6e8f39220788f8a5f8db3deed1ad78fc172cb45a9e1f",
+      "bytes": 74590
+    },
+    "sale_her_mine_refund_recorded.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_baaa9c8379fae811f079",
+        "what": "the team recorded the buyer's refund, all of it"
+      },
+      "sha256": "1a4939be10f96fee6e628ed504665149b2af7940d4b10c9b4fd848be59f26c22",
+      "bytes": 74563
     },
     "sale_her_mine_sell_notice.json": {
       "route": "GET /farmer/trade",
@@ -53,47 +83,78 @@
       "scene": {
         "what": "her records with the sell sentence AIAIC holds now"
       },
-      "sha256": "bd953bfcea41cbc3efd11f3d8593ed682dbdfb574aa634297b327f89d6c61889",
+      "sha256": "78500136e569cf9ea44531adf8046f83b9eed1ae94a6dee8e85b1fd07e4aea13",
       "bytes": 64719
+    },
+    "sale_her_mine_smaller_send.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_1c04499359fa787e5615",
+        "what": "the team's record of a smaller send to her, made in Cashfree's dashboard"
+      },
+      "sha256": "a541c004881da026894680f8d7580d4bbe24a984a2559983792f280ca8a64807",
+      "bytes": 84349
+    },
+    "sale_her_mine_smaller_send_corrected.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_1c04499359fa787e5615",
+        "what": "that record marked by the team as recorded in error: it holds nothing"
+      },
+      "sha256": "9ce79fb531e0d49577b6d95c8255ed93d50432a4655187029b008087bd673615",
+      "bytes": 84261
+    },
+    "sale_her_mine_step_corrected.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_19f2ae77258a567d8dba",
+        "event_id": "ful_a90a82eb6a1c2a1da5a6",
+        "what": "her pickup step marked by the team as recorded in error"
+      },
+      "sha256": "c5bc8a3949862681ac5ca39a4409185304eec692d3a0077dae5958867ae9a52c",
+      "bytes": 94108
     },
     "sale_her_reached_again.json": {
       "route": "POST /farmer/trade/orders/{order_id}/it-reached-me",
       "status": 200,
       "scene": {
-        "order_id": "ord_7e03e1a862a3f468deb3",
+        "order_id": "ord_956627a00aeec4b618fa",
         "what": "her press again: said once"
       },
-      "sha256": "4a44c44db157f074866195137f901eb275d09a2212da519caae8efbb7c4e8b81",
+      "sha256": "3bf66d0be574c120a4066e68520735764446657272c2e52c03550c0b6dc8cb16",
       "bytes": 1552
     },
     "sale_her_reached_answer.json": {
       "route": "POST /farmer/trade/orders/{order_id}/it-reached-me",
       "status": 201,
       "scene": {
-        "order_id": "ord_7e03e1a862a3f468deb3",
+        "order_id": "ord_956627a00aeec4b618fa",
         "what": "her press: It reached me"
       },
-      "sha256": "3b7e3f8335b22bc216424cb91c5299ef462a06129da9a37eda3c4b417d94a058",
+      "sha256": "ff7c266ab7ba7577634cece98e580e9a57845ac5faecc4d75667aad07810d5b8",
       "bytes": 1551
     },
     "sale_her_reached_no_hand_transfer.json": {
       "route": "POST /farmer/trade/orders/{order_id}/it-reached-me",
       "status": 409,
       "scene": {
-        "order_id": "ord_7b7c309034c3c7977f17",
+        "order_id": "ord_96bfcd5909b286a3b40c",
         "what": "her press on an order paid but sent nothing by hand"
       },
-      "sha256": "a93ad9409959e3b3b3b3af3338347073c03480e5b5f0cfabcd159f70b6ce4cb5",
+      "sha256": "e4993d622a7c799050e85d3c1e92548dcf6f4cacb0dcac81374d292c17ffb4c9",
       "bytes": 1104
     },
     "sale_her_reached_off.json": {
       "route": "POST /farmer/trade/orders/{order_id}/it-reached-me",
       "status": 409,
       "scene": {
-        "order_id": "ord_4bb28fd8931b7f4c16d8",
+        "order_id": "ord_3a0a8264be97285a77bb",
         "what": "her press with the setting off"
       },
-      "sha256": "74a7b31c662ae4e767920b548d86d12de87c790a4449690f5690b7b2ab0e7c27",
+      "sha256": "718404da043515182e7f2e5c349033d1b202b560c87ea3ecbf16740094c2b360",
       "bytes": 1091
     },
     "sale_her_sell_answer.json": {
@@ -102,7 +163,7 @@
       "scene": {
         "what": "her sale with the sell sentence's version she was shown"
       },
-      "sha256": "300708d78940fc329b642897e09d333c559fb80f4a3eeb9bca3b3f7e42692ad2",
+      "sha256": "bd6414a8786cf90f0fc125ad00b9107fbbb88d0850b48f3299968b82ebf532fd",
       "bytes": 4195
     },
     "sale_her_sell_unknown_version.json": {
@@ -111,8 +172,19 @@
       "scene": {
         "what": "her sale with a version AIAIC does not hold"
       },
-      "sha256": "812b84e2dd3fec875fde65a02f4554e26dde8ce4045507b115798cd42ddbca4e",
+      "sha256": "b8d4d588911160349727bfe0d30cfd08fa55ea1850e89f1b80a5f17cef4a0ba0",
       "bytes": 1510
+    },
+    "sale_her_step_corrected_notices.json": {
+      "route": "GET /notifications",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_19f2ae77258a567d8dba",
+        "event_id": "ful_a90a82eb6a1c2a1da5a6",
+        "what": "her notices, the step's correction among them"
+      },
+      "sha256": "dc93680f6f8269c63d9738915bb80e2c448663789061607b4e2d37a490cdef11",
+      "bytes": 16435
     }
   }
 }
