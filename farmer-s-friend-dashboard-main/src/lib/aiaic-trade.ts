@@ -1264,6 +1264,17 @@ export type NearbyMandis = {
   attribution: TransportAttribution[];
 };
 
+/** The WDRA-registered warehouses of her lot's district, her lot trip's second list (AIAIC's `GET /places/wdra-warehouses`;
+ *  lane A3, 3 Dec 2026): each warehouse's WDRA registration id (sent back as route 20's `to.wdra_id`), its name as WDRA
+ *  prints it (WDRA's own name: AIAIC sends it in no other language) and its district in her language; and AIAIC's caveat
+ *  in her language (the list's date; a registration shows neither space nor that a warehouse takes her crop). `held`
+ *  false: AIAIC holds no WDRA list for the state. */
+export type LotWarehouses = {
+  held: boolean;
+  warehouses: { id: string; name: string; district_shown: string | null }[];
+  caveat: string | null;
+};
+
 /** The vehicle's name in her language (AIAIC's own names; English when a name is missing). */
 export function vehicleName(est: TransportEstimate, lang: string): string {
   const names = est.vehicle.names ?? {};

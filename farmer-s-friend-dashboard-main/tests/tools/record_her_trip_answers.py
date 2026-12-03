@@ -1,5 +1,6 @@
 """RECORD AIAIC'S ANSWERS TO A FARMER'S OWN TRIP, AS ANNAPOORNA'S TRIP STEPS READ THEM (29 Nov 2026; lane A2b, item 1;
-her LOT's own trip and the practice Pay with no sentence since 3 Dec 2026, lane A3).
+her LOT's own trip and the practice Pay with no sentence since 3 Dec 2026, lane A3; her lot's trip to a WDRA warehouse, an
+offer held while her lot's trip carries it and her notices after her lot's withdrawal since the same day, lane A3's builder 3).
 
 WHY THIS FILE: Annapoorna's suites replay real answers of AIAIC's real routes (`tests/fixtures/aiaic/`). AIAIC's own
 recorders record the trips as AIAIC's team, a buyer and a transporter read them (AIAIC's
@@ -413,6 +414,38 @@ def main() -> None:
     post("trip_her_lot_withdrawn", f2["token"], f"/farmer/trade/listings/{lot4}/withdraw",
          "/farmer/trade/listings/{listing_id}/withdraw", {}, 200,
          {"trip_id": w4["trip_id"], "listing_id": lot4, "what": "her lot withdrawn: its trip called off with it"})
+    # (lane A3's builder 3; AIAIC's lane R7 fix round, R7C-07) her notices after that withdrawal: the called-off trip's
+    # reason and whether its payment is owed back to her, whoever withdrew her lot
+    get("trip_her_lot_withdrawn_notices", "/notifications", f2["token"],
+        {"trip_id": w4["trip_id"], "listing_id": lot4, "what": "her notices after her lot was withdrawn with its trip"})
+
+    # ------------------------- HER LOT'S TRIP TO A WDRA WAREHOUSE (route 20's `{kind: warehouse, wdra_id}` from AIAIC's
+    # `GET /places/wdra-warehouses`; lane A3's builder 3, 3 Dec 2026): AIAIC's list of her lot's district in her three
+    # languages (her ask's second list), her ask to an id the list holds none of (422) and to one it holds (201); then an
+    # offer on that lot held while its own trip carries it (`why_not_accept` `lot_on_its_trip`) and her yes refused (409).
+    # Recorded last, on a lot of its own, so the scenes above keep their content.
+    lot5 = K.her_lot(client, f2, q=7)
+    for lang in ("en", "mr", "hi"):
+        params = {"state": "mh", "district": "Nashik", "lang": lang}
+        wr = client.get("/places/wdra-warehouses", params=params, headers={"Authorization": f"Bearer {f2['token']}"})
+        assert wr.status_code == 200, wr.text[:300]
+        save(f"trip_her_lot_warehouses_{lang}", "GET /places/wdra-warehouses", {"params": params}, wr,
+             {"listing_id": lot5, "what": f"the WDRA warehouses of her lot's district, her ask's second list ({lang})"})
+    post("trip_her_lot_ask_warehouse_not_held", f2["token"], ASK, ASK,
+         {"listing_id": lot5, "to": {"kind": "warehouse", "wdra_id": "999999"}, "wanted_on": K.day(4)}, 422,
+         {"listing_id": lot5, "what": "a warehouse id AIAIC's WDRA list holds none of"})
+    wh = post("trip_her_lot_ask_warehouse", f2["token"], ASK, ASK,
+              {"listing_id": lot5, "to": K.TO_WAREHOUSE, "wanted_on": K.day(4)}, 201,
+              {"listing_id": lot5, "what": "her lot's trip to a WDRA warehouse of AIAIC's list"})
+    wsc = {"trip_id": wh["trip_id"], "listing_id": lot5}
+    offer = send(W["admin"], f"/trade/listings/{lot5}/offers",
+                 {"tenant_id": TENANT, "buyer_id": b1["party_id"], "price_per_q": 2400, "quantity_q": 5,
+                  "delivery_terms": "As agreed", "terms_code": "farmer_delivers", "price_confirmed": True}, 201)
+    get("trip_her_lot_mine_offer_held", "/farmer/trade", f2["token"],
+        {**wsc, "offer_id": offer["offer_id"], "what": "an offer on her lot held while its own trip carries it"})
+    post("trip_her_lot_offer_refused", f2["token"], f"/farmer/trade/offers/{offer['offer_id']}/accept",
+         "/farmer/trade/offers/{offer_id}/accept", {}, 409,
+         {**wsc, "offer_id": offer["offer_id"], "what": "her yes to that offer, refused while the trip carries her lot"})
 
     manifest()
     _empty()

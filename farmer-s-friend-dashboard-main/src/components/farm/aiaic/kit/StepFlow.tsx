@@ -120,6 +120,7 @@ export function Step({
   state,
   title,
   summary = null,
+  summaryLang = null,
   onChange = null,
   headingRef = null,
   testid,
@@ -134,6 +135,8 @@ export function Step({
   state: StepState;
   title: string;
   summary?: string | null;
+  /** the answer's own language when it is not the page's (a name printed only in English): marked, never translated */
+  summaryLang?: string | null;
   onChange?: (() => void) | null;
   headingRef?: Ref<HTMLHeadingElement> | ((el: HTMLElement | null) => void) | null;
   testid: string;
@@ -221,6 +224,8 @@ export function Step({
           <p
             className="flex-1 break-words text-base font-bold text-foreground"
             data-testid={`${testid}-summary`}
+            lang={summaryLang ?? undefined}
+            translate={summaryLang ? "no" : undefined}
           >
             {summary}
           </p>
@@ -285,11 +290,15 @@ export function ChoiceButton({
   pressed,
   onClick,
   testid,
+  lang,
 }: {
   label: string;
   pressed: boolean;
   onClick: () => void;
   testid?: string | undefined;
+  /** the label's own language when it is not the page's (a name its source prints only in English, as WDRA's warehouse
+   *  names): marked so, and never translated */
+  lang?: string | undefined;
 }) {
   return (
     <button
@@ -304,7 +313,9 @@ export function ChoiceButton({
           : "border-border bg-background text-foreground hover:bg-muted",
       )}
     >
-      <span className="min-w-0 break-words">{label}</span>
+      <span className="min-w-0 break-words" lang={lang} translate={lang ? "no" : undefined}>
+        {label}
+      </span>
       {pressed ? <Check aria-hidden className="size-5 shrink-0" /> : null}
     </button>
   );
@@ -322,7 +333,7 @@ export function ChoiceStep<T>({
   children = null,
 }: {
   label: string;
-  choices: readonly { value: T; label: string; testid?: string }[];
+  choices: readonly { value: T; label: string; testid?: string; lang?: string }[];
   pressed: (value: T) => boolean;
   onChoose: (value: T) => void;
   testid?: string;
@@ -346,6 +357,7 @@ export function ChoiceStep<T>({
           pressed={pressed(c.value)}
           onClick={() => void leave(() => onChoose(c.value))}
           testid={c.testid}
+          lang={c.lang}
         />
       ))}
       {children}

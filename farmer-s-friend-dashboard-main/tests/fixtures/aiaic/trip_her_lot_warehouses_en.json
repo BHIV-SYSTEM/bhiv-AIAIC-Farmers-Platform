@@ -1,0 +1,502 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
+    "route": "GET /places/wdra-warehouses",
+    "at": "2026-12-03T07:24:23+00:00",
+    "status": 200,
+    "request": {
+      "params": {
+        "state": "mh",
+        "district": "Nashik",
+        "lang": "en"
+      }
+    },
+    "scene": {
+      "listing_id": "lst_b4c9db27b7d4725c3311",
+      "what": "the WDRA warehouses of her lot's district, her ask's second list (en)"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "state": "maharashtra",
+    "state_shown": "Maharashtra",
+    "lang": "en",
+    "today": "2026-12-03",
+    "title": "Warehouses registered with WDRA",
+    "source": "Warehousing Development and Regulatory Authority (WDRA), Government of India",
+    "source_url": "https://wdra.gov.in/web/wdra/registered-warehouses",
+    "as_on": "2026-10-21",
+    "downloaded": "2026-10-24",
+    "what_it_is_not": [
+      "A check that a warehouse has space, or takes a farmer's crop now.",
+      "Live: each state's list is as on its date, and a registration can lapse after it."
+    ],
+    "pending_native_review": false,
+    "held": true,
+    "age_days": 43,
+    "as_on_is": "printed",
+    "caveat": "WDRA's list as on 2026-10-21. A registration does not show that a warehouse has space or takes your crop.",
+    "unplaced": 0,
+    "warehouses": [
+      {
+        "id": "6612451",
+        "name": "AMBAD (NASHIK)",
+        "address": "H-105 MIDC, AMBAD NASHIK",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 2880,
+        "valid_upto": "2027-08-07",
+        "status": "Active"
+      },
+      {
+        "id": "6846901",
+        "name": "B T KADLAG CONSTRUCTION PVT LTD",
+        "address": "Godown No 1 and 2, Gat no 558, Nanegao, Palse",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 7598,
+        "valid_upto": "2029-01-28",
+        "status": "Active"
+      },
+      {
+        "id": "4131668",
+        "name": "CENTRAL WAREHOUSE NASHIK ROAD",
+        "address": "CENTRAL WAREHOUSE NASHIK ROAD, DEOLALI GAON, OPP.URDU SCHOOL, NASIK ROAD -422101",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 20182,
+        "valid_upto": "2031-03-21",
+        "status": "Active"
+      },
+      {
+        "id": "6871834",
+        "name": "Central Warehousing Corporation Central Warehouse CFS Ambad",
+        "address": "Plot No C-901, MIDC Industrial Area Ambad, Nasik",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 15825,
+        "valid_upto": "2029-02-25",
+        "status": "Active"
+      },
+      {
+        "id": "6578256",
+        "name": "KALWAN",
+        "address": "Market Yard, Kalwan, KALWAN",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 3500,
+        "valid_upto": "2027-05-23",
+        "status": "Active"
+      },
+      {
+        "id": "6582035",
+        "name": "LASALGAON",
+        "address": "MARKET YARD, KOTAMGAON ROAD",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 4000,
+        "valid_upto": "2027-05-27",
+        "status": "Active"
+      },
+      {
+        "id": "6579874",
+        "name": "MANMAD",
+        "address": "APMC MARKET YARD, CHANWAD ROAD MANMAD",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 12900,
+        "valid_upto": "2027-05-25",
+        "status": "Active"
+      },
+      {
+        "id": "6614887",
+        "name": "MUSALGAON (NASHIK)",
+        "address": "Plot No. 142/2, MUSALGAON MIDC MUSALGAON",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 3000,
+        "valid_upto": "2027-08-12",
+        "status": "Active"
+      },
+      {
+        "id": "6606065",
+        "name": "Malegaon",
+        "address": "CAMP ROAD, APMC MALEGAON, Malegaon",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 9600,
+        "valid_upto": "2027-07-21",
+        "status": "Active"
+      },
+      {
+        "id": "6580864",
+        "name": "NAMPUR",
+        "address": "APMC MARKET YARD, APMC",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 2000,
+        "valid_upto": "2027-05-25",
+        "status": "Active"
+      },
+      {
+        "id": "6583744",
+        "name": "NANDGAON",
+        "address": "APMC MARKET YARD, NANDGAON",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 1800,
+        "valid_upto": "2027-05-28",
+        "status": "Active"
+      },
+      {
+        "id": "6589774",
+        "name": "OZAR",
+        "address": "Mumbai Agra Haighway",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 8050,
+        "valid_upto": "2027-05-31",
+        "status": "Active"
+      },
+      {
+        "id": "6581946",
+        "name": "SATANA",
+        "address": "MALEGAON ROAD,SATANA, SATANA",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 5850,
+        "valid_upto": "2027-05-27",
+        "status": "Active"
+      },
+      {
+        "id": "6613715",
+        "name": "SINNAR WAREHOUSE",
+        "address": "Plot No. E9, SINNAR MIDC AREA, SINNAR",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 7140,
+        "valid_upto": "2027-08-09",
+        "status": "Active"
+      },
+      {
+        "id": "6599674",
+        "name": "WANI NASHIK",
+        "address": "MULANE ROAD,WANI (N), WANI",
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "state": "Maharashtra",
+        "capacity_mt": 2000,
+        "valid_upto": "2027-07-04",
+        "status": "Active"
+      }
+    ],
+    "districts": [
+      {
+        "district": "Ahilyanagar",
+        "district_key": "ahmednagar",
+        "district_shown": "Ahilyanagar",
+        "listed": 16,
+        "capacity_mt": 100114,
+        "named": 15
+      },
+      {
+        "district": "Akola",
+        "district_key": "akola",
+        "district_shown": "Akola",
+        "listed": 26,
+        "capacity_mt": 176368,
+        "named": 16
+      },
+      {
+        "district": "Amravati",
+        "district_key": "amravati",
+        "district_shown": "Amravati",
+        "listed": 10,
+        "capacity_mt": 88943,
+        "named": 10
+      },
+      {
+        "district": "Chhatrapati Sambhajinagar",
+        "district_key": "aurangabad",
+        "district_shown": "Chhatrapati Sambhajinagar",
+        "listed": 13,
+        "capacity_mt": 102762,
+        "named": 11
+      },
+      {
+        "district": "Beed",
+        "district_key": "beed",
+        "district_shown": "Beed",
+        "listed": 6,
+        "capacity_mt": 50540,
+        "named": 5
+      },
+      {
+        "district": "Bhandara",
+        "district_key": "bhandara",
+        "district_shown": "Bhandara",
+        "listed": 5,
+        "capacity_mt": 16187,
+        "named": 1
+      },
+      {
+        "district": "Buldhana",
+        "district_key": "buldhana",
+        "district_shown": "Buldhana",
+        "listed": 9,
+        "capacity_mt": 73410,
+        "named": 8
+      },
+      {
+        "district": "Chandrapur",
+        "district_key": "chandrapur",
+        "district_shown": "Chandrapur",
+        "listed": 2,
+        "capacity_mt": 28350,
+        "named": 2
+      },
+      {
+        "district": "Dhule",
+        "district_key": "dhule",
+        "district_shown": "Dhule",
+        "listed": 6,
+        "capacity_mt": 66461,
+        "named": 5
+      },
+      {
+        "district": "Gadchiroli",
+        "district_key": "gadchiroli",
+        "district_shown": "Gadchiroli",
+        "listed": 2,
+        "capacity_mt": 13050,
+        "named": 2
+      },
+      {
+        "district": "Gondia",
+        "district_key": "gondia",
+        "district_shown": "Gondia",
+        "listed": 4,
+        "capacity_mt": 43614,
+        "named": 4
+      },
+      {
+        "district": "Hingoli",
+        "district_key": "hingoli",
+        "district_shown": "Hingoli",
+        "listed": 7,
+        "capacity_mt": 44043,
+        "named": 5
+      },
+      {
+        "district": "Jalgaon",
+        "district_key": "jalgaon",
+        "district_shown": "Jalgaon",
+        "listed": 15,
+        "capacity_mt": 155062,
+        "named": 14
+      },
+      {
+        "district": "Jalna",
+        "district_key": "jalna",
+        "district_shown": "Jalna",
+        "listed": 6,
+        "capacity_mt": 55041,
+        "named": 6
+      },
+      {
+        "district": "Kolhapur",
+        "district_key": "kolhapur",
+        "district_shown": "Kolhapur",
+        "listed": 5,
+        "capacity_mt": 44353,
+        "named": 4
+      },
+      {
+        "district": "Latur",
+        "district_key": "latur",
+        "district_shown": "Latur",
+        "listed": 12,
+        "capacity_mt": 118281,
+        "named": 11
+      },
+      {
+        "district": "Nagpur",
+        "district_key": "nagpur",
+        "district_shown": "Nagpur",
+        "listed": 5,
+        "capacity_mt": 55185,
+        "named": 5
+      },
+      {
+        "district": "Nanded",
+        "district_key": "nanded",
+        "district_shown": "Nanded",
+        "listed": 16,
+        "capacity_mt": 90324,
+        "named": 11
+      },
+      {
+        "district": "Nandurbar",
+        "district_key": "nandurbar",
+        "district_shown": "Nandurbar",
+        "listed": 3,
+        "capacity_mt": 20620,
+        "named": 3
+      },
+      {
+        "district": "Nashik",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "listed": 15,
+        "capacity_mt": 106325,
+        "named": 15
+      },
+      {
+        "district": "Dharashiv",
+        "district_key": "osmanabad",
+        "district_shown": "Dharashiv",
+        "listed": 6,
+        "capacity_mt": 59397,
+        "named": 5
+      },
+      {
+        "district": "Parbhani",
+        "district_key": "parbhani",
+        "district_shown": "Parbhani",
+        "listed": 10,
+        "capacity_mt": 91086,
+        "named": 7
+      },
+      {
+        "district": "Pune",
+        "district_key": "pune",
+        "district_shown": "Pune",
+        "listed": 9,
+        "capacity_mt": 68519,
+        "named": 8
+      },
+      {
+        "district": "Raigad",
+        "district_key": "raigad",
+        "district_shown": "Raigad",
+        "listed": 7,
+        "capacity_mt": 49267,
+        "named": 7
+      },
+      {
+        "district": "Ratnagiri",
+        "district_key": "ratnagiri",
+        "district_shown": "Ratnagiri",
+        "listed": 3,
+        "capacity_mt": 38193,
+        "named": 3
+      },
+      {
+        "district": "Sangli",
+        "district_key": "sangli",
+        "district_shown": "Sangli",
+        "listed": 25,
+        "capacity_mt": 167453,
+        "named": 12
+      },
+      {
+        "district": "Satara",
+        "district_key": "satara",
+        "district_shown": "Satara",
+        "listed": 8,
+        "capacity_mt": 90206,
+        "named": 8
+      },
+      {
+        "district": "Sindhudurg",
+        "district_key": "sindhudurg",
+        "district_shown": "Sindhudurg",
+        "listed": 1,
+        "capacity_mt": 9821,
+        "named": 1
+      },
+      {
+        "district": "Solapur",
+        "district_key": "solapur",
+        "district_shown": "Solapur",
+        "listed": 16,
+        "capacity_mt": 136366,
+        "named": 14
+      },
+      {
+        "district": "Thane",
+        "district_key": "thane",
+        "district_shown": "Thane",
+        "listed": 7,
+        "capacity_mt": 87951,
+        "named": 7
+      },
+      {
+        "district": "Wardha",
+        "district_key": "wardha",
+        "district_shown": "Wardha",
+        "listed": 14,
+        "capacity_mt": 118513,
+        "named": 8
+      },
+      {
+        "district": "Washim",
+        "district_key": "washim",
+        "district_shown": "Washim",
+        "listed": 6,
+        "capacity_mt": 28900,
+        "named": 5
+      },
+      {
+        "district": "Yavatmal",
+        "district_key": "yavatmal",
+        "district_shown": "Yavatmal",
+        "listed": 8,
+        "capacity_mt": 81213,
+        "named": 7
+      }
+    ],
+    "not_named": {
+      "n": 0,
+      "text": null
+    },
+    "english_only": [],
+    "trace": {
+      "request_id": "05afe83b97244133af0f2981df5e140f",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

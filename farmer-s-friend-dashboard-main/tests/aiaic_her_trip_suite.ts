@@ -471,6 +471,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     askMyLotTrip: app.fns.askMyLotTrip,
     sayOfMyLotTrip: app.fns.sayOfMyLotTrip,
     getNearbyMandis: app.fns.getNearbyMandis,
+    // her lot trip's second list: AIAIC's WDRA-registered warehouses (lane A3's builder 3)
+    getLotWarehouses: app.fns.getLotWarehouses,
     // AIAIC's crisis reader as every page asks it (the REAL `scanFirst`, its validator and its handler; the header)
     scanFirst: app.scanFirst,
   };
@@ -531,11 +533,13 @@ function suite(app: App, window: Window & typeof globalThis) {
                           )
                         : name === "getNearbyMandis"
                           ? await server.nearbyMandis(sent as never)
-                          : await server.callOffMyTrip(
-                              s["key"] ?? "",
-                              s["trip_id"] ?? "",
-                              s["reason_code"] ?? "",
-                            );
+                          : name === "getLotWarehouses"
+                            ? await server.lotWarehouses(sent as never)
+                            : await server.callOffMyTrip(
+                                s["key"] ?? "",
+                                s["trip_id"] ?? "",
+                                s["reason_code"] ?? "",
+                              );
           return { ...ctx, result };
         }
         unanswered.push(String(name ?? "a server function this suite does not know"));
@@ -2090,6 +2094,18 @@ function suite(app: App, window: Window & typeof globalThis) {
     arrived: recording("trip_her_lot_arrived"),
     again: recording("trip_her_lot_arrived_again"),
     problem: recording("trip_her_lot_problem"),
+    // (lane A3's builder 3) her lot's trip to a WDRA warehouse: AIAIC's list of her lot's district in her three
+    // languages, her ask to one, and AIAIC's refusal of a registration its list holds none of
+    warehouses: {
+      en: recording("trip_her_lot_warehouses_en"),
+      mr: recording("trip_her_lot_warehouses_mr"),
+      hi: recording("trip_her_lot_warehouses_hi"),
+    } as Record<Lang, Recording>,
+    askWarehouse: recording("trip_her_lot_ask_warehouse"),
+    warehouseNotHeld: recording("trip_her_lot_ask_warehouse_not_held"),
+    // an offer on her lot held while its own trip carries it, and her yes refused (AIAIC's lane R7 fix round)
+    offerHeld: recording("trip_her_lot_mine_offer_held"),
+    offerRefused: recording("trip_her_lot_offer_refused"),
   };
   const lotTripOf = (r: Recording) => {
     const mine = server.mineForBrowser(r.answer) as { trips?: ReturnType<typeof tripOf>[] };
@@ -2286,6 +2302,8 @@ function suite(app: App, window: Window & typeof globalThis) {
       (x) => x["listing_id"] !== lotId,
     );
     const none = server.mineForBrowser(mine);
+    // what her server kept of AIAIC's lists is forgotten first: each list below is asked of AIAIC once
+    server.resetForTests();
     const mandis = (LOTREC.nearby.answer["mandis"] as Record<string, unknown>[]) ?? [];
     const first = mandis[0] as {
       mandi: string;
@@ -2297,6 +2315,8 @@ function suite(app: App, window: Window & typeof globalThis) {
       fresh();
       // AIAIC's list is asked once: her server keeps a transport answer a while (its `keptTransport`)
       if (lang === "en") queue(LOTREC.nearby, "GET");
+      // her ask also reads AIAIC's WDRA list in her language (her lot trip's second list: LT6)
+      queue(LOTREC.warehouses[lang], "GET");
       queue(LOTREC.ask);
       const p = await mount(lang, () =>
         h(app.LotTrip, {
@@ -2347,7 +2367,13 @@ function suite(app: App, window: Window & typeof globalThis) {
   });
 
   test("LT4 every refusal AIAIC's recordings hold of her lot's trip is said in her words in en, mr and hi, never as its code, no English on a Marathi or Hindi line but AIAIC's name", () => {
-    for (const r of [LOTREC.notHeld, LOTREC.twice, LOTREC.dayRefused, LOTREC.beforeYes]) {
+    for (const r of [
+      LOTREC.notHeld,
+      LOTREC.twice,
+      LOTREC.dayRefused,
+      LOTREC.beforeYes,
+      LOTREC.warehouseNotHeld,
+    ]) {
       const code = String((r.answer["detail"] as Record<string, unknown>)["reason_code"]);
       for (const lang of ["en", "mr", "hi"] as const) {
         const said = DICTS[lang][`aiaic.trip.refused.${code}`] ?? "";
@@ -2356,6 +2382,181 @@ function suite(app: App, window: Window & typeof globalThis) {
           ok(!/[A-Za-z]{2,}/.test(said.replace(/AIAIC/g, "")), `${lang} ${code}: no English word`);
       }
     }
+  });
+
+  test("LT5 her server reads AIAIC's WDRA list of her lot's district field by field, in her language (each warehouse's WDRA id, its name as WDRA prints it, its district in her language, and AIAIC's caveat in her language: nothing else of AIAIC's answer), and her ask to a warehouse sends route 20 exactly the body AIAIC's recording took (the WDRA registration, never a name) under her press's key (lane A3's builder 3)", async () => {
+    for (const lang of LANGS) {
+      server.resetForTests();
+      fresh();
+      queue(LOTREC.warehouses[lang], "GET");
+      const got = await server.lotWarehouses({ state: "mh", district: "Nashik", lang });
+      assert.deepEqual(
+        aiaic.sent.map((s) => [s.method, s.path]),
+        [["GET", "/places/wdra-warehouses"]],
+        `${lang}: one read of AIAIC's list`,
+      );
+      ok(got.ok, `${lang}: read`);
+      if (!got.ok) continue;
+      const held = LOTREC.warehouses[lang].answer;
+      const rows = held["warehouses"] as Record<string, unknown>[];
+      ok(rows.length > 0, `${lang}: AIAIC's recording holds warehouses`);
+      assert.deepEqual(
+        got.data,
+        {
+          held: true,
+          warehouses: rows.map((w) => ({
+            id: w["id"],
+            name: w["name"],
+            district_shown: w["district_shown"],
+          })),
+          caveat: held["caveat"],
+        },
+        `${lang}: each warehouse's id, name and district in her language, and AIAIC's caveat; nothing else`,
+      );
+    }
+    // DERIVED in memory (said): a row with no id, an id that is not WDRA's digits, or no name is not offered
+    const derived = server.warehousesForBrowser({
+      held: true,
+      caveat: "c",
+      warehouses: [
+        { id: "123", name: "A" },
+        { id: "x1", name: "B" },
+        { name: "C" },
+        { id: "456", name: " " },
+      ],
+    });
+    assert.deepEqual(
+      derived.warehouses.map((w) => w.id),
+      ["123"],
+      "only a row with WDRA's digits and a name",
+    );
+    const body = LOTREC.askWarehouse._recorded.request.body as Record<string, unknown>;
+    fresh();
+    queue(LOTREC.askWarehouse);
+    const asked = await server.askForLotTrip(
+      "ann-lot-wh-00001",
+      String(body["listing_id"]),
+      body["to"] as { kind: "warehouse"; wdra_id: string },
+      String(body["wanted_on"]),
+    );
+    assert.deepEqual(aiaic.sent[0]?.body, body, "her ask to a warehouse, as AIAIC took it");
+    assert.equal(aiaic.sent[0]?.key, "ann-lot-wh-00001", "under her press's key");
+    ok(
+      asked.ok && asked.data.trip.for === "lot" && asked.data.trip.to.kind === "warehouse",
+      "her lot's trip to a warehouse, read",
+    );
+  });
+
+  test("LT6 her ask offers AIAIC's WDRA-registered warehouses of her lot's district beside the mandis, each by WDRA's own name marked as English and never translated, with AIAIC's caveat in her language before she chooses and again at the check; a warehouse chosen is sent as its WDRA registration alone, in one request; in en, mr and hi (lane A3's builder 3)", async () => {
+    const mine = JSON.parse(JSON.stringify(LOTREC.requested.answer)) as Record<string, unknown>;
+    const lotId = LOTREC.requested._recorded.scene["listing_id"];
+    mine["trips"] = ((mine["trips"] ?? []) as Record<string, unknown>[]).filter(
+      (x) => x["listing_id"] !== lotId,
+    );
+    const none = server.mineForBrowser(mine) as unknown as { listings: { listing_id: string }[] };
+    const lot = none.listings.find((x) => x.listing_id === lotId);
+    ok(lot, "her lot in AIAIC's recorded records (DERIVED: without her lot's trips, as LT3)");
+    const sentTo = (LOTREC.askWarehouse._recorded.request.body as Record<string, unknown>)[
+      "to"
+    ] as {
+      wdra_id: string;
+    };
+    for (const lang of LANGS) {
+      server.resetForTests();
+      fresh();
+      queue(LOTREC.nearby, "GET");
+      queue(LOTREC.warehouses[lang], "GET");
+      queue(LOTREC.askWarehouse);
+      const held = LOTREC.warehouses[lang].answer;
+      const rows = held["warehouses"] as { id: string; name: string }[];
+      const at = rows.findIndex((w) => w.id === sentTo.wdra_id);
+      ok(at >= 0, `${lang}: the warehouse AIAIC's recording took is in AIAIC's list`);
+      const p = await mount(lang, () =>
+        h(app.LotTrip, {
+          lot: lot as never,
+          data: { mine: none as never, cropNames: {}, districtNames: {} },
+        }),
+      );
+      try {
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-open"]'), "ask for a vehicle");
+        await settle(200);
+        const group = p.q('[data-testid="aiaic-lot-trip-ask-warehouses"]');
+        ok(group, `${lang}: the warehouses beside the mandis`);
+        ok(
+          (group?.textContent ?? "").includes(words(lang, "aiaic.trip.lot.place_warehouses")),
+          `${lang}: the list named in her words`,
+        );
+        assert.equal(
+          p.q('[data-testid="aiaic-lot-trip-ask-wdra-caveat"]')?.textContent,
+          held["caveat"],
+          `${lang}: AIAIC's caveat in her language, before she chooses`,
+        );
+        const btn = p.q(`[data-testid="aiaic-lot-trip-ask-warehouse-${at}"]`);
+        const name = btn?.querySelector("span");
+        assert.equal(name?.textContent, rows[at]?.name, `${lang}: WDRA's own name`);
+        assert.equal(name?.getAttribute("lang"), "en", `${lang}: the name marked as English`);
+        assert.equal(name?.getAttribute("translate"), "no", `${lang}: never translated`);
+        await tap(btn, "the warehouse");
+        const summary = p.q('[data-testid="aiaic-lot-trip-ask-place-summary"]');
+        assert.equal(summary?.textContent, rows[at]?.name, `${lang}: her answer, WDRA's name`);
+        assert.equal(summary?.getAttribute("lang"), "en", `${lang}: her answer marked as English`);
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-day-tomorrow"]'), "tomorrow");
+        await settle(100);
+        assert.equal(
+          p.q('[data-testid="aiaic-lot-trip-ask-check-caveat"]')?.textContent,
+          held["caveat"],
+          `${lang}: the caveat again at the check, before the press`,
+        );
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-check-press"]'), "Ask for this trip");
+        await settle(200);
+        const posts = aiaic.sent.filter((s) => s.method === "POST");
+        assert.equal(posts.length, 1, `${lang}: one request`);
+        assert.deepEqual(
+          (posts[0]?.body as Record<string, unknown>)["to"],
+          { kind: "warehouse", wdra_id: sentTo.wdra_id },
+          `${lang}: the warehouse by its WDRA registration alone`,
+        );
+        ok(p.q('[data-testid="aiaic-lot-trip-ask-done"]'), `${lang}: AIAIC's answer said`);
+        if (lang !== "en")
+          for (const key of ["aiaic.trip.lot.place_warehouses", "aiaic.trip.lot.place_mandis"])
+            ok(
+              !/[A-Za-z]{2,}/.test(words(lang, key).replace(/AIAIC/g, "")),
+              `${lang}: no English word in ${key}`,
+            );
+      } finally {
+        await p.unmount();
+      }
+    }
+  });
+
+  test("LT7 an offer on her lot that AIAIC holds while the lot's own trip carries it is said in her words (`why_not_accept` `lot_on_its_trip`), and her yes to it, refused by AIAIC (409), comes back as that code and is said in the same words; in en, mr and hi, never as the code, no English but AIAIC's name on a Marathi or Hindi line (lane A3's builder 3; AIAIC's lane R7 fix round)", async () => {
+    const scene = LOTREC.offerHeld._recorded.scene;
+    const mine = server.mineForBrowser(LOTREC.offerHeld.answer) as unknown as {
+      listings: {
+        listing_id: string;
+        offers: { offer_id: string; why_not_accept: { code: string } | null }[];
+      }[];
+    };
+    const lot = mine.listings.find((x) => x.listing_id === scene["listing_id"]);
+    const offer = lot?.offers.find((o) => o.offer_id === scene["offer_id"]);
+    assert.equal(offer?.why_not_accept?.code, "lot_on_its_trip", "AIAIC's reason, read");
+    for (const lang of LANGS) {
+      const t = (key: string) => words(lang, key);
+      const said = app.trade.whyNotAcceptSaid(t as never, "lot_on_its_trip");
+      assert.equal(said, DICTS[lang]["aiaic.refused.lot_on_its_trip"], `${lang}: her words for it`);
+      ok(!said.includes("lot_on_its_trip"), `${lang}: never its code`);
+      if (lang !== "en")
+        ok(!/[A-Za-z]{2,}/.test(said.replace(/AIAIC/g, "")), `${lang}: no English word`);
+    }
+    fresh();
+    aiaic.queue.push({
+      method: "POST",
+      path: `/farmer/trade/offers/${scene["offer_id"]}/accept`,
+      status: LOTREC.offerRefused._recorded.status,
+      body: LOTREC.offerRefused.answer,
+    });
+    const yes = await server.answerOffer("ann-offer-yes-001", scene["offer_id"] ?? "", "accept");
+    ok(!yes.ok && yes.problem.code === "lot_on_its_trip", "her yes refused: AIAIC's code, kept");
   });
 
   test("P1 her privacy page says what her trip's Pay asks and where it goes (the check's A2b-02): a phone number only to pay for a real trip, typed once at Pay after AIAIC's sentence, sent through Annapoorna's server to AIAIC, given to Cashfree for that payment and kept by neither app; a practice trip asks none; what the transporter sees of her trip, never her name or number; no line says the app asks for no phone number; the one phone box of her AIAIC screens is the trip's; the page's own date", async () => {

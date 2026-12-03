@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/trade/trips/{trip_id}/word",
-    "at": "2026-12-03T05:01:05+00:00",
+    "at": "2026-12-03T07:24:21+00:00",
     "status": 201,
     "request": {
       "body": {
@@ -10,24 +10,24 @@
       }
     },
     "scene": {
-      "trip_id": "trp_139f480cfcc60541b6eb",
-      "listing_id": "lst_3062cc5551cfaa7fb716",
+      "trip_id": "trp_8d0e86d5bc2de3f7393d",
+      "listing_id": "lst_833ce8eb0d38ae8aba8c",
       "what": "her It arrived before any pickup: her word only"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
   },
   "answer": {
-    "trip_id": "trp_139f480cfcc60541b6eb",
+    "trip_id": "trp_8d0e86d5bc2de3f7393d",
     "word": {
-      "word_id": "twd_e2e1607a8dbc041c595c",
+      "word_id": "twd_acb8eaa8f7fa50e46555",
       "word": "arrived",
       "kind": null,
-      "at": "2026-12-03T05:01:05.223082+00:00"
+      "at": "2026-12-03T07:24:21.464964+00:00"
     },
     "delivery_recorded": false,
     "why_not_recorded": "not_picked_up",
     "trace": {
-      "request_id": "c40038744b8347d9a5e0bc911611e94e",
+      "request_id": "bda320ddfab948faba24c56a75e69fc3",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

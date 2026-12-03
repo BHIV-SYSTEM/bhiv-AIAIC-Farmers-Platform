@@ -7,6 +7,7 @@ import {
   type AiaicPricing,
   type AiaicResult,
   type BuyersLooking,
+  type LotWarehouses,
   type MineForScreen,
   type MySharing,
   type ShareAnswer,
@@ -208,6 +209,20 @@ export const getNearbyMandis = createServerFn({ method: "GET" })
     return nearbyMandis(data);
   });
 
+/** The WDRA-registered warehouses of her lot's district, in her language (lane A3, 3 Dec 2026): her lot trip's second
+ *  list. A place list: no sign-in. */
+export const getLotWarehouses = createServerFn({ method: "GET" })
+  .validator((d: unknown) =>
+    z
+      .object({ state, district, lang: z.enum(["en", "mr", "hi"]) })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<LotWarehouses>> => {
+    const { lotWarehouses } = await import("./aiaic-trade.server");
+    return lotWarehouses(data);
+  });
+
 // ------------------------------------------------------------------------- 28 Oct 2026: talukas, her offer, her money
 /** The talukas of a district (AIAIC's official list), for the dropdown right after the district. */
 export const getTripTalukas = createServerFn({ method: "GET" })
@@ -344,14 +359,20 @@ export const askMyLotTrip = createServerFn({ method: "POST" })
       .object({
         key: pressKey,
         listing_id: z.string().regex(/^lst_[0-9a-f]{20}$/),
-        to: z
-          .object({
-            kind: z.literal("mandi"),
-            name: z.string().trim().min(1).max(120),
-            state: z.string().trim().max(80).optional(),
-            district: z.string().trim().max(80).optional(),
-          })
-          .strict(),
+        // a mandi from AIAIC's nearby list, or a warehouse of AIAIC's WDRA list by its registration (route 20)
+        to: z.discriminatedUnion("kind", [
+          z
+            .object({
+              kind: z.literal("mandi"),
+              name: z.string().trim().min(1).max(120),
+              state: z.string().trim().max(80).optional(),
+              district: z.string().trim().max(80).optional(),
+            })
+            .strict(),
+          z
+            .object({ kind: z.literal("warehouse"), wdra_id: z.string().regex(/^[0-9]{1,12}$/) })
+            .strict(),
+        ]),
         wanted_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       })
       .strict()

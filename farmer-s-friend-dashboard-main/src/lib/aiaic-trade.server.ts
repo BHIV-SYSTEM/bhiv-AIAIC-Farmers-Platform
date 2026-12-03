@@ -47,6 +47,7 @@ import {
   type AiaicResult,
   type BuyerDemand,
   type BuyersLooking,
+  type LotWarehouses,
   type MineForScreen,
   type NearbyMandis,
   type ReachedWord,
@@ -1156,6 +1157,52 @@ export async function nearbyMandis(q: {
   });
 }
 
+/** AIAIC's WDRA list kept to what her lot's ask shows (lane A3, 3 Dec 2026), field by field: each warehouse's WDRA id
+ *  (digits, as route 20 takes it), its name and its district in her language; AIAIC's caveat in her language. A row
+ *  without an id or a name is not offered; nothing else of AIAIC's answer leaves her server. */
+export function warehousesForBrowser(raw: unknown): LotWarehouses {
+  const r = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const rows = Array.isArray(r["warehouses"]) ? (r["warehouses"] as unknown[]) : [];
+  const warehouses: LotWarehouses["warehouses"] = [];
+  for (const x of rows) {
+    const w = x && typeof x === "object" ? (x as Record<string, unknown>) : {};
+    const id = typeof w["id"] === "string" && /^[0-9]{1,12}$/.test(w["id"]) ? w["id"] : null;
+    const name = typeof w["name"] === "string" ? w["name"].trim() : "";
+    if (!id || !name) continue;
+    const shown = w["district_shown"];
+    warehouses.push({
+      id,
+      name,
+      district_shown: typeof shown === "string" && shown ? shown : null,
+    });
+  }
+  const caveat = r["caveat"];
+  return {
+    held: r["held"] === true,
+    warehouses,
+    caveat: typeof caveat === "string" && caveat ? caveat : null,
+  };
+}
+
+/** GET /places/wdra-warehouses for her lot's district, in her language (a place list: no sign-in), kept a while as the
+ *  nearby mandis are. */
+export async function lotWarehouses(q: {
+  state: string;
+  district: string;
+  lang: string;
+}): Promise<AiaicResult<LotWarehouses>> {
+  const query: Query = { state: q.state, district: q.district, lang: q.lang };
+  return keptTransport(`wdra:${JSON.stringify(query)}`, async () => {
+    const r = await call<Record<string, unknown>>({
+      path: "/places/wdra-warehouses",
+      query,
+      as: "none",
+    });
+    if (!r.ok) return r;
+    return { ok: true as const, data: warehousesForBrowser(r.data) };
+  });
+}
+
 // ------------------------------------------------------------------------- 28 Oct 2026: talukas, her offer, her money
 const TALUKA_KEYS = ["taluka", "taluka_key", "names", "placed", "located_by"] as const;
 
@@ -1426,12 +1473,19 @@ export async function payMyTrip(
 export async function askForLotTrip(
   key: string,
   listingId: string,
-  to: { kind: "mandi"; name: string; state?: string | undefined; district?: string | undefined },
+  to:
+    | { kind: "mandi"; name: string; state?: string | undefined; district?: string | undefined }
+    | { kind: "warehouse"; wdra_id: string },
   wantedOn: string,
 ): Promise<AiaicResult<TripAskAnswer>> {
-  const place: Record<string, unknown> = { kind: "mandi", name: to.name };
-  if (to.state) place["state"] = to.state;
-  if (to.district) place["district"] = to.district;
+  // a mandi by its name as AIAIC lists it (its state and district when two share a name); a warehouse by its WDRA
+  // registration only, never a typed name (route 20's rule)
+  const place: Record<string, unknown> =
+    to.kind === "warehouse"
+      ? { kind: "warehouse", wdra_id: to.wdra_id }
+      : { kind: "mandi", name: to.name };
+  if (to.kind === "mandi" && to.state) place["state"] = to.state;
+  if (to.kind === "mandi" && to.district) place["district"] = to.district;
   const r = await write<Record<string, unknown>>("/farmer/trade/trips", key, {
     listing_id: listingId,
     to: place,

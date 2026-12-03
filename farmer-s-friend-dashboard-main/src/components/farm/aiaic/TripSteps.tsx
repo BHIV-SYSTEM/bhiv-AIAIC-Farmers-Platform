@@ -84,6 +84,7 @@ import {
   askMyLotTrip,
   askMyTrip,
   callOffMyTrip,
+  getLotWarehouses,
   getNearbyMandis,
   payMyTrip,
   sayHandedOver,
@@ -1240,7 +1241,8 @@ export function LotTrip({ lot, data }: { lot: AiaicListing; data: MineForScreen 
 }
 
 /** HER ASK FOR HER LOT'S TRIP (route 20 with her lot): where to (a mandi from AIAIC's own list near her lot's district, by
- *  its name in her language), the day, a check that says before the press what she reads before she asks (a practice
+ *  its name in her language; or a WDRA-registered warehouse of her lot's district from AIAIC's WDRA list, by WDRA's own
+ *  name, with AIAIC's caveat in her language: lane A3's builder 3, 3 Dec 2026), the day, a check that says before the press what she reads before she asks (a practice
  *  trip, or that AIAIC arranges real trips only while its owner has opened them; AIAIC's estimate is no quote; a vehicle
  *  of her own; AIAIC does not insure produce), one press. AIAIC's refusals in her words. */
 function LotTripAsk({
@@ -1257,6 +1259,7 @@ function LotTripAsk({
   const qc = useQueryClient();
   const fn = useServerFn(askMyLotTrip);
   const nearbyFn = useServerFn(getNearbyMandis);
+  const wdraFn = useServerFn(getLotWarehouses);
   const press = usePress();
   const key = usePressKey();
   const mandis = useQuery({
@@ -1267,13 +1270,26 @@ function LotTripAsk({
     staleTime: 5 * 60_000,
   });
   const listed = mandis.data && mandis.data.ok ? mandis.data.data.mandis : [];
+  // AIAIC's second list (route 20 takes a WDRA registration too): the WDRA-registered warehouses of her lot's district,
+  // asked in her language (AIAIC's caveat in her words; each name as WDRA prints it)
+  const stores = useQuery({
+    queryKey: ["aiaic-lot-trip-warehouses", lot.state, lot.district, l],
+    queryFn: () =>
+      wdraFn({ data: { state: estateOf(lot.state), district: lot.district, lang: l } }),
+    staleTime: 5 * 60_000,
+  });
+  const wdra = stores.data && stores.data.ok && stores.data.data.held ? stores.data.data : null;
+  const houses = wdra ? wdra.warehouses : [];
   const flow = useStepFlow(
     `lot-trip-ask-${lot.listing_id}`,
     [{ id: "place" }, { id: "day" }, { id: "check" }],
     { fixedCount: true, param: null, title: t("aiaic.trip.lot.title") },
   );
   const placeAt = (flow.answers["place"] as string | undefined) ?? null;
-  const place = placeAt === null ? null : (listed[Number(placeAt)] ?? null);
+  // a warehouse's answer is `w` and its place in AIAIC's WDRA list; a mandi's, its place in AIAIC's nearby list
+  const house = placeAt?.startsWith("w") ? (houses[Number(placeAt.slice(1))] ?? null) : null;
+  const place =
+    placeAt === null || placeAt.startsWith("w") ? null : (listed[Number(placeAt)] ?? null);
   const day = (flow.answers["day"] as string | undefined) ?? null;
   const [busy, setBusy] = useState(false);
   const [refusal, setRefusal] = useState<AiaicProblem | null>(null);
@@ -1293,7 +1309,8 @@ function LotTripAsk({
         {...flow.stepProps("place")}
         testid="aiaic-lot-trip-ask-place"
         title={t("aiaic.trip.lot.place")}
-        summary={place ? nameOf(place) : null}
+        summary={house ? house.name : place ? nameOf(place) : null}
+        summaryLang={house ? "en" : null}
       >
         {mandis.isPending ? (
           <p className="text-sm font-semibold text-muted-foreground">
@@ -1301,7 +1318,7 @@ function LotTripAsk({
           </p>
         ) : listed.length ? (
           <ChoiceStep<string>
-            label={t("aiaic.trip.lot.place")}
+            label={t("aiaic.trip.lot.place_mandis")}
             testid="aiaic-lot-trip-ask-places"
             choices={listed.map((m, i) => ({
               value: String(i),
@@ -1319,6 +1336,33 @@ function LotTripAsk({
             {t("aiaic.trip.lot.place_none")}
           </p>
         )}
+        {houses.length ? (
+          <div className="mt-3 space-y-2" data-testid="aiaic-lot-trip-ask-warehouses">
+            <p className="text-sm font-bold text-foreground">
+              {t("aiaic.trip.lot.place_warehouses")}
+            </p>
+            {wdra?.caveat ? (
+              <p
+                className="text-xs font-semibold text-muted-foreground"
+                data-testid="aiaic-lot-trip-ask-wdra-caveat"
+              >
+                {wdra.caveat}
+              </p>
+            ) : null}
+            <ChoiceStep<string>
+              label={t("aiaic.trip.lot.place_warehouses")}
+              testid="aiaic-lot-trip-ask-warehouse-list"
+              choices={houses.map((w, i) => ({
+                value: `w${i}`,
+                label: w.name,
+                lang: "en",
+                testid: `aiaic-lot-trip-ask-warehouse-${i}`,
+              }))}
+              pressed={(v) => placeAt === v}
+              onChoose={(v) => void flow.choose("place", v)}
+            />
+          </div>
+        ) : null}
         <button
           type="button"
           onClick={() => void flow.leave(onClose)}
@@ -1357,7 +1401,18 @@ function LotTripAsk({
           action={t("aiaic.trip.lot.action")}
           pending={busy}
           onPress={async () => {
-            if (!place || !day) return;
+            // a warehouse by its WDRA registration only; a mandi as AIAIC lists it (route 20)
+            const to = house
+              ? { kind: "warehouse" as const, wdra_id: house.id }
+              : place
+                ? {
+                    kind: "mandi" as const,
+                    name: place.mandi,
+                    state: place.state,
+                    ...(place.district_key ? { district: place.district_key } : {}),
+                  }
+                : null;
+            if (!to || !day) return;
             setBusy(true);
             setRefusal(null);
             try {
@@ -1366,12 +1421,7 @@ function LotTripAsk({
                   data: {
                     key: key.now(),
                     listing_id: lot.listing_id,
-                    to: {
-                      kind: "mandi",
-                      name: place.mandi,
-                      state: place.state,
-                      ...(place.district_key ? { district: place.district_key } : {}),
-                    },
+                    to,
                     wanted_on: day,
                   },
                 }),
@@ -1389,7 +1439,15 @@ function LotTripAsk({
             {
               key: "place",
               label: t("aiaic.trip.lot.place"),
-              value: place ? <span data-name="">{nameOf(place)}</span> : "—",
+              value: house ? (
+                <span data-name="" lang="en" translate="no">
+                  {house.name}
+                </span>
+              ) : place ? (
+                <span data-name="">{nameOf(place)}</span>
+              ) : (
+                "—"
+              ),
               onChange: () => void flow.change("place"),
             },
             {
@@ -1403,6 +1461,11 @@ function LotTripAsk({
           <p className="text-sm font-bold text-foreground" data-testid="aiaic-lot-trip-ask-mode">
             {t(data.mine.practice ? "aiaic.trip.lot.practice" : "aiaic.trip.lot.real")}
           </p>
+          {house && wdra?.caveat ? (
+            <p className="text-sm text-foreground" data-testid="aiaic-lot-trip-ask-check-caveat">
+              {wdra.caveat}
+            </p>
+          ) : null}
           <p className="text-sm text-foreground">{t("aiaic.trip.ask.said")}</p>
           <p className="text-sm text-foreground">{t("aiaic.trip.ask.own_vehicle")}</p>
           <p className="text-sm text-foreground">

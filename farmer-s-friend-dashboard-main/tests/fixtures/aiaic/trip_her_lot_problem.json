@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/trade/trips/{trip_id}/word",
-    "at": "2026-12-03T05:01:05+00:00",
+    "at": "2026-12-03T07:24:22+00:00",
     "status": 201,
     "request": {
       "body": {
@@ -11,22 +11,22 @@
       }
     },
     "scene": {
-      "trip_id": "trp_dfc8094b9d4950711bc0",
-      "listing_id": "lst_3478ae6fcaa46743b4a7",
+      "trip_id": "trp_4490b13c054da49683c2",
+      "listing_id": "lst_c9ce03fec1f632065263",
       "what": "her word: a problem on the road (a delay)"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
   },
   "answer": {
-    "trip_id": "trp_dfc8094b9d4950711bc0",
+    "trip_id": "trp_4490b13c054da49683c2",
     "word": {
-      "word_id": "twd_d7fd47c5a0f58480874c",
+      "word_id": "twd_015f62d48e40c12bae82",
       "word": "problem",
       "kind": "delay",
-      "at": "2026-12-03T05:01:05.802828+00:00"
+      "at": "2026-12-03T07:24:22.523224+00:00"
     },
     "trace": {
-      "request_id": "dec6fc032e3047a494de2ecbd58b2280",
+      "request_id": "7e4d6005313e45f1a491c0e401d284dc",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

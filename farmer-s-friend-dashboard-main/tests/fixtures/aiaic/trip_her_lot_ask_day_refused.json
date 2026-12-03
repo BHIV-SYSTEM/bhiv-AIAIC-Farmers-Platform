@@ -2,11 +2,11 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/trade/trips",
-    "at": "2026-12-03T05:01:04+00:00",
+    "at": "2026-12-03T07:24:20+00:00",
     "status": 422,
     "request": {
       "body": {
-        "listing_id": "lst_7ef49a0c09c0a944d70e",
+        "listing_id": "lst_5e5213b5e94c8c896504",
         "to": {
           "kind": "mandi",
           "name": "Lasalgaon"
@@ -15,7 +15,7 @@
       }
     },
     "scene": {
-      "listing_id": "lst_7ef49a0c09c0a944d70e",
+      "listing_id": "lst_5e5213b5e94c8c896504",
       "what": "a day past the days the owner set"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
