@@ -1931,7 +1931,7 @@ function suite(app: App, window: Window & typeof globalThis) {
   });
 
   // =========================================================== the Crowe round's AUD-ANN-F7 (lane A3, builder 2)
-  test("KAD3 an answer beside its question never breaks inside a word (the Crowe round's AUD-ANN-F7: the sell form's done 'Where' said 'Nashik, Maharas|htra' at 360 px): a done step's answer and the check step's value keep their longest word whole (no min-w-0, which lets a flex row squeeze a word in two), wrap between words (flex-1, break-words only for a word wider than the whole row); measured in Chromium at 320 and 360 px with her built stylesheet in en, mr and hi (lane A3's measure, D:/demo5_tmp/a3/f7: 19 words broken before, 0 after); held here on the drawn rows", async () => {
+  test("KAD3 an answer beside its question never breaks inside a word (the Crowe round's AUD-ANN-F7: the sell form's done 'Where' said 'Nashik, Maharas|htra' at 360 px): a done step's answer and the check step's value keep their longest word whole (no min-w-0, which lets a flex row squeeze a word in two), wrap between words (flex-1, break-words only for a word wider than the whole row); measured in Chromium at 320 and 360 px with her built stylesheet in en, mr and hi (lane A3's measure, D:/demo5_tmp/a3/f7: 19 words broken before, 0 after); and a token wider than the whole row (a long UPI ID on her payout form's check step) breaks inside the row, never pushing it or the page sideways (max-w-full: the check's A3C-07; the fix round's measure D:/demo5_tmp/a3/fix/f7_measure.mjs at 320 and 360 px, en, mr, hi, three UPI IDs up to 47 characters: at a0b3d63 15 rows overflowed and the page scrolled sideways 6 times, after it 0, and 0 words that fit broken); held here on the drawn rows", async () => {
     await inStart(async () => {
       const p = await mountStorage("/storage?state=mh&region=nashik", "mr");
       try {
@@ -1944,6 +1944,10 @@ function suite(app: App, window: Window & typeof globalThis) {
         const cls = summary.getAttribute("class")?.split(/\s+/) ?? [];
         ok(!cls.includes("min-w-0"), `its longest word kept whole: ${cls.join(" ")}`);
         ok(cls.includes("flex-1") && cls.includes("break-words"), "it wraps between words");
+        ok(
+          cls.includes("max-w-full"),
+          `a token wider than the row breaks inside it, never past it: ${cls.join(" ")}`,
+        );
       } finally {
         await p.unmount();
       }
@@ -1977,6 +1981,10 @@ function suite(app: App, window: Window & typeof globalThis) {
       const cls = dd.getAttribute("class")?.split(/\s+/) ?? [];
       ok(!cls.includes("min-w-0"), `its longest word kept whole: ${cls.join(" ")}`);
       ok(cls.includes("flex-1") && cls.includes("break-words"), "it wraps between words");
+      ok(
+        cls.includes("max-w-full"),
+        `a token wider than the row breaks inside it, never past it: ${cls.join(" ")}`,
+      );
     } finally {
       await act(async () => root.unmount());
       container.remove();

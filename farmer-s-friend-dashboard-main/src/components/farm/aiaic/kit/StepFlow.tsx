@@ -219,10 +219,12 @@ export function Step({
         ) : null}
         {/* a done step's answer wraps between words, never inside one (the Crowe round's AUD-ANN-F7: "Nashik, Maharas|htra"
             at 360 px): no min-w-0, so it keeps its longest word whole and moves under the question when the row is too
-            narrow; a word wider than the whole row still breaks (break-words) */}
+            narrow; max-w-full (the check's A3C-07, 3 Dec 2026) caps that minimum at the row's width (a flex item's least
+            width is clamped by a definite max-width), so a token wider than the whole row (a long UPI ID) breaks inside
+            the row (break-words) and never pushes the page sideways */}
         {(done || again) && summary ? (
           <p
-            className="flex-1 break-words text-base font-bold text-foreground"
+            className="max-w-full flex-1 break-words text-base font-bold text-foreground"
             data-testid={`${testid}-summary`}
             lang={summaryLang ?? undefined}
             translate={summaryLang ? "no" : undefined}
@@ -856,7 +858,10 @@ export function CheckStep({
             data-testid={`${testid}-part-${p.key}`}
           >
             <dt className="text-sm font-bold text-muted-foreground">{p.label}</dt>
-            <dd className="flex-1 break-words text-base font-bold text-foreground">{p.value}</dd>
+            {/* as a done step's answer (AUD-ANN-F7; A3C-07): whole words, and a token wider than the row breaks in it */}
+            <dd className="max-w-full flex-1 break-words text-base font-bold text-foreground">
+              {p.value}
+            </dd>
             {p.onChange ? (
               <button
                 type="button"
