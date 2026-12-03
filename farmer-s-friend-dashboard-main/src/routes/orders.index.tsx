@@ -93,8 +93,7 @@ function LocalOrdersPage() {
             <span>{t("nav.orders")}</span>
           </h1>
           <p className="mt-1 text-sm sm:text-base text-muted-foreground">
-            {t("order.list.subtitle") ||
-              "Matched buyer procurement offers and confirmed orders for your produce lots."}
+            {t("order.list.subtitle")}
           </p>
         </div>
 

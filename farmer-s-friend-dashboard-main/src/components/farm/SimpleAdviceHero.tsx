@@ -190,14 +190,14 @@ export function SimpleAdviceHero({
             className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-3 text-center text-xs font-bold text-foreground hover:bg-muted sm:min-h-12 sm:text-sm touch-manipulation"
           >
             <Phone className="size-4 shrink-0 text-primary" />
-            <span>Kisan Call Centre (1800-180-1551)</span>
+            <span>{t("help.kcc.name")} (1800-180-1551)</span>
           </a>
           <a
             href={`tel:${teleManasPhone}`}
             className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-3 text-center text-xs font-bold text-foreground hover:bg-muted sm:min-h-12 sm:text-sm touch-manipulation"
           >
             <PhoneCall className="size-4 shrink-0 text-primary" />
-            <span>Tele-MANAS (14416)</span>
+            <span>{t("help.telemanas.name")} (14416)</span>
           </a>
         </div>
 

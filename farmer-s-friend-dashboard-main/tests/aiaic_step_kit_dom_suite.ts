@@ -1601,15 +1601,9 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   // ======================================================================================== KAD2 (lane AD)
 
-  /** Keys her code reads by name that her dictionaries ALREADY lacked at her main b352405 (her listings and orders pages
-   *  drawn when AIAIC's trade is off): there each draws its own name. Lane AD changes no behaviour and names them for her
-   *  team; every other key read by name must be in all three languages. */
-  const ABSENT_AT_B352405 = new Set([
-    "failure.request_failed.title", // routes/listings.tsx, routes/orders.index.tsx
-    "order.list.subtitle", // routes/orders.index.tsx
-    "order.empty.title", // routes/orders.index.tsx
-    "order.empty.body", // routes/orders.index.tsx
-  ]);
+  // The four keys her dictionaries lacked at her main b352405 (failure.request_failed.title, order.list.subtitle,
+  // order.empty.title, order.empty.body: her listings and offers pages drew their names) are in all three since lane A3
+  // (3 Dec 2026): no key read by name is set apart any more.
 
   /** STRINGS IN HER CODE SHAPED LIKE A KEY THAT ARE NOT KEYS (lane AD's fix round, 23 Nov 2026: AD-05), each named with
    *  what it is. Every other key-shaped string in src/ (outside the two dictionary files) is a key her code reads,
@@ -1643,7 +1637,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     "state.failed": ["title", "body"],
   };
 
-  test("KAD2 every word her code reads by name is in her dictionaries in English, Marathi and Hindi (lane AD, push 2b, 23 Nov 2026: filter.all, read by two routes, was taken out as unread by a scan that misread mixed quotes; read here by her own TypeScript parser; its fix round's AD-05: also a key carried by a ternary, a ?? or ||, a variable, an array or a map): every key-shaped string in src/ outside the dictionaries is a key of en, mr and hi, apart from the four already absent at b352405 and the strings named as no key (each with what it is), a key family leads to keys in all three, and each t of a built key builds at least one key", async () => {
+  test("KAD2 every word her code reads by name is in her dictionaries in English, Marathi and Hindi (lane AD, push 2b, 23 Nov 2026: filter.all, read by two routes, was taken out as unread by a scan that misread mixed quotes; read here by her own TypeScript parser; its fix round's AD-05: also a key carried by a ternary, a ?? or ||, a variable, an array or a map): every key-shaped string in src/ outside the dictionaries is a key of en, mr and hi (the four absent at b352405 among them, since lane A3 of 3 Dec 2026), apart from the strings named as no key (each with what it is), a key family leads to keys in all three, and each t of a built key builds at least one key", async () => {
     const ts = (await import("typescript")).default;
     const src = path.join(here, "..", "src");
     const files: string[] = [];
@@ -1692,9 +1686,8 @@ function suite(app: App, window: Window & typeof globalThis) {
             : undefined;
         if (a && (ts.isStringLiteral(a) || ts.isNoSubstitutionTemplateLiteral(a))) {
           named++;
-          if (!ABSENT_AT_B352405.has(a.text))
-            for (const lang of ["en", "mr", "hi"] as const)
-              if (DICTS[lang][a.text] === undefined) missing.push(`${a.text} [${lang}] ${at(a)}`);
+          for (const lang of ["en", "mr", "hi"] as const)
+            if (DICTS[lang][a.text] === undefined) missing.push(`${a.text} [${lang}] ${at(a)}`);
         } else if (a && ts.isTemplateExpression(a)) {
           const parts = [a.head.text, ...a.templateSpans.map((s) => s.literal.text)];
           const re = new RegExp(`^${parts.map(esc).join(".+")}$`);
@@ -1709,7 +1702,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         ) {
           shaped++;
           if (n.text in NOT_KEYS || n.text in FAMILIES) notKeysSeen.add(n.text);
-          else if (!ABSENT_AT_B352405.has(n.text))
+          else
             for (const lang of ["en", "mr", "hi"] as const)
               if (DICTS[lang][n.text] === undefined) missing.push(`${n.text} [${lang}] ${at(n)}`);
         }

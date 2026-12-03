@@ -28,7 +28,7 @@ export function BottomNav() {
 
   return (
     <nav
-      aria-label="Mobile Navigation"
+      aria-label={t("nav.menu")}
       className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-background/95 backdrop-blur pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-1.5 shadow-lg"
     >
       <div className="mx-auto grid max-w-md grid-cols-5 gap-1 px-1.5">

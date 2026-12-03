@@ -147,6 +147,12 @@ const en: Dict = {
   "footer.privacy": "Privacy Policy",
   "footer.refund": "Cancellation & Refund Policy",
   "footer.operated_by": "Operated by {name}",
+  // lane A3, 3 Dec 2026 (lane AD's list of 23 Nov 2026): the operator's legal name (equal to BUSINESS.legalName, held by
+  // a test), the bottom menu's name, the two helplines' names (their numbers stay beside them)
+  "footer.company": "BLACKHOLE INFIVERSE LLP",
+  "nav.menu": "Main menu",
+  "help.kcc.name": "Kisan Call Centre",
+  "help.telemanas.name": "Tele-MANAS",
   "policy.in_english": "This policy is in English.",
   "policy.info_in_english": "This page is in English.",
   "home.what": "For a guest, selling here is practice only.",
@@ -180,6 +186,11 @@ const en: Dict = {
   "listing.status.ORDERED": "Order Confirmed",
   "listing.status.DELISTED": "Delisted",
   "order.list.title": "Buyer Offers & Orders",
+  // lane A3, 3 Dec 2026 (lane AD's list of 23 Nov 2026): four keys her offers and listings pages read
+  "order.list.subtitle": "Offers from buyers for your lots, and your confirmed orders.",
+  "order.empty.title": "No offers or orders",
+  "order.empty.body": "When a buyer makes an offer on one of your lots, it is shown here.",
+  "failure.request_failed.title": "This could not be loaded",
   "order.detail.title": "Purchase Order Details",
   "order.financial.title": "Commercials & Settlement Breakdown",
   "order.action.accept": "Accept Order",
@@ -566,6 +577,10 @@ const hi: Dict = {
   "footer.privacy": "गोपनीयता नीति",
   "footer.refund": "रद्दीकरण और धनवापसी नीति",
   "footer.operated_by": "{name} द्वारा संचालित",
+  "footer.company": "ब्लैकहोल इन्फिवर्स एलएलपी",
+  "nav.menu": "मुख्य मेनू",
+  "help.kcc.name": "किसान कॉल सेंटर",
+  "help.telemanas.name": "टेली-मानस",
   "policy.in_english": "यह नीति अंग्रेज़ी में है।",
   "policy.info_in_english": "यह जानकारी अंग्रेज़ी में है।",
   "home.what": "अतिथि के लिए यहाँ बिक्री सिर्फ़ अभ्यास है।",
@@ -599,6 +614,10 @@ const hi: Dict = {
   "listing.status.ORDERED": "ऑर्डर स्वीकृत",
   "listing.status.DELISTED": "हटा दिया गया",
   "order.list.title": "खरीदार ऑफर और ऑर्डर",
+  "order.list.subtitle": "आपके लॉट के लिए खरीदारों के ऑफ़र, और आपके पक्के ऑर्डर।",
+  "order.empty.title": "कोई ऑफ़र या ऑर्डर नहीं",
+  "order.empty.body": "जब कोई खरीदार आपके किसी लॉट पर ऑफ़र देता है, तो वह यहाँ दिखता है।",
+  "failure.request_failed.title": "यह खुल नहीं सका",
   "order.detail.title": "खरीद ऑर्डर विवरण",
   "order.financial.title": "भुगतान एवं मूल्य विवरण",
   "order.action.accept": "ऑर्डर स्वीकार करें",
@@ -974,6 +993,10 @@ const mr: Dict = {
   "footer.privacy": "गोपनीयता धोरण",
   "footer.refund": "रद्द करणे व परतावा धोरण",
   "footer.operated_by": "{name} द्वारे चालवले जाते",
+  "footer.company": "ब्लॅकहोल इन्फिव्हर्स एलएलपी",
+  "nav.menu": "मुख्य मेनू",
+  "help.kcc.name": "किसान कॉल सेंटर",
+  "help.telemanas.name": "टेली-मानस",
   "policy.in_english": "हे धोरण इंग्रजीत आहे.",
   "policy.info_in_english": "ही माहिती इंग्रजीत आहे.",
   "home.what": "पाहुण्यासाठी येथे विक्री फक्त सरावासाठी आहे.",
@@ -1007,6 +1030,10 @@ const mr: Dict = {
   "listing.status.ORDERED": "ऑर्डर निश्चित",
   "listing.status.DELISTED": "वगळले",
   "order.list.title": "खरेदीदार ऑफर्स आणि ऑर्डर्स",
+  "order.list.subtitle": "तुमच्या लॉटसाठी खरेदीदारांच्या ऑफर्स, आणि तुमच्या पक्क्या ऑर्डर्स.",
+  "order.empty.title": "कोणतीही ऑफर किंवा ऑर्डर नाही",
+  "order.empty.body": "खरेदीदाराने तुमच्या एखाद्या लॉटवर ऑफर दिली की ती इथे दिसते.",
+  "failure.request_failed.title": "हे उघडता आले नाही",
   "order.detail.title": "खरेदी ऑर्डर तपशील",
   "order.financial.title": "देयक आणि किंमत तपशील",
   "order.action.accept": "ऑर्डर स्वीकारा",
@@ -1283,8 +1310,14 @@ export function I18nProvider({
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
-    document.documentElement.lang = next;
   }, []);
+
+  // THE PAGE SAYS ITS LANGUAGE ON <html lang> (lane A3, 3 Dec 2026; lane AD's list of 23 Nov 2026): whatever set it, her
+  // stored choice read after hydration or a tap, the root element names the language the page is drawn in, so a screen
+  // reader and the phone's speech read Marathi and Hindi as such (before, only a tap set it: a stored choice left "en").
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const t = useCallback(
     (key: string, vars?: Record<string, string | number>) => {
