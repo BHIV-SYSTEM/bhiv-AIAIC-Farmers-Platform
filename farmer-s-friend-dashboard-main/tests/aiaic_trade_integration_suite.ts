@@ -3651,6 +3651,92 @@ const noticeHtml = (html: string, testid: string): string | null => {
 const ONION = { en: "Onion", mr: "कांदा", hi: "प्याज" } as const;
 const latinIn = (s: string) => (s.match(/[A-Za-z]+/g) ?? []).filter((w) => !LATIN_ALLOWED.has(w));
 
+test("A79 what AIAIC's team did on her contact path (AIAIC's recorded notices, `trade_contact_action`, AIAIC 44ca2501's E-CONTACT-NOTICE; lane A3, 3 Dec 2026): each action read with its facts and said in her words in en, mr and hi (an arrangement with its pickup day), never its code nor who at AIAIC did it, no English but AIAIC's name on a Marathi or Hindi line; an action her app holds no words for said as news of the sale's calls; a report looked into with its outcome; drawn with its own icon", () => {
+  type Row = { kind: string; body: Record<string, unknown> };
+  const rec = recorded("sale_her_contact_notices") as unknown as {
+    _recorded: { route: string };
+    answer: { notifications: Row[] };
+  };
+  assert.equal(rec._recorded.route, "GET /notifications", "AIAIC's recorded notices");
+  const rows = rec.answer.notifications.filter((r) => r.kind === "trade_contact_action");
+  assert.deepEqual(
+    rows.map((r) => String(r.body["action"])).sort(),
+    [
+      "arranged",
+      "buyer_no_answer",
+      "buyer_reached",
+      "could_not_reach",
+      "farmer_no_answer",
+      "farmer_reached",
+      "farmer_wrong_number",
+    ],
+    "AIAIC's recording holds seven actions on her contact path",
+  );
+  assert.ok(
+    (TRADE_NOTICE_KINDS as readonly string[]).includes("trade_contact_action"),
+    "a kind her app says",
+  );
+  const lineOf = (lang: (typeof LANGS)[number], body: Record<string, unknown>) => {
+    const facts = tradeFactsOf("trade_contact_action", body);
+    assert.ok(facts, "the notice keeps its facts");
+    return tradeNoticeLine(wordsIn(lang), "trade_contact_action", facts, { onion: ONION[lang] });
+  };
+  for (const r of rows) {
+    const facts = tradeFactsOf("trade_contact_action", r.body);
+    assert.ok(facts, "the notice keeps its facts");
+    assert.equal(facts.orderId, r.body["order_id"], "news of her order");
+    assert.equal(facts.contactAction, r.body["action"], "the action, as AIAIC names it");
+    assert.equal(facts.pickupOn, r.body["pickup_on"] ?? null, "the pickup day of an arrangement");
+    assert.ok(!("farmer_id" in facts), "the farmer's record id stays on AIAIC's side");
+    for (const lang of LANGS) {
+      const t = wordsIn(lang);
+      const line = lineOf(lang, r.body);
+      const action = String(r.body["action"]);
+      const want =
+        action === "arranged" && r.body["pickup_on"]
+          ? t("aiaic.notice.contact.arranged_day", { day: dayOf(String(r.body["pickup_on"])) })
+          : t(`aiaic.notice.contact.${action}`);
+      assert.ok(
+        line.startsWith(`${ONION[lang]}: `),
+        `${lang} ${action}: the crop by its name: "${line}"`,
+      );
+      assert.ok(line.includes(want), `${lang} ${action}: her words: "${line}"`);
+      assert.ok(
+        (!action.includes("_") || !line.includes(action)) &&
+          !HOLE.test(line) &&
+          !line.includes("aiaic."),
+        `${lang} ${action}: never a code or a key: "${line}"`,
+      );
+      if (lang !== "en")
+        assert.ok(
+          !/[A-Za-z]{2,}/.test(line.replace(/AIAIC/g, "")),
+          `${lang} ${action}: no English word but AIAIC's name: "${line}"`,
+        );
+    }
+  }
+  // DERIVED in memory (AIAIC may add an action; no recording holds a report looked into): said, never as a code
+  const base = rows[0]?.body ?? {};
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const other = lineOf(lang, { ...base, action: "a_new_action" });
+    assert.ok(
+      other.includes(t("aiaic.notice.contact.other")) && !other.includes("a_new_action"),
+      `${lang}: an action her app holds no words for: "${other}"`,
+    );
+    const looked = lineOf(lang, { ...base, action: "report_looked_into", outcome: "kept_only" });
+    assert.ok(
+      looked.includes(t("aiaic.notice.contact.report_looked_into")) &&
+        looked.includes(t("aiaic.notice.contact.outcome.kept_only")),
+      `${lang}: a report looked into, with its outcome: "${looked}"`,
+    );
+  }
+  const chip = fs.readFileSync(
+    path.join(APP, "src", "components", "farm", "AccountChip.tsx"),
+    "utf-8",
+  );
+  assert.ok(/trade_contact_action:\s*PhoneCall/.test(chip), "drawn with its own icon");
+});
+
 test("A72 A6 her buyer has paid in full (AIAIC's recorded notice, `trade_buyer_paid`): read and drawn with its words and its icon, HER OWN amount (G-20) and TEST; read with newer news of its sale; a kind her app does not hold is still dropped", async () => {
   type Row = {
     notification_id: number;

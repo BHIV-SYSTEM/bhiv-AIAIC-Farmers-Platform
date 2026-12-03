@@ -109,8 +109,30 @@ export const TRADE_NOTICE_KINDS = [
   "trade_order_cancelled",
   "trade_buyer_paid",
   "trade_trip",
+  // (3 Dec 2026, lane A3; AIAIC's E-CONTACT-NOTICE) what AIAIC's team did on her contact path for a sale: once per action,
+  // facts only (the action's code, the pickup day of an arrangement, a report's outcome), a farmer always
+  "trade_contact_action",
 ] as const;
 export type TradeNoticeKind = (typeof TRADE_NOTICE_KINDS)[number];
+/** The operator's actions AIAIC tells her of (`trade.contacts.B_ACTIONS` and `report_looked_into`, AIAIC's closed list);
+ *  a code not here is said as news of her contact path, never as its code. */
+export const CONTACT_ACTIONS = [
+  "farmer_reached",
+  "farmer_no_answer",
+  "farmer_wrong_number",
+  "buyer_reached",
+  "buyer_no_answer",
+  "arranged",
+  "could_not_reach",
+  "report_looked_into",
+] as const;
+/** A report's outcome as AIAIC records it (`trade.contacts.OUTCOMES`). */
+export const CONTACT_OUTCOMES = [
+  "buyer_spoken_to",
+  "buyer_number_removed",
+  "kept_only",
+  "nothing_found",
+] as const;
 
 /** A trade notice's facts as this app keeps them: what it is about, its crop, quantity, price, last day, a step and its
  * status, a reason's code, never a farmer's or a buyer's id and never free text. */
@@ -142,6 +164,11 @@ export type TradeNotice = {
   /** How a step is known, AIAIC's code (`evidence_kind`; `buyer_confirmed`: the buyer's own "It arrived"); a code not
    * in AIAIC's list is none. */
   evidenceKind?: string | null;
+  /** What AIAIC's team did on her contact path (`trade_contact_action`): its code, the pickup day of an arrangement, a
+   * report's outcome; a code not in AIAIC's list is none. */
+  contactAction?: string | null;
+  pickupOn?: string | null;
+  outcome?: string | null;
 };
 
 /** A notice AIAIC keeps for her (only the kinds this app says): her approval, a reply from the team, her money, her
@@ -223,6 +250,17 @@ export function tradeFactsOf(kind: string, body: Record<string, unknown>): Trade
     toHerInr: kind === "trade_buyer_paid" ? numberOf(body["to_her_inr"]) : null,
     testMode: body["test_mode"] === true,
     evidenceKind: evidenceKindOf(body["evidence_kind"]),
+    ...(kind === "trade_contact_action"
+      ? {
+          contactAction: (CONTACT_ACTIONS as readonly string[]).includes(String(body["action"]))
+            ? String(body["action"])
+            : null,
+          pickupOn: textOf(body["pickup_on"]),
+          outcome: (CONTACT_OUTCOMES as readonly string[]).includes(String(body["outcome"]))
+            ? String(body["outcome"])
+            : null,
+        }
+      : {}),
   };
 }
 
@@ -275,6 +313,22 @@ function tradeNoticeWords(t: Words, kind: TradeNoticeKind, n: TradeNotice): stri
         ? t("aiaic.notice.buyer_paid", { rs: rupees(n.toHerInr) })
         : t("aiaic.notice.buyer_paid_no_rs");
     return line + (n.testMode ? ` ${t("aiaic.money.test")}` : "");
+  }
+  if (kind === "trade_contact_action") {
+    // WHAT AIAIC'S TEAM DID ON HER CONTACT PATH (lane A3; AIAIC's E-CONTACT-NOTICE): the action in her words, with the
+    // pickup day of an arrangement and a report's outcome; an action this app holds no words for is said as news of her
+    // contact path, never as its code; never who at AIAIC did it
+    const action =
+      n.contactAction === "arranged" && n.pickupOn
+        ? t("aiaic.notice.contact.arranged_day", { day: dayOf(n.pickupOn) })
+        : n.contactAction
+          ? t(`aiaic.notice.contact.${n.contactAction}`)
+          : t("aiaic.notice.contact.other");
+    const outcome =
+      n.contactAction === "report_looked_into" && n.outcome
+        ? ` ${t(`aiaic.notice.contact.outcome.${n.outcome}`)}`
+        : "";
+    return action + outcome + (n.simulated ? ` ${t("aiaic.notice.practice")}` : "");
   }
   if (kind === "trade_trip") {
     // HER TRIP MOVED (DESIGN 2i "Notices"): its stage in her words, or that it is paid; a stage this app has no words

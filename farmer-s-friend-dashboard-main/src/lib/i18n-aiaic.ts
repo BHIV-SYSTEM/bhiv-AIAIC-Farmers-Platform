@@ -1436,6 +1436,27 @@ export const AIAIC_EN: Dict = {
   "aiaic.notice.trip.problem": "A problem is reported on your trip.",
   "aiaic.notice.trip.paid": "Your trip is paid.",
   "aiaic.notice.trip.other": "Your trip changed: open your sale to see it.",
+  // what AIAIC's team did on her contact path (3 Dec 2026, lane A3; AIAIC's E-CONTACT-NOTICE)
+  "aiaic.notice.contact.farmer_reached": "AIAIC's team spoke with you about this sale.",
+  "aiaic.notice.contact.farmer_no_answer":
+    "AIAIC's team called you about this sale; nobody answered.",
+  "aiaic.notice.contact.farmer_wrong_number":
+    "AIAIC's team could not call you about this sale: the number given did not reach you.",
+  "aiaic.notice.contact.buyer_reached": "AIAIC's team spoke with the buyer about this sale.",
+  "aiaic.notice.contact.buyer_no_answer":
+    "AIAIC's team called the buyer about this sale; nobody answered.",
+  "aiaic.notice.contact.arranged": "AIAIC's team arranged the pickup with the buyer.",
+  "aiaic.notice.contact.arranged_day": "AIAIC's team arranged the pickup with the buyer for {day}.",
+  "aiaic.notice.contact.could_not_reach": "AIAIC's team could not reach the buyer about this sale.",
+  "aiaic.notice.contact.report_looked_into":
+    "AIAIC's team looked into your report about the buyer.",
+  "aiaic.notice.contact.outcome.buyer_spoken_to": "AIAIC's team spoke to the buyer.",
+  "aiaic.notice.contact.outcome.buyer_number_removed":
+    "The buyer's number was taken off this sale.",
+  "aiaic.notice.contact.outcome.kept_only": "Your report is kept.",
+  "aiaic.notice.contact.outcome.nothing_found": "Nothing was found.",
+  "aiaic.notice.contact.other":
+    "AIAIC's team did something about calls on this sale: open your sale to see it.",
   "aiaic.refused.utr_already_recorded":
     "This bank reference (UTR) is already recorded for another transfer: AIAIC's team checks it.",
 };
@@ -2868,6 +2889,27 @@ export const AIAIC_MR: Dict = {
   "aiaic.notice.trip.problem": "तुमच्या प्रवासात अडचण कळवली आहे.",
   "aiaic.notice.trip.paid": "तुमच्या प्रवासाचे पैसे भरले.",
   "aiaic.notice.trip.other": "तुमचा प्रवास बदलला: पाहण्यासाठी तुमची विक्री उघडा.",
+  "aiaic.notice.contact.farmer_reached": "AIAIC च्या टीमने या विक्रीबद्दल तुमच्याशी बोलणे केले.",
+  "aiaic.notice.contact.farmer_no_answer":
+    "AIAIC च्या टीमने या विक्रीबद्दल तुम्हाला फोन केला; कोणी उत्तर दिले नाही.",
+  "aiaic.notice.contact.farmer_wrong_number":
+    "AIAIC ची टीम या विक्रीबद्दल तुम्हाला फोन करू शकली नाही: दिलेला नंबर तुमच्यापर्यंत पोहोचला नाही.",
+  "aiaic.notice.contact.buyer_reached": "AIAIC च्या टीमने या विक्रीबद्दल खरेदीदाराशी बोलणे केले.",
+  "aiaic.notice.contact.buyer_no_answer":
+    "AIAIC च्या टीमने या विक्रीबद्दल खरेदीदाराला फोन केला; कोणी उत्तर दिले नाही.",
+  "aiaic.notice.contact.arranged": "AIAIC च्या टीमने खरेदीदारासोबत माल उचलण्याची व्यवस्था केली.",
+  "aiaic.notice.contact.arranged_day":
+    "AIAIC च्या टीमने खरेदीदारासोबत {day} साठी माल उचलण्याची व्यवस्था केली.",
+  "aiaic.notice.contact.could_not_reach":
+    "AIAIC ची टीम या विक्रीबद्दल खरेदीदारापर्यंत पोहोचू शकली नाही.",
+  "aiaic.notice.contact.report_looked_into":
+    "AIAIC च्या टीमने खरेदीदाराबद्दलची तुमची तक्रार तपासली.",
+  "aiaic.notice.contact.outcome.buyer_spoken_to": "AIAIC च्या टीमने खरेदीदाराशी बोलणे केले.",
+  "aiaic.notice.contact.outcome.buyer_number_removed": "खरेदीदाराचा नंबर या विक्रीवरून काढला गेला.",
+  "aiaic.notice.contact.outcome.kept_only": "तुमची तक्रार ठेवली आहे.",
+  "aiaic.notice.contact.outcome.nothing_found": "काहीही आढळले नाही.",
+  "aiaic.notice.contact.other":
+    "AIAIC च्या टीमने या विक्रीच्या फोनबद्दल काही केले: पाहण्यासाठी तुमची विक्री उघडा.",
   "aiaic.refused.utr_already_recorded":
     "हा बँक संदर्भ क्रमांक दुसऱ्या हस्तांतरणासाठी आधीच नोंदवला आहे: AIAIC ची टीम तो तपासते.",
 };
@@ -4290,6 +4332,27 @@ export const AIAIC_HI: Dict = {
   "aiaic.notice.trip.problem": "आपकी यात्रा में समस्या बताई गई है।",
   "aiaic.notice.trip.paid": "आपकी यात्रा का भुगतान हो गया।",
   "aiaic.notice.trip.other": "आपकी यात्रा बदली: देखने के लिए अपनी बिक्री खोलें।",
+  "aiaic.notice.contact.farmer_reached": "AIAIC की टीम ने इस बिक्री के बारे में आपसे बात की।",
+  "aiaic.notice.contact.farmer_no_answer":
+    "AIAIC की टीम ने इस बिक्री के बारे में आपको फ़ोन किया; किसी ने जवाब नहीं दिया।",
+  "aiaic.notice.contact.farmer_wrong_number":
+    "AIAIC की टीम इस बिक्री के बारे में आपको फ़ोन नहीं कर सकी: दिया गया नंबर आप तक नहीं पहुँचा।",
+  "aiaic.notice.contact.buyer_reached": "AIAIC की टीम ने इस बिक्री के बारे में खरीदार से बात की।",
+  "aiaic.notice.contact.buyer_no_answer":
+    "AIAIC की टीम ने इस बिक्री के बारे में खरीदार को फ़ोन किया; किसी ने जवाब नहीं दिया।",
+  "aiaic.notice.contact.arranged": "AIAIC की टीम ने खरीदार के साथ माल उठाने की व्यवस्था की।",
+  "aiaic.notice.contact.arranged_day":
+    "AIAIC की टीम ने खरीदार के साथ {day} के लिए माल उठाने की व्यवस्था की।",
+  "aiaic.notice.contact.could_not_reach":
+    "AIAIC की टीम इस बिक्री के बारे में खरीदार तक नहीं पहुँच सकी।",
+  "aiaic.notice.contact.report_looked_into":
+    "AIAIC की टीम ने खरीदार के बारे में आपकी शिकायत जाँची।",
+  "aiaic.notice.contact.outcome.buyer_spoken_to": "AIAIC की टीम ने खरीदार से बात की।",
+  "aiaic.notice.contact.outcome.buyer_number_removed": "खरीदार का नंबर इस बिक्री से हटा दिया गया।",
+  "aiaic.notice.contact.outcome.kept_only": "आपकी शिकायत रखी गई है।",
+  "aiaic.notice.contact.outcome.nothing_found": "कुछ नहीं मिला।",
+  "aiaic.notice.contact.other":
+    "AIAIC की टीम ने इस बिक्री के फ़ोन के बारे में कुछ किया: देखने के लिए अपनी बिक्री खोलें।",
   "aiaic.refused.utr_already_recorded":
     "यह बैंक संदर्भ नंबर किसी दूसरे भुगतान के लिए पहले ही दर्ज है: AIAIC की टीम इसे जाँचती है।",
 };

@@ -11,6 +11,7 @@ import {
   LogOut,
   MessageCircleReply,
   PackageCheck,
+  PhoneCall,
   Trash2,
   Truck,
   UserRound,
@@ -181,6 +182,8 @@ const TRADE_ICONS = {
   trade_buyer_paid: Wallet,
   // her trip moved (29 Nov 2026, lane A2b; DESIGN 2i "Notices", A6)
   trade_trip: Truck,
+  // what AIAIC's team did on her contact path (3 Dec 2026, lane A3)
+  trade_contact_action: PhoneCall,
 } as const;
 
 /**
