@@ -32,7 +32,7 @@ import { eraseMyAccount, markNoticeRead, signOutFarmer } from "@/lib/aiaic-accou
 import { forgetPersonalReads, useMine, useMyNotices } from "@/lib/aiaic-hooks";
 import { useMe } from "@/lib/aiaic-me";
 import { forgetSellStart } from "@/lib/aiaic-today";
-import { offerViews } from "@/lib/aiaic-trade";
+import { offerViews, saleRef } from "@/lib/aiaic-trade";
 import { useI18n } from "@/lib/i18n";
 import { ListenButton } from "@/components/farm/aiaic/ListenButton";
 
@@ -219,6 +219,17 @@ export function AccountNotices() {
   // a crop the notice could not name: the farmer's sale page's names, when this app has read them (AIAIC's names too)
   const crops = mine && mine.ok ? mine.data.cropNames : {};
   const moneyLine = (m: NonNullable<Notice["money"]>) => moneyNoticeLine(t, m, crops);
+  // EACH SALE TOLD APART (the Crowe round's AUD-ANN-F6): a notice of a sale says the sale's short reference, as her home
+  // and her money page say it, so two sales of one crop to one buyer never read alike here
+  const refOf = (orderId: string | null | undefined) =>
+    orderId ? (
+      <span className="block font-semibold" data-testid="notice-sale-ref">
+        {t("aiaic.notice.sale_ref")}{" "}
+        <code className="rounded-md bg-muted px-1.5 font-mono font-bold" data-name="">
+          {saleRef(orderId)}
+        </code>
+      </span>
+    ) : null;
   const [gone, setGone] = useState<number[]>([]);
   const [noteSeen, setNoteSeen] = useState(false);
   // new sale news (an id not seen before): her sale is read again now, so an open offer page shows the new last day
@@ -287,6 +298,7 @@ export function AccountNotices() {
                 <Icon className="size-5 shrink-0 text-primary" aria-hidden />
                 <span className="min-w-0 break-words">
                   {tradeNoticeLine(t, kind, n.trade, crops)}
+                  {refOf(n.trade.orderId)}
                 </span>
               </span>
               {/* her contact path's news read aloud on her own phone (lane A3, A-LISTEN; the text stays on screen) */}
@@ -326,13 +338,18 @@ export function AccountNotices() {
               ) : (
                 <MessageCircleReply className="size-5 text-primary" aria-hidden />
               )}
-              {n.kind === "trade_farmer_paid" && n.money
-                ? moneyLine(n.money)
-                : t(
-                    n.kind === "account_approved"
-                      ? "aiaic.account.approved_notice"
-                      : "aiaic.account.reply_notice",
-                  )}
+              {n.kind === "trade_farmer_paid" && n.money ? (
+                <span className="min-w-0 break-words">
+                  {moneyLine(n.money)}
+                  {refOf(n.money.orderId)}
+                </span>
+              ) : (
+                t(
+                  n.kind === "account_approved"
+                    ? "aiaic.account.approved_notice"
+                    : "aiaic.account.reply_notice",
+                )
+              )}
             </span>
             {n.kind === "trade_farmer_paid" && n.money ? (
               <button

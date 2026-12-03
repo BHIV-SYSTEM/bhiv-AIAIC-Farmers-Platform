@@ -62,6 +62,7 @@ import {
   moneySaid,
   quintalWords,
   rupees,
+  saleRef,
   type AiaicProblem,
   type LaneCode,
   type MineForScreen,
@@ -628,14 +629,6 @@ function TaskInner({
 }
 
 /** Her saved farm as the advice page's address (the state goes with the place, F35), as the landing builds it. */
-/** A sale's short reference: the last six letters and digits of AIAIC's own order id (A5). */
-function saleRef(orderId: string): string {
-  return orderId
-    .replace(/[^A-Za-z0-9]/g, "")
-    .slice(-6)
-    .toUpperCase();
-}
-
 /** What her phone kept of a sale she started (A1), in her sale's own words: how much, the grade she gave, her price.
  *  Nothing is said of what she did not give. */
 function keptWords(

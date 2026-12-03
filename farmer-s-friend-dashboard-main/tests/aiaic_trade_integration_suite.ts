@@ -3737,6 +3737,132 @@ test("A79 what AIAIC's team did on her contact path (AIAIC's recorded notices, `
   assert.ok(/trade_contact_action:\s*PhoneCall/.test(chip), "drawn with its own icon");
 });
 
+test("A80 two sales of one crop to one buyer are told apart on her money page and in her notices (the Crowe round's AUD-ANN-F6; lane A3, builder 2, 3 Dec 2026): on AIAIC's recorded sales (buyer_farmer_mine_more_time: two of onion, 3 quintals, to one buyer, at one price) each card on her Payments page says its own day and the short reference her home says, marked as a code, and no two cards read alike; her notices of two sales (AIAIC's recorded step notice and a copy DERIVED in memory for her other sale, said so) each name the sale by the same reference; in en, mr and hi, no English but the code", () => {
+  const mine = mineOf("buyer_farmer_mine_more_time");
+  const key = (o: AiaicOrder) => `${o.crop}|${o.buyer_name}|${o.quantity_q}|${o.amount_inr}`;
+  const twins = mine.orders.filter((o) => mine.orders.filter((x) => key(x) === key(o)).length > 1);
+  assert.equal(twins.length, 2, "AIAIC's recording holds two sales that read alike");
+  const refOf = (id: string) =>
+    id
+      .replace(/[^A-Za-z0-9]/g, "")
+      .slice(-6)
+      .toUpperCase();
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const html = inApp(
+      createElement(EachSale, { data: { mine, cropNames: {}, districtNames: {} } }),
+      lang,
+    );
+    const cards = html.split("<article").slice(1);
+    assert.equal(cards.length, mine.orders.length, `${lang}: a card for each sale`);
+    const texts = cards.map((c) =>
+      c
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+    );
+    assert.equal(new Set(texts).size, texts.length, `${lang}: no two cards read alike`);
+    for (const o of twins) {
+      const ref = refOf(o.order_id);
+      const card = cards.find((c) => c.includes(`>${ref}</code>`));
+      assert.ok(card, `${lang} ${o.order_id}: its reference, marked as a code`);
+      const line = card.match(/data-testid="aiaic-payments-ref">([\s\S]*?)<\/p>/)?.[1] ?? "";
+      const said = line.replace(/<[^>]*>/g, "");
+      assert.equal(
+        said,
+        `${t("aiaic.today.sale.ref", { day: dayOf(o.created_at) })} ${ref}`,
+        `${lang} ${o.order_id}: its own day and reference, as her home says them`,
+      );
+      if (lang !== "en")
+        assert.deepEqual(
+          latinIn(said.replace(ref, "")),
+          [],
+          `${lang}: no English word but the code`,
+        );
+    }
+  }
+  // her notices: AIAIC's recorded step notice of one sale, and a copy DERIVED for her other sale (no recording holds two)
+  const rows = answer<{
+    notifications: { notification_id: number; kind: string; body: Record<string, unknown> }[];
+  }>("notices_money_processed").notifications;
+  const step = rows.find((r) => r.kind === "trade_order_step");
+  assert.ok(step, "AIAIC's recorded notice of a step on her sale");
+  const other = {
+    ...step.body,
+    order_id: "ord_f7dfbeba1de34820d2f2",
+    event_id: "ful_derived_0000000001",
+  };
+  const notices = [step.body, other].map((body, i) => ({
+    id: i + 1,
+    kind: "trade_order_step" as const,
+    queryId: null,
+    at: "2026-11-18T16:40:00+00:00",
+    trade: tradeFactsOf("trade_order_step", body),
+  })) as Notice[];
+  for (const lang of LANGS) {
+    const strip = stripOf(notices, lang);
+    const els = strip.split('data-testid="notice-trade_order_step"').slice(1);
+    assert.equal(els.length, 2, `${lang}: two notices`);
+    const said = els.map((e) =>
+      e
+        .slice(0, e.indexOf("</button>"))
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+    );
+    assert.notEqual(said[0], said[1], `${lang}: the two notices never read alike`);
+    for (const [i, body] of [step.body, other].entries()) {
+      const ref = refOf(String(body["order_id"]));
+      const el = els[i] ?? "";
+      assert.ok(
+        el.includes('data-testid="notice-sale-ref"') && el.includes(`>${ref}</code>`),
+        `${lang} ${String(body["order_id"])}: the sale's reference, as a code`,
+      );
+      assert.ok(
+        said[i]?.includes(`${wordsIn(lang)("aiaic.notice.sale_ref")} ${ref}`),
+        `${lang}: said: "${said[i]}"`,
+      );
+      if (lang !== "en")
+        assert.deepEqual(
+          latinIn((said[i] ?? "").replace(ref, "")),
+          [],
+          `${lang}: no English word but the code`,
+        );
+    }
+  }
+  // her money's notices of two sales: AIAIC's recorded send (its facts as her server reads them) and a copy DERIVED for
+  // her other sale
+  const paid = rows.find((r) => r.kind === "trade_farmer_paid" && r.body["status"] === "processed");
+  assert.ok(paid, "AIAIC's recorded notice of her money sent");
+  const moneyOf = (orderId: string, id: number) =>
+    ({
+      id,
+      kind: "trade_farmer_paid",
+      queryId: null,
+      at: "2026-11-18T16:40:00+00:00",
+      money: {
+        orderId,
+        crop: String(paid.body["crop"]),
+        status: String(paid.body["status"]),
+        amountInr: Number(paid.body["amount_inr"]),
+        utr: null,
+        testMode: paid.body["test_mode"] === true,
+      },
+    }) as Notice;
+  const ids = [String(paid.body["order_id"]), "ord_f7dfbeba1de34820d2f2"];
+  for (const lang of LANGS) {
+    const strip = stripOf([moneyOf(ids[0] ?? "", 11), moneyOf(ids[1] ?? "", 12)], lang);
+    const els = strip.split('data-testid="notice-trade_farmer_paid"').slice(1);
+    assert.equal(els.length, 2, `${lang}: two notices of her money`);
+    ids.forEach((id, i) => {
+      assert.ok(
+        (els[i] ?? "").includes(`>${refOf(id)}</code>`),
+        `${lang} ${id}: her money's notice names its sale by its reference`,
+      );
+    });
+  }
+});
+
 test("A72 A6 her buyer has paid in full (AIAIC's recorded notice, `trade_buyer_paid`): read and drawn with its words and its icon, HER OWN amount (G-20) and TEST; read with newer news of its sale; a kind her app does not hold is still dropped", async () => {
   type Row = {
     notification_id: number;

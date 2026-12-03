@@ -467,6 +467,16 @@ export function quintals(n: number | null | undefined): string {
   return n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 
+/** A sale's short reference: the last six letters and digits of AIAIC's own order id (the night run's A5), the same on her
+ * home, her money page and her notices (the Crowe round's AUD-ANN-F6), so two sales of one crop to one buyer are told
+ * apart wherever she reads them. */
+export function saleRef(orderId: string): string {
+  return orderId
+    .replace(/[^A-Za-z0-9]/g, "")
+    .slice(-6)
+    .toUpperCase();
+}
+
 /** A day as YYYY-MM-DD from an ISO time or a day (India's day for a time: the answers' times are UTC). */
 export function dayOf(iso: string | null | undefined): string {
   if (!iso) return "";

@@ -4,11 +4,13 @@ import { ChevronDown, ExternalLink, RefreshCw, Wallet } from "lucide-react";
 import { useMine } from "@/lib/aiaic-hooks";
 import {
   cropName,
+  dayOf,
   moneySaid,
   moneyTotals,
   paymentLine,
   quintalWords,
   rupees,
+  saleRef,
   sendingLine,
   type MineForScreen,
 } from "@/lib/aiaic-trade";
@@ -36,7 +38,9 @@ export function AiaicPayments() {
           className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border-2 border-border bg-card px-3 text-sm font-bold disabled:opacity-60"
         >
           <RefreshCw className={cn("size-4", mine.isFetching && "animate-spin")} aria-hidden />
-          {t("aiaic.retry")}
+          {/* it reads her sales again: Check again, never Try again when nothing failed (the Crowe round's T2-ANN-07,
+              on the money page a signed-in farmer reads) */}
+          {t("payments.check_again")}
         </button>
       </div>
       <WithMine>
@@ -137,6 +141,21 @@ export function EachSale({ data }: { data: MineForScreen }) {
                   {rupees(o.amount_inr)}
                 </p>
               </div>
+              {/* EACH SALE TOLD APART (the Crowe round's AUD-ANN-F6): its own day and short reference, as her home says
+                  them (the night run's A5), the reference marked as a code */}
+              <p
+                className="break-words text-sm font-semibold text-foreground"
+                data-testid="aiaic-payments-ref"
+              >
+                {t("aiaic.today.sale.ref", { day: dayOf(o.created_at) })}{" "}
+                <code
+                  className="rounded-md bg-muted px-1.5 font-mono font-bold text-foreground"
+                  data-name=""
+                  data-testid="aiaic-payments-code"
+                >
+                  {saleRef(o.order_id)}
+                </code>
+              </p>
               <p className="text-sm font-semibold text-foreground">{t(paymentLine(o).key)}</p>
               {sent ? (
                 <p

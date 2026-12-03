@@ -391,6 +391,16 @@ function suite(app: App, window: Window & typeof globalThis) {
     const button = page.slice(at, page.indexOf("</button>", at));
     ok(button.includes('t("payments.check_again")'), `the button says Check again: ${button}`);
     ok(!button.includes("result.retry"), "never Try again on it");
+    // the money page a signed-in farmer reads (AIAIC's records, `AiaicPayments`: the page the Crowe walk read; lane A3,
+    // builder 2, 3 Dec 2026): its read-again button too
+    const signedIn = sourceOf("components/farm/aiaic/AiaicPayments.tsx");
+    const from = signedIn.indexOf("onClick={() => mine.refetch()}");
+    ok(from > 0, "her signed-in money page's read-again button");
+    const again = signedIn.slice(from, signedIn.indexOf("</button>", from));
+    ok(
+      again.includes('t("payments.check_again")') && !again.includes('t("aiaic.retry")'),
+      `her signed-in money page's button says Check again: ${again}`,
+    );
     for (const lang of LANGS) {
       const said = DICTS[lang]["payments.check_again"] ?? "";
       ok(said && said !== DICTS[lang]["result.retry"], `${lang}: its own words, not Try again`);
