@@ -86,8 +86,8 @@ async function runPaymentTransportUXTests() {
     "Must explain that pricing is an approximate regional estimate, not live WheelsEye booking",
   );
   assert.ok(
-    en["transport.partner.planned"].includes("WheelsEye"),
-    "Must reference planned partner WheelsEye Logistics",
+    en["transport.partner.prototype"].includes("WheelsEye"),
+    "Must name WheelsEye Logistics as not connected",
   );
   console.log("✓ WheelsEye unconnected status & tariff transparency verified");
 

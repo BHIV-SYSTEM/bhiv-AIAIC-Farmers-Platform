@@ -1,5 +1,5 @@
 /**
- * AFTER A DEPLOY, AN OLD SERVER FUNCTION IS SAID, AND THE PAGE OPENS THE NEW VERSION ONCE (push 2b-2, lane AN, item 3;
+ * AFTER A DEPLOY, AN OLD SERVER FUNCTION IS SAID, AND THE PAGE OPENS THE NEW VERSION ONCE (lane AN, item 3, 27 Nov 2026;
  * the VM report of 23 Nov 2026: "Server function info not found").
  *
  * - WHY IT HAPPENS. TanStack Start names each server function `sha256("<file>--<export>_createServerFn_handler")` when it

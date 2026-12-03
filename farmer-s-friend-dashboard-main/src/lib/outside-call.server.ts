@@ -1,5 +1,5 @@
 /**
- * EVERY CALL HER SERVER MAKES TO ANOTHER SERVER GOES THROUGH HERE (push 2b-2, lane AN, item 4): AIAIC (its sale,
+ * EVERY CALL HER SERVER MAKES TO ANOTHER SERVER GOES THROUGH HERE (lane AN, item 4, 27 Nov 2026): AIAIC (its sale,
  * payment, transport, storage, places, catalogue, account, Help and advice routes), the plant check and Vaani's speech.
  *
  * - ONE TIME LIMIT OVER THE WHOLE CALL, its answer's body included: the body is read here, whole, under the limit, and

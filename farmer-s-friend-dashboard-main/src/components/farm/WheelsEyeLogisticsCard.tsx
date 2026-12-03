@@ -46,14 +46,14 @@ export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogis
         </div>
       </div>
 
-      {/* Planned Network Notice */}
+      {/* Prototype partner notice: no WheelsEye connection (AIAIC's own trip steps arrange transport) */}
       <div className="rounded-2xl border border-border/80 bg-secondary/40 p-3.5 space-y-1">
         <div className="flex items-center gap-2 text-xs font-extrabold text-foreground">
           <Building2 className="size-4 shrink-0 text-primary" />
-          <span>{t("transport.partner.planned")}</span>
+          <span>{t("transport.partner.prototype")}</span>
         </div>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          {t("transport.partner.plannedSub")}
+          {t("transport.partner.prototypeSub")}
         </p>
       </div>
 

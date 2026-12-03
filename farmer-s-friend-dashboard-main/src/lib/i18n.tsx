@@ -281,9 +281,9 @@ const en: Dict = {
   "persistence.notice.title": "Backend Persistence Architecture Notice",
   "persistence.notice.body":
     "Listings and orders are persisted in the backend server file store (data/transactions.json). State is preserved across page refreshes and server reboots.",
-  // lane AN, item 2 (push 2b-2): a demo store write its file did not take (the development server only)
+  // lane AN, item 2 (27 Nov 2026): a demo store write its file did not take (the development server only)
   "demo.not_saved": "This was not saved. Try again.",
-  // lane AN, item 3 (push 2b-2): after a deploy, a page that called an old server function
+  // lane AN, item 3 (27 Nov 2026): after a deploy, a page that called an old server function
   "app.updated.line": "The app was updated.",
   "app.updated.opening": "Opening the new version…",
   "app.updated.open": "Open the new version",
@@ -376,9 +376,9 @@ const en: Dict = {
   "financial.transport.deductedNote":
     "Deducted as an advisory estimate based on average regional mandi distance",
   "transport.card.title": "Transport & Logistics Information",
-  "transport.partner.planned": "Planned Partner: WheelsEye Logistics Network",
-  "transport.partner.plannedSub":
-    "Direct WheelsEye API quoting and GPS booking is undergoing backend integration by the engineering team.",
+  "transport.partner.prototype": "Prototype card: WheelsEye Logistics Network is not connected",
+  "transport.partner.prototypeSub":
+    "No WheelsEye quote or booking reaches this app: AIAIC arranges transport through its own trip steps.",
   "transport.quote.unconnected": "Live transport quote not connected yet",
   "transport.quote.approxNote":
     "This is an approximate regional rate based on average mandi distance, not a live WheelsEye booking quote.",
@@ -403,7 +403,7 @@ const en: Dict = {
   "payment.step.disbursementPending": "Disbursement Awaiting Inspection",
   "bank.card.title": "Payout Bank Details",
   "bank.prototype.notice":
-    "Prototype Setup Form: Banking gateway is pending backend deployment. Account details are not saved to disk or storage.",
+    "Prototype Setup Form: no banking gateway is connected to it (your payout details are given on AIAIC's payout form). Account details are not saved to disk or storage.",
   "bank.field.holder": "Account Holder Name",
   "bank.field.holderPlaceholder": "Name as per Bank Passbook",
   "bank.field.accountNumber": "Bank Account Number",
@@ -411,7 +411,7 @@ const en: Dict = {
   "bank.field.ifsc": "IFSC Code",
   "bank.btn.fillDemo": "Fill Synthetic Test Data",
   "bank.btn.clear": "Clear Form",
-  "bank.status.pending": "Bank verification gateway pending backend connection",
+  "bank.status.unconnected": "Bank verification gateway: not connected (prototype)",
   "bank.status.validPreview": "Account details validated (in-memory preview only)",
   "bank.err.mismatch": "Account numbers do not match",
   "bank.err.invalidAccount": "Account number must be 9 to 18 digits",
@@ -785,9 +785,9 @@ const hi: Dict = {
   "financial.transport.statusUnavailable": "परिवहन दर अनुपलब्ध",
   "financial.transport.deductedNote": "औसत क्षेत्रीय मंडी दूरी के आधार पर सलाहकार कटौती",
   "transport.card.title": "परिवहन और लॉजिस्टिक्स जानकारी",
-  "transport.partner.planned": "योजित भागीदार: व्हील्सआई लॉजिस्टिक्स नेटवर्क",
-  "transport.partner.plannedSub":
-    "व्हील्सआई एपीआई दरें और जीपीएस ट्रैकिंग का बैकएंड एकीकरण अभी चल रहा है।",
+  "transport.partner.prototype": "प्रोटोटाइप कार्ड: व्हील्सआई लॉजिस्टिक्स नेटवर्क जुड़ा नहीं है",
+  "transport.partner.prototypeSub":
+    "इस ऐप तक व्हील्सआई की कोई दर या बुकिंग नहीं पहुँचती: AIAIC परिवहन अपनी यात्रा के चरणों से तय करता है।",
   "transport.quote.unconnected": "लाइव परिवहन दर अभी कनेक्ट नहीं है",
   "transport.quote.approxNote":
     "यह औसत मंडी दूरी पर आधारित एक अनुमानित क्षेत्रीय दर है, लाइव व्हील्सआई बुकिंग दर नहीं।",
@@ -812,7 +812,7 @@ const hi: Dict = {
   "payment.step.disbursementPending": "निरीक्षण के बाद भुगतान देय",
   "bank.card.title": "भुगतान बैंक विवरण",
   "bank.prototype.notice":
-    "प्रोटोटाइप सेटअप फॉर्म: बैंकिंग गेटवे बैकएंड डिप्लॉयमेंट लंबित है। खाता विवरण डिस्क या स्टोरेज में सहेजा नहीं जाता है।",
+    "प्रोटोटाइप सेटअप फॉर्म: इससे कोई बैंकिंग गेटवे नहीं जुड़ा है (आपका भुगतान विवरण AIAIC के भुगतान फ़ॉर्म पर दिया जाता है)। खाता विवरण डिस्क या स्टोरेज में सहेजा नहीं जाता है।",
   "bank.field.holder": "खाताधारक का नाम",
   "bank.field.holderPlaceholder": "बैंक पासबुक के अनुसार नाम",
   "bank.field.accountNumber": "बैंक खाता संख्या",
@@ -820,7 +820,7 @@ const hi: Dict = {
   "bank.field.ifsc": "आईएफएससी कोड",
   "bank.btn.fillDemo": "परीक्षण डेटा भरें",
   "bank.btn.clear": "फ़ॉर्म साफ़ करें",
-  "bank.status.pending": "बैंक सत्यापन गेटवे बैकएंड कनेक्शन लंबित है",
+  "bank.status.unconnected": "बैंक सत्यापन गेटवे: जुड़ा नहीं है (प्रोटोटाइप)",
   "bank.status.validPreview": "खाता विवरण मान्य (केवल मेमोरी पूर्वावलोकन)",
   "bank.err.mismatch": "खाता संख्या मेल नहीं खाती",
   "bank.err.invalidAccount": "खाता संख्या 9 से 18 अंकों की होनी चाहिए",
@@ -1195,9 +1195,9 @@ const mr: Dict = {
   "financial.transport.statusUnavailable": "वाहतूक दर उपलब्ध नाही",
   "financial.transport.deductedNote": "सरासरी प्रादेशिक बाजार अंतरावर आधारित सल्लागार कपात",
   "transport.card.title": "वाहतूक आणि लॉजिस्टिक्स माहिती",
-  "transport.partner.planned": "नियोजित भागीदार: व्हील्सआय लॉजिस्टिक्स नेटवर्क",
-  "transport.partner.plannedSub":
-    "थेट व्हील्सआय एपीआय दर आणि जीपीएस बुकिंगचे बॅकएंड एकत्रीकरण सुरू आहे.",
+  "transport.partner.prototype": "प्रोटोटाइप कार्ड: व्हील्सआय लॉजिस्टिक्स नेटवर्क जोडलेले नाही",
+  "transport.partner.prototypeSub":
+    "व्हील्सआयचा कोणताही दर किंवा बुकिंग या ॲपपर्यंत पोहोचत नाही: AIAIC वाहतूक आपल्या प्रवासाच्या टप्प्यांतून ठरवते.",
   "transport.quote.unconnected": "थेट वाहतूक दर अद्याप जोडलेला नाही",
   "transport.quote.approxNote":
     "हा सरासरी बाजार अंतरानुसार अंदाजे प्रादेशिक दर आहे, थेट व्हील्सआय बुकिंग दर नाही.",
@@ -1222,7 +1222,7 @@ const mr: Dict = {
   "payment.step.disbursementPending": "तपासणीनंतर वितरण देय",
   "bank.card.title": "पेमेंट बँक तपशील",
   "bank.prototype.notice":
-    "प्रोटोटाइप सेटअप फॉर्म: बँकिंग गेटवे बॅकएंड डिप्लॉयमेंट प्रलंबित आहे. खात्याची माहिती डिस्कवर साठवली जात नाही.",
+    "प्रोटोटाइप सेटअप फॉर्म: याला कोणताही बँकिंग गेटवे जोडलेला नाही (तुमचे पेमेंट तपशील AIAIC च्या पेमेंट फॉर्मवर दिले जातात). खात्याची माहिती डिस्कवर साठवली जात नाही.",
   "bank.field.holder": "खातेदाराचे नाव",
   "bank.field.holderPlaceholder": "बँक पासबुकाप्रमाणे नाव",
   "bank.field.accountNumber": "बँक खाते क्रमांक",
@@ -1230,7 +1230,7 @@ const mr: Dict = {
   "bank.field.ifsc": "आयएफएससी (IFSC) कोड",
   "bank.btn.fillDemo": "चाचणी माहिती भरा",
   "bank.btn.clear": "माहिती खोडा",
-  "bank.status.pending": "बँक पडताळणी गेटवे बॅकएंड कनेक्शन प्रलंबित आहे",
+  "bank.status.unconnected": "बँक पडताळणी गेटवे: जोडलेला नाही (प्रोटोटाइप)",
   "bank.status.validPreview": "खाते तपशील तपासले (केवळ तात्पुरते पूर्वावलोकन)",
   "bank.err.mismatch": "खाते क्रमांक जुळत नाही",
   "bank.err.invalidAccount": "खाते क्रमांक ९ ते १८ अंकी असावा",

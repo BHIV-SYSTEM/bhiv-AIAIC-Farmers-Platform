@@ -294,7 +294,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.compare.source_text": "Source: {text}",
   "aiaic.src.agmarknet_daily_prices": "Agmarknet mandi prices",
 
-  // lane AN, item 1 (push 2b-2): a built server without AIAIC's farmer settings, where the demo store was
+  // lane AN, item 1 (27 Nov 2026): a built server without AIAIC's farmer settings, where the demo store was
   "aiaic.problem.aiaic_not_connected": "This app is not connected to AIAIC's sale service.",
   "aiaic.problem.aiaic_setting_missing":
     "AIAIC is not fully set up on this server: {setting} is missing.",
@@ -308,7 +308,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "The AIAIC account set on this server is a real farmer's. A guest's selling screens use only AIAIC's practice account.",
   "aiaic.problem.aiaic_unavailable": "AIAIC is not answering right now. Nothing was changed.",
-  // lane AN, item 4 (push 2b-2): a call past its time limit (AIAIC may have taken a write it did not answer)
+  // lane AN, item 4 (27 Nov 2026): a call past its time limit (AIAIC may have taken a write it did not answer)
   "aiaic.problem.aiaic_timed_out": "AIAIC took too long to answer. Try again in a moment.",
   "aiaic.problem.aiaic_answer_unreadable": "AIAIC's answer could not be read. Try again.",
   "aiaic.problem.aiaic_busy": "Too many requests from here just now. Wait a minute and try again.",
@@ -1116,7 +1116,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.gs.wait": "Nothing to do now. This page updates by itself.",
   "aiaic.gs.give_destination": "Give your UPI ID or bank account",
   "aiaic.gs.no_facts":
-    "This offer is part of a group sale, but AIAIC's answer does not hold the group's details yet (a newer AIAIC sends them). The offer can still be answered.",
+    "This offer is part of a group sale, but AIAIC's answer does not hold the group's details. The offer can still be answered.",
   "aiaic.gs.record": "Every step recorded on your sale ({n})",
   "aiaic.offers.closed_title": "Closed offers",
   "aiaic.offer.closed.lot_sold": "Your lot was sold to another offer, so this one closed.",
@@ -1163,7 +1163,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.share.sees.lot_taluka": "Your lots' taluka",
   "aiaic.share.sees.lot_grade": "The grade you gave each lot",
   "aiaic.share.sees.lot_asking_price": "Your asking price for each lot",
-  "aiaic.share.sees.other": "One more fact that this app cannot name yet",
+  "aiaic.share.sees.other": "One more fact this app has no name for",
   "aiaic.share.not_held.phone":
     "Your phone number: AIAIC holds none for buyers, so it is never shown.",
   "aiaic.share.not_held.village": "Your village: AIAIC holds none, so it is never shown.",
@@ -2519,7 +2519,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.gs.wait": "आता काही करायचे नाही. हे पान आपोआप बदलते.",
   "aiaic.gs.give_destination": "तुमचा UPI आयडी किंवा बँक खाते द्या",
   "aiaic.gs.no_facts":
-    "ही ऑफर एका गट विक्रीचा भाग आहे, पण AIAIC च्या उत्तरात गटाचे तपशील अजून नाहीत (AIAIC ची नवी आवृत्ती ते पाठवते). तरीही या ऑफरला उत्तर देता येते.",
+    "ही ऑफर एका गट विक्रीचा भाग आहे, पण AIAIC च्या उत्तरात गटाचे तपशील नाहीत. तरीही या ऑफरला उत्तर देता येते.",
   "aiaic.gs.record": "तुमच्या विक्रीवर नोंदलेला प्रत्येक टप्पा ({n})",
   "aiaic.offers.closed_title": "बंद झालेल्या ऑफर",
   "aiaic.offer.closed.lot_sold": "तुमचा लॉट दुसऱ्या ऑफरला विकला गेला, म्हणून ही ऑफर बंद झाली.",
@@ -2566,7 +2566,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.share.sees.lot_taluka": "तुमच्या लॉटचा तालुका",
   "aiaic.share.sees.lot_grade": "तुम्ही प्रत्येक लॉटला दिलेला दर्जा",
   "aiaic.share.sees.lot_asking_price": "प्रत्येक लॉटसाठी तुम्ही मागितलेली किंमत",
-  "aiaic.share.sees.other": "आणखी एक माहिती, जिचे नाव हे ॲप अजून सांगू शकत नाही",
+  "aiaic.share.sees.other": "आणखी एक माहिती, जिचे नाव या ॲपकडे नाही",
   "aiaic.share.not_held.phone":
     "तुमचा फोन नंबर: AIAIC कडे खरेदीदारांसाठी तो नाही, म्हणून तो कधीही दाखवला जात नाही.",
   "aiaic.share.not_held.village": "तुमचे गाव: AIAIC कडे ते नाही, म्हणून ते कधीही दाखवले जात नाही.",
@@ -3909,7 +3909,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.gs.wait": "अभी कुछ नहीं करना है। यह पन्ना अपने आप बदलता है।",
   "aiaic.gs.give_destination": "अपना UPI आईडी या बैंक खाता दें",
   "aiaic.gs.no_facts":
-    "यह ऑफ़र एक समूह बिक्री का हिस्सा है, पर AIAIC के जवाब में समूह का ब्योरा अभी नहीं है (AIAIC का नया संस्करण इसे भेजता है)। फिर भी इस ऑफ़र का जवाब दिया जा सकता है।",
+    "यह ऑफ़र एक समूह बिक्री का हिस्सा है, पर AIAIC के जवाब में समूह का ब्योरा नहीं है। फिर भी इस ऑफ़र का जवाब दिया जा सकता है।",
   "aiaic.gs.record": "आपकी बिक्री पर दर्ज हर कदम ({n})",
   "aiaic.offers.closed_title": "बंद हुए ऑफ़र",
   "aiaic.offer.closed.lot_sold": "आपका लॉट दूसरे ऑफ़र को बिक गया, इसलिए यह ऑफ़र बंद हुआ।",
@@ -3957,7 +3957,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.share.sees.lot_taluka": "आपके लॉट की तहसील",
   "aiaic.share.sees.lot_grade": "आपने हर लॉट को दिया दर्जा",
   "aiaic.share.sees.lot_asking_price": "हर लॉट के लिए आपकी माँगी कीमत",
-  "aiaic.share.sees.other": "एक और जानकारी, जिसका नाम यह ऐप अभी नहीं बता सकता",
+  "aiaic.share.sees.other": "एक और जानकारी, जिसका नाम इस ऐप के पास नहीं है",
   "aiaic.share.not_held.phone":
     "आपका फ़ोन नंबर: AIAIC के पास खरीदारों के लिए वह नहीं है, इसलिए वह कभी नहीं दिखाया जाता।",
   "aiaic.share.not_held.village":

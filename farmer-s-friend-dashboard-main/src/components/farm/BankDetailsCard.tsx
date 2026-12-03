@@ -88,7 +88,7 @@ export function BankDetailsCard({ isSandboxDemo = false, className = "" }: BankD
         {/* Prototype status badge */}
         <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary w-fit">
           <Shield className="size-3.5 shrink-0" />
-          <span>{t("bank.status.pending")}</span>
+          <span>{t("bank.status.unconnected")}</span>
         </div>
       </div>
 

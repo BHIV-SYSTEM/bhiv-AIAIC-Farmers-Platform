@@ -1,5 +1,5 @@
 /**
- * THE APP'S OWN DEMO STORE IS FOR DEVELOPMENT ONLY (push 2b-2, lane AN, item 1; the VM report of 23 Nov 2026 and its
+ * THE APP'S OWN DEMO STORE IS FOR DEVELOPMENT ONLY (lane AN, item 1, 27 Nov 2026; the VM report of 23 Nov 2026 and its
  * verdict of 24 Nov). The demo store (`transactions.server.ts`, `data/transactions.json`) holds made-up sales for a
  * developer's own machine. A farmer never meets it: a signed-in farmer's sales are AIAIC's, and a built server without
  * AIAIC's farmer settings says it is not connected to AIAIC's sale service (`tradeMode`).
