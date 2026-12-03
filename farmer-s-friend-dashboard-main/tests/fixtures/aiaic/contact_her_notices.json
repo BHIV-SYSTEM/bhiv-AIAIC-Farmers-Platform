@@ -1,0 +1,143 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "GET /notifications",
+    "at": "2026-12-03T19:42:35+00:00",
+    "status": 200,
+    "request": {
+      "params": {}
+    },
+    "scene": {
+      "order_id": "ord_2ed09c053626c101e063",
+      "what": "her notices of what AIAIC's team did on this sale's contact path"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in contact_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: her own contact choice after a sale (AIAIC's contract 17e). The path runs on a real order only with the owner's settings (AIAIC's rule), so this is a real-flagged sale of a TEST farmer to a TEST buyer, the path switched on by the contact kit's test values in this process only. No number of a person is in this file: AIAIC's line is the nine-digit test value 000000000, her test number was never written (phone_sent: true), and the test buyer's business number, where AIAIC's answer carried one, was left out by the recorder (the scene's left_out counts it). Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "unread": 5,
+    "notifications": [
+      {
+        "notification_id": 17,
+        "rule_id": null,
+        "kind": "trade_contact_action",
+        "body": {
+          "at": "2026-12-03T19:42:35.512276+00:00",
+          "crop": "onion",
+          "action": "arranged",
+          "outcome": null,
+          "order_id": "ord_2ed09c053626c101e063",
+          "farmer_id": "frm_63acb9cfc3f23c634a0c",
+          "pickup_on": "2026-12-06",
+          "simulated": false
+        },
+        "created_at": "2026-12-03T19:42:35.533775+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 16,
+        "rule_id": null,
+        "kind": "trade_contact_action",
+        "body": {
+          "at": "2026-12-03T19:42:35.385876+00:00",
+          "crop": "onion",
+          "action": "farmer_reached",
+          "outcome": null,
+          "order_id": "ord_2ed09c053626c101e063",
+          "farmer_id": "frm_63acb9cfc3f23c634a0c",
+          "pickup_on": null,
+          "simulated": false
+        },
+        "created_at": "2026-12-03T19:42:35.405498+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 15,
+        "rule_id": null,
+        "kind": "trade_contact_action",
+        "body": {
+          "at": "2026-12-03T19:42:35.269542+00:00",
+          "crop": "onion",
+          "action": "farmer_no_answer",
+          "outcome": null,
+          "order_id": "ord_2ed09c053626c101e063",
+          "farmer_id": "frm_63acb9cfc3f23c634a0c",
+          "pickup_on": null,
+          "simulated": false
+        },
+        "created_at": "2026-12-03T19:42:35.289076+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 14,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_74926ab15271f379777c",
+          "farmer_id": "frm_63acb9cfc3f23c634a0c",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_23c9806888310a1963f5",
+          "quantity_q": 6.0,
+          "price_per_q": 2000.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T19:42:35.059715+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 13,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_7e364ea735611545ca2b",
+          "farmer_id": "frm_63acb9cfc3f23c634a0c",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_205b76b87f6750bc50ea",
+          "quantity_q": 6.0,
+          "price_per_q": 2000.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T19:42:34.653798+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      }
+    ]
+  }
+}

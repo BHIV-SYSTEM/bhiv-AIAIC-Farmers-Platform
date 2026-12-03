@@ -27,6 +27,21 @@ nothing leaves the machine and no number is in any answer recorded (her notices 
 
 `--prepare` as in her trip recorder (makes the *_test database when absent, migrates it, loads the price slice). Run it
 with every proxy at a dead local port. Never edit what it writes by hand: run it again.
+
+THE CONTACT FAMILY (`--family contact`; lane A4, 3 Dec 2026: her contact choice in Annapoorna): AIAIC's answers to HER
+OWN choice of how the pickup and the payment are arranged after a sale (AIAIC's contract 17e: `contact_path` and each
+order's `contact` in `GET /farmer/trade`; `POST /farmer/trade/orders/{order_id}/contact`, `.../contact/stop`,
+`.../contact/report`), with each refusal her pages word. A family of its own (`contact_her_*.json` and
+`contact_recording_manifest.json`, which this recorder owns too), so recording it never re-makes the sale family. The path
+runs on a REAL order only with the owner's settings (AIAIC's rule), so its scenes are real-flagged sales of a TEST
+farmer to TEST buyers on the *_test database, the path switched on by the contact kit's test values (`path_on`) INSIDE
+this process only, and the practice (rehearsal) half by a practice account, as AIAIC's own tests make them. NO NUMBER OF
+A PERSON IS WRITTEN: AIAIC's line is the nine-digit test value `000000000` (the kit's `0000000000` would be a ten-digit
+run); her (B) test number (the kit's `HER_PHONE_TYPED`) is sent to AIAIC and never written (each request is recorded with
+`phone_sent: true` in its place); the test buyer's business number, which AIAIC's answer carries after her (A) by design,
+is LEFT OUT by this recorder (`buyer_business_phone` written as `LEFT_OUT`, said in the file's note and the manifest);
+and a file holding a ten-digit run (hex-bounded, as AIAIC's own guard) or either test number is refused before it is
+written. Everything the run made, the sealed test number with it, is deleted at its end (the kit's `cleanup`).
 """
 from __future__ import annotations
 
@@ -55,7 +70,12 @@ ARGS = argparse.ArgumentParser(description=__doc__.split("\n")[0])
 ARGS.add_argument("--commit", required=True, help="the full sha of the AIAIC commit the tree is an archive of")
 ARGS.add_argument("--out", required=True, help="Annapoorna's tests/fixtures/aiaic folder")
 ARGS.add_argument("--prepare", action="store_true", help="make the database if it does not exist, migrate, price slice")
+ARGS.add_argument("--family", choices=("sale", "contact"), default="sale",
+                  help="sale (default): her sale's newer steps; contact: her contact choice (lane A4)")
 A = ARGS.parse_args()
+#: The family this run records: its files' prefix and its manifest (each family owns only its own names).
+PREFIX = {"sale": "sale_her_", "contact": "contact_her_"}[A.family]
+MANIFEST = {"sale": "sale_recording_manifest.json", "contact": "contact_recording_manifest.json"}[A.family]
 if not re.fullmatch(r"[0-9a-f]{40}", A.commit):
     sys.exit("--commit is the commit's full sha (40 hex)")
 OUT = Path(A.out)
@@ -149,13 +169,49 @@ GIVEN: list = []
 MADE: dict = {}
 
 
+#: THE CONTACT FAMILY'S RULE (lane A4): what the recorder writes in place of the test buyer's business number, which
+#: AIAIC's `GET /farmer/trade` carries after her (A) by design (no recording holds a number of a person or a ten-digit run).
+LEFT_OUT = "(left out by the recorder: the test buyer's business number)"
+#: A ten-digit run, bounded by anything but a hex digit (AIAIC's own guard's rule: a 32-hex trace id is not a number).
+TEN_DIGITS = re.compile(r"(?<![0-9a-f])[0-9]{10,}(?![0-9a-f])")
+
+
+def leave_out(answer, scene: dict):
+    """Every `buyer_business_phone` AIAIC sent, replaced by LEFT_OUT (the file's scene says how many)."""
+    if isinstance(answer, dict):
+        out = {}
+        for k, v in answer.items():
+            if k == "buyer_business_phone" and v is not None:
+                out[k] = LEFT_OUT
+                scene["left_out"] = str(int(scene.get("left_out", "0")) + 1)
+            else:
+                out[k] = leave_out(v, scene)
+        return out
+    if isinstance(answer, list):
+        return [leave_out(v, scene) for v in answer]
+    return answer
+
+
 def save(name: str, route: str, request: dict, r, scene: dict, note: str = NOTE) -> dict:
-    assert name.startswith("sale_her_"), name
+    assert name.startswith(PREFIX), name
+    answer = r.json()
+    if A.family == "contact":
+        answer = leave_out(answer, scene)
     out = {"_recorded": {"by": BY, "route": route, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                          "status": r.status_code, "request": request, "scene": scene, "note": note},
-           "answer": r.json()}
+           "answer": answer}
+    text = json.dumps(out, ensure_ascii=False, indent=2) + "\n"
+    if A.family == "contact":
+        # NO NUMBER OF A PERSON, NO TEN-DIGIT RUN (the brief's A4-RECORD): refused before anything is written
+        for number in (ck.HER_PHONE, ck.BUYER_PHONE, ck.HER_PHONE[:5], ck.HER_PHONE[5:], ck.BUYER_PHONE[:5],
+                       ck.BUYER_PHONE[5:]):
+            # either test number, whole or in its two groups of five, wherever it stands outside a hex id
+            if re.search(rf"(?<![0-9a-f]){number}(?![0-9a-f])", text):
+                sys.exit(f"refused to write {name}: it holds a test number ({len(number)} digits)")
+        if TEN_DIGITS.search(text):
+            sys.exit(f"refused to write {name}: it holds a ten-digit run")
     path = OUT / f"{name}.json"
-    path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(text, encoding="utf-8", newline="\n")
     MADE[name] = {"route": route, "status": r.status_code, "scene": scene}
     print("kept", name, r.status_code)
     return out["answer"]
@@ -171,7 +227,9 @@ def post(name: str, token: str, path: str, route: str, body: dict, status: int, 
          note: str = NOTE) -> dict:
     r = client.post(path, headers=kit.headers(token), json=body)
     assert r.status_code == status, (path, r.status_code, r.text[:600])
-    return save(name, f"POST {route}", {"body": body}, r, scene, note)
+    # a number sent (her (B) test number, or a mistyped one) is never written: `phone_sent: true` in its place
+    kept = {k: v for k, v in body.items() if k != "phone"} | ({"phone_sent": True} if "phone" in body else {})
+    return save(name, f"POST {route}", {"body": kept}, r, scene, note)
 
 
 def setting(people: dict, value: str) -> None:
@@ -215,25 +273,234 @@ def handed(people: dict, utr: str) -> dict:
     return order
 
 
-def manifest() -> None:
+def manifest(extra: dict | None = None) -> None:
     files = {}
     for name in sorted(MADE):
         raw = (OUT / f"{name}.json").read_bytes()
         files[f"{name}.json"] = {**MADE[name], "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
-    out = {"_about": ("AIAIC's answers to her sale's newer steps (her word after a hand transfer, the versioned sell "
+    about = {"sale": ("AIAIC's answers to her sale's newer steps (her word after a hand transfer, the versioned sell "
                       "sentence, her contact path's notices), recorded by tests/tools/record_her_sale_answers.py from a "
                       "git archive of the AIAIC commit below; each file's sha256 is of its bytes as written (LF)."),
+             "contact": ("AIAIC's answers to her own contact choice after a sale (contract 17e: the notice, (A) or (B) "
+                         "with her number read back, stop, report, each refusal her pages word), recorded by "
+                         "tests/tools/record_her_sale_answers.py --family contact from a git archive of the AIAIC commit "
+                         "below; each file's sha256 is of its bytes as written (LF). No file holds a number of a person "
+                         "or a ten-digit run: AIAIC's line is the nine-digit test value 000000000, her test number is "
+                         "never written (phone_sent: true), and the test buyer's business number is left out by the "
+                         "recorder (buyer_business_phone written as the sentence in `left_out`).")}[A.family]
+    out = {"_about": about,
            "aiaic_commit": A.commit, "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "database": f"{DB} (a *_test database: AIAIC's schema and the committed price slice)",
-           "sell_notice_version": store.SELL_NOTICE_VERSION, "files": files}
-    (OUT / "sale_recording_manifest.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n",
-                                                       encoding="utf-8", newline="\n")
+           "sell_notice_version": store.SELL_NOTICE_VERSION, **(extra or {}), "files": files}
+    (OUT / MANIFEST).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print("manifest", len(files), "files")
+
+
+#: Her contact choice (lane A4): the notes each file carries, and AIAIC's line as a test value of nine digits.
+CONTACT_NOTE = ("A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in "
+                "contact_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: her own contact "
+                "choice after a sale (AIAIC's contract 17e). {who} No number of a person is in this file: AIAIC's line is "
+                "the nine-digit test value 000000000, her test number was never written (phone_sent: true), and the "
+                "test buyer's business number, where AIAIC's answer carried one, was left out by the recorder (the "
+                "scene's left_out counts it). Replayed by Annapoorna's suites, never edited by hand.")
+REAL_WHO = ("The path runs on a real order only with the owner's settings (AIAIC's rule), so this is a real-flagged sale "
+            "of a TEST farmer to a TEST buyer, the path switched on by the contact kit's test values in this process only.")
+PRACTICE_WHO = ("A practice account's sale (a rehearsal: AIAIC takes the whole path on it and holds no number at all), "
+                "with no setting of the path for real orders.")
+LINE = "000000000"
+
+
+def record_contact() -> None:
+    """Her contact choice's scenes (the docstring's CONTACT FAMILY), in one run, each answer AIAIC's real one."""
+    for old in OUT.glob("contact_her_*.json"):                   # this family's own files only
+        old.unlink()
+    kit.cleanup((TENANT,), [])
+    real_note, practice_note = CONTACT_NOTE.format(who=REAL_WHO), CONTACT_NOTE.format(who=PRACTICE_WHO)
+    mine = "/farmer/trade"
+    choose = "/farmer/trade/orders/{order_id}/contact"
+    stop = "/farmer/trade/orders/{order_id}/contact/stop"
+    report = "/farmer/trade/orders/{order_id}/contact/report"
+
+    def her(oid: str, what: str, **more: str) -> dict:
+        return {"order_id": oid, "what": what, **more}
+
+    # ------------------------------------------------------------ the practice half: a rehearsal holds no number
+    ck.path_off(Env)
+    people = kit.make_people(Env, TENANT)
+    NAMES.extend(people["names"])
+    s1 = kit.her_sale(client, people, TENANT, qty=4, price=2500)
+    p1 = s1["order_id"]
+    # a rehearsal buyer's business number is recorded as "rehearsal: no number" (AIAIC's rule), so (A) is offered too
+    ck.business_phone(client, people, TENANT, s1["buyer_id"], phone=None)
+    first = get("contact_her_practice_mine_none", mine, people["farmer"],
+                her(p1, "her practice sale before her choice: both options offered, nothing chosen"), practice_note)
+    pv = first["contact_path"]["notice"]["version"]
+    post("contact_her_practice_refused_number", people["farmer"], f"/farmer/trade/orders/{p1}/contact", choose,
+         {"choice": "aiaic_arranges", "phone": ck.HER_PHONE_TYPED, "read_back_confirmed": True, "notice_version": pv,
+          "shown_in": "mr"}, 422, her(p1, "a number sent for a practice sale: refused, nothing kept"), practice_note)
+    post("contact_her_practice_choose_aiaic_arranges", people["farmer"], f"/farmer/trade/orders/{p1}/contact",
+         choose, {"choice": "aiaic_arranges", "notice_version": pv, "shown_in": "mr"}, 200,
+         her(p1, "her practice choice (B), no number"), practice_note)
+    get("contact_her_practice_mine_aiaic_arranges", mine, people["farmer"],
+        her(p1, "her practice sale after (B): no hint, no call code"), practice_note)
+    s2 = kit.her_sale(client, people, TENANT, qty=3, price=2400)
+    p2 = s2["order_id"]
+    ck.business_phone(client, people, TENANT, s2["buyer_id"], phone=None)
+    post("contact_her_practice_choose_with_buyer", people["farmer"], f"/farmer/trade/orders/{p2}/contact", choose,
+         {"choice": "with_buyer", "notice_version": pv, "shown_in": "hi"}, 200,
+         her(p2, "her practice choice (A)"), practice_note)
+    get("contact_her_practice_mine_with_buyer", mine, people["farmer"],
+        her(p2, "her practice sale after (A): AIAIC's rehearsal words, no buyer's number"), practice_note)
+
+    # ----------------------------------------------- the real half: the path switched on by the kit's test values
+    real = kit.make_people(Env, TENANT, practice=False)
+    NAMES.extend(real["names"])
+    ck.path_on(Env, real["admin_name"], AIAIC_CONTACT_AIAIC_LINE=LINE)
+    v = ""
+    try:
+        b = ck.buyer(client, real, TENANT)
+        ck.business_phone(client, real, TENANT, b["party_id"])
+        bid = b["party_id"]
+
+        def sale() -> str:
+            return ck.her_real_sale(client, real, TENANT, buyer_id=bid)["order_id"]
+
+        def press(name: str, oid: str, route: str, body: dict, status: int, what: str, **more) -> dict:
+            return post(name, real["farmer"], route.format(order_id=oid), route, body, status, her(oid, what, **more),
+                        real_note)
+
+        # (A) her own press "Show me the buyer's number", then a report under (A)
+        oa = sale()
+        none = get("contact_her_mine_none", mine, real["farmer"],
+                   her(oa, "her sale before her choice: both options offered, nothing chosen"), real_note)
+        v = none["contact_path"]["notice"]["version"]
+        press("contact_her_choose_with_buyer", oa, choose,
+              {"choice": "with_buyer", "notice_version": v, "shown_in": "mr"}, 200, "her press: Show me the buyer's number")
+        get("contact_her_mine_with_buyer", mine, real["farmer"],
+            her(oa, "her sale after (A): the buyer's business number (left out here), no number of hers"), real_note)
+        press("contact_her_report_buyer_not_answering", oa, report,
+              {"reason": "buyer_not_answering", "may_speak_to_buyer": False, "stop_sharing": False}, 201,
+              "her report under (A): the buyer's number does not answer; only keep it")
+
+        # (B) her number typed, shown back and given; the team's look and calls; her report that also stops it
+        ob = sale()
+        press("contact_her_choose_aiaic_arranges", ob, choose,
+              {"choice": "aiaic_arranges", "phone": ck.HER_PHONE_TYPED, "read_back_confirmed": True,
+               "notice_version": v, "shown_in": "mr"}, 200, "her press: Yes, give this number to AIAIC")
+        get("contact_her_mine_aiaic_waiting", mine, real["farmer"],
+            her(ob, "her sale after (B): her number's last two digits and her call code, nobody has looked"), real_note)
+        seen = ck.reveal(client, real["admin"], TENANT, ob, "call_farmer")
+        assert seen.status_code == 200, seen.text[:200]                # the look's own answer is never written
+        kit.send(client, real, TENANT, f"/trade/orders/{ob}/contact/actions", {"action": "farmer_no_answer"}, 200)
+        get("contact_her_mine_aiaic_tried", mine, real["farmer"],
+            her(ob, "the team looked at her number once and tried to call her"), real_note)
+        kit.send(client, real, TENANT, f"/trade/orders/{ob}/contact/actions", {"action": "farmer_reached"}, 200)
+        get("contact_her_mine_aiaic_talking", mine, real["farmer"], her(ob, "the team spoke with her"), real_note)
+        day = (price_clock.indian_today() + timedelta(days=2)).isoformat()
+        kit.send(client, real, TENANT, f"/trade/orders/{ob}/contact/actions", {"action": "arranged", "pickup_on": day},
+                 200)
+        get("contact_her_mine_aiaic_arranged", mine, real["farmer"],
+            her(ob, "the team arranged the pickup for a day", pickup_on=day), real_note)
+        get("contact_her_notices", "/notifications", real["farmer"],
+            her(ob, "her notices of what AIAIC's team did on this sale's contact path"), real_note)
+        press("contact_her_report_stop_too", ob, report,
+              {"reason": "calls_too_often", "may_speak_to_buyer": True, "stop_sharing": True}, 201,
+              "her report under (B), AIAIC may speak to the buyer, and her number stopped too")
+        get("contact_her_mine_ended_report_stop", mine, real["farmer"],
+            her(ob, "her sharing ended by her report's stop"), real_note)
+
+        # (B) again on a sale of its own: the team could not reach her; her own stop, and a stop with nothing shared
+        oc = sale()
+        press("contact_her_choose_aiaic_arranges_again", oc, choose,
+              {"choice": "aiaic_arranges", "phone": ck.HER_PHONE_TYPED, "read_back_confirmed": True,
+               "notice_version": v, "shown_in": "hi"}, 200, "her press (B) on another sale")
+        kit.send(client, real, TENANT, f"/trade/orders/{oc}/contact/actions", {"action": "could_not_reach"}, 200)
+        get("contact_her_mine_aiaic_gave_up", mine, real["farmer"], her(oc, "the team could not reach her"), real_note)
+        press("contact_her_stop", oc, stop, {}, 200, "her press: Stop sharing my number")
+        get("contact_her_mine_ended_she_stopped", mine, real["farmer"], her(oc, "she stopped sharing"), real_note)
+        press("contact_her_stop_nothing_shared", oc, stop, {}, 200, "her press again: nothing is shared now")
+
+        # each refusal her pages word
+        od = sale()
+        press("contact_her_refused_notice_changed", od, choose,
+              {"choice": "with_buyer", "notice_version": "ctn-a1b2c3d4e5f6", "shown_in": "en"}, 409,
+              "her press naming a notice AIAIC no longer holds: the current notice comes back")
+        press("contact_her_refused_number_required", od, choose,
+              {"choice": "aiaic_arranges", "notice_version": v, "shown_in": "en"}, 422, "(B) with no number")
+        press("contact_her_refused_read_back_required", od, choose,
+              {"choice": "aiaic_arranges", "phone": ck.HER_PHONE_TYPED, "notice_version": v, "shown_in": "en"}, 422,
+              "(B) with her number not shown back to her")
+        press("contact_her_refused_not_a_mobile", od, choose,
+              {"choice": "aiaic_arranges", "phone": "12345", "read_back_confirmed": True, "notice_version": v,
+               "shown_in": "en"}, 422, "(B) with a number that is no mobile number")
+        press("contact_her_refused_no_number_for_this_choice", od, choose,
+              {"choice": "with_buyer", "phone": ck.HER_PHONE_TYPED, "notice_version": v, "shown_in": "en"}, 422,
+              "(A) with a number")
+        press("contact_her_refused_reason_not_for_this_choice", ob, report,
+              {"reason": "buyer_not_answering", "may_speak_to_buyer": False}, 422,
+              "her report that the buyer's number does not answer, on a sale where she chose (B)")
+        for _ in range(5):                                       # five choices in a day: the sixth is refused
+            ck.choose(client, real, od, "with_buyer")
+        press("contact_her_refused_too_many_changes", od, choose,
+              {"choice": "with_buyer", "notice_version": v, "shown_in": "en"}, 429, "a sixth change in a day")
+        for reason in ("calls_about_other_things", "pressure_on_the_sale"):
+            kit.send(client, real, None, f"/farmer/trade/orders/{oa}/contact/report",
+                     {"reason": reason, "may_speak_to_buyer": False}, 201, role="farmer")
+        press("contact_her_report_not_kept", oa, report,
+              {"reason": "abuse_or_threat", "may_speak_to_buyer": True, "stop_sharing": False}, 200,
+              "a fourth report on one sale in a day: not kept")
+
+        # a buyer with no business number: (A) not offered, (B) offered
+        nb = ck.buyer(client, real, TENANT)
+        on = ck.her_real_sale(client, real, TENANT, buyer_id=nb["party_id"])["order_id"]
+        get("contact_her_mine_a_not_offered", mine, real["farmer"],
+            her(on, "a buyer with no business number: (A) not offered, why; (B) offered"), real_note)
+        press("contact_her_refused_with_buyer_not_offered", on, choose,
+              {"choice": "with_buyer", "notice_version": v, "shown_in": "en"}, 409, "(A) not offered for this buyer")
+
+        # a consumer buyer: neither option
+        cb = ck.buyer(client, real, TENANT, buyer_type="consumer")
+        oe = ck.her_real_sale(client, real, TENANT, buyer_id=cb["party_id"])["order_id"]
+        get("contact_her_mine_consumer", mine, real["farmer"],
+            her(oe, "a buyer who is a person buying for themselves: neither option"), real_note)
+        press("contact_her_refused_aiaic_not_offered", oe, choose,
+              {"choice": "aiaic_arranges", "phone": ck.HER_PHONE_TYPED, "read_back_confirmed": True,
+               "notice_version": v, "shown_in": "en"}, 409, "(B) not offered for this buyer")
+
+        # her sale called off: nothing to choose
+        of = sale()
+        kit.send(client, real, TENANT, f"/trade/orders/{of}/cancel",
+                 {"reason": "The buyer called the sale off.", "reason_code": "buyer_called_off"}, 200)
+        get("contact_her_mine_order_closed", mine, real["farmer"], her(of, "her sale called off"), real_note)
+        press("contact_her_refused_order_closed", of, choose,
+              {"choice": "with_buyer", "notice_version": v, "shown_in": "en"}, 409, "a choice on a called-off sale")
+
+        # a setting the path needs missing: not ready on this server
+        ck.path_on(Env, real["admin_name"], AIAIC_CONTACT_AIAIC_LINE=LINE, AIAIC_CONTACT_STAFF=None)
+        og = sale()
+        press("contact_her_refused_not_configured", og, choose,
+              {"choice": "with_buyer", "notice_version": v, "shown_in": "en"}, 409, "a setting the path needs missing")
+
+        # the owner's switch off for real orders: her sale says so; a choice and a report on a sale with no share refused
+        ck.path_off(Env)
+        get("contact_her_mine_path_off", mine, real["farmer"],
+            her(og, "the path off for real orders on this server: no option"), real_note)
+        press("contact_her_refused_path_off", og, choose,
+              {"choice": "with_buyer", "notice_version": v, "shown_in": "en"}, 409, "a choice while the path is off")
+        press("contact_her_report_path_off", og, report,
+              {"reason": "other", "may_speak_to_buyer": False}, 409, "a report while the path is off, nothing shared")
+    finally:
+        ck.path_off(Env)
+    manifest({"aiaic_line_test_value": LINE, "left_out": LEFT_OUT, "contact_notice_version": v,
+              "practice_contact_notice_version": pv})
 
 
 def main() -> None:
     if not db.available(force=True):
         sys.exit("the *_test database is not answering")
+    if A.family == "contact":
+        record_contact()
+        return
     for old in OUT.glob("sale_her_*.json"):                      # this recorder's own files only
         old.unlink()
     kit.cleanup((TENANT,), [])

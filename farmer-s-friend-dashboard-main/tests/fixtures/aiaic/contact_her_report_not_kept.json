@@ -1,0 +1,33 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/orders/{order_id}/contact/report",
+    "at": "2026-12-03T19:42:37+00:00",
+    "status": 200,
+    "request": {
+      "body": {
+        "reason": "abuse_or_threat",
+        "may_speak_to_buyer": true,
+        "stop_sharing": false
+      }
+    },
+    "scene": {
+      "order_id": "ord_ae4238b29c2b49e7774f",
+      "what": "a fourth report on one sale in a day: not kept"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in contact_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: her own contact choice after a sale (AIAIC's contract 17e). The path runs on a real order only with the owner's settings (AIAIC's rule), so this is a real-flagged sale of a TEST farmer to a TEST buyer, the path switched on by the contact kit's test values in this process only. No number of a person is in this file: AIAIC's line is the nine-digit test value 000000000, her test number was never written (phone_sent: true), and the test buyer's business number, where AIAIC's answer carried one, was left out by the recorder (the scene's left_out counts it). Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "order_id": "ord_ae4238b29c2b49e7774f",
+    "report_kept": false,
+    "stopped_sharing": false,
+    "trace": {
+      "request_id": "c37b890b71364bd28c00e1dd33943e27",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

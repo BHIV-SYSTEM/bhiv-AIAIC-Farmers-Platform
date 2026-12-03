@@ -1,0 +1,36 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/orders/{order_id}/contact",
+    "at": "2026-12-03T19:42:31+00:00",
+    "status": 200,
+    "request": {
+      "body": {
+        "choice": "with_buyer",
+        "notice_version": "ctn-7f486ae0de4b",
+        "shown_in": "hi"
+      }
+    },
+    "scene": {
+      "order_id": "ord_7d18202735fb1cd3dc9a",
+      "what": "her practice choice (A)"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in contact_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: her own contact choice after a sale (AIAIC's contract 17e). A practice account's sale (a rehearsal: AIAIC takes the whole path on it and holds no number at all), with no setting of the path for real orders. No number of a person is in this file: AIAIC's line is the nine-digit test value 000000000, her test number was never written (phone_sent: true), and the test buyer's business number, where AIAIC's answer carried one, was left out by the recorder (the scene's left_out counts it). Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "order_id": "ord_7d18202735fb1cd3dc9a",
+    "contact": {
+      "state": "with_buyer",
+      "choice": "with_buyer",
+      "given_at": "2026-12-03T19:42:31.523964+00:00"
+    },
+    "trace": {
+      "request_id": "9e53c9233734486da6402f3699b0e242",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

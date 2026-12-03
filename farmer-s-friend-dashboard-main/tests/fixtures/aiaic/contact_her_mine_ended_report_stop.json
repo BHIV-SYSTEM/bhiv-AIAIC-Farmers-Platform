@@ -1,0 +1,693 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "GET /farmer/trade",
+    "at": "2026-12-03T19:42:35+00:00",
+    "status": 200,
+    "request": {
+      "params": {}
+    },
+    "scene": {
+      "order_id": "ord_2ed09c053626c101e063",
+      "what": "her sharing ended by her report's stop",
+      "left_out": "1"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in contact_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: her own contact choice after a sale (AIAIC's contract 17e). The path runs on a real order only with the owner's settings (AIAIC's rule), so this is a real-flagged sale of a TEST farmer to a TEST buyer, the path switched on by the contact kit's test values in this process only. No number of a person is in this file: AIAIC's line is the nine-digit test value 000000000, her test number was never written (phone_sent: true), and the test buyer's business number, where AIAIC's answer carried one, was left out by the recorder (the scene's left_out counts it). Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "tenant_id": "rec-her-sale",
+    "profile_place": {
+      "state": "maharashtra",
+      "district": "Nashik"
+    },
+    "practice": false,
+    "practice_note": null,
+    "party": {
+      "party_id": "frm_63acb9cfc3f23c634a0c",
+      "kind": "farmer",
+      "buyer_type": null,
+      "tenant_id": "rec-her-sale",
+      "display_name": null,
+      "district": "Nashik",
+      "state": "maharashtra",
+      "consent_given": true,
+      "consent_basis": "given by the farmer themselves in the AIAIC app, signed in, when they listed their produce",
+      "consent_withdrawn_at": null,
+      "interests": {},
+      "synthetic": false,
+      "trace_id": "f2d46c325860457b96baf45b2999bfdd",
+      "created_at": "2026-12-03T19:42:34.479371+00:00",
+      "from_the_app": true
+    },
+    "listings": [
+      {
+        "listing_id": "lst_23c9806888310a1963f5",
+        "lot_id": "lot_7a582db9615bc68262e3",
+        "tenant_id": "rec-her-sale",
+        "farmer_id": "frm_63acb9cfc3f23c634a0c",
+        "crop": "onion",
+        "variety": null,
+        "grade": null,
+        "quantity_q": 6.0,
+        "quantity_left_q": 0.0,
+        "min_lot_q": null,
+        "ask_price_per_q": 2000.0,
+        "terms": null,
+        "available_from": null,
+        "available_to": null,
+        "district": "Nashik",
+        "state": "maharashtra",
+        "taluka": null,
+        "status": "sold",
+        "reference_price": {
+          "crop": "onion",
+          "held": true,
+          "note": "Compared on Unhali (other), the variety most mandis reported that day; 1 mandi that reported only another variety or grade is listed apart, not compared.",
+          "mandis": [
+            {
+              "mandi": "APMC Pimpalgaon Baswant",
+              "modal_price_per_q": 4300.0
+            },
+            {
+              "mandi": "APMC Lasalgaon",
+              "modal_price_per_q": 4200.0
+            },
+            {
+              "mandi": "APMC Nasik",
+              "modal_price_per_q": 4100.0
+            },
+            {
+              "mandi": "Lasalgaon(Niphad)",
+              "modal_price_per_q": 4050.0
+            },
+            {
+              "mandi": "APMC Manmad",
+              "modal_price_per_q": 4000.0
+            },
+            {
+              "mandi": "Lasalgaon(Vinchur)",
+              "modal_price_per_q": 4000.0
+            },
+            {
+              "mandi": "APMC Sinner",
+              "modal_price_per_q": 3950.0
+            },
+            {
+              "mandi": "APMC Chandwad",
+              "modal_price_per_q": 3930.0
+            },
+            {
+              "mandi": "APMC Devala",
+              "modal_price_per_q": 3925.0
+            },
+            {
+              "mandi": "APMC Kalvan",
+              "modal_price_per_q": 3851.0
+            },
+            {
+              "mandi": "APMC Satana",
+              "modal_price_per_q": 3800.0
+            },
+            {
+              "mandi": "APMC Yeola",
+              "modal_price_per_q": 3675.0
+            },
+            {
+              "mandi": "APMC Nampur",
+              "modal_price_per_q": 3600.0
+            },
+            {
+              "mandi": "APMC Umrane",
+              "modal_price_per_q": 3600.0
+            },
+            {
+              "mandi": "Pimpalgaon Baswant(Saykheda)",
+              "modal_price_per_q": 3550.0
+            }
+          ],
+          "source": "Agmarknet daily mandi prices (data.gov.in, Government Open Data Licence - India), as stored by AIAIC",
+          "age_days": 5,
+          "district": "Nashik",
+          "price_day": "2026-09-24",
+          "what_it_is": "Mandi modal prices reported on that day. Not an offer, not a valuation of this lot.",
+          "labels_read": {},
+          "source_name": "Agmarknet",
+          "lowest_per_q": 3550.0,
+          "highest_per_q": 4300.0,
+          "mandis_reporting": 15,
+          "middle_of_all_per_q": 3930.0
+        },
+        "synthetic": false,
+        "trace_id": "99418231e7d34e54b56ea4b5fca78e88",
+        "created_at": "2026-12-03T19:42:34.925345+00:00",
+        "updated_at": "2026-12-03T19:42:35.082811+00:00",
+        "sell_notice_version": null,
+        "offers": [
+          {
+            "offer_id": "ofr_74926ab15271f379777c",
+            "tenant_id": "rec-her-sale",
+            "listing_id": "lst_23c9806888310a1963f5",
+            "buyer_id": "byr_fdcb34e306a7690524c8",
+            "price_per_q": 2000.0,
+            "quantity_q": 6.0,
+            "delivery_terms": "Collected",
+            "terms_code": "buyer_collects",
+            "valid_until": null,
+            "status": "accepted",
+            "closed_reason": null,
+            "synthetic": false,
+            "trace_id": "47b14d7c04cf405da08eb2d60183cde2",
+            "created_at": "2026-12-03T19:42:35.049062+00:00",
+            "updated_at": "2026-12-03T19:42:35.082811+00:00",
+            "pool_id": null,
+            "expired": false,
+            "can_accept": false,
+            "why_not_accept": {
+              "code": "offer_not_open",
+              "why": "The offer is accepted."
+            },
+            "amount_inr": 12000.0,
+            "buyer_type": "wholesaler",
+            "buyer_district": "Pune",
+            "buyer_name": "Contact Traders 7494 (test)",
+            "contact_options": {
+              "with_buyer": {
+                "offered": true,
+                "why_not": null
+              },
+              "aiaic_arranges": {
+                "offered": true,
+                "why_not": null
+              }
+            },
+            "pool": null
+          }
+        ],
+        "pooled_in": null,
+        "group_plan": null
+      },
+      {
+        "listing_id": "lst_205b76b87f6750bc50ea",
+        "lot_id": "lot_0c49d9db9d7b2ac2dd8b",
+        "tenant_id": "rec-her-sale",
+        "farmer_id": "frm_63acb9cfc3f23c634a0c",
+        "crop": "onion",
+        "variety": null,
+        "grade": null,
+        "quantity_q": 6.0,
+        "quantity_left_q": 0.0,
+        "min_lot_q": null,
+        "ask_price_per_q": 2000.0,
+        "terms": null,
+        "available_from": null,
+        "available_to": null,
+        "district": "Nashik",
+        "state": "maharashtra",
+        "taluka": null,
+        "status": "sold",
+        "reference_price": {
+          "crop": "onion",
+          "held": true,
+          "note": "Compared on Unhali (other), the variety most mandis reported that day; 1 mandi that reported only another variety or grade is listed apart, not compared.",
+          "mandis": [
+            {
+              "mandi": "APMC Pimpalgaon Baswant",
+              "modal_price_per_q": 4300.0
+            },
+            {
+              "mandi": "APMC Lasalgaon",
+              "modal_price_per_q": 4200.0
+            },
+            {
+              "mandi": "APMC Nasik",
+              "modal_price_per_q": 4100.0
+            },
+            {
+              "mandi": "Lasalgaon(Niphad)",
+              "modal_price_per_q": 4050.0
+            },
+            {
+              "mandi": "APMC Manmad",
+              "modal_price_per_q": 4000.0
+            },
+            {
+              "mandi": "Lasalgaon(Vinchur)",
+              "modal_price_per_q": 4000.0
+            },
+            {
+              "mandi": "APMC Sinner",
+              "modal_price_per_q": 3950.0
+            },
+            {
+              "mandi": "APMC Chandwad",
+              "modal_price_per_q": 3930.0
+            },
+            {
+              "mandi": "APMC Devala",
+              "modal_price_per_q": 3925.0
+            },
+            {
+              "mandi": "APMC Kalvan",
+              "modal_price_per_q": 3851.0
+            },
+            {
+              "mandi": "APMC Satana",
+              "modal_price_per_q": 3800.0
+            },
+            {
+              "mandi": "APMC Yeola",
+              "modal_price_per_q": 3675.0
+            },
+            {
+              "mandi": "APMC Nampur",
+              "modal_price_per_q": 3600.0
+            },
+            {
+              "mandi": "APMC Umrane",
+              "modal_price_per_q": 3600.0
+            },
+            {
+              "mandi": "Pimpalgaon Baswant(Saykheda)",
+              "modal_price_per_q": 3550.0
+            }
+          ],
+          "source": "Agmarknet daily mandi prices (data.gov.in, Government Open Data Licence - India), as stored by AIAIC",
+          "age_days": 5,
+          "district": "Nashik",
+          "price_day": "2026-09-24",
+          "what_it_is": "Mandi modal prices reported on that day. Not an offer, not a valuation of this lot.",
+          "labels_read": {},
+          "source_name": "Agmarknet",
+          "lowest_per_q": 3550.0,
+          "highest_per_q": 4300.0,
+          "mandis_reporting": 15,
+          "middle_of_all_per_q": 3930.0
+        },
+        "synthetic": false,
+        "trace_id": "f2d46c325860457b96baf45b2999bfdd",
+        "created_at": "2026-12-03T19:42:34.479371+00:00",
+        "updated_at": "2026-12-03T19:42:34.671974+00:00",
+        "sell_notice_version": null,
+        "offers": [
+          {
+            "offer_id": "ofr_7e364ea735611545ca2b",
+            "tenant_id": "rec-her-sale",
+            "listing_id": "lst_205b76b87f6750bc50ea",
+            "buyer_id": "byr_fdcb34e306a7690524c8",
+            "price_per_q": 2000.0,
+            "quantity_q": 6.0,
+            "delivery_terms": "Collected",
+            "terms_code": "buyer_collects",
+            "valid_until": null,
+            "status": "accepted",
+            "closed_reason": null,
+            "synthetic": false,
+            "trace_id": "c9f4f06f7184495a8983b363c41ee137",
+            "created_at": "2026-12-03T19:42:34.641914+00:00",
+            "updated_at": "2026-12-03T19:42:34.671974+00:00",
+            "pool_id": null,
+            "expired": false,
+            "can_accept": false,
+            "why_not_accept": {
+              "code": "offer_not_open",
+              "why": "The offer is accepted."
+            },
+            "amount_inr": 12000.0,
+            "buyer_type": "wholesaler",
+            "buyer_district": "Pune",
+            "buyer_name": "Contact Traders 7494 (test)",
+            "contact_options": {
+              "with_buyer": {
+                "offered": true,
+                "why_not": null
+              },
+              "aiaic_arranges": {
+                "offered": true,
+                "why_not": null
+              }
+            },
+            "pool": null
+          }
+        ],
+        "pooled_in": null,
+        "group_plan": null
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_2ed09c053626c101e063",
+        "transaction_id": "txn_6e933ec77c0919f477da",
+        "tenant_id": "rec-her-sale",
+        "offer_id": "ofr_74926ab15271f379777c",
+        "listing_id": "lst_23c9806888310a1963f5",
+        "lot_id": "lot_7a582db9615bc68262e3",
+        "farmer_id": "frm_63acb9cfc3f23c634a0c",
+        "buyer_id": "byr_fdcb34e306a7690524c8",
+        "crop": "onion",
+        "variety": null,
+        "grade": null,
+        "quantity_q": 6.0,
+        "price_per_q": 2000.0,
+        "amount_inr": 12000.0,
+        "delivery_terms": "Collected",
+        "terms_code": "buyer_collects",
+        "order_state": "accepted",
+        "cancel_reason_code": null,
+        "payment_state": "not_connected",
+        "vajra_state": "not_connected",
+        "vajra_ref": null,
+        "vajra_simulated": false,
+        "settlement_state": "not_connected",
+        "fee_state": "no_approved_fee_rule",
+        "payment_route": "none",
+        "synthetic": false,
+        "trace_id": "7cc8b77ca89d48969b0b9fd52d3ddc9f",
+        "created_at": "2026-12-03T19:42:35.082811+00:00",
+        "updated_at": "2026-12-03T19:42:35.082811+00:00",
+        "pool_id": null,
+        "buyer_name": "Contact Traders 7494 (test)",
+        "buyer_type": "wholesaler",
+        "buyer_district": "Pune",
+        "lane": {
+          "code": "agreed",
+          "since": "2026-12-03T19:42:35.082811+00:00",
+          "waiting_on": "buyer",
+          "synthetic": false
+        },
+        "fulfilment": [],
+        "reconciliation": null,
+        "next_steps": [
+          "pickup"
+        ],
+        "her_next_step": "buyer_collects",
+        "payment": {
+          "state": "not_connected",
+          "link_made": false,
+          "not_onward": null,
+          "refund_owed_inr": null,
+          "refund_recorded": null,
+          "refund_note": null,
+          "refund_note_code": null
+        },
+        "money": {
+          "route": "none",
+          "settlement_state": "not_connected",
+          "say": null,
+          "reports": [],
+          "can_report": false,
+          "why_not_report": {
+            "code": "direct_payment_not_approved",
+            "why": "People's word of a payment made outside AIAIC is not taken on real orders on this server (AIAIC_DIRECT_PAYMENT_REAL_ORDERS_APPROVED): it needs the owner's written approval."
+          }
+        },
+        "contact": {
+          "state": "ended",
+          "choice": null,
+          "rehearsal": false,
+          "options": {
+            "with_buyer": {
+              "offered": true,
+              "why_not": null
+            },
+            "aiaic_arranges": {
+              "offered": true,
+              "why_not": null
+            }
+          },
+          "her_number_hint": null,
+          "call_code": null,
+          "buyer_business_phone": null,
+          "buyer_number_words": null,
+          "given_at": "2026-12-03T19:42:35.124521+00:00",
+          "last_call_at": "2026-12-03T19:42:35.512276+00:00",
+          "pickup_on": "2026-12-06",
+          "ended_at": "2026-12-03T19:42:35.641906+00:00",
+          "ended_why": "report_stop",
+          "seen_by_staff": {
+            "count": 1,
+            "last_at": "2026-12-03T19:42:35.242930+00:00"
+          },
+          "can_choose": true,
+          "why_not_choose": null,
+          "can_change_number": false,
+          "can_stop": false,
+          "can_report": true
+        },
+        "pooled": null,
+        "pool": null,
+        "from_aiaic": {
+          "to_her_inr": 11858.4,
+          "price_inr": 12000.0,
+          "commission_inr": 120.0,
+          "gst_inr": 21.6,
+          "commission_percent": 1.0,
+          "gst_percent": 18.0,
+          "fixed_by_link": false,
+          "buyer_paid": false,
+          "sending": null,
+          "upi_one_lakh_or_more": false,
+          "steps": {
+            "buyer_paid": false,
+            "sent": false,
+            "reached": false
+          },
+          "smaller_send": null,
+          "reached_word": null,
+          "holds": null
+        }
+      },
+      {
+        "order_id": "ord_ae4238b29c2b49e7774f",
+        "transaction_id": "txn_7da713bed74fbd0401cf",
+        "tenant_id": "rec-her-sale",
+        "offer_id": "ofr_7e364ea735611545ca2b",
+        "listing_id": "lst_205b76b87f6750bc50ea",
+        "lot_id": "lot_0c49d9db9d7b2ac2dd8b",
+        "farmer_id": "frm_63acb9cfc3f23c634a0c",
+        "buyer_id": "byr_fdcb34e306a7690524c8",
+        "crop": "onion",
+        "variety": null,
+        "grade": null,
+        "quantity_q": 6.0,
+        "price_per_q": 2000.0,
+        "amount_inr": 12000.0,
+        "delivery_terms": "Collected",
+        "terms_code": "buyer_collects",
+        "order_state": "accepted",
+        "cancel_reason_code": null,
+        "payment_state": "not_connected",
+        "vajra_state": "not_connected",
+        "vajra_ref": null,
+        "vajra_simulated": false,
+        "settlement_state": "not_connected",
+        "fee_state": "no_approved_fee_rule",
+        "payment_route": "none",
+        "synthetic": false,
+        "trace_id": "9058c4f9b16e4eef964fc4088cdba44f",
+        "created_at": "2026-12-03T19:42:34.671974+00:00",
+        "updated_at": "2026-12-03T19:42:34.671974+00:00",
+        "pool_id": null,
+        "buyer_name": "Contact Traders 7494 (test)",
+        "buyer_type": "wholesaler",
+        "buyer_district": "Pune",
+        "lane": {
+          "code": "agreed",
+          "since": "2026-12-03T19:42:34.671974+00:00",
+          "waiting_on": "buyer",
+          "synthetic": false
+        },
+        "fulfilment": [],
+        "reconciliation": null,
+        "next_steps": [
+          "pickup"
+        ],
+        "her_next_step": "buyer_collects",
+        "payment": {
+          "state": "not_connected",
+          "link_made": false,
+          "not_onward": null,
+          "refund_owed_inr": null,
+          "refund_recorded": null,
+          "refund_note": null,
+          "refund_note_code": null
+        },
+        "money": {
+          "route": "none",
+          "settlement_state": "not_connected",
+          "say": null,
+          "reports": [],
+          "can_report": false,
+          "why_not_report": {
+            "code": "direct_payment_not_approved",
+            "why": "People's word of a payment made outside AIAIC is not taken on real orders on this server (AIAIC_DIRECT_PAYMENT_REAL_ORDERS_APPROVED): it needs the owner's written approval."
+          }
+        },
+        "contact": {
+          "state": "with_buyer",
+          "choice": "with_buyer",
+          "rehearsal": false,
+          "options": {
+            "with_buyer": {
+              "offered": true,
+              "why_not": null
+            },
+            "aiaic_arranges": {
+              "offered": true,
+              "why_not": null
+            }
+          },
+          "her_number_hint": null,
+          "call_code": null,
+          "buyer_business_phone": "(left out by the recorder: the test buyer's business number)",
+          "buyer_number_words": null,
+          "given_at": "2026-12-03T19:42:34.792714+00:00",
+          "last_call_at": null,
+          "pickup_on": null,
+          "ended_at": null,
+          "ended_why": null,
+          "seen_by_staff": {
+            "count": 0,
+            "last_at": null
+          },
+          "can_choose": true,
+          "why_not_choose": null,
+          "can_change_number": false,
+          "can_stop": false,
+          "can_report": true
+        },
+        "pooled": null,
+        "pool": null,
+        "from_aiaic": {
+          "to_her_inr": 11858.4,
+          "price_inr": 12000.0,
+          "commission_inr": 120.0,
+          "gst_inr": 21.6,
+          "commission_percent": 1.0,
+          "gst_percent": 18.0,
+          "fixed_by_link": false,
+          "buyer_paid": false,
+          "sending": null,
+          "upi_one_lakh_or_more": false,
+          "steps": {
+            "buyer_paid": false,
+            "sent": false,
+            "reached": false
+          },
+          "smaller_send": null,
+          "reached_word": null,
+          "holds": null
+        }
+      }
+    ],
+    "contact_path": {
+      "offered": true,
+      "why_not": null,
+      "aiaic_line": "000000000",
+      "line_days": {
+        "en": "Monday to Saturday",
+        "mr": "सोमवार ते शनिवार",
+        "hi": "सोमवार से शनिवार"
+      },
+      "line_hours": {
+        "en": "10:00 to 18:00",
+        "mr": "10:00 ते 18:00",
+        "hi": "10:00 से 18:00"
+      },
+      "grievance": {
+        "en": "the AIAIC test grievance desk",
+        "mr": "the AIAIC test grievance desk",
+        "hi": "the AIAIC test grievance desk"
+      },
+      "emergency": "000",
+      "keep_days": 30,
+      "max_days": 90,
+      "line_list_days": 7,
+      "notice": {
+        "version": "ctn-1fc1ac2646e4",
+        "with_buyer": {
+          "en": "Calling the buyer yourself. AIAIC keeps no phone number of yours for this. It shows you, on this order, the business number the buyer agreed AIAIC may show to the farmers it buys from. When you call, the buyer sees your number and can keep it: AIAIC cannot take it back, or stop the buyer calling you later. AIAIC asks the buyer to use your number only for this sale; AIAIC cannot make sure of that. If the buyer troubles you, report it on this order. Questions or a complaint: the AIAIC test grievance desk.",
+          "mr": "खरेदीदाराला स्वतः फोन करणे. यासाठी AIAIC तुमचा कोणताही फोन नंबर ठेवत नाही. ज्या शेतकऱ्यांकडून खरेदीदार खरेदी करतो त्यांना AIAIC ने दाखवावा असे खरेदीदाराने मान्य केलेला त्याचा व्यवसायाचा फोन नंबर AIAIC या ऑर्डरवर तुम्हाला दाखवते. तुम्ही फोन केल्यावर खरेदीदाराला तुमचा नंबर दिसतो, आणि तो नंबर खरेदीदाराकडे राहू शकतो: AIAIC तो परत घेऊ शकत नाही, किंवा खरेदीदाराला नंतर तुम्हाला फोन करण्यापासून थांबवू शकत नाही. तुमचा नंबर फक्त या विक्रीसाठी वापरावा असे AIAIC खरेदीदाराला सांगते; पण AIAIC त्याची खात्री देऊ शकत नाही. खरेदीदाराने त्रास दिल्यास या ऑर्डरवर तक्रार करा. प्रश्न किंवा तक्रार: the AIAIC test grievance desk.",
+          "hi": "ख़ुद खरीदार को फ़ोन करना। इसके लिए AIAIC आपका कोई फ़ोन नंबर नहीं रखता। खरीदार ने माना है कि AIAIC उसका कारोबारी फ़ोन नंबर उन किसानों को दिखा सकता है जिनसे वह खरीदता है; AIAIC वही नंबर इस ऑर्डर पर आपको दिखाता है। आपके फ़ोन करने पर खरीदार को आपका नंबर दिखता है, और वह नंबर खरीदार के पास रह सकता है: AIAIC उसे वापस नहीं ले सकता, न ही खरीदार को आपको बाद में फ़ोन करने से रोक सकता है। AIAIC खरीदार से कहता है कि आपका नंबर सिर्फ़ इसी बिक्री के लिए इस्तेमाल करे; AIAIC इसे पक्का नहीं कर सकता। अगर खरीदार आपको परेशान करे, तो इस ऑर्डर पर शिकायत करें। सवाल या शिकायत: the AIAIC test grievance desk।"
+        },
+        "aiaic_arranges": {
+          "en": "Your mobile number for this sale (order {ref}). What AIAIC keeps: the mobile number you type here, for this one order. Why: only so that AIAIC's staff can call you to arrange the pickup of your produce and the payment for this sale. Never for another sale and never for advertising. AIAIC does not sell it, and does not give it to the buyer or to anyone else. Who sees it: only the AIAIC staff named for these calls. Each time one of them looks at your number, AIAIC records who and when; your order shows how many times. They tell the buyer only the place and the day you agree on the call. How long: until this sale is over and 30 days more, and never more than 90 days after you said yes to the sale; or until you stop sharing it. Then AIAIC deletes it from its records. Outside AIAIC's records: the phone AIAIC calls from keeps a list of its calls, which AIAIC clears at least every 7 days. The telephone companies keep their own records of calls; AIAIC cannot delete those. Where: Numbers are kept, and seen by AIAIC's staff, only in India. To stop: press \"Stop sharing my number\" on this order, or call 000000000 (Monday to Saturday, 10:00 to 18:00). AIAIC deletes it at once. Questions or a complaint: the AIAIC test grievance desk.",
+          "mr": "या विक्रीसाठी तुमचा फोन नंबर (ऑर्डर {ref}). AIAIC काय ठेवते: तुम्ही इथे लिहिलेला फोन नंबर, फक्त या एका ऑर्डरसाठी. कशासाठी: फक्त तुमचा माल उचलणे आणि या विक्रीचे पैसे देणे ठरवण्यासाठी AIAIC चे कर्मचारी तुम्हाला फोन करू शकावेत म्हणून. दुसऱ्या कोणत्याही विक्रीसाठी नाही, जाहिरातीसाठी नाही. AIAIC तो विकत नाही, आणि खरेदीदाराला किंवा इतर कोणालाही देत नाही. कोण पाहते: या फोनसाठी नेमलेले AIAIC चे कर्मचारीच. त्यांच्यापैकी कोणीही तुमचा नंबर पाहिला की, कोणी आणि केव्हा पाहिला याची नोंद AIAIC ठेवते; किती वेळा पाहिला ते तुमच्या ऑर्डरवर दिसते. फोनवर तुम्ही ठरवलेली जागा आणि दिवस एवढेच ते खरेदीदाराला सांगतात. किती काळ: ही विक्री संपेपर्यंत आणि त्यानंतर 30 दिवस, आणि तुम्ही विक्रीला हो म्हटल्यापासून 90 दिवसांपेक्षा जास्त कधीही नाही; किंवा तुम्ही नंबर देणे थांबवेपर्यंत. मग AIAIC तो आपल्या नोंदींमधून काढून टाकते. AIAIC च्या नोंदींच्या बाहेर: AIAIC ज्या फोनवरून फोन करते, त्या फोनमध्ये फोनची यादी राहते; ती यादी AIAIC किमान दर 7 दिवसांनी पुसून टाकते. फोन कंपन्या फोनच्या स्वतःच्या नोंदी ठेवतात; त्या AIAIC काढून टाकू शकत नाही. कुठे: नंबर फक्त भारतातच ठेवले जातात, आणि AIAIC चे कर्मचारी ते भारतातूनच पाहतात. थांबवण्यासाठी: या ऑर्डरवर \"माझा नंबर देणे थांबवा\" दाबा, किंवा 000000000 वर फोन करा (सोमवार ते शनिवार, 10:00 ते 18:00). AIAIC तो लगेच काढून टाकते. प्रश्न किंवा तक्रार: the AIAIC test grievance desk.",
+          "hi": "इस बिक्री के लिए आपका फ़ोन नंबर (ऑर्डर {ref})। AIAIC क्या रखता है: यहाँ लिखा आपका फ़ोन नंबर, सिर्फ़ इसी एक ऑर्डर के लिए। किसलिए: सिर्फ़ इसलिए कि AIAIC के कर्मचारी आपको फ़ोन करके आपका माल उठाना और इस बिक्री का भुगतान तय करा सकें। किसी दूसरी बिक्री के लिए नहीं, विज्ञापन के लिए नहीं। AIAIC इसे बेचता नहीं, और खरीदार को या किसी और को नहीं देता। कौन देखता है: इन फ़ोन के लिए तय किए गए AIAIC के कर्मचारी ही। उनमें से कोई भी आपका नंबर देखे, तो AIAIC दर्ज करता है कि किसने और कब देखा; कितनी बार देखा, यह आपके ऑर्डर पर दिखता है। फ़ोन पर आपकी तय की हुई जगह और दिन, बस इतना ही वे खरीदार को बताते हैं। कब तक: यह बिक्री पूरी होने तक और उसके बाद 30 दिन, और बिक्री को आपके हाँ कहने से 90 दिन से ज़्यादा कभी नहीं; या जब तक आप नंबर देना बंद न करें। फिर AIAIC इसे अपने रिकॉर्ड से मिटा देता है। AIAIC के रिकॉर्ड के बाहर: AIAIC जिस फ़ोन से फ़ोन करता है, उसमें फ़ोन की सूची रहती है; उस सूची को AIAIC कम से कम हर 7 दिन में मिटा देता है। फ़ोन कंपनियाँ फ़ोन के अपने रिकॉर्ड रखती हैं; उन्हें AIAIC नहीं मिटा सकता। कहाँ: नंबर सिर्फ़ भारत में रखे जाते हैं, और AIAIC के कर्मचारी उन्हें भारत में ही देखते हैं। बंद करने के लिए: इस ऑर्डर पर \"मेरा नंबर देना बंद करें\" दबाएँ, या 000000000 पर फ़ोन करें (सोमवार से शनिवार, 10:00 से 18:00)। AIAIC इसे तुरंत मिटा देता है। सवाल या शिकायत: the AIAIC test grievance desk।"
+        },
+        "parts_for_listening": {
+          "en": [
+            "Calling the buyer yourself. AIAIC keeps no phone number of yours for this. It shows you, on this order, the business number the buyer agreed AIAIC may show to the farmers it buys from. When you call, the buyer sees your number and can keep it: AIAIC cannot take it back, or stop the buyer calling you later. AIAIC asks the buyer to use your number only for this sale; AIAIC cannot make sure of that.",
+            "If the buyer troubles you, report it on this order. Questions or a complaint: the AIAIC test grievance desk.",
+            "Your mobile number for this sale (order {ref}). What AIAIC keeps: the mobile number you type here, for this one order. Why: only so that AIAIC's staff can call you to arrange the pickup of your produce and the payment for this sale. Never for another sale and never for advertising. AIAIC does not sell it, and does not give it to the buyer or to anyone else. Who sees it:",
+            "only the AIAIC staff named for these calls. Each time one of them looks at your number, AIAIC records who and when; your order shows how many times. They tell the buyer only the place and the day you agree on the call. How long: until this sale is over and 30 days more, and never more than 90 days after you said yes to the sale; or until you stop sharing it.",
+            "Then AIAIC deletes it from its records. Outside AIAIC's records: the phone AIAIC calls from keeps a list of its calls, which AIAIC clears at least every 7 days. The telephone companies keep their own records of calls; AIAIC cannot delete those. Where: Numbers are kept, and seen by AIAIC's staff, only in India. To stop:",
+            "press \"Stop sharing my number\" on this order, or call 000000000 (Monday to Saturday, 10:00 to 18:00). AIAIC deletes it at once. Questions or a complaint: the AIAIC test grievance desk."
+          ],
+          "mr": [
+            "खरेदीदाराला स्वतः फोन करणे. यासाठी AIAIC तुमचा कोणताही फोन नंबर ठेवत नाही. ज्या शेतकऱ्यांकडून खरेदीदार खरेदी करतो त्यांना AIAIC ने दाखवावा असे खरेदीदाराने मान्य केलेला त्याचा व्यवसायाचा फोन नंबर AIAIC या ऑर्डरवर तुम्हाला दाखवते. तुम्ही फोन केल्यावर खरेदीदाराला तुमचा नंबर दिसतो, आणि तो नंबर खरेदीदाराकडे राहू शकतो:",
+            "AIAIC तो परत घेऊ शकत नाही, किंवा खरेदीदाराला नंतर तुम्हाला फोन करण्यापासून थांबवू शकत नाही. तुमचा नंबर फक्त या विक्रीसाठी वापरावा असे AIAIC खरेदीदाराला सांगते; पण AIAIC त्याची खात्री देऊ शकत नाही. खरेदीदाराने त्रास दिल्यास या ऑर्डरवर तक्रार करा. प्रश्न किंवा तक्रार: the AIAIC test grievance desk.",
+            "या विक्रीसाठी तुमचा फोन नंबर (ऑर्डर {ref}). AIAIC काय ठेवते: तुम्ही इथे लिहिलेला फोन नंबर, फक्त या एका ऑर्डरसाठी. कशासाठी: फक्त तुमचा माल उचलणे आणि या विक्रीचे पैसे देणे ठरवण्यासाठी AIAIC चे कर्मचारी तुम्हाला फोन करू शकावेत म्हणून. दुसऱ्या कोणत्याही विक्रीसाठी नाही, जाहिरातीसाठी नाही. AIAIC तो विकत नाही, आणि खरेदीदाराला किंवा इतर कोणालाही देत नाही. कोण पाहते:",
+            "या फोनसाठी नेमलेले AIAIC चे कर्मचारीच. त्यांच्यापैकी कोणीही तुमचा नंबर पाहिला की, कोणी आणि केव्हा पाहिला याची नोंद AIAIC ठेवते; किती वेळा पाहिला ते तुमच्या ऑर्डरवर दिसते. फोनवर तुम्ही ठरवलेली जागा आणि दिवस एवढेच ते खरेदीदाराला सांगतात. किती काळ: ही विक्री संपेपर्यंत आणि त्यानंतर 30 दिवस, आणि तुम्ही विक्रीला हो म्हटल्यापासून 90 दिवसांपेक्षा जास्त कधीही नाही; किंवा तुम्ही नंबर देणे थांबवेपर्यंत.",
+            "मग AIAIC तो आपल्या नोंदींमधून काढून टाकते. AIAIC च्या नोंदींच्या बाहेर: AIAIC ज्या फोनवरून फोन करते, त्या फोनमध्ये फोनची यादी राहते; ती यादी AIAIC किमान दर 7 दिवसांनी पुसून टाकते. फोन कंपन्या फोनच्या स्वतःच्या नोंदी ठेवतात; त्या AIAIC काढून टाकू शकत नाही. कुठे: नंबर फक्त भारतातच ठेवले जातात, आणि AIAIC चे कर्मचारी ते भारतातूनच पाहतात. थांबवण्यासाठी:",
+            "या ऑर्डरवर \"माझा नंबर देणे थांबवा\" दाबा, किंवा 000000000 वर फोन करा (सोमवार ते शनिवार, 10:00 ते 18:00). AIAIC तो लगेच काढून टाकते. प्रश्न किंवा तक्रार: the AIAIC test grievance desk."
+          ],
+          "hi": [
+            "ख़ुद खरीदार को फ़ोन करना। इसके लिए AIAIC आपका कोई फ़ोन नंबर नहीं रखता। खरीदार ने माना है कि AIAIC उसका कारोबारी फ़ोन नंबर उन किसानों को दिखा सकता है जिनसे वह खरीदता है; AIAIC वही नंबर इस ऑर्डर पर आपको दिखाता है। आपके फ़ोन करने पर खरीदार को आपका नंबर दिखता है, और वह नंबर खरीदार के पास रह सकता है: AIAIC उसे वापस नहीं ले सकता, न ही खरीदार को आपको बाद में फ़ोन करने से रोक सकता है।",
+            "AIAIC खरीदार से कहता है कि आपका नंबर सिर्फ़ इसी बिक्री के लिए इस्तेमाल करे; AIAIC इसे पक्का नहीं कर सकता। अगर खरीदार आपको परेशान करे, तो इस ऑर्डर पर शिकायत करें। सवाल या शिकायत: the AIAIC test grievance desk।",
+            "इस बिक्री के लिए आपका फ़ोन नंबर (ऑर्डर {ref})। AIAIC क्या रखता है: यहाँ लिखा आपका फ़ोन नंबर, सिर्फ़ इसी एक ऑर्डर के लिए। किसलिए: सिर्फ़ इसलिए कि AIAIC के कर्मचारी आपको फ़ोन करके आपका माल उठाना और इस बिक्री का भुगतान तय करा सकें। किसी दूसरी बिक्री के लिए नहीं, विज्ञापन के लिए नहीं। AIAIC इसे बेचता नहीं, और खरीदार को या किसी और को नहीं देता। कौन देखता है:",
+            "इन फ़ोन के लिए तय किए गए AIAIC के कर्मचारी ही। उनमें से कोई भी आपका नंबर देखे, तो AIAIC दर्ज करता है कि किसने और कब देखा; कितनी बार देखा, यह आपके ऑर्डर पर दिखता है। फ़ोन पर आपकी तय की हुई जगह और दिन, बस इतना ही वे खरीदार को बताते हैं। कब तक: यह बिक्री पूरी होने तक और उसके बाद 30 दिन, और बिक्री को आपके हाँ कहने से 90 दिन से ज़्यादा कभी नहीं; या जब तक आप नंबर देना बंद न करें।",
+            "फिर AIAIC इसे अपने रिकॉर्ड से मिटा देता है। AIAIC के रिकॉर्ड के बाहर: AIAIC जिस फ़ोन से फ़ोन करता है, उसमें फ़ोन की सूची रहती है; उस सूची को AIAIC कम से कम हर 7 दिन में मिटा देता है। फ़ोन कंपनियाँ फ़ोन के अपने रिकॉर्ड रखती हैं; उन्हें AIAIC नहीं मिटा सकता। कहाँ: नंबर सिर्फ़ भारत में रखे जाते हैं, और AIAIC के कर्मचारी उन्हें भारत में ही देखते हैं। बंद करने के लिए:",
+            "इस ऑर्डर पर \"मेरा नंबर देना बंद करें\" दबाएँ, या 000000000 पर फ़ोन करें (सोमवार से शनिवार, 10:00 से 18:00)। AIAIC इसे तुरंत मिटा देता है। सवाल या शिकायत: the AIAIC test grievance desk।"
+          ]
+        }
+      }
+    },
+    "trips": [],
+    "x_destination": null,
+    "collect_then_pay": true,
+    "x_notice": {
+      "version": "xn-df102f7ab934",
+      "en": [
+        "Where AIAIC sends your sale money: your consent",
+        "To send you the money from your sale, AIAIC gives Cashfree (Cashfree Payments, AIAIC's payment service) your UPI ID, or your bank account number with its IFSC and your name as on that account (English (A-Z) letters and spaces, as printed on your passbook).",
+        "AIAIC keeps only Cashfree's reference and a short reminder: the last 4 digits of an account, or the first 2 characters and the bank of a UPI ID. AIAIC never keeps your account number, IFSC, UPI ID or name.",
+        "Cashfree keeps your details under its own terms; agreeing here includes agreeing to them.",
+        "To remove them: press Remove in your app, or tell a person from AIAIC, in person or in the app. AIAIC then asks Cashfree to delete them and sends nothing new to them; money already being sent for a sale goes on under that sale's own rule.",
+        "Questions or a complaint: the AIAIC test grievance desk."
+      ],
+      "mr": [
+        "AIAIC तुमच्या विक्रीचे पैसे कुठे पाठवते: तुमची संमती",
+        "तुमच्या विक्रीचे पैसे तुम्हाला पाठवण्यासाठी AIAIC, Cashfree (AIAIC ची पैसे पाठवण्याची सेवा) ला तुमचा UPI आयडी, किंवा तुमचा बँक खाते क्रमांक, त्याचा IFSC आणि त्या खात्यावर असलेले तुमचे नाव (इंग्रजी (A-Z) अक्षरे आणि रिकाम्या जागा, तुमच्या पासबुकवर छापले आहे तसे) देते.",
+        "AIAIC फक्त Cashfree चा संदर्भ आणि एक छोटी आठवण ठेवते: खात्याचे शेवटचे 4 अंक, किंवा UPI आयडीची पहिली 2 चिन्हे आणि बँक. तुमचा खाते क्रमांक, IFSC, UPI आयडी किंवा नाव AIAIC कधीही ठेवत नाही.",
+        "Cashfree तुमची माहिती स्वतःच्या अटींनुसार ठेवते; इथे संमती देणे म्हणजे त्या अटींनाही संमती देणे.",
+        "ही माहिती काढून टाकण्यासाठी: तुमच्या अॅपमध्ये काढा दाबा, किंवा AIAIC च्या व्यक्तीला प्रत्यक्ष भेटून किंवा अॅपमध्ये सांगा. त्यानंतर AIAIC, Cashfree ला ती हटवायला सांगते आणि तिथे नवे पैसे पाठवत नाही; एखाद्या विक्रीचे आधीच पाठवले जात असलेले पैसे त्या विक्रीच्या नियमानुसार पुढे जातात.",
+        "प्रश्न किंवा तक्रार: the AIAIC test grievance desk."
+      ],
+      "hi": [
+        "AIAIC आपकी बिक्री का पैसा कहाँ भेजता है: आपकी सहमति",
+        "आपकी बिक्री का पैसा आप तक भेजने के लिए AIAIC, Cashfree (AIAIC की भुगतान सेवा) को आपकी UPI आईडी, या आपका बैंक खाता नंबर, उसका IFSC और उस खाते पर दर्ज आपका नाम (अंग्रेज़ी (A-Z) अक्षर और खाली जगह, जैसा आपकी पासबुक पर छपा है) देता है।",
+        "AIAIC केवल Cashfree का संदर्भ और एक छोटी याद रखता है: खाते के आख़िरी 4 अंक, या UPI आईडी के पहले 2 चिह्न और बैंक। आपका खाता नंबर, IFSC, UPI आईडी या नाम AIAIC कभी नहीं रखता।",
+        "Cashfree आपकी जानकारी अपनी शर्तों के अनुसार रखता है; यहाँ सहमति देने का मतलब उन शर्तों पर भी सहमति है।",
+        "इसे हटाने के लिए: अपने ऐप में हटाएँ दबाएँ, या AIAIC के किसी व्यक्ति को आमने-सामने या ऐप में बताएँ। उसके बाद AIAIC, Cashfree से इसे मिटाने को कहता है और वहाँ नया पैसा नहीं भेजता; किसी बिक्री का पहले से भेजा जा रहा पैसा उस बिक्री के नियम से आगे बढ़ता है।",
+        "प्रश्न या शिकायत: the AIAIC test grievance desk।"
+      ]
+    },
+    "sell_notice": {
+      "version": "sell-2",
+      "versions": [
+        "sell-1",
+        "sell-2"
+      ],
+      "says": "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). Buyers registered with AIAIC see your lot's crop, quantity, days and district, never your phone number; AIAIC's team may also show them its taluka, its grade or your asking price, and the partners AIAIC assigns see its district and taluka. You can withdraw that at any time."
+    },
+    "states_note": "Payment, VAJRA, settlement and fee are separate states. The payment moves only on Cashfree's verified word about a payment link made for the order's buyer (each order says whether one was made); VAJRA only on TANTRA's answer. AIAIC collects, then pays, on this server: the buyer pays their whole total, the payment fee with it, through a Cashfree payment link into AIAIC's account, and AIAIC sends the farmer their amount (the link's own figure) to their UPI ID or bank account through Cashfree Payouts on an operator's press, once per order and only after their produce has left them, or AIAIC's team records a bank transfer it made by hand, with its UTR. Each order's from_aiaic says its step: being prepared, not sent yet, while Cashfree holds the transfer (queued or pending); sent once the money has left AIAIC's account (Cashfree sent it to the farmer's bank) or a transfer made by hand is recorded; reached only on Cashfree's word that the farmer's bank credited it. The farmer's mobile number is kept only for an order where they asked an AIAIC person to call them, sealed, and deleted when that sale ends; only the staff the owner names see it, and each look is recorded.",
+    "trace": {
+      "request_id": "b7df8c5f3d5947569b3d61388d769a2a",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}
