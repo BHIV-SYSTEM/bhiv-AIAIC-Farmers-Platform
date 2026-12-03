@@ -4281,6 +4281,62 @@ function suite(app: App, window: Window & typeof globalThis) {
       }
   });
 
+  test("TD36 a group sale with no link made, where AIAIC holds people's word of a payment made outside it, says on her home's payment line what the group sale's own page says at its money step, AIAIC's sentence for her word, never the buyer's terms in its place (the Crowe round's AUD-ANN-F11; lane A3, builder 2, 3 Dec 2026): on AIAIC's recorded group journey (connected_farmer_mine_journey) given, DERIVED in memory and said, the money block AIAIC recorded for her word that she got the money (payout_mine_dlite_direct's direct sale: route direct, said_got); the recording as AIAIC sent it keeps the buyer's terms; in English, Marathi and Hindi", async () => {
+    const direct = (DIRECT as Raw).orders.find(
+      (o) => (o["money"] as Record<string, unknown> | undefined)?.["route"] === "direct",
+    );
+    ok(direct, "AIAIC's recorded money block of her word that she got the money");
+    const word = copy(JOURNEY) as Raw;
+    const order = word.orders[0] as Record<string, unknown>;
+    ok(
+      order["pool"] && !(order["payment"] as { link_made: boolean }).link_made,
+      "the recording: a group sale with no link made",
+    );
+    order["money"] = copy(direct["money"]);
+    const id = String(order["order_id"]);
+    for (const lang of ["en", "mr", "hi"] as const) {
+      const p = await mount(lang, screenOf(word, lang));
+      try {
+        await ready(p);
+        const pay = statusOf(saleCard(p, id), "today-state-payment");
+        const page = groupPage(lang, word).moneyStep;
+        assert.equal(
+          pay.text,
+          page,
+          `${lang}: as the group sale's own page says it at its money step`,
+        );
+        ok(
+          pay.text !== fill(lang, "aiaic.group.pay_within", { days: "3" }),
+          `${lang}: never the buyer's terms in its place`,
+        );
+        if (lang === "en")
+          ok(
+            pay.text.startsWith("You told us you got"),
+            `en: her own word, as AIAIC says it: ${pay.text}`,
+          );
+        else
+          ok(
+            !/[A-Za-z]{2,}/.test(pay.text.replace(/AIAIC/g, "")),
+            `${lang}: no English word but AIAIC's name: ${pay.text}`,
+          );
+      } finally {
+        await p.unmount();
+      }
+    }
+    // the recording as AIAIC sent it: no people's word, the buyer's terms (as TD2 holds)
+    const plain = await mount("en", screenOf(JOURNEY));
+    try {
+      await ready(plain);
+      assert.equal(
+        statusOf(saleCard(plain, id), "today-state-payment").text,
+        EN.groupPays(3),
+        "no word held: the buyer's terms, as the group page says them",
+      );
+    } finally {
+      await plain.unmount();
+    }
+  });
+
   test("TD35 her sale called off after its buyer paid says on her home what goes back to the buyer, as her sale's page says it, never 'No money moves on this sale' (the Crowe round's AUD-ANN-F10, read again against AIAIC's Cashfree refund line; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings at 44ca2501 (sale_her_mine_refund_owed, _part, _recorded) her money line says the amount owed back to the buyer from AIAIC's payment account, not from her, and once AIAIC's team recorded all of it, that record and its day; in English, Marathi and Hindi", async () => {
     const saleRecording = (name: string) => {
       const file = path.join(FIXTURES, `${name}.json`);

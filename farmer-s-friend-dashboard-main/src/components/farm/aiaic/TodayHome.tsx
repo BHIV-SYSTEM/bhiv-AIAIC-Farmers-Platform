@@ -57,6 +57,7 @@ import {
   buyerLine,
   cropName,
   dayOf,
+  groupPaidWords,
   groupSaid,
   mineShown,
   moneySaid,
@@ -429,7 +430,9 @@ function SaleCard({ item, data }: { item: SaleNow; data: MineForScreen }) {
             {/* as her sale's own page says it; on a group sale while no link is made, the group page's money step,
                 never "before you hand over" (`paymentNow`, RC2-ANN-2): its blanks filled as that page fills them */}
             <Status icon={pay.icon} tone={pay.tone} code={item.payment.state}>
-              {groupSaid(t, item.payment)}
+              {/* the group page says AIAIC's own sentence for her money where AIAIC holds one, people's word among them
+                  (the Crowe round's AUD-ANN-F11), else the step's words: so does her home */}
+              {(item.payment.groupStep ? groupPaidWords(t, o) : null) ?? groupSaid(t, item.payment)}
             </Status>
           </dd>
         </div>

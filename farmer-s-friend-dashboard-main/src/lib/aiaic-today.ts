@@ -164,7 +164,14 @@ export type Progress = {
 };
 /** The buyer's payment as her page says it (`paymentNow`): a key of her app's words and the values it fills in (said as
  *  the group sale's page says its steps, `groupSaid`), and the payment's own state (its status code). */
-export type PaymentNow = { key: string; values: Record<string, string | number>; state: string };
+export type PaymentNow = {
+  key: string;
+  values: Record<string, string | number>;
+  state: string;
+  /** said as the group sale's own page's money step (a group sale with no link made): that page says AIAIC's own
+   *  sentence for her money where AIAIC holds one (`groupPaidWords`, people's word among them), else these words */
+  groupStep?: boolean;
+};
 
 export type SaleNow = {
   kind: "sale";
@@ -398,7 +405,7 @@ export function paymentNow(order: AiaicOrder): PaymentNow {
     ? groupView(order.pool, null, order).steps.find((s) => s.key === "paid")
     : undefined;
   if (paid?.state === "todo" && paid.say)
-    return { key: paid.say.key, values: paid.say.values, state: line.state };
+    return { key: paid.say.key, values: paid.say.values, state: line.state, groupStep: true };
   return line.key === NO_LINK ? { ...said, key: `aiaic.pay.state.${order.payment.state}` } : said;
 }
 /** The payment line that tells her to agree the payment with the buyer before she hands over (`paymentLine`, WF-05). */
