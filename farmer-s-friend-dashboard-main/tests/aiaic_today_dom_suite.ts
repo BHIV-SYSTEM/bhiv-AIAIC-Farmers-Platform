@@ -3593,11 +3593,20 @@ function suite(app: App, window: Window & typeof globalThis) {
     );
     assert.equal(T.readSellStart(markA, now), null, "no mark: offered to nobody");
     assert.equal(kept(), null, "and forgotten");
-    // a sign-in on the sign-in page: another account's forgets A's kept sale before anything is read for it; A's keeps it
+    // a sign-in on the sign-in page: another account's forgets A's kept sale before anything is read for it; A's keeps it,
+    // whatever letter case she types her username in (AIAIC matches usernames case-blind and answers its own: lane A3,
+    // 3 Dec 2026, the Crowe round's RCN-ANN-1)
+    assert.equal(
+      T.accountMark("  PRACTICE-FARMER-A "),
+      markA,
+      "one account, one mark, in any letter case",
+    );
     const SIGN_IN_TEST = "Practice-Pass-4417";
-    for (const [who, stays] of [
-      [B, false],
-      [A, true],
+    for (const [typed, who, stays] of [
+      [B, B, false],
+      [A, A, true],
+      [A.toUpperCase(), A, true],
+      ["Practice-Farmer-A", A, true],
     ] as const) {
       keepA();
       const s = await mount("en", screenOf(EMPTY), { keep: true, signedIn: false, at: "/signin" });
@@ -3608,12 +3617,12 @@ function suite(app: App, window: Window & typeof globalThis) {
           world.username = who;
           return { ok: true };
         };
-        await typeInto(s.q('[data-testid="signin-username"]'), who, "her username");
+        await typeInto(s.q('[data-testid="signin-username"]'), typed, "her username");
         await typeInto(s.q('[data-testid="signin-password"]'), SIGN_IN_TEST, "her password");
         await press(s.q('[data-testid="signin-submit"]'), "Sign in");
         await waitFor(() => world.sent.includes("signInFarmer") || null, "her sign-in sent");
         await settle(200);
-        if (stays) ok(kept(), "A signing in again keeps her own");
+        if (stays) ok(kept(), `A signing in again (typed "${typed}") keeps her own`);
         else assert.equal(kept(), null, "another account signed in: A's kept sale is forgotten");
       } finally {
         world.signIn = null;

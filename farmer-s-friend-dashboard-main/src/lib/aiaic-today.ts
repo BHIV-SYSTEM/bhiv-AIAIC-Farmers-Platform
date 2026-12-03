@@ -490,9 +490,12 @@ export const SELL_STARTED_DAYS = 7;
  * with this mark, and offered back and given back only to the account whose mark it carries (`readSellStart`); null with
  * nobody signed in, so nothing is kept for a guest and nothing kept is offered to one. A mark for matching, not a secret:
  * anyone holding the phone holds what it keeps.
+ * ONE ACCOUNT, ONE MARK, WHATEVER LETTER CASE SHE TYPES (lane A3, 3 Dec 2026; the Crowe round's RCN-ANN-1): AIAIC matches
+ * a username case-blind (`lower(username) = lower(%s)` at its sign-in), so "Riya" and "RIYA" are one account: the name is
+ * folded to lower case before the digest, and her sign-in typed in another case keeps her own kept sale.
  */
 export function accountMark(username: string | null | undefined): string | null {
-  const u = typeof username === "string" ? username.trim() : "";
+  const u = typeof username === "string" ? username.trim().toLowerCase() : "";
   if (!u) return null;
   // two 32-bit FNV-1a lanes over the name's UTF-16 units, each mixed at its end (murmur3's fmix32): 64 bits as hex
   let a = 0x811c9dc5;
