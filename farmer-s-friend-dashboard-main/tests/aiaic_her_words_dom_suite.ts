@@ -374,6 +374,60 @@ function suite(app: App, window: Window & typeof globalThis) {
     document.documentElement.lang = "en";
   });
 
+  // ================================================================ the Crowe round's items (CROWE-ANN, part 1)
+
+  test("W6 her money page's button that reads her sales again says Check again in her language, never Try again when nothing failed (the Crowe round's T2-ANN-07)", () => {
+    const page = sourceOf("routes/payments.tsx");
+    const at = page.indexOf("onClick={() => query.refetch()}");
+    ok(at > 0, "the money page's read-again button");
+    const button = page.slice(at, page.indexOf("</button>", at));
+    ok(button.includes('t("payments.check_again")'), `the button says Check again: ${button}`);
+    ok(!button.includes("result.retry"), "never Try again on it");
+    for (const lang of LANGS) {
+      const said = DICTS[lang]["payments.check_again"] ?? "";
+      ok(said && said !== DICTS[lang]["result.retry"], `${lang}: its own words, not Try again`);
+      if (lang !== "en") ok(!LATIN.test(said), `${lang}: no English word: ${said}`);
+    }
+  });
+
+  test("W7 her offers page shows no developer's words: no file name, no team member, no backend (the Crowe round's T1-12 D3)", () => {
+    const page = sourceOf("routes/orders.index.tsx");
+    for (const word of [
+      "transactions.json",
+      "Backend persistence",
+      "owned by",
+      "Hemanth",
+      "gateway integration",
+    ])
+      ok(!page.includes(word), `the offers page holds no "${word}"`);
+  });
+
+  test("W8 her empty lists say the next thing to do (the Crowe round's T1-12 D4): no offer says to list her produce, no sale and no money say a sale comes from accepting an offer, in en, mr and hi", () => {
+    const next: Record<string, Record<Lang, string>> = {
+      "aiaic.offers.empty": {
+        en: "Sell my produce",
+        mr: words("mr", "aiaic.sell.title"),
+        hi: words("hi", "aiaic.sell.title"),
+      },
+      "aiaic.sales.empty": {
+        en: "accept a buyer's offer",
+        mr: "ऑफर स्वीकारली",
+        hi: "ऑफ़र स्वीकार",
+      },
+      "aiaic.payments.empty": {
+        en: "accept a buyer's offer",
+        mr: "ऑफर स्वीकारली",
+        hi: "ऑफ़र स्वीकार",
+      },
+    };
+    for (const [key, byLang] of Object.entries(next))
+      for (const lang of LANGS) {
+        const said = DICTS[lang][key] ?? "";
+        ok(said.includes(byLang[lang]), `${lang} ${key} says the next thing: ${said}`);
+        if (lang !== "en") ok(!LATIN.test(said), `${lang} ${key}: no English word: ${said}`);
+      }
+  });
+
   return () => undefined;
 }
 

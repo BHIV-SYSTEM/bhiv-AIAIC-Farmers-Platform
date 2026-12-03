@@ -55,7 +55,8 @@ function SignInPage() {
         forgetPersonalReads(qc);
         forgetOthersSellStart(accountMark(username.trim()));
         await qc.invalidateQueries();
-        void navigate({ to: "/" });
+        // her guided home, where her work is (the Crowe round's T2-ANN-06: the landing was one more press away)
+        void navigate({ to: "/today" });
       }
     },
   });

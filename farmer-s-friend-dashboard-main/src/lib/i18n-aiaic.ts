@@ -600,7 +600,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.problem.listing_not_found": "This listing is not among yours.",
 
   "aiaic.offers.title": "Offers for you",
-  "aiaic.offers.empty": "No offer yet.",
+  "aiaic.offers.empty":
+    "No offer yet. List your produce (Sell my produce): buyers' offers on it are shown here.",
   "aiaic.offer.from": "A {kind} from {district}",
   "aiaic.demand.title": "Buyers looking for produce",
   "aiaic.demand.intro":
@@ -656,7 +657,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.offer.became_sale": "See the sale",
 
   "aiaic.sales.title": "My sales",
-  "aiaic.sales.empty": "No sale agreed yet.",
+  "aiaic.sales.empty": "No sale agreed yet. A sale is shown here once you accept a buyer's offer.",
   "aiaic.sale.agreed": "{amount} agreed",
   "aiaic.sale.ref": "Order {ref}",
   "aiaic.sale.open": "See the sale",
@@ -739,7 +740,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.payments.sent": "Sent to you",
   "aiaic.payments.settled": "In your bank",
   "aiaic.payments.each": "Each sale",
-  "aiaic.payments.empty": "No sale yet.",
+  "aiaic.payments.empty":
+    "No sale yet. Once you accept a buyer's offer, the money of that sale is shown here.",
   "aiaic.payments.source":
     "Paid and in your bank: only on the payment company's word. Sent: AIAIC's send to you, or a bank transfer AIAIC's team recorded.",
 
@@ -2000,7 +2002,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.problem.listing_not_found": "ही नोंद तुमच्या नोंदींमध्ये नाही.",
 
   "aiaic.offers.title": "तुमच्यासाठी ऑफर",
-  "aiaic.offers.empty": "अजून ऑफर नाही.",
+  "aiaic.offers.empty":
+    "अजून ऑफर नाही. तुमचा माल विक्रीसाठी नोंदवा (माझा माल विका): त्यावर खरेदीदारांच्या ऑफर्स इथे दिसतात.",
   "aiaic.offer.from": "{district} मधील {kind}",
   "aiaic.demand.title": "माल शोधणारे खरेदीदार",
   "aiaic.demand.intro":
@@ -2056,7 +2059,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.offer.became_sale": "विक्री पाहा",
 
   "aiaic.sales.title": "माझ्या विक्री",
-  "aiaic.sales.empty": "अजून कोणतीही विक्री ठरलेली नाही.",
+  "aiaic.sales.empty":
+    "अजून कोणतीही विक्री ठरलेली नाही. तुम्ही खरेदीदाराची ऑफर स्वीकारली की विक्री इथे दिसते.",
   "aiaic.sale.agreed": "{amount} ठरले",
   "aiaic.sale.ref": "ऑर्डर {ref}",
   "aiaic.sale.open": "विक्री पाहा",
@@ -2138,7 +2142,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.payments.sent": "तुम्हाला पाठवलेले",
   "aiaic.payments.settled": "तुमच्या बँकेत",
   "aiaic.payments.each": "प्रत्येक विक्री",
-  "aiaic.payments.empty": "अजून विक्री नाही.",
+  "aiaic.payments.empty":
+    "अजून विक्री नाही. तुम्ही खरेदीदाराची ऑफर स्वीकारली की त्या विक्रीचे पैसे इथे दिसतात.",
   "aiaic.payments.source":
     "भरलेले आणि बँकेत: फक्त पेमेंट कंपनीच्या म्हणण्यानुसार. पाठवलेले: AIAIC ने तुम्हाला पाठवलेले, किंवा AIAIC च्या टीमने नोंदवलेले बँक ट्रान्सफर.",
 
@@ -3398,7 +3403,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.problem.listing_not_found": "यह लिस्टिंग आपकी लिस्टिंग में नहीं है।",
 
   "aiaic.offers.title": "आपके लिए ऑफ़र",
-  "aiaic.offers.empty": "अभी कोई ऑफ़र नहीं।",
+  "aiaic.offers.empty":
+    "अभी कोई ऑफ़र नहीं। अपनी उपज बिक्री के लिए दर्ज करें (मेरी उपज बेचें): उस पर खरीदारों के ऑफ़र यहाँ दिखते हैं।",
   "aiaic.offer.from": "{district} का {kind}",
   "aiaic.demand.title": "माल खोज रहे खरीदार",
   "aiaic.demand.intro":
@@ -3454,7 +3460,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.offer.became_sale": "बिक्री देखें",
 
   "aiaic.sales.title": "मेरी बिक्री",
-  "aiaic.sales.empty": "अभी कोई बिक्री तय नहीं हुई।",
+  "aiaic.sales.empty":
+    "अभी कोई बिक्री तय नहीं हुई। खरीदार का ऑफ़र स्वीकार करने पर बिक्री यहाँ दिखती है।",
   "aiaic.sale.agreed": "{amount} तय",
   "aiaic.sale.ref": "ऑर्डर {ref}",
   "aiaic.sale.open": "बिक्री देखें",
@@ -3535,7 +3542,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.payments.sent": "आपको भेजा",
   "aiaic.payments.settled": "आपके बैंक में",
   "aiaic.payments.each": "हर बिक्री",
-  "aiaic.payments.empty": "अभी कोई बिक्री नहीं।",
+  "aiaic.payments.empty":
+    "अभी कोई बिक्री नहीं। खरीदार का ऑफ़र स्वीकार करने पर उस बिक्री का पैसा यहाँ दिखता है।",
   "aiaic.payments.source":
     "भरा और बैंक में: सिर्फ़ भुगतान कंपनी के कहने पर। भेजा: AIAIC का आपको भेजा पैसा, या AIAIC की टीम का दर्ज किया बैंक ट्रांसफ़र।",
 

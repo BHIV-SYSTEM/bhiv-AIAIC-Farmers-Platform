@@ -53,6 +53,8 @@ const en: Dict = {
   "result.open": "See full details",
   "result.back": "Change my details",
   "result.retry": "Try again",
+  // lane A3, 3 Dec 2026 (the Crowe round's T2-ANN-07): her money page's button reads her sales again; nothing failed
+  "payments.check_again": "Check again",
   "result.loading": "Reading today's data…",
   "result.empty.title": "No advice for this choice",
   "result.empty.body":
@@ -390,7 +392,7 @@ const en: Dict = {
   "transport.partner.prototype": "Prototype card: WheelsEye Logistics Network is not connected",
   "transport.partner.prototypeSub":
     "No WheelsEye quote or booking reaches this app: AIAIC arranges transport through its own trip steps.",
-  "transport.quote.unconnected": "Live transport quote not connected yet",
+  "transport.quote.unconnected": "Live transport quote: not connected",
   "transport.quote.approxNote":
     "This is an approximate regional rate based on average mandi distance, not a live WheelsEye booking quote.",
   "transport.pickup": "Pickup Location",
@@ -483,6 +485,7 @@ const hi: Dict = {
   "result.open": "पूरी जानकारी देखें",
   "result.back": "जानकारी बदलें",
   "result.retry": "फिर कोशिश करें",
+  "payments.check_again": "फिर से देखें",
   "result.loading": "आज के आँकड़े पढ़ रहे हैं…",
   "result.empty.title": "इस चुनाव के लिए सलाह नहीं",
   "result.empty.body":
@@ -807,7 +810,7 @@ const hi: Dict = {
   "transport.partner.prototype": "प्रोटोटाइप कार्ड: व्हील्सआई लॉजिस्टिक्स नेटवर्क जुड़ा नहीं है",
   "transport.partner.prototypeSub":
     "इस ऐप तक व्हील्सआई की कोई दर या बुकिंग नहीं पहुँचती: AIAIC परिवहन अपनी यात्रा के चरणों से तय करता है।",
-  "transport.quote.unconnected": "लाइव परिवहन दर अभी कनेक्ट नहीं है",
+  "transport.quote.unconnected": "लाइव परिवहन दर: जुड़ा नहीं है",
   "transport.quote.approxNote":
     "यह औसत मंडी दूरी पर आधारित एक अनुमानित क्षेत्रीय दर है, लाइव व्हील्सआई बुकिंग दर नहीं।",
   "transport.pickup": "पिकअप स्थान",
@@ -899,6 +902,7 @@ const mr: Dict = {
   "result.open": "पूर्ण माहिती पहा",
   "result.back": "माहिती बदला",
   "result.retry": "पुन्हा प्रयत्न करा",
+  "payments.check_again": "पुन्हा पाहा",
   "result.loading": "आजची आकडेवारी वाचत आहे…",
   "result.empty.title": "या निवडीसाठी सल्ला नाही",
   "result.empty.body":
@@ -1225,7 +1229,7 @@ const mr: Dict = {
   "transport.partner.prototype": "प्रोटोटाइप कार्ड: व्हील्सआय लॉजिस्टिक्स नेटवर्क जोडलेले नाही",
   "transport.partner.prototypeSub":
     "व्हील्सआयचा कोणताही दर किंवा बुकिंग या ॲपपर्यंत पोहोचत नाही: AIAIC वाहतूक आपल्या प्रवासाच्या टप्प्यांतून ठरवते.",
-  "transport.quote.unconnected": "थेट वाहतूक दर अद्याप जोडलेला नाही",
+  "transport.quote.unconnected": "थेट वाहतूक दर: जोडलेला नाही",
   "transport.quote.approxNote":
     "हा सरासरी बाजार अंतरानुसार अंदाजे प्रादेशिक दर आहे, थेट व्हील्सआय बुकिंग दर नाही.",
   "transport.pickup": "पिकअप ठिकाण",

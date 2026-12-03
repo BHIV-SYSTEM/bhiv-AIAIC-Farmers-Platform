@@ -311,6 +311,8 @@ function suite(app: App, window: Window & typeof globalThis) {
   /** Her price read's answer held until a case lets it land (R2-4's VAP404-1: a slow read, or a crop changed at the check
    *  step, answered with the price step open); null, it lands at once. What it answers is taken when it is asked. */
   let priceHeld: Promise<void> | null = null;
+  /** Who is signed in, held until a case lets AIAIC's answer land (KA22: the form waits for the account); null, at once. */
+  let meHeld: Promise<void> | null = null;
   const answers = {
     getMyTrade: () => ({
       ok: true,
@@ -389,7 +391,8 @@ function suite(app: App, window: Window & typeof globalThis) {
             }),
           };
         // who is signed in: the practice farmer, or the account a case signs in (AUD-ANN-F1)
-        if (name === "whoAmI")
+        if (name === "whoAmI") {
+          if (meHeld) await meHeld;
           return {
             ...ctx,
             result: {
@@ -400,6 +403,7 @@ function suite(app: App, window: Window & typeof globalThis) {
               erasedNote: false,
             },
           };
+        }
         if (name && name in answers) {
           // her payout press exactly as her page hands it to its server function, before any validator (KA20P)
           if (name === "giveMyDestination") givenRaw.push(ctx["data"]);
@@ -2218,6 +2222,128 @@ function suite(app: App, window: Window & typeof globalThis) {
         }
       } finally {
         account.username = "practice-farmer";
+        window.localStorage.clear();
+      }
+    });
+  });
+
+  test("KA22 her sale's form waits for AIAIC to say who is signed in before it reads anything kept (no step drawn, nothing said as kept, nothing forgotten meanwhile), and another account signed in on the page opens a new form with nothing of the first's (lane A3, 3 Dec 2026: the Crowe round's RCN-ANN-2, the wait and the account key held by no test)", async () => {
+    await inStart(async () => {
+      const A = "practice-farmer-a";
+      const B = "practice-farmer-b";
+      const markA = app.today.accountMark(A) as string;
+      let release: () => void = () => undefined;
+      try {
+        window.localStorage.clear();
+        window.sessionStorage.clear();
+        app.today.keepSellAnswers(
+          markA,
+          {
+            state: "mh",
+            district: "nashik",
+            taluka: null,
+            crop: "onion",
+            quantity: 40,
+            grade: "none",
+            price: 3930,
+            step: "check",
+          },
+          "",
+          Date.now() - 30_000,
+        );
+        ok(window.localStorage.getItem(SELL_KEY), "A's answers are kept");
+        account.username = A;
+        meHeld = new Promise<void>((r) => {
+          release = r;
+        });
+        const a = await mountSale("/listing/new?step=check", "en", { keep: true });
+        try {
+          // the wait: AIAIC has not said who is signed in
+          noEl(a.step("crop"), "no step drawn before the account is known");
+          noEl(a.step("check"), "no check step drawn before the account is known");
+          noEl(
+            a.q('[data-testid="sell-kept"]'),
+            "nothing said as kept before the account is known",
+          );
+          ok(
+            window.localStorage.getItem(SELL_KEY),
+            "A's answers are not forgotten while the account is read",
+          );
+          await act(async () => release());
+          meHeld = null;
+          await openSettled(a, "check");
+          ok(a.q('[data-testid="sell-kept"]'), "then her own answers, said as kept");
+          // the key: another account signed in on the page (a sign-in reads her account again)
+          account.username = B;
+          await act(async () => {
+            await a.qc.invalidateQueries({ queryKey: ["aiaic-me"] });
+          });
+          await openSettled(a, "crop");
+          noEl(a.q('[data-testid="sell-kept"]'), "nothing of A's said as kept to B");
+          for (const id of ["crop", "quantity", "price"])
+            ok(a.stateOf(id) !== "done", `${id}: none of A's answers given to B`);
+        } finally {
+          await a.unmount();
+        }
+      } finally {
+        meHeld = null;
+        release();
+        account.username = "practice-farmer";
+        window.localStorage.clear();
+      }
+    });
+  });
+
+  test("KA23 her sale's form says her answers were kept only when one of HER answers was: a start her home kept, opened with nothing answered and opened again, says nothing was kept; kept answers holding her crop are said as kept (lane A3, 3 Dec 2026: the Crowe round's AUD-ANN-F12)", async () => {
+    await inStart(async () => {
+      const mark = app.today.accountMark("practice-farmer") as string;
+      try {
+        window.localStorage.clear();
+        window.sessionStorage.clear();
+        app.today.keepSellStart(mark, null, null, "", Date.now() - 30_000);
+        const first = await mountSale("/listing/new", "en", { keep: true });
+        try {
+          await openSettled(first, "crop");
+          await settle(300);
+        } finally {
+          await first.unmount();
+        }
+        ok(window.localStorage.getItem(SELL_KEY), "her start is kept, with the step she is at");
+        const again = await mountSale("/listing/new", "en", { keep: true });
+        try {
+          await openSettled(again, "crop");
+          noEl(
+            again.q('[data-testid="sell-kept"]'),
+            "nothing said as kept: she has answered nothing (her place is her profile's)",
+          );
+        } finally {
+          await again.unmount();
+        }
+        // the control: kept answers holding her own crop are said as kept
+        window.localStorage.clear();
+        app.today.keepSellAnswers(
+          mark,
+          {
+            state: "mh",
+            district: "nashik",
+            taluka: null,
+            crop: "onion",
+            quantity: null,
+            grade: "none",
+            price: null,
+            step: "quantity",
+          },
+          "",
+          Date.now() - 30_000,
+        );
+        const hers = await mountSale("/listing/new", "en", { keep: true });
+        try {
+          await openSettled(hers, "quantity");
+          ok(hers.q('[data-testid="sell-kept"]'), "her own crop, said as kept");
+        } finally {
+          await hers.unmount();
+        }
+      } finally {
         window.localStorage.clear();
       }
     });

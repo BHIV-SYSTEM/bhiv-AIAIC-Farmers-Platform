@@ -77,8 +77,8 @@ async function runPaymentTransportUXTests() {
   console.log("\n[Test 3] WheelsEye Logistics disclosure and unconnected live quote badge");
   assert.strictEqual(
     en["transport.quote.unconnected"],
-    "Live transport quote not connected yet",
-    "Must explicitly state 'Live transport quote not connected yet'",
+    "Live transport quote: not connected",
+    "Must explicitly state 'Live transport quote: not connected'",
   );
   assert.ok(
     en["transport.quote.approxNote"].includes("advisory estimate") ||

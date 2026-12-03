@@ -345,7 +345,16 @@ function SellForm({
   // a closed tab or her home's Continue opens the first step still to answer with her answers in it, each with Change.
   // Nothing is kept before an answer of her own (her profile's place is AIAIC's), while the page is still reading, or once
   // her lot is listed (it is forgotten then); never a word she typed that is not her answer (`keepSellAnswers`).
-  const [keptNote, setKeptNote] = useState(kept !== null);
+  // the note says her answers were kept only when one of HER answers was (a crop, a quantity, a grade or a price): a
+  // start kept by her home's Sell my produce keeps the open step and her profile's place, which are not her answers (the
+  // Crowe round's AUD-ANN-F12: "Your answers from before were kept" was said when she had answered nothing)
+  const [keptNote, setKeptNote] = useState(
+    kept !== null &&
+      (Boolean(kept.crop) ||
+        kept.quantity !== null ||
+        kept.price !== null ||
+        (kept.grade ?? "none") !== "none"),
+  );
   useEffect(() => {
     if (listed || settling) return;
     const own =

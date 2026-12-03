@@ -3622,6 +3622,11 @@ function suite(app: App, window: Window & typeof globalThis) {
         await press(s.q('[data-testid="signin-submit"]'), "Sign in");
         await waitFor(() => world.sent.includes("signInFarmer") || null, "her sign-in sent");
         await settle(200);
+        // her sign-in opens her guided home, where her work is (lane A3, 3 Dec 2026: the Crowe round's T2-ANN-06)
+        await waitFor(
+          () => (s.router.state.location.pathname === "/today" ? true : null),
+          "her sign-in opens /today",
+        );
         if (stays) ok(kept(), `A signing in again (typed "${typed}") keeps her own`);
         else assert.equal(kept(), null, "another account signed in: A's kept sale is forgotten");
       } finally {
