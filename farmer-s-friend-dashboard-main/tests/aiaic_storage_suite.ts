@@ -1175,6 +1175,15 @@ const BOXES: Record<string, [count: number, how: "heard" | "demo" | "secret", wh
       "BoxStep: the page's crisis reader (the storage page's: onWords; the sale's, the payout details' and the trip's phone: their scan, readForCrisis)",
     ],
   ],
+  // lane A4 (4 Dec 2026): the farmer's contact choice, (B)'s number box: anything but a ten-digit mobile number is read by
+  // the page's crisis reader first, the digits taken out (readForCrisis; the contact suite's C14)
+  "components/farm/aiaic/ContactCard.tsx": [
+    [
+      1,
+      "heard",
+      "the number box: anything but a mobile number is read by the page's crisis reader, readForCrisis",
+    ],
+  ],
   "components/farm/BankDetailsCard.tsx": [
     [3, "heard", "AIAIC's payout route, by `press`"],
     [1, "secret", "the account number typed again"],

@@ -226,7 +226,7 @@ const MINE_FIXTURES = fs
     return r?.route === "GET /farmer/trade" && r.status === 200;
   });
 
-test("A1 only what the screens show leaves the server (no contact path, no ids of other systems)", () => {
+test("A1 only what the screens show leaves the server (the contact path only field by field, no ids of other systems)", () => {
   assert.ok(
     MINE_FIXTURES.length >= 15,
     `only ${MINE_FIXTURES.length} recorded answers of her records`,
@@ -249,6 +249,29 @@ test("A1 only what the screens show leaves the server (no contact path, no ids o
     // 3 Dec 2026 (lane A3, E-DR11): AIAIC's sell sentence, its versions only (its English stays on her server; the
     // her-trip suite's Q4 and the sell kit's KA24)
     "sell_notice",
+    // 4 Dec 2026 (lane A4, her contact choice): AIAIC's contact path for her sales, in her language only, field by field
+    // (`contactPathOf`; each order's `contact` by `herContactOf`, below; the contact suite's C1)
+    "contact_path",
+  ]);
+  /** Her order's contact block, field by field (lane A4): these keys and no other (never AIAIC's English words). */
+  const CONTACT_KEYS = new Set([
+    "state",
+    "choice",
+    "rehearsal",
+    "options",
+    "her_number_hint",
+    "call_code",
+    "buyer_business_phone",
+    "given_at",
+    "last_call_at",
+    "pickup_on",
+    "ended_at",
+    "ended_why",
+    "seen_by_staff",
+    "can_choose",
+    "why_not_choose",
+    "can_stop",
+    "can_report",
   ]);
   for (const name of MINE_FIXTURES) {
     const raw = answer<Record<string, unknown>>(name);
@@ -261,7 +284,10 @@ test("A1 only what the screens show leaves the server (no contact path, no ids o
     for (const k of Object.keys(mine))
       assert.ok(allowedTop.has(k), `${name}: ${k} left the server`);
     for (const word of [
-      '"contact',
+      // the contact path's blocks leave only as their readers keep them (lane A4): never an offer's contact options or
+      // AIAIC's rehearsal sentence (its English reasons: the contact suite's C1)
+      '"contact_options"',
+      '"buyer_number_words"',
       '"trace"',
       '"states_note"',
       '"consent_basis"',
@@ -277,8 +303,11 @@ test("A1 only what the screens show leaves the server (no contact path, no ids o
         "state",
         "synthetic",
       ]);
-    for (const o of mine.orders)
+    for (const o of mine.orders) {
       assert.ok(!("buyer_id" in o), `${name}: an order's buyer id left the server`);
+      for (const k of Object.keys(o.contact ?? {}))
+        assert.ok(CONTACT_KEYS.has(k), `${name}: an order's contact ${k} left the server`);
+    }
   }
 });
 
@@ -6414,6 +6443,8 @@ test("A61 RC2-1 every page that takes the shared scan shows its crisis card on t
     "src/components/farm/aiaic/FromAiaicCard.tsx",
     // 29 Nov 2026 (lane A2b): her trip's steps (a real trip's phone box, every press)
     "src/components/farm/aiaic/TripSteps.tsx",
+    // 4 Dec 2026 (lane A4): her contact choice's number box (anything but her mobile number is read first)
+    "src/components/farm/aiaic/ContactCard.tsx",
     "src/lib/aiaic-heard.ts",
     "src/routes/help.index.tsx",
     "src/routes/register.tsx",
@@ -7975,8 +8006,9 @@ test("A77 AE4-03-V3 her privacy page names the officers of an organisation worki
   // officers' item says AIAIC's re-copied rule ("the payment route"), and the earlier provider's payout form's lines go;
   // 29 Nov 2026 (lane A2b's fix round, the check's A2b-02): her screens' line and her trip's paragraph (her phone at a
   // real trip's Pay; what the transporter sees), held by the her-trip suite's P1; 3 Dec 2026 (lane A3's fix round, the
-  // check's A3C-09): her lot's own trip, her "It reached me" and the listing sentence's version, held by its P2
-  assert.equal(PAGE_UPDATED.privacy, "3 December 2026");
+  // check's A3C-09): her lot's own trip, her "It reached me" and the listing sentence's version, held by its P2; 4 Dec
+  // 2026 (lane A4): her contact choice after a sale (her screens' line and its paragraph), held by the contact suite's C13
+  assert.equal(PAGE_UPDATED.privacy, "4 December 2026");
   // HER DEVICE LIST NAMES HER UNFINISHED WORK HER PHONE KEEPS (AUD-ANN-F1): the sale she started and did not finish, for
   // her account only and until when, and the registration's boxes, in this tab only; never her password
   const device =

@@ -7,6 +7,7 @@
  * and GET /transport/nearby-mandis. Only the fields this app reads are typed here; nothing in this file calls the
  * network, so the browser and the server share it, and the tests read it with recorded answers.
  */
+import type { ContactPath, HerContact } from "./aiaic-contact";
 import type { HerTrip } from "./aiaic-her-trip";
 
 // ------------------------------------------------------------------------------------------------ the answers
@@ -298,6 +299,10 @@ export type AiaicOrder = {
   pool?: AiaicPool | null | undefined;
   /** AIAIC's one word for where the order stands, and whom it waits on (`laneOf`); null when AIAIC sent none. */
   lane?: Lane | null | undefined;
+  /** HER CONTACT CHOICE ON THIS SALE (lane A4; AIAIC's contract 17e): the state, the options, her number's last two
+   *  digits, her call code, the buyer's business number while her (A) is live, the times, AIAIC's staff's looks and what
+   *  she may press (`herContactOf`); null when AIAIC sends none. */
+  contact?: HerContact | null | undefined;
 };
 
 export type AiaicMine = {
@@ -313,6 +318,10 @@ export type AiaicMine = {
   /** THE SELL SENTENCE AIAIC HOLDS (E-DR11; lane A3, 3 Dec 2026): its current version and every version it still takes;
    *  none from an AIAIC without it (her earlier sentence, no version sent). */
   sell_notice?: SellNotice | null | undefined;
+  /** AIAIC'S CONTACT PATH FOR HER SALES (lane A4; contract 17e): whether it is on, AIAIC's line with its days and hours,
+   *  the grievance contact, the emergency number, how long a number is kept, and the notice in her language with its
+   *  version and its parts for listening (`contactPathOf`); null when AIAIC sends none. */
+  contact_path?: ContactPath | null | undefined;
 };
 
 /** AIAIC's sell sentence (`GET /farmer/trade` `sell_notice`, its E-DR11): the version she must be shown now and every

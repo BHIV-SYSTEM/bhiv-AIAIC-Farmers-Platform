@@ -2,7 +2,7 @@ import { Square, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { SPEECH_LANG, VOICES_WAIT_MS, voiceFor } from "@/lib/aiaic-listen";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type Lang } from "@/lib/i18n";
 
 /**
  * LISTEN: A TEXT READ ALOUD ON HER OWN PHONE (lane A3, 3 Dec 2026; the main session's decision C3 of 29 Nov 2026, the
@@ -15,9 +15,24 @@ import { useI18n } from "@/lib/i18n";
  * a moment after the page opens); with none, no button and one line saying, in her language, that this phone has no
  * voice for it. The text itself is always shown by the part that draws it. A second press stops the reading; leaving the
  * page (this part taken away, or the page hidden) stops it.
+ *
+ * PARTS (lane A4, 3 Dec 2026: AIAIC's contact notice, served in parts for listening, `parts_for_listening`): given
+ * `parts`, each is read as its own utterance, in order, and the reading ends after the last; Stop cancels them all.
+ * `lang`: the language the text is in when it is not the page's (her contact notice keeps the language it was read in).
  */
-export function ListenButton({ text, testid = "listen" }: { text: string; testid?: string }) {
-  const { t, lang } = useI18n();
+export function ListenButton({
+  text,
+  parts,
+  lang: textLang,
+  testid = "listen",
+}: {
+  text?: string | undefined;
+  parts?: readonly string[] | undefined;
+  lang?: Lang | undefined;
+  testid?: string;
+}) {
+  const { t, lang: pageLang } = useI18n();
+  const lang = textLang ?? pageLang;
   // undefined: the phone's voices not read yet (nothing is drawn); null: none for this language
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null | undefined>(undefined);
   const [speaking, setSpeaking] = useState(false);
@@ -78,17 +93,22 @@ export function ListenButton({ text, testid = "listen" }: { text: string; testid
       setSpeaking(false);
       return;
     }
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = SPEECH_LANG[lang];
-    u.voice = voice;
+    const said = (parts ?? [text ?? ""]).filter((p) => p.trim().length > 0);
+    if (!said.length) return;
     const done = () => {
       speakingRef.current = false;
       setSpeaking(false);
     };
-    u.onend = done;
-    u.onerror = done;
     synth.cancel();
-    synth.speak(u);
+    said.forEach((piece, i) => {
+      const u = new SpeechSynthesisUtterance(piece);
+      u.lang = SPEECH_LANG[lang];
+      u.voice = voice;
+      // the reading ends after its last part, or at any part's error
+      if (i === said.length - 1) u.onend = done;
+      u.onerror = done;
+      synth.speak(u);
+    });
     speakingRef.current = true;
     setSpeaking(true);
   };

@@ -72,7 +72,18 @@ import {
   type OtherSideTrip,
   type TripLink,
 } from "./aiaic-her-trip";
+import {
+  contactNoticeOf,
+  contactPathOf,
+  herContactOf,
+  type ContactChoice,
+  type ContactChosen,
+  type ContactReported,
+  type ContactStopped,
+  type ReportReason,
+} from "./aiaic-contact";
 import { buildKind, demoStoreAllowed } from "./demo-store.server";
+import type { Lang } from "./i18n";
 import { isTimeout, outsideFetch } from "./outside-call.server";
 
 export const USERNAME_ENV = "AIAIC_FARMER_USERNAME";
@@ -183,8 +194,20 @@ function crisisOf(body: Record<string, unknown>): AiaicCrisis {
  * `X-AIAIC-Refused`, `server_busy` where the heavy slots were full for everyone.
  */
 export function refusalOf(status: number, body: unknown, refused?: string | null): AiaicProblem {
-  if (status === 429)
+  if (status === 429) {
+    // AIAIC's own limit on her contact choice (five choices on one sale in a day: `too_many_changes`, contract 17e; lane
+    // A4) is said as itself, never as AIAIC being busy; every other 429 as before
+    const busy =
+      body && typeof body === "object" ? (body as Record<string, unknown>)["detail"] : undefined;
+    if (
+      refused !== "server_busy" &&
+      busy &&
+      typeof busy === "object" &&
+      (busy as Record<string, unknown>)["reason_code"] === "too_many_changes"
+    )
+      return problem("too_many_changes", { status });
     return problem(refused === "server_busy" ? "aiaic_server_busy" : "aiaic_busy", { status });
+  }
   const detail =
     body && typeof body === "object" ? (body as Record<string, unknown>)["detail"] : undefined;
   if (detail && typeof detail === "object" && !Array.isArray(detail)) {
@@ -512,8 +535,9 @@ function refundNoteCodeOf(raw: unknown): RefundNoteCode | null {
 const MONEY_KEYS = ["route", "say", "can_report", "why_not_report", "reports"] as const;
 
 /**
- * Only what this app shows leaves the server: the answer is copied field by field (the contact path's blocks, ids of
- * other systems and every later field AIAIC may add stay here).
+ * Only what this app shows leaves the server: the answer is copied field by field (ids of other systems and every later
+ * field AIAIC may add stay here; the contact path's two blocks are read field by field by `contactPathOf` and
+ * `herContactOf`, lane A4).
  */
 const FROM_AIAIC_KEYS = [
   "fixed_by_link",
@@ -611,7 +635,9 @@ function noticeOf(
 // 4 Nov 2026: `provider`, the name of the payments provider her details went to ("cashfree"), so her words name it
 const X_DEST_KEYS = ["kind", "hint", "status", "ready", "provider"] as const;
 
-export function mineForBrowser(raw: unknown): AiaicMine {
+/** Her records as her pages read them; `lang`: her page's language, the one the contact path's texts are passed in
+ * (AIAIC sends all three; her page shows one: lane A4). */
+export function mineForBrowser(raw: unknown, lang: Lang = "en"): AiaicMine {
   const r = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
   const listings = Array.isArray(r["listings"]) ? r["listings"] : [];
   const orders = Array.isArray(r["orders"]) ? r["orders"] : [];
@@ -683,6 +709,9 @@ export function mineForBrowser(raw: unknown): AiaicMine {
       }
       if (src["money"] && typeof src["money"] === "object")
         order["money"] = pick<Record<string, unknown>>(src["money"], MONEY_KEYS);
+      // HER CONTACT CHOICE ON THIS SALE (lane A4; contract 17e), field by field: never her number (AIAIC sends none),
+      // the buyer's business number only while her (A) is live, AIAIC's English words left here
+      order["contact"] = herContactOf(src["contact"]);
       return order as unknown as AiaicMine["orders"][number];
     }),
   };
@@ -695,8 +724,15 @@ export function mineForBrowser(raw: unknown): AiaicMine {
     sell_notice: sellNoticeOf(r["sell_notice"]),
     // HER TRIPS (29 Nov 2026, lane A2b): each by her own view, field by field (`herTripsOf`); none when AIAIC sends none
     trips: herTripsOf(r["trips"]),
+    // AIAIC'S CONTACT PATH (lane A4; contract 17e): its facts and its notice in her language only, field by field
+    contact_path: contactPathOf(r["contact_path"], lang),
   });
   return mine;
+}
+
+/** Her page's language, as AIAIC's texts are keyed (anything else: English). */
+function langOf(lang: string): Lang {
+  return lang === "mr" || lang === "hi" ? lang : "en";
 }
 
 // --------------------------------------------------------------------------------- names in her language
@@ -784,7 +820,7 @@ export async function getMine(lang: string): Promise<AiaicResult<MineForScreen>>
   if (!herSession()) return { ok: false, problem: problem("sign_in_to_sell") };
   const r = await call<unknown>({ path: "/farmer/trade", as: "trade" });
   if (!r.ok) return r;
-  const mine = mineForBrowser(r.data);
+  const mine = mineForBrowser(r.data, langOf(lang));
   const places = new Map<string, { state: string; district: string }>();
   const add = (state: string | null | undefined, district: string | null | undefined) => {
     if (!district) return;
@@ -1007,6 +1043,121 @@ export async function reportPayment(
     { what },
   );
   return r.ok ? { ok: true, data: true } : r;
+}
+
+// ------------------------------------------------------------------------------- her contact choice (lane A4)
+
+/**
+ * A refusal of her contact presses, as her card words it: AIAIC's code and status, with only the facts her card shows,
+ * read field by field (an option's `why_not` code; for `notice_changed`, AIAIC's current notice in the language she was
+ * shown, so her card shows it to be read again; it is never sent again by itself). AIAIC's English sentence stays here.
+ * A crisis answer is kept whole (it outranks everything).
+ */
+function contactRefusal(p: AiaicProblem, lang: Lang): AiaicProblem {
+  if (p.crisis) return p;
+  const facts = p.facts ?? {};
+  const why = facts["why_not"];
+  const code =
+    why && typeof why === "object" && !Array.isArray(why)
+      ? (why as Record<string, unknown>)["code"]
+      : null;
+  const notice = p.code === "notice_changed" ? contactNoticeOf(facts["notice"], lang) : null;
+  return problem(p.code, {
+    status: p.status,
+    facts: notice
+      ? { notice: notice as unknown as Json }
+      : typeof code === "string" && /^[a-z_]{3,40}$/.test(code)
+        ? { why_not: code }
+        : null,
+  });
+}
+
+/**
+ * HER CONTACT CHOICE ON HER SALE (AIAIC's `POST /farmer/trade/orders/{order_id}/contact`, contract 17e; lane A4): the body
+ * built field by field, under her press's key: her choice, the version of the notice she was shown and its language.
+ * HER NUMBER goes only with (B) and only with her read-back confirmed: a number without it is refused here, before
+ * anything leaves this server (`read_back_required`), and (A) never carries one. The number is used in this one request's
+ * body and kept nowhere (no log, no error, no answer holds it; AIAIC's answer carries none).
+ */
+export async function chooseContact(
+  key: string,
+  orderId: string,
+  d: {
+    choice: ContactChoice;
+    phone?: string | undefined;
+    read_back_confirmed?: boolean | undefined;
+    notice_version: string;
+    shown_in: Lang;
+  },
+): Promise<AiaicResult<ContactChosen>> {
+  const body: Record<string, unknown> = {
+    choice: d.choice,
+    notice_version: d.notice_version,
+    shown_in: d.shown_in,
+  };
+  if (d.choice === "aiaic_arranges" && d.phone) {
+    if (d.read_back_confirmed !== true)
+      return { ok: false, problem: problem("read_back_required") };
+    body["phone"] = d.phone;
+    body["read_back_confirmed"] = true;
+  }
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/orders/${encodeURIComponent(orderId)}/contact`,
+    key,
+    body,
+  );
+  if (!r.ok) return { ok: false, problem: contactRefusal(r.problem, d.shown_in) };
+  const c =
+    r.data["contact"] && typeof r.data["contact"] === "object"
+      ? (r.data["contact"] as Record<string, unknown>)
+      : {};
+  const choice = c["choice"];
+  return {
+    ok: true,
+    data: {
+      state: typeof c["state"] === "string" ? c["state"] : "",
+      choice: choice === "with_buyer" || choice === "aiaic_arranges" ? choice : null,
+      given_at: typeof c["given_at"] === "string" ? c["given_at"] : null,
+    },
+  };
+}
+
+/** Her "Stop sharing my number" (AIAIC's `.../contact/stop`, `{}`): AIAIC never refuses it for a limit or a state; its
+ * answer says whether anything was shared (`stopped`). */
+export async function stopSharing(
+  key: string,
+  orderId: string,
+): Promise<AiaicResult<ContactStopped>> {
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/orders/${encodeURIComponent(orderId)}/contact/stop`,
+    key,
+    {},
+  );
+  if (!r.ok) return { ok: false, problem: contactRefusal(r.problem, "en") };
+  return { ok: true, data: { stopped: r.data["stopped"] === true } };
+}
+
+/** Her report about the buyer (AIAIC's `.../contact/report`): AIAIC's closed reason, her own answer whether AIAIC may
+ * speak to the buyer, and whether to stop sharing too; no free text exists. Its answer: whether the report was kept
+ * (not over the day's limit) and whether her sharing stopped. */
+export async function reportBuyer(
+  key: string,
+  orderId: string,
+  d: { reason: ReportReason; may_speak_to_buyer: boolean; stop_sharing: boolean },
+): Promise<AiaicResult<ContactReported>> {
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/orders/${encodeURIComponent(orderId)}/contact/report`,
+    key,
+    { reason: d.reason, may_speak_to_buyer: d.may_speak_to_buyer, stop_sharing: d.stop_sharing },
+  );
+  if (!r.ok) return { ok: false, problem: contactRefusal(r.problem, "en") };
+  return {
+    ok: true,
+    data: {
+      report_kept: r.data["report_kept"] === true,
+      stopped_sharing: r.data["stopped_sharing"] === true,
+    },
+  };
 }
 
 // ------------------------------------------------------------------------------------------- AIAIC's pricing

@@ -1562,6 +1562,157 @@ export const AIAIC_EN: Dict = {
   "aiaic.listen.no_voice": "This phone has no voice to read this aloud in English.",
   "aiaic.refused.utr_already_recorded":
     "This bank reference (UTR) is already recorded for another transfer: AIAIC's team checks it.",
+  // HER CONTACT CHOICE AFTER A SALE (lane A4, 3 Dec 2026; AIAIC's contract 17e): her card's words
+  "aiaic.contact.title": "How you are reached about this sale",
+  "aiaic.contact.ask": "How should the pickup and the payment be arranged? Choose one.",
+  "aiaic.contact.open": "Choose how you are reached",
+  "aiaic.contact.change": "Change how I am reached",
+  "aiaic.contact.not_now": "Not now",
+  "aiaic.contact.notice": "AIAIC's words about your number (version {version})",
+  "aiaic.contact.no_notice":
+    "AIAIC sent no words about your number for this sale, so no choice can be made here now.",
+  "aiaic.contact.opt.with_buyer": "Call the buyer yourself",
+  "aiaic.contact.opt.with_buyer.what":
+    "AIAIC shows you the buyer's business number on this sale, and keeps no number of yours. When you call, the buyer sees your number and can keep it: AIAIC cannot take it back, or stop the buyer from ever calling you again.",
+  "aiaic.contact.opt.with_buyer.go": "Show me the buyer's number",
+  "aiaic.contact.opt.aiaic": "An AIAIC person calls you and helps arrange it",
+  "aiaic.contact.opt.aiaic.what":
+    "Only the AIAIC staff named for these calls see your number. They call you, call the buyer, and help you agree the pickup and the payment. They never give your number to the buyer: they tell the buyer only the place and the day you agree.",
+  "aiaic.contact.opt.aiaic.start": "Type my mobile number",
+  "aiaic.contact.opt.aiaic.practice":
+    "This is a practice sale: AIAIC keeps no number for it, and nobody calls.",
+  "aiaic.contact.opt.aiaic.go_practice": "Choose an AIAIC person (practice: no number)",
+  "aiaic.contact.number": "Your mobile number (10 digits)",
+  "aiaic.contact.number_bad":
+    "This does not look like a 10-digit mobile number. Check it and type it again.",
+  "aiaic.contact.next": "Next",
+  "aiaic.contact.read_back": "Is this your number?",
+  "aiaic.contact.give": "Yes, give this number to AIAIC",
+  "aiaic.contact.change_it": "No, change it",
+  "aiaic.contact.never_asked":
+    "No one from AIAIC will ask you for an OTP, a PIN or a password, or for your bank or UPI details on a phone call, or ask you to send money or to approve a payment request in your UPI app.",
+  "aiaic.contact.saved": "Your choice reached AIAIC.",
+  "aiaic.contact.line": "AIAIC's line: {line} ({days}, {hours}).",
+  "aiaic.contact.help_line":
+    "To stop sharing your number or to report the buyer, you can also call {line} ({days}, {hours}).",
+  "aiaic.contact.why_not.path_off_here": "AIAIC does not offer this for this sale on this server.",
+  "aiaic.contact.why_not.buyer_is_a_person":
+    "This buyer is a person buying for themselves: AIAIC keeps no way to reach them, so nobody can arrange the pickup or the payment with you through AIAIC.",
+  "aiaic.contact.why_not.buyer_has_no_business_phone":
+    "This buyer has no business number that AIAIC has checked and may show you.",
+  "aiaic.contact.why_not.buyer_shown_to_enough_farmers_today":
+    "AIAIC shows one buyer's number to only a few farmers each day, and has reached that today. Choose an AIAIC person, or look again tomorrow.",
+  "aiaic.contact.why_not.other": "This is not offered for this sale.",
+  "aiaic.contact.why_not_choose.order_closed":
+    "This sale is over or was called off: there is nothing to choose for it.",
+  "aiaic.contact.why_not_choose.contact_path_off":
+    "AIAIC does not offer a way to reach you for a sale on this server.",
+  "aiaic.contact.why_not_choose.contact_not_configured":
+    "AIAIC does not offer a way to reach you for a sale on this server.",
+  "aiaic.contact.why_not_choose.aiaic_not_offered": "Neither way is offered for this sale.",
+  "aiaic.contact.why_not_choose.other": "No choice can be made for this sale now.",
+  "aiaic.contact.state.off":
+    "Nobody can reach you about this sale through AIAIC: AIAIC gives no one your phone number or address.",
+  "aiaic.contact.state.none":
+    "You have not chosen how the pickup and the payment are arranged. Until you do, nobody can reach you about this sale through AIAIC.",
+  "aiaic.contact.state.with_buyer":
+    "You chose to call the buyer yourself. The buyer's business number: {phone}. Call the buyer to agree the pickup and the payment.",
+  "aiaic.contact.state.with_buyer_practice":
+    "You chose to call the buyer yourself. This is a practice sale: AIAIC shows no buyer's number for it.",
+  "aiaic.contact.state.with_buyer_no_number":
+    "You chose to call the buyer yourself. AIAIC shows no buyer's number for this sale right now.",
+  "aiaic.contact.buyer_keeps_it":
+    "If you have called this buyer, the buyer has your number: AIAIC cannot take it back. If they trouble you, report it below.",
+  "aiaic.contact.state.aiaic_waiting":
+    "An AIAIC person will call you on your number ending {hint}.",
+  "aiaic.contact.state.aiaic_tried":
+    "An AIAIC person tried to call you on {day} and could not reach you. Your number ends {hint}: if it is wrong, change it.",
+  "aiaic.contact.state.aiaic_talking": "An AIAIC person spoke with you on {day}.",
+  "aiaic.contact.state.aiaic_arranged": "Arranged with AIAIC's help: the pickup is on {day}.",
+  "aiaic.contact.state.aiaic_arranged_no_day": "Arranged with AIAIC's help.",
+  "aiaic.contact.state.aiaic_gave_up":
+    "AIAIC could not reach you on your number ending {hint}. Check the number, or choose again.",
+  "aiaic.contact.state.aiaic_practice":
+    "You chose an AIAIC person to help. This is a practice sale: AIAIC keeps no number for it, and nobody calls.",
+  "aiaic.contact.call_code":
+    "A real AIAIC caller first tells you these four digits: {code}. If a caller does not say them, it is not AIAIC: end the call.",
+  "aiaic.contact.seen.none": "AIAIC's staff have not looked at your number.",
+  "aiaic.contact.seen.one": "AIAIC's staff looked at your number once, on {day}.",
+  "aiaic.contact.seen.many": "AIAIC's staff looked at your number {n} times, last on {day}.",
+  "aiaic.contact.state.number_unreadable.aiaic_arranges":
+    "Your number for this sale could not be read. Type it again to be reached.",
+  "aiaic.contact.state.number_unreadable.with_buyer":
+    "AIAIC cannot show this buyer's number right now. Choose again how the pickup and the payment are arranged.",
+  "aiaic.contact.state.other":
+    "AIAIC holds how you are reached about this sale in a way this app has no words for.",
+  "aiaic.contact.ended.stopped":
+    "You stopped sharing your number for this sale on {day}. AIAIC keeps no number of yours for it.",
+  "aiaic.contact.ended.order_called_off":
+    "This sale was called off, so AIAIC keeps no number of yours for it.",
+  "aiaic.contact.ended.sale_over":
+    "This sale is over: AIAIC no longer shows your number to anyone, and deletes it from its records.",
+  "aiaic.contact.ended.buyer_number_removed":
+    "AIAIC stopped showing this buyer's number. Choose again how the pickup and the payment are arranged.",
+  "aiaic.contact.ended.number_unreadable":
+    "Your number for this sale could not be read, so this ended. Choose again to be reached.",
+  "aiaic.contact.ended.other": "How you were reached about this sale has ended.",
+  "aiaic.contact.stop": "Stop sharing my number",
+  "aiaic.contact.stopped":
+    "You stopped sharing your number. AIAIC has deleted it from its records.",
+  "aiaic.contact.not_sharing": "You are not sharing your number for this sale.",
+  "aiaic.contact.report": "Report the buyer",
+  "aiaic.contact.report.title": "Report a problem with this buyer",
+  "aiaic.contact.report.why": "What happened?",
+  "aiaic.contact.report.reason.calls_too_often": "Calls me too often",
+  "aiaic.contact.report.reason.calls_about_other_things":
+    "Calls or messages me about things that are not this sale",
+  "aiaic.contact.report.reason.pressure_on_the_sale":
+    "Pressures me to change the price or the sale",
+  "aiaic.contact.report.reason.abuse_or_threat": "Speaks badly to me or threatens me",
+  "aiaic.contact.report.reason.asked_for_otp_or_money": "Asked me for an OTP, a PIN or money",
+  "aiaic.contact.report.reason.buyer_not_answering": "The buyer's number does not answer",
+  "aiaic.contact.report.reason.other": "Something else",
+  "aiaic.contact.report.speak_q": "May AIAIC speak to this buyer about your report?",
+  "aiaic.contact.report.keep_only": "No: only keep my report",
+  "aiaic.contact.report.may_speak": "Yes: AIAIC may speak to this buyer",
+  "aiaic.contact.report.speak_note":
+    "If AIAIC speaks to the buyer, the buyer may guess that the report is yours. AIAIC never gives the buyer your name, your village or your number.",
+  "aiaic.contact.report.stop_too": "Also stop sharing my number",
+  "aiaic.contact.report.send": "Send the report",
+  "aiaic.contact.report.close": "Close",
+  "aiaic.contact.report.danger": "If you are in danger now, call {emergency}.",
+  "aiaic.contact.report.done": "AIAIC has your report. A person from AIAIC will look at it.",
+  "aiaic.contact.report.done_keep_only": "AIAIC will not speak to this buyer about it.",
+  "aiaic.contact.report.not_kept":
+    "AIAIC already has your reports about this sale from the last day, so this one was not kept.",
+  "aiaic.contact.report.stopped_too": "You stopped sharing your number.",
+  "aiaic.contact.refused.contact_path_off":
+    "AIAIC does not take a choice of how you are reached for a sale on this server. Nothing was kept.",
+  "aiaic.contact.refused.contact_not_configured":
+    "AIAIC does not take a choice of how you are reached for a sale on this server. Nothing was kept.",
+  "aiaic.contact.refused.with_buyer_not_offered":
+    "Calling the buyer yourself is not offered for this sale: {why}",
+  "aiaic.contact.refused.aiaic_not_offered":
+    "An AIAIC person calling you is not offered for this sale: {why}",
+  "aiaic.contact.refused.order_closed":
+    "This sale is over or was called off: there is nothing to choose for it.",
+  "aiaic.contact.refused.notice_changed":
+    "AIAIC's words about your number have changed: read them again below, then choose again. Nothing was kept.",
+  "aiaic.contact.refused.phone_not_a_mobile_number":
+    "This does not look like a 10-digit mobile number. Check it and type it again.",
+  "aiaic.contact.refused.number_required":
+    "A 10-digit mobile number is needed for an AIAIC person to call you. Type it again.",
+  "aiaic.contact.refused.read_back_required":
+    'Check the number shown, then press "Yes, give this number to AIAIC".',
+  "aiaic.contact.refused.no_number_for_this_choice":
+    "For this choice AIAIC takes no number of yours.",
+  "aiaic.contact.refused.number_on_a_rehearsal":
+    "This is a practice sale: AIAIC keeps no number for it. Nothing was kept.",
+  "aiaic.contact.refused.too_many_changes":
+    "This was changed many times in the last day: try again in a day. You can always stop sharing your number.",
+  "aiaic.contact.refused.reason_not_for_this_choice":
+    "This reason fits only when you chose to call the buyer yourself.",
+  "aiaic.contact.refused.order_not_found": "This sale is no longer here.",
 };
 
 export const AIAIC_MR: Dict = {
@@ -3104,6 +3255,156 @@ export const AIAIC_MR: Dict = {
   "aiaic.listen.no_voice": "हे मोठ्याने वाचून दाखवण्यासाठी या फोनमध्ये मराठी आवाज नाही.",
   "aiaic.refused.utr_already_recorded":
     "हा बँक संदर्भ क्रमांक दुसऱ्या हस्तांतरणासाठी आधीच नोंदवला आहे: AIAIC ची टीम तो तपासते.",
+  // HER CONTACT CHOICE AFTER A SALE (lane A4, 3 Dec 2026; AIAIC's contract 17e): her card's words (DRAFTS for the native reader)
+  "aiaic.contact.title": "या विक्रीबद्दल तुमच्याशी संपर्क कसा होतो",
+  "aiaic.contact.ask": "माल उचलणे आणि पैसे देणे कसे ठरवायचे? एक निवडा.",
+  "aiaic.contact.open": "संपर्क कसा व्हावा ते निवडा",
+  "aiaic.contact.change": "संपर्काची पद्धत बदला",
+  "aiaic.contact.not_now": "आत्ता नाही",
+  "aiaic.contact.notice": "तुमच्या नंबरबद्दल AIAIC चे शब्द (आवृत्ती {version})",
+  "aiaic.contact.no_notice":
+    "या विक्रीसाठी AIAIC ने तुमच्या नंबरबद्दलचे शब्द पाठवले नाहीत, म्हणून इथे आत्ता काहीही निवडता येत नाही.",
+  "aiaic.contact.opt.with_buyer": "खरेदीदाराला स्वतः फोन करा",
+  "aiaic.contact.opt.with_buyer.what":
+    "AIAIC या विक्रीवर तुम्हाला खरेदीदाराचा व्यवसायाचा फोन नंबर दाखवते, आणि तुमचा कोणताही नंबर ठेवत नाही. तुम्ही फोन केल्यावर खरेदीदाराला तुमचा नंबर दिसतो, आणि तो नंबर खरेदीदाराकडे राहू शकतो: AIAIC तो परत घेऊ शकत नाही, किंवा खरेदीदाराला पुन्हा कधीही तुम्हाला फोन करण्यापासून थांबवू शकत नाही.",
+  "aiaic.contact.opt.with_buyer.go": "मला खरेदीदाराचा नंबर दाखवा",
+  "aiaic.contact.opt.aiaic": "AIAIC ची व्यक्ती तुम्हाला फोन करून ठरवायला मदत करेल",
+  "aiaic.contact.opt.aiaic.what":
+    "या फोनसाठी नेमलेले AIAIC चे कर्मचारीच तुमचा नंबर पाहतात. ते तुम्हाला फोन करतात, खरेदीदाराला फोन करतात, आणि माल उचलणे व पैसे देणे ठरवायला मदत करतात. ते तुमचा नंबर खरेदीदाराला कधीही देत नाहीत: तुम्ही ठरवलेली जागा आणि दिवस एवढेच ते खरेदीदाराला सांगतात.",
+  "aiaic.contact.opt.aiaic.start": "माझा मोबाईल नंबर लिहा",
+  "aiaic.contact.opt.aiaic.practice":
+    "ही सरावाची विक्री आहे: AIAIC तिच्यासाठी कोणताही नंबर ठेवत नाही, आणि कोणीही फोन करत नाही.",
+  "aiaic.contact.opt.aiaic.go_practice": "AIAIC ची व्यक्ती निवडा (सराव: नंबर नाही)",
+  "aiaic.contact.number": "तुमचा मोबाईल नंबर (10 अंकी)",
+  "aiaic.contact.number_bad": "हा 10 अंकी मोबाईल नंबर दिसत नाही. तपासून पुन्हा लिहा.",
+  "aiaic.contact.next": "पुढे",
+  "aiaic.contact.read_back": "हा तुमचा नंबर आहे का?",
+  "aiaic.contact.give": "हो, हा नंबर AIAIC ला द्या",
+  "aiaic.contact.change_it": "नाही, बदला",
+  "aiaic.contact.never_asked":
+    "AIAIC कडून कोणीही तुम्हाला ओटीपी, पिन किंवा पासवर्ड मागणार नाही, फोनवर तुमच्या बँकेची किंवा यूपीआयची माहिती मागणार नाही, किंवा पैसे पाठवायला, किंवा तुमच्या यूपीआय अॅपमध्ये आलेली पैसे भरण्याची विनंती मंजूर करायला सांगणार नाही.",
+  "aiaic.contact.saved": "तुमची निवड AIAIC कडे पोहोचली.",
+  "aiaic.contact.line": "AIAIC चा नंबर: {line} ({days}, {hours}).",
+  "aiaic.contact.help_line":
+    "तुमचा नंबर देणे थांबवण्यासाठी किंवा खरेदीदाराची तक्रार करण्यासाठी तुम्ही {line} वरही फोन करू शकता ({days}, {hours}).",
+  "aiaic.contact.why_not.path_off_here": "या सर्व्हरवर या विक्रीसाठी AIAIC हे देत नाही.",
+  "aiaic.contact.why_not.buyer_is_a_person":
+    "हा खरेदीदार स्वतःसाठी खरेदी करणारी व्यक्ती आहे: त्यांच्याशी संपर्काचा कोणताही मार्ग AIAIC ठेवत नाही, म्हणून AIAIC मार्फत तुमच्यासोबत माल उचलणे किंवा पैसे देणे कोणीही ठरवू शकत नाही.",
+  "aiaic.contact.why_not.buyer_has_no_business_phone":
+    "या खरेदीदाराचा, AIAIC ने तपासलेला आणि तुम्हाला दाखवता येईल असा व्यवसायाचा फोन नंबर नाही.",
+  "aiaic.contact.why_not.buyer_shown_to_enough_farmers_today":
+    "AIAIC एका खरेदीदाराचा नंबर दररोज फक्त काही शेतकऱ्यांना दाखवते, आणि आजची मर्यादा पूर्ण झाली आहे. AIAIC ची व्यक्ती निवडा, किंवा उद्या पुन्हा पाहा.",
+  "aiaic.contact.why_not.other": "या विक्रीसाठी हे दिले जात नाही.",
+  "aiaic.contact.why_not_choose.order_closed":
+    "ही विक्री संपली आहे किंवा रद्द झाली आहे: तिच्यासाठी काहीही निवडायचे नाही.",
+  "aiaic.contact.why_not_choose.contact_path_off":
+    "या सर्व्हरवर विक्रीसाठी AIAIC तुमच्याशी संपर्काचा मार्ग देत नाही.",
+  "aiaic.contact.why_not_choose.contact_not_configured":
+    "या सर्व्हरवर विक्रीसाठी AIAIC तुमच्याशी संपर्काचा मार्ग देत नाही.",
+  "aiaic.contact.why_not_choose.aiaic_not_offered": "या विक्रीसाठी कोणताही मार्ग दिला जात नाही.",
+  "aiaic.contact.why_not_choose.other": "या विक्रीसाठी आत्ता काहीही निवडता येत नाही.",
+  "aiaic.contact.state.off":
+    "AIAIC मार्फत या विक्रीबद्दल तुमच्याशी कोणीही संपर्क करू शकत नाही: AIAIC तुमचा फोन नंबर किंवा पत्ता कोणालाही देत नाही.",
+  "aiaic.contact.state.none":
+    "माल उचलणे आणि पैसे देणे कसे ठरवायचे ते तुम्ही निवडलेले नाही. तुम्ही निवडेपर्यंत AIAIC मार्फत या विक्रीबद्दल तुमच्याशी कोणीही संपर्क करू शकत नाही.",
+  "aiaic.contact.state.with_buyer":
+    "तुम्ही खरेदीदाराला स्वतः फोन करायचे निवडले. खरेदीदाराचा व्यवसायाचा नंबर: {phone}. माल उचलणे आणि पैसे देणे ठरवण्यासाठी खरेदीदाराला फोन करा.",
+  "aiaic.contact.state.with_buyer_practice":
+    "तुम्ही खरेदीदाराला स्वतः फोन करायचे निवडले. ही सरावाची विक्री आहे: AIAIC तिच्यासाठी खरेदीदाराचा कोणताही नंबर दाखवत नाही.",
+  "aiaic.contact.state.with_buyer_no_number":
+    "तुम्ही खरेदीदाराला स्वतः फोन करायचे निवडले. AIAIC आत्ता या विक्रीसाठी खरेदीदाराचा कोणताही नंबर दाखवत नाही.",
+  "aiaic.contact.buyer_keeps_it":
+    "तुम्ही या खरेदीदाराला फोन केला असल्यास, तुमचा नंबर खरेदीदाराकडे आहे: AIAIC तो परत घेऊ शकत नाही. त्यांनी त्रास दिल्यास खाली तक्रार करा.",
+  "aiaic.contact.state.aiaic_waiting":
+    "AIAIC ची व्यक्ती तुम्हाला {hint} ने संपणाऱ्या तुमच्या नंबरवर फोन करेल.",
+  "aiaic.contact.state.aiaic_tried":
+    "AIAIC च्या व्यक्तीने {day} रोजी तुम्हाला फोन करण्याचा प्रयत्न केला, पण संपर्क झाला नाही. तुमचा नंबर {hint} ने संपतो: तो चुकीचा असल्यास बदला.",
+  "aiaic.contact.state.aiaic_talking": "AIAIC ची व्यक्ती {day} रोजी तुमच्याशी बोलली.",
+  "aiaic.contact.state.aiaic_arranged": "AIAIC च्या मदतीने ठरले: माल {day} रोजी उचलला जाईल.",
+  "aiaic.contact.state.aiaic_arranged_no_day": "AIAIC च्या मदतीने ठरले.",
+  "aiaic.contact.state.aiaic_gave_up":
+    "AIAIC ला {hint} ने संपणाऱ्या तुमच्या नंबरवर संपर्क करता आला नाही. नंबर तपासा, किंवा पुन्हा निवडा.",
+  "aiaic.contact.state.aiaic_practice":
+    "तुम्ही AIAIC ची व्यक्ती निवडली. ही सरावाची विक्री आहे: AIAIC तिच्यासाठी कोणताही नंबर ठेवत नाही, आणि कोणीही फोन करत नाही.",
+  "aiaic.contact.call_code":
+    "AIAIC कडून खरा फोन करणारा आधी तुम्हाला हे चार अंक सांगतो: {code}. फोन करणाऱ्याने ते सांगितले नाहीत, तर तो AIAIC नाही: फोन ठेवा.",
+  "aiaic.contact.seen.none": "AIAIC च्या कर्मचाऱ्यांनी तुमचा नंबर पाहिलेला नाही.",
+  "aiaic.contact.seen.one": "AIAIC च्या कर्मचाऱ्यांनी तुमचा नंबर एकदा पाहिला, {day} रोजी.",
+  "aiaic.contact.seen.many":
+    "AIAIC च्या कर्मचाऱ्यांनी तुमचा नंबर {n} वेळा पाहिला, शेवटचा {day} रोजी.",
+  "aiaic.contact.state.number_unreadable.aiaic_arranges":
+    "या विक्रीसाठीचा तुमचा नंबर वाचता आला नाही. संपर्कासाठी तो पुन्हा लिहा.",
+  "aiaic.contact.state.number_unreadable.with_buyer":
+    "AIAIC आत्ता या खरेदीदाराचा नंबर दाखवू शकत नाही. माल उचलणे आणि पैसे देणे कसे ठरवायचे ते पुन्हा निवडा.",
+  "aiaic.contact.state.other":
+    "या विक्रीबद्दल तुमच्याशी संपर्क कसा होतो, हे AIAIC कडे अशा प्रकारे आहे ज्यासाठी या अॅपकडे शब्द नाहीत.",
+  "aiaic.contact.ended.stopped":
+    "तुम्ही {day} रोजी या विक्रीसाठी तुमचा नंबर देणे थांबवले. AIAIC तिच्यासाठी तुमचा कोणताही नंबर ठेवत नाही.",
+  "aiaic.contact.ended.order_called_off":
+    "ही विक्री रद्द झाली, म्हणून AIAIC तिच्यासाठी तुमचा कोणताही नंबर ठेवत नाही.",
+  "aiaic.contact.ended.sale_over":
+    "ही विक्री संपली: AIAIC आता तुमचा नंबर कोणालाही दाखवत नाही, आणि तो आपल्या नोंदींमधून काढून टाकते.",
+  "aiaic.contact.ended.buyer_number_removed":
+    "AIAIC ने या खरेदीदाराचा नंबर दाखवणे थांबवले. माल उचलणे आणि पैसे देणे कसे ठरवायचे ते पुन्हा निवडा.",
+  "aiaic.contact.ended.number_unreadable":
+    "या विक्रीसाठीचा तुमचा नंबर वाचता आला नाही, म्हणून हे संपले. संपर्कासाठी पुन्हा निवडा.",
+  "aiaic.contact.ended.other": "या विक्रीबद्दल तुमच्याशी संपर्काची पद्धत संपली आहे.",
+  "aiaic.contact.stop": "माझा नंबर देणे थांबवा",
+  "aiaic.contact.stopped":
+    "तुम्ही तुमचा नंबर देणे थांबवले. AIAIC ने तो आपल्या नोंदींमधून काढून टाकला आहे.",
+  "aiaic.contact.not_sharing": "या विक्रीसाठी तुम्ही तुमचा नंबर देत नाही आहात.",
+  "aiaic.contact.report": "खरेदीदाराची तक्रार करा",
+  "aiaic.contact.report.title": "या खरेदीदाराबद्दल तक्रार करा",
+  "aiaic.contact.report.why": "काय झाले?",
+  "aiaic.contact.report.reason.calls_too_often": "खूप वेळा फोन करतात",
+  "aiaic.contact.report.reason.calls_about_other_things":
+    "या विक्रीशिवाय इतर गोष्टींसाठी फोन किंवा संदेश करतात",
+  "aiaic.contact.report.reason.pressure_on_the_sale": "किंमत किंवा विक्री बदलण्यासाठी दबाव आणतात",
+  "aiaic.contact.report.reason.abuse_or_threat": "वाईट बोलतात किंवा धमकी देतात",
+  "aiaic.contact.report.reason.asked_for_otp_or_money": "ओटीपी, पिन किंवा पैसे मागितले",
+  "aiaic.contact.report.reason.buyer_not_answering": "खरेदीदाराचा नंबर उत्तर देत नाही",
+  "aiaic.contact.report.reason.other": "दुसरे काहीतरी",
+  "aiaic.contact.report.speak_q": "तुमच्या तक्रारीबद्दल AIAIC या खरेदीदाराशी बोलू शकते का?",
+  "aiaic.contact.report.keep_only": "नाही: फक्त माझी तक्रार नोंदवून ठेवा",
+  "aiaic.contact.report.may_speak": "हो: AIAIC या खरेदीदाराशी बोलू शकते",
+  "aiaic.contact.report.speak_note":
+    "AIAIC खरेदीदाराशी बोलले, तर ही तक्रार तुमची आहे असा अंदाज खरेदीदार लावू शकतो. AIAIC तुमचे नाव, तुमचे गाव किंवा तुमचा नंबर खरेदीदाराला कधीही देत नाही.",
+  "aiaic.contact.report.stop_too": "माझा नंबर देणेही थांबवा",
+  "aiaic.contact.report.send": "तक्रार पाठवा",
+  "aiaic.contact.report.close": "बंद करा",
+  "aiaic.contact.report.danger": "तुम्हाला आत्ता धोका असल्यास, {emergency} वर फोन करा.",
+  "aiaic.contact.report.done": "तुमची तक्रार AIAIC कडे पोहोचली. AIAIC ची व्यक्ती ती पाहील.",
+  "aiaic.contact.report.done_keep_only": "AIAIC याबद्दल या खरेदीदाराशी बोलणार नाही.",
+  "aiaic.contact.report.not_kept":
+    "गेल्या एका दिवसातील या विक्रीबद्दलच्या तुमच्या तक्रारी AIAIC कडे आधीच आहेत, म्हणून ही ठेवली गेली नाही.",
+  "aiaic.contact.report.stopped_too": "तुम्ही तुमचा नंबर देणे थांबवले.",
+  "aiaic.contact.refused.contact_path_off":
+    "या सर्व्हरवर विक्रीसाठी संपर्काची तुमची निवड AIAIC घेत नाही. काहीही ठेवले नाही.",
+  "aiaic.contact.refused.contact_not_configured":
+    "या सर्व्हरवर विक्रीसाठी संपर्काची तुमची निवड AIAIC घेत नाही. काहीही ठेवले नाही.",
+  "aiaic.contact.refused.with_buyer_not_offered":
+    "खरेदीदाराला स्वतः फोन करणे या विक्रीसाठी दिले जात नाही: {why}",
+  "aiaic.contact.refused.aiaic_not_offered":
+    "AIAIC च्या व्यक्तीने फोन करणे या विक्रीसाठी दिले जात नाही: {why}",
+  "aiaic.contact.refused.order_closed":
+    "ही विक्री संपली आहे किंवा रद्द झाली आहे: तिच्यासाठी काहीही निवडायचे नाही.",
+  "aiaic.contact.refused.notice_changed":
+    "तुमच्या नंबरबद्दलचे AIAIC चे शब्द बदलले आहेत: ते खाली पुन्हा वाचा, मग पुन्हा निवडा. काहीही ठेवले नाही.",
+  "aiaic.contact.refused.phone_not_a_mobile_number":
+    "हा 10 अंकी मोबाईल नंबर दिसत नाही. तपासून पुन्हा लिहा.",
+  "aiaic.contact.refused.number_required":
+    "AIAIC च्या व्यक्तीने तुम्हाला फोन करण्यासाठी 10 अंकी मोबाईल नंबर लागतो. तो पुन्हा लिहा.",
+  "aiaic.contact.refused.read_back_required":
+    'दाखवलेला नंबर तपासा, मग "हो, हा नंबर AIAIC ला द्या" दाबा.',
+  "aiaic.contact.refused.no_number_for_this_choice":
+    "या निवडीसाठी AIAIC तुमचा कोणताही नंबर घेत नाही.",
+  "aiaic.contact.refused.number_on_a_rehearsal":
+    "ही सरावाची विक्री आहे: AIAIC तिच्यासाठी कोणताही नंबर ठेवत नाही. काहीही ठेवले नाही.",
+  "aiaic.contact.refused.too_many_changes":
+    "गेल्या एका दिवसात हे खूप वेळा बदलले: एका दिवसाने पुन्हा प्रयत्न करा. तुमचा नंबर देणे तुम्ही कधीही थांबवू शकता.",
+  "aiaic.contact.refused.reason_not_for_this_choice":
+    "हे कारण तुम्ही खरेदीदाराला स्वतः फोन करायचे निवडले असेल तेव्हाच लागू होते.",
+  "aiaic.contact.refused.order_not_found": "ही विक्री आता इथे नाही.",
 };
 
 export const AIAIC_HI: Dict = {
@@ -4638,4 +4939,153 @@ export const AIAIC_HI: Dict = {
   "aiaic.listen.no_voice": "इसे पढ़कर सुनाने के लिए इस फ़ोन में हिंदी आवाज़ नहीं है।",
   "aiaic.refused.utr_already_recorded":
     "यह बैंक संदर्भ नंबर किसी दूसरे भुगतान के लिए पहले ही दर्ज है: AIAIC की टीम इसे जाँचती है।",
+  // HER CONTACT CHOICE AFTER A SALE (lane A4, 3 Dec 2026; AIAIC's contract 17e): her card's words (DRAFTS for the native reader)
+  "aiaic.contact.title": "इस बिक्री के बारे में आपसे संपर्क कैसे हो",
+  "aiaic.contact.ask": "माल उठाना और भुगतान कैसे तय हो? एक चुनें।",
+  "aiaic.contact.open": "संपर्क का तरीका चुनें",
+  "aiaic.contact.change": "संपर्क का तरीका बदलें",
+  "aiaic.contact.not_now": "फ़िलहाल नहीं",
+  "aiaic.contact.notice": "आपके नंबर के बारे में AIAIC के शब्द (संस्करण {version})",
+  "aiaic.contact.no_notice":
+    "इस बिक्री के लिए AIAIC ने आपके नंबर के बारे में शब्द नहीं भेजे, इसलिए यहाँ इस समय कुछ चुना नहीं जा सकता।",
+  "aiaic.contact.opt.with_buyer": "ख़ुद खरीदार को फ़ोन करें",
+  "aiaic.contact.opt.with_buyer.what":
+    "AIAIC इस बिक्री पर आपको खरीदार का कारोबारी फ़ोन नंबर दिखाता है, और आपका कोई नंबर नहीं रखता। आपके फ़ोन करने पर खरीदार को आपका नंबर दिखता है, और वह नंबर खरीदार के पास रह सकता है: AIAIC उसे वापस नहीं ले सकता, न ही खरीदार को फिर कभी आपको फ़ोन करने से रोक सकता है।",
+  "aiaic.contact.opt.with_buyer.go": "मुझे खरीदार का नंबर दिखाएँ",
+  "aiaic.contact.opt.aiaic": "AIAIC का कोई व्यक्ति आपको फ़ोन करके तय करने में मदद करेगा",
+  "aiaic.contact.opt.aiaic.what":
+    "इन फ़ोन के लिए तय किए गए AIAIC के कर्मचारी ही आपका नंबर देखते हैं। वे आपको फ़ोन करते हैं, खरीदार को फ़ोन करते हैं, और माल उठाना और भुगतान तय करने में मदद करते हैं। वे आपका नंबर खरीदार को कभी नहीं देते: आपकी तय की हुई जगह और दिन, बस इतना ही वे खरीदार को बताते हैं।",
+  "aiaic.contact.opt.aiaic.start": "मेरा मोबाइल नंबर लिखें",
+  "aiaic.contact.opt.aiaic.practice":
+    "यह अभ्यास की बिक्री है: AIAIC इसके लिए कोई नंबर नहीं रखता, और कोई फ़ोन नहीं करता।",
+  "aiaic.contact.opt.aiaic.go_practice": "AIAIC का व्यक्ति चुनें (अभ्यास: कोई नंबर नहीं)",
+  "aiaic.contact.number": "आपका मोबाइल नंबर (10 अंकों का)",
+  "aiaic.contact.number_bad": "यह 10 अंकों का मोबाइल नंबर नहीं लगता। जाँचकर फिर से लिखें।",
+  "aiaic.contact.next": "आगे",
+  "aiaic.contact.read_back": "क्या यह आपका नंबर है?",
+  "aiaic.contact.give": "हाँ, यह नंबर AIAIC को दें",
+  "aiaic.contact.change_it": "नहीं, बदलें",
+  "aiaic.contact.never_asked":
+    "AIAIC से कोई भी आपसे ओटीपी, पिन या पासवर्ड नहीं माँगेगा, न फ़ोन पर आपके बैंक या यूपीआई की जानकारी माँगेगा, न पैसे भेजने को कहेगा, न आपके यूपीआई ऐप में आई भुगतान की माँग मंज़ूर करने को कहेगा।",
+  "aiaic.contact.saved": "आपकी पसंद AIAIC तक पहुँच गई।",
+  "aiaic.contact.line": "AIAIC का नंबर: {line} ({days}, {hours})।",
+  "aiaic.contact.help_line":
+    "अपना नंबर देना बंद करने या खरीदार की शिकायत करने के लिए आप {line} पर भी फ़ोन कर सकते हैं ({days}, {hours})।",
+  "aiaic.contact.why_not.path_off_here": "इस सर्वर पर इस बिक्री के लिए AIAIC यह नहीं देता।",
+  "aiaic.contact.why_not.buyer_is_a_person":
+    "यह खरीदार अपने लिए खरीदने वाला व्यक्ति है: AIAIC उनसे संपर्क का कोई ज़रिया नहीं रखता, इसलिए AIAIC के ज़रिए आपके साथ माल उठाना या भुगतान कोई तय नहीं कर सकता।",
+  "aiaic.contact.why_not.buyer_has_no_business_phone":
+    "इस खरीदार का ऐसा कोई कारोबारी फ़ोन नंबर नहीं है जिसे AIAIC ने जाँचा हो और आपको दिखा सके।",
+  "aiaic.contact.why_not.buyer_shown_to_enough_farmers_today":
+    "AIAIC एक खरीदार का नंबर हर दिन कुछ ही किसानों को दिखाता है, और आज की सीमा पूरी हो गई है। AIAIC का व्यक्ति चुनें, या कल फिर देखें।",
+  "aiaic.contact.why_not.other": "इस बिक्री के लिए यह नहीं दिया जाता।",
+  "aiaic.contact.why_not_choose.order_closed":
+    "यह बिक्री पूरी हो गई है या रद्द हो गई है: इसके लिए कुछ चुनना नहीं है।",
+  "aiaic.contact.why_not_choose.contact_path_off":
+    "इस सर्वर पर बिक्री के लिए AIAIC आपसे संपर्क का कोई तरीका नहीं देता।",
+  "aiaic.contact.why_not_choose.contact_not_configured":
+    "इस सर्वर पर बिक्री के लिए AIAIC आपसे संपर्क का कोई तरीका नहीं देता।",
+  "aiaic.contact.why_not_choose.aiaic_not_offered": "इस बिक्री के लिए कोई भी तरीका नहीं दिया जाता।",
+  "aiaic.contact.why_not_choose.other": "इस बिक्री के लिए इस समय कुछ चुना नहीं जा सकता।",
+  "aiaic.contact.state.off":
+    "AIAIC के ज़रिए इस बिक्री के बारे में कोई आपसे संपर्क नहीं कर सकता: AIAIC आपका फ़ोन नंबर या पता किसी को नहीं देता।",
+  "aiaic.contact.state.none":
+    "माल उठाना और भुगतान कैसे तय हो, यह आपने नहीं चुना है। जब तक आप नहीं चुनते, AIAIC के ज़रिए इस बिक्री के बारे में कोई आपसे संपर्क नहीं कर सकता।",
+  "aiaic.contact.state.with_buyer":
+    "आपने ख़ुद खरीदार को फ़ोन करना चुना। खरीदार का कारोबारी नंबर: {phone}। माल उठाना और भुगतान तय करने के लिए खरीदार को फ़ोन करें।",
+  "aiaic.contact.state.with_buyer_practice":
+    "आपने ख़ुद खरीदार को फ़ोन करना चुना। यह अभ्यास की बिक्री है: AIAIC इसके लिए खरीदार का कोई नंबर नहीं दिखाता।",
+  "aiaic.contact.state.with_buyer_no_number":
+    "आपने ख़ुद खरीदार को फ़ोन करना चुना। AIAIC इस समय इस बिक्री के लिए खरीदार का कोई नंबर नहीं दिखा रहा।",
+  "aiaic.contact.buyer_keeps_it":
+    "अगर आपने इस खरीदार को फ़ोन किया है, तो आपका नंबर खरीदार के पास है: AIAIC उसे वापस नहीं ले सकता। अगर वे आपको परेशान करें, तो नीचे शिकायत करें।",
+  "aiaic.contact.state.aiaic_waiting":
+    "AIAIC का कोई व्यक्ति आपको {hint} पर ख़त्म होने वाले आपके नंबर पर फ़ोन करेगा।",
+  "aiaic.contact.state.aiaic_tried":
+    "AIAIC के किसी व्यक्ति ने {day} को आपको फ़ोन करने की कोशिश की, पर बात नहीं हो पाई। आपका नंबर {hint} पर ख़त्म होता है: ग़लत हो तो बदलें।",
+  "aiaic.contact.state.aiaic_talking": "AIAIC के किसी व्यक्ति ने {day} को आपसे बात की।",
+  "aiaic.contact.state.aiaic_arranged": "AIAIC की मदद से तय हुआ: माल {day} को उठाया जाएगा।",
+  "aiaic.contact.state.aiaic_arranged_no_day": "AIAIC की मदद से तय हुआ।",
+  "aiaic.contact.state.aiaic_gave_up":
+    "AIAIC आपके {hint} पर ख़त्म होने वाले नंबर पर संपर्क नहीं कर पाया। नंबर जाँचें, या फिर से चुनें।",
+  "aiaic.contact.state.aiaic_practice":
+    "आपने AIAIC का व्यक्ति चुना। यह अभ्यास की बिक्री है: AIAIC इसके लिए कोई नंबर नहीं रखता, और कोई फ़ोन नहीं करता।",
+  "aiaic.contact.call_code":
+    "AIAIC से असली फ़ोन करने वाला पहले आपको ये चार अंक बताता है: {code}। अगर फ़ोन करने वाला इन्हें न बताए, तो वह AIAIC नहीं है: फ़ोन काट दें।",
+  "aiaic.contact.seen.none": "AIAIC के कर्मचारियों ने आपका नंबर नहीं देखा है।",
+  "aiaic.contact.seen.one": "AIAIC के कर्मचारियों ने आपका नंबर एक बार देखा, {day} को।",
+  "aiaic.contact.seen.many": "AIAIC के कर्मचारियों ने आपका नंबर {n} बार देखा, आख़िरी बार {day} को।",
+  "aiaic.contact.state.number_unreadable.aiaic_arranges":
+    "इस बिक्री के लिए आपका नंबर पढ़ा नहीं जा सका। संपर्क के लिए उसे फिर से लिखें।",
+  "aiaic.contact.state.number_unreadable.with_buyer":
+    "AIAIC इस समय इस खरीदार का नंबर नहीं दिखा सकता। माल उठाना और भुगतान कैसे तय हो, यह फिर से चुनें।",
+  "aiaic.contact.state.other":
+    "इस बिक्री के बारे में आपसे संपर्क कैसे हो, यह AIAIC के पास ऐसे रूप में है जिसके लिए इस ऐप के पास शब्द नहीं हैं।",
+  "aiaic.contact.ended.stopped":
+    "आपने {day} को इस बिक्री के लिए अपना नंबर देना बंद किया। AIAIC इसके लिए आपका कोई नंबर नहीं रखता।",
+  "aiaic.contact.ended.order_called_off":
+    "यह बिक्री रद्द हो गई, इसलिए AIAIC इसके लिए आपका कोई नंबर नहीं रखता।",
+  "aiaic.contact.ended.sale_over":
+    "यह बिक्री पूरी हो गई: AIAIC अब आपका नंबर किसी को नहीं दिखाता, और उसे अपने रिकॉर्ड से मिटा देता है।",
+  "aiaic.contact.ended.buyer_number_removed":
+    "AIAIC ने इस खरीदार का नंबर दिखाना बंद कर दिया। माल उठाना और भुगतान कैसे तय हो, यह फिर से चुनें।",
+  "aiaic.contact.ended.number_unreadable":
+    "इस बिक्री के लिए आपका नंबर पढ़ा नहीं जा सका, इसलिए यह ख़त्म हुआ। संपर्क के लिए फिर से चुनें।",
+  "aiaic.contact.ended.other": "इस बिक्री के बारे में आपसे संपर्क का तरीका ख़त्म हो गया है।",
+  "aiaic.contact.stop": "मेरा नंबर देना बंद करें",
+  "aiaic.contact.stopped":
+    "आपने अपना नंबर देना बंद किया। AIAIC ने उसे अपने रिकॉर्ड से मिटा दिया है।",
+  "aiaic.contact.not_sharing": "इस बिक्री के लिए आपका नंबर नहीं दिया जा रहा है।",
+  "aiaic.contact.report": "खरीदार की शिकायत करें",
+  "aiaic.contact.report.title": "इस खरीदार के बारे में शिकायत करें",
+  "aiaic.contact.report.why": "क्या हुआ?",
+  "aiaic.contact.report.reason.calls_too_often": "बहुत बार फ़ोन करते हैं",
+  "aiaic.contact.report.reason.calls_about_other_things":
+    "इस बिक्री के अलावा दूसरी बातों के लिए फ़ोन या संदेश करते हैं",
+  "aiaic.contact.report.reason.pressure_on_the_sale": "कीमत या बिक्री बदलने के लिए दबाव डालते हैं",
+  "aiaic.contact.report.reason.abuse_or_threat": "बुरा बोलते हैं या धमकी देते हैं",
+  "aiaic.contact.report.reason.asked_for_otp_or_money": "ओटीपी, पिन या पैसे माँगे",
+  "aiaic.contact.report.reason.buyer_not_answering": "खरीदार का नंबर जवाब नहीं देता",
+  "aiaic.contact.report.reason.other": "कुछ और",
+  "aiaic.contact.report.speak_q": "क्या AIAIC आपकी शिकायत के बारे में इस खरीदार से बात कर सकता है?",
+  "aiaic.contact.report.keep_only": "नहीं: बस मेरी शिकायत दर्ज रखें",
+  "aiaic.contact.report.may_speak": "हाँ: AIAIC इस खरीदार से बात कर सकता है",
+  "aiaic.contact.report.speak_note":
+    "अगर AIAIC खरीदार से बात करता है, तो खरीदार अंदाज़ा लगा सकता है कि शिकायत आपकी है। AIAIC आपका नाम, आपका गाँव या आपका नंबर खरीदार को कभी नहीं देता।",
+  "aiaic.contact.report.stop_too": "मेरा नंबर देना भी बंद करें",
+  "aiaic.contact.report.send": "शिकायत भेजें",
+  "aiaic.contact.report.close": "बंद करें",
+  "aiaic.contact.report.danger": "अगर आपको इस समय ख़तरा है, तो {emergency} पर फ़ोन करें।",
+  "aiaic.contact.report.done": "आपकी शिकायत AIAIC तक पहुँच गई। AIAIC का कोई व्यक्ति इसे देखेगा।",
+  "aiaic.contact.report.done_keep_only": "AIAIC इस बारे में इस खरीदार से बात नहीं करेगा।",
+  "aiaic.contact.report.not_kept":
+    "पिछले एक दिन की इस बिक्री के बारे में आपकी शिकायतें AIAIC के पास पहले से हैं, इसलिए यह दर्ज नहीं की गई।",
+  "aiaic.contact.report.stopped_too": "आपने अपना नंबर देना बंद किया।",
+  "aiaic.contact.refused.contact_path_off":
+    "इस सर्वर पर बिक्री के लिए AIAIC संपर्क की आपकी पसंद नहीं लेता। कुछ भी रखा नहीं गया।",
+  "aiaic.contact.refused.contact_not_configured":
+    "इस सर्वर पर बिक्री के लिए AIAIC संपर्क की आपकी पसंद नहीं लेता। कुछ भी रखा नहीं गया।",
+  "aiaic.contact.refused.with_buyer_not_offered":
+    "ख़ुद खरीदार को फ़ोन करना इस बिक्री के लिए नहीं दिया जाता: {why}",
+  "aiaic.contact.refused.aiaic_not_offered":
+    "AIAIC के व्यक्ति का आपको फ़ोन करना इस बिक्री के लिए नहीं दिया जाता: {why}",
+  "aiaic.contact.refused.order_closed":
+    "यह बिक्री पूरी हो गई है या रद्द हो गई है: इसके लिए कुछ चुनना नहीं है।",
+  "aiaic.contact.refused.notice_changed":
+    "आपके नंबर के बारे में AIAIC के शब्द बदल गए हैं: इन्हें नीचे फिर से पढ़ें, फिर दोबारा चुनें। कुछ भी रखा नहीं गया।",
+  "aiaic.contact.refused.phone_not_a_mobile_number":
+    "यह 10 अंकों का मोबाइल नंबर नहीं लगता। जाँचकर फिर से लिखें।",
+  "aiaic.contact.refused.number_required":
+    "AIAIC के व्यक्ति को आपको फ़ोन करने के लिए 10 अंकों का मोबाइल नंबर चाहिए। उसे फिर से लिखें।",
+  "aiaic.contact.refused.read_back_required":
+    'दिखाया गया नंबर जाँचें, फिर "हाँ, यह नंबर AIAIC को दें" दबाएँ।',
+  "aiaic.contact.refused.no_number_for_this_choice":
+    "इस पसंद के लिए AIAIC आपका कोई नंबर नहीं लेता।",
+  "aiaic.contact.refused.number_on_a_rehearsal":
+    "यह अभ्यास की बिक्री है: AIAIC इसके लिए कोई नंबर नहीं रखता। कुछ भी रखा नहीं गया।",
+  "aiaic.contact.refused.too_many_changes":
+    "पिछले एक दिन में इसे कई बार बदला गया: एक दिन बीतने पर फिर कोशिश करें। अपना नंबर देना आप कभी भी बंद कर सकते हैं।",
+  "aiaic.contact.refused.reason_not_for_this_choice":
+    "यह कारण तभी लागू होता है जब आपने ख़ुद खरीदार को फ़ोन करना चुना हो।",
+  "aiaic.contact.refused.order_not_found": "यह बिक्री अब यहाँ नहीं है।",
 };

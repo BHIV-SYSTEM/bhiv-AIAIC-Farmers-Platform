@@ -18,6 +18,12 @@ import {
   type TradeMode,
   type TransportEstimate,
 } from "./aiaic-trade";
+import {
+  REPORT_REASONS,
+  type ContactChosen,
+  type ContactReported,
+  type ContactStopped,
+} from "./aiaic-contact";
 
 /**
  * The browser's door to AIAIC's sale, payment and transport routes. Every call runs on this server
@@ -136,6 +142,67 @@ export const sayItReachedMe = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<AiaicResult<true>> => {
     const { sayItReachedMe: say } = await import("./aiaic-trade.server");
     return say(data.key, data.order_id);
+  });
+
+/** AIAIC's contact notice's version (`ctn-` and 12 hex, or another edition's prefix). */
+const contactNoticeVersion = z.string().regex(/^[a-z][a-z0-9]{1,7}-[0-9a-f]{12}$/);
+
+/**
+ * HER CONTACT CHOICE ON HER SALE (lane A4; AIAIC's contract 17e): her press's key, her order, her choice, the version of
+ * the notice she was shown and its language; for (B) her number (the ten digits she read back) with her read-back. A
+ * POST: its payload travels in the request's BODY, never in an address (a GET server function's goes in the URL). The
+ * validator is strict (no other field), and its errors name a field, never what was typed.
+ */
+export const chooseMyContact = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        order_id: orderId,
+        choice: z.enum(["with_buyer", "aiaic_arranges"]),
+        phone: z
+          .string()
+          .regex(/^[0-9]{10}$/)
+          .optional(),
+        read_back_confirmed: z.literal(true).optional(),
+        notice_version: contactNoticeVersion,
+        shown_in: lang,
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<ContactChosen>> => {
+    const { chooseContact } = await import("./aiaic-trade.server");
+    const { key, order_id, ...rest } = data;
+    return chooseContact(key, order_id, rest);
+  });
+
+/** Her "Stop sharing my number" (lane A4): her press's key and her order, nothing else. */
+export const stopSharingMyNumber = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({ key: pressKey, order_id: orderId }).strict().parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<ContactStopped>> => {
+    const { stopSharing } = await import("./aiaic-trade.server");
+    return stopSharing(data.key, data.order_id);
+  });
+
+/** Her report about the buyer (lane A4): AIAIC's closed reasons only, her two answers; no free text can be sent. */
+export const reportMyBuyer = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        order_id: orderId,
+        reason: z.enum(REPORT_REASONS),
+        may_speak_to_buyer: z.boolean(),
+        stop_sharing: z.boolean(),
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<ContactReported>> => {
+    const { reportBuyer } = await import("./aiaic-trade.server");
+    const { key, order_id, ...rest } = data;
+    return reportBuyer(key, order_id, rest);
   });
 
 /** AIAIC's commission as its server holds it now (its public GET /payments/pricing), for the pricing page. */

@@ -3098,17 +3098,23 @@ function suite(app: App, window: Window & typeof globalThis) {
       "never your name or phone number",
     ])
       ok(trip.includes(part), `her trip paragraph says: ${part}`);
-    // her page says it as her app does it: the one phone box of her AIAIC screens is a real trip's Pay (TripSteps.tsx)
+    // her page says it as her app does it: the phone boxes of her AIAIC screens are a real trip's Pay (TripSteps.tsx) and,
+    // since 4 Dec 2026 (lane A4), her contact choice's (B) on her sale (ContactCard.tsx; its paragraph held by the contact
+    // suite's C13)
     const dir = path.join(APP_DIR, "src", "components", "farm", "aiaic");
     const tel = fs
       .readdirSync(dir)
       .filter((f) => f.endsWith(".tsx"))
       .filter((f) => /type: "tel"|type="tel"/.test(fs.readFileSync(path.join(dir, f), "utf-8")));
-    assert.deepEqual(tel, ["TripSteps.tsx"], "the one phone box of her AIAIC screens");
+    assert.deepEqual(
+      tel,
+      ["ContactCard.tsx", "TripSteps.tsx"],
+      "the phone boxes of her AIAIC screens",
+    );
     const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
     ok(
-      business.includes('PAGE_UPDATED = { privacy: "3 December 2026" }'),
-      "the page's own date: its words changed last on 3 December 2026 (lane A3's fix round: P2)",
+      business.includes('PAGE_UPDATED = { privacy: "4 December 2026" }'),
+      "the page's own date: its words changed last on 4 December 2026 (lane A4: her contact choice)",
     );
   });
 
@@ -3143,8 +3149,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     );
     const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
     ok(
-      business.includes('PAGE_UPDATED = { privacy: "3 December 2026" }'),
-      "the page's own date: its words changed on 3 December 2026",
+      business.includes('PAGE_UPDATED = { privacy: "4 December 2026" }'),
+      "the page's own date moved with its words (3 December 2026, then lane A4's 4 December 2026)",
     );
   });
 

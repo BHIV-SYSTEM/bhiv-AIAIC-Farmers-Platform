@@ -49,6 +49,7 @@ import { cn } from "@/lib/utils";
 import { ModeChip, ProblemCard, WithMine } from "./AiaicBits";
 import { GroupOfferSteps, GroupSaleSteps, type AnswerPress } from "./GroupPages";
 import { GroupAnswer, type GroupPrices } from "./GroupSteps";
+import { ContactCard } from "./ContactCard";
 import { PooledLine } from "./PooledLine";
 import { SaleJourney } from "./SaleJourney";
 import { SaleStepper } from "./SaleStepper";
@@ -459,6 +460,8 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
         <section className="rounded-3xl border-2 border-border bg-card p-4">
           <TermsLine code={order.terms_code} words={order.delivery_terms} />
         </section>
+        {/* her contact choice on this sale (lane A4; AIAIC's contract 17e), above the payment lines */}
+        <ContactCard order={order} path={data.mine.contact_path} crops={data.cropNames} />
         {/* the buyer's payment once a link exists; before it, her money step says how fast the buyer pays (the card's
             no-link line, "before you hand over", is false once a group's lot is collected) */}
         {order.payment.link_made ? <PaymentCard order={order} /> : null}
@@ -532,6 +535,9 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
       </section>
 
       <SaleJourney order={order} />
+
+      {/* her contact choice on this sale (lane A4; AIAIC's contract 17e), above the payment lines */}
+      <ContactCard order={order} path={data.mine.contact_path} crops={data.cropNames} />
 
       <PaymentCard order={order} />
       {/* WHAT SHE RECEIVES FROM AIAIC, BEFORE ANYTHING HAPPENS (28 Oct 2026), and where it goes */}
