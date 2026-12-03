@@ -1930,6 +1930,59 @@ function suite(app: App, window: Window & typeof globalThis) {
     });
   });
 
+  // =========================================================== the Crowe round's AUD-ANN-F7 (lane A3, builder 2)
+  test("KAD3 an answer beside its question never breaks inside a word (the Crowe round's AUD-ANN-F7: the sell form's done 'Where' said 'Nashik, Maharas|htra' at 360 px): a done step's answer and the check step's value keep their longest word whole (no min-w-0, which lets a flex row squeeze a word in two), wrap between words (flex-1, break-words only for a word wider than the whole row); measured in Chromium at 320 and 360 px with her built stylesheet in en, mr and hi (lane A3's measure, D:/demo5_tmp/a3/f7: 19 words broken before, 0 after); held here on the drawn rows", async () => {
+    await inStart(async () => {
+      const p = await mountStorage("/storage?state=mh&region=nashik", "mr");
+      try {
+        await openSettledAt(p, 2);
+        await toQuantity(p);
+        await tap(p.q('[data-testid="store-qty-25"]'), "25 quintals");
+        await openSettledAt(p, 4);
+        const summary = p.q('[data-testid="store-step-3-summary"]');
+        ok(summary, "a done step's answer beside its question");
+        const cls = summary.getAttribute("class")?.split(/\s+/) ?? [];
+        ok(!cls.includes("min-w-0"), `its longest word kept whole: ${cls.join(" ")}`);
+        ok(cls.includes("flex-1") && cls.includes("break-words"), "it wraps between words");
+      } finally {
+        await p.unmount();
+      }
+    });
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = app.createRoot(container);
+    try {
+      await act(async () => {
+        root.render(
+          h(app.I18nProvider, {
+            initialLang: "mr",
+            children: h(kit.CheckStep, {
+              testid: "f7-check",
+              parts: [
+                {
+                  key: "where",
+                  label: "कुठे",
+                  value: "नाशिक, महाराष्ट्र",
+                  onChange: () => undefined,
+                },
+              ],
+              action: "पाठवा",
+              onPress: () => undefined,
+            }),
+          }),
+        );
+      });
+      const dd = container.querySelector('[data-testid="f7-check-part-where"] dd');
+      ok(dd, "the check step's value beside its label");
+      const cls = dd.getAttribute("class")?.split(/\s+/) ?? [];
+      ok(!cls.includes("min-w-0"), `its longest word kept whole: ${cls.join(" ")}`);
+      ok(cls.includes("flex-1") && cls.includes("break-words"), "it wraps between words");
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
+    }
+  });
+
   return learn;
 }
 

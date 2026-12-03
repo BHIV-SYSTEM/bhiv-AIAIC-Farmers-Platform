@@ -214,9 +214,12 @@ export function Step({
             {t("aiaic.kit.n_of", { n, total })}
           </span>
         ) : null}
+        {/* a done step's answer wraps between words, never inside one (the Crowe round's AUD-ANN-F7: "Nashik, Maharas|htra"
+            at 360 px): no min-w-0, so it keeps its longest word whole and moves under the question when the row is too
+            narrow; a word wider than the whole row still breaks (break-words) */}
         {(done || again) && summary ? (
           <p
-            className="min-w-0 flex-1 break-words text-base font-bold text-foreground"
+            className="flex-1 break-words text-base font-bold text-foreground"
             data-testid={`${testid}-summary`}
           >
             {summary}
@@ -841,9 +844,7 @@ export function CheckStep({
             data-testid={`${testid}-part-${p.key}`}
           >
             <dt className="text-sm font-bold text-muted-foreground">{p.label}</dt>
-            <dd className="min-w-0 flex-1 break-words text-base font-bold text-foreground">
-              {p.value}
-            </dd>
+            <dd className="flex-1 break-words text-base font-bold text-foreground">{p.value}</dd>
             {p.onChange ? (
               <button
                 type="button"
