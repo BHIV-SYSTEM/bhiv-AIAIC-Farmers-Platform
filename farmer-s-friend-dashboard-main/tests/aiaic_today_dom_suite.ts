@@ -4281,6 +4281,64 @@ function suite(app: App, window: Window & typeof globalThis) {
       }
   });
 
+  test("TD38 her money sent by AIAIC's team's record of a smaller send is said on her home with that send's amount and day, never her whole amount; once the team marked the record in error, it is not (lane D1's WI-A11; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings at 44ca2501 (sale_her_mine_smaller_send, _corrected); in English, Marathi and Hindi", async () => {
+    const read = (name: string) => {
+      const file = path.join(FIXTURES, `${name}.json`);
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(FIXTURES, "sale_recording_manifest.json"), "utf-8"),
+      ) as { files: Record<string, { sha256?: string }> };
+      assert.equal(
+        lfSha(file),
+        manifest.files[`${name}.json`]?.sha256,
+        `${name}: the file its manifest names`,
+      );
+      return JSON.parse(fs.readFileSync(file, "utf-8")) as {
+        _recorded: { scene: { order_id: string } };
+        answer: Record<string, unknown>;
+      };
+    };
+    const sent = read("sale_her_mine_smaller_send");
+    const fixed = read("sale_her_mine_smaller_send_corrected");
+    const id = sent._recorded.scene.order_id;
+    const raw = (sent.answer["orders"] as Record<string, unknown>[]).find(
+      (o) => o["order_id"] === id,
+    );
+    const send = (raw?.["from_aiaic"] as { smaller_send: { amount_inr: number; made_on: string } })
+      .smaller_send;
+    for (const lang of ["en", "mr", "hi"] as const) {
+      const p = await mount(lang, screenOf(sent.answer, lang));
+      try {
+        await ready(p);
+        const money = statusOf(saleCard(p, id), "today-state-money");
+        assert.deepEqual(money.codes, ["sent"], `${lang}: sent, as AIAIC says`);
+        assert.equal(
+          money.text,
+          fill(lang, "aiaic.today.money.smaller_send", {
+            rs: inr(send.amount_inr),
+            day: send.made_on,
+          }),
+          `${lang}: the team's record, its amount and day`,
+        );
+        if (lang !== "en")
+          ok(
+            !/[A-Za-z]{2,}/.test(money.text.replace(/AIAIC/g, "")),
+            `${lang}: no English word but AIAIC's name`,
+          );
+      } finally {
+        await p.unmount();
+      }
+    }
+    const q = await mount("en", screenOf(fixed.answer, "en"));
+    try {
+      await ready(q);
+      const money = statusOf(saleCard(q, fixed._recorded.scene.order_id), "today-state-money");
+      ok(!money.codes.includes("sent"), `marked in error: not sent (${money.codes.join(",")})`);
+      ok(!money.text.includes("team's record"), `marked in error: no record said: ${money.text}`);
+    } finally {
+      await q.unmount();
+    }
+  });
+
   test("TD37 a step of her sale that AIAIC's team marked as recorded in error is said so on her home, with why, never as done (the Crowe round's T2B-09; lane A3, builder 2, 3 Dec 2026): on AIAIC's recording at 44ca2501 (sale_her_mine_step_corrected) her sale's delivery list says the pickup as recorded in error, corrected by AIAIC's team, with its reason; in English, Marathi and Hindi", async () => {
     const file = path.join(FIXTURES, "sale_her_mine_step_corrected.json");
     const manifest = JSON.parse(

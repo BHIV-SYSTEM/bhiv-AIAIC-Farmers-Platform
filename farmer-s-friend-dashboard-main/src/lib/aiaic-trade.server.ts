@@ -52,6 +52,7 @@ import {
   type ReachedWord,
   type ReferencePrice,
   type SellNotice,
+  type SmallerSend,
   type StoragePlan,
   type StorageVerdict,
   type TradeMode,
@@ -564,6 +565,26 @@ function sellNoticeOf(raw: unknown): SellNotice | null {
   return { version, versions };
 }
 
+/** The team's record of a smaller send to her (AIAIC's `from_aiaic.smaller_send`, WI-A11), field by field: its amount,
+ * the day of the newest and the payment company's references; null when AIAIC holds none or sends it unreadable. */
+function smallerSendOf(raw: unknown): SmallerSend | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const amount = r["amount_inr"];
+  if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) return null;
+  const day = r["made_on"];
+  const refs = Array.isArray(r["references"])
+    ? r["references"].filter(
+        (x): x is string => typeof x === "string" && /^[A-Za-z0-9_-]{4,64}$/.test(x),
+      )
+    : [];
+  return {
+    amount_inr: amount,
+    made_on: typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null,
+    references: refs,
+  };
+}
+
 function stepsOf(raw: unknown): { buyer_paid: boolean; sent: boolean; reached: boolean } | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
@@ -654,6 +675,9 @@ export function mineForBrowser(raw: unknown): AiaicMine {
         m["holds"] = holdsOf((fa as Record<string, unknown>)["holds"]);
         // HER WORD AFTER A HAND TRANSFER (Q37, lane A3): whether AIAIC lets her say it, and whether she did
         m["reached_word"] = reachedWordOf((fa as Record<string, unknown>)["reached_word"]);
+        // THE TEAM'S RECORD OF A SMALLER SEND TO HER (WI-A11, lane A3): its amount, day and the payment company's
+        // references; who recorded it stays here
+        m["smaller_send"] = smallerSendOf((fa as Record<string, unknown>)["smaller_send"]);
         order["from_aiaic"] = m;
       }
       if (src["money"] && typeof src["money"] === "object")

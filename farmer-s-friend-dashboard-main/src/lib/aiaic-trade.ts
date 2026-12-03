@@ -1103,7 +1103,8 @@ export function moneyTotals(orders: AiaicOrder[]): {
     // AIAIC collects, then sends her money (its own steps): the send's own amount, else the link's figure for her
     const fa = (o as { from_aiaic?: FromAiaic | null }).from_aiaic;
     const toHer = fa?.sending?.amount_inr ?? fa?.to_her_inr ?? 0;
-    if (fa?.steps?.sent === true) sentToHer += toHer;
+    // what left by the team's record of a smaller send is that send's amount, never her whole amount (WI-A11)
+    if (fa?.steps?.sent === true) sentToHer += fa.smaller_send?.amount_inr ?? toHer;
     if (fa?.steps?.reached === true) settled += toHer;
   }
   const r = (n: number) => Math.round(n * 100) / 100;
@@ -1770,7 +1771,22 @@ export type FromAiaic = {
    *  her sale's newest send is the bank transfer AIAIC's team made by hand and recorded with its UTR. When absent, as
    *  before. */
   reached_word?: ReachedWord | null;
+  /** THE TEAM'S RECORD OF A SMALLER SEND TO HER (lane D1's WI-A11; AIAIC's `from_aiaic.smaller_send`, lane A3, 3 Dec
+   *  2026): a send AIAIC's team made in the payment company's dashboard and recorded, with its amount in all, the day of
+   *  the newest and the payment company's references (AIAIC gives them so she can trace it with her bank). Her money
+   *  left AIAIC by it (`steps.sent`); AIAIC then holds its own send. Null when none stands (a record marked in error
+   *  holds nothing); absent from an AIAIC before it. */
+  smaller_send?: SmallerSend | null;
 };
+
+export type SmallerSend = { amount_inr: number; made_on: string | null; references: string[] };
+
+/** The team's record of a smaller send to her, in her words (WI-A11), or null when AIAIC holds none. */
+export function smallerSendLine(t: Words, order: AiaicOrder): string | null {
+  const s = (order as { from_aiaic?: FromAiaic | null }).from_aiaic?.smaller_send ?? null;
+  if (!s) return null;
+  return t("aiaic.money.smaller_send", { rs: rupees(s.amount_inr), day: s.made_on ?? "—" });
+}
 
 /** Her "It reached me" as AIAIC says it may be said (`from_aiaic.reached_word`): `can_say` while AIAIC's owner's setting
  *  lets her say it and she has not; `why_not` AIAIC's closed code (`already_said`, `her_word_off`); `said` once she said it
@@ -2475,7 +2491,7 @@ export function needsDestination(order: AiaicOrder, mine: AiaicMine): boolean {
  */
 export function groupPaidWords(t: Words, order: AiaicOrder): string | null {
   const fa = (order as { from_aiaic?: FromAiaic | null }).from_aiaic ?? null;
-  if (fa?.sending) return sendingLine(t, order);
+  if (fa?.sending || fa?.smaller_send) return sendingLine(t, order);
   return moneyCard(t, order)?.line ?? (order.payment.link_made ? t(paymentLine(order).key) : null);
 }
 
@@ -2486,6 +2502,9 @@ export function groupPaidWords(t: Words, order: AiaicOrder): string | null {
  * state this app has no words for (never a key).
  */
 export function sendingLine(t: Words, order: AiaicOrder): string | null {
+  // the team's record of a smaller send (WI-A11): her money left AIAIC by it, and AIAIC holds its own send
+  const smaller = smallerSendLine(t, order);
+  if (smaller) return smaller;
   const sending = (order as { from_aiaic?: FromAiaic | null }).from_aiaic?.sending ?? null;
   if (!sending) return null;
   const key = `aiaic.money.status.${sendingSaid(sending)}`;

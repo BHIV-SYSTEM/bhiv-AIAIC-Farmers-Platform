@@ -69,6 +69,7 @@ import {
   rateSources,
   refundLines,
   refundSaid,
+  smallerSendLine,
   routeSketch,
   rupees,
   saleSteps,
@@ -3737,6 +3738,102 @@ test("A79 what AIAIC's team did on her contact path (AIAIC's recorded notices, `
     "utf-8",
   );
   assert.ok(/trade_contact_action:\s*PhoneCall/.test(chip), "drawn with its own icon");
+});
+
+test("A83 her money line reads the team's record of a smaller send to her (lane D1's WI-A11, AIAIC 44ca2501; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings (sale_her_mine_smaller_send, _corrected) her server keeps the send's amount, day and the payment company's references, never who recorded it; her money card says it as the team's record with its references marked as codes, her Payments page's sale card says it and counts that amount as sent to her, never her whole amount; once the team marked it in error, none of it; in en, mr and hi", () => {
+  type Scene = { _recorded: { route: string; scene: { order_id: string } } };
+  const sceneOf = (name: string) => {
+    const rec = recorded(name) as unknown as Scene;
+    assert.equal(rec._recorded.route, "GET /farmer/trade", `${name}: AIAIC's recorded records`);
+    const id = rec._recorded.scene.order_id;
+    const raw = answer<{ orders: { order_id: string; from_aiaic: Record<string, unknown> }[] }>(
+      name,
+    ).orders.find((o) => o.order_id === id);
+    const mine = mineOf(name);
+    const order = mine.orders.find((o) => o.order_id === id) as AiaicOrder;
+    assert.ok(raw && order, `${name}: her sale`);
+    return { raw: raw.from_aiaic, order, mine };
+  };
+  const sent = sceneOf("sale_her_mine_smaller_send");
+  const fixed = sceneOf("sale_her_mine_smaller_send_corrected");
+  const rawSend = sent.raw["smaller_send"] as {
+    amount_inr: number;
+    made_on: string;
+    references: string[];
+    by: string;
+  };
+  const fa = (o: AiaicOrder) => (o as { from_aiaic?: FromAiaic | null }).from_aiaic as FromAiaic;
+  assert.deepEqual(
+    fa(sent.order).smaller_send,
+    { amount_inr: rawSend.amount_inr, made_on: rawSend.made_on, references: rawSend.references },
+    "its amount, day and references, kept",
+  );
+  assert.ok(!JSON.stringify(fa(sent.order)).includes(rawSend.by), "never who recorded it");
+  assert.equal(fa(sent.order).steps?.sent, true, "her money left AIAIC by it, as AIAIC says");
+  assert.equal(fa(fixed.order).smaller_send, null, "marked in error: none");
+  assert.equal(fa(fixed.order).steps?.sent, false, "and nothing sent");
+  // what her Payments page counts as sent to her: that send's amount, never her whole amount
+  const sentTotal = (o: AiaicOrder) => moneyTotals([o]).sentToHer;
+  assert.equal(
+    sentTotal(sent.order),
+    rawSend.amount_inr,
+    "sent to her: the recorded send's amount",
+  );
+  assert.notEqual(
+    rawSend.amount_inr,
+    fa(sent.order).to_her_inr,
+    "(the recording's send is smaller than her amount)",
+  );
+  assert.equal(sentTotal(fixed.order), 0, "marked in error: nothing sent");
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const line = t("aiaic.money.smaller_send", {
+      rs: rupees(rawSend.amount_inr),
+      day: rawSend.made_on,
+    });
+    assert.equal(smallerSendLine(t, sent.order), line, `${lang}: the team's record in her words`);
+    assert.equal(smallerSendLine(t, fixed.order), null, `${lang}: none once marked in error`);
+    const card = (o: AiaicOrder, mine: AiaicMine) =>
+      unescHtml(
+        inApp(
+          createElement(FromAiaicCard, {
+            money: fa(o),
+            dest: mine.x_destination,
+            collectThenPay: mine.collect_then_pay === true,
+            notice: mine.x_notice,
+          }),
+          lang,
+        ),
+      );
+    const shown = card(sent.order, sent.mine);
+    // her money card writes every amount to the paisa, as its own lines do
+    const paise = `₹${rawSend.amount_inr.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const onCard = t("aiaic.money.smaller_send", { rs: paise, day: rawSend.made_on });
+    const at = shown.indexOf('data-testid="aiaic-money-smaller-send"');
+    assert.ok(
+      at > 0 && shown.includes(onCard),
+      `${lang}: on her money card: ${shown.slice(Math.max(at, 0), Math.max(at, 0) + 400)}`,
+    );
+    for (const ref of rawSend.references)
+      assert.ok(
+        shown.includes(`>${ref}</code>`),
+        `${lang}: the reference ${ref}, marked as a code`,
+      );
+    assert.ok(
+      !card(fixed.order, fixed.mine).includes('data-testid="aiaic-money-smaller-send"'),
+      `${lang}: none once marked in error`,
+    );
+    const each = unescHtml(
+      inApp(
+        createElement(EachSale, {
+          data: { mine: { ...sent.mine, orders: [sent.order] }, cropNames: {}, districtNames: {} },
+        }),
+        lang,
+      ),
+    );
+    assert.ok(each.includes(line), `${lang}: on her Payments page's sale card`);
+    if (lang !== "en") assert.deepEqual(latinIn(line), [], `${lang}: no English word: ${line}`);
+  }
 });
 
 test("A82 a step of her sale that AIAIC's team marked as recorded in error (the Crowe round's T2B-09, AIAIC 44ca2501; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings (sale_her_mine_step_corrected, sale_her_step_corrected_notices) her server keeps the step's status and why and when it was corrected, never who nor the request's trace; her sale's journey says the step as recorded in error, corrected by AIAIC's team, with why, never as done and never a key; a status her app holds no words for is said as AIAIC recorded it (DERIVED); her notice of it says the stage and why in her words, with its own icon, never a code; in en, mr and hi", () => {

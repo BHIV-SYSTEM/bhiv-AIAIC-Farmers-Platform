@@ -154,6 +154,12 @@ function moneyWords(t: (k: string, v?: Record<string, string | number>) => strin
     return t("aiaic.today.money.refund_recorded", { day: m.refund.day ?? "—" });
   if (m.state === "stopped" && m.refund && m.refund.owedInr > 0)
     return t("aiaic.today.money.refund_owed", { amount: rupees(m.refund.owedInr) });
+  // her money sent by the team's record of a smaller send (lane D1's WI-A11): its amount and day, never her whole amount
+  if (m.state === "sent" && m.smaller)
+    return t("aiaic.today.money.smaller_send", {
+      rs: rupees(m.smaller.amountInr),
+      day: m.smaller.day ?? "—",
+    });
   return t(`aiaic.today.money.${m.state}`);
 }
 function payTone(state: string): { icon: LucideIcon; tone: Tone } {

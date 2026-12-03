@@ -643,6 +643,32 @@ export function FromAiaicCard({
           ) : null}
         </p>
       ) : null}
+      {/* THE TEAM'S RECORD OF A SMALLER SEND TO HER (lane D1's WI-A11): its amount and day, and the payment company's
+          references so she can trace it with her bank, said as the team's record, never as her bank's word */}
+      {money.smaller_send ? (
+        <div className="mt-2 space-y-1" data-testid="aiaic-money-smaller-send">
+          <p className="text-sm font-semibold text-foreground">
+            {t("aiaic.money.smaller_send", {
+              rs: rupees(money.smaller_send.amount_inr),
+              day: money.smaller_send.made_on ?? "—",
+            })}
+          </p>
+          {money.smaller_send.references.length ? (
+            <p className="text-xs font-semibold text-muted-foreground">
+              {t("aiaic.money.smaller_send_ref")}{" "}
+              {money.smaller_send.references.map((r) => (
+                <code
+                  key={r}
+                  className="mr-1 rounded-md bg-muted px-1.5 font-mono font-bold"
+                  data-name=""
+                >
+                  {r}
+                </code>
+              ))}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       {sending?.test_mode ? (
         <p
           className="mt-1 inline-block rounded-lg bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-900"

@@ -151,6 +151,9 @@ export type MoneyNow = {
   /** a sale called off after its buyer paid: what is owed back to the buyer and the team's record of its refund, as her
    *  sale's own page says them (`refundSaid`; the Crowe round's AUD-ANN-F10); null on every other sale */
   refund: RefundSaid | null;
+  /** her money sent by AIAIC's team's record of a smaller send made in the payment company's dashboard (lane D1's
+   *  WI-A11): its amount and day; null on every other sale */
+  smaller: { amountInr: number; day: string | null } | null;
 };
 /** Where her sale is on the five steps her sale's own page draws (`saleSteps`): "step n of m", the step in progress
  *  (never said as reached: "Step 2 of 5: the buyer's payment"), or every step done. Only on a sale she sells alone whose
@@ -340,6 +343,9 @@ export function moneyNow(order: AiaicOrder): MoneyNow {
     holds,
     told: state === "told" ? told : null,
     refund: calledOff ? refundSaid(order.payment) : null,
+    smaller: fa?.smaller_send
+      ? { amountInr: fa.smaller_send.amount_inr, day: fa.smaller_send.made_on }
+      : null,
   };
 }
 

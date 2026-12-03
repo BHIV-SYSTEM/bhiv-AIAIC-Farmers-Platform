@@ -886,6 +886,7 @@ export const AIAIC_EN: Dict = {
     "Called off after the buyer paid: {amount} goes back to the buyer, from AIAIC's payment account, not from you",
   "aiaic.today.money.refund_recorded":
     "Called off after the buyer paid: AIAIC's team recorded the buyer's refund on {day}",
+  "aiaic.today.money.smaller_send": "Sent to you, by AIAIC's team's record: {rs} on {day}",
   "aiaic.today.money.gross": "Agreed price: {amount}",
   "aiaic.today.money.transport": "Transport: no part of AIAIC's figures for this sale",
   "aiaic.today.money.none_due": "Nothing is due to you on this sale: it was called off.",
@@ -1262,6 +1263,11 @@ export const AIAIC_EN: Dict = {
   "aiaic.money.step.holds": "AIAIC holds your money",
   "aiaic.money.holds.line":
     "The buyer has paid. AIAIC has received {rs} for you and holds it. It is not in your account yet.",
+  // lane D1's WI-A11 (lane A3, 3 Dec 2026): the team's record of a smaller send to her, made in the payment company's
+  // dashboard
+  "aiaic.money.smaller_send":
+    "AIAIC's team recorded a send of {rs} to you, made in the payment company's dashboard on {day}. This is the team's record: check your bank's message.",
+  "aiaic.money.smaller_send_ref": "Its reference, to give your bank:",
   "aiaic.money.holds.line_no_rs":
     "The buyer has paid. AIAIC has received your money and holds it. It is not in your account yet.",
   "aiaic.money.holds.since": "With AIAIC since {day}.",
@@ -2397,6 +2403,8 @@ export const AIAIC_MR: Dict = {
     "खरेदीदाराने पैसे दिल्यानंतर विक्री रद्द झाली: {amount} खरेदीदाराला परत जातात, AIAIC च्या पेमेंट खात्यातून, तुमच्याकडून नाही",
   "aiaic.today.money.refund_recorded":
     "खरेदीदाराने पैसे दिल्यानंतर विक्री रद्द झाली: AIAIC च्या टीमने {day} रोजी खरेदीदाराचा परतावा नोंदवला",
+  "aiaic.today.money.smaller_send":
+    "तुम्हाला पाठवले, AIAIC च्या टीमच्या नोंदीनुसार: {day} रोजी {rs}",
   "aiaic.today.money.gross": "ठरलेली किंमत: {amount}",
   "aiaic.today.money.transport": "वाहतूक: या विक्रीसाठी AIAIC च्या आकड्यांमध्ये नाही",
   "aiaic.today.money.none_due": "या विक्रीतून तुम्हाला काहीही येणे नाही: ती रद्द झाली.",
@@ -2776,6 +2784,9 @@ export const AIAIC_MR: Dict = {
   "aiaic.money.step.holds": "तुमचे पैसे AIAIC कडे आहेत",
   "aiaic.money.holds.line":
     "खरेदीदाराने पैसे भरले. AIAIC कडे तुमच्यासाठी {rs} आले आहेत आणि ते AIAIC कडेच आहेत. ते अजून तुमच्या खात्यात नाहीत.",
+  "aiaic.money.smaller_send":
+    "AIAIC च्या टीमने तुम्हाला {rs} पाठवल्याची नोंद केली आहे, जे पेमेंट कंपनीच्या डॅशबोर्डमधून {day} रोजी पाठवले. ही टीमची नोंद आहे: तुमच्या बँकेचा संदेश तपासा.",
+  "aiaic.money.smaller_send_ref": "त्याचा संदर्भ, तुमच्या बँकेला सांगण्यासाठी:",
   "aiaic.money.holds.line_no_rs":
     "खरेदीदाराने पैसे भरले. AIAIC कडे तुमचे पैसे आले आहेत आणि ते AIAIC कडेच आहेत. ते अजून तुमच्या खात्यात नाहीत.",
   "aiaic.money.holds.since": "{day} पासून AIAIC कडे.",
@@ -3898,6 +3909,8 @@ export const AIAIC_HI: Dict = {
     "खरीदार के भुगतान के बाद बिक्री रद्द हुई: {amount} खरीदार को वापस जाते हैं, AIAIC के भुगतान खाते से, आपसे नहीं",
   "aiaic.today.money.refund_recorded":
     "खरीदार के भुगतान के बाद बिक्री रद्द हुई: AIAIC की टीम ने {day} को खरीदार का रिफ़ंड दर्ज किया",
+  "aiaic.today.money.smaller_send":
+    "आपको भेजा गया, AIAIC की टीम के रिकॉर्ड के अनुसार: {day} को {rs}",
   "aiaic.today.money.gross": "तय कीमत: {amount}",
   "aiaic.today.money.transport": "परिवहन: इस बिक्री के लिए AIAIC के आँकड़ों में नहीं",
   "aiaic.today.money.none_due": "इस बिक्री से आपको कुछ नहीं मिलना है: यह रद्द हो गई।",
@@ -4274,6 +4287,9 @@ export const AIAIC_HI: Dict = {
   "aiaic.money.step.holds": "आपका पैसा AIAIC के पास है",
   "aiaic.money.holds.line":
     "खरीदार ने पैसे भर दिए। AIAIC को आपके लिए {rs} मिल गए हैं और वे AIAIC के पास हैं। वे अभी आपके खाते में नहीं हैं।",
+  "aiaic.money.smaller_send":
+    "AIAIC की टीम ने आपको {rs} भेजने का रिकॉर्ड दर्ज किया है, जो पेमेंट कंपनी के डैशबोर्ड से {day} को भेजे गए। यह टीम का रिकॉर्ड है: अपने बैंक का संदेश देखें।",
+  "aiaic.money.smaller_send_ref": "इसका संदर्भ, अपने बैंक को बताने के लिए:",
   "aiaic.money.holds.line_no_rs":
     "खरीदार ने पैसे भर दिए। AIAIC को आपका पैसा मिल गया है और वह AIAIC के पास है। वह अभी आपके खाते में नहीं है।",
   "aiaic.money.holds.since": "{day} से AIAIC के पास।",
