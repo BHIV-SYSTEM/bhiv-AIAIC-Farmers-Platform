@@ -571,6 +571,15 @@ export const AIAIC_EN: Dict = {
   "aiaic.sell.consent":
     "Listing keeps this sale's record in AIAIC (district, crop, quantity, price; never your phone number).",
   "aiaic.sell.submit": "List it for sale",
+  // AIAIC's sell sentence by its version (E-DR11; lane A3, 3 Dec 2026): what her check step shows, and why a press waits
+  "aiaic.sell.notice.sell-1":
+    "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). You can withdraw that at any time.",
+  "aiaic.sell.notice.sell-2":
+    "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). Buyers registered with AIAIC see your lot's crop, quantity, days and district, never your phone number; AIAIC's team may also show them its taluka, its grade or your asking price, and the partners AIAIC assigns see its district and taluka. You can withdraw that at any time.",
+  "aiaic.sell.notice.changed":
+    "AIAIC's words for listing changed. Read them again below, then press to list.",
+  "aiaic.sell.notice.unknown":
+    "AIAIC asks you to read words before listing that this app does not hold, so listing is closed here. Your answers are kept.",
   "aiaic.sell.saving": "Listing…",
   "aiaic.sell.done": "Listed. Buyers' offers will show under Orders.",
   "aiaic.sell.kept": "Your answers from before were kept on this phone. Check each one.",
@@ -1984,6 +1993,14 @@ export const AIAIC_MR: Dict = {
   "aiaic.sell.consent":
     "नोंद केल्याने या विक्रीची नोंद AIAIC मध्ये राहते (जिल्हा, पीक, प्रमाण, किंमत; तुमचा फोन नंबर कधीच नाही).",
   "aiaic.sell.submit": "विक्रीसाठी नोंद करा",
+  "aiaic.sell.notice.sell-1":
+    "नोंद करून तुम्ही मान्य करता की AIAIC या विक्रीची नोंद ठेवते (तुमचा जिल्हा, पीक, प्रमाण आणि किंमत; तुमचा फोन नंबर कधीच नाही). तुम्ही ते कधीही मागे घेऊ शकता.",
+  "aiaic.sell.notice.sell-2":
+    "नोंद करून तुम्ही मान्य करता की AIAIC या विक्रीची नोंद ठेवते (तुमचा जिल्हा, पीक, प्रमाण आणि किंमत; तुमचा फोन नंबर कधीच नाही). AIAIC कडे नोंदलेले खरेदीदार तुमच्या लॉटचे पीक, प्रमाण, दिवस आणि जिल्हा पाहतात, तुमचा फोन नंबर कधीच नाही; AIAIC ची टीम त्यांना त्याचा तालुका, त्याची प्रत किंवा तुमची मागणी किंमतही दाखवू शकते, आणि AIAIC ने नेमलेले भागीदार त्याचा जिल्हा आणि तालुका पाहतात. तुम्ही ते कधीही मागे घेऊ शकता.",
+  "aiaic.sell.notice.changed":
+    "नोंदीसाठीचे AIAIC चे शब्द बदलले आहेत. खाली ते पुन्हा वाचा, मग नोंदीसाठी दाबा.",
+  "aiaic.sell.notice.unknown":
+    "नोंदीपूर्वी AIAIC जे शब्द वाचायला सांगते ते या ॲपमध्ये नाहीत, म्हणून इथे नोंद बंद आहे. तुमची उत्तरे ठेवली आहेत.",
   "aiaic.sell.saving": "नोंद करत आहे…",
   "aiaic.sell.done": "नोंद झाली. खरेदीदारांच्या ऑफर ऑर्डरमध्ये दिसतील.",
   "aiaic.sell.kept": "तुमची आधीची उत्तरे या फोनवर ठेवली आहेत. प्रत्येक उत्तर तपासा.",
@@ -3398,6 +3415,14 @@ export const AIAIC_HI: Dict = {
   "aiaic.sell.consent":
     "दर्ज करने से इस बिक्री का रिकॉर्ड AIAIC में रहता है (ज़िला, फ़सल, मात्रा, कीमत; आपका फ़ोन नंबर कभी नहीं)।",
   "aiaic.sell.submit": "बिक्री के लिए दर्ज करें",
+  "aiaic.sell.notice.sell-1":
+    "दर्ज करके आप मानते हैं कि AIAIC इस बिक्री का रिकॉर्ड रखता है (आपका ज़िला, फ़सल, मात्रा और कीमत; आपका फ़ोन नंबर कभी नहीं)। आप इसे कभी भी वापस ले सकते हैं।",
+  "aiaic.sell.notice.sell-2":
+    "दर्ज करके आप मानते हैं कि AIAIC इस बिक्री का रिकॉर्ड रखता है (आपका ज़िला, फ़सल, मात्रा और कीमत; आपका फ़ोन नंबर कभी नहीं)। AIAIC के साथ पंजीकृत खरीदार आपके लॉट की फ़सल, मात्रा, दिन और ज़िला देखते हैं, आपका फ़ोन नंबर कभी नहीं; AIAIC की टीम उन्हें उसकी तहसील, उसका ग्रेड या आपकी माँगी कीमत भी दिखा सकती है, और AIAIC द्वारा नियुक्त साझेदार उसका ज़िला और तहसील देखते हैं। आप इसे कभी भी वापस ले सकते हैं।",
+  "aiaic.sell.notice.changed":
+    "दर्ज करने के लिए AIAIC के शब्द बदल गए हैं। नीचे इन्हें फिर से पढ़ें, फिर दर्ज करने के लिए दबाएँ।",
+  "aiaic.sell.notice.unknown":
+    "दर्ज करने से पहले AIAIC जो शब्द पढ़ने को कहता है वे इस ऐप में नहीं हैं, इसलिए यहाँ दर्ज करना बंद है। आपके जवाब रखे गए हैं।",
   "aiaic.sell.saving": "दर्ज कर रहे हैं…",
   "aiaic.sell.done": "दर्ज हो गया। खरीदारों के ऑफ़र ऑर्डर में दिखेंगे।",
   "aiaic.sell.kept": "आपके पहले के उत्तर इस फ़ोन पर रखे गए हैं। हर उत्तर जाँचें।",

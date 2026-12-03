@@ -27,10 +27,12 @@ import {
   problem,
   quintalWords,
   rupees,
+  sellNoticeShown,
   startDistrict,
   type AiaicProblem,
   type MineForScreen,
   type ReferencePrice,
+  type SellNotice,
 } from "@/lib/aiaic-trade";
 import { getSalePrice, getTripTalukas, sellProduce } from "@/lib/aiaic-trade.functions";
 import {
@@ -264,6 +266,11 @@ function SellForm({
   const [pressKey, setPressKey] = useState(SELL_PRESS.take);
   const [sending, setSending] = useState(false);
   const [refusal, setRefusal] = useState<AiaicProblem | null>(null);
+  // AIAIC'S SELL SENTENCE (E-DR11; lane A3, 3 Dec 2026): the version her check step shows and her sale sends, from
+  // AIAIC's answer (`sell_notice`); AIAIC's own word of its versions when it refused hers as changed (`changedTo`), said
+  // to her and read again before her next press (never sent again by itself)
+  const [changedTo, setChangedTo] = useState<SellNotice | null>(null);
+  const notice = sellNoticeShown(changedTo ?? data.mine.sell_notice ?? null);
   const [askBack, setAskBack] = useState<Record<string, unknown> | null>(null);
   const [retry, setRetry] = useState(false);
   const [listed, setListed] = useState<string | null>(null);
@@ -478,6 +485,7 @@ function SellForm({
             grade: grade === "none" ? null : grade,
             ...(confirmed ? { price_confirmed: true } : {}),
             ...(taluka ? { taluka } : {}),
+            ...(notice.version ? { sell_notice_version: notice.version } : {}),
           },
         }),
       );
@@ -496,6 +504,17 @@ function SellForm({
         // AIAIC kept nothing and no key: the SAME press goes again once she says her price is right.
         const range = r.problem.facts?.["range"];
         setAskBack(range && typeof range === "object" && !Array.isArray(range) ? range : {});
+      } else if (r.problem.code === "unknown_sell_notice_version") {
+        // AIAIC holds other words now: its versions as its refusal names them, said to her above the new words, which she
+        // reads before she presses again; AIAIC kept nothing, so her next press is a new one
+        const f = r.problem.facts ?? {};
+        const version =
+          typeof f["sell_notice_version"] === "string" ? f["sell_notice_version"] : "";
+        const versions = Array.isArray(f["versions"])
+          ? f["versions"].filter((v): v is string => typeof v === "string")
+          : [];
+        setChangedTo(version ? { version, versions } : { version: "", versions: [] });
+        setPressKey(newPressKey());
       } else {
         setRefusal(r.problem);
         if (answerLanded(r)) setPressKey(newPressKey());
@@ -785,9 +804,34 @@ function SellForm({
               onPress={() => send(false)}
               pending={sending}
               retry={retry}
-              held={askBack ? t("aiaic.sell.far.held") : null}
+              held={
+                askBack
+                  ? t("aiaic.sell.far.held")
+                  : notice.held
+                    ? t("aiaic.sell.notice.unknown")
+                    : null
+              }
             >
-              <p className="px-1 text-xs text-muted-foreground">{t("aiaic.sell.consent")}</p>
+              {changedTo ? (
+                <p
+                  role="status"
+                  className="px-1 text-sm font-bold text-foreground"
+                  data-testid="sell-notice-changed"
+                >
+                  {t("aiaic.sell.notice.changed")}
+                </p>
+              ) : null}
+              {notice.held ? null : (
+                <p
+                  className="px-1 text-xs text-muted-foreground"
+                  data-testid="sell-notice"
+                  data-version={notice.version ?? ""}
+                >
+                  {notice.version
+                    ? t(`aiaic.sell.notice.${notice.version}`)
+                    : t("aiaic.sell.consent")}
+                </p>
+              )}
               {problemIn("check")}
               {askBack ? (
                 <div

@@ -2026,6 +2026,39 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
+  test("Q4 her sale's body carries the version of AIAIC's sell sentence she was shown, as AIAIC's recording took it (E-DR11; lane A3): the same body, under her press's key; no version where her page names none", async () => {
+    const r = saleRecording("sale_her_sell_answer");
+    const body = r._recorded.request.body as Record<string, unknown>;
+    assert.equal(body["sell_notice_version"], "sell-2", "AIAIC's recording took the version");
+    fresh();
+    queue(r);
+    const got = await server.sell("ann-sell-0000001", {
+      state: String(body["state"]),
+      district: String(body["district"]),
+      crop: String(body["crop"]),
+      quantity_q: Number(body["quantity_q"]),
+      ask_price_per_q: Number(body["ask_price_per_q"]),
+      price_confirmed: body["price_confirmed"] === true,
+      sell_notice_version: "sell-2",
+    });
+    assert.deepEqual(aiaic.sent[0]?.body, body, "her sale's body, as AIAIC took it");
+    assert.equal(aiaic.sent[0]?.key, "ann-sell-0000001", "under her press's key");
+    ok(got.ok, "answered: listed");
+    fresh();
+    queue(r);
+    await server.sell("ann-sell-0000002", {
+      state: "mh",
+      district: "Nashik",
+      crop: "onion",
+      quantity_q: 10,
+      ask_price_per_q: 1800,
+    });
+    ok(
+      !("sell_notice_version" in ((aiaic.sent[0]?.body ?? {}) as Record<string, unknown>)),
+      "no version where her page names none",
+    );
+  });
+
   test("P1 her privacy page says what her trip's Pay asks and where it goes (the check's A2b-02): a phone number only to pay for a real trip, typed once at Pay after AIAIC's sentence, sent through Annapoorna's server to AIAIC, given to Cashfree for that payment and kept by neither app; a practice trip asks none; what the transporter sees of her trip, never her name or number; no line says the app asks for no phone number; the one phone box of her AIAIC screens is the trip's; the page's own date", async () => {
     const APP_DIR = path.join(here, "..");
     const page = fs

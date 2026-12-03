@@ -48,6 +48,7 @@ import {
   type NearbyMandis,
   type ReachedWord,
   type ReferencePrice,
+  type SellNotice,
   type StoragePlan,
   type StorageVerdict,
   type TradeMode,
@@ -524,6 +525,19 @@ function reachedWordOf(raw: unknown): ReachedWord | null {
   };
 }
 
+/** AIAIC's sell sentence, field by field (E-DR11): its current version and the versions it takes; none when AIAIC sends
+ * none or sends it unreadable. */
+function sellNoticeOf(raw: unknown): SellNotice | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const version = typeof r["version"] === "string" ? r["version"] : "";
+  if (!version) return null;
+  const versions = Array.isArray(r["versions"])
+    ? r["versions"].filter((v): v is string => typeof v === "string" && v.length > 0)
+    : [];
+  return { version, versions };
+}
+
 function stepsOf(raw: unknown): { buyer_paid: boolean; sent: boolean; reached: boolean } | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
@@ -618,6 +632,8 @@ export function mineForBrowser(raw: unknown): AiaicMine {
     x_destination: xd && typeof xd === "object" ? pick(xd, X_DEST_KEYS) : null,
     collect_then_pay: r["collect_then_pay"] === true,
     x_notice: noticeOf(r["x_notice"]),
+    // THE SELL SENTENCE AIAIC HOLDS (E-DR11, lane A3): its versions only; AIAIC's English stays here
+    sell_notice: sellNoticeOf(r["sell_notice"]),
     // HER TRIPS (29 Nov 2026, lane A2b): each by her own view, field by field (`herTripsOf`); none when AIAIC sends none
     trips: herTripsOf(r["trips"]),
   });
@@ -825,6 +841,8 @@ export type SellInput = {
   grade?: string | null | undefined;
   price_confirmed?: boolean | undefined;
   taluka?: string | undefined;
+  /** the version of AIAIC's sell sentence her check step showed her (E-DR11): sent only when AIAIC holds one */
+  sell_notice_version?: string | undefined;
 };
 
 export async function sell(
@@ -841,6 +859,7 @@ export async function sell(
   if (d.taluka) body["taluka"] = d.taluka;
   if (d.grade) body["grade"] = d.grade;
   if (d.price_confirmed) body["price_confirmed"] = true;
+  if (d.sell_notice_version) body["sell_notice_version"] = d.sell_notice_version;
   const r = await write<Record<string, unknown>>("/farmer/trade/listings", key, body);
   if (!r.ok) return r;
   return { ok: true, data: { listing_id: String(r.data["listing_id"] ?? "") } };

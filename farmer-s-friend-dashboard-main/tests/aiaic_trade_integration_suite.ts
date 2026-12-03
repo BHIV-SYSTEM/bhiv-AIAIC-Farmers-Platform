@@ -243,6 +243,9 @@ test("A1 only what the screens show leaves the server (no contact path, no ids o
     "x_notice",
     // 29 Nov 2026 (lane A2b): her trips, each by her own view field by field (`herTripsOf`; the her-trip suite's T1)
     "trips",
+    // 3 Dec 2026 (lane A3, E-DR11): AIAIC's sell sentence, its versions only (its English stays on her server; the
+    // her-trip suite's Q4 and the sell kit's KA24)
+    "sell_notice",
   ]);
   for (const name of MINE_FIXTURES) {
     const raw = answer<Record<string, unknown>>(name);

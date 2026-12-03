@@ -81,6 +81,8 @@ export const sellProduce = createServerFn({ method: "POST" })
         grade: z.enum(["A", "B", "C"]).nullable().optional(),
         price_confirmed: z.boolean().optional(),
         taluka: z.string().trim().max(80).optional(),
+        // the sell sentence's version she was shown (E-DR11, lane A3)
+        sell_notice_version: z.string().trim().min(1).max(40).optional(),
       })
       .parse(d),
   )

@@ -262,9 +262,37 @@ export type AiaicMine = {
   orders: AiaicOrder[];
   /** Her trips, each by her own view (`aiaic-her-trip.ts`; 29 Nov 2026, lane A2b): none when AIAIC sends none. */
   trips?: HerTrip[] | undefined;
+  /** THE SELL SENTENCE AIAIC HOLDS (E-DR11; lane A3, 3 Dec 2026): its current version and every version it still takes;
+   *  none from an AIAIC without it (her earlier sentence, no version sent). */
+  sell_notice?: SellNotice | null | undefined;
 };
 
 /** What the server adds to her answer: the names of crops and districts in her language, from AIAIC's own lists. */
+/** AIAIC's sell sentence (`GET /farmer/trade` `sell_notice`, its E-DR11): the version she must be shown now and every
+ *  version AIAIC still takes on a sale (the lot keeps the version of the words she was shown). AIAIC's own English
+ *  stays on her server: her app words each version it holds in her language (`aiaic.sell.notice.<version>`). */
+export type SellNotice = { version: string; versions: string[] };
+/** The versions of the sell sentence her app holds words for (en, mr, hi), newest first. */
+export const SELL_NOTICE_WORDS: readonly string[] = ["sell-2", "sell-1"];
+/**
+ * THE SELL SENTENCE HER CHECK STEP SHOWS, AND THE VERSION HER SALE SENDS (E-DR11; lane A3): AIAIC's current version when
+ * her app holds its words; else the newest version AIAIC still takes whose words her app holds (AIAIC keeps on the lot
+ * the version she truly read); none when AIAIC sends no sell sentence (an AIAIC without it: her earlier sentence, and no
+ * version sent); `held` when AIAIC takes no version her app holds words for (her press is held, said in her words).
+ * Decided by AIAIC's answer only.
+ */
+export function sellNoticeShown(sn: SellNotice | null | undefined): {
+  version: string | null;
+  held: boolean;
+} {
+  if (!sn) return { version: null, held: false };
+  const takes = new Set(sn.versions.length ? sn.versions : [sn.version]);
+  if (takes.has(sn.version) && SELL_NOTICE_WORDS.includes(sn.version))
+    return { version: sn.version, held: false };
+  const held = SELL_NOTICE_WORDS.find((v) => takes.has(v));
+  return held ? { version: held, held: false } : { version: null, held: true };
+}
+
 export type MineForScreen = {
   mine: AiaicMine;
   cropNames: Record<string, string>;
