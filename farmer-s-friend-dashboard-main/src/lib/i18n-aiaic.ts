@@ -478,6 +478,19 @@ export const AIAIC_EN: Dict = {
   "aiaic.refused.offer_not_found": "This offer is no longer here.",
   "aiaic.refused.listing_not_found": "This sale is no longer here.",
   "aiaic.refused.order_not_found": "This sale is no longer here.",
+  // her "It reached me" after AIAIC's team's hand transfer (Q37; lane A3, 3 Dec 2026): her own word, never AIAIC's check
+  "aiaic.reached.ask":
+    "AIAIC's team sent your money by a bank transfer made by hand. Once it is in your bank, you can say so here.",
+  "aiaic.reached.note":
+    "This is your own word: AIAIC does not check it with your bank, and it moves no money.",
+  "aiaic.reached.press": "It reached me",
+  "aiaic.reached.said":
+    "You said the money reached you ({day}): your own word, not checked by AIAIC.",
+  "aiaic.reached.off":
+    "AIAIC's team has turned off saying it here: your sale reads \"sent\", as AIAIC's team recorded the bank transfer.",
+  "aiaic.refused.no_hand_transfer":
+    "Only a bank transfer AIAIC's team made by hand waits for your word: this sale's newest payment is not one.",
+  "aiaic.refused.her_word_off": "AIAIC's team has turned off saying it here.",
   "aiaic.refused.not_found": "That is not held in AIAIC.",
   "aiaic.refused.made_before_consent_withdrawn":
     "This was asked before you withdrew your consent, so it is not done now.",
@@ -1882,6 +1895,18 @@ export const AIAIC_MR: Dict = {
   "aiaic.refused.offer_not_found": "ही ऑफर आता इथे नाही.",
   "aiaic.refused.listing_not_found": "ही विक्री आता इथे नाही.",
   "aiaic.refused.order_not_found": "ही विक्री आता इथे नाही.",
+  "aiaic.reached.ask":
+    "AIAIC च्या टीमने तुमचे पैसे हाताने केलेल्या बँक हस्तांतरणाने पाठवले. ते तुमच्या बँकेत आले की इथे तसे सांगा.",
+  "aiaic.reached.note":
+    "हा तुमचा स्वतःचा शब्द आहे: AIAIC तो तुमच्या बँकेकडे तपासत नाही, आणि त्याने कोणतेही पैसे हलत नाहीत.",
+  "aiaic.reached.press": "पैसे मला मिळाले",
+  "aiaic.reached.said":
+    "तुम्ही सांगितले की पैसे तुम्हाला मिळाले ({day}): तुमचा स्वतःचा शब्द, AIAIC ने न तपासलेला.",
+  "aiaic.reached.off":
+    'AIAIC च्या टीमने इथे हे सांगणे बंद केले आहे: AIAIC च्या टीमने बँक हस्तांतरण नोंदवले तसे तुमची विक्री "पाठवले" असे दाखवते.',
+  "aiaic.refused.no_hand_transfer":
+    "फक्त AIAIC च्या टीमने हाताने केलेले बँक हस्तांतरणच तुमच्या शब्दाची वाट पाहते: या विक्रीचे सर्वात नवे पेमेंट तसे नाही.",
+  "aiaic.refused.her_word_off": "AIAIC च्या टीमने इथे हे सांगणे बंद केले आहे.",
   "aiaic.refused.not_found": "हे AIAIC कडे नाही.",
   "aiaic.refused.made_before_consent_withdrawn":
     "हे तुम्ही संमती मागे घेण्यापूर्वी विचारले होते, म्हणून आता केले जात नाही.",
@@ -3285,6 +3310,18 @@ export const AIAIC_HI: Dict = {
   "aiaic.refused.offer_not_found": "यह ऑफ़र अब यहाँ नहीं है।",
   "aiaic.refused.listing_not_found": "यह बिक्री अब यहाँ नहीं है।",
   "aiaic.refused.order_not_found": "यह बिक्री अब यहाँ नहीं है।",
+  "aiaic.reached.ask":
+    "AIAIC की टीम ने आपका पैसा हाथ से किए गए बैंक ट्रांसफ़र से भेजा। आपके बैंक में आ जाने पर आप यहाँ ऐसा कह सकते हैं।",
+  "aiaic.reached.note":
+    "यह आपका अपना शब्द है: AIAIC इसे आपके बैंक से नहीं जाँचता, और इससे कोई पैसा नहीं हिलता।",
+  "aiaic.reached.press": "पैसा मुझे मिल गया",
+  "aiaic.reached.said":
+    "आपने कहा कि पैसा आपको मिल गया ({day}): आपका अपना शब्द, AIAIC द्वारा न जाँचा गया।",
+  "aiaic.reached.off":
+    'AIAIC की टीम ने यहाँ यह कहना बंद किया है: AIAIC की टीम ने बैंक ट्रांसफ़र जैसा दर्ज किया, वैसे आपकी बिक्री "भेजा गया" दिखाती है।',
+  "aiaic.refused.no_hand_transfer":
+    "केवल AIAIC की टीम द्वारा हाथ से किया गया बैंक ट्रांसफ़र ही आपके शब्द की प्रतीक्षा करता है: इस बिक्री का सबसे नया भुगतान वैसा नहीं है।",
+  "aiaic.refused.her_word_off": "AIAIC की टीम ने यहाँ यह कहना बंद किया है।",
   "aiaic.refused.not_found": "यह AIAIC के पास नहीं है।",
   "aiaic.refused.made_before_consent_withdrawn":
     "यह आपकी सहमति वापस लेने से पहले माँगा गया था, इसलिए अब नहीं किया जाता।",

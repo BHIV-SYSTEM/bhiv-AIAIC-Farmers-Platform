@@ -467,6 +467,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
           collectThenPay={collectThenPay}
           notice={(data.mine as { x_notice?: XNotice | null }).x_notice}
           calledOff={order.order_state === "cancelled"}
+          orderId={order.order_id}
         />
         <MoneyCard order={order} />
         {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b); where it opens, her ways'
@@ -539,6 +540,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
         collectThenPay={(data.mine as { collect_then_pay?: boolean }).collect_then_pay === true}
         notice={(data.mine as { x_notice?: XNotice | null }).x_notice}
         calledOff={order.order_state === "cancelled"}
+        orderId={order.order_id}
       />
       <MoneyCard order={order} />
       {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b); where it opens, her ways'

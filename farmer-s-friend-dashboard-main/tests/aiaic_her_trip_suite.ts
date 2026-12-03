@@ -164,6 +164,36 @@ function recording(name: string): Recording {
   readFrom[name] = "her fixtures (the trip manifest's sha256)";
   return JSON.parse(fs.readFileSync(hers, "utf-8")) as Recording;
 }
+/** AIAIC's commit her sale's newer recordings come from (lane D2's last of push 2b-3, 3 Dec 2026). */
+const SALE_COMMIT = "44ca250186e50425e5f8581404f8d407b14bc91b";
+const SALE_MANIFEST = path.join(FIXTURES, "sale_recording_manifest.json");
+/** A recording of her sale's newer steps (Q37, the versioned sell sentence, her contact notices: lane A3), held to the
+ * sha256 `sale_recording_manifest.json` names, made by `tests/tools/record_her_sale_answers.py` from AIAIC's named commit. */
+function saleRecording(name: string): Recording {
+  const hers = path.join(FIXTURES, `${name}.json`);
+  ok(
+    fs.existsSync(hers),
+    `${name}.json is not in her fixtures: record them again (tests/tools/record_her_sale_answers.py)`,
+  );
+  const manifest = JSON.parse(fs.readFileSync(SALE_MANIFEST, "utf-8")) as {
+    aiaic_commit: string;
+    files: Record<string, { sha256?: string }>;
+  };
+  assert.equal(
+    manifest.aiaic_commit,
+    SALE_COMMIT,
+    "her sale's recordings are of AIAIC's named commit",
+  );
+  const held = manifest.files[`${name}.json`]?.sha256;
+  ok(held, `${name}.json is in her fixtures but named by no manifest: record it again`);
+  assert.equal(
+    createHash("sha256").update(lfBytes(hers)).digest("hex"),
+    held,
+    `${name}.json is not the file the sale manifest names`,
+  );
+  readFrom[name] = "her fixtures (the sale manifest's sha256)";
+  return JSON.parse(fs.readFileSync(hers, "utf-8")) as Recording;
+}
 /** The trip a recording is about (its scene's), from its `GET /farmer/trade` answer. */
 function sceneTrip(r: Recording, id = r._recorded.scene["trip_id"]): Record<string, unknown> {
   const trips = (r.answer["trips"] ?? []) as Record<string, unknown>[];
@@ -246,6 +276,7 @@ async function loadApp() {
   const accountServer = await import("../src/lib/aiaic-account.server");
   const identity = await import("../src/lib/aiaic-identity.server");
   const { TripCard, SaleTrip } = await import("../src/components/farm/aiaic/TripSteps");
+  const { FromAiaicCard } = await import("../src/components/farm/aiaic/FromAiaicCard");
   const { CrisisFirst } = await import("../src/components/farm/aiaic/CrisisFirst");
   const { TripWaysTiles } = await import("../src/components/farm/aiaic/TripWaysTiles");
   const { scanFirst } = await import("../src/lib/aiaic-account.functions");
@@ -271,6 +302,7 @@ async function loadApp() {
     identity,
     TripCard,
     SaleTrip,
+    FromAiaicCard,
     shared,
   };
 }
@@ -431,6 +463,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     payMyTrip: app.fns.payMyTrip,
     sayHandedOver: app.fns.sayHandedOver,
     callOffMyTrip: app.fns.callOffMyTrip,
+    // her "It reached me" (Q37, lane A3)
+    sayItReachedMe: app.fns.sayItReachedMe,
     // AIAIC's crisis reader as every page asks it (the REAL `scanFirst`, its validator and its handler; the header)
     scanFirst: app.scanFirst,
   };
@@ -468,11 +502,13 @@ function suite(app: App, window: Window & typeof globalThis) {
                   })
                 : name === "sayHandedOver"
                   ? await server.sayHandedOver(s["key"] ?? "", s["trip_id"] ?? "")
-                  : await server.callOffMyTrip(
-                      s["key"] ?? "",
-                      s["trip_id"] ?? "",
-                      s["reason_code"] ?? "",
-                    );
+                  : name === "sayItReachedMe"
+                    ? await server.sayItReachedMe(s["key"] ?? "", s["order_id"] ?? "")
+                    : await server.callOffMyTrip(
+                        s["key"] ?? "",
+                        s["trip_id"] ?? "",
+                        s["reason_code"] ?? "",
+                      );
           return { ...ctx, result };
         }
         unanswered.push(String(name ?? "a server function this suite does not know"));
@@ -1799,6 +1835,194 @@ function suite(app: App, window: Window & typeof globalThis) {
       } finally {
         await p.unmount();
       }
+    }
+  });
+
+  // =================================================== her word after a hand transfer (Q37; lane A3, 3 Dec 2026)
+  const REACHED = {
+    can: saleRecording("sale_her_mine_reached_can_say"),
+    said: saleRecording("sale_her_mine_reached_said"),
+    off: saleRecording("sale_her_mine_reached_off"),
+    answer: saleRecording("sale_her_reached_answer"),
+    again: saleRecording("sale_her_reached_again"),
+    refusedOff: saleRecording("sale_her_reached_off"),
+    noHand: saleRecording("sale_her_reached_no_hand_transfer"),
+  };
+  /** Her order a recording is about (its scene's), as her server hands it to her page. */
+  const herOrder = (r: Recording) => {
+    const mine = server.mineForBrowser(r.answer) as {
+      orders: { order_id: string; from_aiaic?: Record<string, unknown> | null }[];
+      collect_then_pay?: boolean;
+    };
+    const o = mine.orders.find((x) => x.order_id === r._recorded.scene["order_id"]);
+    ok(o, `the recording holds its scene's order ${r._recorded.scene["order_id"]}`);
+    return { order: o, collectThenPay: mine.collect_then_pay === true, mine };
+  };
+  const reachedCard = (lang: Lang, r: Recording) => {
+    const { order, collectThenPay } = herOrder(r);
+    return mount(lang, () =>
+      h(app.FromAiaicCard, {
+        money: order.from_aiaic as never,
+        dest: null,
+        collectThenPay,
+        orderId: order.order_id,
+      }),
+    );
+  };
+
+  test("Q1 her word after a hand transfer is read from AIAIC's answer field by field (`from_aiaic.reached_word`): may she say it, AIAIC's code for why not, whether she said it and when; AIAIC's English sentence and its code stay on her server", () => {
+    const read = (r: Recording) => herOrder(r).order.from_aiaic?.["reached_word"];
+    assert.deepEqual(
+      read(REACHED.can),
+      { can_say: true, why_not: null, said: false, said_at: null },
+      "the team's hand transfer recorded: she may say it",
+    );
+    const said = (
+      REACHED.said.answer["orders"] as { order_id: string; from_aiaic: Record<string, unknown> }[]
+    ).find((o) => o.order_id === REACHED.said._recorded.scene["order_id"])?.from_aiaic[
+      "reached_word"
+    ] as Record<string, unknown>;
+    assert.deepEqual(
+      read(REACHED.said),
+      { can_say: false, why_not: "already_said", said: true, said_at: said["said_at"] },
+      "said: hers, and when",
+    );
+    assert.deepEqual(
+      read(REACHED.off),
+      { can_say: false, why_not: "her_word_off", said: false, said_at: null },
+      "the owner's setting off",
+    );
+    const left = JSON.stringify(herOrder(REACHED.said).mine);
+    ok(!left.includes(String(said["said"])), "AIAIC's English sentence stays on her server");
+    ok(!left.includes("farmer.money.she_said_it_reached"), "and its code");
+  });
+
+  test("Q2 her press \"It reached me\": ONE request to AIAIC's route on her own order, its body exactly {} under her press's key, read again after; a second press answered as said once; a refusal said in her words, never its code", async () => {
+    const { order } = herOrder(REACHED.can);
+    const at = `/farmer/trade/orders/${order.order_id}/it-reached-me`;
+    for (const [what, r] of [
+      ["her press", REACHED.answer],
+      ["her press again", REACHED.again],
+    ] as const) {
+      fresh();
+      queue(r);
+      const got = await server.sayItReachedMe("ann-reached-00001", order.order_id);
+      assert.equal(aiaic.sent.length, 1, `${what}: one request`);
+      assert.equal(aiaic.sent[0]?.path, at, `${what}: her own order's route`);
+      assert.equal(aiaic.sent[0]?.raw, "{}", `${what}: the body is the press alone`);
+      assert.equal(aiaic.sent[0]?.key, "ann-reached-00001", `${what}: under her press's key`);
+      ok(got.ok, `${what}: answered`);
+    }
+    // her finger on her card: one press, one request
+    fresh();
+    queue(REACHED.answer);
+    const page = await reachedCard("en", REACHED.can);
+    try {
+      await tap(page.q('[data-testid="aiaic-reached-press"]'), "It reached me");
+      await settle(200);
+      assert.deepEqual(
+        aiaic.sent.map((s) => [s.method, s.path, s.raw]),
+        [["POST", at, "{}"]],
+        "her press: one request, the press alone",
+      );
+      ok(/^ann-/.test(aiaic.sent[0]?.key ?? ""), "under a key of her press");
+    } finally {
+      await page.unmount();
+    }
+    // AIAIC refuses (the owner's setting turned off since her page read it; no hand transfer): her words
+    for (const [r, code] of [
+      [REACHED.refusedOff, "her_word_off"],
+      [REACHED.noHand, "no_hand_transfer"],
+    ] as const) {
+      for (const lang of ["en", "mr", "hi"] as const) {
+        fresh();
+        aiaic.queue.push({
+          method: "POST",
+          path: at,
+          status: r._recorded.status,
+          body: r.answer,
+        });
+        const p = await reachedCard(lang, REACHED.can);
+        try {
+          await tap(p.q('[data-testid="aiaic-reached-press"]'), "It reached me");
+          await settle(200);
+          ok(
+            p.text().includes(words(lang, `aiaic.refused.${code}`)),
+            `${lang} ${code}: her words for AIAIC's refusal`,
+          );
+          ok(!p.text().includes(code), `${lang} ${code}: never the code`);
+        } finally {
+          await p.unmount();
+        }
+      }
+    }
+  });
+
+  test("Q3 her payout card says her word only as AIAIC says it may be said: the press with the line that it is her own word, never checked and moving no money, while she may; after it, her word said as HERS with its day and no press; with the owner's setting off, that line and no press; none where AIAIC sends none; no English but AIAIC's name on a Marathi or Hindi card", async () => {
+    for (const lang of ["en", "mr", "hi"] as const) {
+      const can = await reachedCard(lang, REACHED.can);
+      try {
+        ok(can.q('[data-testid="aiaic-reached-press"]'), `${lang}: the press, while she may`);
+        assert.equal(
+          can.q('[data-testid="aiaic-reached-note"]')?.textContent,
+          words(lang, "aiaic.reached.note"),
+          `${lang}: her own word, never checked, moving no money`,
+        );
+        if (lang !== "en")
+          ok(
+            !/[A-Za-z]{2,}/.test(
+              (can.q('[data-testid="aiaic-reached"]')?.textContent ?? "").replace(/AIAIC/g, ""),
+            ),
+            `${lang}: no English word but AIAIC's name`,
+          );
+      } finally {
+        await can.unmount();
+      }
+      const said = await reachedCard(lang, REACHED.said);
+      try {
+        const at = String(
+          herOrder(REACHED.said).order.from_aiaic?.["reached_word"]
+            ? (
+                herOrder(REACHED.said).order.from_aiaic?.["reached_word"] as Record<string, unknown>
+              )["said_at"]
+            : "",
+        );
+        assert.equal(
+          said.q('[data-testid="aiaic-reached-said"]')?.textContent,
+          fill(lang, "aiaic.reached.said", { day: app.trade.dayOf(at) }),
+          `${lang}: her word, as hers, with its day`,
+        );
+        ok(!said.q('[data-testid="aiaic-reached-press"]'), `${lang}: no press once said`);
+      } finally {
+        await said.unmount();
+      }
+      const off = await reachedCard(lang, REACHED.off);
+      try {
+        assert.equal(
+          off.q('[data-testid="aiaic-reached-off"]')?.textContent,
+          words(lang, "aiaic.reached.off"),
+          `${lang}: the owner's setting off, said`,
+        );
+        ok(!off.q('[data-testid="aiaic-reached-press"]'), `${lang}: no press while it is off`);
+      } finally {
+        await off.unmount();
+      }
+    }
+    // AIAIC sends no word to say (her newest send is no hand transfer): nothing of it is drawn
+    const { order, collectThenPay } = herOrder(REACHED.can);
+    const none = await mount("en", () =>
+      h(app.FromAiaicCard, {
+        money: { ...(order.from_aiaic as Record<string, unknown>), reached_word: null } as never,
+        dest: null,
+        collectThenPay,
+        orderId: order.order_id,
+      }),
+    );
+    try {
+      ok(none.q('[data-testid="aiaic-from-aiaic"]'), "her payout card");
+      ok(!none.q('[data-testid="aiaic-reached"]'), "nothing of her word where AIAIC sends none");
+    } finally {
+      await none.unmount();
     }
   });
 

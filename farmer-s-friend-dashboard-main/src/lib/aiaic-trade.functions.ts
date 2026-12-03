@@ -127,6 +127,14 @@ export const reportPayment = createServerFn({ method: "POST" })
     return report(data.key, data.order_id, data.what);
   });
 
+/** Her "It reached me" after AIAIC's team's hand transfer (Q37): her press, its key and her order, nothing else. */
+export const sayItReachedMe = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({ key: pressKey, order_id: orderId }).strict().parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<true>> => {
+    const { sayItReachedMe: say } = await import("./aiaic-trade.server");
+    return say(data.key, data.order_id);
+  });
+
 /** AIAIC's commission as its server holds it now (its public GET /payments/pricing), for the pricing page. */
 export const getAiaicPricing = createServerFn({ method: "GET" }).handler(
   async (): Promise<AiaicResult<AiaicPricing>> => {

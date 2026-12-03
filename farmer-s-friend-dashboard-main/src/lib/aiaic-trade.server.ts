@@ -46,6 +46,7 @@ import {
   type BuyersLooking,
   type MineForScreen,
   type NearbyMandis,
+  type ReachedWord,
   type ReferencePrice,
   type StoragePlan,
   type StorageVerdict,
@@ -507,6 +508,22 @@ const SENDING_KEYS = [
 ] as const;
 
 /** Her steps as AIAIC says them (audit of 28 Oct 2026, MONEY-11): three facts, never worked out here. */
+/** Her word after a hand transfer as AIAIC says it may be said (Q37, `from_aiaic.reached_word`), field by field: null when
+ * AIAIC sends none (her newest send is no hand transfer, or an AIAIC without it). AIAIC's English sentence and its code
+ * are read only as "said" (her app words it). */
+function reachedWordOf(raw: unknown): ReachedWord | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const why = r["why_not"];
+  const code = why && typeof why === "object" ? (why as Record<string, unknown>)["code"] : null;
+  return {
+    can_say: r["can_say"] === true,
+    why_not: typeof code === "string" ? code : null,
+    said: typeof r["said"] === "string" && r["said"].length > 0,
+    said_at: typeof r["said_at"] === "string" ? r["said_at"] : null,
+  };
+}
+
 function stepsOf(raw: unknown): { buyer_paid: boolean; sent: boolean; reached: boolean } | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
@@ -587,6 +604,8 @@ export function mineForBrowser(raw: unknown): AiaicMine {
         m["steps"] = stepsOf((fa as Record<string, unknown>)["steps"]);
         // WHAT AIAIC HOLDS FOR HER NOW (Round 2, R2-2's `holds`): her own amount, since when, why it waits (a closed code)
         m["holds"] = holdsOf((fa as Record<string, unknown>)["holds"]);
+        // HER WORD AFTER A HAND TRANSFER (Q37, lane A3): whether AIAIC lets her say it, and whether she did
+        m["reached_word"] = reachedWordOf((fa as Record<string, unknown>)["reached_word"]);
         order["from_aiaic"] = m;
       }
       if (src["money"] && typeof src["money"] === "object")
@@ -863,6 +882,21 @@ export async function answerGroupPlan(
     `/farmer/trade/group-plans/${encodeURIComponent(planId)}/answer`,
     key,
     { answer },
+  );
+  return r.ok ? { ok: true, data: true } : r;
+}
+
+/**
+ * HER "IT REACHED ME" AFTER A HAND TRANSFER (Q37; AIAIC's `POST /farmer/trade/orders/{order_id}/it-reached-me`, lane A3,
+ * 3 Dec 2026): the press itself and nothing else (AIAIC's body takes no field), under her press's key. AIAIC keeps it as
+ * HER word, never checks it, and moves no money; its refusals (`no_hand_transfer`, `her_word_off`, `order_not_found`,
+ * `no_sale_record`) come back as AIAIC's problem.
+ */
+export async function sayItReachedMe(key: string, orderId: string): Promise<AiaicResult<true>> {
+  const r = await write<unknown>(
+    `/farmer/trade/orders/${encodeURIComponent(orderId)}/it-reached-me`,
+    key,
+    {},
   );
   return r.ok ? { ok: true, data: true } : r;
 }

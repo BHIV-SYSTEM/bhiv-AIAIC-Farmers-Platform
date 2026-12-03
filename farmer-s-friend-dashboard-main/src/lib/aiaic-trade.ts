@@ -1653,6 +1653,21 @@ export type FromAiaic = {
   /** What AIAIC holds for her now (Round 2, R2-2's `from_aiaic.holds`): null until the buyer has paid in full, on a sale
    * called off, and once her money left AIAIC; when absent, as before. */
   holds?: Holds | null;
+  /** HER WORD AFTER A HAND TRANSFER (Q37; AIAIC's `from_aiaic.reached_word`, lane A3, 3 Dec 2026): present only while
+   *  her sale's newest send is the bank transfer AIAIC's team made by hand and recorded with its UTR. When absent, as
+   *  before. */
+  reached_word?: ReachedWord | null;
+};
+
+/** Her "It reached me" as AIAIC says it may be said (`from_aiaic.reached_word`): `can_say` while AIAIC's owner's setting
+ *  lets her say it and she has not; `why_not` AIAIC's closed code (`already_said`, `her_word_off`); `said` once she said it
+ *  (HER OWN WORD, never checked by AIAIC: AIAIC's own sentence is English, so her app says it in her words), `said_at`
+ *  when. Every state is AIAIC's answer: no rule of hers decides it. */
+export type ReachedWord = {
+  can_say: boolean;
+  why_not: string | null;
+  said: boolean;
+  said_at: string | null;
 };
 
 /** WHY AIAIC STILL HOLDS HER MONEY, AIAIC's closed codes (`from_aiaic.holds.waits_for`, its `farmer_payout.WAITS_FOR`): the
