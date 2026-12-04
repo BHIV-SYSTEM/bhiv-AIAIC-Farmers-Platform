@@ -7,6 +7,7 @@
  * and GET /transport/nearby-mandis. Only the fields this app reads are typed here; nothing in this file calls the
  * network, so the browser and the server share it, and the tests read it with recorded answers.
  */
+import type { ContactPath, HerContact } from "./aiaic-contact";
 import type { HerTrip } from "./aiaic-her-trip";
 
 // ------------------------------------------------------------------------------------------------ the answers
@@ -116,7 +117,23 @@ export type AiaicStep = {
   /** How the step is known, AIAIC's code (`evidence_kind`, Round 2): `buyer_confirmed` is the buyer's own "It arrived";
    * null when AIAIC sent none or a code not in its list (`EVIDENCE_KINDS`). */
   evidence_kind?: string | null | undefined;
+  /** A step AIAIC's team marked as recorded in error (the Crowe round's T2B-09, AIAIC's `correction`, status
+   *  `corrected`): why, from AIAIC's closed list (`CORRECTION_REASONS`; a code outside it is none), and when. */
+  correction?: { reason: string | null; at: string | null } | null | undefined;
 };
+
+/** Why AIAIC's team marked a step as recorded in error (AIAIC's `trade.store.CORRECTION_REASONS`, a closed list). */
+export const CORRECTION_REASONS = ["wrong_order", "did_not_happen", "wrong_stage"] as const;
+
+/** A corrected step's reason in her words, or null (none sent, or a code outside AIAIC's list). */
+export function correctionWords(
+  t: (key: string, vars?: Record<string, string | number>) => string,
+  reason: string | null | undefined,
+): string | null {
+  return reason && (CORRECTION_REASONS as readonly string[]).includes(reason)
+    ? t(`aiaic.step.correction.${reason}`)
+    : null;
+}
 
 /** HOW A STEP IS KNOWN, AIAIC's closed list (its `trade.store.EVIDENCE_KINDS`, Round 2): a code not in it is none. */
 export const EVIDENCE_KINDS = [
@@ -148,8 +165,40 @@ export type AiaicPayment = {
   link_made: boolean;
   not_onward?: string | null | undefined;
   refund_owed_inr?: number | null | undefined;
-  refund_note?: string | null | undefined;
+  /** THE REFUND LINE BY ITS CODE (AIAIC's `refund_said`, lane D1's F1, 30 Nov 2026), read by her server field by field:
+   *  `refund_owed` (nothing recorded), `refund_part_recorded` (the team recorded part of the buyer's refund, made in the
+   *  payment company's dashboard: the rest owed), `refund_recorded` (all of it recorded), with that record's day; its
+   *  references (the payment company's) stay on her server. None from an AIAIC before it, or on a sale not called off
+   *  after its buyer paid. */
+  refund_note_code?: RefundNoteCode | null | undefined;
 };
+
+/** AIAIC's refund codes her app words (AIAIC's `REFUND_NOTES`, a closed list). */
+export const REFUND_CODES = ["refund_owed", "refund_part_recorded", "refund_recorded"] as const;
+export type RefundNoteCode = {
+  code: (typeof REFUND_CODES)[number];
+  values: { day: string | null };
+};
+
+/**
+ * HER SALE CALLED OFF AFTER ITS BUYER PAID: WHAT IS OWED BACK TO THE BUYER (the Crowe round's AUD-ANN-F10; lane D1's
+ * refund line; lane A3, 3 Dec 2026), only as AIAIC says it: the amount still owed back (`refund_owed_inr`, never below
+ * nothing) and whether AIAIC's team recorded part or all of the buyer's refund, with its day. Null when AIAIC says no
+ * refund is owed on the sale (it was not called off after its buyer paid). Never her money: nothing of it is hers.
+ */
+export type RefundSaid = { owedInr: number; recorded: "part" | "all" | null; day: string | null };
+export function refundSaid(payment: AiaicPayment | null | undefined): RefundSaid | null {
+  const owed = payment?.refund_owed_inr;
+  if (typeof owed !== "number" || !Number.isFinite(owed)) return null;
+  const code = payment?.refund_note_code?.code ?? null;
+  const recorded =
+    code === "refund_recorded" ? "all" : code === "refund_part_recorded" ? "part" : null;
+  return {
+    owedInr: Math.max(owed, 0),
+    recorded,
+    day: recorded ? (payment?.refund_note_code?.values.day ?? null) : null,
+  };
+}
 
 export type AiaicSay = { key: string; values: Record<string, Json> } | null;
 
@@ -250,6 +299,10 @@ export type AiaicOrder = {
   pool?: AiaicPool | null | undefined;
   /** AIAIC's one word for where the order stands, and whom it waits on (`laneOf`); null when AIAIC sent none. */
   lane?: Lane | null | undefined;
+  /** HER CONTACT CHOICE ON THIS SALE (lane A4; AIAIC's contract 17e): the state, the options, her number's last two
+   *  digits, her call code, the buyer's business number while her (A) is live, the times, AIAIC's staff's looks and what
+   *  she may press (`herContactOf`); null when AIAIC sends none. */
+  contact?: HerContact | null | undefined;
 };
 
 export type AiaicMine = {
@@ -262,7 +315,39 @@ export type AiaicMine = {
   orders: AiaicOrder[];
   /** Her trips, each by her own view (`aiaic-her-trip.ts`; 29 Nov 2026, lane A2b): none when AIAIC sends none. */
   trips?: HerTrip[] | undefined;
+  /** THE SELL SENTENCE AIAIC HOLDS (E-DR11; lane A3, 3 Dec 2026): its current version and every version it still takes;
+   *  none from an AIAIC without it (her earlier sentence, no version sent). */
+  sell_notice?: SellNotice | null | undefined;
+  /** AIAIC'S CONTACT PATH FOR HER SALES (lane A4; contract 17e): whether it is on, AIAIC's line with its days and hours,
+   *  the grievance contact, the emergency number, how long a number is kept, and the notice in her language with its
+   *  version and its parts for listening (`contactPathOf`); null when AIAIC sends none. */
+  contact_path?: ContactPath | null | undefined;
 };
+
+/** AIAIC's sell sentence (`GET /farmer/trade` `sell_notice`, its E-DR11): the version she must be shown now and every
+ *  version AIAIC still takes on a sale (the lot keeps the version of the words she was shown). AIAIC's own English
+ *  stays on her server: her app words each version it holds in her language (`aiaic.sell.notice.<version>`). */
+export type SellNotice = { version: string; versions: string[] };
+/** The versions of the sell sentence her app holds words for (en, mr, hi), newest first. */
+export const SELL_NOTICE_WORDS: readonly string[] = ["sell-2", "sell-1"];
+/**
+ * THE SELL SENTENCE HER CHECK STEP SHOWS, AND THE VERSION HER SALE SENDS (E-DR11; lane A3): AIAIC's current version when
+ * her app holds its words; else the newest version AIAIC still takes whose words her app holds (AIAIC keeps on the lot
+ * the version she truly read); none when AIAIC sends no sell sentence (an AIAIC without it: her earlier sentence, and no
+ * version sent); `held` when AIAIC takes no version her app holds words for (her press is held, said in her words).
+ * Decided by AIAIC's answer only.
+ */
+export function sellNoticeShown(sn: SellNotice | null | undefined): {
+  version: string | null;
+  held: boolean;
+} {
+  if (!sn) return { version: null, held: false };
+  const takes = new Set(sn.versions.length ? sn.versions : [sn.version]);
+  if (takes.has(sn.version) && SELL_NOTICE_WORDS.includes(sn.version))
+    return { version: sn.version, held: false };
+  const held = SELL_NOTICE_WORDS.find((v) => takes.has(v));
+  return held ? { version: held, held: false } : { version: null, held: true };
+}
 
 /** What the server adds to her answer: the names of crops and districts in her language, from AIAIC's own lists. */
 export type MineForScreen = {
@@ -315,10 +400,15 @@ export const APP_PROBLEMS = [
   "aiaic_account_not_a_farmer",
   "aiaic_account_not_practice",
   "aiaic_unavailable",
+  // a PRESS whose answer did not come back (lane A4, A4-UNAVAILABLE): AIAIC may have taken it, so nothing is claimed of
+  // what it recorded (a read lost is `aiaic_unavailable`: a read changes nothing)
+  "aiaic_answer_lost",
   "aiaic_timed_out",
   "aiaic_answer_unreadable",
   "aiaic_busy",
   "aiaic_server_busy",
+  // a call this phone could not send, the phone saying it has no network (the Crowe round's T2-ANN-02; `lostCallCode`)
+  "phone_offline",
 ] as const;
 
 export function problem(
@@ -377,15 +467,31 @@ export function pressKeyHolder() {
 }
 
 /**
+ * WHOSE IS A CALL THAT NEVER CAME BACK (the Crowe round's T2-ANN-02; lane A3, 3 Dec 2026): this phone's when the browser
+ * says it has no network now (`navigator.onLine` false: the phone knows it is offline), said as such (`phone_offline`),
+ * never as AIAIC not answering; else AIAIC's. Nothing is sent by itself when the network is back: she presses again (the
+ * same press keeps its key: `answerLanded`). A READ lost is `aiaic_unavailable` ("Nothing was changed": a read changes
+ * nothing); A PRESS lost is `aiaic_answer_lost` (lane A4, A4-UNAVAILABLE): her server may have taken the call and AIAIC
+ * recorded it, so nothing is claimed of what AIAIC recorded; she looks at the page again before pressing again.
+ */
+export function lostCallCode(
+  kind: "read" | "press" = "read",
+): "phone_offline" | "aiaic_unavailable" | "aiaic_answer_lost" {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return "phone_offline";
+  return kind === "press" ? "aiaic_answer_lost" : "aiaic_unavailable";
+}
+
+/**
  * One press's call to this app's server, never left hanging: a call that throws (this server not reached, the page
- * offline, an input this server refuses) is said as "AIAIC is not answering", so the screen says it and gives the
- * buttons back. Every press of the AIAIC screens goes through it (`usePress`).
+ * offline, an input this server refuses) is said as a press whose answer did not come back (`aiaic_answer_lost`: it
+ * may have reached AIAIC; lane A4), or as this phone having no network when the phone says so (`lostCallCode`), so the
+ * screen says it and gives the buttons back. Every press of the AIAIC screens goes through it (`usePress`).
  */
 export async function pressed<T>(run: () => Promise<AiaicResult<T>>): Promise<AiaicResult<T>> {
   try {
     return await run();
   } catch {
-    return { ok: false, problem: problem("aiaic_unavailable") };
+    return { ok: false, problem: problem(lostCallCode("press")) };
   }
 }
 
@@ -422,6 +528,28 @@ export function rupeeRange(
 export function quintals(n: number | null | undefined): string {
   if (typeof n !== "number" || !Number.isFinite(n)) return "—";
   return n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+}
+
+/** Her refund line on her sale's page (lane D1's refund line; lane A3, 3 Dec 2026): what is owed back to the buyer, and
+ * the team's record of part or all of the buyer's refund with its day, in her words; none when no refund is owed. */
+export function refundLines(t: Words, payment: AiaicPayment | null | undefined): string[] {
+  const r = refundSaid(payment);
+  if (!r) return [];
+  const lines: string[] = [];
+  if (r.owedInr > 0) lines.push(t("aiaic.pay.refund_owed", { amount: rupees(r.owedInr) }));
+  if (r.recorded === "part") lines.push(t("aiaic.pay.refund_part_recorded", { day: r.day ?? "—" }));
+  if (r.recorded === "all") lines.push(t("aiaic.pay.refund_recorded", { day: r.day ?? "—" }));
+  return lines;
+}
+
+/** A sale's short reference: the last six letters and digits of AIAIC's own order id (the night run's A5), the same on her
+ * home, her money page and her notices (the Crowe round's AUD-ANN-F6), so two sales of one crop to one buyer are told
+ * apart wherever she reads them. */
+export function saleRef(orderId: string): string {
+  return orderId
+    .replace(/[^A-Za-z0-9]/g, "")
+    .slice(-6)
+    .toUpperCase();
 }
 
 /** A day as YYYY-MM-DD from an ISO time or a day (India's day for a time: the answers' times are UTC). */
@@ -990,7 +1118,8 @@ export function moneyTotals(orders: AiaicOrder[]): {
     // AIAIC collects, then sends her money (its own steps): the send's own amount, else the link's figure for her
     const fa = (o as { from_aiaic?: FromAiaic | null }).from_aiaic;
     const toHer = fa?.sending?.amount_inr ?? fa?.to_her_inr ?? 0;
-    if (fa?.steps?.sent === true) sentToHer += toHer;
+    // what left by the team's record of a smaller send is that send's amount, never her whole amount (WI-A11)
+    if (fa?.steps?.sent === true) sentToHer += fa.smaller_send?.amount_inr ?? toHer;
     if (fa?.steps?.reached === true) settled += toHer;
   }
   const r = (n: number) => Math.round(n * 100) / 100;
@@ -1148,6 +1277,17 @@ export type NearbyMandi = {
 export type NearbyMandis = {
   mandis: NearbyMandi[];
   attribution: TransportAttribution[];
+};
+
+/** The WDRA-registered warehouses of her lot's district, her lot trip's second list (AIAIC's `GET /places/wdra-warehouses`;
+ *  lane A3, 3 Dec 2026): each warehouse's WDRA registration id (sent back as route 20's `to.wdra_id`), its name as WDRA
+ *  prints it (WDRA's own name: AIAIC sends it in no other language) and its district in her language; and AIAIC's caveat
+ *  in her language (the list's date; a registration shows neither space nor that a warehouse takes her crop). `held`
+ *  false: AIAIC holds no WDRA list for the state. */
+export type LotWarehouses = {
+  held: boolean;
+  warehouses: { id: string; name: string; district_shown: string | null }[];
+  caveat: string | null;
 };
 
 /** The vehicle's name in her language (AIAIC's own names; English when a name is missing). */
@@ -1653,6 +1793,36 @@ export type FromAiaic = {
   /** What AIAIC holds for her now (Round 2, R2-2's `from_aiaic.holds`): null until the buyer has paid in full, on a sale
    * called off, and once her money left AIAIC; when absent, as before. */
   holds?: Holds | null;
+  /** HER WORD AFTER A HAND TRANSFER (Q37; AIAIC's `from_aiaic.reached_word`, lane A3, 3 Dec 2026): present only while
+   *  her sale's newest send is the bank transfer AIAIC's team made by hand and recorded with its UTR. When absent, as
+   *  before. */
+  reached_word?: ReachedWord | null;
+  /** THE TEAM'S RECORD OF A SMALLER SEND TO HER (lane D1's WI-A11; AIAIC's `from_aiaic.smaller_send`, lane A3, 3 Dec
+   *  2026): a send AIAIC's team made in the payment company's dashboard and recorded, with its amount in all, the day of
+   *  the newest and the payment company's references (AIAIC gives them so she can trace it with her bank). Her money
+   *  left AIAIC by it (`steps.sent`); AIAIC then holds its own send. Null when none stands (a record marked in error
+   *  holds nothing); absent from an AIAIC before it. */
+  smaller_send?: SmallerSend | null;
+};
+
+export type SmallerSend = { amount_inr: number; made_on: string | null; references: string[] };
+
+/** The team's record of a smaller send to her, in her words (WI-A11), or null when AIAIC holds none. */
+export function smallerSendLine(t: Words, order: AiaicOrder): string | null {
+  const s = (order as { from_aiaic?: FromAiaic | null }).from_aiaic?.smaller_send ?? null;
+  if (!s) return null;
+  return t("aiaic.money.smaller_send", { rs: rupees(s.amount_inr), day: s.made_on ?? "—" });
+}
+
+/** Her "It reached me" as AIAIC says it may be said (`from_aiaic.reached_word`): `can_say` while AIAIC's owner's setting
+ *  lets her say it and she has not; `why_not` AIAIC's closed code (`already_said`, `her_word_off`); `said` once she said it
+ *  (HER OWN WORD, never checked by AIAIC: AIAIC's own sentence is English, so her app says it in her words), `said_at`
+ *  when. Every state is AIAIC's answer: no rule of hers decides it. */
+export type ReachedWord = {
+  can_say: boolean;
+  why_not: string | null;
+  said: boolean;
+  said_at: string | null;
 };
 
 /** WHY AIAIC STILL HOLDS HER MONEY, AIAIC's closed codes (`from_aiaic.holds.waits_for`, its `farmer_payout.WAITS_FOR`): the
@@ -2347,7 +2517,7 @@ export function needsDestination(order: AiaicOrder, mine: AiaicMine): boolean {
  */
 export function groupPaidWords(t: Words, order: AiaicOrder): string | null {
   const fa = (order as { from_aiaic?: FromAiaic | null }).from_aiaic ?? null;
-  if (fa?.sending) return sendingLine(t, order);
+  if (fa?.sending || fa?.smaller_send) return sendingLine(t, order);
   return moneyCard(t, order)?.line ?? (order.payment.link_made ? t(paymentLine(order).key) : null);
 }
 
@@ -2358,6 +2528,9 @@ export function groupPaidWords(t: Words, order: AiaicOrder): string | null {
  * state this app has no words for (never a key).
  */
 export function sendingLine(t: Words, order: AiaicOrder): string | null {
+  // the team's record of a smaller send (WI-A11): her money left AIAIC by it, and AIAIC holds its own send
+  const smaller = smallerSendLine(t, order);
+  if (smaller) return smaller;
   const sending = (order as { from_aiaic?: FromAiaic | null }).from_aiaic?.sending ?? null;
   if (!sending) return null;
   const key = `aiaic.money.status.${sendingSaid(sending)}`;

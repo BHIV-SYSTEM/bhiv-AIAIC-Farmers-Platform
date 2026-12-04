@@ -35,6 +35,9 @@ import {
   namesOf,
   pricingOf,
   problem,
+  CORRECTION_REASONS,
+  REFUND_CODES,
+  type RefundNoteCode,
   type AiaicCrisis,
   type AiaicMine,
   type AiaicPool,
@@ -44,9 +47,13 @@ import {
   type AiaicResult,
   type BuyerDemand,
   type BuyersLooking,
+  type LotWarehouses,
   type MineForScreen,
   type NearbyMandis,
+  type ReachedWord,
   type ReferencePrice,
+  type SellNotice,
+  type SmallerSend,
   type StoragePlan,
   type StorageVerdict,
   type TradeMode,
@@ -65,7 +72,18 @@ import {
   type OtherSideTrip,
   type TripLink,
 } from "./aiaic-her-trip";
+import {
+  contactNoticeOf,
+  contactPathOf,
+  herContactOf,
+  type ContactChoice,
+  type ContactChosen,
+  type ContactReported,
+  type ContactStopped,
+  type ReportReason,
+} from "./aiaic-contact";
 import { buildKind, demoStoreAllowed } from "./demo-store.server";
+import type { Lang } from "./i18n";
 import { isTimeout, outsideFetch } from "./outside-call.server";
 
 export const USERNAME_ENV = "AIAIC_FARMER_USERNAME";
@@ -176,8 +194,20 @@ function crisisOf(body: Record<string, unknown>): AiaicCrisis {
  * `X-AIAIC-Refused`, `server_busy` where the heavy slots were full for everyone.
  */
 export function refusalOf(status: number, body: unknown, refused?: string | null): AiaicProblem {
-  if (status === 429)
+  if (status === 429) {
+    // AIAIC's own limit on her contact choice (five choices on one sale in a day: `too_many_changes`, contract 17e; lane
+    // A4) is said as itself, never as AIAIC being busy; every other 429 as before
+    const busy =
+      body && typeof body === "object" ? (body as Record<string, unknown>)["detail"] : undefined;
+    if (
+      refused !== "server_busy" &&
+      busy &&
+      typeof busy === "object" &&
+      (busy as Record<string, unknown>)["reason_code"] === "too_many_changes"
+    )
+      return problem("too_many_changes", { status });
     return problem(refused === "server_busy" ? "aiaic_server_busy" : "aiaic_busy", { status });
+  }
   const detail =
     body && typeof body === "object" ? (body as Record<string, unknown>)["detail"] : undefined;
   if (detail && typeof detail === "object" && !Array.isArray(detail)) {
@@ -208,6 +238,11 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
   // A SALE CALL IS HERS OR NONE (audit of 28 Oct 2026, PRIVACY-09): it never falls back to a shared account, so her
   // payment details or her sale can never go under another account's record
   if (opts.as === "trade" && !her) return { ok: false, problem: problem("sign_in_to_sell") };
+  // A WRITE WHOSE ANSWER DID NOT COME BACK (lane A4, A4-UNAVAILABLE): its call thrown, a proxy's error page, or a 5xx
+  // with no reason of AIAIC's: AIAIC may have taken it, so it is never said as "nothing was changed" (a read is: it
+  // changes nothing); the same press goes again with its same key (`answerLanded`)
+  const isWrite = (opts.method ?? "GET") === "POST";
+  const lost = isWrite ? "aiaic_answer_lost" : "aiaic_unavailable";
   const url = new URL(`${baseUrl}${opts.path}`);
   for (const [k, v] of Object.entries(opts.query ?? {})) {
     if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, String(v));
@@ -238,12 +273,12 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
       // changed"; the same press goes again with its same key (`answerLanded`)
       return {
         ok: false,
-        problem: problem(isTimeout(error) ? "aiaic_timed_out" : "aiaic_unavailable"),
+        problem: problem(isTimeout(error) ? "aiaic_timed_out" : lost),
       };
     }
     const text = await res.text();
     if (isTunnelErrorBody(text))
-      return { ok: false, problem: problem("aiaic_unavailable", { status: res.status }) };
+      return { ok: false, problem: problem(lost, { status: res.status }) };
     if (res.status === 401 && her) {
       // HER token is no longer taken (expired, or her account is no longer in use): her session is dropped and the app
       // says so once. A public read goes again as this device (its answer does not depend on who asked); her sale is
@@ -275,11 +310,16 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
         }),
       };
     }
-    if (!res.ok)
+    if (!res.ok) {
+      const refused = refusalOf(res.status, json, res.headers.get("x-aiaic-refused"));
       return {
         ok: false,
-        problem: refusalOf(res.status, json, res.headers.get("x-aiaic-refused")),
+        problem:
+          isWrite && refused.code === "aiaic_unavailable"
+            ? problem("aiaic_answer_lost", { status: refused.status })
+            : refused,
       };
+    }
     return { ok: true, data: json as T };
   }
   return { ok: false, problem: problem("aiaic_unavailable") };
@@ -405,6 +445,18 @@ function stepOf(x: unknown): Record<string, unknown> {
   out["evidence_kind"] = evidenceKindOf(src["evidence_kind"]);
   const loss = src["loss"];
   out["loss"] = loss && typeof loss === "object" ? pick(loss, ["q", "pct"] as const) : null;
+  // A STEP AIAIC'S TEAM MARKED AS RECORDED IN ERROR (the Crowe round's T2B-09): why (AIAIC's closed list) and when; never
+  // who, nor the request's trace
+  const fix = src["correction"];
+  if (src["status"] === "corrected" && fix && typeof fix === "object") {
+    const f = fix as Record<string, unknown>;
+    out["correction"] = {
+      reason: (CORRECTION_REASONS as readonly string[]).includes(String(f["reason"]))
+        ? String(f["reason"])
+        : null,
+      at: typeof f["at"] === "string" ? f["at"] : null,
+    };
+  } else out["correction"] = null;
   return out;
 }
 /** A group sale (AIAIC section 27): counts, the place, the price and the days; never another farmer, never the buyer's record. */
@@ -469,21 +521,33 @@ function groupPlanOf(x: unknown): Record<string, unknown> | null {
   out["goes_to"] = Array.isArray(goes) ? goes.map((g) => pick(g, GOES_TO_KEYS)) : [];
   return out;
 }
-const PAYMENT_KEYS = [
-  "state",
-  "link_made",
-  "not_onward",
-  "refund_owed_inr",
-  "refund_note",
-] as const;
+/** Her order's payment, field by field (AIAIC's English `refund_note`, which names the payment company's references,
+ * and `refund_recorded` stay on this server: her app words the refund line by its code, `refundNoteCodeOf`). */
+const PAYMENT_KEYS = ["state", "link_made", "not_onward", "refund_owed_inr"] as const;
+/** The refund line's code (AIAIC's `refund_note_code`, lane D1's F1), field by field: its code from AIAIC's closed list
+ * and the record's day; a code outside the list is none; the payment company's references stay on this server. */
+function refundNoteCodeOf(raw: unknown): RefundNoteCode | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const code = r["code"];
+  if (typeof code !== "string" || !(REFUND_CODES as readonly string[]).includes(code)) return null;
+  const values =
+    r["values"] && typeof r["values"] === "object" ? (r["values"] as Record<string, unknown>) : {};
+  const day = values["day"];
+  return {
+    code: code as RefundNoteCode["code"],
+    values: { day: typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null },
+  };
+}
 /** Her order's money as people said it (AIAIC's `payout_store.money_for_her`): the keys passed on. AIAIC also sends
  * `settlement_state` (the order's own: `not_connected`, `direct`, or a history order's earlier value); nothing here
  * reads it, and it stays on this server. */
 const MONEY_KEYS = ["route", "say", "can_report", "why_not_report", "reports"] as const;
 
 /**
- * Only what this app shows leaves the server: the answer is copied field by field (the contact path's blocks, ids of
- * other systems and every later field AIAIC may add stay here).
+ * Only what this app shows leaves the server: the answer is copied field by field (ids of other systems and every later
+ * field AIAIC may add stay here; the contact path's two blocks are read field by field by `contactPathOf` and
+ * `herContactOf`, lane A4).
  */
 const FROM_AIAIC_KEYS = [
   "fixed_by_link",
@@ -505,6 +569,55 @@ const SENDING_KEYS = [
   "test_mode",
   "stale",
 ] as const;
+
+/** Her word after a hand transfer as AIAIC says it may be said (Q37, `from_aiaic.reached_word`), field by field: null when
+ * AIAIC sends none (her newest send is no hand transfer, or an AIAIC without it). AIAIC's English sentence and its code
+ * are read only as "said" (her app words it). */
+function reachedWordOf(raw: unknown): ReachedWord | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const why = r["why_not"];
+  const code = why && typeof why === "object" ? (why as Record<string, unknown>)["code"] : null;
+  return {
+    can_say: r["can_say"] === true,
+    why_not: typeof code === "string" ? code : null,
+    said: typeof r["said"] === "string" && r["said"].length > 0,
+    said_at: typeof r["said_at"] === "string" ? r["said_at"] : null,
+  };
+}
+
+/** AIAIC's sell sentence, field by field (E-DR11): its current version and the versions it takes; none when AIAIC sends
+ * none or sends it unreadable. */
+function sellNoticeOf(raw: unknown): SellNotice | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const version = typeof r["version"] === "string" ? r["version"] : "";
+  if (!version) return null;
+  const versions = Array.isArray(r["versions"])
+    ? r["versions"].filter((v): v is string => typeof v === "string" && v.length > 0)
+    : [];
+  return { version, versions };
+}
+
+/** The team's record of a smaller send to her (AIAIC's `from_aiaic.smaller_send`, WI-A11), field by field: its amount,
+ * the day of the newest and the payment company's references; null when AIAIC holds none or sends it unreadable. */
+function smallerSendOf(raw: unknown): SmallerSend | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const amount = r["amount_inr"];
+  if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) return null;
+  const day = r["made_on"];
+  const refs = Array.isArray(r["references"])
+    ? r["references"].filter(
+        (x): x is string => typeof x === "string" && /^[A-Za-z0-9_-]{4,64}$/.test(x),
+      )
+    : [];
+  return {
+    amount_inr: amount,
+    made_on: typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null,
+    references: refs,
+  };
+}
 
 /** Her steps as AIAIC says them (audit of 28 Oct 2026, MONEY-11): three facts, never worked out here. */
 function stepsOf(raw: unknown): { buyer_paid: boolean; sent: boolean; reached: boolean } | null {
@@ -532,7 +645,9 @@ function noticeOf(
 // 4 Nov 2026: `provider`, the name of the payments provider her details went to ("cashfree"), so her words name it
 const X_DEST_KEYS = ["kind", "hint", "status", "ready", "provider"] as const;
 
-export function mineForBrowser(raw: unknown): AiaicMine {
+/** Her records as her pages read them; `lang`: her page's language, the one the contact path's texts are passed in
+ * (AIAIC sends all three; her page shows one: lane A4). */
+export function mineForBrowser(raw: unknown, lang: Lang = "en"): AiaicMine {
   const r = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
   const listings = Array.isArray(r["listings"]) ? r["listings"] : [];
   const orders = Array.isArray(r["orders"]) ? r["orders"] : [];
@@ -573,7 +688,15 @@ export function mineForBrowser(raw: unknown): AiaicMine {
       order["fulfilment"] = Array.isArray(src["fulfilment"])
         ? src["fulfilment"].map((s) => stepOf(s))
         : [];
-      order["payment"] = pick(src["payment"], PAYMENT_KEYS);
+      order["payment"] = {
+        ...pick(src["payment"], PAYMENT_KEYS),
+        // THE REFUND LINE'S CODE (lane D1's F1; lane A3): the team's record of the buyer's refund, part or all, with its day
+        refund_note_code: refundNoteCodeOf(
+          src["payment"] && typeof src["payment"] === "object"
+            ? (src["payment"] as Record<string, unknown>)["refund_note_code"]
+            : null,
+        ),
+      };
       order["pooled"] = pooledOf(src["pooled"]);
       order["pool"] = poolOf(src["pool"]);
       // WHERE IT STANDS AND WHOM IT WAITS ON, AIAIC's own word (Crowe EOD, 16 Nov 2026: her guided home), field by field
@@ -587,10 +710,18 @@ export function mineForBrowser(raw: unknown): AiaicMine {
         m["steps"] = stepsOf((fa as Record<string, unknown>)["steps"]);
         // WHAT AIAIC HOLDS FOR HER NOW (Round 2, R2-2's `holds`): her own amount, since when, why it waits (a closed code)
         m["holds"] = holdsOf((fa as Record<string, unknown>)["holds"]);
+        // HER WORD AFTER A HAND TRANSFER (Q37, lane A3): whether AIAIC lets her say it, and whether she did
+        m["reached_word"] = reachedWordOf((fa as Record<string, unknown>)["reached_word"]);
+        // THE TEAM'S RECORD OF A SMALLER SEND TO HER (WI-A11, lane A3): its amount, day and the payment company's
+        // references; who recorded it stays here
+        m["smaller_send"] = smallerSendOf((fa as Record<string, unknown>)["smaller_send"]);
         order["from_aiaic"] = m;
       }
       if (src["money"] && typeof src["money"] === "object")
         order["money"] = pick<Record<string, unknown>>(src["money"], MONEY_KEYS);
+      // HER CONTACT CHOICE ON THIS SALE (lane A4; contract 17e), field by field: never her number (AIAIC sends none),
+      // the buyer's business number only while her (A) is live, AIAIC's English words left here
+      order["contact"] = herContactOf(src["contact"]);
       return order as unknown as AiaicMine["orders"][number];
     }),
   };
@@ -599,10 +730,19 @@ export function mineForBrowser(raw: unknown): AiaicMine {
     x_destination: xd && typeof xd === "object" ? pick(xd, X_DEST_KEYS) : null,
     collect_then_pay: r["collect_then_pay"] === true,
     x_notice: noticeOf(r["x_notice"]),
+    // THE SELL SENTENCE AIAIC HOLDS (E-DR11, lane A3): its versions only; AIAIC's English stays here
+    sell_notice: sellNoticeOf(r["sell_notice"]),
     // HER TRIPS (29 Nov 2026, lane A2b): each by her own view, field by field (`herTripsOf`); none when AIAIC sends none
     trips: herTripsOf(r["trips"]),
+    // AIAIC'S CONTACT PATH (lane A4; contract 17e): its facts and its notice in her language only, field by field
+    contact_path: contactPathOf(r["contact_path"], lang),
   });
   return mine;
+}
+
+/** Her page's language, as AIAIC's texts are keyed (anything else: English). */
+function langOf(lang: string): Lang {
+  return lang === "mr" || lang === "hi" ? lang : "en";
 }
 
 // --------------------------------------------------------------------------------- names in her language
@@ -690,7 +830,7 @@ export async function getMine(lang: string): Promise<AiaicResult<MineForScreen>>
   if (!herSession()) return { ok: false, problem: problem("sign_in_to_sell") };
   const r = await call<unknown>({ path: "/farmer/trade", as: "trade" });
   if (!r.ok) return r;
-  const mine = mineForBrowser(r.data);
+  const mine = mineForBrowser(r.data, langOf(lang));
   const places = new Map<string, { state: string; district: string }>();
   const add = (state: string | null | undefined, district: string | null | undefined) => {
     if (!district) return;
@@ -806,6 +946,8 @@ export type SellInput = {
   grade?: string | null | undefined;
   price_confirmed?: boolean | undefined;
   taluka?: string | undefined;
+  /** the version of AIAIC's sell sentence her check step showed her (E-DR11): sent only when AIAIC holds one */
+  sell_notice_version?: string | undefined;
 };
 
 export async function sell(
@@ -822,6 +964,7 @@ export async function sell(
   if (d.taluka) body["taluka"] = d.taluka;
   if (d.grade) body["grade"] = d.grade;
   if (d.price_confirmed) body["price_confirmed"] = true;
+  if (d.sell_notice_version) body["sell_notice_version"] = d.sell_notice_version;
   const r = await write<Record<string, unknown>>("/farmer/trade/listings", key, body);
   if (!r.ok) return r;
   return { ok: true, data: { listing_id: String(r.data["listing_id"] ?? "") } };
@@ -844,13 +987,30 @@ export async function answerOffer(
   };
 }
 
-export async function stopSelling(key: string, listingId: string): Promise<AiaicResult<true>> {
-  const r = await write<unknown>(
+/** What her "Stop selling this" did beyond her lot (AIAIC's withdrawal answer): the trip AIAIC called off with her lot
+ *  (before its pickup: lane R7, C2-06) and whether what she paid for it is owed back to her; null when none was. */
+export type StopSold = { trip_called_off: { trip_id: string; refund_owed: boolean } | null };
+
+/** Her lot taken off sale (`POST /farmer/trade/listings/{id}/withdraw`): AIAIC's `trip_called_off` read field by field
+ *  (`trip_id`, `refund_owed`), so her page says it after her press (AIAIC's R7C-07; lane A3's builder 3). */
+export async function stopSelling(key: string, listingId: string): Promise<AiaicResult<StopSold>> {
+  const r = await write<Record<string, unknown>>(
     `/farmer/trade/listings/${encodeURIComponent(listingId)}/withdraw`,
     key,
     {},
   );
-  return r.ok ? { ok: true, data: true } : r;
+  if (!r.ok) return r;
+  const off = r.data && typeof r.data === "object" ? r.data["trip_called_off"] : null;
+  const o = off && typeof off === "object" ? (off as Record<string, unknown>) : null;
+  const tripId = o && typeof o["trip_id"] === "string" && o["trip_id"] ? o["trip_id"] : null;
+  return {
+    ok: true,
+    data: {
+      trip_called_off: tripId
+        ? { trip_id: tripId, refund_owed: o?.["refund_owed"] === true }
+        : null,
+    },
+  };
 }
 
 /** Her answer to a group's sale plan with her lot (AIAIC section 26): she joins, or not this time. */
@@ -867,6 +1027,21 @@ export async function answerGroupPlan(
   return r.ok ? { ok: true, data: true } : r;
 }
 
+/**
+ * HER "IT REACHED ME" AFTER A HAND TRANSFER (Q37; AIAIC's `POST /farmer/trade/orders/{order_id}/it-reached-me`, lane A3,
+ * 3 Dec 2026): the press itself and nothing else (AIAIC's body takes no field), under her press's key. AIAIC keeps it as
+ * HER word, never checks it, and moves no money; its refusals (`no_hand_transfer`, `her_word_off`, `order_not_found`,
+ * `no_sale_record`) come back as AIAIC's problem.
+ */
+export async function sayItReachedMe(key: string, orderId: string): Promise<AiaicResult<true>> {
+  const r = await write<unknown>(
+    `/farmer/trade/orders/${encodeURIComponent(orderId)}/it-reached-me`,
+    key,
+    {},
+  );
+  return r.ok ? { ok: true, data: true } : r;
+}
+
 export async function reportPayment(
   key: string,
   orderId: string,
@@ -878,6 +1053,121 @@ export async function reportPayment(
     { what },
   );
   return r.ok ? { ok: true, data: true } : r;
+}
+
+// ------------------------------------------------------------------------------- her contact choice (lane A4)
+
+/**
+ * A refusal of her contact presses, as her card words it: AIAIC's code and status, with only the facts her card shows,
+ * read field by field (an option's `why_not` code; for `notice_changed`, AIAIC's current notice in the language she was
+ * shown, so her card shows it to be read again; it is never sent again by itself). AIAIC's English sentence stays here.
+ * A crisis answer is kept whole (it outranks everything).
+ */
+function contactRefusal(p: AiaicProblem, lang: Lang): AiaicProblem {
+  if (p.crisis) return p;
+  const facts = p.facts ?? {};
+  const why = facts["why_not"];
+  const code =
+    why && typeof why === "object" && !Array.isArray(why)
+      ? (why as Record<string, unknown>)["code"]
+      : null;
+  const notice = p.code === "notice_changed" ? contactNoticeOf(facts["notice"], lang) : null;
+  return problem(p.code, {
+    status: p.status,
+    facts: notice
+      ? { notice: notice as unknown as Json }
+      : typeof code === "string" && /^[a-z_]{3,40}$/.test(code)
+        ? { why_not: code }
+        : null,
+  });
+}
+
+/**
+ * HER CONTACT CHOICE ON HER SALE (AIAIC's `POST /farmer/trade/orders/{order_id}/contact`, contract 17e; lane A4): the body
+ * built field by field, under her press's key: her choice, the version of the notice she was shown and its language.
+ * HER NUMBER goes only with (B) and only with her read-back confirmed: a number without it is refused here, before
+ * anything leaves this server (`read_back_required`), and (A) never carries one. The number is used in this one request's
+ * body and kept nowhere (no log, no error, no answer holds it; AIAIC's answer carries none).
+ */
+export async function chooseContact(
+  key: string,
+  orderId: string,
+  d: {
+    choice: ContactChoice;
+    phone?: string | undefined;
+    read_back_confirmed?: boolean | undefined;
+    notice_version: string;
+    shown_in: Lang;
+  },
+): Promise<AiaicResult<ContactChosen>> {
+  const body: Record<string, unknown> = {
+    choice: d.choice,
+    notice_version: d.notice_version,
+    shown_in: d.shown_in,
+  };
+  if (d.choice === "aiaic_arranges" && d.phone) {
+    if (d.read_back_confirmed !== true)
+      return { ok: false, problem: problem("read_back_required") };
+    body["phone"] = d.phone;
+    body["read_back_confirmed"] = true;
+  }
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/orders/${encodeURIComponent(orderId)}/contact`,
+    key,
+    body,
+  );
+  if (!r.ok) return { ok: false, problem: contactRefusal(r.problem, d.shown_in) };
+  const c =
+    r.data["contact"] && typeof r.data["contact"] === "object"
+      ? (r.data["contact"] as Record<string, unknown>)
+      : {};
+  const choice = c["choice"];
+  return {
+    ok: true,
+    data: {
+      state: typeof c["state"] === "string" ? c["state"] : "",
+      choice: choice === "with_buyer" || choice === "aiaic_arranges" ? choice : null,
+      given_at: typeof c["given_at"] === "string" ? c["given_at"] : null,
+    },
+  };
+}
+
+/** Her "Stop sharing my number" (AIAIC's `.../contact/stop`, `{}`): AIAIC never refuses it for a limit or a state; its
+ * answer says whether anything was shared (`stopped`). */
+export async function stopSharing(
+  key: string,
+  orderId: string,
+): Promise<AiaicResult<ContactStopped>> {
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/orders/${encodeURIComponent(orderId)}/contact/stop`,
+    key,
+    {},
+  );
+  if (!r.ok) return { ok: false, problem: contactRefusal(r.problem, "en") };
+  return { ok: true, data: { stopped: r.data["stopped"] === true } };
+}
+
+/** Her report about the buyer (AIAIC's `.../contact/report`): AIAIC's closed reason, her own answer whether AIAIC may
+ * speak to the buyer, and whether to stop sharing too; no free text exists. Its answer: whether the report was kept
+ * (not over the day's limit) and whether her sharing stopped. */
+export async function reportBuyer(
+  key: string,
+  orderId: string,
+  d: { reason: ReportReason; may_speak_to_buyer: boolean; stop_sharing: boolean },
+): Promise<AiaicResult<ContactReported>> {
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/orders/${encodeURIComponent(orderId)}/contact/report`,
+    key,
+    { reason: d.reason, may_speak_to_buyer: d.may_speak_to_buyer, stop_sharing: d.stop_sharing },
+  );
+  if (!r.ok) return { ok: false, problem: contactRefusal(r.problem, "en") };
+  return {
+    ok: true,
+    data: {
+      report_kept: r.data["report_kept"] === true,
+      stopped_sharing: r.data["stopped_sharing"] === true,
+    },
+  };
 }
 
 // ------------------------------------------------------------------------------------------- AIAIC's pricing
@@ -1042,6 +1332,52 @@ export async function nearbyMandis(q: {
     });
     if (!r.ok) return r;
     return { ok: true as const, data: nearbyForBrowser(r.data) };
+  });
+}
+
+/** AIAIC's WDRA list kept to what her lot's ask shows (lane A3, 3 Dec 2026), field by field: each warehouse's WDRA id
+ *  (digits, as route 20 takes it), its name and its district in her language; AIAIC's caveat in her language. A row
+ *  without an id or a name is not offered; nothing else of AIAIC's answer leaves her server. */
+export function warehousesForBrowser(raw: unknown): LotWarehouses {
+  const r = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const rows = Array.isArray(r["warehouses"]) ? (r["warehouses"] as unknown[]) : [];
+  const warehouses: LotWarehouses["warehouses"] = [];
+  for (const x of rows) {
+    const w = x && typeof x === "object" ? (x as Record<string, unknown>) : {};
+    const id = typeof w["id"] === "string" && /^[0-9]{1,12}$/.test(w["id"]) ? w["id"] : null;
+    const name = typeof w["name"] === "string" ? w["name"].trim() : "";
+    if (!id || !name) continue;
+    const shown = w["district_shown"];
+    warehouses.push({
+      id,
+      name,
+      district_shown: typeof shown === "string" && shown ? shown : null,
+    });
+  }
+  const caveat = r["caveat"];
+  return {
+    held: r["held"] === true,
+    warehouses,
+    caveat: typeof caveat === "string" && caveat ? caveat : null,
+  };
+}
+
+/** GET /places/wdra-warehouses for her lot's district, in her language (a place list: no sign-in), kept a while as the
+ *  nearby mandis are. */
+export async function lotWarehouses(q: {
+  state: string;
+  district: string;
+  lang: string;
+}): Promise<AiaicResult<LotWarehouses>> {
+  const query: Query = { state: q.state, district: q.district, lang: q.lang };
+  return keptTransport(`wdra:${JSON.stringify(query)}`, async () => {
+    const r = await call<Record<string, unknown>>({
+      path: "/places/wdra-warehouses",
+      query,
+      as: "none",
+    });
+    if (!r.ok) return r;
+    return { ok: true as const, data: warehousesForBrowser(r.data) };
   });
 }
 
@@ -1265,22 +1601,19 @@ function payAnswerOf(raw: Record<string, unknown>): TripPayAnswer {
   };
 }
 
-/** The version a press names when no sentence was shown to her (a practice trip): AIAIC holds no such version. */
-export const NO_SENTENCE_SHOWN = "practice";
-
 /**
  * HER "PAY" ON HER TRIP (route 21; one key a press). A REAL TRIP: her phone (typed once, in memory only: never kept,
  * logged or sent back by this server) with the version of AIAIC's one sentence she read and its language; a changed
  * sentence is AIAIC's 409 `unknown_notice_version`, said to her with its new words to read again, never sent again by
- * itself. A PRACTICE TRIP asks no phone and shows no sentence: AIAIC sends its sentence only for a real trip
- * (`phone_needed`), and still asks every press for the sentence's version (29 Nov 2026, lane A2b: a design gap said to
- * the main session). So a practice press names the version `practice` (no sentence shown); AIAIC refuses it before it
- * writes anything (409 `unknown_notice_version`, its first check: the press's transaction, its key included, rolls back)
- * with its current sentence's version, and the press goes once more with that version under a second key made from the
- * first (`<key>:v`), so the same press sent again sends the same two requests and never makes a second link.
- * THAT PATH IS TAKEN ONLY BY A PRESS HER PAGE SAYS IS PRACTICE (`practice`: AIAIC's answer said the trip asks no phone;
- * 29 Nov 2026, the check's A2b-08): any other press with no sentence's version is refused here, before AIAIC is asked
- * (`phone_notice_missing`), so no version is ever named for a real trip's sentence she was not shown.
+ * itself (AIAIC's 422 `shown_in_required` for a real press without its language is said too). A PRACTICE TRIP asks no
+ * phone and shows no sentence, so its press is the press alone: ONE request with no version and no language (AIAIC's
+ * route 21 takes it at once since its lane D2, ROUTE21, 2 Dec 2026; lane A3, 3 Dec 2026, took away the earlier two
+ * requests, a named version `practice` refused and sent again with AIAIC's own). DEPLOY ORDER: AIAIC's route first; an
+ * AIAIC before it refuses the practice press (it asks every press for a version), said to her as AIAIC's refusal, no link
+ * made and no money moved (practice only).
+ * THE PRACTICE PATH IS TAKEN ONLY BY A PRESS HER PAGE SAYS IS PRACTICE (`practice`: AIAIC's answer said the trip asks no
+ * phone; 29 Nov 2026, the check's A2b-08): any other press with no sentence's version is refused here, before AIAIC is
+ * asked (`phone_notice_missing`), so no version is ever named for a real trip's sentence she was not shown.
  */
 export async function payMyTrip(
   key: string,
@@ -1303,22 +1636,80 @@ export async function payMyTrip(
     return r.ok ? { ok: true, data: payAnswerOf(r.data) } : r;
   }
   if (d.practice !== true) return { ok: false, problem: problem("phone_notice_missing") };
-  const first = await write<Record<string, unknown>>(path, key, {
-    notice_version: NO_SENTENCE_SHOWN,
-    shown_in: d.shown_in,
-  });
-  if (first.ok) return { ok: true, data: payAnswerOf(first.data) };
-  const notice = first.problem.facts?.["notice"];
-  const version =
-    first.problem.code === "unknown_notice_version" && notice && typeof notice === "object"
-      ? (notice as Record<string, unknown>)["version"]
-      : null;
-  if (typeof version !== "string" || !version || version === NO_SENTENCE_SHOWN) return first;
-  const r = await write<Record<string, unknown>>(path, `${key.slice(0, 120)}:v`, {
-    notice_version: version,
-    shown_in: d.shown_in,
-  });
+  const r = await write<Record<string, unknown>>(path, key, {});
   return r.ok ? { ok: true, data: payAnswerOf(r.data) } : r;
+}
+
+/**
+ * HER LOT'S OWN TRIP ASKED (route 20 with her lot: AIAIC's lane R7, 2 Dec 2026; lane A3, 3 Dec 2026): her open lot, where
+ * it goes (a mandi from AIAIC's own list, sent by its listed name with its state and district so no two share it; or a
+ * WDRA-registered warehouse from AIAIC's WDRA list, sent by its registration alone: lane A3's builder 3), and the day.
+ * AIAIC decides the rest: its refusals (`lot_trips_off`, `lot_not_open`, `mandi_not_held` with suggestions,
+ * `mandi_ambiguous` with candidates, `warehouse_not_held`, `wanted_on_invalid` with its range, ...) come back as AIAIC's
+ * problem.
+ */
+export async function askForLotTrip(
+  key: string,
+  listingId: string,
+  to:
+    | { kind: "mandi"; name: string; state?: string | undefined; district?: string | undefined }
+    | { kind: "warehouse"; wdra_id: string },
+  wantedOn: string,
+): Promise<AiaicResult<TripAskAnswer>> {
+  // a mandi by its name as AIAIC lists it (its state and district when two share a name); a warehouse by its WDRA
+  // registration only, never a typed name (route 20's rule)
+  const place: Record<string, unknown> =
+    to.kind === "warehouse"
+      ? { kind: "warehouse", wdra_id: to.wdra_id }
+      : { kind: "mandi", name: to.name };
+  if (to.kind === "mandi" && to.state) place["state"] = to.state;
+  if (to.kind === "mandi" && to.district) place["district"] = to.district;
+  const r = await write<Record<string, unknown>>("/farmer/trade/trips", key, {
+    listing_id: listingId,
+    to: place,
+    wanted_on: wantedOn,
+  });
+  if (!r.ok) return r;
+  const trip = herTripOf(r.data["trip"]);
+  if (!trip) return { ok: false, problem: problem("aiaic_answer_unreadable") };
+  return { ok: true, data: { made: r.data["already_asked"] === true ? "already" : "new", trip } };
+}
+
+/** HER WORD ON HER LOT'S TRIP (route 22): "It arrived" (AIAIC records the delivery once a pickup is recorded; before it,
+ *  her word only: `why_not_recorded`) or "a problem" on the road with its kind; said once (`already`). */
+export async function sayOfMyLotTrip(
+  key: string,
+  tripId: string,
+  word: "arrived" | "problem",
+  kind?: string | undefined,
+): Promise<
+  AiaicResult<{
+    at: string | null;
+    already: boolean;
+    delivery_recorded: boolean;
+    why_not_recorded: string | null;
+  }>
+> {
+  const r = await write<Record<string, unknown>>(
+    `/farmer/trade/trips/${encodeURIComponent(tripId)}/word`,
+    key,
+    word === "problem" && kind ? { word, kind } : { word },
+  );
+  if (!r.ok) return r;
+  const w =
+    r.data["word"] && typeof r.data["word"] === "object"
+      ? (r.data["word"] as Record<string, unknown>)
+      : {};
+  const why = r.data["why_not_recorded"];
+  return {
+    ok: true,
+    data: {
+      at: typeof w["at"] === "string" ? w["at"] : null,
+      already: r.data["already_said"] === true,
+      delivery_recorded: r.data["delivery_recorded"] === true,
+      why_not_recorded: typeof why === "string" ? why : null,
+    },
+  };
 }
 
 /** POST /farmer/trade/trips/{id}/word (route 22): "I handed it over", her confirmation of the pickup, kept by AIAIC once

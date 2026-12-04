@@ -229,6 +229,12 @@ export const AIAIC_EN: Dict = {
   "aiaic.journey.stage.reconciliation": "Quantities settled",
   "aiaic.journey.status.pending": "waiting",
   "aiaic.journey.status.failed": "not done",
+  // the Crowe round's T2B-09 (lane A3, 3 Dec 2026): a step AIAIC's team marked as recorded in error, and why
+  "aiaic.journey.status.corrected": "recorded in error: AIAIC's team corrected it",
+  "aiaic.journey.status.other": "as AIAIC recorded it",
+  "aiaic.step.correction.wrong_order": "it was recorded on the wrong sale",
+  "aiaic.step.correction.did_not_happen": "it did not happen",
+  "aiaic.step.correction.wrong_stage": "another step was meant",
   "aiaic.journey.practice": "practice",
   "aiaic.journey.none_yet": "No step after the agreement is recorded yet.",
   "aiaic.journey.f.collection_point": "at {v}",
@@ -294,7 +300,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.compare.source_text": "Source: {text}",
   "aiaic.src.agmarknet_daily_prices": "Agmarknet mandi prices",
 
-  // lane AN, item 1 (push 2b-2): a built server without AIAIC's farmer settings, where the demo store was
+  // lane AN, item 1 (27 Nov 2026): a built server without AIAIC's farmer settings, where the demo store was
   "aiaic.problem.aiaic_not_connected": "This app is not connected to AIAIC's sale service.",
   "aiaic.problem.aiaic_setting_missing":
     "AIAIC is not fully set up on this server: {setting} is missing.",
@@ -308,7 +314,16 @@ export const AIAIC_EN: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "The AIAIC account set on this server is a real farmer's. A guest's selling screens use only AIAIC's practice account.",
   "aiaic.problem.aiaic_unavailable": "AIAIC is not answering right now. Nothing was changed.",
-  // lane AN, item 4 (push 2b-2): a call past its time limit (AIAIC may have taken a write it did not answer)
+  // lane A4 (A4-UNAVAILABLE): a press whose answer did not come back: AIAIC may have taken it, so nothing is claimed
+  "aiaic.problem.aiaic_answer_lost":
+    "AIAIC's answer did not come back, so it is not known whether this reached AIAIC. Look at this page again before you press again.",
+  // the Crowe round's T2-ANN-02 and T1-12 D6 (lane A3, 3 Dec 2026): a press this phone could not send, what stays on the
+  // page, and a person to call
+  "aiaic.problem.phone_offline":
+    "This phone has no network right now. Press again when the network is back.",
+  "aiaic.problem.kept": "Your answers on this page are kept.",
+  "aiaic.problem.person": "Need a person? Call our support: {phone}",
+  // lane AN, item 4 (27 Nov 2026): a call past its time limit (AIAIC may have taken a write it did not answer)
   "aiaic.problem.aiaic_timed_out": "AIAIC took too long to answer. Try again in a moment.",
   "aiaic.problem.aiaic_answer_unreadable": "AIAIC's answer could not be read. Try again.",
   "aiaic.problem.aiaic_busy": "Too many requests from here just now. Wait a minute and try again.",
@@ -381,6 +396,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.account.code.registrations_paused":
     "Registrations are paused for now. Please try again later.",
   "aiaic.account.code.aiaic_unavailable": "AIAIC is not answering right now. Please try again.",
+  "aiaic.account.code.phone_offline":
+    "This phone has no network right now. What you typed is still here: press again when the network is back.",
   "aiaic.account.code.aiaic_sign_in_needs_https": "Signing in is not available on this server yet.",
   "aiaic.account.code.aiaic_answer_unreadable":
     "AIAIC's answer could not be read. Please try again.",
@@ -472,12 +489,27 @@ export const AIAIC_EN: Dict = {
     "This offer is no longer open: it was accepted, refused or withdrawn.",
   "aiaic.refused.offer_expired": "This offer's last day has passed: it can no longer be accepted.",
   "aiaic.refused.listing_not_open": "You are no longer selling this: it was sold or withdrawn.",
+  "aiaic.refused.lot_on_its_trip":
+    "Part of this lot is on its own trip to a mandi or a warehouse: it is not sold through AIAIC while that trip stands. Call the trip off first (before its pickup), or sell only what is left beyond it.",
   "aiaic.refused.consent_withdrawn":
     "You withdrew your consent for this sale: nothing more is done with it.",
   "aiaic.refused.district_required": "Choose the district first.",
   "aiaic.refused.offer_not_found": "This offer is no longer here.",
   "aiaic.refused.listing_not_found": "This sale is no longer here.",
   "aiaic.refused.order_not_found": "This sale is no longer here.",
+  // her "It reached me" after AIAIC's team's hand transfer (Q37; lane A3, 3 Dec 2026): her own word, never AIAIC's check
+  "aiaic.reached.ask":
+    "AIAIC's team sent your money by a bank transfer made by hand. Once it is in your bank, you can say so here.",
+  "aiaic.reached.note":
+    "This is your own word: AIAIC does not check it with your bank, and it moves no money.",
+  "aiaic.reached.press": "It reached me",
+  "aiaic.reached.said":
+    "You said the money reached you ({day}): your own word, not checked by AIAIC.",
+  "aiaic.reached.off":
+    "AIAIC's team has turned off saying it here: your sale reads \"sent\", as AIAIC's team recorded the bank transfer.",
+  "aiaic.refused.no_hand_transfer":
+    "Only a bank transfer AIAIC's team made by hand waits for your word: this sale's newest payment is not one.",
+  "aiaic.refused.her_word_off": "AIAIC's team has turned off saying it here.",
   "aiaic.refused.not_found": "That is not held in AIAIC.",
   "aiaic.refused.made_before_consent_withdrawn":
     "This was asked before you withdrew your consent, so it is not done now.",
@@ -558,6 +590,15 @@ export const AIAIC_EN: Dict = {
   "aiaic.sell.consent":
     "Listing keeps this sale's record in AIAIC (district, crop, quantity, price; never your phone number).",
   "aiaic.sell.submit": "List it for sale",
+  // AIAIC's sell sentence by its version (E-DR11; lane A3, 3 Dec 2026): what her check step shows, and why a press waits
+  "aiaic.sell.notice.sell-1":
+    "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). You can withdraw that at any time.",
+  "aiaic.sell.notice.sell-2":
+    "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). Buyers registered with AIAIC see your lot's crop, quantity, days and district, never your phone number; AIAIC's team may also show them its taluka, its grade or your asking price, and the partners AIAIC assigns see its district and taluka. You can withdraw that at any time.",
+  "aiaic.sell.notice.changed":
+    "AIAIC's words for listing changed. Read them again below, then press to list.",
+  "aiaic.sell.notice.unknown":
+    "AIAIC asks you to read words before listing that this app does not hold, so listing is closed here. Your answers are kept.",
   "aiaic.sell.saving": "Listing…",
   "aiaic.sell.done": "Listed. Buyers' offers will show under Orders.",
   "aiaic.sell.kept": "Your answers from before were kept on this phone. Check each one.",
@@ -595,12 +636,18 @@ export const AIAIC_EN: Dict = {
   "aiaic.lots.stop": "Stop selling this",
   "aiaic.lots.stop.confirm": "Stop selling this lot? Its open offers close too.",
   "aiaic.lots.stop.yes": "Yes, stop",
+  "aiaic.lots.stop.trip":
+    "This lot has a trip asked for it: stopping its sale calls that trip off, unless its produce has been picked up.",
+  "aiaic.lots.stop.trip_called_off": "Its trip was called off with it.",
+  "aiaic.lots.stop.trip_refund_owed":
+    "You paid for that trip: AIAIC's team has been told that what you paid is owed back to you, and makes the refund in Cashfree's dashboard.",
   "aiaic.lots.details": "See details",
   "aiaic.lot.listed_on": "Listed on {day}",
   "aiaic.problem.listing_not_found": "This listing is not among yours.",
 
   "aiaic.offers.title": "Offers for you",
-  "aiaic.offers.empty": "No offer yet.",
+  "aiaic.offers.empty":
+    "No offer yet. List your produce (Sell my produce): buyers' offers on it are shown here.",
   "aiaic.offer.from": "A {kind} from {district}",
   "aiaic.demand.title": "Buyers looking for produce",
   "aiaic.demand.intro":
@@ -656,7 +703,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.offer.became_sale": "See the sale",
 
   "aiaic.sales.title": "My sales",
-  "aiaic.sales.empty": "No sale agreed yet.",
+  "aiaic.sales.empty": "No sale agreed yet. A sale is shown here once you accept a buyer's offer.",
   "aiaic.sale.agreed": "{amount} agreed",
   "aiaic.sale.ref": "Order {ref}",
   "aiaic.sale.open": "See the sale",
@@ -716,6 +763,11 @@ export const AIAIC_EN: Dict = {
     "This link pays AIAIC's payment account, not you: it does not send your money on.",
   "aiaic.pay.refund_owed":
     "{amount} is owed back to the buyer, from AIAIC's payment account, not from you.",
+  // lane D1's refund line (lane A3, 3 Dec 2026): the team's record of the buyer's refund, part or all, with its day
+  "aiaic.pay.refund_part_recorded":
+    "AIAIC's team recorded a refund of part of it to the buyer, made in the payment company's dashboard on {day} (the team's record). The rest is owed back to the buyer.",
+  "aiaic.pay.refund_recorded":
+    "AIAIC's team recorded the buyer's refund, all of it, made in the payment company's dashboard on {day} (the team's record). Nothing more is owed back to the buyer.",
 
   "aiaic.money.title": "Your money",
   "aiaic.money.got": "I got the money",
@@ -739,7 +791,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.payments.sent": "Sent to you",
   "aiaic.payments.settled": "In your bank",
   "aiaic.payments.each": "Each sale",
-  "aiaic.payments.empty": "No sale yet.",
+  "aiaic.payments.empty":
+    "No sale yet. Once you accept a buyer's offer, the money of that sale is shown here.",
   "aiaic.payments.source":
     "Paid and in your bank: only on the payment company's word. Sent: AIAIC's send to you, or a bank transfer AIAIC's team recorded.",
 
@@ -824,6 +877,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.today.step.done": "done",
   "aiaic.today.step.pending": "under way",
   "aiaic.today.step.failed": "did not go through",
+  "aiaic.today.step.corrected": "recorded in error, corrected by AIAIC's team",
   "aiaic.today.step.other": "as AIAIC recorded it",
   "aiaic.today.step.practice": "practice step",
   "aiaic.today.known.provider_reference": "by a service's reference number",
@@ -837,6 +891,12 @@ export const AIAIC_EN: Dict = {
   "aiaic.today.money.buyer_paid": "The buyer paid",
   "aiaic.today.money.not_paid": "The buyer has not paid",
   "aiaic.today.money.stopped": "No money moves on this sale",
+  // the Crowe round's AUD-ANN-F10 (lane A3, 3 Dec 2026): a sale called off after its buyer paid
+  "aiaic.today.money.refund_owed":
+    "Called off after the buyer paid: {amount} goes back to the buyer, from AIAIC's payment account, not from you",
+  "aiaic.today.money.refund_recorded":
+    "Called off after the buyer paid: AIAIC's team recorded the buyer's refund on {day}",
+  "aiaic.today.money.smaller_send": "Sent to you, by AIAIC's team's record: {rs} on {day}",
   "aiaic.today.money.gross": "Agreed price: {amount}",
   "aiaic.today.money.transport": "Transport: no part of AIAIC's figures for this sale",
   "aiaic.today.money.none_due": "Nothing is due to you on this sale: it was called off.",
@@ -1116,7 +1176,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.gs.wait": "Nothing to do now. This page updates by itself.",
   "aiaic.gs.give_destination": "Give your UPI ID or bank account",
   "aiaic.gs.no_facts":
-    "This offer is part of a group sale, but AIAIC's answer does not hold the group's details yet (a newer AIAIC sends them). The offer can still be answered.",
+    "This offer is part of a group sale, but AIAIC's answer does not hold the group's details. The offer can still be answered.",
   "aiaic.gs.record": "Every step recorded on your sale ({n})",
   "aiaic.offers.closed_title": "Closed offers",
   "aiaic.offer.closed.lot_sold": "Your lot was sold to another offer, so this one closed.",
@@ -1142,8 +1202,11 @@ export const AIAIC_EN: Dict = {
   "aiaic.notice.step.failed": "{stage}: not done.",
   "aiaic.notice.step.other": "{stage}: there is news.",
   "aiaic.notice.step_other": "a step of your sale",
+  "aiaic.notice.step_corrected": "{stage}: recorded in error, corrected by AIAIC's team",
   "aiaic.notice.problem": "a problem on delivery: {kind}.",
   "aiaic.notice.practice": "(practice)",
+  // the Crowe round's AUD-ANN-F6 (lane A3, 3 Dec 2026): a sale's notice names the sale by its short reference
+  "aiaic.notice.sale_ref": "Sale reference",
   "aiaic.notice.cancelled": "your sale of {qty} was called off.",
   "aiaic.notice.cancelled_no_qty": "your sale was called off.",
   "aiaic.notice.lot_open_again": "Your lot takes offers again.",
@@ -1163,7 +1226,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.share.sees.lot_taluka": "Your lots' taluka",
   "aiaic.share.sees.lot_grade": "The grade you gave each lot",
   "aiaic.share.sees.lot_asking_price": "Your asking price for each lot",
-  "aiaic.share.sees.other": "One more fact that this app cannot name yet",
+  "aiaic.share.sees.other": "One more fact this app has no name for",
   "aiaic.share.not_held.phone":
     "Your phone number: AIAIC holds none for buyers, so it is never shown.",
   "aiaic.share.not_held.village": "Your village: AIAIC holds none, so it is never shown.",
@@ -1210,6 +1273,12 @@ export const AIAIC_EN: Dict = {
   "aiaic.money.step.holds": "AIAIC holds your money",
   "aiaic.money.holds.line":
     "The buyer has paid. AIAIC has received {rs} for you and holds it. It is not in your account yet.",
+  // lane D1's WI-A11 (lane A3, 3 Dec 2026): the team's record of a smaller send to her, made in the payment company's
+  // dashboard
+  "aiaic.money.smaller_send":
+    "AIAIC's team recorded a send of {rs} to you, made in the payment company's dashboard on {day}. This is the team's record: check your bank's message.",
+  "aiaic.money.smaller_send_ref": "Its reference, to give your bank:",
+  "aiaic.money.utr": "UTR",
   "aiaic.money.holds.line_no_rs":
     "The buyer has paid. AIAIC has received your money and holds it. It is not in your account yet.",
   "aiaic.money.holds.since": "With AIAIC since {day}.",
@@ -1377,6 +1446,54 @@ export const AIAIC_EN: Dict = {
   "aiaic.trip.refused.transport_paused":
     "AIAIC's team has paused new transport requests here: ask AIAIC's team.",
   "aiaic.trip.refused.wanted_on_invalid": "Choose a day from today within the days AIAIC allows.",
+  // route 21 since AIAIC's lane D2 (3 Dec 2026, lane A3): a real trip's press without its language
+  "aiaic.trip.refused.shown_in_required":
+    "AIAIC needs to know the language you read its sentence in: open this page again and pay from it.",
+  // her lot's own trip (3 Dec 2026, lane A3; AIAIC's lane R7)
+  "aiaic.trip.lot.title": "A vehicle for this lot",
+  "aiaic.trip.lot.ask_open": "Ask AIAIC for a vehicle to take this lot to a mandi or a warehouse",
+  "aiaic.trip.lot.place": "Where should it go?",
+  "aiaic.trip.lot.place_reading": "Reading AIAIC's list of mandis…",
+  "aiaic.trip.lot.place_none": "AIAIC lists no mandi near this lot's district.",
+  "aiaic.trip.lot.place_again":
+    "The place you chose is no longer in AIAIC's list: choose where it goes again.",
+  "aiaic.trip.lot.place_mandis": "A mandi near your lot",
+  "aiaic.trip.lot.place_warehouses":
+    "A registered warehouse in your lot's district (WDRA's list; each name as WDRA prints it)",
+  "aiaic.trip.lot.practice":
+    "Your account is a practice account: this trip is practice, no vehicle comes and no money moves.",
+  "aiaic.trip.lot.real":
+    "AIAIC arranges a real trip only while its owner has opened real trips: if they are closed, AIAIC says so when you ask.",
+  "aiaic.trip.lot.action": "Ask for this trip",
+  "aiaic.trip.lot.arrived.open": "It arrived",
+  "aiaic.trip.lot.arrived.ask": "Your lot reached the place it was going to",
+  "aiaic.trip.lot.arrived.action": "Yes, it arrived",
+  "aiaic.trip.lot.arrived.done": "AIAIC recorded your lot as delivered.",
+  "aiaic.trip.lot.arrived.word_only":
+    "AIAIC keeps your word. The delivery is recorded once the transporter's pickup is.",
+  "aiaic.trip.lot.arrived.already_delivered":
+    "AIAIC keeps your word. Your lot's delivery was recorded already.",
+  "aiaic.trip.lot.arrived.kept": "AIAIC keeps your word.",
+  "aiaic.trip.lot.arrived.again": "You said this before: AIAIC kept your word then.",
+  "aiaic.trip.lot.problem.open": "A problem on the road",
+  "aiaic.trip.lot.problem.kind": "What went wrong?",
+  "aiaic.trip.lot.problem.action": "Tell AIAIC's team",
+  "aiaic.trip.lot.problem.done": "AIAIC's team is told of the problem on your lot's trip.",
+  "aiaic.trip.refused.lot_trips_off": "AIAIC's team has turned off trips for a lot here.",
+  "aiaic.trip.refused.lot_not_open":
+    "This lot is not open for sale, so no trip can be asked for it.",
+  "aiaic.trip.refused.place_not_held":
+    "AIAIC does not hold that place: choose a mandi from AIAIC's list.",
+  "aiaic.trip.refused.mandi_not_held":
+    "AIAIC's list holds no mandi of that name: choose one from the list.",
+  "aiaic.trip.refused.mandi_ambiguous":
+    "Two mandis in AIAIC's list share that name: choose the one in your district.",
+  "aiaic.trip.refused.warehouse_not_held": "AIAIC's list holds no such warehouse.",
+  "aiaic.trip.refused.lot_not_found": "This lot is no longer here.",
+  "aiaic.trip.refused.trip_not_accepted":
+    "No transporter has said yes to this trip: your lot can arrive only after one carries it.",
+  "aiaic.trip.refused.lot_on_its_trip":
+    "This lot is on its own trip, so it cannot be sold through AIAIC now.",
   "aiaic.trip.refused.price_not_confirmed": "AIAIC confirms the price before you pay.",
   "aiaic.trip.refused.trip_not_assigned": "You pay once the transporter says yes.",
   "aiaic.trip.refused.trip_called_off": "This trip was called off.",
@@ -1406,14 +1523,203 @@ export const AIAIC_EN: Dict = {
   "aiaic.notice.trip.confirmed": "AIAIC confirmed your trip's price.",
   "aiaic.notice.trip.assigned": "The transporter said yes to your trip.",
   "aiaic.notice.trip.called_off": "Your trip was called off.",
+  "aiaic.notice.trip.why.requester_called_off": "It was called off at your request.",
+  "aiaic.notice.trip.why.no_transporter": "No transporter could take it.",
+  "aiaic.notice.trip.why.order_called_off": "Its sale was called off.",
+  "aiaic.notice.trip.why.consent_withdrawn": "You withdrew your consent to sell through AIAIC.",
+  "aiaic.notice.trip.why.transporter_declined": "The transporter said no.",
+  "aiaic.notice.trip.why.listing_withdrawn": "Its lot was taken off sale.",
+  "aiaic.notice.trip.refund_owed":
+    "What you paid for it is owed back to you: AIAIC's team makes the refund in Cashfree's dashboard.",
   "aiaic.notice.trip.picked_up": "Your produce was picked up.",
   "aiaic.notice.trip.in_transit": "Your produce is on its way.",
   "aiaic.notice.trip.delivered": "Your trip reached its end.",
   "aiaic.notice.trip.problem": "A problem is reported on your trip.",
   "aiaic.notice.trip.paid": "Your trip is paid.",
   "aiaic.notice.trip.other": "Your trip changed: open your sale to see it.",
+  // what AIAIC's team did on her contact path (3 Dec 2026, lane A3; AIAIC's E-CONTACT-NOTICE)
+  "aiaic.notice.contact.farmer_reached": "AIAIC's team spoke with you about this sale.",
+  "aiaic.notice.contact.farmer_no_answer":
+    "AIAIC's team tried to call you about this sale and could not reach you.",
+  "aiaic.notice.contact.farmer_wrong_number":
+    "AIAIC's team could not call you about this sale: the number given did not reach you.",
+  "aiaic.notice.contact.buyer_reached": "AIAIC's team spoke with the buyer about this sale.",
+  "aiaic.notice.contact.buyer_no_answer":
+    "AIAIC's team called the buyer about this sale; nobody answered.",
+  "aiaic.notice.contact.arranged": "AIAIC's team arranged the pickup with the buyer.",
+  "aiaic.notice.contact.arranged_day": "AIAIC's team arranged the pickup with the buyer for {day}.",
+  "aiaic.notice.contact.could_not_reach":
+    "AIAIC's team could not reach you about this sale. Check the number you gave for it.",
+  "aiaic.notice.contact.report_looked_into":
+    "AIAIC's team looked into your report about the buyer.",
+  "aiaic.notice.contact.outcome.buyer_spoken_to": "AIAIC's team spoke to the buyer.",
+  "aiaic.notice.contact.outcome.buyer_number_removed":
+    "The buyer's number was taken off this sale.",
+  "aiaic.notice.contact.outcome.kept_only": "Your report is kept.",
+  "aiaic.notice.contact.outcome.nothing_found": "Nothing was found.",
+  "aiaic.notice.contact.other":
+    "AIAIC's team did something about calls on this sale: open your sale to see it.",
+  // Listen: read aloud by the phone's own voice (3 Dec 2026, lane A3, A-LISTEN); each language names itself
+  "aiaic.listen.play": "Listen",
+  "aiaic.listen.stop": "Stop",
+  "aiaic.listen.no_voice": "This phone has no voice to read this aloud in English.",
   "aiaic.refused.utr_already_recorded":
     "This bank reference (UTR) is already recorded for another transfer: AIAIC's team checks it.",
+  // HER CONTACT CHOICE AFTER A SALE (lane A4, 3 Dec 2026; AIAIC's contract 17e): her card's words
+  "aiaic.contact.title": "How you are reached about this sale",
+  "aiaic.contact.ask": "How should the pickup and the payment be arranged? Choose one.",
+  "aiaic.contact.open": "Choose how you are reached",
+  "aiaic.contact.change": "Change how I am reached",
+  "aiaic.contact.not_now": "Not now",
+  "aiaic.contact.notice": "AIAIC's words about your number (version {version})",
+  "aiaic.contact.no_notice":
+    "AIAIC sent no words about your number for this sale, so no choice can be made here now.",
+  "aiaic.contact.opt.with_buyer": "Call the buyer yourself",
+  "aiaic.contact.opt.with_buyer.what":
+    "AIAIC shows you the buyer's business number on this sale, and keeps no number of yours. When you call, the buyer sees your number and can keep it: AIAIC cannot take it back, or stop the buyer from ever calling you again.",
+  "aiaic.contact.opt.with_buyer.go": "Show me the buyer's number",
+  "aiaic.contact.opt.aiaic": "An AIAIC person calls you and helps arrange it",
+  "aiaic.contact.opt.aiaic.what":
+    "Only the AIAIC staff named for these calls see your number. They call you, call the buyer, and help you agree the pickup and the payment. They never give your number to the buyer: they tell the buyer only the place and the day you agree.",
+  "aiaic.contact.opt.aiaic.start": "Type my mobile number",
+  "aiaic.contact.opt.aiaic.practice":
+    "This is a practice sale: AIAIC keeps no number for it, and nobody calls.",
+  "aiaic.contact.opt.aiaic.go_practice": "Choose an AIAIC person (practice: no number)",
+  "aiaic.contact.number": "Your mobile number (10 digits)",
+  "aiaic.contact.number_bad":
+    "This does not look like a 10-digit mobile number. Check it and type it again.",
+  "aiaic.contact.next": "Next",
+  "aiaic.contact.read_back": "Is this your number?",
+  "aiaic.contact.give": "Yes, give this number to AIAIC",
+  "aiaic.contact.change_it": "No, change it",
+  "aiaic.contact.never_asked":
+    "No one from AIAIC will ask you for an OTP, a PIN or a password, or for your bank or UPI details on a phone call, or ask you to send money or to approve a payment request in your UPI app.",
+  "aiaic.contact.saved": "Your choice reached AIAIC.",
+  "aiaic.contact.line": "AIAIC's line: {line} ({days}, {hours}).",
+  "aiaic.contact.help_line":
+    "To stop sharing your number or to report the buyer, you can also call {line} ({days}, {hours}).",
+  "aiaic.contact.why_not.path_off_here": "AIAIC does not offer this for this sale.",
+  "aiaic.contact.why_not.buyer_is_a_person":
+    "This buyer is a person buying for themselves: AIAIC keeps no way to reach them, so nobody can arrange the pickup or the payment with you through AIAIC.",
+  "aiaic.contact.why_not.buyer_has_no_business_phone":
+    "This buyer has no business number that AIAIC has checked and may show you.",
+  "aiaic.contact.why_not.buyer_shown_to_enough_farmers_today":
+    "AIAIC shows one buyer's number to only a few farmers each day, and has reached that today. Choose an AIAIC person, or look again tomorrow.",
+  "aiaic.contact.why_not.other": "This is not offered for this sale.",
+  "aiaic.contact.why_not_choose.order_closed":
+    "This sale is over or was called off: there is nothing to choose for it.",
+  "aiaic.contact.why_not_choose.contact_path_off":
+    "AIAIC does not offer a way to reach you about this sale.",
+  "aiaic.contact.why_not_choose.contact_not_configured":
+    "AIAIC does not offer a way to reach you about this sale.",
+  "aiaic.contact.why_not_choose.aiaic_not_offered": "Neither way is offered for this sale.",
+  "aiaic.contact.why_not_choose.other": "No choice can be made for this sale now.",
+  "aiaic.contact.state.off":
+    "Nobody can reach you about this sale through AIAIC: AIAIC gives no one your phone number or address.",
+  "aiaic.contact.state.none":
+    "You have not chosen how the pickup and the payment are arranged. Until you do, nobody can reach you about this sale through AIAIC.",
+  "aiaic.contact.state.with_buyer":
+    "You chose to call the buyer yourself. The buyer's business number: {phone}. Call the buyer to agree the pickup and the payment.",
+  "aiaic.contact.state.with_buyer_practice":
+    "You chose to call the buyer yourself. This is a practice sale: AIAIC shows no buyer's number for it.",
+  "aiaic.contact.state.with_buyer_no_number":
+    "You chose to call the buyer yourself. AIAIC shows no buyer's number for this sale right now.",
+  "aiaic.contact.buyer_keeps_it":
+    "If you have called this buyer, the buyer has your number: AIAIC cannot take it back. If they trouble you, report it below.",
+  "aiaic.contact.state.aiaic_waiting":
+    "An AIAIC person will call you on your number ending {hint}.",
+  "aiaic.contact.state.aiaic_tried":
+    "An AIAIC person tried to call you on {day} and could not reach you. Your number ends {hint}: if it is wrong, change it.",
+  "aiaic.contact.state.aiaic_talking": "An AIAIC person spoke with you on {day}.",
+  "aiaic.contact.state.aiaic_arranged": "Arranged with AIAIC's help: the pickup is on {day}.",
+  "aiaic.contact.state.aiaic_arranged_no_day": "Arranged with AIAIC's help.",
+  "aiaic.contact.state.aiaic_gave_up":
+    "AIAIC could not reach you on your number ending {hint}. Check the number, or choose again.",
+  "aiaic.contact.state.aiaic_practice":
+    "You chose an AIAIC person to help. This is a practice sale: AIAIC keeps no number for it, and nobody calls.",
+  "aiaic.contact.call_code":
+    "A real AIAIC caller first tells you these four digits: {code}. If a caller does not say them, it is not AIAIC: end the call.",
+  "aiaic.contact.seen.none": "AIAIC's staff have not looked at your number.",
+  "aiaic.contact.seen.one": "AIAIC's staff looked at your number once, on {day}.",
+  "aiaic.contact.seen.many": "AIAIC's staff looked at your number {n} times, last on {day}.",
+  "aiaic.contact.state.number_unreadable.aiaic_arranges":
+    "Your number for this sale could not be read. Type it again to be reached.",
+  "aiaic.contact.state.number_unreadable.with_buyer":
+    "AIAIC cannot show this buyer's number right now. Choose again how the pickup and the payment are arranged.",
+  "aiaic.contact.state.other":
+    "AIAIC holds how you are reached about this sale in a way this app has no words for.",
+  "aiaic.contact.ended.stopped":
+    "You stopped sharing your number for this sale on {day}. AIAIC keeps no number of yours for it.",
+  "aiaic.contact.ended.order_called_off":
+    "This sale was called off, so AIAIC keeps no number of yours for it.",
+  "aiaic.contact.ended.sale_over":
+    "This sale is over: AIAIC no longer shows your number to anyone, and deletes it from its records.",
+  "aiaic.contact.ended.buyer_number_removed":
+    "AIAIC stopped showing this buyer's number. Choose again how the pickup and the payment are arranged.",
+  "aiaic.contact.ended.number_unreadable":
+    "Your number for this sale could not be read, so this ended. Choose again to be reached.",
+  "aiaic.contact.ended.other": "How you were reached about this sale has ended.",
+  "aiaic.contact.ended.practice":
+    "How you were reached about this practice sale has ended. AIAIC kept no number for it.",
+  "aiaic.contact.stop": "Stop sharing my number",
+  "aiaic.contact.stopped":
+    "You stopped sharing your number. AIAIC has deleted it from its records.",
+  "aiaic.contact.stopped_practice":
+    "You stopped it. This is a practice sale: AIAIC kept no number for it.",
+  "aiaic.contact.not_sharing": "You are not sharing your number for this sale.",
+  "aiaic.contact.report": "Report the buyer",
+  "aiaic.contact.report.title": "Report a problem with this buyer",
+  "aiaic.contact.report.why": "What happened?",
+  "aiaic.contact.report.reason.calls_too_often": "Calls me too often",
+  "aiaic.contact.report.reason.calls_about_other_things":
+    "Calls or messages me about things that are not this sale",
+  "aiaic.contact.report.reason.pressure_on_the_sale":
+    "Pressures me to change the price or the sale",
+  "aiaic.contact.report.reason.abuse_or_threat": "Speaks badly to me or threatens me",
+  "aiaic.contact.report.reason.asked_for_otp_or_money": "Asked me for an OTP, a PIN or money",
+  "aiaic.contact.report.reason.buyer_not_answering": "The buyer's number does not answer",
+  "aiaic.contact.report.reason.other": "Something else",
+  "aiaic.contact.report.speak_q": "May AIAIC speak to this buyer about your report?",
+  "aiaic.contact.report.keep_only": "No: only keep my report",
+  "aiaic.contact.report.may_speak": "Yes: AIAIC may speak to this buyer",
+  "aiaic.contact.report.speak_note":
+    "If AIAIC speaks to the buyer, the buyer may guess that the report is yours. AIAIC never gives the buyer your name, your village or your number.",
+  "aiaic.contact.report.stop_too": "Also stop sharing my number",
+  "aiaic.contact.report.send": "Send the report",
+  "aiaic.contact.report.close": "Close",
+  "aiaic.contact.report.danger": "If you are in danger now, call {emergency}.",
+  "aiaic.contact.report.done": "AIAIC has your report. A person from AIAIC will look at it.",
+  "aiaic.contact.report.done_keep_only": "AIAIC will not speak to this buyer about it.",
+  "aiaic.contact.report.not_kept":
+    "AIAIC already has your reports about this sale from the last day, so this one was not kept.",
+  "aiaic.contact.report.stopped_too": "You stopped sharing your number.",
+  "aiaic.contact.refused.contact_path_off":
+    "AIAIC does not take a choice of how you are reached for this sale. Nothing was kept.",
+  "aiaic.contact.refused.contact_not_configured":
+    "AIAIC does not take a choice of how you are reached for this sale. Nothing was kept.",
+  "aiaic.contact.refused.with_buyer_not_offered":
+    "Calling the buyer yourself is not offered for this sale: {why}",
+  "aiaic.contact.refused.aiaic_not_offered":
+    "An AIAIC person calling you is not offered for this sale: {why}",
+  "aiaic.contact.refused.order_closed":
+    "This sale is over or was called off: there is nothing to choose for it.",
+  "aiaic.contact.refused.notice_changed":
+    "AIAIC's words about your number have changed: read them again below, then choose again. Nothing was kept.",
+  "aiaic.contact.refused.phone_not_a_mobile_number":
+    "This does not look like a 10-digit mobile number. Check it and type it again.",
+  "aiaic.contact.refused.number_required":
+    "A 10-digit mobile number is needed for an AIAIC person to call you. Type it again.",
+  "aiaic.contact.refused.read_back_required":
+    'Check the number shown, then press "Yes, give this number to AIAIC".',
+  "aiaic.contact.refused.no_number_for_this_choice":
+    "For this choice AIAIC takes no number of yours.",
+  "aiaic.contact.refused.number_on_a_rehearsal":
+    "This is a practice sale: AIAIC keeps no number for it. Nothing was kept.",
+  "aiaic.contact.refused.too_many_changes":
+    "This was changed many times in the last day: try again in a day. You can always stop sharing your number.",
+  "aiaic.contact.refused.reason_not_for_this_choice":
+    "This reason fits only when you chose to call the buyer yourself.",
+  "aiaic.contact.refused.order_not_found": "This sale is no longer here.",
 };
 
 export const AIAIC_MR: Dict = {
@@ -1630,6 +1936,11 @@ export const AIAIC_MR: Dict = {
   "aiaic.journey.stage.reconciliation": "प्रमाण निश्चित झाले",
   "aiaic.journey.status.pending": "वाट पाहत आहे",
   "aiaic.journey.status.failed": "झाले नाही",
+  "aiaic.journey.status.corrected": "चुकून नोंदवले: AIAIC च्या टीमने दुरुस्त केले",
+  "aiaic.journey.status.other": "AIAIC ने नोंदवल्याप्रमाणे",
+  "aiaic.step.correction.wrong_order": "ते चुकीच्या विक्रीवर नोंदवले गेले",
+  "aiaic.step.correction.did_not_happen": "ते झाले नव्हते",
+  "aiaic.step.correction.wrong_stage": "दुसरी पायरी नोंदवायची होती",
   "aiaic.journey.practice": "सराव",
   "aiaic.journey.none_yet": "विक्री ठरल्यानंतरची एकही पायरी अजून नोंदलेली नाही.",
   "aiaic.journey.f.collection_point": "{v} येथे",
@@ -1709,6 +2020,11 @@ export const AIAIC_MR: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "या सर्व्हरवर दिलेले AIAIC खाते खऱ्या शेतकऱ्याचे आहे. पाहुण्यासाठी विक्रीच्या स्क्रीन फक्त AIAIC चे सरावाचे खाते वापरतात.",
   "aiaic.problem.aiaic_unavailable": "AIAIC आत्ता उत्तर देत नाही. काहीही बदलले नाही.",
+  "aiaic.problem.aiaic_answer_lost":
+    "AIAIC चे उत्तर परत आले नाही, म्हणून हे AIAIC कडे पोहोचले का ते माहीत नाही. पुन्हा दाबण्यापूर्वी हे पान पुन्हा पाहा.",
+  "aiaic.problem.phone_offline": "या फोनला आत्ता नेटवर्क नाही. नेटवर्क परत आल्यावर पुन्हा दाबा.",
+  "aiaic.problem.kept": "या पानावरील तुमची उत्तरे जपून ठेवली आहेत.",
+  "aiaic.problem.person": "व्यक्तीशी बोलायचे आहे? आमच्या मदत क्रमांकावर फोन करा: {phone}",
   "aiaic.problem.aiaic_timed_out":
     "AIAIC ला उत्तर द्यायला खूप वेळ लागला. थोड्या वेळाने पुन्हा प्रयत्न करा.",
   "aiaic.problem.aiaic_answer_unreadable": "AIAIC चे उत्तर वाचता आले नाही. पुन्हा प्रयत्न करा.",
@@ -1783,6 +2099,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.account.code.registrations_paused":
     "नोंदणी सध्या थांबवली आहे. कृपया नंतर पुन्हा प्रयत्न करा.",
   "aiaic.account.code.aiaic_unavailable": "AIAIC आत्ता उत्तर देत नाही. कृपया पुन्हा प्रयत्न करा.",
+  "aiaic.account.code.phone_offline":
+    "या फोनला आत्ता नेटवर्क नाही. तुम्ही लिहिलेले इथेच आहे: नेटवर्क परत आल्यावर पुन्हा दाबा.",
   "aiaic.account.code.aiaic_sign_in_needs_https": "या सर्व्हरवर अजून साइन इन उपलब्ध नाही.",
   "aiaic.account.code.aiaic_answer_unreadable":
     "AIAIC चे उत्तर वाचता आले नाही. कृपया पुन्हा प्रयत्न करा.",
@@ -1874,12 +2192,26 @@ export const AIAIC_MR: Dict = {
     "ही ऑफर आता खुली नाही: ती स्वीकारली, नाकारली किंवा मागे घेतली गेली.",
   "aiaic.refused.offer_expired": "या ऑफरचा शेवटचा दिवस गेला: ती आता स्वीकारता येत नाही.",
   "aiaic.refused.listing_not_open": "तुम्ही आता हे विकत नाही: ते विकले गेले किंवा मागे घेतले.",
+  "aiaic.refused.lot_on_its_trip":
+    "या लॉटचा काही भाग त्याच्या स्वतःच्या प्रवासाने बाजारात किंवा गोदामात जात आहे: तो प्रवास चालू असेपर्यंत तो AIAIC मार्फत विकला जात नाही. आधी तो प्रवास रद्द करा (माल उचलण्यापूर्वी), किंवा त्यापलीकडे उरलेलाच माल विका.",
   "aiaic.refused.consent_withdrawn":
     "या विक्रीसाठी तुम्ही संमती मागे घेतली: त्यावर आणखी काही होत नाही.",
   "aiaic.refused.district_required": "आधी जिल्हा निवडा.",
   "aiaic.refused.offer_not_found": "ही ऑफर आता इथे नाही.",
   "aiaic.refused.listing_not_found": "ही विक्री आता इथे नाही.",
   "aiaic.refused.order_not_found": "ही विक्री आता इथे नाही.",
+  "aiaic.reached.ask":
+    "AIAIC च्या टीमने तुमचे पैसे हाताने केलेल्या बँक हस्तांतरणाने पाठवले. ते तुमच्या बँकेत आले की इथे तसे सांगा.",
+  "aiaic.reached.note":
+    "हा तुमचा स्वतःचा शब्द आहे: AIAIC तो तुमच्या बँकेकडे तपासत नाही, आणि त्याने कोणतेही पैसे हलत नाहीत.",
+  "aiaic.reached.press": "पैसे मला मिळाले",
+  "aiaic.reached.said":
+    "तुम्ही सांगितले की पैसे तुम्हाला मिळाले ({day}): तुमचा स्वतःचा शब्द, AIAIC ने न तपासलेला.",
+  "aiaic.reached.off":
+    'AIAIC च्या टीमने इथे हे सांगणे बंद केले आहे: AIAIC च्या टीमने बँक हस्तांतरण नोंदवले तसे तुमची विक्री "पाठवले" असे दाखवते.',
+  "aiaic.refused.no_hand_transfer":
+    "फक्त AIAIC च्या टीमने हाताने केलेले बँक हस्तांतरणच तुमच्या शब्दाची वाट पाहते: या विक्रीचे सर्वात नवे पेमेंट तसे नाही.",
+  "aiaic.refused.her_word_off": "AIAIC च्या टीमने इथे हे सांगणे बंद केले आहे.",
   "aiaic.refused.not_found": "हे AIAIC कडे नाही.",
   "aiaic.refused.made_before_consent_withdrawn":
     "हे तुम्ही संमती मागे घेण्यापूर्वी विचारले होते, म्हणून आता केले जात नाही.",
@@ -1957,6 +2289,14 @@ export const AIAIC_MR: Dict = {
   "aiaic.sell.consent":
     "नोंद केल्याने या विक्रीची नोंद AIAIC मध्ये राहते (जिल्हा, पीक, प्रमाण, किंमत; तुमचा फोन नंबर कधीच नाही).",
   "aiaic.sell.submit": "विक्रीसाठी नोंद करा",
+  "aiaic.sell.notice.sell-1":
+    "नोंद करून तुम्ही मान्य करता की AIAIC या विक्रीची नोंद ठेवते (तुमचा जिल्हा, पीक, प्रमाण आणि किंमत; तुमचा फोन नंबर कधीच नाही). तुम्ही ते कधीही मागे घेऊ शकता.",
+  "aiaic.sell.notice.sell-2":
+    "नोंद करून तुम्ही मान्य करता की AIAIC या विक्रीची नोंद ठेवते (तुमचा जिल्हा, पीक, प्रमाण आणि किंमत; तुमचा फोन नंबर कधीच नाही). AIAIC कडे नोंदलेले खरेदीदार तुमच्या लॉटचे पीक, प्रमाण, दिवस आणि जिल्हा पाहतात, तुमचा फोन नंबर कधीच नाही; AIAIC ची टीम त्यांना त्याचा तालुका, त्याची प्रत किंवा तुमची मागणी किंमतही दाखवू शकते, आणि AIAIC ने नेमलेले भागीदार त्याचा जिल्हा आणि तालुका पाहतात. तुम्ही ते कधीही मागे घेऊ शकता.",
+  "aiaic.sell.notice.changed":
+    "नोंदीसाठीचे AIAIC चे शब्द बदलले आहेत. खाली ते पुन्हा वाचा, मग नोंदीसाठी दाबा.",
+  "aiaic.sell.notice.unknown":
+    "नोंदीपूर्वी AIAIC जे शब्द वाचायला सांगते ते या ॲपमध्ये नाहीत, म्हणून इथे नोंद बंद आहे. तुमची उत्तरे ठेवली आहेत.",
   "aiaic.sell.saving": "नोंद करत आहे…",
   "aiaic.sell.done": "नोंद झाली. खरेदीदारांच्या ऑफर ऑर्डरमध्ये दिसतील.",
   "aiaic.sell.kept": "तुमची आधीची उत्तरे या फोनवर ठेवली आहेत. प्रत्येक उत्तर तपासा.",
@@ -1995,12 +2335,18 @@ export const AIAIC_MR: Dict = {
   "aiaic.lots.stop": "हे विकणे थांबवा",
   "aiaic.lots.stop.confirm": "हा माल विकणे थांबवायचे? त्याच्या खुल्या ऑफरही बंद होतील.",
   "aiaic.lots.stop.yes": "हो, थांबवा",
+  "aiaic.lots.stop.trip":
+    "या लॉटसाठी प्रवास मागितलेला आहे: त्याची विक्री थांबवल्यास तो प्रवास रद्द होतो, माल उचलला गेला नसेल तर.",
+  "aiaic.lots.stop.trip_called_off": "त्याच्यासोबत त्याचा प्रवासही रद्द झाला.",
+  "aiaic.lots.stop.trip_refund_owed":
+    "त्या प्रवासासाठी तुम्ही पैसे भरले होते: ते तुम्हाला परत द्यायचे आहेत हे AIAIC च्या टीमला कळवले आहे, आणि टीम Cashfree च्या डॅशबोर्डमध्ये परतावा करते.",
   "aiaic.lots.details": "तपशील पहा",
   "aiaic.lot.listed_on": "{day} रोजी नोंदवले",
   "aiaic.problem.listing_not_found": "ही नोंद तुमच्या नोंदींमध्ये नाही.",
 
   "aiaic.offers.title": "तुमच्यासाठी ऑफर",
-  "aiaic.offers.empty": "अजून ऑफर नाही.",
+  "aiaic.offers.empty":
+    "अजून ऑफर नाही. तुमचा माल विक्रीसाठी नोंदवा (माझा माल विका): त्यावर खरेदीदारांच्या ऑफर्स इथे दिसतात.",
   "aiaic.offer.from": "{district} मधील {kind}",
   "aiaic.demand.title": "माल शोधणारे खरेदीदार",
   "aiaic.demand.intro":
@@ -2056,7 +2402,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.offer.became_sale": "विक्री पाहा",
 
   "aiaic.sales.title": "माझ्या विक्री",
-  "aiaic.sales.empty": "अजून कोणतीही विक्री ठरलेली नाही.",
+  "aiaic.sales.empty":
+    "अजून कोणतीही विक्री ठरलेली नाही. तुम्ही खरेदीदाराची ऑफर स्वीकारली की विक्री इथे दिसते.",
   "aiaic.sale.agreed": "{amount} ठरले",
   "aiaic.sale.ref": "ऑर्डर {ref}",
   "aiaic.sale.open": "विक्री पाहा",
@@ -2115,6 +2462,10 @@ export const AIAIC_MR: Dict = {
     "ही लिंक AIAIC च्या पेमेंट खात्यात पैसे भरते, तुमच्या नाही: ती तुमचे पैसे पुढे पाठवत नाही.",
   "aiaic.pay.refund_owed":
     "खरेदीदाराला {amount} परत देणे बाकी आहे, AIAIC च्या पेमेंट खात्यातून, तुमच्याकडून नाही.",
+  "aiaic.pay.refund_part_recorded":
+    "AIAIC च्या टीमने खरेदीदाराच्या परताव्याचा काही भाग नोंदवला आहे, जो पेमेंट कंपनीच्या डॅशबोर्डमध्ये {day} रोजी केला (टीमची नोंद). उरलेली रक्कम खरेदीदाराला परत देणे बाकी आहे.",
+  "aiaic.pay.refund_recorded":
+    "AIAIC च्या टीमने खरेदीदाराचा संपूर्ण परतावा नोंदवला आहे, जो पेमेंट कंपनीच्या डॅशबोर्डमध्ये {day} रोजी केला (टीमची नोंद). खरेदीदाराला आणखी काहीही परत देणे बाकी नाही.",
 
   "aiaic.money.title": "तुमचे पैसे",
   "aiaic.money.got": "मला पैसे मिळाले",
@@ -2138,7 +2489,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.payments.sent": "तुम्हाला पाठवलेले",
   "aiaic.payments.settled": "तुमच्या बँकेत",
   "aiaic.payments.each": "प्रत्येक विक्री",
-  "aiaic.payments.empty": "अजून विक्री नाही.",
+  "aiaic.payments.empty":
+    "अजून विक्री नाही. तुम्ही खरेदीदाराची ऑफर स्वीकारली की त्या विक्रीचे पैसे इथे दिसतात.",
   "aiaic.payments.source":
     "भरलेले आणि बँकेत: फक्त पेमेंट कंपनीच्या म्हणण्यानुसार. पाठवलेले: AIAIC ने तुम्हाला पाठवलेले, किंवा AIAIC च्या टीमने नोंदवलेले बँक ट्रान्सफर.",
 
@@ -2224,6 +2576,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.today.step.done": "झाले",
   "aiaic.today.step.pending": "सुरू आहे",
   "aiaic.today.step.failed": "झाले नाही",
+  "aiaic.today.step.corrected": "चुकून नोंदवले, AIAIC च्या टीमने दुरुस्त केले",
   "aiaic.today.step.other": "AIAIC ने नोंदवल्याप्रमाणे",
   "aiaic.today.step.practice": "सरावाची पायरी",
   "aiaic.today.known.provider_reference": "सेवा देणाऱ्याच्या संदर्भ क्रमांकावरून",
@@ -2237,6 +2590,12 @@ export const AIAIC_MR: Dict = {
   "aiaic.today.money.buyer_paid": "खरेदीदाराने भरले",
   "aiaic.today.money.not_paid": "खरेदीदाराने भरलेले नाही",
   "aiaic.today.money.stopped": "या विक्रीवर पैसे हलत नाहीत",
+  "aiaic.today.money.refund_owed":
+    "खरेदीदाराने पैसे दिल्यानंतर विक्री रद्द झाली: {amount} खरेदीदाराला परत जातात, AIAIC च्या पेमेंट खात्यातून, तुमच्याकडून नाही",
+  "aiaic.today.money.refund_recorded":
+    "खरेदीदाराने पैसे दिल्यानंतर विक्री रद्द झाली: AIAIC च्या टीमने {day} रोजी खरेदीदाराचा परतावा नोंदवला",
+  "aiaic.today.money.smaller_send":
+    "तुम्हाला पाठवले, AIAIC च्या टीमच्या नोंदीनुसार: {day} रोजी {rs}",
   "aiaic.today.money.gross": "ठरलेली किंमत: {amount}",
   "aiaic.today.money.transport": "वाहतूक: या विक्रीसाठी AIAIC च्या आकड्यांमध्ये नाही",
   "aiaic.today.money.none_due": "या विक्रीतून तुम्हाला काहीही येणे नाही: ती रद्द झाली.",
@@ -2519,7 +2878,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.gs.wait": "आता काही करायचे नाही. हे पान आपोआप बदलते.",
   "aiaic.gs.give_destination": "तुमचा UPI आयडी किंवा बँक खाते द्या",
   "aiaic.gs.no_facts":
-    "ही ऑफर एका गट विक्रीचा भाग आहे, पण AIAIC च्या उत्तरात गटाचे तपशील अजून नाहीत (AIAIC ची नवी आवृत्ती ते पाठवते). तरीही या ऑफरला उत्तर देता येते.",
+    "ही ऑफर एका गट विक्रीचा भाग आहे, पण AIAIC च्या उत्तरात गटाचे तपशील नाहीत. तरीही या ऑफरला उत्तर देता येते.",
   "aiaic.gs.record": "तुमच्या विक्रीवर नोंदलेला प्रत्येक टप्पा ({n})",
   "aiaic.offers.closed_title": "बंद झालेल्या ऑफर",
   "aiaic.offer.closed.lot_sold": "तुमचा लॉट दुसऱ्या ऑफरला विकला गेला, म्हणून ही ऑफर बंद झाली.",
@@ -2545,8 +2904,10 @@ export const AIAIC_MR: Dict = {
   "aiaic.notice.step.failed": "{stage}: झाले नाही.",
   "aiaic.notice.step.other": "{stage}: नवी बातमी आहे.",
   "aiaic.notice.step_other": "तुमच्या विक्रीचा एक टप्पा",
+  "aiaic.notice.step_corrected": "{stage}: चुकून नोंदवले, AIAIC च्या टीमने दुरुस्त केले",
   "aiaic.notice.problem": "माल पोहोचवताना अडचण: {kind}.",
   "aiaic.notice.practice": "(सराव)",
+  "aiaic.notice.sale_ref": "विक्रीचा संदर्भ",
   "aiaic.notice.cancelled": "तुमची {qty} ची विक्री रद्द झाली.",
   "aiaic.notice.cancelled_no_qty": "तुमची विक्री रद्द झाली.",
   "aiaic.notice.lot_open_again": "तुमचा लॉट पुन्हा ऑफर घेतो.",
@@ -2566,7 +2927,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.share.sees.lot_taluka": "तुमच्या लॉटचा तालुका",
   "aiaic.share.sees.lot_grade": "तुम्ही प्रत्येक लॉटला दिलेला दर्जा",
   "aiaic.share.sees.lot_asking_price": "प्रत्येक लॉटसाठी तुम्ही मागितलेली किंमत",
-  "aiaic.share.sees.other": "आणखी एक माहिती, जिचे नाव हे ॲप अजून सांगू शकत नाही",
+  "aiaic.share.sees.other": "आणखी एक माहिती, जिचे नाव या ॲपकडे नाही",
   "aiaic.share.not_held.phone":
     "तुमचा फोन नंबर: AIAIC कडे खरेदीदारांसाठी तो नाही, म्हणून तो कधीही दाखवला जात नाही.",
   "aiaic.share.not_held.village": "तुमचे गाव: AIAIC कडे ते नाही, म्हणून ते कधीही दाखवले जात नाही.",
@@ -2614,6 +2975,10 @@ export const AIAIC_MR: Dict = {
   "aiaic.money.step.holds": "तुमचे पैसे AIAIC कडे आहेत",
   "aiaic.money.holds.line":
     "खरेदीदाराने पैसे भरले. AIAIC कडे तुमच्यासाठी {rs} आले आहेत आणि ते AIAIC कडेच आहेत. ते अजून तुमच्या खात्यात नाहीत.",
+  "aiaic.money.smaller_send":
+    "AIAIC च्या टीमने तुम्हाला {rs} पाठवल्याची नोंद केली आहे, जे पेमेंट कंपनीच्या डॅशबोर्डमधून {day} रोजी पाठवले. ही टीमची नोंद आहे: तुमच्या बँकेचा संदेश तपासा.",
+  "aiaic.money.smaller_send_ref": "त्याचा संदर्भ, तुमच्या बँकेला सांगण्यासाठी:",
+  "aiaic.money.utr": "बँक संदर्भ",
   "aiaic.money.holds.line_no_rs":
     "खरेदीदाराने पैसे भरले. AIAIC कडे तुमचे पैसे आले आहेत आणि ते AIAIC कडेच आहेत. ते अजून तुमच्या खात्यात नाहीत.",
   "aiaic.money.holds.since": "{day} पासून AIAIC कडे.",
@@ -2785,6 +3150,50 @@ export const AIAIC_MR: Dict = {
     "AIAIC च्या टीमने इथे नवीन वाहतूक विनंत्या थांबवल्या आहेत: AIAIC च्या टीमला विचारा.",
   "aiaic.trip.refused.wanted_on_invalid":
     "आजपासून AIAIC परवानगी देते त्या दिवसांतील एक दिवस निवडा.",
+  "aiaic.trip.refused.shown_in_required":
+    "तुम्ही AIAIC चे वाक्य कोणत्या भाषेत वाचले ते AIAIC ला माहीत हवे: हे पान पुन्हा उघडा आणि तिथून पैसे भरा.",
+  "aiaic.trip.lot.title": "या लॉटसाठी वाहन",
+  "aiaic.trip.lot.ask_open": "हा लॉट बाजारात किंवा गोदामात नेण्यासाठी AIAIC कडे वाहन मागा",
+  "aiaic.trip.lot.place": "माल कुठे जायचा?",
+  "aiaic.trip.lot.place_reading": "AIAIC ची बाजारांची यादी वाचत आहे…",
+  "aiaic.trip.lot.place_none": "या लॉटच्या जिल्ह्याजवळ AIAIC च्या यादीत कोणताही बाजार नाही.",
+  "aiaic.trip.lot.place_again":
+    "तुम्ही निवडलेली जागा आता AIAIC च्या यादीत नाही: माल कुठे जायचा ते पुन्हा निवडा.",
+  "aiaic.trip.lot.place_mandis": "तुमच्या लॉटजवळचा बाजार",
+  "aiaic.trip.lot.place_warehouses":
+    "तुमच्या लॉटच्या जिल्ह्यातील नोंदणीकृत गोदाम (प्राधिकरणाची यादी; प्रत्येक नाव यादीत छापल्याप्रमाणे)",
+  "aiaic.trip.lot.practice":
+    "तुमचे खाते सरावाचे आहे: हा प्रवास सरावाचा आहे, कोणतेही वाहन येत नाही आणि पैसे हलत नाहीत.",
+  "aiaic.trip.lot.real":
+    "AIAIC खरा प्रवास फक्त त्याच्या मालकाने खरे प्रवास सुरू केले असतील तेव्हाच ठरवते: ते बंद असतील तर तुम्ही मागताच AIAIC तसे सांगते.",
+  "aiaic.trip.lot.action": "हा प्रवास मागा",
+  "aiaic.trip.lot.arrived.open": "माल पोहोचला",
+  "aiaic.trip.lot.arrived.ask": "तुमचा लॉट जिथे जायचा होता तिथे पोहोचला",
+  "aiaic.trip.lot.arrived.action": "हो, पोहोचला",
+  "aiaic.trip.lot.arrived.done": "AIAIC ने तुमचा लॉट पोहोचला म्हणून नोंदवला.",
+  "aiaic.trip.lot.arrived.word_only":
+    "AIAIC तुमचा शब्द ठेवते. वाहतूकदाराने माल उचलल्याची नोंद झाली की पोहोचल्याची नोंद होते.",
+  "aiaic.trip.lot.arrived.already_delivered":
+    "AIAIC तुमचा शब्द ठेवते. तुमचा लॉट पोहोचला म्हणून आधीच नोंदवलेला आहे.",
+  "aiaic.trip.lot.arrived.kept": "AIAIC तुमचा शब्द ठेवते.",
+  "aiaic.trip.lot.arrived.again": "तुम्ही हे आधी सांगितले आहे: AIAIC ने तेव्हाच तुमचा शब्द ठेवला.",
+  "aiaic.trip.lot.problem.open": "रस्त्यावर अडचण",
+  "aiaic.trip.lot.problem.kind": "काय चुकले?",
+  "aiaic.trip.lot.problem.action": "AIAIC च्या टीमला सांगा",
+  "aiaic.trip.lot.problem.done": "तुमच्या लॉटच्या प्रवासातील अडचण AIAIC च्या टीमला कळवली आहे.",
+  "aiaic.trip.refused.lot_trips_off": "AIAIC च्या टीमने इथे लॉटसाठीचे प्रवास बंद केले आहेत.",
+  "aiaic.trip.refused.lot_not_open":
+    "हा लॉट विक्रीसाठी खुला नाही, म्हणून त्यासाठी प्रवास मागता येत नाही.",
+  "aiaic.trip.refused.place_not_held": "AIAIC कडे ते ठिकाण नाही: AIAIC च्या यादीतून बाजार निवडा.",
+  "aiaic.trip.refused.mandi_not_held": "AIAIC च्या यादीत त्या नावाचा बाजार नाही: यादीतून एक निवडा.",
+  "aiaic.trip.refused.mandi_ambiguous":
+    "AIAIC च्या यादीत त्या नावाचे दोन बाजार आहेत: तुमच्या जिल्ह्यातील निवडा.",
+  "aiaic.trip.refused.warehouse_not_held": "AIAIC च्या यादीत असे गोदाम नाही.",
+  "aiaic.trip.refused.lot_not_found": "हा लॉट आता इथे नाही.",
+  "aiaic.trip.refused.trip_not_accepted":
+    "या प्रवासाला कोणत्याही वाहतूकदाराने होकार दिलेला नाही: एखाद्याने नेल्यानंतरच तुमचा लॉट पोहोचू शकतो.",
+  "aiaic.trip.refused.lot_on_its_trip":
+    "हा लॉट त्याच्या स्वतःच्या प्रवासावर आहे, म्हणून आता तो AIAIC मार्फत विकता येत नाही.",
   "aiaic.trip.refused.price_not_confirmed": "तुम्ही पैसे भरण्यापूर्वी AIAIC किंमत निश्चित करते.",
   "aiaic.trip.refused.trip_not_assigned": "वाहतूकदाराने होकार दिल्यावर तुम्ही पैसे भरता.",
   "aiaic.trip.refused.trip_called_off": "हा प्रवास रद्द झाला होता.",
@@ -2815,14 +3224,200 @@ export const AIAIC_MR: Dict = {
   "aiaic.notice.trip.confirmed": "AIAIC ने तुमच्या प्रवासाची किंमत निश्चित केली.",
   "aiaic.notice.trip.assigned": "वाहतूकदाराने तुमच्या प्रवासाला होकार दिला.",
   "aiaic.notice.trip.called_off": "तुमचा प्रवास रद्द झाला.",
+  "aiaic.notice.trip.why.requester_called_off": "तुमच्या सांगण्यावरून तो रद्द केला.",
+  "aiaic.notice.trip.why.no_transporter": "तो नेण्यासाठी कोणताही वाहतूकदार मिळाला नाही.",
+  "aiaic.notice.trip.why.order_called_off": "त्याची विक्री रद्द झाली.",
+  "aiaic.notice.trip.why.consent_withdrawn": "तुम्ही AIAIC मार्फत विक्रीची संमती मागे घेतली.",
+  "aiaic.notice.trip.why.transporter_declined": "वाहतूकदाराने नकार दिला.",
+  "aiaic.notice.trip.why.listing_withdrawn": "त्याचा लॉट विक्रीतून काढला गेला.",
+  "aiaic.notice.trip.refund_owed":
+    "तुम्ही त्यासाठी भरलेली रक्कम तुम्हाला परत द्यायची आहे: AIAIC ची टीम Cashfree च्या डॅशबोर्डमध्ये परतावा करते.",
   "aiaic.notice.trip.picked_up": "तुमचा माल उचलला गेला.",
   "aiaic.notice.trip.in_transit": "तुमचा माल वाटेत आहे.",
   "aiaic.notice.trip.delivered": "तुमचा प्रवास पोहोचला.",
   "aiaic.notice.trip.problem": "तुमच्या प्रवासात अडचण कळवली आहे.",
   "aiaic.notice.trip.paid": "तुमच्या प्रवासाचे पैसे भरले.",
   "aiaic.notice.trip.other": "तुमचा प्रवास बदलला: पाहण्यासाठी तुमची विक्री उघडा.",
+  "aiaic.notice.contact.farmer_reached": "AIAIC च्या टीमने या विक्रीबद्दल तुमच्याशी बोलणे केले.",
+  "aiaic.notice.contact.farmer_no_answer":
+    "AIAIC च्या टीमने या विक्रीबद्दल तुम्हाला फोन करण्याचा प्रयत्न केला, पण तुमच्याशी संपर्क झाला नाही.",
+  "aiaic.notice.contact.farmer_wrong_number":
+    "AIAIC ची टीम या विक्रीबद्दल तुम्हाला फोन करू शकली नाही: दिलेला नंबर तुमच्यापर्यंत पोहोचला नाही.",
+  "aiaic.notice.contact.buyer_reached": "AIAIC च्या टीमने या विक्रीबद्दल खरेदीदाराशी बोलणे केले.",
+  "aiaic.notice.contact.buyer_no_answer":
+    "AIAIC च्या टीमने या विक्रीबद्दल खरेदीदाराला फोन केला; कोणी उत्तर दिले नाही.",
+  "aiaic.notice.contact.arranged": "AIAIC च्या टीमने खरेदीदारासोबत माल उचलण्याची व्यवस्था केली.",
+  "aiaic.notice.contact.arranged_day":
+    "AIAIC च्या टीमने खरेदीदारासोबत {day} साठी माल उचलण्याची व्यवस्था केली.",
+  "aiaic.notice.contact.could_not_reach":
+    "AIAIC ची टीम या विक्रीबद्दल तुमच्याशी संपर्क करू शकली नाही. या विक्रीसाठी दिलेला तुमचा नंबर तपासा.",
+  "aiaic.notice.contact.report_looked_into":
+    "AIAIC च्या टीमने खरेदीदाराबद्दलची तुमची तक्रार तपासली.",
+  "aiaic.notice.contact.outcome.buyer_spoken_to": "AIAIC च्या टीमने खरेदीदाराशी बोलणे केले.",
+  "aiaic.notice.contact.outcome.buyer_number_removed": "खरेदीदाराचा नंबर या विक्रीवरून काढला गेला.",
+  "aiaic.notice.contact.outcome.kept_only": "तुमची तक्रार ठेवली आहे.",
+  "aiaic.notice.contact.outcome.nothing_found": "काहीही आढळले नाही.",
+  "aiaic.notice.contact.other":
+    "AIAIC च्या टीमने या विक्रीच्या फोनबद्दल काही केले: पाहण्यासाठी तुमची विक्री उघडा.",
+  "aiaic.listen.play": "ऐका",
+  "aiaic.listen.stop": "थांबवा",
+  "aiaic.listen.no_voice": "हे मोठ्याने वाचून दाखवण्यासाठी या फोनमध्ये मराठी आवाज नाही.",
   "aiaic.refused.utr_already_recorded":
     "हा बँक संदर्भ क्रमांक दुसऱ्या हस्तांतरणासाठी आधीच नोंदवला आहे: AIAIC ची टीम तो तपासते.",
+  // HER CONTACT CHOICE AFTER A SALE (lane A4, 3 Dec 2026; AIAIC's contract 17e): her card's words (DRAFTS for the native reader)
+  "aiaic.contact.title": "या विक्रीबद्दल तुमच्याशी संपर्क कसा होतो",
+  "aiaic.contact.ask": "माल उचलणे आणि पैसे देणे कसे ठरवायचे? एक निवडा.",
+  "aiaic.contact.open": "संपर्क कसा व्हावा ते निवडा",
+  "aiaic.contact.change": "संपर्काची पद्धत बदला",
+  "aiaic.contact.not_now": "आत्ता नाही",
+  "aiaic.contact.notice": "तुमच्या नंबरबद्दल AIAIC चे शब्द (आवृत्ती {version})",
+  "aiaic.contact.no_notice":
+    "या विक्रीसाठी AIAIC ने तुमच्या नंबरबद्दलचे शब्द पाठवले नाहीत, म्हणून इथे आत्ता काहीही निवडता येत नाही.",
+  "aiaic.contact.opt.with_buyer": "खरेदीदाराला स्वतः फोन करा",
+  "aiaic.contact.opt.with_buyer.what":
+    "AIAIC या विक्रीवर तुम्हाला खरेदीदाराचा व्यवसायाचा फोन नंबर दाखवते, आणि तुमचा कोणताही नंबर ठेवत नाही. तुम्ही फोन केल्यावर खरेदीदाराला तुमचा नंबर दिसतो, आणि तो नंबर खरेदीदाराकडे राहू शकतो: AIAIC तो परत घेऊ शकत नाही, किंवा खरेदीदाराला पुन्हा कधीही तुम्हाला फोन करण्यापासून थांबवू शकत नाही.",
+  "aiaic.contact.opt.with_buyer.go": "मला खरेदीदाराचा नंबर दाखवा",
+  "aiaic.contact.opt.aiaic": "AIAIC ची व्यक्ती तुम्हाला फोन करून ठरवायला मदत करेल",
+  "aiaic.contact.opt.aiaic.what":
+    "या फोनसाठी नेमलेले AIAIC चे कर्मचारीच तुमचा नंबर पाहतात. ते तुम्हाला फोन करतात, खरेदीदाराला फोन करतात, आणि माल उचलणे व पैसे देणे ठरवायला मदत करतात. ते तुमचा नंबर खरेदीदाराला कधीही देत नाहीत: तुम्ही ठरवलेली जागा आणि दिवस एवढेच ते खरेदीदाराला सांगतात.",
+  "aiaic.contact.opt.aiaic.start": "माझा मोबाईल नंबर लिहा",
+  "aiaic.contact.opt.aiaic.practice":
+    "ही सरावाची विक्री आहे: AIAIC तिच्यासाठी कोणताही नंबर ठेवत नाही, आणि कोणीही फोन करत नाही.",
+  "aiaic.contact.opt.aiaic.go_practice": "AIAIC ची व्यक्ती निवडा (सराव: नंबर नाही)",
+  "aiaic.contact.number": "तुमचा मोबाईल नंबर (10 अंकी)",
+  "aiaic.contact.number_bad": "हा 10 अंकी मोबाईल नंबर दिसत नाही. तपासून पुन्हा लिहा.",
+  "aiaic.contact.next": "पुढे",
+  "aiaic.contact.read_back": "हा तुमचा नंबर आहे का?",
+  "aiaic.contact.give": "हो, हा नंबर AIAIC ला द्या",
+  "aiaic.contact.change_it": "नाही, बदला",
+  "aiaic.contact.never_asked":
+    "AIAIC कडून कोणीही तुम्हाला ओटीपी, पिन किंवा पासवर्ड मागणार नाही, फोनवर तुमच्या बँकेची किंवा यूपीआयची माहिती मागणार नाही, किंवा पैसे पाठवायला, किंवा तुमच्या यूपीआय अॅपमध्ये आलेली पैसे भरण्याची विनंती मंजूर करायला सांगणार नाही.",
+  "aiaic.contact.saved": "तुमची निवड AIAIC कडे पोहोचली.",
+  "aiaic.contact.line": "AIAIC चा नंबर: {line} ({days}, {hours}).",
+  "aiaic.contact.help_line":
+    "तुमचा नंबर देणे थांबवण्यासाठी किंवा खरेदीदाराची तक्रार करण्यासाठी तुम्ही {line} वरही फोन करू शकता ({days}, {hours}).",
+  "aiaic.contact.why_not.path_off_here": "या विक्रीसाठी AIAIC हे देत नाही.",
+  "aiaic.contact.why_not.buyer_is_a_person":
+    "हा खरेदीदार स्वतःसाठी खरेदी करणारी व्यक्ती आहे: त्यांच्याशी संपर्काचा कोणताही मार्ग AIAIC ठेवत नाही, म्हणून AIAIC मार्फत तुमच्यासोबत माल उचलणे किंवा पैसे देणे कोणीही ठरवू शकत नाही.",
+  "aiaic.contact.why_not.buyer_has_no_business_phone":
+    "या खरेदीदाराचा, AIAIC ने तपासलेला आणि तुम्हाला दाखवता येईल असा व्यवसायाचा फोन नंबर नाही.",
+  "aiaic.contact.why_not.buyer_shown_to_enough_farmers_today":
+    "AIAIC एका खरेदीदाराचा नंबर दररोज फक्त काही शेतकऱ्यांना दाखवते, आणि आजची मर्यादा पूर्ण झाली आहे. AIAIC ची व्यक्ती निवडा, किंवा उद्या पुन्हा पाहा.",
+  "aiaic.contact.why_not.other": "या विक्रीसाठी हे दिले जात नाही.",
+  "aiaic.contact.why_not_choose.order_closed":
+    "ही विक्री संपली आहे किंवा रद्द झाली आहे: तिच्यासाठी काहीही निवडायचे नाही.",
+  "aiaic.contact.why_not_choose.contact_path_off":
+    "या विक्रीसाठी AIAIC तुमच्याशी संपर्काचा मार्ग देत नाही.",
+  "aiaic.contact.why_not_choose.contact_not_configured":
+    "या विक्रीसाठी AIAIC तुमच्याशी संपर्काचा मार्ग देत नाही.",
+  "aiaic.contact.why_not_choose.aiaic_not_offered": "या विक्रीसाठी कोणताही मार्ग दिला जात नाही.",
+  "aiaic.contact.why_not_choose.other": "या विक्रीसाठी आत्ता काहीही निवडता येत नाही.",
+  "aiaic.contact.state.off":
+    "AIAIC मार्फत या विक्रीबद्दल तुमच्याशी कोणीही संपर्क करू शकत नाही: AIAIC तुमचा फोन नंबर किंवा पत्ता कोणालाही देत नाही.",
+  "aiaic.contact.state.none":
+    "माल उचलणे आणि पैसे देणे कसे ठरवायचे ते तुम्ही निवडलेले नाही. तुम्ही निवडेपर्यंत AIAIC मार्फत या विक्रीबद्दल तुमच्याशी कोणीही संपर्क करू शकत नाही.",
+  "aiaic.contact.state.with_buyer":
+    "तुम्ही खरेदीदाराला स्वतः फोन करायचे निवडले. खरेदीदाराचा व्यवसायाचा नंबर: {phone}. माल उचलणे आणि पैसे देणे ठरवण्यासाठी खरेदीदाराला फोन करा.",
+  "aiaic.contact.state.with_buyer_practice":
+    "तुम्ही खरेदीदाराला स्वतः फोन करायचे निवडले. ही सरावाची विक्री आहे: AIAIC तिच्यासाठी खरेदीदाराचा कोणताही नंबर दाखवत नाही.",
+  "aiaic.contact.state.with_buyer_no_number":
+    "तुम्ही खरेदीदाराला स्वतः फोन करायचे निवडले. AIAIC आत्ता या विक्रीसाठी खरेदीदाराचा कोणताही नंबर दाखवत नाही.",
+  "aiaic.contact.buyer_keeps_it":
+    "तुम्ही या खरेदीदाराला फोन केला असल्यास, तुमचा नंबर खरेदीदाराकडे आहे: AIAIC तो परत घेऊ शकत नाही. त्यांनी त्रास दिल्यास खाली तक्रार करा.",
+  "aiaic.contact.state.aiaic_waiting":
+    "AIAIC ची व्यक्ती तुम्हाला {hint} ने संपणाऱ्या तुमच्या नंबरवर फोन करेल.",
+  "aiaic.contact.state.aiaic_tried":
+    "AIAIC च्या व्यक्तीने {day} रोजी तुम्हाला फोन करण्याचा प्रयत्न केला, पण संपर्क झाला नाही. तुमचा नंबर {hint} ने संपतो: तो चुकीचा असल्यास बदला.",
+  "aiaic.contact.state.aiaic_talking": "AIAIC ची व्यक्ती {day} रोजी तुमच्याशी बोलली.",
+  "aiaic.contact.state.aiaic_arranged": "AIAIC च्या मदतीने ठरले: माल {day} रोजी उचलला जाईल.",
+  "aiaic.contact.state.aiaic_arranged_no_day": "AIAIC च्या मदतीने ठरले.",
+  "aiaic.contact.state.aiaic_gave_up":
+    "AIAIC ला {hint} ने संपणाऱ्या तुमच्या नंबरवर संपर्क करता आला नाही. नंबर तपासा, किंवा पुन्हा निवडा.",
+  "aiaic.contact.state.aiaic_practice":
+    "तुम्ही AIAIC ची व्यक्ती निवडली. ही सरावाची विक्री आहे: AIAIC तिच्यासाठी कोणताही नंबर ठेवत नाही, आणि कोणीही फोन करत नाही.",
+  "aiaic.contact.call_code":
+    "AIAIC कडून खरा फोन करणारा आधी तुम्हाला हे चार अंक सांगतो: {code}. फोन करणाऱ्याने ते सांगितले नाहीत, तर तो AIAIC नाही: फोन ठेवा.",
+  "aiaic.contact.seen.none": "AIAIC च्या कर्मचाऱ्यांनी तुमचा नंबर पाहिलेला नाही.",
+  "aiaic.contact.seen.one": "AIAIC च्या कर्मचाऱ्यांनी तुमचा नंबर एकदा पाहिला, {day} रोजी.",
+  "aiaic.contact.seen.many":
+    "AIAIC च्या कर्मचाऱ्यांनी तुमचा नंबर {n} वेळा पाहिला, शेवटचा {day} रोजी.",
+  "aiaic.contact.state.number_unreadable.aiaic_arranges":
+    "या विक्रीसाठीचा तुमचा नंबर वाचता आला नाही. संपर्कासाठी तो पुन्हा लिहा.",
+  "aiaic.contact.state.number_unreadable.with_buyer":
+    "AIAIC आत्ता या खरेदीदाराचा नंबर दाखवू शकत नाही. माल उचलणे आणि पैसे देणे कसे ठरवायचे ते पुन्हा निवडा.",
+  "aiaic.contact.state.other":
+    "या विक्रीबद्दल तुमच्याशी संपर्क कसा होतो, हे AIAIC कडे अशा प्रकारे आहे ज्यासाठी या अॅपकडे शब्द नाहीत.",
+  "aiaic.contact.ended.stopped":
+    "तुम्ही {day} रोजी या विक्रीसाठी तुमचा नंबर देणे थांबवले. AIAIC तिच्यासाठी तुमचा कोणताही नंबर ठेवत नाही.",
+  "aiaic.contact.ended.order_called_off":
+    "ही विक्री रद्द झाली, म्हणून AIAIC तिच्यासाठी तुमचा कोणताही नंबर ठेवत नाही.",
+  "aiaic.contact.ended.sale_over":
+    "ही विक्री संपली: AIAIC आता तुमचा नंबर कोणालाही दाखवत नाही, आणि तो आपल्या नोंदींमधून काढून टाकते.",
+  "aiaic.contact.ended.buyer_number_removed":
+    "AIAIC ने या खरेदीदाराचा नंबर दाखवणे थांबवले. माल उचलणे आणि पैसे देणे कसे ठरवायचे ते पुन्हा निवडा.",
+  "aiaic.contact.ended.number_unreadable":
+    "या विक्रीसाठीचा तुमचा नंबर वाचता आला नाही, म्हणून हे संपले. संपर्कासाठी पुन्हा निवडा.",
+  "aiaic.contact.ended.other": "या विक्रीबद्दल तुमच्याशी संपर्काची पद्धत संपली आहे.",
+  "aiaic.contact.ended.practice":
+    "या सरावाच्या विक्रीबद्दल तुमच्याशी संपर्काची पद्धत संपली आहे. AIAIC ने तिच्यासाठी कोणताही नंबर ठेवला नव्हता.",
+  "aiaic.contact.stop": "माझा नंबर देणे थांबवा",
+  "aiaic.contact.stopped":
+    "तुम्ही तुमचा नंबर देणे थांबवले. AIAIC ने तो आपल्या नोंदींमधून काढून टाकला आहे.",
+  "aiaic.contact.stopped_practice":
+    "तुम्ही हे थांबवले. ही सरावाची विक्री आहे: AIAIC ने तिच्यासाठी कोणताही नंबर ठेवला नव्हता.",
+  "aiaic.contact.not_sharing": "या विक्रीसाठी तुम्ही तुमचा नंबर देत नाही आहात.",
+  "aiaic.contact.report": "खरेदीदाराची तक्रार करा",
+  "aiaic.contact.report.title": "या खरेदीदाराबद्दल तक्रार करा",
+  "aiaic.contact.report.why": "काय झाले?",
+  "aiaic.contact.report.reason.calls_too_often": "खूप वेळा फोन करतात",
+  "aiaic.contact.report.reason.calls_about_other_things":
+    "या विक्रीशिवाय इतर गोष्टींसाठी फोन किंवा संदेश करतात",
+  "aiaic.contact.report.reason.pressure_on_the_sale": "किंमत किंवा विक्री बदलण्यासाठी दबाव आणतात",
+  "aiaic.contact.report.reason.abuse_or_threat": "वाईट बोलतात किंवा धमकी देतात",
+  "aiaic.contact.report.reason.asked_for_otp_or_money": "ओटीपी, पिन किंवा पैसे मागितले",
+  "aiaic.contact.report.reason.buyer_not_answering": "खरेदीदाराचा नंबर उत्तर देत नाही",
+  "aiaic.contact.report.reason.other": "दुसरे काहीतरी",
+  "aiaic.contact.report.speak_q": "तुमच्या तक्रारीबद्दल AIAIC या खरेदीदाराशी बोलू शकते का?",
+  "aiaic.contact.report.keep_only": "नाही: फक्त माझी तक्रार नोंदवून ठेवा",
+  "aiaic.contact.report.may_speak": "हो: AIAIC या खरेदीदाराशी बोलू शकते",
+  "aiaic.contact.report.speak_note":
+    "AIAIC खरेदीदाराशी बोलले, तर ही तक्रार तुमची आहे असा अंदाज खरेदीदार लावू शकतो. AIAIC तुमचे नाव, तुमचे गाव किंवा तुमचा नंबर खरेदीदाराला कधीही देत नाही.",
+  "aiaic.contact.report.stop_too": "माझा नंबर देणेही थांबवा",
+  "aiaic.contact.report.send": "तक्रार पाठवा",
+  "aiaic.contact.report.close": "बंद करा",
+  "aiaic.contact.report.danger": "तुम्हाला आत्ता धोका असल्यास, {emergency} वर फोन करा.",
+  "aiaic.contact.report.done": "तुमची तक्रार AIAIC कडे पोहोचली. AIAIC ची व्यक्ती ती पाहील.",
+  "aiaic.contact.report.done_keep_only": "AIAIC याबद्दल या खरेदीदाराशी बोलणार नाही.",
+  "aiaic.contact.report.not_kept":
+    "गेल्या एका दिवसातील या विक्रीबद्दलच्या तुमच्या तक्रारी AIAIC कडे आधीच आहेत, म्हणून ही ठेवली गेली नाही.",
+  "aiaic.contact.report.stopped_too": "तुम्ही तुमचा नंबर देणे थांबवले.",
+  "aiaic.contact.refused.contact_path_off":
+    "या विक्रीसाठी संपर्काची तुमची निवड AIAIC घेत नाही. काहीही ठेवले नाही.",
+  "aiaic.contact.refused.contact_not_configured":
+    "या विक्रीसाठी संपर्काची तुमची निवड AIAIC घेत नाही. काहीही ठेवले नाही.",
+  "aiaic.contact.refused.with_buyer_not_offered":
+    "खरेदीदाराला स्वतः फोन करणे या विक्रीसाठी दिले जात नाही: {why}",
+  "aiaic.contact.refused.aiaic_not_offered":
+    "AIAIC च्या व्यक्तीने फोन करणे या विक्रीसाठी दिले जात नाही: {why}",
+  "aiaic.contact.refused.order_closed":
+    "ही विक्री संपली आहे किंवा रद्द झाली आहे: तिच्यासाठी काहीही निवडायचे नाही.",
+  "aiaic.contact.refused.notice_changed":
+    "तुमच्या नंबरबद्दलचे AIAIC चे शब्द बदलले आहेत: ते खाली पुन्हा वाचा, मग पुन्हा निवडा. काहीही ठेवले नाही.",
+  "aiaic.contact.refused.phone_not_a_mobile_number":
+    "हा 10 अंकी मोबाईल नंबर दिसत नाही. तपासून पुन्हा लिहा.",
+  "aiaic.contact.refused.number_required":
+    "AIAIC च्या व्यक्तीने तुम्हाला फोन करण्यासाठी 10 अंकी मोबाईल नंबर लागतो. तो पुन्हा लिहा.",
+  "aiaic.contact.refused.read_back_required":
+    'दाखवलेला नंबर तपासा, मग "हो, हा नंबर AIAIC ला द्या" दाबा.',
+  "aiaic.contact.refused.no_number_for_this_choice":
+    "या निवडीसाठी AIAIC तुमचा कोणताही नंबर घेत नाही.",
+  "aiaic.contact.refused.number_on_a_rehearsal":
+    "ही सरावाची विक्री आहे: AIAIC तिच्यासाठी कोणताही नंबर ठेवत नाही. काहीही ठेवले नाही.",
+  "aiaic.contact.refused.too_many_changes":
+    "गेल्या एका दिवसात हे खूप वेळा बदलले: एका दिवसाने पुन्हा प्रयत्न करा. तुमचा नंबर देणे तुम्ही कधीही थांबवू शकता.",
+  "aiaic.contact.refused.reason_not_for_this_choice":
+    "हे कारण तुम्ही खरेदीदाराला स्वतः फोन करायचे निवडले असेल तेव्हाच लागू होते.",
+  "aiaic.contact.refused.order_not_found": "ही विक्री आता इथे नाही.",
 };
 
 export const AIAIC_HI: Dict = {
@@ -3033,6 +3628,11 @@ export const AIAIC_HI: Dict = {
   "aiaic.journey.stage.reconciliation": "मात्रा तय हुई",
   "aiaic.journey.status.pending": "इंतज़ार में",
   "aiaic.journey.status.failed": "नहीं हुआ",
+  "aiaic.journey.status.corrected": "गलती से दर्ज: AIAIC की टीम ने सुधारा",
+  "aiaic.journey.status.other": "AIAIC के दर्ज किए अनुसार",
+  "aiaic.step.correction.wrong_order": "यह गलत बिक्री पर दर्ज हुआ",
+  "aiaic.step.correction.did_not_happen": "यह हुआ नहीं था",
+  "aiaic.step.correction.wrong_stage": "कोई और चरण दर्ज होना था",
   "aiaic.journey.practice": "अभ्यास",
   "aiaic.journey.none_yet": "बिक्री तय होने के बाद का कोई कदम अभी दर्ज नहीं है।",
   "aiaic.journey.f.collection_point": "{v} पर",
@@ -3111,6 +3711,12 @@ export const AIAIC_HI: Dict = {
   "aiaic.problem.aiaic_account_not_practice":
     "इस सर्वर पर दिया गया AIAIC खाता असली किसान का है। अतिथि के लिए बिक्री की स्क्रीन सिर्फ़ AIAIC का अभ्यास खाता इस्तेमाल करती हैं।",
   "aiaic.problem.aiaic_unavailable": "AIAIC अभी जवाब नहीं दे रहा। कुछ भी नहीं बदला।",
+  "aiaic.problem.aiaic_answer_lost":
+    "AIAIC का जवाब वापस नहीं आया, इसलिए पता नहीं कि यह AIAIC तक पहुँचा या नहीं। फिर से दबाने से पहले यह पन्ना फिर से देखें।",
+  "aiaic.problem.phone_offline":
+    "इस फ़ोन में अभी नेटवर्क नहीं है। नेटवर्क वापस आने पर फिर से दबाएँ।",
+  "aiaic.problem.kept": "इस पन्ने पर आपके जवाब रखे हुए हैं।",
+  "aiaic.problem.person": "किसी व्यक्ति से बात करनी है? हमारे सहायता नंबर पर फ़ोन करें: {phone}",
   "aiaic.problem.aiaic_timed_out":
     "AIAIC को जवाब देने में बहुत देर लगी। थोड़ी देर बाद फिर से कोशिश करें।",
   "aiaic.problem.aiaic_answer_unreadable": "AIAIC का जवाब पढ़ा नहीं जा सका। फिर से कोशिश करें।",
@@ -3184,6 +3790,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.account.code.registrations_paused":
     "पंजीकरण अभी रुका हुआ है। कृपया बाद में फिर से कोशिश करें।",
   "aiaic.account.code.aiaic_unavailable": "AIAIC अभी उत्तर नहीं दे रहा। कृपया फिर से कोशिश करें।",
+  "aiaic.account.code.phone_offline":
+    "इस फ़ोन में अभी नेटवर्क नहीं है। आपने जो लिखा वह यहीं है: नेटवर्क वापस आने पर फिर से दबाएँ।",
   "aiaic.account.code.aiaic_sign_in_needs_https": "इस सर्वर पर अभी साइन इन उपलब्ध नहीं है।",
   "aiaic.account.code.aiaic_answer_unreadable":
     "AIAIC का उत्तर पढ़ा नहीं जा सका। कृपया फिर से कोशिश करें।",
@@ -3274,12 +3882,26 @@ export const AIAIC_HI: Dict = {
     "यह ऑफ़र अब खुला नहीं है: इसे स्वीकार, अस्वीकार या वापस लिया जा चुका है।",
   "aiaic.refused.offer_expired": "इस ऑफ़र का आख़िरी दिन बीत गया: अब इसे स्वीकार नहीं किया जा सकता।",
   "aiaic.refused.listing_not_open": "आप अब इसे नहीं बेच रहे: यह बिक गया या वापस लिया गया।",
+  "aiaic.refused.lot_on_its_trip":
+    "इस लॉट का कुछ हिस्सा अपनी ही यात्रा से मंडी या गोदाम जा रहा है: वह यात्रा चलते रहने तक वह AIAIC से नहीं बिकता। पहले वह यात्रा रद्द करें (माल उठाए जाने से पहले), या उससे आगे बचा हुआ माल ही बेचें।",
   "aiaic.refused.consent_withdrawn":
     "आपने इस बिक्री के लिए सहमति वापस ले ली: इस पर आगे कुछ नहीं होता।",
   "aiaic.refused.district_required": "पहले ज़िला चुनें।",
   "aiaic.refused.offer_not_found": "यह ऑफ़र अब यहाँ नहीं है।",
   "aiaic.refused.listing_not_found": "यह बिक्री अब यहाँ नहीं है।",
   "aiaic.refused.order_not_found": "यह बिक्री अब यहाँ नहीं है।",
+  "aiaic.reached.ask":
+    "AIAIC की टीम ने आपका पैसा हाथ से किए गए बैंक ट्रांसफ़र से भेजा। आपके बैंक में आ जाने पर आप यहाँ ऐसा कह सकते हैं।",
+  "aiaic.reached.note":
+    "यह आपका अपना शब्द है: AIAIC इसे आपके बैंक से नहीं जाँचता, और इससे कोई पैसा नहीं हिलता।",
+  "aiaic.reached.press": "पैसा मुझे मिल गया",
+  "aiaic.reached.said":
+    "आपने कहा कि पैसा आपको मिल गया ({day}): आपका अपना शब्द, AIAIC द्वारा न जाँचा गया।",
+  "aiaic.reached.off":
+    'AIAIC की टीम ने यहाँ यह कहना बंद किया है: AIAIC की टीम ने बैंक ट्रांसफ़र जैसा दर्ज किया, वैसे आपकी बिक्री "भेजा गया" दिखाती है।',
+  "aiaic.refused.no_hand_transfer":
+    "केवल AIAIC की टीम द्वारा हाथ से किया गया बैंक ट्रांसफ़र ही आपके शब्द की प्रतीक्षा करता है: इस बिक्री का सबसे नया भुगतान वैसा नहीं है।",
+  "aiaic.refused.her_word_off": "AIAIC की टीम ने यहाँ यह कहना बंद किया है।",
   "aiaic.refused.not_found": "यह AIAIC के पास नहीं है।",
   "aiaic.refused.made_before_consent_withdrawn":
     "यह आपकी सहमति वापस लेने से पहले माँगा गया था, इसलिए अब नहीं किया जाता।",
@@ -3356,6 +3978,14 @@ export const AIAIC_HI: Dict = {
   "aiaic.sell.consent":
     "दर्ज करने से इस बिक्री का रिकॉर्ड AIAIC में रहता है (ज़िला, फ़सल, मात्रा, कीमत; आपका फ़ोन नंबर कभी नहीं)।",
   "aiaic.sell.submit": "बिक्री के लिए दर्ज करें",
+  "aiaic.sell.notice.sell-1":
+    "दर्ज करके आप मानते हैं कि AIAIC इस बिक्री का रिकॉर्ड रखता है (आपका ज़िला, फ़सल, मात्रा और कीमत; आपका फ़ोन नंबर कभी नहीं)। आप इसे कभी भी वापस ले सकते हैं।",
+  "aiaic.sell.notice.sell-2":
+    "दर्ज करके आप मानते हैं कि AIAIC इस बिक्री का रिकॉर्ड रखता है (आपका ज़िला, फ़सल, मात्रा और कीमत; आपका फ़ोन नंबर कभी नहीं)। AIAIC के साथ पंजीकृत खरीदार आपके लॉट की फ़सल, मात्रा, दिन और ज़िला देखते हैं, आपका फ़ोन नंबर कभी नहीं; AIAIC की टीम उन्हें उसकी तहसील, उसका ग्रेड या आपकी माँगी कीमत भी दिखा सकती है, और AIAIC द्वारा नियुक्त साझेदार उसका ज़िला और तहसील देखते हैं। आप इसे कभी भी वापस ले सकते हैं।",
+  "aiaic.sell.notice.changed":
+    "दर्ज करने के लिए AIAIC के शब्द बदल गए हैं। नीचे इन्हें फिर से पढ़ें, फिर दर्ज करने के लिए दबाएँ।",
+  "aiaic.sell.notice.unknown":
+    "दर्ज करने से पहले AIAIC जो शब्द पढ़ने को कहता है वे इस ऐप में नहीं हैं, इसलिए यहाँ दर्ज करना बंद है। आपके जवाब रखे गए हैं।",
   "aiaic.sell.saving": "दर्ज कर रहे हैं…",
   "aiaic.sell.done": "दर्ज हो गया। खरीदारों के ऑफ़र ऑर्डर में दिखेंगे।",
   "aiaic.sell.kept": "आपके पहले के उत्तर इस फ़ोन पर रखे गए हैं। हर उत्तर जाँचें।",
@@ -3393,12 +4023,18 @@ export const AIAIC_HI: Dict = {
   "aiaic.lots.stop": "इसे बेचना बंद करें",
   "aiaic.lots.stop.confirm": "यह माल बेचना बंद करें? इसके खुले ऑफ़र भी बंद हो जाएँगे।",
   "aiaic.lots.stop.yes": "हाँ, बंद करें",
+  "aiaic.lots.stop.trip":
+    "इस लॉट के लिए यात्रा माँगी गई है: इसकी बिक्री रोकने पर वह यात्रा रद्द हो जाती है, अगर माल उठाया नहीं गया है।",
+  "aiaic.lots.stop.trip_called_off": "इसके साथ इसकी यात्रा भी रद्द हो गई।",
+  "aiaic.lots.stop.trip_refund_owed":
+    "उस यात्रा के लिए आपने भुगतान किया था: वह आपको लौटाना है यह AIAIC की टीम को बताया गया है, और टीम Cashfree के डैशबोर्ड में धनवापसी करती है।",
   "aiaic.lots.details": "विवरण देखें",
   "aiaic.lot.listed_on": "{day} को लिस्ट किया",
   "aiaic.problem.listing_not_found": "यह लिस्टिंग आपकी लिस्टिंग में नहीं है।",
 
   "aiaic.offers.title": "आपके लिए ऑफ़र",
-  "aiaic.offers.empty": "अभी कोई ऑफ़र नहीं।",
+  "aiaic.offers.empty":
+    "अभी कोई ऑफ़र नहीं। अपनी उपज बिक्री के लिए दर्ज करें (मेरी उपज बेचें): उस पर खरीदारों के ऑफ़र यहाँ दिखते हैं।",
   "aiaic.offer.from": "{district} का {kind}",
   "aiaic.demand.title": "माल खोज रहे खरीदार",
   "aiaic.demand.intro":
@@ -3454,7 +4090,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.offer.became_sale": "बिक्री देखें",
 
   "aiaic.sales.title": "मेरी बिक्री",
-  "aiaic.sales.empty": "अभी कोई बिक्री तय नहीं हुई।",
+  "aiaic.sales.empty":
+    "अभी कोई बिक्री तय नहीं हुई। खरीदार का ऑफ़र स्वीकार करने पर बिक्री यहाँ दिखती है।",
   "aiaic.sale.agreed": "{amount} तय",
   "aiaic.sale.ref": "ऑर्डर {ref}",
   "aiaic.sale.open": "बिक्री देखें",
@@ -3512,6 +4149,10 @@ export const AIAIC_HI: Dict = {
     "यह लिंक AIAIC के भुगतान खाते में पैसा भरता है, आपके नहीं: यह आपका पैसा आगे नहीं भेजता।",
   "aiaic.pay.refund_owed":
     "खरीदार को {amount} लौटाने बाकी हैं, AIAIC के भुगतान खाते से, आपसे नहीं।",
+  "aiaic.pay.refund_part_recorded":
+    "AIAIC की टीम ने खरीदार के रिफ़ंड का कुछ हिस्सा दर्ज किया है, जो पेमेंट कंपनी के डैशबोर्ड में {day} को किया गया (टीम का रिकॉर्ड)। बाकी रकम खरीदार को लौटानी बाकी है।",
+  "aiaic.pay.refund_recorded":
+    "AIAIC की टीम ने खरीदार का पूरा रिफ़ंड दर्ज किया है, जो पेमेंट कंपनी के डैशबोर्ड में {day} को किया गया (टीम का रिकॉर्ड)। खरीदार को और कुछ लौटाना बाकी नहीं है।",
 
   "aiaic.money.title": "आपका पैसा",
   "aiaic.money.got": "मुझे पैसा मिल गया",
@@ -3535,7 +4176,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.payments.sent": "आपको भेजा",
   "aiaic.payments.settled": "आपके बैंक में",
   "aiaic.payments.each": "हर बिक्री",
-  "aiaic.payments.empty": "अभी कोई बिक्री नहीं।",
+  "aiaic.payments.empty":
+    "अभी कोई बिक्री नहीं। खरीदार का ऑफ़र स्वीकार करने पर उस बिक्री का पैसा यहाँ दिखता है।",
   "aiaic.payments.source":
     "भरा और बैंक में: सिर्फ़ भुगतान कंपनी के कहने पर। भेजा: AIAIC का आपको भेजा पैसा, या AIAIC की टीम का दर्ज किया बैंक ट्रांसफ़र।",
 
@@ -3620,6 +4262,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.today.step.done": "हो गया",
   "aiaic.today.step.pending": "चल रहा है",
   "aiaic.today.step.failed": "नहीं हो पाया",
+  "aiaic.today.step.corrected": "गलती से दर्ज, AIAIC की टीम ने सुधारा",
   "aiaic.today.step.other": "AIAIC के दर्ज किए अनुसार",
   "aiaic.today.step.practice": "अभ्यास का कदम",
   "aiaic.today.known.provider_reference": "सेवा देने वाले के संदर्भ नंबर से",
@@ -3633,6 +4276,12 @@ export const AIAIC_HI: Dict = {
   "aiaic.today.money.buyer_paid": "खरीदार ने भुगतान किया",
   "aiaic.today.money.not_paid": "खरीदार ने भुगतान नहीं किया",
   "aiaic.today.money.stopped": "इस बिक्री पर पैसा नहीं चलता",
+  "aiaic.today.money.refund_owed":
+    "खरीदार के भुगतान के बाद बिक्री रद्द हुई: {amount} खरीदार को वापस जाते हैं, AIAIC के भुगतान खाते से, आपसे नहीं",
+  "aiaic.today.money.refund_recorded":
+    "खरीदार के भुगतान के बाद बिक्री रद्द हुई: AIAIC की टीम ने {day} को खरीदार का रिफ़ंड दर्ज किया",
+  "aiaic.today.money.smaller_send":
+    "आपको भेजा गया, AIAIC की टीम के रिकॉर्ड के अनुसार: {day} को {rs}",
   "aiaic.today.money.gross": "तय कीमत: {amount}",
   "aiaic.today.money.transport": "परिवहन: इस बिक्री के लिए AIAIC के आँकड़ों में नहीं",
   "aiaic.today.money.none_due": "इस बिक्री से आपको कुछ नहीं मिलना है: यह रद्द हो गई।",
@@ -3909,7 +4558,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.gs.wait": "अभी कुछ नहीं करना है। यह पन्ना अपने आप बदलता है।",
   "aiaic.gs.give_destination": "अपना UPI आईडी या बैंक खाता दें",
   "aiaic.gs.no_facts":
-    "यह ऑफ़र एक समूह बिक्री का हिस्सा है, पर AIAIC के जवाब में समूह का ब्योरा अभी नहीं है (AIAIC का नया संस्करण इसे भेजता है)। फिर भी इस ऑफ़र का जवाब दिया जा सकता है।",
+    "यह ऑफ़र एक समूह बिक्री का हिस्सा है, पर AIAIC के जवाब में समूह का ब्योरा नहीं है। फिर भी इस ऑफ़र का जवाब दिया जा सकता है।",
   "aiaic.gs.record": "आपकी बिक्री पर दर्ज हर कदम ({n})",
   "aiaic.offers.closed_title": "बंद हुए ऑफ़र",
   "aiaic.offer.closed.lot_sold": "आपका लॉट दूसरे ऑफ़र को बिक गया, इसलिए यह ऑफ़र बंद हुआ।",
@@ -3936,8 +4585,10 @@ export const AIAIC_HI: Dict = {
   "aiaic.notice.step.failed": "{stage}: नहीं हुआ।",
   "aiaic.notice.step.other": "{stage}: नई खबर है।",
   "aiaic.notice.step_other": "आपकी बिक्री का एक कदम",
+  "aiaic.notice.step_corrected": "{stage}: गलती से दर्ज, AIAIC की टीम ने सुधारा",
   "aiaic.notice.problem": "माल पहुँचाने में दिक्कत: {kind}।",
   "aiaic.notice.practice": "(अभ्यास)",
+  "aiaic.notice.sale_ref": "बिक्री का संदर्भ",
   "aiaic.notice.cancelled": "आपकी {qty} की बिक्री रद्द हुई।",
   "aiaic.notice.cancelled_no_qty": "आपकी बिक्री रद्द हुई।",
   "aiaic.notice.lot_open_again": "आपका लॉट फिर से ऑफ़र लेता है।",
@@ -3957,7 +4608,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.share.sees.lot_taluka": "आपके लॉट की तहसील",
   "aiaic.share.sees.lot_grade": "आपने हर लॉट को दिया दर्जा",
   "aiaic.share.sees.lot_asking_price": "हर लॉट के लिए आपकी माँगी कीमत",
-  "aiaic.share.sees.other": "एक और जानकारी, जिसका नाम यह ऐप अभी नहीं बता सकता",
+  "aiaic.share.sees.other": "एक और जानकारी, जिसका नाम इस ऐप के पास नहीं है",
   "aiaic.share.not_held.phone":
     "आपका फ़ोन नंबर: AIAIC के पास खरीदारों के लिए वह नहीं है, इसलिए वह कभी नहीं दिखाया जाता।",
   "aiaic.share.not_held.village":
@@ -4007,6 +4658,10 @@ export const AIAIC_HI: Dict = {
   "aiaic.money.step.holds": "आपका पैसा AIAIC के पास है",
   "aiaic.money.holds.line":
     "खरीदार ने पैसे भर दिए। AIAIC को आपके लिए {rs} मिल गए हैं और वे AIAIC के पास हैं। वे अभी आपके खाते में नहीं हैं।",
+  "aiaic.money.smaller_send":
+    "AIAIC की टीम ने आपको {rs} भेजने का रिकॉर्ड दर्ज किया है, जो पेमेंट कंपनी के डैशबोर्ड से {day} को भेजे गए। यह टीम का रिकॉर्ड है: अपने बैंक का संदेश देखें।",
+  "aiaic.money.smaller_send_ref": "इसका संदर्भ, अपने बैंक को बताने के लिए:",
+  "aiaic.money.utr": "बैंक संदर्भ",
   "aiaic.money.holds.line_no_rs":
     "खरीदार ने पैसे भर दिए। AIAIC को आपका पैसा मिल गया है और वह AIAIC के पास है। वह अभी आपके खाते में नहीं है।",
   "aiaic.money.holds.since": "{day} से AIAIC के पास।",
@@ -4181,6 +4836,51 @@ export const AIAIC_HI: Dict = {
     "AIAIC की टीम ने यहाँ नए परिवहन अनुरोध रोके हैं: AIAIC की टीम से पूछें।",
   "aiaic.trip.refused.wanted_on_invalid":
     "आज से उन दिनों में से कोई दिन चुनें जिनकी AIAIC अनुमति देता है।",
+  "aiaic.trip.refused.shown_in_required":
+    "आपने AIAIC का वाक्य किस भाषा में पढ़ा, यह AIAIC को जानना है: यह पेज फिर से खोलें और वहीं से भुगतान करें।",
+  "aiaic.trip.lot.title": "इस लॉट के लिए वाहन",
+  "aiaic.trip.lot.ask_open": "यह लॉट मंडी या गोदाम ले जाने के लिए AIAIC से वाहन माँगें",
+  "aiaic.trip.lot.place": "माल कहाँ जाए?",
+  "aiaic.trip.lot.place_reading": "AIAIC की मंडियों की सूची पढ़ रहे हैं…",
+  "aiaic.trip.lot.place_none": "इस लॉट के ज़िले के पास AIAIC की सूची में कोई मंडी नहीं है।",
+  "aiaic.trip.lot.place_again":
+    "आपकी चुनी हुई जगह अब AIAIC की सूची में नहीं है: माल कहाँ जाए, यह फिर से चुनें।",
+  "aiaic.trip.lot.place_mandis": "आपके लॉट के पास की मंडी",
+  "aiaic.trip.lot.place_warehouses":
+    "आपके लॉट के ज़िले का पंजीकृत गोदाम (प्राधिकरण की सूची; हर नाम सूची में छपे अनुसार)",
+  "aiaic.trip.lot.practice":
+    "आपका खाता अभ्यास का है: यह यात्रा अभ्यास की है, कोई वाहन नहीं आता और कोई पैसा नहीं हिलता।",
+  "aiaic.trip.lot.real":
+    "AIAIC असली यात्रा तभी तय करता है जब उसके मालिक ने असली यात्राएँ खोली हों: वे बंद हों तो माँगने पर AIAIC यह बताता है।",
+  "aiaic.trip.lot.action": "यह यात्रा माँगें",
+  "aiaic.trip.lot.arrived.open": "माल पहुँच गया",
+  "aiaic.trip.lot.arrived.ask": "आपका लॉट जहाँ जाना था, वहाँ पहुँच गया",
+  "aiaic.trip.lot.arrived.action": "हाँ, पहुँच गया",
+  "aiaic.trip.lot.arrived.done": "AIAIC ने आपका लॉट पहुँचा हुआ दर्ज किया।",
+  "aiaic.trip.lot.arrived.word_only":
+    "AIAIC आपका शब्द रखता है। ट्रांसपोर्टर के माल उठाने के दर्ज होते ही पहुँचना दर्ज होता है।",
+  "aiaic.trip.lot.arrived.already_delivered":
+    "AIAIC आपका शब्द रखता है। आपका लॉट पहले ही पहुँचा हुआ दर्ज है।",
+  "aiaic.trip.lot.arrived.kept": "AIAIC आपका शब्द रखता है।",
+  "aiaic.trip.lot.arrived.again": "आपने यह पहले कहा था: AIAIC ने तभी आपका शब्द रखा।",
+  "aiaic.trip.lot.problem.open": "रास्ते में दिक्कत",
+  "aiaic.trip.lot.problem.kind": "क्या गड़बड़ हुई?",
+  "aiaic.trip.lot.problem.action": "AIAIC की टीम को बताएँ",
+  "aiaic.trip.lot.problem.done": "आपके लॉट की यात्रा की दिक्कत AIAIC की टीम को बताई गई है।",
+  "aiaic.trip.refused.lot_trips_off": "AIAIC की टीम ने यहाँ लॉट की यात्राएँ बंद की हैं।",
+  "aiaic.trip.refused.lot_not_open":
+    "यह लॉट बिक्री के लिए खुला नहीं है, इसलिए इसके लिए यात्रा नहीं माँगी जा सकती।",
+  "aiaic.trip.refused.place_not_held": "AIAIC के पास वह जगह नहीं है: AIAIC की सूची से मंडी चुनें।",
+  "aiaic.trip.refused.mandi_not_held":
+    "AIAIC की सूची में उस नाम की कोई मंडी नहीं है: सूची से एक चुनें।",
+  "aiaic.trip.refused.mandi_ambiguous":
+    "AIAIC की सूची में उस नाम की दो मंडियाँ हैं: अपने ज़िले वाली चुनें।",
+  "aiaic.trip.refused.warehouse_not_held": "AIAIC की सूची में ऐसा कोई गोदाम नहीं है।",
+  "aiaic.trip.refused.lot_not_found": "यह लॉट अब यहाँ नहीं है।",
+  "aiaic.trip.refused.trip_not_accepted":
+    "इस यात्रा के लिए किसी ट्रांसपोर्टर ने हाँ नहीं कहा है: कोई ले जाए तभी आपका लॉट पहुँच सकता है।",
+  "aiaic.trip.refused.lot_on_its_trip":
+    "यह लॉट अपनी ही यात्रा पर है, इसलिए अभी इसे AIAIC से बेचा नहीं जा सकता।",
   "aiaic.trip.refused.price_not_confirmed": "आपके भुगतान से पहले AIAIC कीमत पक्की करता है।",
   "aiaic.trip.refused.trip_not_assigned": "परिवहनकर्ता के हाँ कहने पर आप भुगतान करते हैं।",
   "aiaic.trip.refused.trip_called_off": "यह यात्रा रद्द हो चुकी थी।",
@@ -4214,12 +4914,197 @@ export const AIAIC_HI: Dict = {
   "aiaic.notice.trip.confirmed": "AIAIC ने आपकी यात्रा की कीमत पक्की की।",
   "aiaic.notice.trip.assigned": "परिवहनकर्ता ने आपकी यात्रा पर हाँ कहा।",
   "aiaic.notice.trip.called_off": "आपकी यात्रा रद्द हुई।",
+  "aiaic.notice.trip.why.requester_called_off": "आपके कहने पर उसे रद्द किया गया।",
+  "aiaic.notice.trip.why.no_transporter": "उसे ले जाने के लिए कोई ट्रांसपोर्टर नहीं मिला।",
+  "aiaic.notice.trip.why.order_called_off": "उसकी बिक्री रद्द हुई।",
+  "aiaic.notice.trip.why.consent_withdrawn": "आपने AIAIC से बेचने की सहमति वापस ली।",
+  "aiaic.notice.trip.why.transporter_declined": "ट्रांसपोर्टर ने मना कर दिया।",
+  "aiaic.notice.trip.why.listing_withdrawn": "उसका लॉट बिक्री से हटाया गया।",
+  "aiaic.notice.trip.refund_owed":
+    "आपने उसके लिए जो भरा वह आपको लौटाना है: AIAIC की टीम Cashfree के डैशबोर्ड में धनवापसी करती है।",
   "aiaic.notice.trip.picked_up": "आपका माल उठा लिया गया।",
   "aiaic.notice.trip.in_transit": "आपका माल रास्ते में है।",
   "aiaic.notice.trip.delivered": "आपकी यात्रा पहुँच गई।",
   "aiaic.notice.trip.problem": "आपकी यात्रा में समस्या बताई गई है।",
   "aiaic.notice.trip.paid": "आपकी यात्रा का भुगतान हो गया।",
   "aiaic.notice.trip.other": "आपकी यात्रा बदली: देखने के लिए अपनी बिक्री खोलें।",
+  "aiaic.notice.contact.farmer_reached": "AIAIC की टीम ने इस बिक्री के बारे में आपसे बात की।",
+  "aiaic.notice.contact.farmer_no_answer":
+    "AIAIC की टीम ने इस बिक्री के बारे में आपको फ़ोन करने की कोशिश की, पर आपसे बात नहीं हो पाई।",
+  "aiaic.notice.contact.farmer_wrong_number":
+    "AIAIC की टीम इस बिक्री के बारे में आपको फ़ोन नहीं कर सकी: दिया गया नंबर आप तक नहीं पहुँचा।",
+  "aiaic.notice.contact.buyer_reached": "AIAIC की टीम ने इस बिक्री के बारे में खरीदार से बात की।",
+  "aiaic.notice.contact.buyer_no_answer":
+    "AIAIC की टीम ने इस बिक्री के बारे में खरीदार को फ़ोन किया; किसी ने जवाब नहीं दिया।",
+  "aiaic.notice.contact.arranged": "AIAIC की टीम ने खरीदार के साथ माल उठाने की व्यवस्था की।",
+  "aiaic.notice.contact.arranged_day":
+    "AIAIC की टीम ने खरीदार के साथ {day} के लिए माल उठाने की व्यवस्था की।",
+  "aiaic.notice.contact.could_not_reach":
+    "AIAIC की टीम इस बिक्री के बारे में आपसे संपर्क नहीं कर सकी। इस बिक्री के लिए दिया गया अपना नंबर जाँचें।",
+  "aiaic.notice.contact.report_looked_into":
+    "AIAIC की टीम ने खरीदार के बारे में आपकी शिकायत जाँची।",
+  "aiaic.notice.contact.outcome.buyer_spoken_to": "AIAIC की टीम ने खरीदार से बात की।",
+  "aiaic.notice.contact.outcome.buyer_number_removed": "खरीदार का नंबर इस बिक्री से हटा दिया गया।",
+  "aiaic.notice.contact.outcome.kept_only": "आपकी शिकायत रखी गई है।",
+  "aiaic.notice.contact.outcome.nothing_found": "कुछ नहीं मिला।",
+  "aiaic.notice.contact.other":
+    "AIAIC की टीम ने इस बिक्री के फ़ोन के बारे में कुछ किया: देखने के लिए अपनी बिक्री खोलें।",
+  "aiaic.listen.play": "सुनें",
+  "aiaic.listen.stop": "रोकें",
+  "aiaic.listen.no_voice": "इसे पढ़कर सुनाने के लिए इस फ़ोन में हिंदी आवाज़ नहीं है।",
   "aiaic.refused.utr_already_recorded":
     "यह बैंक संदर्भ नंबर किसी दूसरे भुगतान के लिए पहले ही दर्ज है: AIAIC की टीम इसे जाँचती है।",
+  // HER CONTACT CHOICE AFTER A SALE (lane A4, 3 Dec 2026; AIAIC's contract 17e): her card's words (DRAFTS for the native reader)
+  "aiaic.contact.title": "इस बिक्री के बारे में आपसे संपर्क कैसे हो",
+  "aiaic.contact.ask": "माल उठाना और भुगतान कैसे तय हो? एक चुनें।",
+  "aiaic.contact.open": "संपर्क का तरीका चुनें",
+  "aiaic.contact.change": "संपर्क का तरीका बदलें",
+  "aiaic.contact.not_now": "फ़िलहाल नहीं",
+  "aiaic.contact.notice": "आपके नंबर के बारे में AIAIC के शब्द (संस्करण {version})",
+  "aiaic.contact.no_notice":
+    "इस बिक्री के लिए AIAIC ने आपके नंबर के बारे में शब्द नहीं भेजे, इसलिए यहाँ इस समय कुछ चुना नहीं जा सकता।",
+  "aiaic.contact.opt.with_buyer": "ख़ुद खरीदार को फ़ोन करें",
+  "aiaic.contact.opt.with_buyer.what":
+    "AIAIC इस बिक्री पर आपको खरीदार का कारोबारी फ़ोन नंबर दिखाता है, और आपका कोई नंबर नहीं रखता। आपके फ़ोन करने पर खरीदार को आपका नंबर दिखता है, और वह नंबर खरीदार के पास रह सकता है: AIAIC उसे वापस नहीं ले सकता, न ही खरीदार को फिर कभी आपको फ़ोन करने से रोक सकता है।",
+  "aiaic.contact.opt.with_buyer.go": "मुझे खरीदार का नंबर दिखाएँ",
+  "aiaic.contact.opt.aiaic": "AIAIC का कोई व्यक्ति आपको फ़ोन करके तय करने में मदद करेगा",
+  "aiaic.contact.opt.aiaic.what":
+    "इन फ़ोन के लिए तय किए गए AIAIC के कर्मचारी ही आपका नंबर देखते हैं। वे आपको फ़ोन करते हैं, खरीदार को फ़ोन करते हैं, और माल उठाना और भुगतान तय करने में मदद करते हैं। वे आपका नंबर खरीदार को कभी नहीं देते: आपकी तय की हुई जगह और दिन, बस इतना ही वे खरीदार को बताते हैं।",
+  "aiaic.contact.opt.aiaic.start": "मेरा मोबाइल नंबर लिखें",
+  "aiaic.contact.opt.aiaic.practice":
+    "यह अभ्यास की बिक्री है: AIAIC इसके लिए कोई नंबर नहीं रखता, और कोई फ़ोन नहीं करता।",
+  "aiaic.contact.opt.aiaic.go_practice": "AIAIC का व्यक्ति चुनें (अभ्यास: कोई नंबर नहीं)",
+  "aiaic.contact.number": "आपका मोबाइल नंबर (10 अंकों का)",
+  "aiaic.contact.number_bad": "यह 10 अंकों का मोबाइल नंबर नहीं लगता। जाँचकर फिर से लिखें।",
+  "aiaic.contact.next": "आगे",
+  "aiaic.contact.read_back": "क्या यह आपका नंबर है?",
+  "aiaic.contact.give": "हाँ, यह नंबर AIAIC को दें",
+  "aiaic.contact.change_it": "नहीं, बदलें",
+  "aiaic.contact.never_asked":
+    "AIAIC से कोई भी आपसे ओटीपी, पिन या पासवर्ड नहीं माँगेगा, न फ़ोन पर आपके बैंक या यूपीआई की जानकारी माँगेगा, न पैसे भेजने को कहेगा, न आपके यूपीआई ऐप में आई भुगतान की माँग मंज़ूर करने को कहेगा।",
+  "aiaic.contact.saved": "आपकी पसंद AIAIC तक पहुँच गई।",
+  "aiaic.contact.line": "AIAIC का नंबर: {line} ({days}, {hours})।",
+  "aiaic.contact.help_line":
+    "अपना नंबर देना बंद करने या खरीदार की शिकायत करने के लिए आप {line} पर भी फ़ोन कर सकते हैं ({days}, {hours})।",
+  "aiaic.contact.why_not.path_off_here": "इस बिक्री के लिए AIAIC यह नहीं देता।",
+  "aiaic.contact.why_not.buyer_is_a_person":
+    "यह खरीदार अपने लिए खरीदने वाला व्यक्ति है: AIAIC उनसे संपर्क का कोई ज़रिया नहीं रखता, इसलिए AIAIC के ज़रिए आपके साथ माल उठाना या भुगतान कोई तय नहीं कर सकता।",
+  "aiaic.contact.why_not.buyer_has_no_business_phone":
+    "इस खरीदार का ऐसा कोई कारोबारी फ़ोन नंबर नहीं है जिसे AIAIC ने जाँचा हो और आपको दिखा सके।",
+  "aiaic.contact.why_not.buyer_shown_to_enough_farmers_today":
+    "AIAIC एक खरीदार का नंबर हर दिन कुछ ही किसानों को दिखाता है, और आज की सीमा पूरी हो गई है। AIAIC का व्यक्ति चुनें, या कल फिर देखें।",
+  "aiaic.contact.why_not.other": "इस बिक्री के लिए यह नहीं दिया जाता।",
+  "aiaic.contact.why_not_choose.order_closed":
+    "यह बिक्री पूरी हो गई है या रद्द हो गई है: इसके लिए कुछ चुनना नहीं है।",
+  "aiaic.contact.why_not_choose.contact_path_off":
+    "इस बिक्री के लिए AIAIC आपसे संपर्क का कोई तरीका नहीं देता।",
+  "aiaic.contact.why_not_choose.contact_not_configured":
+    "इस बिक्री के लिए AIAIC आपसे संपर्क का कोई तरीका नहीं देता।",
+  "aiaic.contact.why_not_choose.aiaic_not_offered": "इस बिक्री के लिए कोई भी तरीका नहीं दिया जाता।",
+  "aiaic.contact.why_not_choose.other": "इस बिक्री के लिए इस समय कुछ चुना नहीं जा सकता।",
+  "aiaic.contact.state.off":
+    "AIAIC के ज़रिए इस बिक्री के बारे में कोई आपसे संपर्क नहीं कर सकता: AIAIC आपका फ़ोन नंबर या पता किसी को नहीं देता।",
+  "aiaic.contact.state.none":
+    "माल उठाना और भुगतान कैसे तय हो, यह आपने नहीं चुना है। जब तक आप नहीं चुनते, AIAIC के ज़रिए इस बिक्री के बारे में कोई आपसे संपर्क नहीं कर सकता।",
+  "aiaic.contact.state.with_buyer":
+    "आपने ख़ुद खरीदार को फ़ोन करना चुना। खरीदार का कारोबारी नंबर: {phone}। माल उठाना और भुगतान तय करने के लिए खरीदार को फ़ोन करें।",
+  "aiaic.contact.state.with_buyer_practice":
+    "आपने ख़ुद खरीदार को फ़ोन करना चुना। यह अभ्यास की बिक्री है: AIAIC इसके लिए खरीदार का कोई नंबर नहीं दिखाता।",
+  "aiaic.contact.state.with_buyer_no_number":
+    "आपने ख़ुद खरीदार को फ़ोन करना चुना। AIAIC इस समय इस बिक्री के लिए खरीदार का कोई नंबर नहीं दिखा रहा।",
+  "aiaic.contact.buyer_keeps_it":
+    "अगर आपने इस खरीदार को फ़ोन किया है, तो आपका नंबर खरीदार के पास है: AIAIC उसे वापस नहीं ले सकता। अगर वे आपको परेशान करें, तो नीचे शिकायत करें।",
+  "aiaic.contact.state.aiaic_waiting":
+    "AIAIC का कोई व्यक्ति आपको {hint} पर ख़त्म होने वाले आपके नंबर पर फ़ोन करेगा।",
+  "aiaic.contact.state.aiaic_tried":
+    "AIAIC के किसी व्यक्ति ने {day} को आपको फ़ोन करने की कोशिश की, पर बात नहीं हो पाई। आपका नंबर {hint} पर ख़त्म होता है: ग़लत हो तो बदलें।",
+  "aiaic.contact.state.aiaic_talking": "AIAIC के किसी व्यक्ति ने {day} को आपसे बात की।",
+  "aiaic.contact.state.aiaic_arranged": "AIAIC की मदद से तय हुआ: माल {day} को उठाया जाएगा।",
+  "aiaic.contact.state.aiaic_arranged_no_day": "AIAIC की मदद से तय हुआ।",
+  "aiaic.contact.state.aiaic_gave_up":
+    "AIAIC आपके {hint} पर ख़त्म होने वाले नंबर पर संपर्क नहीं कर पाया। नंबर जाँचें, या फिर से चुनें।",
+  "aiaic.contact.state.aiaic_practice":
+    "आपने AIAIC का व्यक्ति चुना। यह अभ्यास की बिक्री है: AIAIC इसके लिए कोई नंबर नहीं रखता, और कोई फ़ोन नहीं करता।",
+  "aiaic.contact.call_code":
+    "AIAIC से असली फ़ोन करने वाला पहले आपको ये चार अंक बताता है: {code}। अगर फ़ोन करने वाला इन्हें न बताए, तो वह AIAIC नहीं है: फ़ोन काट दें।",
+  "aiaic.contact.seen.none": "AIAIC के कर्मचारियों ने आपका नंबर नहीं देखा है।",
+  "aiaic.contact.seen.one": "AIAIC के कर्मचारियों ने आपका नंबर एक बार देखा, {day} को।",
+  "aiaic.contact.seen.many": "AIAIC के कर्मचारियों ने आपका नंबर {n} बार देखा, आख़िरी बार {day} को।",
+  "aiaic.contact.state.number_unreadable.aiaic_arranges":
+    "इस बिक्री के लिए आपका नंबर पढ़ा नहीं जा सका। संपर्क के लिए उसे फिर से लिखें।",
+  "aiaic.contact.state.number_unreadable.with_buyer":
+    "AIAIC इस समय इस खरीदार का नंबर नहीं दिखा सकता। माल उठाना और भुगतान कैसे तय हो, यह फिर से चुनें।",
+  "aiaic.contact.state.other":
+    "इस बिक्री के बारे में आपसे संपर्क कैसे हो, यह AIAIC के पास ऐसे रूप में है जिसके लिए इस ऐप के पास शब्द नहीं हैं।",
+  "aiaic.contact.ended.stopped":
+    "आपने {day} को इस बिक्री के लिए अपना नंबर देना बंद किया। AIAIC इसके लिए आपका कोई नंबर नहीं रखता।",
+  "aiaic.contact.ended.order_called_off":
+    "यह बिक्री रद्द हो गई, इसलिए AIAIC इसके लिए आपका कोई नंबर नहीं रखता।",
+  "aiaic.contact.ended.sale_over":
+    "यह बिक्री पूरी हो गई: AIAIC अब आपका नंबर किसी को नहीं दिखाता, और उसे अपने रिकॉर्ड से मिटा देता है।",
+  "aiaic.contact.ended.buyer_number_removed":
+    "AIAIC ने इस खरीदार का नंबर दिखाना बंद कर दिया। माल उठाना और भुगतान कैसे तय हो, यह फिर से चुनें।",
+  "aiaic.contact.ended.number_unreadable":
+    "इस बिक्री के लिए आपका नंबर पढ़ा नहीं जा सका, इसलिए यह ख़त्म हुआ। संपर्क के लिए फिर से चुनें।",
+  "aiaic.contact.ended.other": "इस बिक्री के बारे में आपसे संपर्क का तरीका ख़त्म हो गया है।",
+  "aiaic.contact.ended.practice":
+    "इस अभ्यास की बिक्री के बारे में आपसे संपर्क का तरीका ख़त्म हो गया है। AIAIC ने इसके लिए कोई नंबर नहीं रखा था।",
+  "aiaic.contact.stop": "मेरा नंबर देना बंद करें",
+  "aiaic.contact.stopped":
+    "आपने अपना नंबर देना बंद किया। AIAIC ने उसे अपने रिकॉर्ड से मिटा दिया है।",
+  "aiaic.contact.stopped_practice":
+    "आपने इसे बंद किया। यह अभ्यास की बिक्री है: AIAIC ने इसके लिए कोई नंबर नहीं रखा था।",
+  "aiaic.contact.not_sharing": "इस बिक्री के लिए आपका नंबर नहीं दिया जा रहा है।",
+  "aiaic.contact.report": "खरीदार की शिकायत करें",
+  "aiaic.contact.report.title": "इस खरीदार के बारे में शिकायत करें",
+  "aiaic.contact.report.why": "क्या हुआ?",
+  "aiaic.contact.report.reason.calls_too_often": "बहुत बार फ़ोन करते हैं",
+  "aiaic.contact.report.reason.calls_about_other_things":
+    "इस बिक्री के अलावा दूसरी बातों के लिए फ़ोन या संदेश करते हैं",
+  "aiaic.contact.report.reason.pressure_on_the_sale": "कीमत या बिक्री बदलने के लिए दबाव डालते हैं",
+  "aiaic.contact.report.reason.abuse_or_threat": "बुरा बोलते हैं या धमकी देते हैं",
+  "aiaic.contact.report.reason.asked_for_otp_or_money": "ओटीपी, पिन या पैसे माँगे",
+  "aiaic.contact.report.reason.buyer_not_answering": "खरीदार का नंबर जवाब नहीं देता",
+  "aiaic.contact.report.reason.other": "कुछ और",
+  "aiaic.contact.report.speak_q": "क्या AIAIC आपकी शिकायत के बारे में इस खरीदार से बात कर सकता है?",
+  "aiaic.contact.report.keep_only": "नहीं: बस मेरी शिकायत दर्ज रखें",
+  "aiaic.contact.report.may_speak": "हाँ: AIAIC इस खरीदार से बात कर सकता है",
+  "aiaic.contact.report.speak_note":
+    "अगर AIAIC खरीदार से बात करता है, तो खरीदार अंदाज़ा लगा सकता है कि शिकायत आपकी है। AIAIC आपका नाम, आपका गाँव या आपका नंबर खरीदार को कभी नहीं देता।",
+  "aiaic.contact.report.stop_too": "मेरा नंबर देना भी बंद करें",
+  "aiaic.contact.report.send": "शिकायत भेजें",
+  "aiaic.contact.report.close": "बंद करें",
+  "aiaic.contact.report.danger": "अगर आपको इस समय ख़तरा है, तो {emergency} पर फ़ोन करें।",
+  "aiaic.contact.report.done": "आपकी शिकायत AIAIC तक पहुँच गई। AIAIC का कोई व्यक्ति इसे देखेगा।",
+  "aiaic.contact.report.done_keep_only": "AIAIC इस बारे में इस खरीदार से बात नहीं करेगा।",
+  "aiaic.contact.report.not_kept":
+    "पिछले एक दिन की इस बिक्री के बारे में आपकी शिकायतें AIAIC के पास पहले से हैं, इसलिए यह दर्ज नहीं की गई।",
+  "aiaic.contact.report.stopped_too": "आपने अपना नंबर देना बंद किया।",
+  "aiaic.contact.refused.contact_path_off":
+    "इस बिक्री के लिए AIAIC संपर्क की आपकी पसंद नहीं लेता। कुछ भी रखा नहीं गया।",
+  "aiaic.contact.refused.contact_not_configured":
+    "इस बिक्री के लिए AIAIC संपर्क की आपकी पसंद नहीं लेता। कुछ भी रखा नहीं गया।",
+  "aiaic.contact.refused.with_buyer_not_offered":
+    "ख़ुद खरीदार को फ़ोन करना इस बिक्री के लिए नहीं दिया जाता: {why}",
+  "aiaic.contact.refused.aiaic_not_offered":
+    "AIAIC के व्यक्ति का आपको फ़ोन करना इस बिक्री के लिए नहीं दिया जाता: {why}",
+  "aiaic.contact.refused.order_closed":
+    "यह बिक्री पूरी हो गई है या रद्द हो गई है: इसके लिए कुछ चुनना नहीं है।",
+  "aiaic.contact.refused.notice_changed":
+    "आपके नंबर के बारे में AIAIC के शब्द बदल गए हैं: इन्हें नीचे फिर से पढ़ें, फिर दोबारा चुनें। कुछ भी रखा नहीं गया।",
+  "aiaic.contact.refused.phone_not_a_mobile_number":
+    "यह 10 अंकों का मोबाइल नंबर नहीं लगता। जाँचकर फिर से लिखें।",
+  "aiaic.contact.refused.number_required":
+    "AIAIC के व्यक्ति को आपको फ़ोन करने के लिए 10 अंकों का मोबाइल नंबर चाहिए। उसे फिर से लिखें।",
+  "aiaic.contact.refused.read_back_required":
+    'दिखाया गया नंबर जाँचें, फिर "हाँ, यह नंबर AIAIC को दें" दबाएँ।',
+  "aiaic.contact.refused.no_number_for_this_choice":
+    "इस पसंद के लिए AIAIC आपका कोई नंबर नहीं लेता।",
+  "aiaic.contact.refused.number_on_a_rehearsal":
+    "यह अभ्यास की बिक्री है: AIAIC इसके लिए कोई नंबर नहीं रखता। कुछ भी रखा नहीं गया।",
+  "aiaic.contact.refused.too_many_changes":
+    "पिछले एक दिन में इसे कई बार बदला गया: एक दिन बीतने पर फिर कोशिश करें। अपना नंबर देना आप कभी भी बंद कर सकते हैं।",
+  "aiaic.contact.refused.reason_not_for_this_choice":
+    "यह कारण तभी लागू होता है जब आपने ख़ुद खरीदार को फ़ोन करना चुना हो।",
+  "aiaic.contact.refused.order_not_found": "यह बिक्री अब यहाँ नहीं है।",
 };

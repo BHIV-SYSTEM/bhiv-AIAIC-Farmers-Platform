@@ -11,10 +11,11 @@ import {
   REGISTRATION_NOTICE_VERSION,
   registerRefusal,
   wordsToScan,
+  type AccountOutcome,
 } from "@/lib/aiaic-account";
 import { registerFarmer } from "@/lib/aiaic-account.functions";
 import { useScanBeforeRefusing } from "@/lib/aiaic-scan";
-import { problem } from "@/lib/aiaic-trade";
+import { lostCallCode, problem } from "@/lib/aiaic-trade";
 import { loadFarm } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import { getPlacesDistricts } from "@/lib/places.functions";
@@ -136,6 +137,11 @@ function RegisterPage() {
     if (district && list.length && !list.some((d) => d.key === district)) setDistrict("");
   }, [state, list.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const go = useMutation({
+    // SENT ONLY WHEN SHE PRESSES (the Crowe round's T2-ANN-02; lane A3, 3 Dec 2026): with the query library's
+    // default a press made while the phone was offline waited on "Please wait…" and sent itself once the network was
+    // back; now it is tried at once, and a call this phone could not send is said as the phone's (`lostCallCode`), her
+    // boxes kept as she typed them
+    networkMode: "always",
     mutationFn: () =>
       regFn({
         data: {
@@ -149,7 +155,7 @@ function RegisterPage() {
           agreed: true as const,
           noticeVersion: REGISTRATION_NOTICE_VERSION,
         },
-      }),
+      }).catch((): AccountOutcome => ({ ok: false, code: lostCallCode() })),
   });
   const submit = () => {
     const refusal = registerRefusal({ username, password, again, district, agreed });

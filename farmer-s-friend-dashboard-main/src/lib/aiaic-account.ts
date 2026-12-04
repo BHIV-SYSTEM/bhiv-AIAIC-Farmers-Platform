@@ -2,7 +2,14 @@
  * HER ACCOUNT AND HER HELP QUERIES, the shapes the screens read (push 4b, 25 Oct 2026; AIAIC_BACKEND_CONTRACT.md
  * sections 22 and 24). Shared by the server (`aiaic-account.server.ts`) and the screens; nothing secret is in here.
  */
-import { buyerSaidItArrived, dayOf, evidenceKindOf, quintals, rupees } from "./aiaic-trade";
+import {
+  buyerSaidItArrived,
+  CORRECTION_REASONS,
+  dayOf,
+  evidenceKindOf,
+  quintals,
+  rupees,
+} from "./aiaic-trade";
 
 /** The registration notice's version this app shows (AIAIC refuses another with `notice_changed`). Tied to the
  * notice's words: `tests/aiaic_account_suite.ts` checks `NOTICE_WORDS_SHA256` against the three languages' text, so the
@@ -109,8 +116,43 @@ export const TRADE_NOTICE_KINDS = [
   "trade_order_cancelled",
   "trade_buyer_paid",
   "trade_trip",
+  // (3 Dec 2026, lane A3; AIAIC's E-CONTACT-NOTICE) what AIAIC's team did on her contact path for a sale: once per action,
+  // facts only (the action's code, the pickup day of an arrangement, a report's outcome), a farmer always
+  "trade_contact_action",
+  // (3 Dec 2026, lane A3; the Crowe round's T2B-09) a step of her sale that AIAIC's team marked as recorded in error:
+  // the stage, why (a closed code), once per step
+  "trade_step_corrected",
 ] as const;
 export type TradeNoticeKind = (typeof TRADE_NOTICE_KINDS)[number];
+/** Why AIAIC called her trip off, said on its notice (AIAIC's `trips.CALL_OFF_REASONS`; lane A3's builder 3, AIAIC's
+ *  R7C-07): a reason not here (`other`, an erased account's) adds nothing to the line, never its code. */
+export const TRIP_CALL_OFF_REASONS = [
+  "requester_called_off",
+  "no_transporter",
+  "order_called_off",
+  "consent_withdrawn",
+  "transporter_declined",
+  "listing_withdrawn",
+] as const;
+/** The operator's actions AIAIC tells her of (`trade.contacts.B_ACTIONS` and `report_looked_into`, AIAIC's closed list);
+ *  a code not here is said as news of her contact path, never as its code. */
+export const CONTACT_ACTIONS = [
+  "farmer_reached",
+  "farmer_no_answer",
+  "farmer_wrong_number",
+  "buyer_reached",
+  "buyer_no_answer",
+  "arranged",
+  "could_not_reach",
+  "report_looked_into",
+] as const;
+/** A report's outcome as AIAIC records it (`trade.contacts.OUTCOMES`). */
+export const CONTACT_OUTCOMES = [
+  "buyer_spoken_to",
+  "buyer_number_removed",
+  "kept_only",
+  "nothing_found",
+] as const;
 
 /** A trade notice's facts as this app keeps them: what it is about, its crop, quantity, price, last day, a step and its
  * status, a reason's code, never a farmer's or a buyer's id and never free text. */
@@ -120,6 +162,8 @@ export type TradeNotice = {
   /** Her trip (`trade_trip`), and whether its link is paid (`payment: paid`); null on every other kind. */
   tripId?: string | null;
   tripPaid?: boolean;
+  /** Her called-off trip's payment is owed back to her (`refund_owed`, AIAIC's notice since lane R7). */
+  tripRefundOwed?: boolean;
   crop: string | null;
   /** The crop's name in the reader's language, AIAIC's own, or null: never its code. */
   cropName?: string | null;
@@ -142,6 +186,14 @@ export type TradeNotice = {
   /** How a step is known, AIAIC's code (`evidence_kind`; `buyer_confirmed`: the buyer's own "It arrived"); a code not
    * in AIAIC's list is none. */
   evidenceKind?: string | null;
+  /** What AIAIC's team did on her contact path (`trade_contact_action`): its code, the pickup day of an arrangement, a
+   * report's outcome; a code not in AIAIC's list is none. */
+  contactAction?: string | null;
+  pickupOn?: string | null;
+  outcome?: string | null;
+  /** Why AIAIC's team marked a step as recorded in error (`trade_step_corrected`'s `reason`, AIAIC's closed list); a code
+   * not in it is none. */
+  correctionReason?: string | null;
 };
 
 /** A notice AIAIC keeps for her (only the kinds this app says): her approval, a reply from the team, her money, her
@@ -153,7 +205,9 @@ export type Notice = {
   at: string;
   /** Her sale's news (`TRADE_NOTICE_KINDS`): its facts. */
   trade?: TradeNotice | null;
-  /** Already read: kept only to say an offer was given more time (`moreTimeGiven`); never shown as news again. */
+  /** No news (already read, or read with newer news of its sale): kept only to say an offer was given more time
+   * (`moreTimeGiven`) and what AIAIC's team did on her contact path (her sale's contact card, `teamNoticesFor`); never
+   * shown as news again. */
   read?: boolean;
   /** AIAIC's send of her money moved (the payment buttons of 28 Oct 2026): the sale, its crop, the state, the amount. */
   money?: {
@@ -207,6 +261,7 @@ export function tradeFactsOf(kind: string, body: Record<string, unknown>): Trade
     orderId,
     tripId,
     tripPaid: kind === "trade_trip" && body["payment"] === "paid",
+    tripRefundOwed: kind === "trade_trip" && body["refund_owed"] === true,
     crop: textOf(body["crop"]),
     quantityQ: numberOf(body["quantity_q"]),
     pricePerQ: numberOf(body["price_per_q"]),
@@ -223,6 +278,26 @@ export function tradeFactsOf(kind: string, body: Record<string, unknown>): Trade
     toHerInr: kind === "trade_buyer_paid" ? numberOf(body["to_her_inr"]) : null,
     testMode: body["test_mode"] === true,
     evidenceKind: evidenceKindOf(body["evidence_kind"]),
+    ...(kind === "trade_contact_action"
+      ? {
+          contactAction: (CONTACT_ACTIONS as readonly string[]).includes(String(body["action"]))
+            ? String(body["action"])
+            : null,
+          pickupOn: textOf(body["pickup_on"]),
+          outcome: (CONTACT_OUTCOMES as readonly string[]).includes(String(body["outcome"]))
+            ? String(body["outcome"])
+            : null,
+        }
+      : {}),
+    ...(kind === "trade_step_corrected"
+      ? {
+          correctionReason: (CORRECTION_REASONS as readonly string[]).includes(
+            String(body["reason"]),
+          )
+            ? String(body["reason"])
+            : null,
+        }
+      : {}),
   };
 }
 
@@ -276,13 +351,50 @@ function tradeNoticeWords(t: Words, kind: TradeNoticeKind, n: TradeNotice): stri
         : t("aiaic.notice.buyer_paid_no_rs");
     return line + (n.testMode ? ` ${t("aiaic.money.test")}` : "");
   }
+  if (kind === "trade_step_corrected") {
+    // A STEP RECORDED IN ERROR (the Crowe round's T2B-09): its stage in her words, said as corrected by AIAIC's team,
+    // with why; never its code
+    const stage = wordsOr(t, `aiaic.journey.stage.${n.stage}`) ?? t("aiaic.notice.step_other");
+    const why = n.correctionReason
+      ? wordsOr(t, `aiaic.step.correction.${n.correctionReason}`)
+      : null;
+    return (
+      t("aiaic.notice.step_corrected", { stage }) +
+      (why ? ` (${why})` : "") +
+      (n.simulated ? ` ${t("aiaic.notice.practice")}` : "")
+    );
+  }
+  if (kind === "trade_contact_action") {
+    // WHAT AIAIC'S TEAM DID ON HER CONTACT PATH (lane A3; AIAIC's E-CONTACT-NOTICE): the action in her words, with the
+    // pickup day of an arrangement and a report's outcome; an action this app holds no words for is said as news of her
+    // contact path, never as its code; never who at AIAIC did it
+    const action =
+      n.contactAction === "arranged" && n.pickupOn
+        ? t("aiaic.notice.contact.arranged_day", { day: dayOf(n.pickupOn) })
+        : n.contactAction
+          ? t(`aiaic.notice.contact.${n.contactAction}`)
+          : t("aiaic.notice.contact.other");
+    const outcome =
+      n.contactAction === "report_looked_into" && n.outcome
+        ? ` ${t(`aiaic.notice.contact.outcome.${n.outcome}`)}`
+        : "";
+    return action + outcome + (n.simulated ? ` ${t("aiaic.notice.practice")}` : "");
+  }
   if (kind === "trade_trip") {
     // HER TRIP MOVED (DESIGN 2i "Notices"): its stage in her words, or that it is paid; a stage this app has no words
     // for is said as her trip changing, never as its code
     const line = n.tripPaid
       ? t("aiaic.notice.trip.paid")
       : (wordsOr(t, `aiaic.notice.trip.${n.stage}`) ?? t("aiaic.notice.trip.other"));
-    return line + (n.simulated ? ` ${t("aiaic.notice.practice")}` : "");
+    // (lane A3's builder 3; AIAIC's R7C-07) a called-off trip says why (AIAIC's closed list) and whether what she paid
+    // for it is owed back to her, whoever called it off
+    const off = !n.tripPaid && n.stage === "called_off";
+    const why =
+      off && (TRIP_CALL_OFF_REASONS as readonly string[]).includes(n.reasonCode ?? "")
+        ? ` ${t(`aiaic.notice.trip.why.${n.reasonCode}`)}`
+        : "";
+    const owed = off && n.tripRefundOwed ? ` ${t("aiaic.notice.trip.refund_owed")}` : "";
+    return line + why + owed + (n.simulated ? ` ${t("aiaic.notice.practice")}` : "");
   }
   if (kind === "trade_order_step") {
     // the buyer's own "It arrived" recorded the delivery (Round 2, R2-2's `buyer_confirmed`): said as the buyer's word

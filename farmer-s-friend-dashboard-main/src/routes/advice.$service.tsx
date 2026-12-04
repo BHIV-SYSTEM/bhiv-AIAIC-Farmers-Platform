@@ -279,8 +279,12 @@ export function ItemDetail({
   const serviceLabel = t(`service.${service}`);
   const headline = matchedCard?.answer_headline || recommendationLabel(item.recommendation, lang);
   const spoken = adviceText(item, serviceLabel, t, lang, matchedCard);
+  // an answer that decided nothing carries no decision id (AIAIC's `decision_id: null`): none is shown or sent
   const decisionId =
-    matchedCard?.reference || item.decision_id || item.supporting_evidence?.decision_id;
+    matchedCard?.reference ||
+    item.decision_id ||
+    item.supporting_evidence?.decision_id ||
+    undefined;
 
   const priceMatch =
     (item.explainability?.join(" ") || "").match(

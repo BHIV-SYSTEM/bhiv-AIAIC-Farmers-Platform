@@ -29,7 +29,13 @@ import { CheckCircle2, Circle, IndianRupee, Loader2 } from "lucide-react";
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 
 import { problemShown, useScanBeforeRefusing } from "@/lib/aiaic-scan";
-import type { DestinationTyped, FromAiaic, XDestination, XNotice } from "@/lib/aiaic-trade";
+import type {
+  AiaicProblem,
+  DestinationTyped,
+  FromAiaic,
+  XDestination,
+  XNotice,
+} from "@/lib/aiaic-trade";
 import {
   dayOf,
   destinationName,
@@ -39,9 +45,11 @@ import {
   pressed,
   problem as problemOf,
   providerKey,
+  newPressKey,
   sendingSaid,
 } from "@/lib/aiaic-trade";
-import { endMyDestination, giveMyDestination } from "@/lib/aiaic-trade.functions";
+import { usePress } from "@/lib/aiaic-crisis";
+import { endMyDestination, giveMyDestination, sayItReachedMe } from "@/lib/aiaic-trade.functions";
 import { destinationBoxes, destinationParts } from "@/lib/aiaic-dest-steps";
 import { useI18n } from "@/lib/i18n";
 
@@ -452,12 +460,77 @@ export function DestinationForm({
   );
 }
 
+/**
+ * HER "IT REACHED ME" AFTER A HAND TRANSFER (Q37; lane A3, 3 Dec 2026; AIAIC's `from_aiaic.reached_word`): when AIAIC's
+ * team paid her by a bank transfer it made by hand, no answer of Cashfree's or her bank's ever comes, so AIAIC lets her
+ * say it reached her. Drawn ONLY as AIAIC says (`reached_word`; none: nothing): the press while AIAIC says she can, with
+ * the line that it is her own word, never checked by AIAIC, and that it moves no money; after it, her word said as HERS
+ * (never as AIAIC's check, never "received" or "confirmed"); while AIAIC's owner's setting is off, that line. Her press
+ * sends nothing but itself (its key and her order); a refusal is said in her words.
+ */
+function ReachedWordPart({
+  orderId,
+  word,
+}: {
+  orderId: string;
+  word: NonNullable<FromAiaic["reached_word"]>;
+}) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const fn = useServerFn(sayItReachedMe);
+  const press = usePress();
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<AiaicProblem | null>(null);
+  const say = async () => {
+    if (busy) return;
+    setBusy(true);
+    setProblem(null);
+    const r = await press(() => fn({ data: { key: newPressKey(), order_id: orderId } }));
+    setBusy(false);
+    if (!r.ok) setProblem(r.problem);
+    await qc.invalidateQueries({ queryKey: ["aiaic-mine"] });
+  };
+  return (
+    <div className="mt-3 space-y-2" data-testid="aiaic-reached">
+      {word.said ? (
+        <p className="text-sm font-bold text-foreground" data-testid="aiaic-reached-said">
+          {t("aiaic.reached.said", { day: dayOf(word.said_at) })}
+        </p>
+      ) : word.can_say ? (
+        <>
+          <p className="text-sm font-semibold text-foreground">{t("aiaic.reached.ask")}</p>
+          <p className="text-sm text-muted-foreground" data-testid="aiaic-reached-note">
+            {t("aiaic.reached.note")}
+          </p>
+          <button
+            type="button"
+            onClick={() => void say()}
+            disabled={busy}
+            aria-busy={busy || undefined}
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-base font-bold text-primary-foreground disabled:opacity-60"
+            data-testid="aiaic-reached-press"
+          >
+            {busy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : null}
+            {busy ? t("aiaic.kit.sending") : t("aiaic.reached.press")}
+          </button>
+        </>
+      ) : word.why_not === "her_word_off" ? (
+        <p className="text-sm font-semibold text-foreground" data-testid="aiaic-reached-off">
+          {t("aiaic.reached.off")}
+        </p>
+      ) : null}
+      {problem ? <ProblemCard problem={problem} /> : null}
+    </div>
+  );
+}
+
 export function FromAiaicCard({
   money,
   dest,
   collectThenPay,
   notice,
   calledOff = false,
+  orderId,
 }: {
   money: FromAiaic | null | undefined;
   dest: XDestination | null | undefined;
@@ -465,6 +538,8 @@ export function FromAiaicCard({
   notice?: XNotice | null | undefined;
   /** her sale was called off (`order_state` cancelled): AIAIC holds nothing for her on it (G-28) */
   calledOff?: boolean;
+  /** her order, for her "It reached me" (Q37) */
+  orderId?: string | undefined;
 }) {
   const { t } = useI18n();
   // the order's own link decides (MONEY-07): a sale already fixed by AIAIC's link shows even after the setting changed
@@ -563,10 +638,42 @@ export function FromAiaicCard({
           {statusSaid}
           {sending.utr ? (
             <span className="ml-1 font-bold">
-              {statusSaid ? "· " : ""}UTR {sending.utr}
+              {/* the bank reference named in her words (lane A3's builder 3: a fixed English "UTR" stood on her Marathi
+                  and Hindi cards); the reference itself is a code, marked so and never translated */}
+              {statusSaid ? "· " : ""}
+              {t("aiaic.money.utr")}{" "}
+              <span lang="en" translate="no">
+                {sending.utr}
+              </span>
             </span>
           ) : null}
         </p>
+      ) : null}
+      {/* THE TEAM'S RECORD OF A SMALLER SEND TO HER (lane D1's WI-A11): its amount and day, and the payment company's
+          references so she can trace it with her bank, said as the team's record, never as her bank's word */}
+      {money.smaller_send ? (
+        <div className="mt-2 space-y-1" data-testid="aiaic-money-smaller-send">
+          <p className="text-sm font-semibold text-foreground">
+            {t("aiaic.money.smaller_send", {
+              rs: rupees(money.smaller_send.amount_inr),
+              day: money.smaller_send.made_on ?? "—",
+            })}
+          </p>
+          {money.smaller_send.references.length ? (
+            <p className="text-xs font-semibold text-muted-foreground">
+              {t("aiaic.money.smaller_send_ref")}{" "}
+              {money.smaller_send.references.map((r) => (
+                <code
+                  key={r}
+                  className="mr-1 rounded-md bg-muted px-1.5 font-mono font-bold"
+                  data-name=""
+                >
+                  {r}
+                </code>
+              ))}
+            </p>
+          ) : null}
+        </div>
       ) : null}
       {sending?.test_mode ? (
         <p
@@ -575,6 +682,9 @@ export function FromAiaicCard({
         >
           {t("aiaic.money.test")}
         </p>
+      ) : null}
+      {orderId && money.reached_word ? (
+        <ReachedWordPart orderId={orderId} word={money.reached_word} />
       ) : null}
       <div className="mt-3">
         <DestinationForm

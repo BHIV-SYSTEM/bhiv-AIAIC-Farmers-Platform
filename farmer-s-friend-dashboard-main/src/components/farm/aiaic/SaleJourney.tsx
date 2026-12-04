@@ -5,6 +5,7 @@ import {
   Factory,
   Handshake,
   PackageCheck,
+  RotateCcw,
   Route,
   Scale,
   Truck,
@@ -15,6 +16,7 @@ import {
 
 import {
   buyerSaidItArrived,
+  correctionWords,
   dayOf,
   quintalWords,
   type AiaicOrder,
@@ -98,7 +100,20 @@ export function SaleJourney({ order, bare = false }: { order: AiaicOrder; bare?:
           <p className="text-xs text-muted-foreground">{dayOf(order.created_at)}</p>
         </li>
         {steps.map((s, i) => {
-          const Icon = s.status === "failed" ? XCircle : (ICONS[s.stage] ?? CheckCircle2);
+          const corrected = s.status === "corrected";
+          const Icon =
+            s.status === "failed"
+              ? XCircle
+              : corrected
+                ? RotateCcw
+                : (ICONS[s.stage] ?? CheckCircle2);
+          // a step AIAIC's team marked as recorded in error (the Crowe round's T2B-09): said so, with why; a status
+          // this app holds no words for is said as AIAIC recorded it, never as its key
+          const statusWords =
+            s.status === "done"
+              ? ""
+              : ` · ${t(`aiaic.journey.status.${s.status}`) === `aiaic.journey.status.${s.status}` ? t("aiaic.journey.status.other") : t(`aiaic.journey.status.${s.status}`)}`;
+          const why = corrected ? correctionWords(t, s.correction?.reason) : null;
           const facts = Object.entries(s.detail ?? {})
             .map(([k, v]) => factOf(t, k, v))
             .filter((x): x is string => !!x);
@@ -114,7 +129,7 @@ export function SaleJourney({ order, bare = false }: { order: AiaicOrder; bare?:
                   "absolute -left-[29px] flex size-6 items-center justify-center rounded-full",
                   s.status === "failed"
                     ? "bg-danger-soft text-destructive"
-                    : s.status === "pending"
+                    : s.status === "pending" || corrected
                       ? "bg-muted text-muted-foreground"
                       : "bg-primary text-primary-foreground",
                 )}
@@ -129,7 +144,8 @@ export function SaleJourney({ order, bare = false }: { order: AiaicOrder; bare?:
                 {buyerSaidItArrived(s.stage, s.status, s.evidence_kind)
                   ? t("aiaic.journey.buyer_said_arrived")
                   : t(`aiaic.journey.stage.${s.stage}`)}
-                {s.status !== "done" ? ` · ${t(`aiaic.journey.status.${s.status}`)}` : ""}
+                {statusWords}
+                {why ? ` (${why})` : ""}
               </p>
               {facts.length ? (
                 <p className="text-sm text-foreground/85">{facts.join(" · ")}</p>

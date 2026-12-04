@@ -1,0 +1,32 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/orders/{order_id}/contact",
+    "at": "2026-12-03T19:42:38+00:00",
+    "status": 409,
+    "request": {
+      "body": {
+        "choice": "aiaic_arranges",
+        "read_back_confirmed": true,
+        "notice_version": "ctn-1fc1ac2646e4",
+        "shown_in": "en",
+        "phone_sent": true
+      }
+    },
+    "scene": {
+      "order_id": "ord_012764afb0fca083a896",
+      "what": "(B) not offered for this buyer"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in contact_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: her own contact choice after a sale (AIAIC's contract 17e). The path runs on a real order only with the owner's settings (AIAIC's rule), so this is a real-flagged sale of a TEST farmer to a TEST buyer, the path switched on by the contact kit's test values in this process only. No number of a person is in this file: AIAIC's line is the nine-digit test value 000000000, her test number was never written (phone_sent: true), and the test buyer's business number, where AIAIC's answer carried one, was left out by the recorder (the scene's left_out counts it). Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "detail": {
+      "reason_code": "aiaic_not_offered",
+      "message": "An AIAIC person calling the farmer is not offered for this sale: see why_not.",
+      "why_not": {
+        "code": "buyer_is_a_person",
+        "why": "This buyer is a person buying for themselves: AIAIC keeps no way to reach them, so nobody can arrange the pickup or the payment with the farmer through AIAIC."
+      }
+    }
+  }
+}

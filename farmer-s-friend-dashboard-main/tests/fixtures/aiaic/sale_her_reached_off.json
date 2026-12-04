@@ -1,0 +1,22 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/orders/{order_id}/it-reached-me",
+    "at": "2026-12-03T05:56:27+00:00",
+    "status": 409,
+    "request": {
+      "body": {}
+    },
+    "scene": {
+      "order_id": "ord_3a0a8264be97285a77bb",
+      "what": "her press with the setting off"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in sale_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: a practice farmer and a practice buyer (rehearsal data), Cashfree stood in for on the recording machine (its sandbox, test-only keys), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "detail": {
+      "reason_code": "her_word_off",
+      "message": "AIAIC's owner turned her word off (the setting payout.her_word_reached): her sale reads \"sent\", as AIAIC's team recorded the bank transfer."
+    }
+  }
+}

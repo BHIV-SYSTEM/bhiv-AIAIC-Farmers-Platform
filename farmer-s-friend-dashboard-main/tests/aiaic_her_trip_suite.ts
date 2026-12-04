@@ -52,8 +52,9 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(here, "fixtures", "aiaic");
 const SUITE = "aiaic_her_trip_suite";
-/** The AIAIC commit her trip's recordings come from (AIAIC's transport branch's last commit, 29 Nov 2026). */
-const AIAIC_COMMIT = "936b029d66cfabdc0706a519a63caa96f6e0265a";
+/** The AIAIC commit her trip's recordings come from (AIAIC's push 2b-3 lane D2's last commit, 3 Dec 2026; recorded again
+ * there by lane A3 with her lot's trip: before, the transport branch's 936b029d of 29 Nov 2026). */
+const AIAIC_COMMIT = "44ca250186e50425e5f8581404f8d407b14bc91b";
 
 /** `assert.ok` with a message always (given none, Node names another line under tsx). */
 const ok: (value: unknown, message: string) => asserts value = (value, message) => {
@@ -164,6 +165,36 @@ function recording(name: string): Recording {
   readFrom[name] = "her fixtures (the trip manifest's sha256)";
   return JSON.parse(fs.readFileSync(hers, "utf-8")) as Recording;
 }
+/** AIAIC's commit her sale's newer recordings come from (lane D2's last of push 2b-3, 3 Dec 2026). */
+const SALE_COMMIT = "44ca250186e50425e5f8581404f8d407b14bc91b";
+const SALE_MANIFEST = path.join(FIXTURES, "sale_recording_manifest.json");
+/** A recording of her sale's newer steps (Q37, the versioned sell sentence, her contact notices: lane A3), held to the
+ * sha256 `sale_recording_manifest.json` names, made by `tests/tools/record_her_sale_answers.py` from AIAIC's named commit. */
+function saleRecording(name: string): Recording {
+  const hers = path.join(FIXTURES, `${name}.json`);
+  ok(
+    fs.existsSync(hers),
+    `${name}.json is not in her fixtures: record them again (tests/tools/record_her_sale_answers.py)`,
+  );
+  const manifest = JSON.parse(fs.readFileSync(SALE_MANIFEST, "utf-8")) as {
+    aiaic_commit: string;
+    files: Record<string, { sha256?: string }>;
+  };
+  assert.equal(
+    manifest.aiaic_commit,
+    SALE_COMMIT,
+    "her sale's recordings are of AIAIC's named commit",
+  );
+  const held = manifest.files[`${name}.json`]?.sha256;
+  ok(held, `${name}.json is in her fixtures but named by no manifest: record it again`);
+  assert.equal(
+    createHash("sha256").update(lfBytes(hers)).digest("hex"),
+    held,
+    `${name}.json is not the file the sale manifest names`,
+  );
+  readFrom[name] = "her fixtures (the sale manifest's sha256)";
+  return JSON.parse(fs.readFileSync(hers, "utf-8")) as Recording;
+}
 /** The trip a recording is about (its scene's), from its `GET /farmer/trade` answer. */
 function sceneTrip(r: Recording, id = r._recorded.scene["trip_id"]): Record<string, unknown> {
   const trips = (r.answer["trips"] ?? []) as Record<string, unknown>[];
@@ -245,7 +276,10 @@ async function loadApp() {
   const account = await import("../src/lib/aiaic-account");
   const accountServer = await import("../src/lib/aiaic-account.server");
   const identity = await import("../src/lib/aiaic-identity.server");
-  const { TripCard, SaleTrip } = await import("../src/components/farm/aiaic/TripSteps");
+  const { TripCard, SaleTrip, LotTrip } = await import("../src/components/farm/aiaic/TripSteps");
+  // her lot on her lots' page, with Stop selling this (lane A3's builder 3; AIAIC's R7C-07)
+  const { Lot } = await import("../src/components/farm/aiaic/AiaicListings");
+  const { FromAiaicCard } = await import("../src/components/farm/aiaic/FromAiaicCard");
   const { CrisisFirst } = await import("../src/components/farm/aiaic/CrisisFirst");
   const { TripWaysTiles } = await import("../src/components/farm/aiaic/TripWaysTiles");
   const { scanFirst } = await import("../src/lib/aiaic-account.functions");
@@ -271,6 +305,9 @@ async function loadApp() {
     identity,
     TripCard,
     SaleTrip,
+    LotTrip,
+    Lot,
+    FromAiaicCard,
     shared,
   };
 }
@@ -431,6 +468,16 @@ function suite(app: App, window: Window & typeof globalThis) {
     payMyTrip: app.fns.payMyTrip,
     sayHandedOver: app.fns.sayHandedOver,
     callOffMyTrip: app.fns.callOffMyTrip,
+    // her "It reached me" (Q37, lane A3)
+    sayItReachedMe: app.fns.sayItReachedMe,
+    // her lot's own trip (lane A3)
+    askMyLotTrip: app.fns.askMyLotTrip,
+    sayOfMyLotTrip: app.fns.sayOfMyLotTrip,
+    getNearbyMandis: app.fns.getNearbyMandis,
+    // her lot trip's second list: AIAIC's WDRA-registered warehouses (lane A3's builder 3)
+    getLotWarehouses: app.fns.getLotWarehouses,
+    // her lot taken off sale (lane A3's builder 3; AIAIC's R7C-07)
+    stopSelling: app.fns.stopSelling,
     // AIAIC's crisis reader as every page asks it (the REAL `scanFirst`, its validator and its handler; the header)
     scanFirst: app.scanFirst,
   };
@@ -468,11 +515,38 @@ function suite(app: App, window: Window & typeof globalThis) {
                   })
                 : name === "sayHandedOver"
                   ? await server.sayHandedOver(s["key"] ?? "", s["trip_id"] ?? "")
-                  : await server.callOffMyTrip(
-                      s["key"] ?? "",
-                      s["trip_id"] ?? "",
-                      s["reason_code"] ?? "",
-                    );
+                  : name === "sayItReachedMe"
+                    ? await server.sayItReachedMe(s["key"] ?? "", s["order_id"] ?? "")
+                    : name === "askMyLotTrip"
+                      ? await server.askForLotTrip(
+                          s["key"] ?? "",
+                          s["listing_id"] ?? "",
+                          sent["to"] as {
+                            kind: "mandi";
+                            name: string;
+                            state?: string;
+                            district?: string;
+                          },
+                          s["wanted_on"] ?? "",
+                        )
+                      : name === "sayOfMyLotTrip"
+                        ? await server.sayOfMyLotTrip(
+                            s["key"] ?? "",
+                            s["trip_id"] ?? "",
+                            s["word"] as "arrived" | "problem",
+                            s["kind"],
+                          )
+                        : name === "getNearbyMandis"
+                          ? await server.nearbyMandis(sent as never)
+                          : name === "getLotWarehouses"
+                            ? await server.lotWarehouses(sent as never)
+                            : name === "stopSelling"
+                              ? await server.stopSelling(s["key"] ?? "", s["listing_id"] ?? "")
+                              : await server.callOffMyTrip(
+                                  s["key"] ?? "",
+                                  s["trip_id"] ?? "",
+                                  s["reason_code"] ?? "",
+                                );
           return { ...ctx, result };
         }
         unanswered.push(String(name ?? "a server function this suite does not know"));
@@ -744,43 +818,29 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
-  test("T3 her practice press: no phone and no sentence, so her server sends route 21 twice, the first refused by AIAIC before anything is written and the second with AIAIC's own version under a key made from the press's; a press sent again sends the same two", async () => {
+  test("T3 her practice press: no phone and no sentence, so her server sends route 21 ONCE, the press alone (no version, no language: AIAIC's lane D2, ROUTE21; lane A3, 3 Dec 2026), under the press's key, and AIAIC's recording answers it with her link; a press sent again sends the same one", async () => {
+    const PRACTICE = recording("trip_her_pay_practice_no_version");
+    assert.deepEqual(
+      PRACTICE._recorded.request.body,
+      {},
+      "AIAIC's recording took a practice press with no body",
+    );
     for (const round of [1, 2]) {
       fresh();
-      queue(PAY.unknown);
-      queue(PAY.made);
-      const tid = PAY.made._recorded.scene["trip_id"] ?? "";
+      queue(PRACTICE);
+      const tid = PRACTICE._recorded.scene["trip_id"] ?? "";
       const got = await server.payMyTrip("ann-practice-press-01", tid, {
         shown_in: "en",
         practice: true,
       });
-      assert.equal(aiaic.sent.length, 2, `round ${round}: two requests`);
-      const [a, b] = aiaic.sent as [Sent, Sent];
+      assert.equal(aiaic.sent.length, 1, `round ${round}: one request`);
+      const [a] = aiaic.sent as [Sent];
       assert.equal(a.path, `/farmer/trade/trips/${tid}/pay`, "route 21");
-      assert.deepEqual(
-        a.body,
-        { notice_version: "practice", shown_in: "en" },
-        "the first: no sentence shown",
-      );
-      assert.equal(a.key, "ann-practice-press-01", "the first under the press's key");
-      assert.deepEqual(
-        b.body,
-        PAY.made._recorded.request.body,
-        "the second: the body AIAIC's recording answered",
-      );
-      assert.equal(
-        (b.body as Record<string, unknown>)["notice_version"],
-        manifest.phone_notice_version,
-        "the second carries AIAIC's own version, from its refusal",
-      );
-      assert.equal(b.key, "ann-practice-press-01:v", "the second under a key made from the first");
-      ok(
-        !("phone" in (a.body as object)) && !("phone" in (b.body as object)),
-        "no phone on a practice trip",
-      );
+      assert.equal(a.raw, "{}", "the press alone: no version, no language, no phone");
+      assert.equal(a.key, "ann-practice-press-01", "under the press's key");
       ok(got.ok, "her link");
       if (got.ok) {
-        const link = PAY.made.answer["link"] as Record<string, unknown>;
+        const link = PRACTICE.answer["link"] as Record<string, unknown>;
         assert.equal(got.data.link?.short_url, link["short_url"], "its page, as AIAIC answered");
         assert.equal(got.data.link?.amount_inr, link["amount_inr"], "its amount");
         assert.equal(got.data.link?.test_mode, true, "a TEST link");
@@ -1138,10 +1198,9 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
-  test("D3 her practice press, pressed once: her server's door gets her key and trip and that it is practice (no phone, no version: the check's A2b-08), her server asks AIAIC twice as it must, and the link AIAIC made opens from the button that names its amount", async () => {
+  test("D3 her practice press, pressed once: her server's door gets her key and trip and that it is practice (no phone, no version: the check's A2b-08), her server asks AIAIC once (AIAIC's ROUTE21; lane A3), and the link AIAIC made opens from the button that names its amount", async () => {
     fresh();
-    queue(PAY.unknown);
-    queue(PAY.made);
+    queue({ ...PAY.made, answer: recording("trip_her_pay_practice_no_version").answer });
     const trip = tripOf(MINE.assigned);
     const p = await card("en", trip);
     try {
@@ -1155,10 +1214,13 @@ function suite(app: App, window: Window & typeof globalThis) {
         "her key, her trip, her language, and that it is practice",
       );
       assert.equal(sent["practice"], true, "a practice press, said so");
-      assert.equal(aiaic.sent.length, 2, "her server: two requests (the practice press's rule)");
+      assert.equal(aiaic.sent.length, 1, "her server: one request (AIAIC's ROUTE21)");
+      assert.equal(aiaic.sent[0]?.raw, "{}", "the press alone");
       assert.equal(
         made.getAttribute("href"),
-        (PAY.made.answer["link"] as Record<string, unknown>)["short_url"],
+        (recording("trip_her_pay_practice_no_version").answer["link"] as Record<string, unknown>)[
+          "short_url"
+        ],
         "AIAIC's page",
       );
     } finally {
@@ -1802,6 +1864,1212 @@ function suite(app: App, window: Window & typeof globalThis) {
     }
   });
 
+  // =================================================== her word after a hand transfer (Q37; lane A3, 3 Dec 2026)
+  const REACHED = {
+    can: saleRecording("sale_her_mine_reached_can_say"),
+    said: saleRecording("sale_her_mine_reached_said"),
+    off: saleRecording("sale_her_mine_reached_off"),
+    answer: saleRecording("sale_her_reached_answer"),
+    again: saleRecording("sale_her_reached_again"),
+    refusedOff: saleRecording("sale_her_reached_off"),
+    noHand: saleRecording("sale_her_reached_no_hand_transfer"),
+  };
+  /** Her order a recording is about (its scene's), as her server hands it to her page. */
+  const herOrder = (r: Recording) => {
+    const mine = server.mineForBrowser(r.answer) as {
+      orders: { order_id: string; from_aiaic?: Record<string, unknown> | null }[];
+      collect_then_pay?: boolean;
+    };
+    const o = mine.orders.find((x) => x.order_id === r._recorded.scene["order_id"]);
+    ok(o, `the recording holds its scene's order ${r._recorded.scene["order_id"]}`);
+    return { order: o, collectThenPay: mine.collect_then_pay === true, mine };
+  };
+  const reachedCard = (lang: Lang, r: Recording) => {
+    const { order, collectThenPay } = herOrder(r);
+    return mount(lang, () =>
+      h(app.FromAiaicCard, {
+        money: order.from_aiaic as never,
+        dest: null,
+        collectThenPay,
+        orderId: order.order_id,
+      }),
+    );
+  };
+
+  test("Q1 her word after a hand transfer is read from AIAIC's answer field by field (`from_aiaic.reached_word`): may she say it, AIAIC's code for why not, whether she said it and when; AIAIC's English sentence and its code stay on her server", () => {
+    const read = (r: Recording) => herOrder(r).order.from_aiaic?.["reached_word"];
+    assert.deepEqual(
+      read(REACHED.can),
+      { can_say: true, why_not: null, said: false, said_at: null },
+      "the team's hand transfer recorded: she may say it",
+    );
+    const said = (
+      REACHED.said.answer["orders"] as { order_id: string; from_aiaic: Record<string, unknown> }[]
+    ).find((o) => o.order_id === REACHED.said._recorded.scene["order_id"])?.from_aiaic[
+      "reached_word"
+    ] as Record<string, unknown>;
+    assert.deepEqual(
+      read(REACHED.said),
+      { can_say: false, why_not: "already_said", said: true, said_at: said["said_at"] },
+      "said: hers, and when",
+    );
+    assert.deepEqual(
+      read(REACHED.off),
+      { can_say: false, why_not: "her_word_off", said: false, said_at: null },
+      "the owner's setting off",
+    );
+    const left = JSON.stringify(herOrder(REACHED.said).mine);
+    ok(!left.includes(String(said["said"])), "AIAIC's English sentence stays on her server");
+    ok(!left.includes("farmer.money.she_said_it_reached"), "and its code");
+  });
+
+  test("Q2 her press \"It reached me\": ONE request to AIAIC's route on her own order, its body exactly {} under her press's key, read again after; a second press answered as said once; a refusal said in her words, never its code", async () => {
+    const { order } = herOrder(REACHED.can);
+    const at = `/farmer/trade/orders/${order.order_id}/it-reached-me`;
+    for (const [what, r] of [
+      ["her press", REACHED.answer],
+      ["her press again", REACHED.again],
+    ] as const) {
+      fresh();
+      queue(r);
+      const got = await server.sayItReachedMe("ann-reached-00001", order.order_id);
+      assert.equal(aiaic.sent.length, 1, `${what}: one request`);
+      assert.equal(aiaic.sent[0]?.path, at, `${what}: her own order's route`);
+      assert.equal(aiaic.sent[0]?.raw, "{}", `${what}: the body is the press alone`);
+      assert.equal(aiaic.sent[0]?.key, "ann-reached-00001", `${what}: under her press's key`);
+      ok(got.ok, `${what}: answered`);
+    }
+    // her finger on her card: one press, one request
+    fresh();
+    queue(REACHED.answer);
+    const page = await reachedCard("en", REACHED.can);
+    try {
+      await tap(page.q('[data-testid="aiaic-reached-press"]'), "It reached me");
+      await settle(200);
+      assert.deepEqual(
+        aiaic.sent.map((s) => [s.method, s.path, s.raw]),
+        [["POST", at, "{}"]],
+        "her press: one request, the press alone",
+      );
+      ok(/^ann-/.test(aiaic.sent[0]?.key ?? ""), "under a key of her press");
+    } finally {
+      await page.unmount();
+    }
+    // AIAIC refuses (the owner's setting turned off since her page read it; no hand transfer): her words
+    for (const [r, code] of [
+      [REACHED.refusedOff, "her_word_off"],
+      [REACHED.noHand, "no_hand_transfer"],
+    ] as const) {
+      for (const lang of ["en", "mr", "hi"] as const) {
+        fresh();
+        aiaic.queue.push({
+          method: "POST",
+          path: at,
+          status: r._recorded.status,
+          body: r.answer,
+        });
+        const p = await reachedCard(lang, REACHED.can);
+        try {
+          await tap(p.q('[data-testid="aiaic-reached-press"]'), "It reached me");
+          await settle(200);
+          ok(
+            p.text().includes(words(lang, `aiaic.refused.${code}`)),
+            `${lang} ${code}: her words for AIAIC's refusal`,
+          );
+          ok(!p.text().includes(code), `${lang} ${code}: never the code`);
+        } finally {
+          await p.unmount();
+        }
+      }
+    }
+  });
+
+  test("Q3 her payout card says her word only as AIAIC says it may be said: the press with the line that it is her own word, never checked and moving no money, while she may; after it, her word said as HERS with its day and no press; with the owner's setting off, that line and no press; none where AIAIC sends none; no English but AIAIC's name on a Marathi or Hindi card", async () => {
+    for (const lang of ["en", "mr", "hi"] as const) {
+      const can = await reachedCard(lang, REACHED.can);
+      try {
+        ok(can.q('[data-testid="aiaic-reached-press"]'), `${lang}: the press, while she may`);
+        assert.equal(
+          can.q('[data-testid="aiaic-reached-note"]')?.textContent,
+          words(lang, "aiaic.reached.note"),
+          `${lang}: her own word, never checked, moving no money`,
+        );
+        if (lang !== "en")
+          ok(
+            !/[A-Za-z]{2,}/.test(
+              (can.q('[data-testid="aiaic-reached"]')?.textContent ?? "").replace(/AIAIC/g, ""),
+            ),
+            `${lang}: no English word but AIAIC's name`,
+          );
+      } finally {
+        await can.unmount();
+      }
+      const said = await reachedCard(lang, REACHED.said);
+      try {
+        const at = String(
+          herOrder(REACHED.said).order.from_aiaic?.["reached_word"]
+            ? (
+                herOrder(REACHED.said).order.from_aiaic?.["reached_word"] as Record<string, unknown>
+              )["said_at"]
+            : "",
+        );
+        assert.equal(
+          said.q('[data-testid="aiaic-reached-said"]')?.textContent,
+          fill(lang, "aiaic.reached.said", { day: app.trade.dayOf(at) }),
+          `${lang}: her word, as hers, with its day`,
+        );
+        ok(!said.q('[data-testid="aiaic-reached-press"]'), `${lang}: no press once said`);
+      } finally {
+        await said.unmount();
+      }
+      const off = await reachedCard(lang, REACHED.off);
+      try {
+        assert.equal(
+          off.q('[data-testid="aiaic-reached-off"]')?.textContent,
+          words(lang, "aiaic.reached.off"),
+          `${lang}: the owner's setting off, said`,
+        );
+        ok(!off.q('[data-testid="aiaic-reached-press"]'), `${lang}: no press while it is off`);
+      } finally {
+        await off.unmount();
+      }
+    }
+    // AIAIC sends no word to say (her newest send is no hand transfer): nothing of it is drawn
+    const { order, collectThenPay } = herOrder(REACHED.can);
+    const none = await mount("en", () =>
+      h(app.FromAiaicCard, {
+        money: { ...(order.from_aiaic as Record<string, unknown>), reached_word: null } as never,
+        dest: null,
+        collectThenPay,
+        orderId: order.order_id,
+      }),
+    );
+    try {
+      ok(none.q('[data-testid="aiaic-from-aiaic"]'), "her payout card");
+      ok(!none.q('[data-testid="aiaic-reached"]'), "nothing of her word where AIAIC sends none");
+    } finally {
+      await none.unmount();
+    }
+  });
+
+  test("Q4 her sale's body carries the version of AIAIC's sell sentence she was shown, as AIAIC's recording took it (E-DR11; lane A3): the same body, under her press's key; no version where her page names none", async () => {
+    const r = saleRecording("sale_her_sell_answer");
+    const body = r._recorded.request.body as Record<string, unknown>;
+    assert.equal(body["sell_notice_version"], "sell-2", "AIAIC's recording took the version");
+    fresh();
+    queue(r);
+    const got = await server.sell("ann-sell-0000001", {
+      state: String(body["state"]),
+      district: String(body["district"]),
+      crop: String(body["crop"]),
+      quantity_q: Number(body["quantity_q"]),
+      ask_price_per_q: Number(body["ask_price_per_q"]),
+      price_confirmed: body["price_confirmed"] === true,
+      sell_notice_version: "sell-2",
+    });
+    assert.deepEqual(aiaic.sent[0]?.body, body, "her sale's body, as AIAIC took it");
+    assert.equal(aiaic.sent[0]?.key, "ann-sell-0000001", "under her press's key");
+    ok(got.ok, "answered: listed");
+    fresh();
+    queue(r);
+    await server.sell("ann-sell-0000002", {
+      state: "mh",
+      district: "Nashik",
+      crop: "onion",
+      quantity_q: 10,
+      ask_price_per_q: 1800,
+    });
+    ok(
+      !("sell_notice_version" in ((aiaic.sent[0]?.body ?? {}) as Record<string, unknown>)),
+      "no version where her page names none",
+    );
+  });
+
+  test("Q5 her It reached me is said as HER word by its meaning, not only by its key (the check's A3C-06, 3 Dec 2026: Q3 held each drawn line to the dictionary's own value, so a line saying AIAIC checked it passed): in en, mr and hi the note says it is her own word, that AIAIC does not check it with her bank and that it moves no money; her word said says it is her own and not checked by AIAIC; no line of it says AIAIC checked, verified or confirmed anything", () => {
+    const MEANING = {
+      en: {
+        own: /your own word/,
+        notChecked: /does not check|not checked/,
+        noMoney: /moves no money/,
+        checked: /\bAIAIC (has )?(checked|verified|confirmed)\b|\bverified\b|\bconfirmed\b/i,
+      },
+      mr: {
+        own: /तुमचा स्वतःचा शब्द/,
+        notChecked: /तपासत नाही|न तपासलेला/,
+        noMoney: /पैसे हलत नाहीत/,
+        checked: /AIAIC ने (तपासले|तपासलेले|तपासला)|पुष्टी|सत्यापित/,
+      },
+      hi: {
+        own: /आपका अपना शब्द/,
+        notChecked: /नहीं जाँचता|न जाँचा गया/,
+        noMoney: /पैसा नहीं हिलता/,
+        checked: /AIAIC ने (जाँचा|जाँच लिया|जाँच की)|पुष्टि|सत्यापित/,
+      },
+    } as const;
+    for (const lang of ["en", "mr", "hi"] as const) {
+      const m = MEANING[lang];
+      const note = words(lang, "aiaic.reached.note");
+      ok(
+        m.own.test(note) && m.notChecked.test(note) && m.noMoney.test(note),
+        `${lang}: the note says her own word, never checked, moving no money: "${note}"`,
+      );
+      const said = words(lang, "aiaic.reached.said");
+      ok(
+        m.own.test(said) && m.notChecked.test(said),
+        `${lang}: her word said as hers, not checked by AIAIC: "${said}"`,
+      );
+      for (const key of [
+        "aiaic.reached.ask",
+        "aiaic.reached.note",
+        "aiaic.reached.press",
+        "aiaic.reached.said",
+        "aiaic.reached.off",
+      ]) {
+        const line = words(lang, key);
+        ok(
+          !m.checked.test(line),
+          `${lang} ${key}: never says AIAIC checked, verified or confirmed it: "${line}"`,
+        );
+      }
+    }
+  });
+
+  // ======================================================== her lot's own trip (lane A3, 3 Dec 2026; AIAIC's lane R7)
+  const LOTREC = {
+    ask: recording("trip_her_lot_ask_answer"),
+    already: recording("trip_her_lot_ask_already"),
+    notHeld: recording("trip_her_lot_ask_mandi_not_held"),
+    twice: recording("trip_her_lot_ask_mandi_ambiguous"),
+    dayRefused: recording("trip_her_lot_ask_day_refused"),
+    nearby: recording("trip_her_lot_nearby"),
+    requested: recording("trip_her_lot_mine_requested"),
+    assigned: recording("trip_her_lot_mine_assigned"),
+    delivered: recording("trip_her_lot_mine_delivered"),
+    beforeYes: recording("trip_her_lot_arrived_before_yes"),
+    beforePickup: recording("trip_her_lot_arrived_before_pickup"),
+    arrived: recording("trip_her_lot_arrived"),
+    again: recording("trip_her_lot_arrived_again"),
+    problem: recording("trip_her_lot_problem"),
+    // (lane A3's builder 3) her lot's trip to a WDRA warehouse: AIAIC's list of her lot's district in her three
+    // languages, her ask to one, and AIAIC's refusal of a registration its list holds none of
+    warehouses: {
+      en: recording("trip_her_lot_warehouses_en"),
+      mr: recording("trip_her_lot_warehouses_mr"),
+      hi: recording("trip_her_lot_warehouses_hi"),
+    } as Record<Lang, Recording>,
+    askWarehouse: recording("trip_her_lot_ask_warehouse"),
+    warehouseNotHeld: recording("trip_her_lot_ask_warehouse_not_held"),
+    // an offer on her lot held while its own trip carries it, and her yes refused (AIAIC's lane R7 fix round)
+    offerHeld: recording("trip_her_lot_mine_offer_held"),
+    offerRefused: recording("trip_her_lot_offer_refused"),
+    // her lot withdrawn with its live trip: her records before, AIAIC's answer, her notices after (R7C-07)
+    beforeWithdrawal: recording("trip_her_lot_mine_before_withdrawal"),
+    withdrawn: recording("trip_her_lot_withdrawn"),
+    withdrawnNotices: recording("trip_her_lot_withdrawn_notices"),
+  };
+  const lotTripOf = (r: Recording) => {
+    const mine = server.mineForBrowser(r.answer) as { trips?: ReturnType<typeof tripOf>[] };
+    const lt = (mine.trips ?? []).find((x) => x.trip_id === r._recorded.scene["trip_id"]);
+    ok(
+      lt && lt.for === "lot",
+      `the recording holds her lot's trip ${r._recorded.scene["trip_id"]}`,
+    );
+    return lt;
+  };
+
+  test("LT1 her server's lot trip calls: her ask's body as AIAIC's recording took it (her lot, a mandi from AIAIC's list, the day) under her press's key, read as her lot's trip; her It arrived and her problem as AIAIC took them, each answer read (the delivery recorded or her word only, said before, the problem kept)", async () => {
+    const body = LOTREC.ask._recorded.request.body as Record<string, unknown>;
+    fresh();
+    queue(LOTREC.ask);
+    const got = await server.askForLotTrip(
+      "ann-lot-0000001",
+      String(body["listing_id"]),
+      body["to"] as { kind: "mandi"; name: string },
+      String(body["wanted_on"]),
+    );
+    assert.deepEqual(aiaic.sent[0]?.body, body, "her ask's body, as AIAIC took it");
+    assert.equal(aiaic.sent[0]?.key, "ann-lot-0000001", "under her press's key");
+    ok(got.ok && got.data.made === "new" && got.data.trip.for === "lot", "her lot's trip, made");
+    fresh();
+    queue(LOTREC.already);
+    const again = await server.askForLotTrip(
+      "ann-lot-0000002",
+      String(body["listing_id"]),
+      body["to"] as { kind: "mandi"; name: string },
+      String(body["wanted_on"]),
+    );
+    ok(again.ok && again.data.made === "already", "asked again: the trip she asked");
+    for (const [r, word, want] of [
+      [
+        LOTREC.beforePickup,
+        "arrived",
+        { delivery_recorded: false, why_not_recorded: "not_picked_up", already: false },
+      ],
+      [
+        LOTREC.arrived,
+        "arrived",
+        { delivery_recorded: true, why_not_recorded: null, already: false },
+      ],
+      [
+        LOTREC.again,
+        "arrived",
+        { delivery_recorded: false, why_not_recorded: "already_delivered", already: true },
+      ],
+    ] as const) {
+      fresh();
+      queue(r);
+      const said = await server.sayOfMyLotTrip(
+        "ann-lot-word-001",
+        r._recorded.scene["trip_id"] ?? "",
+        word,
+      );
+      assert.deepEqual(
+        aiaic.sent[0]?.body,
+        r._recorded.request.body,
+        `${r._recorded.scene["what"]}: the body`,
+      );
+      ok(said.ok, "answered");
+      if (said.ok) {
+        assert.equal(
+          said.data.delivery_recorded,
+          want.delivery_recorded,
+          "the delivery recorded or not",
+        );
+        assert.equal(said.data.why_not_recorded, want.why_not_recorded, "why not");
+        assert.equal(said.data.already, want.already, "said before or not");
+      }
+    }
+    fresh();
+    queue(LOTREC.problem);
+    const p = await server.sayOfMyLotTrip(
+      "ann-lot-word-002",
+      LOTREC.problem._recorded.scene["trip_id"] ?? "",
+      "problem",
+      "delay",
+    );
+    assert.deepEqual(
+      aiaic.sent[0]?.body,
+      LOTREC.problem._recorded.request.body,
+      "her problem, as AIAIC took it",
+    );
+    ok(p.ok, "answered");
+  });
+
+  test("LT2 her lot's trip card: It arrived and A problem on the road only after the transporter's yes (none while asked, none once delivered); her It arrived is a check and one press, one request, and its answer said (her word only before the pickup); her problem with its kind; AIAIC's refusal in her words; no English on a Marathi or Hindi card but names", async () => {
+    for (const [r, offered] of [
+      [LOTREC.requested, false],
+      [LOTREC.assigned, true],
+      [LOTREC.delivered, false],
+    ] as const) {
+      const c = await card("en", lotTripOf(r));
+      try {
+        assert.equal(
+          Boolean(c.q('[data-testid="aiaic-trip-lot-arrived-open"]')),
+          offered,
+          `${r._recorded.scene["what"]}: It arrived`,
+        );
+        assert.equal(
+          Boolean(c.q('[data-testid="aiaic-trip-lot-problem-open"]')),
+          offered,
+          `${r._recorded.scene["what"]}: a problem`,
+        );
+      } finally {
+        await c.unmount();
+      }
+    }
+    const trip = lotTripOf(LOTREC.assigned);
+    for (const lang of ["en", "mr", "hi"] as const) {
+      fresh();
+      aiaic.queue.push({
+        method: "POST",
+        path: `/farmer/trade/trips/${trip.trip_id}/word`,
+        status: 201,
+        body: LOTREC.beforePickup.answer,
+      });
+      const c = await card(lang, trip);
+      try {
+        await tap(c.q('[data-testid="aiaic-trip-lot-arrived-open"]'), "It arrived");
+        await tap(c.q('[data-testid="aiaic-trip-lot-check-press"]'), "Yes, it arrived");
+        await settle(200);
+        assert.deepEqual(
+          aiaic.sent.map((s) => [s.path, s.raw]),
+          [[`/farmer/trade/trips/${trip.trip_id}/word`, '{"word":"arrived"}']],
+          `${lang}: one request`,
+        );
+        ok(
+          c.text().includes(words(lang, "aiaic.trip.lot.arrived.word_only")),
+          `${lang}: her word only, said`,
+        );
+        if (lang !== "en")
+          ok(
+            !/[A-Za-z]{2,}/.test(
+              (c.q('[data-testid="aiaic-trip-lot-said"]')?.textContent ?? "").replace(/AIAIC/g, ""),
+            ),
+            `${lang}: no English word`,
+          );
+      } finally {
+        await c.unmount();
+      }
+    }
+    fresh();
+    aiaic.queue.push({
+      method: "POST",
+      path: `/farmer/trade/trips/${trip.trip_id}/word`,
+      status: LOTREC.beforeYes._recorded.status,
+      body: LOTREC.beforeYes.answer,
+    });
+    const c = await card("mr", trip);
+    try {
+      await tap(c.q('[data-testid="aiaic-trip-lot-problem-open"]'), "A problem");
+      await tap(c.q('[data-testid="aiaic-trip-lot-kind-delay"]'), "a delay");
+      await tap(c.q('[data-testid="aiaic-trip-lot-check-press"]'), "Tell AIAIC's team");
+      await settle(200);
+      assert.equal(
+        aiaic.sent[0]?.raw,
+        '{"word":"problem","kind":"delay"}',
+        "her problem with its kind",
+      );
+      ok(
+        c.text().includes(words("mr", "aiaic.trip.refused.trip_not_accepted")),
+        "AIAIC's refusal in her words",
+      );
+      ok(!c.text().includes("trip_not_accepted"), "never its code");
+    } finally {
+      await c.unmount();
+    }
+  });
+
+  test("LT3 her ask for her lot's trip on her lot's page: a mandi from AIAIC's own list near her lot (its name in her language), the day, a check that says before the press that this is a practice trip, the estimate is no quote, a vehicle of her own and no insurance; one press, one request with her lot, the mandi as AIAIC lists it (name, state, district) and the day; no ask while a trip of the lot is live (DERIVED: her records without her lot's trips)", async () => {
+    const mine = JSON.parse(JSON.stringify(LOTREC.requested.answer)) as Record<string, unknown>;
+    const lotId = LOTREC.requested._recorded.scene["listing_id"];
+    const live = server.mineForBrowser(mine) as unknown as { listings: { listing_id: string }[] };
+    const lot = live.listings.find((x) => x.listing_id === lotId);
+    ok(lot, "her lot in AIAIC's recorded records");
+    // a live trip of the lot: no ask
+    const withTrip = await mount("en", () =>
+      h(app.LotTrip, {
+        lot: lot as never,
+        data: { mine: live as never, cropNames: {}, districtNames: {} },
+      }),
+    );
+    try {
+      ok(withTrip.q('[data-testid="aiaic-lot-trip"]'), "her lot's trip shown");
+      ok(!withTrip.q('[data-testid="aiaic-lot-trip-ask-open"]'), "no ask while its trip is live");
+    } finally {
+      await withTrip.unmount();
+    }
+    mine["trips"] = ((mine["trips"] ?? []) as Record<string, unknown>[]).filter(
+      (x) => x["listing_id"] !== lotId,
+    );
+    const none = server.mineForBrowser(mine);
+    // what her server kept of AIAIC's lists is forgotten first: each list below is asked of AIAIC once
+    server.resetForTests();
+    const mandis = (LOTREC.nearby.answer["mandis"] as Record<string, unknown>[]) ?? [];
+    const first = mandis[0] as {
+      mandi: string;
+      state: string;
+      district_key: string;
+      names: Record<string, string>;
+    };
+    for (const lang of ["en", "mr", "hi"] as const) {
+      fresh();
+      // AIAIC's list is asked once: her server keeps a transport answer a while (its `keptTransport`)
+      if (lang === "en") queue(LOTREC.nearby, "GET");
+      // her ask also reads AIAIC's WDRA list in her language (her lot trip's second list: LT6)
+      queue(LOTREC.warehouses[lang], "GET");
+      queue(LOTREC.ask);
+      const p = await mount(lang, () =>
+        h(app.LotTrip, {
+          lot: lot as never,
+          data: { mine: none as never, cropNames: {}, districtNames: {} },
+        }),
+      );
+      try {
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-open"]'), "ask for a vehicle");
+        await settle(200);
+        const place = p.q('[data-testid="aiaic-lot-trip-ask-place-0"]');
+        assert.equal(
+          (place?.textContent ?? "").trim(),
+          first.names[lang] ?? first.names["en"] ?? first.mandi,
+          `${lang}: AIAIC's mandi by its name in her language`,
+        );
+        await tap(place, "the mandi");
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-day-tomorrow"]'), "tomorrow");
+        await settle(100);
+        assert.equal(
+          p.q('[data-testid="aiaic-lot-trip-ask-mode"]')?.textContent,
+          words(lang, "aiaic.trip.lot.practice"),
+          `${lang}: a practice trip, said before the press`,
+        );
+        for (const key of [
+          "aiaic.trip.ask.said",
+          "aiaic.trip.ask.own_vehicle",
+          "aiaic.trip.note.aiaic_does_not_insure_produce",
+        ])
+          ok(p.text().includes(words(lang, key)), `${lang}: ${key} before the press`);
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-check-press"]'), "Ask for this trip");
+        await settle(200);
+        const posts = aiaic.sent.filter((s) => s.method === "POST");
+        assert.equal(posts.length, 1, `${lang}: one request`);
+        const sentBody = posts[0]?.body as Record<string, unknown>;
+        assert.equal(sentBody["listing_id"], lotId, `${lang}: her lot`);
+        assert.deepEqual(
+          sentBody["to"],
+          { kind: "mandi", name: first.mandi, state: first.state, district: first.district_key },
+          `${lang}: the mandi as AIAIC lists it`,
+        );
+        assert.equal(sentBody["wanted_on"], app.trip.indiaDay(1), `${lang}: the day`);
+        ok(p.q('[data-testid="aiaic-lot-trip-ask-done"]'), `${lang}: AIAIC's answer said`);
+      } finally {
+        await p.unmount();
+      }
+    }
+  });
+
+  test("LT4 every refusal AIAIC's recordings hold of her lot's trip is said in her words in en, mr and hi, never as its code, no English on a Marathi or Hindi line but AIAIC's name", () => {
+    for (const r of [
+      LOTREC.notHeld,
+      LOTREC.twice,
+      LOTREC.dayRefused,
+      LOTREC.beforeYes,
+      LOTREC.warehouseNotHeld,
+    ]) {
+      const code = String((r.answer["detail"] as Record<string, unknown>)["reason_code"]);
+      for (const lang of ["en", "mr", "hi"] as const) {
+        const said = DICTS[lang][`aiaic.trip.refused.${code}`] ?? "";
+        ok(said && !said.includes(code), `${lang} ${code}: her words`);
+        if (lang !== "en")
+          ok(!/[A-Za-z]{2,}/.test(said.replace(/AIAIC/g, "")), `${lang} ${code}: no English word`);
+      }
+    }
+  });
+
+  test("LT5 her server reads AIAIC's WDRA list of her lot's district field by field, in her language (each warehouse's WDRA id, its name as WDRA prints it, its district in her language, and AIAIC's caveat in her language: nothing else of AIAIC's answer), and her ask to a warehouse sends route 20 exactly the body AIAIC's recording took (the WDRA registration, never a name) under her press's key (lane A3's builder 3)", async () => {
+    for (const lang of LANGS) {
+      server.resetForTests();
+      fresh();
+      queue(LOTREC.warehouses[lang], "GET");
+      const got = await server.lotWarehouses({ state: "mh", district: "Nashik", lang });
+      assert.deepEqual(
+        aiaic.sent.map((s) => [s.method, s.path]),
+        [["GET", "/places/wdra-warehouses"]],
+        `${lang}: one read of AIAIC's list`,
+      );
+      ok(got.ok, `${lang}: read`);
+      if (!got.ok) continue;
+      const held = LOTREC.warehouses[lang].answer;
+      const rows = held["warehouses"] as Record<string, unknown>[];
+      ok(rows.length > 0, `${lang}: AIAIC's recording holds warehouses`);
+      assert.deepEqual(
+        got.data,
+        {
+          held: true,
+          warehouses: rows.map((w) => ({
+            id: w["id"],
+            name: w["name"],
+            district_shown: w["district_shown"],
+          })),
+          caveat: held["caveat"],
+        },
+        `${lang}: each warehouse's id, name and district in her language, and AIAIC's caveat; nothing else`,
+      );
+    }
+    // DERIVED in memory (said): a row with no id, an id that is not WDRA's digits, or no name is not offered
+    const derived = server.warehousesForBrowser({
+      held: true,
+      caveat: "c",
+      warehouses: [
+        { id: "123", name: "A" },
+        { id: "x1", name: "B" },
+        { name: "C" },
+        { id: "456", name: " " },
+      ],
+    });
+    assert.deepEqual(
+      derived.warehouses.map((w) => w.id),
+      ["123"],
+      "only a row with WDRA's digits and a name",
+    );
+    const body = LOTREC.askWarehouse._recorded.request.body as Record<string, unknown>;
+    fresh();
+    queue(LOTREC.askWarehouse);
+    const asked = await server.askForLotTrip(
+      "ann-lot-wh-00001",
+      String(body["listing_id"]),
+      body["to"] as { kind: "warehouse"; wdra_id: string },
+      String(body["wanted_on"]),
+    );
+    assert.deepEqual(aiaic.sent[0]?.body, body, "her ask to a warehouse, as AIAIC took it");
+    assert.equal(aiaic.sent[0]?.key, "ann-lot-wh-00001", "under her press's key");
+    ok(
+      asked.ok && asked.data.trip.for === "lot" && asked.data.trip.to.kind === "warehouse",
+      "her lot's trip to a warehouse, read",
+    );
+  });
+
+  test("LT6 her ask offers AIAIC's WDRA-registered warehouses of her lot's district beside the mandis, each by WDRA's own name marked as English and never translated, with AIAIC's caveat in her language before she chooses and again at the check; a warehouse chosen is sent as its WDRA registration alone, in one request; in en, mr and hi (lane A3's builder 3)", async () => {
+    const mine = JSON.parse(JSON.stringify(LOTREC.requested.answer)) as Record<string, unknown>;
+    const lotId = LOTREC.requested._recorded.scene["listing_id"];
+    mine["trips"] = ((mine["trips"] ?? []) as Record<string, unknown>[]).filter(
+      (x) => x["listing_id"] !== lotId,
+    );
+    const none = server.mineForBrowser(mine) as unknown as { listings: { listing_id: string }[] };
+    const lot = none.listings.find((x) => x.listing_id === lotId);
+    ok(lot, "her lot in AIAIC's recorded records (DERIVED: without her lot's trips, as LT3)");
+    const sentTo = (LOTREC.askWarehouse._recorded.request.body as Record<string, unknown>)[
+      "to"
+    ] as {
+      wdra_id: string;
+    };
+    for (const lang of LANGS) {
+      server.resetForTests();
+      fresh();
+      queue(LOTREC.nearby, "GET");
+      queue(LOTREC.warehouses[lang], "GET");
+      queue(LOTREC.askWarehouse);
+      const held = LOTREC.warehouses[lang].answer;
+      const rows = held["warehouses"] as { id: string; name: string }[];
+      const at = rows.findIndex((w) => w.id === sentTo.wdra_id);
+      ok(at >= 0, `${lang}: the warehouse AIAIC's recording took is in AIAIC's list`);
+      const p = await mount(lang, () =>
+        h(app.LotTrip, {
+          lot: lot as never,
+          data: { mine: none as never, cropNames: {}, districtNames: {} },
+        }),
+      );
+      try {
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-open"]'), "ask for a vehicle");
+        await settle(200);
+        const group = p.q('[data-testid="aiaic-lot-trip-ask-warehouses"]');
+        ok(group, `${lang}: the warehouses beside the mandis`);
+        ok(
+          (group?.textContent ?? "").includes(words(lang, "aiaic.trip.lot.place_warehouses")),
+          `${lang}: the list named in her words`,
+        );
+        assert.equal(
+          p.q('[data-testid="aiaic-lot-trip-ask-wdra-caveat"]')?.textContent,
+          held["caveat"],
+          `${lang}: AIAIC's caveat in her language, before she chooses`,
+        );
+        const btn = p.q(`[data-testid="aiaic-lot-trip-ask-warehouse-${at}"]`);
+        const name = btn?.querySelector("span");
+        assert.equal(name?.textContent, rows[at]?.name, `${lang}: WDRA's own name`);
+        assert.equal(name?.getAttribute("lang"), "en", `${lang}: the name marked as English`);
+        assert.equal(name?.getAttribute("translate"), "no", `${lang}: never translated`);
+        await tap(btn, "the warehouse");
+        const summary = p.q('[data-testid="aiaic-lot-trip-ask-place-summary"]');
+        assert.equal(summary?.textContent, rows[at]?.name, `${lang}: her answer, WDRA's name`);
+        assert.equal(summary?.getAttribute("lang"), "en", `${lang}: her answer marked as English`);
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-day-tomorrow"]'), "tomorrow");
+        await settle(100);
+        assert.equal(
+          p.q('[data-testid="aiaic-lot-trip-ask-check-caveat"]')?.textContent,
+          held["caveat"],
+          `${lang}: the caveat again at the check, before the press`,
+        );
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-check-press"]'), "Ask for this trip");
+        await settle(200);
+        const posts = aiaic.sent.filter((s) => s.method === "POST");
+        assert.equal(posts.length, 1, `${lang}: one request`);
+        assert.deepEqual(
+          (posts[0]?.body as Record<string, unknown>)["to"],
+          { kind: "warehouse", wdra_id: sentTo.wdra_id },
+          `${lang}: the warehouse by its WDRA registration alone`,
+        );
+        ok(p.q('[data-testid="aiaic-lot-trip-ask-done"]'), `${lang}: AIAIC's answer said`);
+        if (lang !== "en")
+          for (const key of ["aiaic.trip.lot.place_warehouses", "aiaic.trip.lot.place_mandis"])
+            ok(
+              !/[A-Za-z]{2,}/.test(words(lang, key).replace(/AIAIC/g, "")),
+              `${lang}: no English word in ${key}`,
+            );
+      } finally {
+        await p.unmount();
+      }
+    }
+  });
+
+  test("LT7 an offer on her lot that AIAIC holds while the lot's own trip carries it is said in her words (`why_not_accept` `lot_on_its_trip`), and her yes to it, refused by AIAIC (409), comes back as that code and is said in the same words; in en, mr and hi, never as the code, no English but AIAIC's name on a Marathi or Hindi line (lane A3's builder 3; AIAIC's lane R7 fix round)", async () => {
+    const scene = LOTREC.offerHeld._recorded.scene;
+    const mine = server.mineForBrowser(LOTREC.offerHeld.answer) as unknown as {
+      listings: {
+        listing_id: string;
+        offers: { offer_id: string; why_not_accept: { code: string } | null }[];
+      }[];
+    };
+    const lot = mine.listings.find((x) => x.listing_id === scene["listing_id"]);
+    const offer = lot?.offers.find((o) => o.offer_id === scene["offer_id"]);
+    assert.equal(offer?.why_not_accept?.code, "lot_on_its_trip", "AIAIC's reason, read");
+    for (const lang of LANGS) {
+      const t = (key: string) => words(lang, key);
+      const said = app.trade.whyNotAcceptSaid(t as never, "lot_on_its_trip");
+      assert.equal(said, DICTS[lang]["aiaic.refused.lot_on_its_trip"], `${lang}: her words for it`);
+      ok(!said.includes("lot_on_its_trip"), `${lang}: never its code`);
+      if (lang !== "en")
+        ok(!/[A-Za-z]{2,}/.test(said.replace(/AIAIC/g, "")), `${lang}: no English word`);
+    }
+    fresh();
+    aiaic.queue.push({
+      method: "POST",
+      path: `/farmer/trade/offers/${scene["offer_id"]}/accept`,
+      status: LOTREC.offerRefused._recorded.status,
+      body: LOTREC.offerRefused.answer,
+    });
+    const yes = await server.answerOffer("ann-offer-yes-001", scene["offer_id"] ?? "", "accept");
+    ok(!yes.ok && yes.problem.code === "lot_on_its_trip", "her yes refused: AIAIC's code, kept");
+  });
+
+  test("LT8 a called-off trip's notice says why AIAIC called it off (AIAIC's closed list: her lot taken off sale, no transporter, ...) and, when AIAIC says so, that what she paid for it is owed back to her; from AIAIC's recorded notices (her lot withdrawn with its trip; an order's trip with no transporter) in en, mr and hi; the owed line DERIVED in memory (no recording holds a paid trip called off); a reason this app holds no words for adds nothing, never its code (lane A3's builder 3; AIAIC's R7C-07)", () => {
+    const offOf = (r: Recording) =>
+      (r.answer["notifications"] as Record<string, unknown>[])
+        .map((n) => (n["kind"] === "trade_trip" ? (n["body"] as Record<string, unknown>) : null))
+        .find((b) => b?.["stage"] === "called_off") ?? null;
+    const lotOff = offOf(LOTREC.withdrawnNotices);
+    const orderOff = offOf(NOTICES);
+    assert.equal(
+      lotOff?.["reason_code"],
+      "listing_withdrawn",
+      "AIAIC's recorded reason: her lot off sale",
+    );
+    assert.equal(
+      orderOff?.["reason_code"],
+      "no_transporter",
+      "AIAIC's recorded reason: no transporter",
+    );
+    for (const lang of LANGS) {
+      const t = tOf(lang);
+      for (const body of [lotOff, orderOff]) {
+        const facts = app.account.tradeFactsOf("trade_trip", body ?? {});
+        ok(facts, "a called-off trip's facts");
+        const line = app.account.tradeNoticeLine(t, "trade_trip", facts, {});
+        ok(line.includes(words(lang, "aiaic.notice.trip.called_off")), `${lang}: called off`);
+        ok(
+          line.includes(words(lang, `aiaic.notice.trip.why.${String(body?.["reason_code"])}`)),
+          `${lang}: why, in her words: ${line}`,
+        );
+        ok(
+          !line.includes(words(lang, "aiaic.notice.trip.refund_owed")),
+          `${lang}: nothing owed where AIAIC says none`,
+        );
+        ok(!line.includes("aiaic.") && !line.includes("_"), `${lang}: no key or code: ${line}`);
+        if (lang !== "en")
+          ok(!/[A-Za-z]{2,}/.test(line.replace(/AIAIC|Cashfree/g, "")), `${lang}: no English word`);
+      }
+      const owed = app.account.tradeFactsOf("trade_trip", { ...lotOff, refund_owed: true });
+      ok(owed, "DERIVED: the same notice, its payment owed back");
+      const said = app.account.tradeNoticeLine(t, "trade_trip", owed, {});
+      ok(said.includes(words(lang, "aiaic.notice.trip.refund_owed")), `${lang}: owed back, said`);
+      const odd = app.account.tradeFactsOf("trade_trip", {
+        ...lotOff,
+        reason_code: "a_reason_not_held",
+      });
+      ok(odd, "DERIVED: a reason AIAIC may add");
+      const plain = app.account.tradeNoticeLine(t, "trade_trip", odd, {});
+      ok(
+        plain.includes(words(lang, "aiaic.notice.trip.called_off")) && !plain.includes("a_reason"),
+        `${lang}: called off, never the reason's code`,
+      );
+    }
+  });
+
+  test("LT9 Stop selling this on her lot with its live trip says before the press that stopping calls that trip off unless its produce was picked up; her press sends the withdrawal once and says AIAIC's answer: its trip called off with it and, only when AIAIC says so, that what she paid is owed back (DERIVED in memory: no recording holds a paid lot's trip); a lot with no live trip says none of it (DERIVED: the same records without her lot's trips); in en, mr and hi (lane A3's builder 3; AIAIC's R7C-07)", async () => {
+    const lotId = LOTREC.beforeWithdrawal._recorded.scene["listing_id"];
+    const mine = server.mineForBrowser(LOTREC.beforeWithdrawal.answer) as unknown as {
+      listings: { listing_id: string }[];
+      trips?: ReturnType<typeof tripOf>[];
+    };
+    const lot = mine.listings.find((x) => x.listing_id === lotId);
+    ok(lot, "her lot in AIAIC's recorded records");
+    ok(
+      (mine.trips ?? []).some((x) => x.listing_id === lotId && app.trip.lotTripLive(x)),
+      "the recording: her lot's live trip",
+    );
+    const answer = LOTREC.withdrawn.answer;
+    const off = answer["trip_called_off"] as Record<string, unknown>;
+    ok(
+      off && off["refund_owed"] === false,
+      "AIAIC's recorded answer: its trip called off, nothing owed",
+    );
+    const stopOnce = async (lang: Lang, records: unknown, body: Record<string, unknown>) => {
+      fresh();
+      aiaic.queue.push({
+        method: "POST",
+        path: `/farmer/trade/listings/${lotId}/withdraw`,
+        status: LOTREC.withdrawn._recorded.status,
+        body,
+      });
+      return mount(lang, () =>
+        h(app.Lot, {
+          lot: lot as never,
+          data: { mine: records as never, cropNames: {}, districtNames: {} },
+        }),
+      );
+    };
+    for (const [lang, owed] of [
+      ["en", false],
+      ["mr", false],
+      ["hi", true],
+    ] as const) {
+      const body = owed ? { ...answer, trip_called_off: { ...off, refund_owed: true } } : answer;
+      const p = await stopOnce(lang, mine, body);
+      try {
+        await tap(p.q('[data-testid="aiaic-lots-stop-open"]'), "Stop selling this");
+        assert.equal(
+          p.q('[data-testid="aiaic-lots-stop-trip"]')?.textContent,
+          words(lang, "aiaic.lots.stop.trip"),
+          `${lang}: her lot's trip said before the press`,
+        );
+        await tap(p.q('[data-testid="aiaic-lots-stop-yes"]'), "Yes, stop");
+        await settle(200);
+        assert.deepEqual(
+          aiaic.sent.filter((s) => s.method === "POST").map((s) => [s.path, s.raw]),
+          [[`/farmer/trade/listings/${lotId}/withdraw`, "{}"]],
+          `${lang}: one request, the press alone`,
+        );
+        const said = p.q('[data-testid="aiaic-lots-trip-called-off"]')?.textContent ?? "";
+        ok(
+          said.includes(words(lang, "aiaic.lots.stop.trip_called_off")),
+          `${lang}: its trip called off, said`,
+        );
+        assert.equal(
+          said.includes(words(lang, "aiaic.lots.stop.trip_refund_owed")),
+          owed,
+          `${lang}: owed back only where AIAIC says so${owed ? " (DERIVED)" : ""}`,
+        );
+        if (lang !== "en")
+          ok(!/[A-Za-z]{2,}/.test(said.replace(/AIAIC|Cashfree/g, "")), `${lang}: no English word`);
+      } finally {
+        await p.unmount();
+      }
+    }
+    const bare = JSON.parse(JSON.stringify(LOTREC.beforeWithdrawal.answer)) as Record<
+      string,
+      unknown
+    >;
+    bare["trips"] = ((bare["trips"] ?? []) as Record<string, unknown>[]).filter(
+      (x) => x["listing_id"] !== lotId,
+    );
+    const p = await stopOnce("en", server.mineForBrowser(bare), {
+      ...answer,
+      trip_called_off: null,
+    });
+    try {
+      await tap(p.q('[data-testid="aiaic-lots-stop-open"]'), "Stop selling this");
+      ok(
+        !p.q('[data-testid="aiaic-lots-stop-trip"]'),
+        "no trip: nothing of a trip before the press",
+      );
+      await tap(p.q('[data-testid="aiaic-lots-stop-yes"]'), "Yes, stop");
+      await settle(200);
+      ok(
+        !p.q('[data-testid="aiaic-lots-trip-called-off"]'),
+        "no trip called off: nothing said of one",
+      );
+    } finally {
+      await p.unmount();
+    }
+  });
+
+  test("LT10 her lot's ask says a failed read of AIAIC's lists as the problem it is, never as AIAIC's own list (the check's A3C-05, 3 Dec 2026): AIAIC not answering (its 503: a stand-in for a failure, not a recording) is one card with Try again and never \"AIAIC lists no mandi\", in en, mr and hi; Try again reads both lists again; AIAIC's answer that holds no mandi (DERIVED in memory: its recorded list emptied) says that line and no card; a place she chose stays hers when a read again fails (her press sends it as AIAIC listed it), and one AIAIC's newest list no longer holds (DERIVED: the list without it) holds her press with a line, sending nothing", async () => {
+    const mine = JSON.parse(JSON.stringify(LOTREC.requested.answer)) as Record<string, unknown>;
+    const lotId = LOTREC.requested._recorded.scene["listing_id"];
+    mine["trips"] = ((mine["trips"] ?? []) as Record<string, unknown>[]).filter(
+      (x) => x["listing_id"] !== lotId,
+    );
+    const none = server.mineForBrowser(mine) as unknown as { listings: { listing_id: string }[] };
+    const lot = none.listings.find((x) => x.listing_id === lotId);
+    ok(lot, "her lot in AIAIC's recorded records");
+    const nearbyPath = LOTREC.nearby._recorded.route.split(" ")[1] ?? "";
+    const wdraPath = LOTREC.warehouses.en._recorded.route.split(" ")[1] ?? "";
+    // AIAIC not answering a read: a stand-in for a failure (AIAIC's 503), not a recording of an answer
+    const down = (p: string) =>
+      aiaic.queue.push({ method: "GET", path: p, status: 503, body: { detail: "unavailable" } });
+    const answer = (p: string, body: unknown) =>
+      aiaic.queue.push({ method: "GET", path: p, status: 200, body });
+    const page = (lang: Lang) =>
+      mount(lang, () =>
+        h(app.LotTrip, {
+          lot: lot as never,
+          data: { mine: none as never, cropNames: {}, districtNames: {} },
+        }),
+      );
+    const mandis = (LOTREC.nearby.answer["mandis"] as Record<string, unknown>[]) ?? [];
+    ok(mandis.length >= 2, "AIAIC's recorded list holds two mandis or more");
+    for (const lang of ["en", "mr", "hi"] as const) {
+      server.resetForTests();
+      fresh();
+      down(nearbyPath);
+      down(wdraPath);
+      const p = await page(lang);
+      try {
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-open"]'), "ask for a vehicle");
+        await settle(200);
+        const failed = p.q('[data-testid="aiaic-lot-trip-ask-list-failed"]');
+        ok(failed?.querySelector('[role="alert"]'), `${lang}: the failed read said as a problem`);
+        ok(
+          !p.q('[data-testid="aiaic-lot-trip-ask-no-place"]') &&
+            !p.text().includes(words(lang, "aiaic.trip.lot.place_none")),
+          `${lang}: never said as AIAIC's own list`,
+        );
+        const again = failed?.querySelector("button") ?? null;
+        assert.equal(
+          (again?.textContent ?? "").trim(),
+          words(lang, "aiaic.retry"),
+          `${lang}: with Try again`,
+        );
+        queue(LOTREC.nearby, "GET");
+        queue(LOTREC.warehouses[lang], "GET");
+        await tap(again, "Try again");
+        await settle(300);
+        ok(p.q('[data-testid="aiaic-lot-trip-ask-place-0"]'), `${lang}: the mandis read again`);
+        ok(
+          p.q('[data-testid="aiaic-lot-trip-ask-warehouses"]'),
+          `${lang}: the warehouses read again`,
+        );
+        ok(!p.q('[data-testid="aiaic-lot-trip-ask-list-failed"]'), `${lang}: the problem gone`);
+        assert.deepEqual(
+          aiaic.sent.map((s) => s.method),
+          ["GET", "GET", "GET", "GET"],
+          `${lang}: each list asked once, then once again; nothing sent`,
+        );
+      } finally {
+        await p.unmount();
+      }
+    }
+    // AIAIC's own answer with no mandi (DERIVED in memory: its recorded list emptied): that line, and no problem card
+    server.resetForTests();
+    fresh();
+    answer(nearbyPath, { ...LOTREC.nearby.answer, mandis: [], count: 0 });
+    queue(LOTREC.warehouses.en, "GET");
+    const empty = await page("en");
+    try {
+      await tap(empty.q('[data-testid="aiaic-lot-trip-ask-open"]'), "ask for a vehicle");
+      await settle(200);
+      ok(empty.q('[data-testid="aiaic-lot-trip-ask-no-place"]'), "AIAIC's empty list said as such");
+      ok(!empty.q('[data-testid="aiaic-lot-trip-ask-list-failed"]'), "and no problem card");
+    } finally {
+      await empty.unmount();
+    }
+    // a place she chose stays hers when a read again fails; one AIAIC's newest list no longer holds holds her press
+    const first = mandis[0] as { mandi: string; state: string; district_key: string };
+    for (const what of ["fails", "drops it"] as const) {
+      server.resetForTests();
+      fresh();
+      queue(LOTREC.nearby, "GET");
+      queue(LOTREC.warehouses.en, "GET");
+      const p = await page("en");
+      try {
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-open"]'), "ask for a vehicle");
+        await settle(200);
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-place-0"]'), "the first mandi");
+        await tap(p.q('[data-testid="aiaic-lot-trip-ask-day-tomorrow"]'), "tomorrow");
+        await settle(100);
+        server.resetForTests();
+        if (what === "fails") down(nearbyPath);
+        // DERIVED in memory: AIAIC's recorded list without the mandi she chose
+        else answer(nearbyPath, { ...LOTREC.nearby.answer, mandis: mandis.slice(1) });
+        await act(async () => {
+          await p.qc.refetchQueries({ queryKey: ["aiaic-lot-trip-mandis"] });
+        });
+        await settle(200);
+        const shown = p.q('[data-testid="aiaic-lot-trip-ask-check-part-place"] dd');
+        const held = p.q('[data-testid="aiaic-lot-trip-ask-check-held"]');
+        if (what === "fails") {
+          ok(
+            (shown?.textContent ?? "").trim() !== "—" && !held,
+            `a read again that failed keeps the place she chose: "${shown?.textContent ?? ""}"`,
+          );
+          queue(LOTREC.ask);
+          await tap(p.q('[data-testid="aiaic-lot-trip-ask-check-press"]'), "Ask for this trip");
+          await settle(200);
+          const posts = aiaic.sent.filter((s) => s.method === "POST");
+          assert.equal(posts.length, 1, "one request");
+          assert.deepEqual(
+            (posts[0]?.body as Record<string, unknown>)["to"],
+            { kind: "mandi", name: first.mandi, state: first.state, district: first.district_key },
+            "the mandi she chose, as AIAIC listed it",
+          );
+        } else {
+          assert.equal(
+            (held?.textContent ?? "").trim(),
+            words("en", "aiaic.trip.lot.place_again"),
+            "a place AIAIC's newest list no longer holds: her press held, said",
+          );
+          await tap(p.q('[data-testid="aiaic-lot-trip-ask-check-press"]'), "Ask for this trip");
+          await settle(100);
+          assert.equal(
+            aiaic.sent.filter((s) => s.method === "POST").length,
+            0,
+            "nothing sent for a place AIAIC no longer lists",
+          );
+        }
+      } finally {
+        await p.unmount();
+      }
+    }
+  });
+
+  test("LT11 her It arrived is said as AIAIC answered it (the check's A3C-12, 3 Dec 2026): no pickup recorded yet (AIAIC's recorded `not_picked_up`), the delivery recorded already while her page was open (`already_delivered`: DERIVED in memory from AIAIC's recorded answer to her word said again, as AIAIC answers a first word once its team recorded the delivery: `already_said` taken out), and a reason her app holds no words for (DERIVED) as her word kept only, never a guess; Close takes her back from It arrived, from A problem on the road and from I handed it over, sending nothing (the check's A3C-04); in en, mr and hi", async () => {
+    const trip = lotTripOf(LOTREC.assigned);
+    const wordPath = `/farmer/trade/trips/${trip.trip_id}/word`;
+    const again = LOTREC.again.answer;
+    ok(
+      again["why_not_recorded"] === "already_delivered" && again["already_said"] === true,
+      "AIAIC's recorded answer to her word said again: the delivery recorded already",
+    );
+    const firstAfterTeam = Object.fromEntries(
+      Object.entries(again).filter(([k]) => k !== "already_said"),
+    );
+    const cases = [
+      ["not_picked_up", LOTREC.beforePickup.answer, "aiaic.trip.lot.arrived.word_only"],
+      ["already_delivered", firstAfterTeam, "aiaic.trip.lot.arrived.already_delivered"],
+      [
+        "a reason AIAIC may add",
+        { ...LOTREC.beforePickup.answer, why_not_recorded: "a_new_reason" },
+        "aiaic.trip.lot.arrived.kept",
+      ],
+    ] as const;
+    for (const lang of ["en", "mr", "hi"] as const)
+      for (const [what, body, key] of cases) {
+        fresh();
+        aiaic.queue.push({ method: "POST", path: wordPath, status: 201, body });
+        const c = await card(lang, trip);
+        try {
+          await tap(c.q('[data-testid="aiaic-trip-lot-arrived-open"]'), "It arrived");
+          await tap(c.q('[data-testid="aiaic-trip-lot-check-press"]'), "Yes, it arrived");
+          await settle(200);
+          // the done note's line of what happens next, its title taken off: AIAIC's answer in her words, exactly
+          const next = c.q('[data-testid="aiaic-trip-lot-done-next"]');
+          const said = (next?.textContent ?? "")
+            .replace(next?.querySelector("b")?.textContent ?? "", "")
+            .trim();
+          assert.equal(said, words(lang, key), `${lang} ${what}: said as AIAIC answered`);
+          ok(
+            !/a_new_reason|already_delivered|not_picked_up/.test(c.text()),
+            `${lang} ${what}: never a code`,
+          );
+        } finally {
+          await c.unmount();
+        }
+      }
+    for (const lang of ["en", "mr", "hi"] as const) {
+      fresh();
+      const c = await card(lang, trip);
+      try {
+        await tap(c.q('[data-testid="aiaic-trip-lot-arrived-open"]'), "It arrived");
+        const close = c.q('[data-testid="aiaic-trip-lot-close"]');
+        assert.equal(
+          (close?.textContent ?? "").trim(),
+          words(lang, "aiaic.trip.ask.close"),
+          `${lang}: Close, in her words`,
+        );
+        await tap(close, "Close");
+        ok(
+          c.q('[data-testid="aiaic-trip-lot-arrived-open"]') &&
+            c.q('[data-testid="aiaic-trip-lot-problem-open"]') &&
+            !c.q('[data-testid="aiaic-trip-lot-check"]'),
+          `${lang}: back to the two choices`,
+        );
+        await tap(c.q('[data-testid="aiaic-trip-lot-problem-open"]'), "A problem on the road");
+        await tap(c.q('[data-testid="aiaic-trip-lot-kind-delay"]'), "a delay");
+        await tap(c.q('[data-testid="aiaic-trip-lot-close"]'), "Close");
+        ok(c.q('[data-testid="aiaic-trip-lot-arrived-open"]'), `${lang}: back again`);
+        await tap(c.q('[data-testid="aiaic-trip-lot-problem-open"]'), "A problem on the road");
+        ok(
+          !c.q('[data-testid="aiaic-trip-lot-check"]'),
+          `${lang}: opened again, the kind chosen before is not kept`,
+        );
+        assert.equal(
+          aiaic.sent.filter((s) => s.method === "POST").length,
+          0,
+          `${lang}: nothing sent`,
+        );
+      } finally {
+        await c.unmount();
+      }
+      fresh();
+      const d = await card(lang, tripOf(MINE.picked_up));
+      try {
+        await tap(d.q('[data-testid="aiaic-trip-handed-open"]'), "I handed it over");
+        ok(d.q('[data-testid="aiaic-trip-handed-check"]'), `${lang}: its check`);
+        await tap(d.q('[data-testid="aiaic-trip-handed-close"]'), "Close");
+        ok(
+          d.q('[data-testid="aiaic-trip-handed-open"]') &&
+            !d.q('[data-testid="aiaic-trip-handed-check"]'),
+          `${lang}: I handed it over closed again`,
+        );
+        assert.equal(
+          aiaic.sent.filter((s) => s.method === "POST").length,
+          0,
+          `${lang}: nothing sent`,
+        );
+      } finally {
+        await d.unmount();
+      }
+    }
+  });
+
+  test("LT12 her trip card marks a mandi's and a warehouse's own name as the English it is (lang en, never translated) on its route line, so her phone's speech and a screen reader read it as English, never as Marathi or Hindi (the check's A3C-10, 3 Dec 2026); the line's words unchanged; her district in her language stays unmarked; from AIAIC's recording of her lot's trips to a warehouse and to a mandi, in en, mr and hi", async () => {
+    const held = server.mineForBrowser(LOTREC.offerHeld.answer) as {
+      trips?: ReturnType<typeof tripOf>[];
+    };
+    const lotTrips = (held.trips ?? []).filter((x) => x.for === "lot");
+    const toHouse = lotTrips.find((x) => x.to.kind === "warehouse");
+    const toMandi = lotTrips.find((x) => x.to.kind === "mandi");
+    ok(toHouse && toMandi, "AIAIC's recording holds her lot's trips to a warehouse and to a mandi");
+    for (const lang of ["en", "mr", "hi"] as const)
+      for (const t of [toHouse, toMandi]) {
+        const c = await card(lang, t);
+        try {
+          const route = c.q('[data-testid="aiaic-trip-route"]');
+          ok(route, `${lang} ${t.to.kind}: the route line`);
+          const name = t.to.name ?? "";
+          const marked = [...route.querySelectorAll('[lang="en"][translate="no"]')].map(
+            (x) => x.textContent,
+          );
+          assert.deepEqual(
+            marked,
+            [name],
+            `${lang} ${t.to.kind}: its own name marked as English, and nothing else`,
+          );
+          const from = t.from.names?.[lang] ?? t.from.names?.en ?? t.from.district ?? "";
+          assert.equal(
+            route.textContent,
+            fill(lang, "aiaic.trip.route", {
+              from,
+              to: name,
+              day: app.trade.dayOf(t.wanted_on),
+            }),
+            `${lang} ${t.to.kind}: the line's words`,
+          );
+          if (lang !== "en")
+            ok(
+              !/[A-Za-z]{2,}/.test((route.textContent ?? "").replace(name, "")),
+              `${lang} ${t.to.kind}: no English word on the line but the marked name`,
+            );
+        } finally {
+          await c.unmount();
+        }
+      }
+  });
+
+  test("LT13 her lot's trip words name its place as it may be, a mandi or a warehouse (the check's A3C-03, 3 Dec 2026: since her ask offers WDRA warehouses, its opening line and It arrived's check said a mandi on every lot trip): the ask's opening names both; It arrived's check names neither; in en, mr and hi", () => {
+    const MANDI = { en: /\bmandi\b/i, mr: /बाजार/, hi: /मंडी/ };
+    const HOUSE = { en: /\bwarehouse\b/i, mr: /गोदाम/, hi: /गोदाम/ };
+    for (const lang of ["en", "mr", "hi"] as const) {
+      const open = words(lang, "aiaic.trip.lot.ask_open");
+      ok(
+        MANDI[lang].test(open) && HOUSE[lang].test(open),
+        `${lang}: the ask names a mandi and a warehouse: "${open}"`,
+      );
+      const arrived = words(lang, "aiaic.trip.lot.arrived.ask");
+      ok(
+        !MANDI[lang].test(arrived) && !HOUSE[lang].test(arrived),
+        `${lang}: It arrived's check names neither: "${arrived}"`,
+      );
+    }
+  });
+
   test("P1 her privacy page says what her trip's Pay asks and where it goes (the check's A2b-02): a phone number only to pay for a real trip, typed once at Pay after AIAIC's sentence, sent through Annapoorna's server to AIAIC, given to Cashfree for that payment and kept by neither app; a practice trip asks none; what the transporter sees of her trip, never her name or number; no line says the app asks for no phone number; the one phone box of her AIAIC screens is the trip's; the page's own date", async () => {
     const APP_DIR = path.join(here, "..");
     const page = fs
@@ -1830,17 +3098,59 @@ function suite(app: App, window: Window & typeof globalThis) {
       "never your name or phone number",
     ])
       ok(trip.includes(part), `her trip paragraph says: ${part}`);
-    // her page says it as her app does it: the one phone box of her AIAIC screens is a real trip's Pay (TripSteps.tsx)
+    // her page says it as her app does it: the phone boxes of her AIAIC screens are a real trip's Pay (TripSteps.tsx) and,
+    // since 4 Dec 2026 (lane A4), her contact choice's (B) on her sale (ContactCard.tsx; its paragraph held by the contact
+    // suite's C13)
     const dir = path.join(APP_DIR, "src", "components", "farm", "aiaic");
     const tel = fs
       .readdirSync(dir)
       .filter((f) => f.endsWith(".tsx"))
       .filter((f) => /type: "tel"|type="tel"/.test(fs.readFileSync(path.join(dir, f), "utf-8")));
-    assert.deepEqual(tel, ["TripSteps.tsx"], "the one phone box of her AIAIC screens");
+    assert.deepEqual(
+      tel,
+      ["ContactCard.tsx", "TripSteps.tsx"],
+      "the phone boxes of her AIAIC screens",
+    );
     const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
     ok(
-      business.includes('PAGE_UPDATED = { privacy: "29 November 2026" }'),
-      "the page's own date: its words changed on 29 November 2026",
+      business.includes('PAGE_UPDATED = { privacy: "4 December 2026" }'),
+      "the page's own date: its words changed last on 4 December 2026 (lane A4: her contact choice)",
+    );
+  });
+
+  test("P2 her privacy page says what lane A3 adds to her records (the check's A3C-09, 3 Dec 2026), each inside its own item: her lot's own trip (asked on her lot's page: the lot, the mandi or WDRA-registered warehouse, the day; her It arrived and a problem on the road with its kind), her It reached me (kept as her own word with its day, only while AIAIC's team allows it, never checked with her bank, moving no money), and the version of the listing sentence kept with each lot; the page's own date moved with its words", () => {
+    const APP_DIR = path.join(here, "..");
+    const page = fs
+      .readFileSync(path.join(APP_DIR, "src", "content", "policies", "privacy.md"), "utf-8")
+      .replace(/\r\n/g, "\n");
+    const lines = page.split("\n");
+    const item = (lead: string) => lines.find((l) => l.startsWith(`- **${lead}`)) ?? "";
+    const trip = item("Transport AIAIC arranges");
+    for (const part of [
+      "or on your lot's page, for a lot of yours",
+      "for a lot: the lot, the mandi or WDRA-registered warehouse it goes to, and the day",
+      "on your lot's trip your \"It arrived\" and a problem on the road you tell AIAIC's team (with its kind)",
+    ])
+      ok(trip.includes(part), `her trip item says: ${part}`);
+    const money = item("Where AIAIC sends your money");
+    for (const part of [
+      '**Your "It reached me":**',
+      "only while AIAIC's team allows it",
+      "as your own word, with its day",
+      "never checks it with your bank",
+      "it moves no money",
+    ])
+      ok(money.includes(part), `her money item says: ${part}`);
+    ok(
+      item("Signed in,").includes(
+        'each with the version of the "By listing, you agree" sentence you were shown when you listed it',
+      ),
+      "her listings item says the listing sentence's version kept with each lot",
+    );
+    const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
+    ok(
+      business.includes('PAGE_UPDATED = { privacy: "4 December 2026" }'),
+      "the page's own date moved with its words (3 December 2026, then lane A4's 4 December 2026)",
     );
   });
 

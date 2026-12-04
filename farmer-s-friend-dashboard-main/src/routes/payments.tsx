@@ -84,7 +84,7 @@ function LocalPaymentsPage() {
           className="inline-flex min-h-10 items-center gap-1.5 self-start rounded-xl border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-50 sm:self-auto"
         >
           <RefreshCw className={cn("size-3.5", query.isFetching && "animate-spin")} />
-          <span>{t("result.retry")}</span>
+          <span>{t("payments.check_again")}</span>
         </button>
       </div>
 

@@ -1,0 +1,146 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
+    "route": "GET /notifications",
+    "at": "2026-12-03T07:24:23+00:00",
+    "status": 200,
+    "request": {
+      "params": {}
+    },
+    "scene": {
+      "trip_id": "trp_58abf9482129966af65d",
+      "listing_id": "lst_02dec3abf954ba7bda4c",
+      "what": "her notices after her lot was withdrawn with its trip"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "unread": 5,
+    "notifications": [
+      {
+        "notification_id": 213,
+        "rule_id": null,
+        "kind": "trade_trip",
+        "body": {
+          "crop": "onion",
+          "stage": "called_off",
+          "trip_id": "trp_58abf9482129966af65d",
+          "order_id": null,
+          "farmer_id": "frm_a668da4c22b963815be7",
+          "synthetic": true,
+          "wanted_on": "2026-12-08",
+          "quantity_q": 5.0,
+          "reason_code": "listing_withdrawn",
+          "refund_owed": false
+        },
+        "created_at": "2026-12-03T07:24:22.983200+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 203,
+        "rule_id": null,
+        "kind": "trade_trip",
+        "body": {
+          "crop": "onion",
+          "stage": "assigned",
+          "trip_id": "trp_cff94b3eed51f773dca2",
+          "order_id": "ord_4a640f2d6a9bfc9eaa4b",
+          "farmer_id": "frm_a668da4c22b963815be7",
+          "synthetic": true,
+          "wanted_on": "2026-12-06",
+          "quantity_q": 20.0
+        },
+        "created_at": "2026-12-03T07:24:18.368244+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 200,
+        "rule_id": null,
+        "kind": "trade_trip",
+        "body": {
+          "crop": "onion",
+          "stage": "confirmed",
+          "trip_id": "trp_cff94b3eed51f773dca2",
+          "order_id": "ord_4a640f2d6a9bfc9eaa4b",
+          "farmer_id": "frm_a668da4c22b963815be7",
+          "synthetic": true,
+          "wanted_on": "2026-12-06",
+          "quantity_q": 20.0
+        },
+        "created_at": "2026-12-03T07:24:18.230346+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 198,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_3a646d53cda3263cb401",
+          "farmer_id": "frm_a668da4c22b963815be7",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_edd8fc7dbade32740c67",
+          "quantity_q": 20.0,
+          "price_per_q": 2400.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T07:24:18.010254+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      },
+      {
+        "notification_id": 196,
+        "rule_id": null,
+        "kind": "trade_offer",
+        "body": {
+          "crop": "onion",
+          "offer_id": "ofr_0349c5dbe844821b0516",
+          "farmer_id": "frm_a668da4c22b963815be7",
+          "buyer_type": "wholesaler",
+          "listing_id": "lst_0b85ae1199e27f6eaf0c",
+          "quantity_q": 20.0,
+          "price_per_q": 2400.0,
+          "valid_until": null,
+          "buyer_district": "Pune"
+        },
+        "created_at": "2026-12-03T07:24:17.384811+00:00",
+        "read_at": null,
+        "deliveries": [
+          {
+            "channel": "in_app",
+            "status": "delivered",
+            "detail": "Shown in the app's notification list."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 /**
- * A SLOW PAGE IS LOGGED, PATH ONLY (push 2b-2, lane AN, item 4; the VM report of 23 Nov 2026 saw "SSR stream exceeded
+ * A SLOW PAGE IS LOGGED, PATH ONLY (lane AN, item 4, 27 Nov 2026; the VM report of 23 Nov 2026 saw "SSR stream exceeded
  * 120 s", TanStack's own warning when a page's stream stays open 120 s).
  *
  * Every request her server answers (`src/server.ts`) runs with a note: its route, when it began, and each call her server

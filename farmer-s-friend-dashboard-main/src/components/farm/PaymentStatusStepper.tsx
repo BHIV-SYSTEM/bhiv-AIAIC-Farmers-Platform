@@ -56,7 +56,7 @@ export function PaymentStatusStepper({ order, className = "" }: PaymentStatusSte
       id: "logistics",
       label: t("payment.step.logistics"),
       icon: Truck,
-      isCompleted: false, // In current system, logistics manifest is registered but truck dispatch is pending
+      isCompleted: false, // a prototype step: no truck dispatch is connected here (AIAIC's own trips: TripSteps.tsx)
       isActive: isOrderAccepted,
       stateText: isOrderAccepted
         ? t("payment.step.logisticsRegistered")

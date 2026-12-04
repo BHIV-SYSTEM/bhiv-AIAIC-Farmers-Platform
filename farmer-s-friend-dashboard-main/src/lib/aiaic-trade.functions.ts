@@ -7,6 +7,7 @@ import {
   type AiaicPricing,
   type AiaicResult,
   type BuyersLooking,
+  type LotWarehouses,
   type MineForScreen,
   type MySharing,
   type ShareAnswer,
@@ -17,6 +18,12 @@ import {
   type TradeMode,
   type TransportEstimate,
 } from "./aiaic-trade";
+import {
+  REPORT_REASONS,
+  type ContactChosen,
+  type ContactReported,
+  type ContactStopped,
+} from "./aiaic-contact";
 
 /**
  * The browser's door to AIAIC's sale, payment and transport routes. Every call runs on this server
@@ -81,6 +88,8 @@ export const sellProduce = createServerFn({ method: "POST" })
         grade: z.enum(["A", "B", "C"]).nullable().optional(),
         price_confirmed: z.boolean().optional(),
         taluka: z.string().trim().max(80).optional(),
+        // the sell sentence's version she was shown (E-DR11, lane A3)
+        sell_notice_version: z.string().trim().min(1).max(40).optional(),
       })
       .parse(d),
   )
@@ -101,7 +110,7 @@ export const answerOffer = createServerFn({ method: "POST" })
 
 export const stopSelling = createServerFn({ method: "POST" })
   .validator((d: unknown) => z.object({ key: pressKey, listing_id: listingId }).parse(d))
-  .handler(async ({ data }): Promise<AiaicResult<true>> => {
+  .handler(async ({ data }) => {
     const { stopSelling: stop } = await import("./aiaic-trade.server");
     return stop(data.key, data.listing_id);
   });
@@ -125,6 +134,75 @@ export const reportPayment = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<AiaicResult<true>> => {
     const { reportPayment: report } = await import("./aiaic-trade.server");
     return report(data.key, data.order_id, data.what);
+  });
+
+/** Her "It reached me" after AIAIC's team's hand transfer (Q37): her press, its key and her order, nothing else. */
+export const sayItReachedMe = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({ key: pressKey, order_id: orderId }).strict().parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<true>> => {
+    const { sayItReachedMe: say } = await import("./aiaic-trade.server");
+    return say(data.key, data.order_id);
+  });
+
+/** AIAIC's contact notice's version (`ctn-` and 12 hex, or another edition's prefix). */
+const contactNoticeVersion = z.string().regex(/^[a-z][a-z0-9]{1,7}-[0-9a-f]{12}$/);
+
+/**
+ * HER CONTACT CHOICE ON HER SALE (lane A4; AIAIC's contract 17e): her press's key, her order, her choice, the version of
+ * the notice she was shown and its language; for (B) her number (the ten digits she read back) with her read-back. A
+ * POST: its payload travels in the request's BODY, never in an address (a GET server function's goes in the URL). The
+ * validator is strict (no other field), and its errors name a field, never what was typed.
+ */
+export const chooseMyContact = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        order_id: orderId,
+        choice: z.enum(["with_buyer", "aiaic_arranges"]),
+        phone: z
+          .string()
+          .regex(/^[0-9]{10}$/)
+          .optional(),
+        read_back_confirmed: z.literal(true).optional(),
+        notice_version: contactNoticeVersion,
+        shown_in: lang,
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<ContactChosen>> => {
+    const { chooseContact } = await import("./aiaic-trade.server");
+    const { key, order_id, ...rest } = data;
+    return chooseContact(key, order_id, rest);
+  });
+
+/** Her "Stop sharing my number" (lane A4): her press's key and her order, nothing else. */
+export const stopSharingMyNumber = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({ key: pressKey, order_id: orderId }).strict().parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<ContactStopped>> => {
+    const { stopSharing } = await import("./aiaic-trade.server");
+    return stopSharing(data.key, data.order_id);
+  });
+
+/** Her report about the buyer (lane A4): AIAIC's closed reasons only, her two answers; no free text can be sent. */
+export const reportMyBuyer = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        order_id: orderId,
+        reason: z.enum(REPORT_REASONS),
+        may_speak_to_buyer: z.boolean(),
+        stop_sharing: z.boolean(),
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<ContactReported>> => {
+    const { reportBuyer } = await import("./aiaic-trade.server");
+    const { key, order_id, ...rest } = data;
+    return reportBuyer(key, order_id, rest);
   });
 
 /** AIAIC's commission as its server holds it now (its public GET /payments/pricing), for the pricing page. */
@@ -196,6 +274,20 @@ export const getNearbyMandis = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<AiaicResult<NearbyMandis>> => {
     const { nearbyMandis } = await import("./aiaic-trade.server");
     return nearbyMandis(data);
+  });
+
+/** The WDRA-registered warehouses of her lot's district, in her language (lane A3, 3 Dec 2026): her lot trip's second
+ *  list. A place list: no sign-in. */
+export const getLotWarehouses = createServerFn({ method: "GET" })
+  .validator((d: unknown) =>
+    z
+      .object({ state, district, lang: z.enum(["en", "mr", "hi"]) })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<LotWarehouses>> => {
+    const { lotWarehouses } = await import("./aiaic-trade.server");
+    return lotWarehouses(data);
   });
 
 // ------------------------------------------------------------------------- 28 Oct 2026: talukas, her offer, her money
@@ -324,6 +416,58 @@ export const payMyTrip = createServerFn({ method: "POST" })
     const { payMyTrip: pay } = await import("./aiaic-trade.server");
     const { key, trip_id, ...rest } = data;
     return pay(key, trip_id, rest);
+  });
+
+/** Her lot's own trip asked (lane A3): her lot, where it goes (a mandi from AIAIC's list by its name, state and district,
+ *  or a warehouse of AIAIC's WDRA list by its registration) and the day. */
+export const askMyLotTrip = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        listing_id: z.string().regex(/^lst_[0-9a-f]{20}$/),
+        // a mandi from AIAIC's nearby list, or a warehouse of AIAIC's WDRA list by its registration (route 20)
+        to: z.discriminatedUnion("kind", [
+          z
+            .object({
+              kind: z.literal("mandi"),
+              name: z.string().trim().min(1).max(120),
+              state: z.string().trim().max(80).optional(),
+              district: z.string().trim().max(80).optional(),
+            })
+            .strict(),
+          z
+            .object({ kind: z.literal("warehouse"), wdra_id: z.string().regex(/^[0-9]{1,12}$/) })
+            .strict(),
+        ]),
+        wanted_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { askForLotTrip } = await import("./aiaic-trade.server");
+    return askForLotTrip(data.key, data.listing_id, data.to, data.wanted_on);
+  });
+
+/** Her word on her lot's trip (lane A3): "It arrived", or "a problem" with its kind (AIAIC's list). */
+export const sayOfMyLotTrip = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        trip_id: tripId,
+        word: z.enum(["arrived", "problem"]),
+        kind: z
+          .enum(["delay", "damage", "shortage", "quality_rejection", "dispute", "other"])
+          .optional(),
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { sayOfMyLotTrip: say } = await import("./aiaic-trade.server");
+    return say(data.key, data.trip_id, data.word, data.kind);
   });
 
 /** "I handed it over": her word on her trip, kept by AIAIC once. */

@@ -5,6 +5,7 @@ import { ChevronRight, ClipboardList, MapPin, PlusCircle, RefreshCw } from "luci
 import { useState } from "react";
 
 import { usePress } from "@/lib/aiaic-crisis";
+import { lotTripLive } from "@/lib/aiaic-her-trip";
 import { useMine } from "@/lib/aiaic-hooks";
 import {
   cropName,
@@ -91,7 +92,10 @@ function Lots({ data }: { data: MineForScreen }) {
   );
 }
 
-function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
+/** One lot of hers. Exported for her suites. Stop selling it: when AIAIC holds a live trip of the lot, she reads before
+ *  the press that stopping calls that trip off unless its produce was picked up, and after it AIAIC's answer (its trip
+ *  called off, and whether what she paid is owed back): AIAIC's R7C-07, lane A3's builder 3, 3 Dec 2026. */
+export function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
   const { t } = useI18n();
   const queryClient = useQueryClient();
   const stopFn = useServerFn(stopSelling);
@@ -99,6 +103,10 @@ function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<AiaicProblem | null>(null);
+  const [tripOff, setTripOff] = useState<{ refund_owed: boolean } | null>(null);
+  const liveTrip = (data.mine.trips ?? []).some(
+    (x) => x.listing_id === lot.listing_id && lotTripLive(x),
+  );
   const sold = Math.max(lot.quantity_q - lot.quantity_left_q, 0);
   const soldPct = lot.quantity_q > 0 ? Math.round((sold / lot.quantity_q) * 100) : 0;
   const openOffers = lot.offers.filter((o) => o.status === "open" && !o.expired).length;
@@ -112,6 +120,7 @@ function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
     setBusy(false);
     setAsking(false);
     if (!r.ok) setProblem(r.problem);
+    else setTripOff(r.data.trip_called_off);
     await queryClient.invalidateQueries({ queryKey: ["aiaic-mine"] });
   };
 
@@ -191,16 +200,31 @@ function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
           <ProblemCard problem={problem} />
         </div>
       ) : null}
+      {tripOff ? (
+        <p
+          className="mt-3 rounded-2xl border border-border bg-secondary/40 p-3 text-sm font-bold text-foreground"
+          data-testid="aiaic-lots-trip-called-off"
+        >
+          {t("aiaic.lots.stop.trip_called_off")}
+          {tripOff.refund_owed ? ` ${t("aiaic.lots.stop.trip_refund_owed")}` : ""}
+        </p>
+      ) : null}
 
       {lot.status === "open" ? (
         asking ? (
           <div className="mt-3 space-y-2 rounded-2xl border border-border bg-secondary/40 p-3">
             <p className="text-sm font-bold">{t("aiaic.lots.stop.confirm")}</p>
+            {liveTrip ? (
+              <p className="text-sm text-foreground" data-testid="aiaic-lots-stop-trip">
+                {t("aiaic.lots.stop.trip")}
+              </p>
+            ) : null}
             <div className="flex gap-2">
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => void stop()}
+                data-testid="aiaic-lots-stop-yes"
                 className="min-h-11 flex-1 rounded-xl bg-destructive px-3 text-sm font-bold text-destructive-foreground disabled:opacity-60"
               >
                 {t("aiaic.lots.stop.yes")}
@@ -219,6 +243,7 @@ function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
             type="button"
             onClick={() => setAsking(true)}
             className="mt-3 min-h-11 rounded-xl border-2 border-border bg-card px-3 text-sm font-bold text-foreground"
+            data-testid="aiaic-lots-stop-open"
           >
             {t("aiaic.lots.stop")}
           </button>

@@ -67,6 +67,9 @@ import {
   pressed,
   problem,
   rateSources,
+  refundLines,
+  refundSaid,
+  smallerSendLine,
   routeSketch,
   rupees,
   saleSteps,
@@ -223,7 +226,7 @@ const MINE_FIXTURES = fs
     return r?.route === "GET /farmer/trade" && r.status === 200;
   });
 
-test("A1 only what the screens show leaves the server (no contact path, no ids of other systems)", () => {
+test("A1 only what the screens show leaves the server (the contact path only field by field, no ids of other systems)", () => {
   assert.ok(
     MINE_FIXTURES.length >= 15,
     `only ${MINE_FIXTURES.length} recorded answers of her records`,
@@ -243,6 +246,32 @@ test("A1 only what the screens show leaves the server (no contact path, no ids o
     "x_notice",
     // 29 Nov 2026 (lane A2b): her trips, each by her own view field by field (`herTripsOf`; the her-trip suite's T1)
     "trips",
+    // 3 Dec 2026 (lane A3, E-DR11): AIAIC's sell sentence, its versions only (its English stays on her server; the
+    // her-trip suite's Q4 and the sell kit's KA24)
+    "sell_notice",
+    // 4 Dec 2026 (lane A4, her contact choice): AIAIC's contact path for her sales, in her language only, field by field
+    // (`contactPathOf`; each order's `contact` by `herContactOf`, below; the contact suite's C1)
+    "contact_path",
+  ]);
+  /** Her order's contact block, field by field (lane A4): these keys and no other (never AIAIC's English words). */
+  const CONTACT_KEYS = new Set([
+    "state",
+    "choice",
+    "rehearsal",
+    "options",
+    "her_number_hint",
+    "call_code",
+    "buyer_business_phone",
+    "given_at",
+    "last_call_at",
+    "pickup_on",
+    "ended_at",
+    "ended_why",
+    "seen_by_staff",
+    "can_choose",
+    "why_not_choose",
+    "can_stop",
+    "can_report",
   ]);
   for (const name of MINE_FIXTURES) {
     const raw = answer<Record<string, unknown>>(name);
@@ -255,7 +284,10 @@ test("A1 only what the screens show leaves the server (no contact path, no ids o
     for (const k of Object.keys(mine))
       assert.ok(allowedTop.has(k), `${name}: ${k} left the server`);
     for (const word of [
-      '"contact',
+      // the contact path's blocks leave only as their readers keep them (lane A4): never an offer's contact options or
+      // AIAIC's rehearsal sentence (its English reasons: the contact suite's C1)
+      '"contact_options"',
+      '"buyer_number_words"',
       '"trace"',
       '"states_note"',
       '"consent_basis"',
@@ -271,8 +303,11 @@ test("A1 only what the screens show leaves the server (no contact path, no ids o
         "state",
         "synthetic",
       ]);
-    for (const o of mine.orders)
+    for (const o of mine.orders) {
       assert.ok(!("buyer_id" in o), `${name}: an order's buyer id left the server`);
+      for (const k of Object.keys(o.contact ?? {}))
+        assert.ok(CONTACT_KEYS.has(k), `${name}: an order's contact ${k} left the server`);
+    }
   }
 });
 
@@ -1045,7 +1080,9 @@ test("A19 ANN-3 MSRTC's official chart is said in her language; its full English
 
 test("A20 ANN-4/ANN-6 a press never hangs, and AIAIC's crisis card turns the whole page into it", async () => {
   const thrown = await pressed<true>(() => Promise.reject(new Error("this server not reached")));
-  assert.equal(!thrown.ok ? thrown.problem.code : "", "aiaic_unavailable");
+  // lane A4 (A4-UNAVAILABLE, 4 Dec 2026): a press lost may have reached AIAIC: said as its answer not come back, never
+  // "Nothing was changed" (the contact suite's C15)
+  assert.equal(!thrown.ok ? thrown.problem.code : "", "aiaic_answer_lost");
   assert.deepEqual(await pressed(() => Promise.resolve({ ok: true as const, data: 7 })), {
     ok: true,
     data: 7,
@@ -3648,6 +3685,578 @@ const noticeHtml = (html: string, testid: string): string | null => {
 const ONION = { en: "Onion", mr: "कांदा", hi: "प्याज" } as const;
 const latinIn = (s: string) => (s.match(/[A-Za-z]+/g) ?? []).filter((w) => !LATIN_ALLOWED.has(w));
 
+test("A79 what AIAIC's team did on her contact path (AIAIC's recorded notices, `trade_contact_action`, AIAIC 44ca2501's E-CONTACT-NOTICE; lane A3, 3 Dec 2026): each action read with its facts and said in her words in en, mr and hi (an arrangement with its pickup day), never its code nor who at AIAIC did it, no English but AIAIC's name on a Marathi or Hindi line; an action her app holds no words for said as news of the sale's calls; a report looked into with its outcome; drawn with its own icon", () => {
+  type Row = { kind: string; body: Record<string, unknown> };
+  const rec = recorded("sale_her_contact_notices") as unknown as {
+    _recorded: { route: string };
+    answer: { notifications: Row[] };
+  };
+  assert.equal(rec._recorded.route, "GET /notifications", "AIAIC's recorded notices");
+  const rows = rec.answer.notifications.filter((r) => r.kind === "trade_contact_action");
+  assert.deepEqual(
+    rows.map((r) => String(r.body["action"])).sort(),
+    [
+      "arranged",
+      "buyer_no_answer",
+      "buyer_reached",
+      "could_not_reach",
+      "farmer_no_answer",
+      "farmer_reached",
+      "farmer_wrong_number",
+    ],
+    "AIAIC's recording holds seven actions on her contact path",
+  );
+  assert.ok(
+    (TRADE_NOTICE_KINDS as readonly string[]).includes("trade_contact_action"),
+    "a kind her app says",
+  );
+  const lineOf = (lang: (typeof LANGS)[number], body: Record<string, unknown>) => {
+    const facts = tradeFactsOf("trade_contact_action", body);
+    assert.ok(facts, "the notice keeps its facts");
+    return tradeNoticeLine(wordsIn(lang), "trade_contact_action", facts, { onion: ONION[lang] });
+  };
+  for (const r of rows) {
+    const facts = tradeFactsOf("trade_contact_action", r.body);
+    assert.ok(facts, "the notice keeps its facts");
+    assert.equal(facts.orderId, r.body["order_id"], "news of her order");
+    assert.equal(facts.contactAction, r.body["action"], "the action, as AIAIC names it");
+    assert.equal(facts.pickupOn, r.body["pickup_on"] ?? null, "the pickup day of an arrangement");
+    assert.ok(!("farmer_id" in facts), "the farmer's record id stays on AIAIC's side");
+    for (const lang of LANGS) {
+      const t = wordsIn(lang);
+      const line = lineOf(lang, r.body);
+      const action = String(r.body["action"]);
+      const want =
+        action === "arranged" && r.body["pickup_on"]
+          ? t("aiaic.notice.contact.arranged_day", { day: dayOf(String(r.body["pickup_on"])) })
+          : t(`aiaic.notice.contact.${action}`);
+      assert.ok(
+        line.startsWith(`${ONION[lang]}: `),
+        `${lang} ${action}: the crop by its name: "${line}"`,
+      );
+      assert.ok(line.includes(want), `${lang} ${action}: her words: "${line}"`);
+      assert.ok(
+        (!action.includes("_") || !line.includes(action)) &&
+          !HOLE.test(line) &&
+          !line.includes("aiaic."),
+        `${lang} ${action}: never a code or a key: "${line}"`,
+      );
+      if (lang !== "en")
+        assert.ok(
+          !/[A-Za-z]{2,}/.test(line.replace(/AIAIC/g, "")),
+          `${lang} ${action}: no English word but AIAIC's name: "${line}"`,
+        );
+    }
+  }
+  // WHOSE CALL EACH LINE IS ABOUT (the check's A3C-01, 3 Dec 2026: AIAIC's `could_not_reach` is its team giving up on
+  // reaching HER, `contacts._FARMER_CALLS` and the design's 725 and 1751, "AIAIC could not reach you ... Check the
+  // number"; her line said the buyer, and this test held each line only to its own key's words): each call to her names
+  // her and never the buyer, each call to the buyer names the buyer, the team giving up on her says to check the number
+  // she gave, and a try that did not reach her never says nobody answered (AIAIC records `farmer_no_answer` also when
+  // someone else answered and she was not there, the design's 721)
+  const HER = { en: /\byou\b/, mr: /तुम/, hi: /आप/ };
+  const BUYER = { en: /buyer/i, mr: /खरेदीदार/, hi: /खरीदार/ };
+  const NUMBER = { en: /\bnumber\b/, mr: /नंबर/, hi: /नंबर/ };
+  const NOBODY = { en: /nobody answered|no one answered/i, mr: /कोणी उत्तर/, hi: /किसी ने जवाब/ };
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    for (const a of [
+      "farmer_reached",
+      "farmer_no_answer",
+      "farmer_wrong_number",
+      "could_not_reach",
+    ]) {
+      const said = t(`aiaic.notice.contact.${a}`);
+      assert.ok(
+        HER[lang].test(said) && !BUYER[lang].test(said),
+        `${lang} ${a}: about her, never the buyer: "${said}"`,
+      );
+    }
+    for (const a of ["buyer_reached", "buyer_no_answer"]) {
+      const said = t(`aiaic.notice.contact.${a}`);
+      assert.ok(BUYER[lang].test(said), `${lang} ${a}: about the buyer: "${said}"`);
+    }
+    const gaveUp = t("aiaic.notice.contact.could_not_reach");
+    assert.ok(
+      NUMBER[lang].test(gaveUp),
+      `${lang}: AIAIC giving up on her says to check her number: "${gaveUp}"`,
+    );
+    const tried = t("aiaic.notice.contact.farmer_no_answer");
+    assert.ok(
+      !NOBODY[lang].test(tried),
+      `${lang}: a try that did not reach her never says nobody answered: "${tried}"`,
+    );
+  }
+  // DERIVED in memory (AIAIC may add an action; no recording holds a report looked into): said, never as a code
+  const base = rows[0]?.body ?? {};
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const other = lineOf(lang, { ...base, action: "a_new_action" });
+    assert.ok(
+      other.includes(t("aiaic.notice.contact.other")) && !other.includes("a_new_action"),
+      `${lang}: an action her app holds no words for: "${other}"`,
+    );
+    const looked = lineOf(lang, { ...base, action: "report_looked_into", outcome: "kept_only" });
+    assert.ok(
+      looked.includes(t("aiaic.notice.contact.report_looked_into")) &&
+        looked.includes(t("aiaic.notice.contact.outcome.kept_only")),
+      `${lang}: a report looked into, with its outcome: "${looked}"`,
+    );
+  }
+  const chip = fs.readFileSync(
+    path.join(APP, "src", "components", "farm", "AccountChip.tsx"),
+    "utf-8",
+  );
+  assert.ok(/trade_contact_action:\s*PhoneCall/.test(chip), "drawn with its own icon");
+});
+
+test("A84 her money card names a send's bank reference in her words (`aiaic.money.utr`; lane A3's builder 3, found by lane AD's English scan: a fixed English UTR on her Marathi and Hindi cards since lane A2b), the reference itself marked as a code (lang en, never translated); on AIAIC's recording of the team's hand transfer (sale_her_mine_reached_can_say); in en, mr and hi, no English word on a Marathi or Hindi line but the marked reference", () => {
+  type Scene = { _recorded: { route: string; scene: { order_id: string } } };
+  const name = "sale_her_mine_reached_can_say";
+  const rec = recorded(name) as unknown as Scene;
+  assert.equal(rec._recorded.route, "GET /farmer/trade", `${name}: AIAIC's recorded records`);
+  const id = rec._recorded.scene.order_id;
+  const order = mineOf(name).orders.find((o) => o.order_id === id) as AiaicOrder;
+  const fa = (order as { from_aiaic?: FromAiaic | null }).from_aiaic as FromAiaic;
+  const utr = (fa as unknown as { sending?: { utr?: string | null } | null }).sending?.utr ?? "";
+  assert.ok(/^[A-Za-z0-9]+$/.test(utr), "the recording: a send with its bank reference");
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const html = inApp(
+      createElement(FromAiaicCard, { money: fa, dest: null, collectThenPay: true, notice: null }),
+      lang,
+    );
+    const m = /data-testid="aiaic-money-status"[^>]*>([\s\S]*?)<\/p>/.exec(html);
+    assert.ok(m, `${lang}: the send's line`);
+    const inner = m?.[1] ?? "";
+    const line = unescHtml(inner.replace(/<[^>]+>/g, " "));
+    assert.ok(line.includes(t("aiaic.money.utr")), `${lang}: the reference named in her words`);
+    assert.ok(
+      inner.includes(`<span lang="en" translate="no">${utr}</span>`),
+      `${lang}: the reference marked as a code, never translated`,
+    );
+    if (lang !== "en")
+      assert.ok(
+        !/[A-Za-z]{2,}/.test(line.replace(utr, "").replace(/AIAIC/g, "")),
+        `${lang}: no English word but the marked reference: ${line}`,
+      );
+  }
+});
+
+test("A83 her money line reads the team's record of a smaller send to her (lane D1's WI-A11, AIAIC 44ca2501; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings (sale_her_mine_smaller_send, _corrected) her server keeps the send's amount, day and the payment company's references, never who recorded it; her money card says it as the team's record with its references marked as codes, her Payments page's sale card says it and counts that amount as sent to her, never her whole amount; once the team marked it in error, none of it; in en, mr and hi", () => {
+  type Scene = { _recorded: { route: string; scene: { order_id: string } } };
+  const sceneOf = (name: string) => {
+    const rec = recorded(name) as unknown as Scene;
+    assert.equal(rec._recorded.route, "GET /farmer/trade", `${name}: AIAIC's recorded records`);
+    const id = rec._recorded.scene.order_id;
+    const raw = answer<{ orders: { order_id: string; from_aiaic: Record<string, unknown> }[] }>(
+      name,
+    ).orders.find((o) => o.order_id === id);
+    const mine = mineOf(name);
+    const order = mine.orders.find((o) => o.order_id === id) as AiaicOrder;
+    assert.ok(raw && order, `${name}: her sale`);
+    return { raw: raw.from_aiaic, order, mine };
+  };
+  const sent = sceneOf("sale_her_mine_smaller_send");
+  const fixed = sceneOf("sale_her_mine_smaller_send_corrected");
+  const rawSend = sent.raw["smaller_send"] as {
+    amount_inr: number;
+    made_on: string;
+    references: string[];
+    by: string;
+  };
+  const fa = (o: AiaicOrder) => (o as { from_aiaic?: FromAiaic | null }).from_aiaic as FromAiaic;
+  assert.deepEqual(
+    fa(sent.order).smaller_send,
+    { amount_inr: rawSend.amount_inr, made_on: rawSend.made_on, references: rawSend.references },
+    "its amount, day and references, kept",
+  );
+  assert.ok(!JSON.stringify(fa(sent.order)).includes(rawSend.by), "never who recorded it");
+  assert.equal(fa(sent.order).steps?.sent, true, "her money left AIAIC by it, as AIAIC says");
+  assert.equal(fa(fixed.order).smaller_send, null, "marked in error: none");
+  assert.equal(fa(fixed.order).steps?.sent, false, "and nothing sent");
+  // what her Payments page counts as sent to her: that send's amount, never her whole amount
+  const sentTotal = (o: AiaicOrder) => moneyTotals([o]).sentToHer;
+  assert.equal(
+    sentTotal(sent.order),
+    rawSend.amount_inr,
+    "sent to her: the recorded send's amount",
+  );
+  assert.notEqual(
+    rawSend.amount_inr,
+    fa(sent.order).to_her_inr,
+    "(the recording's send is smaller than her amount)",
+  );
+  assert.equal(sentTotal(fixed.order), 0, "marked in error: nothing sent");
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const line = t("aiaic.money.smaller_send", {
+      rs: rupees(rawSend.amount_inr),
+      day: rawSend.made_on,
+    });
+    assert.equal(smallerSendLine(t, sent.order), line, `${lang}: the team's record in her words`);
+    assert.equal(smallerSendLine(t, fixed.order), null, `${lang}: none once marked in error`);
+    const card = (o: AiaicOrder, mine: AiaicMine) =>
+      unescHtml(
+        inApp(
+          createElement(FromAiaicCard, {
+            money: fa(o),
+            dest: mine.x_destination,
+            collectThenPay: mine.collect_then_pay === true,
+            notice: mine.x_notice,
+          }),
+          lang,
+        ),
+      );
+    const shown = card(sent.order, sent.mine);
+    // her money card writes every amount to the paisa, as its own lines do
+    const paise = `₹${rawSend.amount_inr.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const onCard = t("aiaic.money.smaller_send", { rs: paise, day: rawSend.made_on });
+    const at = shown.indexOf('data-testid="aiaic-money-smaller-send"');
+    assert.ok(
+      at > 0 && shown.includes(onCard),
+      `${lang}: on her money card: ${shown.slice(Math.max(at, 0), Math.max(at, 0) + 400)}`,
+    );
+    for (const ref of rawSend.references)
+      assert.ok(
+        shown.includes(`>${ref}</code>`),
+        `${lang}: the reference ${ref}, marked as a code`,
+      );
+    assert.ok(
+      !card(fixed.order, fixed.mine).includes('data-testid="aiaic-money-smaller-send"'),
+      `${lang}: none once marked in error`,
+    );
+    const each = unescHtml(
+      inApp(
+        createElement(EachSale, {
+          data: { mine: { ...sent.mine, orders: [sent.order] }, cropNames: {}, districtNames: {} },
+        }),
+        lang,
+      ),
+    );
+    assert.ok(each.includes(line), `${lang}: on her Payments page's sale card`);
+    if (lang !== "en") assert.deepEqual(latinIn(line), [], `${lang}: no English word: ${line}`);
+  }
+});
+
+test("A82 a step of her sale that AIAIC's team marked as recorded in error (the Crowe round's T2B-09, AIAIC 44ca2501; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings (sale_her_mine_step_corrected, sale_her_step_corrected_notices) her server keeps the step's status and why and when it was corrected, never who nor the request's trace; her sale's journey says the step as recorded in error, corrected by AIAIC's team, with why, never as done and never a key; a status her app holds no words for is said as AIAIC recorded it (DERIVED); her notice of it says the stage and why in her words, with its own icon, never a code; in en, mr and hi", () => {
+  type Scene = { _recorded: { route: string; scene: { order_id: string; event_id: string } } };
+  const rec = recorded("sale_her_mine_step_corrected") as unknown as Scene;
+  assert.equal(rec._recorded.route, "GET /farmer/trade", "AIAIC's recorded records");
+  const { order_id: id, event_id: ev } = rec._recorded.scene;
+  const raw = answer<{ orders: { order_id: string; fulfilment: Record<string, unknown>[] }[] }>(
+    "sale_her_mine_step_corrected",
+  ).orders.find((o) => o.order_id === id);
+  const rawStep = raw?.fulfilment.find((s) => s["event_id"] === ev);
+  assert.equal(rawStep?.["status"], "corrected", "AIAIC's recorded step, corrected");
+  const fix = rawStep?.["correction"] as { reason: string; at: string; by: string };
+  const order = mineOf("sale_her_mine_step_corrected").orders.find(
+    (o) => o.order_id === id,
+  ) as AiaicOrder;
+  const step = order.fulfilment.find((s) => s.event_id === ev);
+  assert.equal(step?.status, "corrected", "her server keeps the status");
+  assert.deepEqual(step?.correction, { reason: fix.reason, at: fix.at }, "why and when, kept");
+  assert.ok(
+    !JSON.stringify(step).includes("trace") && !JSON.stringify(step).includes(fix.by),
+    "never who corrected it nor the request's trace",
+  );
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const html = unescHtml(inApp(createElement(SaleJourney, { order }), lang));
+    const want = `${t("aiaic.journey.stage.pickup")} · ${t("aiaic.journey.status.corrected")} (${t(`aiaic.step.correction.${fix.reason}`)})`;
+    assert.ok(html.includes(want), `${lang}: said as recorded in error, with why: ${want}`);
+    assert.ok(
+      !html.includes("aiaic.journey") && !html.includes("aiaic.step"),
+      `${lang}: never a key`,
+    );
+    if (lang !== "en") assert.deepEqual(latinIn(want), [], `${lang}: no English word: ${want}`);
+  }
+  // DERIVED in memory: a status her app holds no words for, said as AIAIC recorded it
+  const odd = {
+    ...order,
+    fulfilment: order.fulfilment.map((s) => ({ ...s, status: "a_new_status", correction: null })),
+  } as AiaicOrder;
+  const oddHtml = unescHtml(inApp(createElement(SaleJourney, { order: odd })));
+  assert.ok(
+    oddHtml.includes(`· ${wordsIn("en")("aiaic.journey.status.other")}`) &&
+      !oddHtml.includes("aiaic.journey"),
+    "a status with no words: as AIAIC recorded it, never its key",
+  );
+  // her notice of it
+  const rows = answer<{
+    notifications: { notification_id: number; kind: string; body: Record<string, unknown> }[];
+  }>("sale_her_step_corrected_notices").notifications;
+  const row = rows.find((r) => r.kind === "trade_step_corrected");
+  assert.ok(row, "AIAIC's recorded notice of the correction");
+  assert.ok(
+    (TRADE_NOTICE_KINDS as readonly string[]).includes("trade_step_corrected"),
+    "a kind her app says",
+  );
+  const facts = tradeFactsOf("trade_step_corrected", row.body);
+  assert.ok(facts, "the notice keeps its facts");
+  assert.deepEqual(
+    [facts.orderId, facts.stage, facts.correctionReason, facts.simulated],
+    [id, "pickup", fix.reason, true],
+    "her sale, the stage, why, practice",
+  );
+  assert.ok(!("farmer_id" in facts) && !("event_id" in facts), "no record id leaves her server");
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const line = tradeNoticeLine(t, "trade_step_corrected", facts, { onion: ONION[lang] });
+    assert.equal(
+      line,
+      `${ONION[lang]}: ${t("aiaic.notice.step_corrected", { stage: t("aiaic.journey.stage.pickup") })} (${t(`aiaic.step.correction.${fix.reason}`)}) ${t("aiaic.notice.practice")}`,
+      `${lang}: the stage, recorded in error and corrected, why`,
+    );
+    assert.ok(
+      !HOLE.test(line) && !line.includes("aiaic.") && !line.includes(fix.reason),
+      `${lang}: never a code or a key`,
+    );
+    if (lang !== "en") assert.deepEqual(latinIn(line), [], `${lang}: no English word: ${line}`);
+    const notice = {
+      id: 1,
+      kind: "trade_step_corrected",
+      queryId: null,
+      at: "2026-12-03T06:00:00+00:00",
+      trade: facts,
+    } as Notice;
+    const el = noticeHtml(stripOf([notice], lang), "notice-trade_step_corrected");
+    assert.ok(
+      el && el.includes('data-testid="notice-trade-open"'),
+      `${lang}: on her news strip, with Open`,
+    );
+  }
+  const chip = fs.readFileSync(
+    path.join(APP, "src", "components", "farm", "AccountChip.tsx"),
+    "utf-8",
+  );
+  assert.ok(/trade_step_corrected:\s*RotateCcw/.test(chip), "drawn with its own icon");
+});
+
+test("A81 her sale called off after its buyer paid says what goes back to the buyer only as AIAIC says it (lane D1's refund line; the Crowe round's AUD-ANN-F10; lane A3, builder 2, 3 Dec 2026): on AIAIC's recordings at 44ca2501 (sale_her_mine_refund_owed, _part, _recorded) her server keeps the amount owed back and the refund line's code with its day, never AIAIC's English nor the payment company's references; her sale's payment card says the amount owed back, the team's record of part of the refund with the rest owed, or of all of it; a sale not called off after its buyer paid says none; in en, mr and hi", () => {
+  type Scene = { _recorded: { route: string; scene: { order_id: string } } };
+  const sceneOf = (name: string) => {
+    const rec = recorded(name) as unknown as Scene;
+    assert.equal(rec._recorded.route, "GET /farmer/trade", `${name}: AIAIC's recorded records`);
+    const id = rec._recorded.scene.order_id;
+    const raw = answer<{ orders: { order_id: string; payment: Record<string, unknown> }[] }>(
+      name,
+    ).orders.find((o) => o.order_id === id);
+    const order = mineOf(name).orders.find((o) => o.order_id === id) as AiaicOrder;
+    assert.ok(raw && order, `${name}: her called-off sale`);
+    assert.equal(order.order_state, "cancelled", `${name}: called off`);
+    return { raw: raw.payment, order };
+  };
+  const owed = sceneOf("sale_her_mine_refund_owed");
+  const part = sceneOf("sale_her_mine_refund_part");
+  const all = sceneOf("sale_her_mine_refund_recorded");
+  const dayOfRecord = (p: Record<string, unknown>) =>
+    (p["refund_recorded"] as { made_on: string }).made_on;
+  for (const [s, code] of [
+    [owed, "refund_owed"],
+    [part, "refund_part_recorded"],
+    [all, "refund_recorded"],
+  ] as const) {
+    assert.equal(s.order.payment.refund_note_code?.code, code, `${code}: AIAIC's code, kept`);
+    assert.equal(
+      s.order.payment.refund_owed_inr,
+      s.raw["refund_owed_inr"],
+      `${code}: the amount owed back`,
+    );
+    const sent = JSON.stringify(s.order.payment);
+    assert.ok(
+      !sent.includes("cf_refund") &&
+        !("refund_note" in s.order.payment) &&
+        !("refund_recorded" in s.order.payment),
+      `${code}: AIAIC's English and the payment company's references stay on her server: ${sent}`,
+    );
+  }
+  assert.equal(owed.order.payment.refund_note_code?.values.day, null, "nothing recorded: no day");
+  assert.equal(
+    part.order.payment.refund_note_code?.values.day,
+    dayOfRecord(part.raw),
+    "the record's day",
+  );
+  assert.deepEqual(refundSaid(owed.order.payment), {
+    owedInr: Number(owed.raw["refund_owed_inr"]),
+    recorded: null,
+    day: null,
+  });
+  assert.deepEqual(refundSaid(all.order.payment), {
+    owedInr: 0,
+    recorded: "all",
+    day: dayOfRecord(all.raw),
+  });
+  // her other sales in the same records: none called off after its buyer paid, so no refund line
+  for (const o of mineOf("sale_her_mine_refund_owed").orders.filter(
+    (x) => x.order_state !== "cancelled",
+  ))
+    assert.equal(refundSaid(o.payment), null, `${o.order_id}: no refund line`);
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const lines = (o: AiaicOrder) =>
+      [
+        ...inApp(createElement(PaymentCard, { order: o }), lang).matchAll(
+          /data-testid="aiaic-pay-refund">([^<]*)</g,
+        ),
+      ].map((m) => m[1]);
+    const owedLine = (n: unknown) =>
+      escHtml(t("aiaic.pay.refund_owed", { amount: rupees(Number(n)) }));
+    assert.deepEqual(
+      lines(owed.order),
+      [owedLine(owed.raw["refund_owed_inr"])],
+      `${lang}: the amount owed back`,
+    );
+    assert.deepEqual(
+      lines(part.order),
+      [
+        owedLine(part.raw["refund_owed_inr"]),
+        escHtml(t("aiaic.pay.refund_part_recorded", { day: dayOfRecord(part.raw) })),
+      ],
+      `${lang}: the rest owed back, and the team's record of part of the refund`,
+    );
+    assert.deepEqual(
+      lines(all.order),
+      [escHtml(t("aiaic.pay.refund_recorded", { day: dayOfRecord(all.raw) }))],
+      `${lang}: the team's record of all of it, nothing more owed`,
+    );
+    assert.deepEqual(
+      refundLines(t, all.order.payment),
+      [t("aiaic.pay.refund_recorded", { day: dayOfRecord(all.raw) })],
+      `${lang}: one rule`,
+    );
+    if (lang !== "en")
+      for (const l of [...lines(owed.order), ...lines(part.order), ...lines(all.order)])
+        assert.deepEqual(latinIn(unescHtml(l ?? "")), [], `${lang}: no English word: ${l}`);
+  }
+});
+
+test("A80 two sales of one crop to one buyer are told apart on her money page and in her notices (the Crowe round's AUD-ANN-F6; lane A3, builder 2, 3 Dec 2026): on AIAIC's recorded sales (buyer_farmer_mine_more_time: two of onion, 3 quintals, to one buyer, at one price) each card on her Payments page says its own day and the short reference her home says, marked as a code, and no two cards read alike; her notices of two sales (AIAIC's recorded step notice and a copy DERIVED in memory for her other sale, said so) each name the sale by the same reference; in en, mr and hi, no English but the code", () => {
+  const mine = mineOf("buyer_farmer_mine_more_time");
+  const key = (o: AiaicOrder) => `${o.crop}|${o.buyer_name}|${o.quantity_q}|${o.amount_inr}`;
+  const twins = mine.orders.filter((o) => mine.orders.filter((x) => key(x) === key(o)).length > 1);
+  assert.equal(twins.length, 2, "AIAIC's recording holds two sales that read alike");
+  const refOf = (id: string) =>
+    id
+      .replace(/[^A-Za-z0-9]/g, "")
+      .slice(-6)
+      .toUpperCase();
+  for (const lang of LANGS) {
+    const t = wordsIn(lang);
+    const html = inApp(
+      createElement(EachSale, { data: { mine, cropNames: {}, districtNames: {} } }),
+      lang,
+    );
+    const cards = html.split("<article").slice(1);
+    assert.equal(cards.length, mine.orders.length, `${lang}: a card for each sale`);
+    const texts = cards.map((c) =>
+      c
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+    );
+    assert.equal(new Set(texts).size, texts.length, `${lang}: no two cards read alike`);
+    for (const o of twins) {
+      const ref = refOf(o.order_id);
+      const card = cards.find((c) => c.includes(`>${ref}</code>`));
+      assert.ok(card, `${lang} ${o.order_id}: its reference, marked as a code`);
+      const line = card.match(/data-testid="aiaic-payments-ref">([\s\S]*?)<\/p>/)?.[1] ?? "";
+      const said = line.replace(/<[^>]*>/g, "");
+      assert.equal(
+        said,
+        `${t("aiaic.today.sale.ref", { day: dayOf(o.created_at) })} ${ref}`,
+        `${lang} ${o.order_id}: its own day and reference, as her home says them`,
+      );
+      if (lang !== "en")
+        assert.deepEqual(
+          latinIn(said.replace(ref, "")),
+          [],
+          `${lang}: no English word but the code`,
+        );
+    }
+  }
+  // her notices: AIAIC's recorded step notice of one sale, and a copy DERIVED for her other sale (no recording holds two)
+  const rows = answer<{
+    notifications: { notification_id: number; kind: string; body: Record<string, unknown> }[];
+  }>("notices_money_processed").notifications;
+  const step = rows.find((r) => r.kind === "trade_order_step");
+  assert.ok(step, "AIAIC's recorded notice of a step on her sale");
+  const other = {
+    ...step.body,
+    order_id: "ord_f7dfbeba1de34820d2f2",
+    event_id: "ful_derived_0000000001",
+  };
+  const notices = [step.body, other].map((body, i) => ({
+    id: i + 1,
+    kind: "trade_order_step" as const,
+    queryId: null,
+    at: "2026-11-18T16:40:00+00:00",
+    trade: tradeFactsOf("trade_order_step", body),
+  })) as Notice[];
+  for (const lang of LANGS) {
+    const strip = stripOf(notices, lang);
+    const els = strip.split('data-testid="notice-trade_order_step"').slice(1);
+    assert.equal(els.length, 2, `${lang}: two notices`);
+    const said = els.map((e) =>
+      e
+        .slice(0, e.indexOf("</button>"))
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+    );
+    assert.notEqual(said[0], said[1], `${lang}: the two notices never read alike`);
+    for (const [i, body] of [step.body, other].entries()) {
+      const ref = refOf(String(body["order_id"]));
+      const el = els[i] ?? "";
+      assert.ok(
+        el.includes('data-testid="notice-sale-ref"') && el.includes(`>${ref}</code>`),
+        `${lang} ${String(body["order_id"])}: the sale's reference, as a code`,
+      );
+      assert.ok(
+        said[i]?.includes(`${wordsIn(lang)("aiaic.notice.sale_ref")} ${ref}`),
+        `${lang}: said: "${said[i]}"`,
+      );
+      if (lang !== "en")
+        assert.deepEqual(
+          latinIn((said[i] ?? "").replace(ref, "")),
+          [],
+          `${lang}: no English word but the code`,
+        );
+    }
+  }
+  // her money's notices of two sales: AIAIC's recorded send (its facts as her server reads them) and a copy DERIVED for
+  // her other sale
+  const paid = rows.find((r) => r.kind === "trade_farmer_paid" && r.body["status"] === "processed");
+  assert.ok(paid, "AIAIC's recorded notice of her money sent");
+  const moneyOf = (orderId: string, id: number) =>
+    ({
+      id,
+      kind: "trade_farmer_paid",
+      queryId: null,
+      at: "2026-11-18T16:40:00+00:00",
+      money: {
+        orderId,
+        crop: String(paid.body["crop"]),
+        status: String(paid.body["status"]),
+        amountInr: Number(paid.body["amount_inr"]),
+        utr: null,
+        testMode: paid.body["test_mode"] === true,
+      },
+    }) as Notice;
+  const ids = [String(paid.body["order_id"]), "ord_f7dfbeba1de34820d2f2"];
+  for (const lang of LANGS) {
+    const strip = stripOf([moneyOf(ids[0] ?? "", 11), moneyOf(ids[1] ?? "", 12)], lang);
+    const els = strip.split('data-testid="notice-trade_farmer_paid"').slice(1);
+    assert.equal(els.length, 2, `${lang}: two notices of her money`);
+    ids.forEach((id, i) => {
+      assert.ok(
+        (els[i] ?? "").includes(`>${refOf(id)}</code>`),
+        `${lang} ${id}: her money's notice names its sale by its reference`,
+      );
+    });
+  }
+});
+
 test("A72 A6 her buyer has paid in full (AIAIC's recorded notice, `trade_buyer_paid`): read and drawn with its words and its icon, HER OWN amount (G-20) and TEST; read with newer news of its sale; a kind her app does not hold is still dropped", async () => {
   type Row = {
     notification_id: number;
@@ -5836,6 +6445,8 @@ test("A61 RC2-1 every page that takes the shared scan shows its crisis card on t
     "src/components/farm/aiaic/FromAiaicCard.tsx",
     // 29 Nov 2026 (lane A2b): her trip's steps (a real trip's phone box, every press)
     "src/components/farm/aiaic/TripSteps.tsx",
+    // 4 Dec 2026 (lane A4): her contact choice's number box (anything but her mobile number is read first)
+    "src/components/farm/aiaic/ContactCard.tsx",
     "src/lib/aiaic-heard.ts",
     "src/routes/help.index.tsx",
     "src/routes/register.tsx",
@@ -7141,6 +7752,67 @@ test("B21 AN-1 a form this phone would not refuse goes to AIAIC, whose crisis mi
   }
 });
 
+test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its own (AIAIC's website rule, its 4b743b02): her Selling section, as her own parser draws it, is its seven items by their leads, in order, and nothing else; officers are named only in their own item, in her sharing list's pointer to it, and as the grievance officer, each in its own words (lane A3, 3 Dec 2026)", () => {
+  const page = fs
+    .readFileSync(path.join(APP, "src", "content", "policies", "privacy.md"), "utf-8")
+    .replace(/\r\n/g, "\n");
+  const wordsOf = (inline: Inline[]): string =>
+    inline.map((n) => (n.kind === "text" ? n.text : wordsOf(n.children))).join("");
+  const blocks = parsePolicy(page);
+  const start = blocks.findIndex((b) => b.kind === "h2" && wordsOf(b.inline) === "Selling");
+  assert.ok(start > -1, "her page's Selling section");
+  const next = blocks.findIndex((b, i) => i > start && (b.kind === "h2" || b.kind === "h1"));
+  const section = blocks.slice(start + 1, next < 0 ? blocks.length : next);
+  // THE SECTION IS ITS ITEMS AND NOTHING ELSE: a paragraph, or a second list, after the officers' item could contradict it
+  assert.deepEqual(
+    section.map((b) => b.kind),
+    ["ul"],
+    "the Selling section is one list and nothing else",
+  );
+  const LEADS = [
+    "As a guest,",
+    "Signed in,",
+    "What officers see of your sales:",
+    "What partners see of your sales:",
+    "Where AIAIC sends your money",
+    "Transport AIAIC arranges",
+    "What buyers see of you",
+  ];
+  const items = (section[0] as { kind: "ul"; items: Inline[][] }).items.map(wordsOf);
+  assert.deepEqual(
+    items.map(
+      (item) =>
+        LEADS.find((lead) => item.startsWith(lead)) ??
+        `NOT AN ITEM OF THE SECTION: ${item.slice(0, 80)}`,
+    ),
+    LEADS,
+    "its items by their leads, in order, and nothing else",
+  );
+  // OFFICERS ARE NAMED ONLY WHERE THE PAGE SAYS WHAT THEY SEE: their own item, the sharing list's pointer to it, and the
+  // grievance officer (a person of the operator's, named above)
+  const POINTER =
+    "the officers of an organisation working with AIAIC (only what is described under Selling)";
+  const said = blocks.flatMap((b) =>
+    b.kind === "ul" ? b.items.map(wordsOf) : [wordsOf(b.inline)],
+  );
+  for (const text of said.filter((t) => /officer/i.test(t))) {
+    if (text.startsWith("What officers see of your sales:")) continue;
+    const rest = text
+      .replace(POINTER, "")
+      .replace(/grievance officer/g, "")
+      .replace(/\{\{grievance_officer_[a-z_]+\}\}/g, "");
+    assert.ok(
+      !/officer/i.test(rest),
+      `officers are named outside their own item: ${text.slice(0, 160)}`,
+    );
+  }
+  assert.equal(
+    said.filter((t) => t.includes(POINTER)).length,
+    1,
+    "the sharing list points to the officers' item, once",
+  );
+});
+
 test("A77 AE4-03-V3 her privacy page names the officers of an organisation working with AIAIC and what they read of her sale, AIAIC's fixed rule list for list and both ways (its words her own fixture's, held by their sha256), never her name; and the partners, every kind her app knows (the adhtiya too, 17 Nov 2026), and when an adhtiya sees the buyer; her Only list holds both; the page's own date", () => {
   // AIAIC'S RULE, AS AIAIC'S GET /trade/settings ANSWERS IT (her fixture, copied from AIAIC's recording with its commit
   // and sha256; never read from AIAIC's tree): its words are the ones copied
@@ -7335,8 +8007,10 @@ test("A77 AE4-03-V3 her privacy page names the officers of an organisation worki
   // and, the same day (AIAIC's adhtiya re-check RCK-02), her partners' line names the adhtiya; 18 Nov 2026: her
   // officers' item says AIAIC's re-copied rule ("the payment route"), and the earlier provider's payout form's lines go;
   // 29 Nov 2026 (lane A2b's fix round, the check's A2b-02): her screens' line and her trip's paragraph (her phone at a
-  // real trip's Pay; what the transporter sees), held by the her-trip suite's P1
-  assert.equal(PAGE_UPDATED.privacy, "29 November 2026");
+  // real trip's Pay; what the transporter sees), held by the her-trip suite's P1; 3 Dec 2026 (lane A3's fix round, the
+  // check's A3C-09): her lot's own trip, her "It reached me" and the listing sentence's version, held by its P2; 4 Dec
+  // 2026 (lane A4): her contact choice after a sale (her screens' line and its paragraph), held by the contact suite's C13
+  assert.equal(PAGE_UPDATED.privacy, "4 December 2026");
   // HER DEVICE LIST NAMES HER UNFINISHED WORK HER PHONE KEEPS (AUD-ANN-F1): the sale she started and did not finish, for
   // her account only and until when, and the registration's boxes, in this tab only; never her password
   const device =

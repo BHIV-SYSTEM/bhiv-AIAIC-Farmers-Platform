@@ -1,0 +1,25 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/orders/{order_id}/contact/report",
+    "at": "2026-12-03T19:42:38+00:00",
+    "status": 409,
+    "request": {
+      "body": {
+        "reason": "other",
+        "may_speak_to_buyer": false
+      }
+    },
+    "scene": {
+      "order_id": "ord_5a5569de6e4e98fa2739",
+      "what": "a report while the path is off, nothing shared"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in contact_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: her own contact choice after a sale (AIAIC's contract 17e). The path runs on a real order only with the owner's settings (AIAIC's rule), so this is a real-flagged sale of a TEST farmer to a TEST buyer, the path switched on by the contact kit's test values in this process only. No number of a person is in this file: AIAIC's line is the nine-digit test value 000000000, her test number was never written (phone_sent: true), and the test buyer's business number, where AIAIC's answer carried one, was left out by the recorder (the scene's left_out counts it). Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "detail": {
+      "reason_code": "contact_path_off",
+      "message": "The contact path is not switched on for real orders on this server (AIAIC_CONTACT_REAL_ORDERS_APPROVED): nobody can be reached through AIAIC about this sale. Nothing was kept."
+    }
+  }
+}

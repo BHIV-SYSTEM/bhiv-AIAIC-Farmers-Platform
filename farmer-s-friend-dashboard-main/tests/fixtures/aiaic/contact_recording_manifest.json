@@ -1,0 +1,435 @@
+{
+  "_about": "AIAIC's answers to her own contact choice after a sale (contract 17e: the notice, (A) or (B) with her number read back, stop, report, each refusal her pages word), recorded by tests/tools/record_her_sale_answers.py --family contact from a git archive of the AIAIC commit below; each file's sha256 is of its bytes as written (LF). No file holds a number of a person or a ten-digit run: AIAIC's line is the nine-digit test value 000000000, her test number is never written (phone_sent: true), and the test buyer's business number is left out by the recorder (buyer_business_phone written as the sentence in `left_out`).",
+  "aiaic_commit": "e716bbbcaab4dd8771812036a29583d94d251012",
+  "recorded_at": "2026-12-03T19:42:39+00:00",
+  "database": "aiaic_a4_test (a *_test database: AIAIC's schema and the committed price slice)",
+  "sell_notice_version": "sell-2",
+  "aiaic_line_test_value": "000000000",
+  "left_out": "(left out by the recorder: the test buyer's business number)",
+  "contact_notice_version": "ctn-1fc1ac2646e4",
+  "practice_contact_notice_version": "ctn-7f486ae0de4b",
+  "files": {
+    "contact_her_choose_aiaic_arranges.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_2ed09c053626c101e063",
+        "what": "her press: Yes, give this number to AIAIC"
+      },
+      "sha256": "2ace50e6c36346387199b748e031a21b1a21ba9947323019a82318c7fa206ed8",
+      "bytes": 1838
+    },
+    "contact_her_choose_aiaic_arranges_again.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_63e6b6a9e1a0923c8299",
+        "what": "her press (B) on another sale"
+      },
+      "sha256": "16e0edb1a3ef345b15a910daf509deafe078459da30204abb7a35549cd517e9d",
+      "bytes": 1826
+    },
+    "contact_her_choose_with_buyer.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_ae4238b29c2b49e7774f",
+        "what": "her press: Show me the buyer's number"
+      },
+      "sha256": "b671038ba4a7963000424d81f962e16ebafd95ae2a899716c5e7105b440177cc",
+      "bytes": 1758
+    },
+    "contact_her_mine_a_not_offered.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_a70d774bace5a9f20956",
+        "what": "a buyer with no business number: (A) not offered, why; (B) offered",
+        "left_out": "2"
+      },
+      "sha256": "ec19daff6286282ac7bb7058c3b37475898afdf14fa0ee4b11eecb89ea43ed86",
+      "bytes": 77058
+    },
+    "contact_her_mine_aiaic_arranged.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_2ed09c053626c101e063",
+        "what": "the team arranged the pickup for a day",
+        "pickup_on": "2026-12-06",
+        "left_out": "1"
+      },
+      "sha256": "87847daf673efbe45a9e6c880d9414eda5c05ff6142530956b3fa10273374cbc",
+      "bytes": 50298
+    },
+    "contact_her_mine_aiaic_gave_up.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_63e6b6a9e1a0923c8299",
+        "what": "the team could not reach her",
+        "left_out": "1"
+      },
+      "sha256": "5167023624db62c4101b54a79652641b9a3f7ae5fe3bb72a403335c6255bac38",
+      "bytes": 59083
+    },
+    "contact_her_mine_aiaic_talking.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_2ed09c053626c101e063",
+        "what": "the team spoke with her",
+        "left_out": "1"
+      },
+      "sha256": "8532cc45511144f33b8598409b1e49e7d4c57262788b3fb4a9df984f8c141dc5",
+      "bytes": 50241
+    },
+    "contact_her_mine_aiaic_tried.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_2ed09c053626c101e063",
+        "what": "the team looked at her number once and tried to call her",
+        "left_out": "1"
+      },
+      "sha256": "2ed423506409824266f937dccf230c32d46d58d26a6a0396f647821dfa45850d",
+      "bytes": 50272
+    },
+    "contact_her_mine_aiaic_waiting.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_2ed09c053626c101e063",
+        "what": "her sale after (B): her number's last two digits and her call code, nobody has looked",
+        "left_out": "1"
+      },
+      "sha256": "0150e2c00c5927ff373abb312de161d4e9c54f6b8b1c2ebdbdc96fb32047381e",
+      "bytes": 50243
+    },
+    "contact_her_mine_consumer.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_012764afb0fca083a896",
+        "what": "a buyer who is a person buying for themselves: neither option",
+        "left_out": "2"
+      },
+      "sha256": "ca8afd8faea616810b441fef4b8637faf791c1c7815ddf0541e20ac97806b09a",
+      "bytes": 86861
+    },
+    "contact_her_mine_ended_report_stop.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_2ed09c053626c101e063",
+        "what": "her sharing ended by her report's stop",
+        "left_out": "1"
+      },
+      "sha256": "a874ae18143ad97c536e214915f362441af2ee8150a2b534705f49023078f273",
+      "bytes": 50283
+    },
+    "contact_her_mine_ended_she_stopped.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_63e6b6a9e1a0923c8299",
+        "what": "she stopped sharing",
+        "left_out": "1"
+      },
+      "sha256": "6152caf6d815c3a45a1a981fc539e6e3bbbe497520127a594ca9dfbd1fa6aff2",
+      "bytes": 59093
+    },
+    "contact_her_mine_none.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_ae4238b29c2b49e7774f",
+        "what": "her sale before her choice: both options offered, nothing chosen"
+      },
+      "sha256": "277d155e4d1bf336df2b0763524842a01acc1a1239bdefd4f989b5b49ce43443",
+      "bytes": 41317
+    },
+    "contact_her_mine_order_closed.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_5b4ac0de5c547d74aa45",
+        "what": "her sale called off",
+        "left_out": "2"
+      },
+      "sha256": "b08663a16526d12243cc4ac395d65233649fbe5f4b4c9fecf1589cf466dd6984",
+      "bytes": 95529
+    },
+    "contact_her_mine_path_off.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_5a5569de6e4e98fa2739",
+        "what": "the path off for real orders on this server: no option"
+      },
+      "sha256": "a10edc18c280e8efad420394c5408cf019b8856256f9a96af98d5b47a5b25684",
+      "bytes": 107722
+    },
+    "contact_her_mine_with_buyer.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_ae4238b29c2b49e7774f",
+        "what": "her sale after (A): the buyer's business number (left out here), no number of hers",
+        "left_out": "1"
+      },
+      "sha256": "40b367533892fbc4dc8b840f23ca8dc65ecb51b00d94fd93bed138b5abf710ad",
+      "bytes": 41460
+    },
+    "contact_her_notices.json": {
+      "route": "GET /notifications",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_2ed09c053626c101e063",
+        "what": "her notices of what AIAIC's team did on this sale's contact path"
+      },
+      "sha256": "411d16bf3b4b415f74b1e01623600f0c8719318181f98b45843988799e3144dc",
+      "bytes": 4947
+    },
+    "contact_her_practice_choose_aiaic_arranges.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_913dc98d5e48749f325e",
+        "what": "her practice choice (B), no number"
+      },
+      "sha256": "dc21692c765e90108380f69a2d65cc01c25a922907d99e7d1a9fab2958e21c20",
+      "bytes": 1695
+    },
+    "contact_her_practice_choose_with_buyer.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_7d18202735fb1cd3dc9a",
+        "what": "her practice choice (A)"
+      },
+      "sha256": "1a7a319df2588c924260fe622862ed72ab5d2d52270bf6684044ac0c50ba4cd6",
+      "bytes": 1673
+    },
+    "contact_her_practice_mine_aiaic_arranges.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_913dc98d5e48749f325e",
+        "what": "her practice sale after (B): no hint, no call code"
+      },
+      "sha256": "d58dea966446a4af90ad4ef4e9d98b5ede8254e8d745fe2958154e7ab6c34e9e",
+      "bytes": 40211
+    },
+    "contact_her_practice_mine_none.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_913dc98d5e48749f325e",
+        "what": "her practice sale before her choice: both options offered, nothing chosen"
+      },
+      "sha256": "30637920a23b13a7004300845af7f9df78634f7804be47980566073aa3ef98ee",
+      "bytes": 40184
+    },
+    "contact_her_practice_mine_with_buyer.json": {
+      "route": "GET /farmer/trade",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_7d18202735fb1cd3dc9a",
+        "what": "her practice sale after (A): AIAIC's rehearsal words, no buyer's number"
+      },
+      "sha256": "eea9ba17365dd63d09cf5fd190f38994ed7e8a9b82ba704a6a7a4b4df8e80d86",
+      "bytes": 49081
+    },
+    "contact_her_practice_refused_number.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 422,
+      "scene": {
+        "order_id": "ord_913dc98d5e48749f325e",
+        "what": "a number sent for a practice sale: refused, nothing kept"
+      },
+      "sha256": "2aa33420571a3c38bdf5ee2979ce0dabfc289158ee70cfbd0efa5e6441b2a3dd",
+      "bytes": 1508
+    },
+    "contact_her_refused_aiaic_not_offered.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 409,
+      "scene": {
+        "order_id": "ord_012764afb0fca083a896",
+        "what": "(B) not offered for this buyer"
+      },
+      "sha256": "11a770ea1f14f29a0aad6b9f1b73351132858467167ba371b526f429d6080600",
+      "bytes": 1821
+    },
+    "contact_her_refused_no_number_for_this_choice.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 422,
+      "scene": {
+        "order_id": "ord_50f37433cfa00276bd09",
+        "what": "(A) with a number"
+      },
+      "sha256": "410fa227898cea4e06a5a2e900bdec68a5885deac99dde71cc8eec63702d0456",
+      "bytes": 1511
+    },
+    "contact_her_refused_not_a_mobile.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 422,
+      "scene": {
+        "order_id": "ord_50f37433cfa00276bd09",
+        "what": "(B) with a number that is no mobile number"
+      },
+      "sha256": "7c4f72e66640a37e6217d5304bd6bab8f7f693e021153660bf43c3156465bdcc",
+      "bytes": 1600
+    },
+    "contact_her_refused_not_configured.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 409,
+      "scene": {
+        "order_id": "ord_5a5569de6e4e98fa2739",
+        "what": "a setting the path needs missing"
+      },
+      "sha256": "f0336b656ef4b7645aa5cd83e8bbb82ec98438e77e874f3f2a053bfd7f8abc1e",
+      "bytes": 1533
+    },
+    "contact_her_refused_notice_changed.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 409,
+      "scene": {
+        "order_id": "ord_50f37433cfa00276bd09",
+        "what": "her press naming a notice AIAIC no longer holds: the current notice comes back"
+      },
+      "sha256": "9932e832b5380c2bc2bf04d5b866bfe7611fe34c442e03fa0e01ea5fb958c911",
+      "bytes": 23967
+    },
+    "contact_her_refused_number_required.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 422,
+      "scene": {
+        "order_id": "ord_50f37433cfa00276bd09",
+        "what": "(B) with no number"
+      },
+      "sha256": "aa69f912ea75213f9ebf2b0b5459b797ec5276f3d9a01aad71ac869941b55c24",
+      "bytes": 1489
+    },
+    "contact_her_refused_order_closed.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 409,
+      "scene": {
+        "order_id": "ord_5b4ac0de5c547d74aa45",
+        "what": "a choice on a called-off sale"
+      },
+      "sha256": "af483f148e682489ac0698cd930a1984674447fe9d8d699c09d13c2e299a348e",
+      "bytes": 1499
+    },
+    "contact_her_refused_path_off.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 409,
+      "scene": {
+        "order_id": "ord_5a5569de6e4e98fa2739",
+        "what": "a choice while the path is off"
+      },
+      "sha256": "3212ddb2a9aa926b44cca3573caf56e805ac2f281aab497add0ac6fa3a9a4e05",
+      "bytes": 1608
+    },
+    "contact_her_refused_read_back_required.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 422,
+      "scene": {
+        "order_id": "ord_50f37433cfa00276bd09",
+        "what": "(B) with her number not shown back to her"
+      },
+      "sha256": "456851bb485a1a9553706bec01c1d311c3e8e44c7b9ecda22d4534ffc10968b7",
+      "bytes": 1553
+    },
+    "contact_her_refused_reason_not_for_this_choice.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact/report",
+      "status": 422,
+      "scene": {
+        "order_id": "ord_2ed09c053626c101e063",
+        "what": "her report that the buyer's number does not answer, on a sale where she chose (B)"
+      },
+      "sha256": "66b35778a1fc7204486cb0f652cb182832febe0f43fcecc96177585e601d0604",
+      "bytes": 1546
+    },
+    "contact_her_refused_too_many_changes.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 429,
+      "scene": {
+        "order_id": "ord_50f37433cfa00276bd09",
+        "what": "a sixth change in a day"
+      },
+      "sha256": "a35c0a4c362a4620d93a34c6b3947474dcef21ecf591e8afa90b97a74c7a49f2",
+      "bytes": 1514
+    },
+    "contact_her_refused_with_buyer_not_offered.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact",
+      "status": 409,
+      "scene": {
+        "order_id": "ord_a70d774bace5a9f20956",
+        "what": "(A) not offered for this buyer"
+      },
+      "sha256": "e5701025cb712b5f0224d4515a940b32dd51a2d37bc15f7b6b466dea4e6ce360",
+      "bytes": 1693
+    },
+    "contact_her_report_buyer_not_answering.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact/report",
+      "status": 201,
+      "scene": {
+        "order_id": "ord_ae4238b29c2b49e7774f",
+        "what": "her report under (A): the buyer's number does not answer; only keep it"
+      },
+      "sha256": "ab44fd8023b775b9ec91580247ce91a430f04a6aed9ee9c933a1c869e8b48b07",
+      "bytes": 1767
+    },
+    "contact_her_report_not_kept.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact/report",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_ae4238b29c2b49e7774f",
+        "what": "a fourth report on one sale in a day: not kept"
+      },
+      "sha256": "7ece6cd78a2577da9de409b80e7442d63418e761d0c7627443d75b3d1b7974b7",
+      "bytes": 1694
+    },
+    "contact_her_report_path_off.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact/report",
+      "status": 409,
+      "scene": {
+        "order_id": "ord_5a5569de6e4e98fa2739",
+        "what": "a report while the path is off, nothing shared"
+      },
+      "sha256": "ed8e7151e4d9703ed6581179883a7aa413649bf1ec199f75d90e86c1c4d07a4f",
+      "bytes": 1591
+    },
+    "contact_her_report_stop_too.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact/report",
+      "status": 201,
+      "scene": {
+        "order_id": "ord_2ed09c053626c101e063",
+        "what": "her report under (B), AIAIC may speak to the buyer, and her number stopped too"
+      },
+      "sha256": "d1c655432af34e182a8eefadab5c304e0d24e1037bee0c6fed8287f087f25b67",
+      "bytes": 1768
+    },
+    "contact_her_stop.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact/stop",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_63e6b6a9e1a0923c8299",
+        "what": "her press: Stop sharing my number"
+      },
+      "sha256": "a444bd815ad050814051aad1c0139130d457a534965a929cac505acc87b49de3",
+      "bytes": 1603
+    },
+    "contact_her_stop_nothing_shared.json": {
+      "route": "POST /farmer/trade/orders/{order_id}/contact/stop",
+      "status": 200,
+      "scene": {
+        "order_id": "ord_63e6b6a9e1a0923c8299",
+        "what": "her press again: nothing is shared now"
+      },
+      "sha256": "71086e694e6f840dd6922fd30b52b2c79e533c2d0d5c0a10b08e0212bf5c7b74",
+      "bytes": 1609
+    }
+  }
+}

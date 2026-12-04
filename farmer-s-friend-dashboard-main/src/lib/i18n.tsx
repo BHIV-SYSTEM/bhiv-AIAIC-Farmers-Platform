@@ -53,6 +53,8 @@ const en: Dict = {
   "result.open": "See full details",
   "result.back": "Change my details",
   "result.retry": "Try again",
+  // lane A3, 3 Dec 2026 (the Crowe round's T2-ANN-07): her money page's button reads her sales again; nothing failed
+  "payments.check_again": "Check again",
   "result.loading": "Reading today's data…",
   "result.empty.title": "No advice for this choice",
   "result.empty.body":
@@ -147,6 +149,12 @@ const en: Dict = {
   "footer.privacy": "Privacy Policy",
   "footer.refund": "Cancellation & Refund Policy",
   "footer.operated_by": "Operated by {name}",
+  // lane A3, 3 Dec 2026 (lane AD's list of 23 Nov 2026): the operator's legal name (equal to BUSINESS.legalName, held by
+  // a test), the bottom menu's name, the two helplines' names (their numbers stay beside them)
+  "footer.company": "BLACKHOLE INFIVERSE LLP",
+  "nav.menu": "Main menu",
+  "help.kcc.name": "Kisan Call Centre",
+  "help.telemanas.name": "Tele-MANAS",
   "policy.in_english": "This policy is in English.",
   "policy.info_in_english": "This page is in English.",
   "home.what": "For a guest, selling here is practice only.",
@@ -180,6 +188,11 @@ const en: Dict = {
   "listing.status.ORDERED": "Order Confirmed",
   "listing.status.DELISTED": "Delisted",
   "order.list.title": "Buyer Offers & Orders",
+  // lane A3, 3 Dec 2026 (lane AD's list of 23 Nov 2026): four keys her offers and listings pages read
+  "order.list.subtitle": "Offers from buyers for your lots, and your confirmed orders.",
+  "order.empty.title": "No offers or orders",
+  "order.empty.body": "When a buyer makes an offer on one of your lots, it is shown here.",
+  "failure.request_failed.title": "This could not be loaded",
   "order.detail.title": "Purchase Order Details",
   "order.financial.title": "Commercials & Settlement Breakdown",
   "order.action.accept": "Accept Order",
@@ -281,9 +294,9 @@ const en: Dict = {
   "persistence.notice.title": "Backend Persistence Architecture Notice",
   "persistence.notice.body":
     "Listings and orders are persisted in the backend server file store (data/transactions.json). State is preserved across page refreshes and server reboots.",
-  // lane AN, item 2 (push 2b-2): a demo store write its file did not take (the development server only)
+  // lane AN, item 2 (27 Nov 2026): a demo store write its file did not take (the development server only)
   "demo.not_saved": "This was not saved. Try again.",
-  // lane AN, item 3 (push 2b-2): after a deploy, a page that called an old server function
+  // lane AN, item 3 (27 Nov 2026): after a deploy, a page that called an old server function
   "app.updated.line": "The app was updated.",
   "app.updated.opening": "Opening the new version…",
   "app.updated.open": "Open the new version",
@@ -376,10 +389,10 @@ const en: Dict = {
   "financial.transport.deductedNote":
     "Deducted as an advisory estimate based on average regional mandi distance",
   "transport.card.title": "Transport & Logistics Information",
-  "transport.partner.planned": "Planned Partner: WheelsEye Logistics Network",
-  "transport.partner.plannedSub":
-    "Direct WheelsEye API quoting and GPS booking is undergoing backend integration by the engineering team.",
-  "transport.quote.unconnected": "Live transport quote not connected yet",
+  "transport.partner.prototype": "Prototype card: WheelsEye Logistics Network is not connected",
+  "transport.partner.prototypeSub":
+    "No WheelsEye quote or booking reaches this app: AIAIC arranges transport through its own trip steps.",
+  "transport.quote.unconnected": "Live transport quote: not connected",
   "transport.quote.approxNote":
     "This is an approximate regional rate based on average mandi distance, not a live WheelsEye booking quote.",
   "transport.pickup": "Pickup Location",
@@ -403,7 +416,7 @@ const en: Dict = {
   "payment.step.disbursementPending": "Disbursement Awaiting Inspection",
   "bank.card.title": "Payout Bank Details",
   "bank.prototype.notice":
-    "Prototype Setup Form: Banking gateway is pending backend deployment. Account details are not saved to disk or storage.",
+    "Prototype Setup Form: no banking gateway is connected to it (your payout details are given on AIAIC's payout form). Account details are not saved to disk or storage.",
   "bank.field.holder": "Account Holder Name",
   "bank.field.holderPlaceholder": "Name as per Bank Passbook",
   "bank.field.accountNumber": "Bank Account Number",
@@ -411,7 +424,7 @@ const en: Dict = {
   "bank.field.ifsc": "IFSC Code",
   "bank.btn.fillDemo": "Fill Synthetic Test Data",
   "bank.btn.clear": "Clear Form",
-  "bank.status.pending": "Bank verification gateway pending backend connection",
+  "bank.status.unconnected": "Bank verification gateway: not connected (prototype)",
   "bank.status.validPreview": "Account details validated (in-memory preview only)",
   "bank.err.mismatch": "Account numbers do not match",
   "bank.err.invalidAccount": "Account number must be 9 to 18 digits",
@@ -472,6 +485,7 @@ const hi: Dict = {
   "result.open": "पूरी जानकारी देखें",
   "result.back": "जानकारी बदलें",
   "result.retry": "फिर कोशिश करें",
+  "payments.check_again": "फिर से देखें",
   "result.loading": "आज के आँकड़े पढ़ रहे हैं…",
   "result.empty.title": "इस चुनाव के लिए सलाह नहीं",
   "result.empty.body":
@@ -566,6 +580,10 @@ const hi: Dict = {
   "footer.privacy": "गोपनीयता नीति",
   "footer.refund": "रद्दीकरण और धनवापसी नीति",
   "footer.operated_by": "{name} द्वारा संचालित",
+  "footer.company": "ब्लैकहोल इन्फिवर्स एलएलपी",
+  "nav.menu": "मुख्य मेनू",
+  "help.kcc.name": "किसान कॉल सेंटर",
+  "help.telemanas.name": "टेली-मानस",
   "policy.in_english": "यह नीति अंग्रेज़ी में है।",
   "policy.info_in_english": "यह जानकारी अंग्रेज़ी में है।",
   "home.what": "अतिथि के लिए यहाँ बिक्री सिर्फ़ अभ्यास है।",
@@ -599,6 +617,10 @@ const hi: Dict = {
   "listing.status.ORDERED": "ऑर्डर स्वीकृत",
   "listing.status.DELISTED": "हटा दिया गया",
   "order.list.title": "खरीदार ऑफर और ऑर्डर",
+  "order.list.subtitle": "आपके लॉट के लिए खरीदारों के ऑफ़र, और आपके पक्के ऑर्डर।",
+  "order.empty.title": "कोई ऑफ़र या ऑर्डर नहीं",
+  "order.empty.body": "जब कोई खरीदार आपके किसी लॉट पर ऑफ़र देता है, तो वह यहाँ दिखता है।",
+  "failure.request_failed.title": "यह खुल नहीं सका",
   "order.detail.title": "खरीद ऑर्डर विवरण",
   "order.financial.title": "भुगतान एवं मूल्य विवरण",
   "order.action.accept": "ऑर्डर स्वीकार करें",
@@ -785,10 +807,10 @@ const hi: Dict = {
   "financial.transport.statusUnavailable": "परिवहन दर अनुपलब्ध",
   "financial.transport.deductedNote": "औसत क्षेत्रीय मंडी दूरी के आधार पर सलाहकार कटौती",
   "transport.card.title": "परिवहन और लॉजिस्टिक्स जानकारी",
-  "transport.partner.planned": "योजित भागीदार: व्हील्सआई लॉजिस्टिक्स नेटवर्क",
-  "transport.partner.plannedSub":
-    "व्हील्सआई एपीआई दरें और जीपीएस ट्रैकिंग का बैकएंड एकीकरण अभी चल रहा है।",
-  "transport.quote.unconnected": "लाइव परिवहन दर अभी कनेक्ट नहीं है",
+  "transport.partner.prototype": "प्रोटोटाइप कार्ड: व्हील्सआई लॉजिस्टिक्स नेटवर्क जुड़ा नहीं है",
+  "transport.partner.prototypeSub":
+    "इस ऐप तक व्हील्सआई की कोई दर या बुकिंग नहीं पहुँचती: AIAIC परिवहन अपनी यात्रा के चरणों से तय करता है।",
+  "transport.quote.unconnected": "लाइव परिवहन दर: जुड़ा नहीं है",
   "transport.quote.approxNote":
     "यह औसत मंडी दूरी पर आधारित एक अनुमानित क्षेत्रीय दर है, लाइव व्हील्सआई बुकिंग दर नहीं।",
   "transport.pickup": "पिकअप स्थान",
@@ -812,7 +834,7 @@ const hi: Dict = {
   "payment.step.disbursementPending": "निरीक्षण के बाद भुगतान देय",
   "bank.card.title": "भुगतान बैंक विवरण",
   "bank.prototype.notice":
-    "प्रोटोटाइप सेटअप फॉर्म: बैंकिंग गेटवे बैकएंड डिप्लॉयमेंट लंबित है। खाता विवरण डिस्क या स्टोरेज में सहेजा नहीं जाता है।",
+    "प्रोटोटाइप सेटअप फॉर्म: इससे कोई बैंकिंग गेटवे नहीं जुड़ा है (आपका भुगतान विवरण AIAIC के भुगतान फ़ॉर्म पर दिया जाता है)। खाता विवरण डिस्क या स्टोरेज में सहेजा नहीं जाता है।",
   "bank.field.holder": "खाताधारक का नाम",
   "bank.field.holderPlaceholder": "बैंक पासबुक के अनुसार नाम",
   "bank.field.accountNumber": "बैंक खाता संख्या",
@@ -820,7 +842,7 @@ const hi: Dict = {
   "bank.field.ifsc": "आईएफएससी कोड",
   "bank.btn.fillDemo": "परीक्षण डेटा भरें",
   "bank.btn.clear": "फ़ॉर्म साफ़ करें",
-  "bank.status.pending": "बैंक सत्यापन गेटवे बैकएंड कनेक्शन लंबित है",
+  "bank.status.unconnected": "बैंक सत्यापन गेटवे: जुड़ा नहीं है (प्रोटोटाइप)",
   "bank.status.validPreview": "खाता विवरण मान्य (केवल मेमोरी पूर्वावलोकन)",
   "bank.err.mismatch": "खाता संख्या मेल नहीं खाती",
   "bank.err.invalidAccount": "खाता संख्या 9 से 18 अंकों की होनी चाहिए",
@@ -880,6 +902,7 @@ const mr: Dict = {
   "result.open": "पूर्ण माहिती पहा",
   "result.back": "माहिती बदला",
   "result.retry": "पुन्हा प्रयत्न करा",
+  "payments.check_again": "पुन्हा पाहा",
   "result.loading": "आजची आकडेवारी वाचत आहे…",
   "result.empty.title": "या निवडीसाठी सल्ला नाही",
   "result.empty.body":
@@ -974,6 +997,10 @@ const mr: Dict = {
   "footer.privacy": "गोपनीयता धोरण",
   "footer.refund": "रद्द करणे व परतावा धोरण",
   "footer.operated_by": "{name} द्वारे चालवले जाते",
+  "footer.company": "ब्लॅकहोल इन्फिव्हर्स एलएलपी",
+  "nav.menu": "मुख्य मेनू",
+  "help.kcc.name": "किसान कॉल सेंटर",
+  "help.telemanas.name": "टेली-मानस",
   "policy.in_english": "हे धोरण इंग्रजीत आहे.",
   "policy.info_in_english": "ही माहिती इंग्रजीत आहे.",
   "home.what": "पाहुण्यासाठी येथे विक्री फक्त सरावासाठी आहे.",
@@ -1007,6 +1034,10 @@ const mr: Dict = {
   "listing.status.ORDERED": "ऑर्डर निश्चित",
   "listing.status.DELISTED": "वगळले",
   "order.list.title": "खरेदीदार ऑफर्स आणि ऑर्डर्स",
+  "order.list.subtitle": "तुमच्या लॉटसाठी खरेदीदारांच्या ऑफर्स, आणि तुमच्या पक्क्या ऑर्डर्स.",
+  "order.empty.title": "कोणतीही ऑफर किंवा ऑर्डर नाही",
+  "order.empty.body": "खरेदीदाराने तुमच्या एखाद्या लॉटवर ऑफर दिली की ती इथे दिसते.",
+  "failure.request_failed.title": "हे उघडता आले नाही",
   "order.detail.title": "खरेदी ऑर्डर तपशील",
   "order.financial.title": "देयक आणि किंमत तपशील",
   "order.action.accept": "ऑर्डर स्वीकारा",
@@ -1195,10 +1226,10 @@ const mr: Dict = {
   "financial.transport.statusUnavailable": "वाहतूक दर उपलब्ध नाही",
   "financial.transport.deductedNote": "सरासरी प्रादेशिक बाजार अंतरावर आधारित सल्लागार कपात",
   "transport.card.title": "वाहतूक आणि लॉजिस्टिक्स माहिती",
-  "transport.partner.planned": "नियोजित भागीदार: व्हील्सआय लॉजिस्टिक्स नेटवर्क",
-  "transport.partner.plannedSub":
-    "थेट व्हील्सआय एपीआय दर आणि जीपीएस बुकिंगचे बॅकएंड एकत्रीकरण सुरू आहे.",
-  "transport.quote.unconnected": "थेट वाहतूक दर अद्याप जोडलेला नाही",
+  "transport.partner.prototype": "प्रोटोटाइप कार्ड: व्हील्सआय लॉजिस्टिक्स नेटवर्क जोडलेले नाही",
+  "transport.partner.prototypeSub":
+    "व्हील्सआयचा कोणताही दर किंवा बुकिंग या ॲपपर्यंत पोहोचत नाही: AIAIC वाहतूक आपल्या प्रवासाच्या टप्प्यांतून ठरवते.",
+  "transport.quote.unconnected": "थेट वाहतूक दर: जोडलेला नाही",
   "transport.quote.approxNote":
     "हा सरासरी बाजार अंतरानुसार अंदाजे प्रादेशिक दर आहे, थेट व्हील्सआय बुकिंग दर नाही.",
   "transport.pickup": "पिकअप ठिकाण",
@@ -1222,7 +1253,7 @@ const mr: Dict = {
   "payment.step.disbursementPending": "तपासणीनंतर वितरण देय",
   "bank.card.title": "पेमेंट बँक तपशील",
   "bank.prototype.notice":
-    "प्रोटोटाइप सेटअप फॉर्म: बँकिंग गेटवे बॅकएंड डिप्लॉयमेंट प्रलंबित आहे. खात्याची माहिती डिस्कवर साठवली जात नाही.",
+    "प्रोटोटाइप सेटअप फॉर्म: याला कोणताही बँकिंग गेटवे जोडलेला नाही (तुमचे पेमेंट तपशील AIAIC च्या पेमेंट फॉर्मवर दिले जातात). खात्याची माहिती डिस्कवर साठवली जात नाही.",
   "bank.field.holder": "खातेदाराचे नाव",
   "bank.field.holderPlaceholder": "बँक पासबुकाप्रमाणे नाव",
   "bank.field.accountNumber": "बँक खाते क्रमांक",
@@ -1230,7 +1261,7 @@ const mr: Dict = {
   "bank.field.ifsc": "आयएफएससी (IFSC) कोड",
   "bank.btn.fillDemo": "चाचणी माहिती भरा",
   "bank.btn.clear": "माहिती खोडा",
-  "bank.status.pending": "बँक पडताळणी गेटवे बॅकएंड कनेक्शन प्रलंबित आहे",
+  "bank.status.unconnected": "बँक पडताळणी गेटवे: जोडलेला नाही (प्रोटोटाइप)",
   "bank.status.validPreview": "खाते तपशील तपासले (केवळ तात्पुरते पूर्वावलोकन)",
   "bank.err.mismatch": "खाते क्रमांक जुळत नाही",
   "bank.err.invalidAccount": "खाते क्रमांक ९ ते १८ अंकी असावा",
@@ -1283,8 +1314,14 @@ export function I18nProvider({
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
-    document.documentElement.lang = next;
   }, []);
+
+  // THE PAGE SAYS ITS LANGUAGE ON <html lang> (lane A3, 3 Dec 2026; lane AD's list of 23 Nov 2026): whatever set it, her
+  // stored choice read after hydration or a tap, the root element names the language the page is drawn in, so a screen
+  // reader and the phone's speech read Marathi and Hindi as such (before, only a tap set it: a stored choice left "en").
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const t = useCallback(
     (key: string, vars?: Record<string, string | number>) => {

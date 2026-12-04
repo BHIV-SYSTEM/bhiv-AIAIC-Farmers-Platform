@@ -93,8 +93,7 @@ function LocalOrdersPage() {
             <span>{t("nav.orders")}</span>
           </h1>
           <p className="mt-1 text-sm sm:text-base text-muted-foreground">
-            {t("order.list.subtitle") ||
-              "Matched buyer procurement offers and confirmed orders for your produce lots."}
+            {t("order.list.subtitle")}
           </p>
         </div>
 
@@ -123,13 +122,6 @@ function LocalOrdersPage() {
           <div className="min-w-0 text-sm">
             <h2 className="text-base font-bold text-foreground">{t("sandbox.notice.title")}</h2>
             <p className="mt-1 text-foreground/80 leading-relaxed">{t("sandbox.notice.body")}</p>
-            <p className="mt-2 text-xs font-semibold text-muted-foreground break-words">
-              Backend persistence active in{" "}
-              <code className="rounded bg-muted px-1 py-0.5 font-mono break-all">
-                data/transactions.json
-              </code>
-              . Live external buyer gateway integration is owned by Hemanth.
-            </p>
           </div>
         </div>
       </div>

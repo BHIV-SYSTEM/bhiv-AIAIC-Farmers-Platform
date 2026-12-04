@@ -120,6 +120,7 @@ export function Step({
   state,
   title,
   summary = null,
+  summaryLang = null,
   onChange = null,
   headingRef = null,
   testid,
@@ -134,6 +135,8 @@ export function Step({
   state: StepState;
   title: string;
   summary?: string | null;
+  /** the answer's own language when it is not the page's (a name printed only in English): marked, never translated */
+  summaryLang?: string | null;
   onChange?: (() => void) | null;
   headingRef?: Ref<HTMLHeadingElement> | ((el: HTMLElement | null) => void) | null;
   testid: string;
@@ -214,10 +217,17 @@ export function Step({
             {t("aiaic.kit.n_of", { n, total })}
           </span>
         ) : null}
+        {/* a done step's answer wraps between words, never inside one (the Crowe round's AUD-ANN-F7: "Nashik, Maharas|htra"
+            at 360 px): no min-w-0, so it keeps its longest word whole and moves under the question when the row is too
+            narrow; max-w-full (the check's A3C-07, 3 Dec 2026) caps that minimum at the row's width (a flex item's least
+            width is clamped by a definite max-width), so a token wider than the whole row (a long UPI ID) breaks inside
+            the row (break-words) and never pushes the page sideways */}
         {(done || again) && summary ? (
           <p
-            className="min-w-0 flex-1 break-words text-base font-bold text-foreground"
+            className="max-w-full flex-1 break-words text-base font-bold text-foreground"
             data-testid={`${testid}-summary`}
+            lang={summaryLang ?? undefined}
+            translate={summaryLang ? "no" : undefined}
           >
             {summary}
           </p>
@@ -282,11 +292,15 @@ export function ChoiceButton({
   pressed,
   onClick,
   testid,
+  lang,
 }: {
   label: string;
   pressed: boolean;
   onClick: () => void;
   testid?: string | undefined;
+  /** the label's own language when it is not the page's (a name its source prints only in English, as WDRA's warehouse
+   *  names): marked so, and never translated */
+  lang?: string | undefined;
 }) {
   return (
     <button
@@ -301,7 +315,9 @@ export function ChoiceButton({
           : "border-border bg-background text-foreground hover:bg-muted",
       )}
     >
-      <span className="min-w-0 break-words">{label}</span>
+      <span className="min-w-0 break-words" lang={lang} translate={lang ? "no" : undefined}>
+        {label}
+      </span>
       {pressed ? <Check aria-hidden className="size-5 shrink-0" /> : null}
     </button>
   );
@@ -319,7 +335,7 @@ export function ChoiceStep<T>({
   children = null,
 }: {
   label: string;
-  choices: readonly { value: T; label: string; testid?: string }[];
+  choices: readonly { value: T; label: string; testid?: string; lang?: string }[];
   pressed: (value: T) => boolean;
   onChoose: (value: T) => void;
   testid?: string;
@@ -343,6 +359,7 @@ export function ChoiceStep<T>({
           pressed={pressed(c.value)}
           onClick={() => void leave(() => onChoose(c.value))}
           testid={c.testid}
+          lang={c.lang}
         />
       ))}
       {children}
@@ -841,7 +858,8 @@ export function CheckStep({
             data-testid={`${testid}-part-${p.key}`}
           >
             <dt className="text-sm font-bold text-muted-foreground">{p.label}</dt>
-            <dd className="min-w-0 flex-1 break-words text-base font-bold text-foreground">
+            {/* as a done step's answer (AUD-ANN-F7; A3C-07): whole words, and a token wider than the row breaks in it */}
+            <dd className="max-w-full flex-1 break-words text-base font-bold text-foreground">
               {p.value}
             </dd>
             {p.onChange ? (

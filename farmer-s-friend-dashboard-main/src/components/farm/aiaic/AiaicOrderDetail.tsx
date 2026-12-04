@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { pageRef } from "@/lib/aiaic-contact";
 import { usePress } from "@/lib/aiaic-crisis";
 import { useDistrictPrice, useMyNotices } from "@/lib/aiaic-hooks";
 import {
@@ -33,6 +34,7 @@ import {
   paymentLine,
   quintalWords,
   quintals,
+  refundLines,
   rupees,
   sendingSaid,
   type AiaicOrder,
@@ -48,6 +50,7 @@ import { cn } from "@/lib/utils";
 import { ModeChip, ProblemCard, WithMine } from "./AiaicBits";
 import { GroupOfferSteps, GroupSaleSteps, type AnswerPress } from "./GroupPages";
 import { GroupAnswer, type GroupPrices } from "./GroupSteps";
+import { ContactCard } from "./ContactCard";
 import { PooledLine } from "./PooledLine";
 import { SaleJourney } from "./SaleJourney";
 import { SaleStepper } from "./SaleStepper";
@@ -458,6 +461,8 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
         <section className="rounded-3xl border-2 border-border bg-card p-4">
           <TermsLine code={order.terms_code} words={order.delivery_terms} />
         </section>
+        {/* her contact choice on this sale (lane A4; AIAIC's contract 17e), above the payment lines */}
+        <ContactCard order={order} path={data.mine.contact_path} crops={data.cropNames} />
         {/* the buyer's payment once a link exists; before it, her money step says how fast the buyer pays (the card's
             no-link line, "before you hand over", is false once a group's lot is collected) */}
         {order.payment.link_made ? <PaymentCard order={order} /> : null}
@@ -467,6 +472,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
           collectThenPay={collectThenPay}
           notice={(data.mine as { x_notice?: XNotice | null }).x_notice}
           calledOff={order.order_state === "cancelled"}
+          orderId={order.order_id}
         />
         <MoneyCard order={order} />
         {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b); where it opens, her ways'
@@ -489,7 +495,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
       <section className="rounded-3xl border-2 border-border bg-card p-4 shadow-sm sm:p-5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="font-mono text-xs font-bold text-primary">
-            {t("aiaic.sale.ref", { ref: order.order_id })}
+            {t("aiaic.sale.ref", { ref: pageRef(order.order_id) })}
           </span>
           {order.synthetic ? <ModeChip kind="practice" /> : null}
         </div>
@@ -531,6 +537,9 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
 
       <SaleJourney order={order} />
 
+      {/* her contact choice on this sale (lane A4; AIAIC's contract 17e), above the payment lines */}
+      <ContactCard order={order} path={data.mine.contact_path} crops={data.cropNames} />
+
       <PaymentCard order={order} />
       {/* WHAT SHE RECEIVES FROM AIAIC, BEFORE ANYTHING HAPPENS (28 Oct 2026), and where it goes */}
       <FromAiaicCard
@@ -539,6 +548,7 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
         collectThenPay={(data.mine as { collect_then_pay?: boolean }).collect_then_pay === true}
         notice={(data.mine as { x_notice?: XNotice | null }).x_notice}
         calledOff={order.order_state === "cancelled"}
+        orderId={order.order_id}
       />
       <MoneyCard order={order} />
       {/* her trip for this sale, and her ask where AIAIC takes one (29 Nov 2026, lane A2b); where it opens, her ways'
@@ -580,11 +590,17 @@ export function PaymentCard({ order }: { order: AiaicOrder }) {
       {line.notOnward ? (
         <p className="text-xs text-muted-foreground">{t("aiaic.pay.not_onward")}</p>
       ) : null}
-      {typeof order.payment.refund_owed_inr === "number" && order.payment.refund_owed_inr > 0 ? (
-        <p className="text-xs font-semibold text-foreground">
-          {t("aiaic.pay.refund_owed", { amount: rupees(order.payment.refund_owed_inr) })}
+      {/* what is owed back to the buyer, and the team's record of the buyer's refund, part or all (lane D1's refund
+          line), as AIAIC says them: never her money */}
+      {refundLines(t, order.payment).map((line) => (
+        <p
+          key={line}
+          className="text-xs font-semibold text-foreground"
+          data-testid="aiaic-pay-refund"
+        >
+          {line}
         </p>
-      ) : null}
+      ))}
     </section>
   );
 }

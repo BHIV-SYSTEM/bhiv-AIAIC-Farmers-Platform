@@ -1,0 +1,42 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/listings",
+    "at": "2026-12-03T05:56:27+00:00",
+    "status": 422,
+    "request": {
+      "body": {
+        "state": "mh",
+        "district": "Nashik",
+        "crop": "onion",
+        "quantity_q": 10,
+        "ask_price_per_q": 1800,
+        "price_confirmed": true,
+        "sell_notice_version": "sell-0"
+      }
+    },
+    "scene": {
+      "what": "her sale with a version AIAIC does not hold"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in sale_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: a practice farmer and a practice buyer (rehearsal data), Cashfree stood in for on the recording machine (its sandbox, test-only keys), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "detail": {
+      "reason_code": "unknown_sell_notice_version",
+      "message": "That sell sentence's version is not one AIAIC holds: show the current sentence, then send its version.",
+      "sell_notice_version": "sell-2",
+      "versions": [
+        "sell-1",
+        "sell-2"
+      ],
+      "values": {
+        "field": "sell_notice_version",
+        "sell_notice_version": "sell-2",
+        "versions": [
+          "sell-1",
+          "sell-2"
+        ]
+      }
+    }
+  }
+}

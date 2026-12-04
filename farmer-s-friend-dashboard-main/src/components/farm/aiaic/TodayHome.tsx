@@ -55,13 +55,16 @@ import {
 } from "@/lib/aiaic-today";
 import {
   buyerLine,
+  correctionWords,
   cropName,
   dayOf,
+  groupPaidWords,
   groupSaid,
   mineShown,
   moneySaid,
   quintalWords,
   rupees,
+  saleRef,
   type AiaicProblem,
   type LaneCode,
   type MineForScreen,
@@ -144,7 +147,20 @@ const MONEY: Record<MoneyState, { icon: LucideIcon; tone: Tone }> = {
  *  money moves on this sale" (RC2-ANN-1); else her money state's word. */
 function moneyWords(t: (k: string, v?: Record<string, string | number>) => string, m: MoneyNow) {
   const said = m.told ? moneySaid(t, m.told) : null;
-  return said ?? t(`aiaic.today.money.${m.state}`);
+  if (said) return said;
+  // A SALE CALLED OFF AFTER ITS BUYER PAID (the Crowe round's AUD-ANN-F10; lane A3, 3 Dec 2026): what goes back to the
+  // buyer, as her sale's own page says it, never "No money moves on this sale"; the team's record once all of it is
+  if (m.state === "stopped" && m.refund?.recorded === "all")
+    return t("aiaic.today.money.refund_recorded", { day: m.refund.day ?? "—" });
+  if (m.state === "stopped" && m.refund && m.refund.owedInr > 0)
+    return t("aiaic.today.money.refund_owed", { amount: rupees(m.refund.owedInr) });
+  // her money sent by the team's record of a smaller send (lane D1's WI-A11): its amount and day, never her whole amount
+  if (m.state === "sent" && m.smaller)
+    return t("aiaic.today.money.smaller_send", {
+      rs: rupees(m.smaller.amountInr),
+      day: m.smaller.day ?? "—",
+    });
+  return t(`aiaic.today.money.${m.state}`);
 }
 function payTone(state: string): { icon: LucideIcon; tone: Tone } {
   if (state === "paid") return { icon: Banknote, tone: "good" };
@@ -219,6 +235,8 @@ function stepLook(s: DeliveryStep): { icon: LucideIcon; tone: Tone; sayStatus: b
     return { icon: AlertTriangle, tone: "warn", sayStatus: s.status !== "done" };
   if (s.status === "done") return { icon: CheckCheck, tone: "good", sayStatus: true };
   if (s.status === "failed") return { icon: XCircle, tone: "stop", sayStatus: true };
+  // recorded in error and corrected by AIAIC's team (the Crowe round's T2B-09): never drawn as done
+  if (s.status === "corrected") return { icon: RotateCcw, tone: "todo", sayStatus: true };
   return { icon: Clock, tone: "todo", sayStatus: true };
 }
 
@@ -421,7 +439,9 @@ function SaleCard({ item, data }: { item: SaleNow; data: MineForScreen }) {
             {/* as her sale's own page says it; on a group sale while no link is made, the group page's money step,
                 never "before you hand over" (`paymentNow`, RC2-ANN-2): its blanks filled as that page fills them */}
             <Status icon={pay.icon} tone={pay.tone} code={item.payment.state}>
-              {groupSaid(t, item.payment)}
+              {/* the group page says AIAIC's own sentence for her money where AIAIC holds one, people's word among them
+                  (the Crowe round's AUD-ANN-F11), else the step's words: so does her home */}
+              {(item.payment.groupStep ? groupPaidWords(t, o) : null) ?? groupSaid(t, item.payment)}
             </Status>
           </dd>
         </div>
@@ -450,6 +470,9 @@ function SaleCard({ item, data }: { item: SaleNow; data: MineForScreen }) {
                       <Status icon={look.icon} tone={look.tone} code={`${s.stage}:${s.status}`}>
                         {t(`aiaic.today.stage.${s.stage}`)}
                         {look.sayStatus ? `: ${t(`aiaic.today.step.${s.status}`)}` : null}
+                        {s.status === "corrected" && correctionWords(t, s.reason)
+                          ? ` (${correctionWords(t, s.reason)})`
+                          : null}
                         {s.simulated ? (
                           <span data-testid="today-practice-step">
                             {" "}
@@ -628,14 +651,6 @@ function TaskInner({
 }
 
 /** Her saved farm as the advice page's address (the state goes with the place, F35), as the landing builds it. */
-/** A sale's short reference: the last six letters and digits of AIAIC's own order id (A5). */
-function saleRef(orderId: string): string {
-  return orderId
-    .replace(/[^A-Za-z0-9]/g, "")
-    .slice(-6)
-    .toUpperCase();
-}
-
 /** What her phone kept of a sale she started (A1), in her sale's own words: how much, the grade she gave, her price.
  *  Nothing is said of what she did not give. */
 function keptWords(

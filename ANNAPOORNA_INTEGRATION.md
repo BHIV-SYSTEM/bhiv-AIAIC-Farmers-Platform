@@ -175,10 +175,30 @@ no stage, price, payment or refusal out. Nothing to set.
 - **Her Pay** (route 21, `POST /farmer/trade/trips/{trip_id}/pay`), only while AIAIC says she can (`pay_possible`): its
   open link, else her press. A REAL trip asks her phone once, after AIAIC's one sentence in her language, and sends it
   with that sentence's version (`{phone, notice_version, shown_in}`); with no sentence there is no phone box and no
-  press. A PRACTICE trip asks no phone: AIAIC sends its sentence only for a real trip and still asks every press for a
-  version, so her server sends a practice press twice (the version `practice`, which AIAIC refuses before it writes
-  anything, then AIAIC's own version under the key `<key>:v`), and only for a press her page says is practice. The
-  phone is kept nowhere: not in the address, the phone's storage, the page's cache or a log.
+  press. A PRACTICE trip asks no phone and shows no sentence, so her server sends its press once with nothing but the
+  press (`{}`: AIAIC's route 21 takes a practice press with no version and no language since its lane D2 of 2 Dec 2026;
+  this app's two requests of 29 Nov 2026 went on 3 Dec 2026, lane A3), and only for a press her page says is practice.
+  Deploy AIAIC's route first: an AIAIC before it refuses the practice press (said to her as AIAIC's refusal; no link,
+  no money moved). The phone is kept nowhere: not in the address, the phone's storage, the page's cache or a log.
+- **Her lot's own trip** (lane A3, 3 Dec 2026; AIAIC's lane R7): asked from her open lot's page (route 20 `{listing_id,
+  to, wanted_on}`). Where it goes is a mandi from AIAIC's own nearby list (`GET /transport/nearby-mandis`; `to: {kind:
+  mandi, name, state, district}`, sent as AIAIC lists it) or a WDRA-registered warehouse of her lot's district from
+  AIAIC's WDRA list (`GET /places/wdra-warehouses` in her language; `to: {kind: warehouse, wdra_id}`, the registration
+  alone, never a name; each name as WDRA prints it, marked as English and never translated, with AIAIC's caveat before
+  she chooses and again at the check). A list AIAIC did not answer is said as that problem with Try again, never as an
+  empty list; a list read again that fails keeps AIAIC's last one; the place she chose is kept by its identity, and one
+  AIAIC no longer lists holds her press with a line. Then the day, a check that says a practice account's trip is
+  practice (or that AIAIC arranges real trips only while its owner has opened them), then one press. After the
+  transporter's yes her card offers "It arrived" (route 22 `{word: arrived}`: the delivery once a pickup is recorded;
+  else her word kept, said by AIAIC's `why_not_recorded`: no pickup yet, or the delivery recorded already) and "a
+  problem on the road" (`{word: problem, kind}`), each with Close. An offer AIAIC holds while her lot's own trip carries
+  it (`why_not_accept.code` `lot_on_its_trip`; her yes refused 409 with that code) is said in her words. "Stop selling
+  this" on a lot with a live trip says first that stopping calls that trip off unless its produce was picked up, and
+  after her press AIAIC's answer (`trip_called_off`; `refund_owed` only where AIAIC says so). A called-off trip's notice
+  (`trade_trip`) says why AIAIC called it off (its `reason_code`, from AIAIC's closed list) and, where AIAIC says so,
+  that what she paid is owed back (`refund_owed`). Her lot trip's contact (`POST /farmer/trade/trips/{id}/contact`, taken
+  by AIAIC only on a real trip under a published trip edition of her contact notice) is not drawn, by design: real trips
+  are off (`AIAIC_TRANSPORT_REAL_APPROVED` unset) and the trip edition's words are the owner's step.
 - **"I handed it over"** (route 22, `.../word` `{word: handed_over}`) at the pickup, once the trip is paid; **"Call it
   off"** (route 31, `.../call-off` `{reason_code}`) before the pickup (after the transporter's yes AIAIC's team decides
   it, `asked_of_the_team`).

@@ -41,8 +41,11 @@ export const BUSINESS = {
  * provider's payout form go with the form (D-294). 29 Nov 2026 (lane A2b's fix round, the check's A2b-02): its screens'
  * line says a phone number is asked only to pay for a real trip, and its Selling part says her trip: her phone typed once
  * at Pay and given to Cashfree through AIAIC for that payment, kept by neither app, and what the transporter sees.
+ * 3 Dec 2026 (lane A3's fix round, the check's A3C-09): its Selling part says her lot's own trip (the lot, the mandi or
+ * WDRA-registered warehouse, the day, her "It arrived" and a problem on the road), her "It reached me" kept as her own
+ * word, never checked and moving no money, and the version of the listing sentence kept with each lot.
  */
-export const PAGE_UPDATED = { privacy: "29 November 2026" } as const;
+export const PAGE_UPDATED = { privacy: "4 December 2026" } as const;
 
 /** Krishi Sampada (AIAIC), where real sales and their payments are made. Its home page links all its own policies. */
 export const AIAIC_SITE_URL = "https://krishisampada.blackholeinfiverse.com/";

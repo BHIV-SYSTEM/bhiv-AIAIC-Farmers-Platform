@@ -311,10 +311,16 @@ function suite(app: App, window: Window & typeof globalThis) {
   /** Her price read's answer held until a case lets it land (R2-4's VAP404-1: a slow read, or a crop changed at the check
    *  step, answered with the price step open); null, it lands at once. What it answers is taken when it is asked. */
   let priceHeld: Promise<void> | null = null;
+  /** Her records as AIAIC answers them when a case sets it (KA24: a sell sentence AIAIC holds); null, `MINE`. */
+  let mineAnswer: Record<string, unknown> | null = null;
+  /** AIAIC's answer to her sale when a case sets it and it answers (KA24); null or undefined, as below. */
+  let saleAnswer: ((sent: Record<string, unknown>) => unknown) | null = null;
+  /** Who is signed in, held until a case lets AIAIC's answer land (KA22: the form waits for the account); null, at once. */
+  let meHeld: Promise<void> | null = null;
   const answers = {
     getMyTrade: () => ({
       ok: true,
-      data: { mine: app.mineForBrowser(MINE), cropNames: {}, districtNames: {} },
+      data: { mine: app.mineForBrowser(mineAnswer ?? MINE), cropNames: {}, districtNames: {} },
     }),
     getPlacesDistricts: (sent: Record<string, unknown>) => {
       const r = shared.recordedTrip("districts", sent, {});
@@ -341,6 +347,9 @@ function suite(app: App, window: Window & typeof globalThis) {
     },
     sellProduce: (sent: Record<string, unknown>) => {
       sales.push(sent);
+      // a case's own answer for her sale (KA24: AIAIC's recorded refusal of a changed sell sentence), else as below
+      const own = saleAnswer?.(sent);
+      if (own) return own;
       if (sameSale(LISTED, sent))
         return {
           ok: true,
@@ -389,7 +398,8 @@ function suite(app: App, window: Window & typeof globalThis) {
             }),
           };
         // who is signed in: the practice farmer, or the account a case signs in (AUD-ANN-F1)
-        if (name === "whoAmI")
+        if (name === "whoAmI") {
+          if (meHeld) await meHeld;
           return {
             ...ctx,
             result: {
@@ -400,6 +410,7 @@ function suite(app: App, window: Window & typeof globalThis) {
               erasedNote: false,
             },
           };
+        }
         if (name && name in answers) {
           // her payout press exactly as her page hands it to its server function, before any validator (KA20P)
           if (name === "giveMyDestination") givenRaw.push(ctx["data"]);
@@ -2219,6 +2230,398 @@ function suite(app: App, window: Window & typeof globalThis) {
       } finally {
         account.username = "practice-farmer";
         window.localStorage.clear();
+      }
+    });
+  });
+
+  test("KA22 her sale's form waits for AIAIC to say who is signed in before it reads anything kept (no step drawn, nothing said as kept, nothing forgotten meanwhile), and another account signed in on the page opens a new form with nothing of the first's (lane A3, 3 Dec 2026: the Crowe round's RCN-ANN-2, the wait and the account key held by no test)", async () => {
+    await inStart(async () => {
+      const A = "practice-farmer-a";
+      const B = "practice-farmer-b";
+      const markA = app.today.accountMark(A) as string;
+      let release: () => void = () => undefined;
+      try {
+        window.localStorage.clear();
+        window.sessionStorage.clear();
+        app.today.keepSellAnswers(
+          markA,
+          {
+            state: "mh",
+            district: "nashik",
+            taluka: null,
+            crop: "onion",
+            quantity: 40,
+            grade: "none",
+            price: 3930,
+            step: "check",
+          },
+          "",
+          Date.now() - 30_000,
+        );
+        ok(window.localStorage.getItem(SELL_KEY), "A's answers are kept");
+        account.username = A;
+        meHeld = new Promise<void>((r) => {
+          release = r;
+        });
+        const a = await mountSale("/listing/new?step=check", "en", { keep: true });
+        try {
+          // the wait: AIAIC has not said who is signed in
+          noEl(a.step("crop"), "no step drawn before the account is known");
+          noEl(a.step("check"), "no check step drawn before the account is known");
+          noEl(
+            a.q('[data-testid="sell-kept"]'),
+            "nothing said as kept before the account is known",
+          );
+          ok(
+            window.localStorage.getItem(SELL_KEY),
+            "A's answers are not forgotten while the account is read",
+          );
+          await act(async () => release());
+          meHeld = null;
+          await openSettled(a, "check");
+          ok(a.q('[data-testid="sell-kept"]'), "then her own answers, said as kept");
+          // the key: another account signed in on the page (a sign-in reads her account again)
+          account.username = B;
+          await act(async () => {
+            await a.qc.invalidateQueries({ queryKey: ["aiaic-me"] });
+          });
+          await openSettled(a, "crop");
+          noEl(a.q('[data-testid="sell-kept"]'), "nothing of A's said as kept to B");
+          for (const id of ["crop", "quantity", "price"])
+            ok(a.stateOf(id) !== "done", `${id}: none of A's answers given to B`);
+        } finally {
+          await a.unmount();
+        }
+      } finally {
+        meHeld = null;
+        release();
+        account.username = "practice-farmer";
+        window.localStorage.clear();
+      }
+    });
+  });
+
+  test("KA23 her sale's form says her answers were kept only when one of HER answers was: a start her home kept, opened with nothing answered and opened again, says nothing was kept; kept answers holding her crop are said as kept (lane A3, 3 Dec 2026: the Crowe round's AUD-ANN-F12)", async () => {
+    await inStart(async () => {
+      const mark = app.today.accountMark("practice-farmer") as string;
+      try {
+        window.localStorage.clear();
+        window.sessionStorage.clear();
+        app.today.keepSellStart(mark, null, null, "", Date.now() - 30_000);
+        const first = await mountSale("/listing/new", "en", { keep: true });
+        try {
+          await openSettled(first, "crop");
+          await settle(300);
+        } finally {
+          await first.unmount();
+        }
+        ok(window.localStorage.getItem(SELL_KEY), "her start is kept, with the step she is at");
+        const again = await mountSale("/listing/new", "en", { keep: true });
+        try {
+          await openSettled(again, "crop");
+          noEl(
+            again.q('[data-testid="sell-kept"]'),
+            "nothing said as kept: she has answered nothing (her place is her profile's)",
+          );
+        } finally {
+          await again.unmount();
+        }
+        // the control: kept answers holding her own crop are said as kept
+        window.localStorage.clear();
+        app.today.keepSellAnswers(
+          mark,
+          {
+            state: "mh",
+            district: "nashik",
+            taluka: null,
+            crop: "onion",
+            quantity: null,
+            grade: "none",
+            price: null,
+            step: "quantity",
+          },
+          "",
+          Date.now() - 30_000,
+        );
+        const hers = await mountSale("/listing/new", "en", { keep: true });
+        try {
+          await openSettled(hers, "quantity");
+          ok(hers.q('[data-testid="sell-kept"]'), "her own crop, said as kept");
+        } finally {
+          await hers.unmount();
+        }
+      } finally {
+        window.localStorage.clear();
+      }
+    });
+  });
+
+  test("KA24 her check step shows AIAIC's sell sentence by its version and her sale sends that version (E-DR11; lane A3, 3 Dec 2026): AIAIC's current version in her words (en, mr, hi); AIAIC's refusal of a changed version said to her, the new words shown to read again, nothing sent again by itself, her next press a new one with the version she read; an AIAIC whose current words her app does not hold: the newest version it still takes that she can read; none she can read: her press held, said in her words; an AIAIC with no sell sentence: her earlier sentence and no version sent", async () => {
+    // AIAIC'S RECORDINGS (tests/tools/record_her_sale_answers.py at AIAIC 44ca2501): its sell sentence as GET
+    // /farmer/trade sends it, and its 422 of a version it does not hold; DERIVED here, and said: the suite's own empty
+    // records with that sell sentence put in (her form reads only `sell_notice` of it), and two sell sentences AIAIC
+    // could send (a current version this app holds no words for)
+    const rec = (name: string) =>
+      JSON.parse(
+        fs.readFileSync(path.join(here, "fixtures", "aiaic", `${name}.json`), "utf-8"),
+      ) as {
+        _recorded: { route: string; status: number };
+        answer: Record<string, unknown>;
+      };
+    const notice = rec("sale_her_mine_sell_notice");
+    const refused = rec("sale_her_sell_unknown_version");
+    assert.equal(notice._recorded.route, "GET /farmer/trade", "AIAIC's recorded records");
+    assert.equal(refused._recorded.status, 422, "AIAIC's recorded refusal");
+    const SN = notice.answer["sell_notice"] as { version: string; versions: string[] };
+    assert.equal(SN.version, "sell-2", "AIAIC's current sell sentence");
+    const withNotice = (sn: unknown) => ({ ...(MINE as Record<string, unknown>), sell_notice: sn });
+    const A = "practice-farmer";
+    const keepCheck = () => {
+      window.localStorage.clear();
+      window.sessionStorage.clear();
+      app.today.keepSellAnswers(
+        app.today.accountMark(A) as string,
+        {
+          state: "mh",
+          district: "nashik",
+          taluka: null,
+          crop: "onion",
+          quantity: 40,
+          grade: "none",
+          price: 3930,
+          step: "check",
+        },
+        "",
+        Date.now() - 30_000,
+      );
+    };
+    const toCheckWith = async (lang: Lang, sn: unknown) => {
+      mineAnswer = sn === undefined ? null : withNotice(sn);
+      keepCheck();
+      const p = await mountSale("/listing/new?step=check", lang, { keep: true });
+      await openSettled(p, "check");
+      return p;
+    };
+    await inStart(async () => {
+      try {
+        // AIAIC's current version, in her words, sent with her sale
+        for (const lang of ["en", "mr", "hi"] as const) {
+          const p = await toCheckWith(lang, SN);
+          try {
+            const shown = p.q('[data-testid="sell-notice"]');
+            assert.equal(
+              shown?.getAttribute("data-version"),
+              "sell-2",
+              `${lang}: the version shown`,
+            );
+            assert.equal(
+              shown?.textContent,
+              words(lang, "aiaic.sell.notice.sell-2"),
+              `${lang}: AIAIC's current sentence in her words`,
+            );
+            if (lang !== "en")
+              ok(
+                !/[A-Za-z]{2,}/.test((shown?.textContent ?? "").replace(/AIAIC/g, "")),
+                `${lang}: no English word but AIAIC's name`,
+              );
+            sales.length = 0;
+            await tap(press(p), "her sale's button");
+            assert.equal(sales.length, 1, `${lang}: one sale sent`);
+            assert.equal(
+              sales[0]?.["sell_notice_version"],
+              "sell-2",
+              `${lang}: with the version she read`,
+            );
+          } finally {
+            await p.unmount();
+          }
+        }
+        // AIAIC refuses the version as changed: said, the new words shown, nothing sent again by itself
+        const p = await toCheckWith("en", { version: "sell-1", versions: ["sell-1"] });
+        try {
+          assert.equal(
+            p.q('[data-testid="sell-notice"]')?.getAttribute("data-version"),
+            "sell-1",
+            "the words AIAIC said before",
+          );
+          sales.length = 0;
+          saleAnswer = (sent) =>
+            sent["sell_notice_version"] === "sell-1"
+              ? { ok: false, problem: app.refusalOf(422, refused.answer) }
+              : null;
+          await tap(press(p), "her sale's button");
+          await settle(300);
+          assert.equal(sales.length, 1, "one sale sent, never again by itself");
+          ok(p.q('[data-testid="sell-notice-changed"]'), "the changed words said to her");
+          assert.equal(
+            p.q('[data-testid="sell-notice"]')?.getAttribute("data-version"),
+            "sell-2",
+            "AIAIC's current words shown, to read again",
+          );
+          noEl(p.q('[data-testid="sell-done"]'), "nothing listed");
+          await tap(press(p), "her sale's button, again");
+          assert.equal(sales.length, 2, "her next press");
+          assert.equal(
+            sales[1]?.["sell_notice_version"],
+            "sell-2",
+            "with the version she read now",
+          );
+          ok(sales[1]?.["key"] !== sales[0]?.["key"], "a new press, under a new key");
+        } finally {
+          saleAnswer = null;
+          await p.unmount();
+        }
+        // a current version this app holds no words for, AIAIC still taking one it holds: that one
+        const q = await toCheckWith("en", { version: "sell-9", versions: ["sell-1", "sell-9"] });
+        try {
+          assert.equal(
+            q.q('[data-testid="sell-notice"]')?.getAttribute("data-version"),
+            "sell-1",
+            "the newest version AIAIC takes that she can read",
+          );
+          sales.length = 0;
+          await tap(press(q), "her sale's button");
+          assert.equal(sales[0]?.["sell_notice_version"], "sell-1", "sent with it");
+        } finally {
+          await q.unmount();
+        }
+        // none she can read: her press held, said
+        const r = await toCheckWith("en", { version: "sell-9", versions: ["sell-9"] });
+        try {
+          noEl(r.q('[data-testid="sell-notice"]'), "no sentence she cannot read");
+          ok(r.said().includes(words("en", "aiaic.sell.notice.unknown")), "why her press waits");
+          sales.length = 0;
+          await tap(press(r), "her sale's button");
+          assert.equal(sales.length, 0, "nothing sent");
+        } finally {
+          await r.unmount();
+        }
+        // an AIAIC with no sell sentence: her earlier sentence, no version sent
+        const s = await toCheckWith("en", undefined);
+        try {
+          assert.equal(
+            s.q('[data-testid="sell-notice"]')?.textContent,
+            words("en", "aiaic.sell.consent"),
+            "her earlier sentence",
+          );
+          sales.length = 0;
+          await tap(press(s), "her sale's button");
+          ok(
+            !("sell_notice_version" in (sales[0] ?? {})),
+            "no version sent to an AIAIC that holds none",
+          );
+        } finally {
+          await s.unmount();
+        }
+      } finally {
+        mineAnswer = null;
+        saleAnswer = null;
+        window.localStorage.clear();
+      }
+    });
+  });
+
+  test("KA25 her sale's press made while the phone has no network says so in her words, never as AIAIC not answering; her answers stay on the page and the card says so, with a person to call; nothing is sent by itself when the network is back, and her next press is the same press, under the same key (lane A3, builder 2, 3 Dec 2026: the Crowe round's T2-ANN-02 and T1-12 D6)", async () => {
+    const A = "practice-farmer";
+    const nav = window.navigator;
+    const offline = (off: boolean) => {
+      if (off) Object.defineProperty(nav, "onLine", { configurable: true, get: () => false });
+      else delete (nav as unknown as Record<string, unknown>)["onLine"];
+    };
+    await inStart(async () => {
+      try {
+        for (const lang of ["en", "mr"] as const) {
+          window.localStorage.clear();
+          window.sessionStorage.clear();
+          // her sale kept at its check step (AIAIC's recorded sale: onion, 40 quintals at Rs 3,930, Nashik)
+          app.today.keepSellAnswers(
+            app.today.accountMark(A) as string,
+            {
+              state: "mh",
+              district: "nashik",
+              taluka: null,
+              crop: "onion",
+              quantity: 40,
+              grade: "none",
+              price: 3930,
+              step: "check",
+            },
+            "",
+            Date.now() - 30_000,
+          );
+          const p = await mountSale("/listing/new?step=check", lang, { keep: true });
+          try {
+            await openSettled(p, "check");
+            const answers = () => p.q('[data-testid="sell-check"] dl')?.textContent ?? "";
+            const before = answers();
+            ok(before.length > 0, `${lang}: her answers at the check`);
+            sales.length = 0;
+            offline(true);
+            saleAnswer = () => {
+              throw new TypeError("Failed to fetch");
+            };
+            await tap(press(p), "her sale's button");
+            await settle(300);
+            assert.equal(sales.length, 1, `${lang}: tried once, at her press`);
+            const kept = await waitFor(
+              () => p.q('[data-testid="problem-kept"]'),
+              `${lang}: what stays, said`,
+            );
+            const card = kept.closest('[role="alert"]');
+            ok(card, `${lang}: on the problem card`);
+            const text = card.textContent ?? "";
+            ok(
+              text.includes(words(lang, "aiaic.problem.phone_offline")),
+              `${lang}: said as the phone's: ${text}`,
+            );
+            ok(
+              !text.includes(words(lang, "aiaic.problem.aiaic_unavailable")),
+              `${lang}: never as AIAIC not answering`,
+            );
+            // lane A4 (A4-UNAVAILABLE): nor as a press whose answer did not come back (its own code since 4 Dec 2026)
+            ok(
+              !text.includes(words(lang, "aiaic.problem.aiaic_answer_lost")),
+              `${lang}: never as AIAIC's answer not come back`,
+            );
+            assert.equal(
+              kept.textContent,
+              words(lang, "aiaic.problem.kept"),
+              `${lang}: her answers kept`,
+            );
+            ok(
+              p.q('[data-testid="problem-person"]')?.getAttribute("href")?.startsWith("tel:"),
+              `${lang}: a person to call`,
+            );
+            assert.equal(answers(), before, `${lang}: her answers on the page, as they were`);
+            noEl(p.q('[data-testid="sell-listed"]'), `${lang}: nothing listed`);
+            // the network back: nothing goes by itself; her next press is the same press
+            offline(false);
+            saleAnswer = null;
+            await settle(300);
+            assert.equal(
+              sales.length,
+              1,
+              `${lang}: nothing sent by itself when the network is back`,
+            );
+            await tap(press(p), "her sale's button, again");
+            await waitFor(() => p.q('[data-testid="sell-listed"]'), `${lang}: her sale listed`);
+            assert.equal(sales.length, 2, `${lang}: her next press sends it`);
+            assert.equal(
+              sales[1]?.["key"],
+              sales[0]?.["key"],
+              `${lang}: the same press, under the same key`,
+            );
+          } finally {
+            offline(false);
+            saleAnswer = null;
+            await p.unmount();
+          }
+        }
+      } finally {
+        offline(false);
+        saleAnswer = null;
+        window.localStorage.clear();
+        window.sessionStorage.clear();
       }
     });
   });

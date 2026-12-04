@@ -1,0 +1,24 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/offers/{offer_id}/accept",
+    "at": "2026-12-03T07:24:24+00:00",
+    "status": 409,
+    "request": {
+      "body": {}
+    },
+    "scene": {
+      "trip_id": "trp_08039aacd595a8fe2f27",
+      "listing_id": "lst_b4c9db27b7d4725c3311",
+      "offer_id": "ofr_4ff5d912547e7df14345",
+      "what": "her yes to that offer, refused while the trip carries her lot"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "detail": {
+      "reason_code": "lot_on_its_trip",
+      "message": "7 q of this lot is on the lot's own trip to a mandi or a warehouse: it is not sold through AIAIC while that trip stands. Call the trip off first (before its pickup), or sell only what is left beyond it (0 q)."
+    }
+  }
+}

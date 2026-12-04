@@ -1,0 +1,82 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/trips",
+    "at": "2026-12-03T07:24:20+00:00",
+    "status": 409,
+    "request": {
+      "body": {
+        "listing_id": "lst_5e5213b5e94c8c896504",
+        "to": {
+          "kind": "mandi",
+          "name": "Ramnagar APMC"
+        },
+        "wanted_on": "2026-12-06"
+      }
+    },
+    "scene": {
+      "listing_id": "lst_5e5213b5e94c8c896504",
+      "what": "a mandi name AIAIC lists twice"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "detail": {
+      "reason_code": "mandi_ambiguous",
+      "message": "More than one mandi in AIAIC's list goes by that name: say its district (candidates).",
+      "candidates": [
+        {
+          "mandi": "Ramnagar APMC",
+          "state": "madhya pradesh",
+          "district": "Maihar",
+          "district_key": "maihar",
+          "names": {
+            "en": "Ramnagar APMC",
+            "translated": {
+              "mr": false,
+              "hi": false
+            },
+            "mr": "Ramnagar बाजार समिती",
+            "hi": "Ramnagar मंडी"
+          },
+          "district_names": {
+            "en": "Maihar",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "मैहर",
+            "hi": "मैहर"
+          }
+        },
+        {
+          "mandi": "Ramnagar APMC",
+          "state": "madhya pradesh",
+          "district": "Satna",
+          "district_key": "satna",
+          "names": {
+            "en": "Ramnagar APMC",
+            "translated": {
+              "mr": false,
+              "hi": false
+            },
+            "mr": "Ramnagar बाजार समिती",
+            "hi": "Ramnagar मंडी"
+          },
+          "district_names": {
+            "en": "Satna",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "सतना",
+            "hi": "सतना"
+          }
+        }
+      ],
+      "values": {
+        "field": "to.district"
+      }
+    }
+  }
+}

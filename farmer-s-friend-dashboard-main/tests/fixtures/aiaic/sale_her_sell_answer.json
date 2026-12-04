@@ -1,0 +1,134 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sale_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/trade/listings",
+    "at": "2026-12-03T05:56:27+00:00",
+    "status": 201,
+    "request": {
+      "body": {
+        "state": "mh",
+        "district": "Nashik",
+        "crop": "onion",
+        "quantity_q": 10,
+        "ask_price_per_q": 1800,
+        "price_confirmed": true,
+        "sell_notice_version": "sell-2"
+      }
+    },
+    "scene": {
+      "what": "her sale with the sell sentence's version she was shown"
+    },
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in sale_recording_manifest.json, on a *_test database, in the workspace rec-her-sale: a practice farmer and a practice buyer (rehearsal data), Cashfree stood in for on the recording machine (its sandbox, test-only keys), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "listing_id": "lst_a2b80e33d774810bb1f4",
+    "lot_id": "lot_d9ecad849381c1a0c1ee",
+    "tenant_id": "rec-her-sale",
+    "farmer_id": "frm_c24293db512f34fd4a35",
+    "crop": "onion",
+    "variety": null,
+    "grade": null,
+    "quantity_q": 10.0,
+    "quantity_left_q": 10.0,
+    "min_lot_q": null,
+    "ask_price_per_q": 1800.0,
+    "terms": null,
+    "available_from": null,
+    "available_to": null,
+    "district": "Nashik",
+    "state": "maharashtra",
+    "taluka": null,
+    "status": "open",
+    "reference_price": {
+      "crop": "onion",
+      "held": true,
+      "note": "Compared on Unhali (other), the variety most mandis reported that day; 1 mandi that reported only another variety or grade is listed apart, not compared.",
+      "mandis": [
+        {
+          "mandi": "APMC Pimpalgaon Baswant",
+          "modal_price_per_q": 4300.0
+        },
+        {
+          "mandi": "APMC Lasalgaon",
+          "modal_price_per_q": 4200.0
+        },
+        {
+          "mandi": "APMC Nasik",
+          "modal_price_per_q": 4100.0
+        },
+        {
+          "mandi": "Lasalgaon(Niphad)",
+          "modal_price_per_q": 4050.0
+        },
+        {
+          "mandi": "APMC Manmad",
+          "modal_price_per_q": 4000.0
+        },
+        {
+          "mandi": "Lasalgaon(Vinchur)",
+          "modal_price_per_q": 4000.0
+        },
+        {
+          "mandi": "APMC Sinner",
+          "modal_price_per_q": 3950.0
+        },
+        {
+          "mandi": "APMC Chandwad",
+          "modal_price_per_q": 3930.0
+        },
+        {
+          "mandi": "APMC Devala",
+          "modal_price_per_q": 3925.0
+        },
+        {
+          "mandi": "APMC Kalvan",
+          "modal_price_per_q": 3851.0
+        },
+        {
+          "mandi": "APMC Satana",
+          "modal_price_per_q": 3800.0
+        },
+        {
+          "mandi": "APMC Yeola",
+          "modal_price_per_q": 3675.0
+        },
+        {
+          "mandi": "APMC Nampur",
+          "modal_price_per_q": 3600.0
+        },
+        {
+          "mandi": "APMC Umrane",
+          "modal_price_per_q": 3600.0
+        },
+        {
+          "mandi": "Pimpalgaon Baswant(Saykheda)",
+          "modal_price_per_q": 3550.0
+        }
+      ],
+      "source": "Agmarknet daily mandi prices (data.gov.in, Government Open Data Licence - India), as stored by AIAIC",
+      "age_days": 5,
+      "district": "Nashik",
+      "price_day": "2026-09-24",
+      "what_it_is": "Mandi modal prices reported on that day. Not an offer, not a valuation of this lot.",
+      "labels_read": {},
+      "source_name": "Agmarknet",
+      "lowest_per_q": 3550.0,
+      "highest_per_q": 4300.0,
+      "mandis_reporting": 15,
+      "middle_of_all_per_q": 3930.0
+    },
+    "synthetic": true,
+    "trace_id": "f855c3b570a8489ab63aef70625a3df5",
+    "created_at": "2026-12-03T05:56:27.713638+00:00",
+    "updated_at": "2026-12-03T05:56:27.713638+00:00",
+    "sell_notice_version": "sell-2",
+    "trace": {
+      "request_id": "f855c3b570a8489ab63aef70625a3df5",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

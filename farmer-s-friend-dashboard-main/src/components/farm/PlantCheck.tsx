@@ -197,13 +197,13 @@ export function PlantCheck({
                     className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-destructive px-3 text-center text-sm font-bold text-destructive-foreground shadow hover:opacity-90"
                   >
                     <PhoneCall className="size-4 shrink-0" />
-                    <span>Kisan Call Centre (1800-180-1551)</span>
+                    <span>{t("help.kcc.name")} (1800-180-1551)</span>
                   </a>
                   <a
                     href="tel:14416"
                     className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-destructive px-3 text-center text-sm font-bold text-destructive hover:bg-destructive/10"
                   >
-                    Tele-MANAS (14416)
+                    {t("help.telemanas.name")} (14416)
                   </a>
                 </div>
               </div>

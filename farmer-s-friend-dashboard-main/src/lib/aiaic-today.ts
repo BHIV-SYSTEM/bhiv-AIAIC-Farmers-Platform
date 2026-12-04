@@ -56,6 +56,7 @@ import {
   holdsShown,
   offerViews,
   paymentLine,
+  refundSaid,
   saleSteps,
   type AiaicListing,
   type AiaicMine,
@@ -65,6 +66,7 @@ import {
   type FromAiaic,
   type Holds,
   type LaneCode,
+  type RefundSaid,
   type SaleStep,
   type WaitingOn,
 } from "./aiaic-trade";
@@ -94,7 +96,7 @@ export const STAGES = [
 ] as const;
 export type Stage = (typeof STAGES)[number];
 /** A step's status as AIAIC records it (its table's check: done, pending, failed). */
-export const STEP_STATUSES = ["done", "pending", "failed"] as const;
+export const STEP_STATUSES = ["done", "corrected", "pending", "failed"] as const;
 export type StepStatus = (typeof STEP_STATUSES)[number];
 
 export type DeliveryStep = {
@@ -105,6 +107,8 @@ export type DeliveryStep = {
   /** how AIAIC knows it (its closed list), or null */
   evidence: string | null;
   at: string;
+  /** a step AIAIC's team marked as recorded in error (status `corrected`, the Crowe round's T2B-09): why, AIAIC's code */
+  reason: string | null;
 };
 
 export type MoneyState =
@@ -144,6 +148,12 @@ export type MoneyNow = {
   /** state `told`: AIAIC's own sentence of people's word of a payment made outside it, said word for word as her sale's
    *  own money card says it (`toldOf`, RC-ANN-3); null in every other state */
   told: ToldSay | null;
+  /** a sale called off after its buyer paid: what is owed back to the buyer and the team's record of its refund, as her
+   *  sale's own page says them (`refundSaid`; the Crowe round's AUD-ANN-F10); null on every other sale */
+  refund: RefundSaid | null;
+  /** her money sent by AIAIC's team's record of a smaller send made in the payment company's dashboard (lane D1's
+   *  WI-A11): its amount and day; null on every other sale */
+  smaller: { amountInr: number; day: string | null } | null;
 };
 /** Where her sale is on the five steps her sale's own page draws (`saleSteps`): "step n of m", the step in progress
  *  (never said as reached: "Step 2 of 5: the buyer's payment"), or every step done. Only on a sale she sells alone whose
@@ -159,7 +169,14 @@ export type Progress = {
 };
 /** The buyer's payment as her page says it (`paymentNow`): a key of her app's words and the values it fills in (said as
  *  the group sale's page says its steps, `groupSaid`), and the payment's own state (its status code). */
-export type PaymentNow = { key: string; values: Record<string, string | number>; state: string };
+export type PaymentNow = {
+  key: string;
+  values: Record<string, string | number>;
+  state: string;
+  /** said as the group sale's own page's money step (a group sale with no link made): that page says AIAIC's own
+   *  sentence for her money where AIAIC holds one (`groupPaidWords`, people's word among them), else these words */
+  groupStep?: boolean;
+};
 
 export type SaleNow = {
   kind: "sale";
@@ -236,6 +253,7 @@ export function deliverySteps(order: AiaicOrder): DeliveryStep[] {
     simulated: s.simulated === true,
     evidence: evidenceKindOf(s.evidence_kind),
     at: s.created_at,
+    reason: s.status === "corrected" ? (s.correction?.reason ?? null) : null,
   }));
 }
 
@@ -324,6 +342,10 @@ export function moneyNow(order: AiaicOrder): MoneyNow {
     noneDue,
     holds,
     told: state === "told" ? told : null,
+    refund: calledOff ? refundSaid(order.payment) : null,
+    smaller: fa?.smaller_send
+      ? { amountInr: fa.smaller_send.amount_inr, day: fa.smaller_send.made_on }
+      : null,
   };
 }
 
@@ -392,7 +414,7 @@ export function paymentNow(order: AiaicOrder): PaymentNow {
     ? groupView(order.pool, null, order).steps.find((s) => s.key === "paid")
     : undefined;
   if (paid?.state === "todo" && paid.say)
-    return { key: paid.say.key, values: paid.say.values, state: line.state };
+    return { key: paid.say.key, values: paid.say.values, state: line.state, groupStep: true };
   return line.key === NO_LINK ? { ...said, key: `aiaic.pay.state.${order.payment.state}` } : said;
 }
 /** The payment line that tells her to agree the payment with the buyer before she hands over (`paymentLine`, WF-05). */
@@ -490,9 +512,12 @@ export const SELL_STARTED_DAYS = 7;
  * with this mark, and offered back and given back only to the account whose mark it carries (`readSellStart`); null with
  * nobody signed in, so nothing is kept for a guest and nothing kept is offered to one. A mark for matching, not a secret:
  * anyone holding the phone holds what it keeps.
+ * ONE ACCOUNT, ONE MARK, WHATEVER LETTER CASE SHE TYPES (lane A3, 3 Dec 2026; the Crowe round's RCN-ANN-1): AIAIC matches
+ * a username case-blind (`lower(username) = lower(%s)` at its sign-in), so "Riya" and "RIYA" are one account: the name is
+ * folded to lower case before the digest, and her sign-in typed in another case keeps her own kept sale.
  */
 export function accountMark(username: string | null | undefined): string | null {
-  const u = typeof username === "string" ? username.trim() : "";
+  const u = typeof username === "string" ? username.trim().toLowerCase() : "";
   if (!u) return null;
   // two 32-bit FNV-1a lanes over the name's UTF-16 units, each mixed at its end (murmur3's fmix32): 64 bits as hex
   let a = 0x811c9dc5;

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight, Hourglass, Landmark } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { pageRef } from "@/lib/aiaic-contact";
 import {
   dayOf,
   groupPaidWords,
@@ -136,7 +137,7 @@ export function GroupSaleSteps({
             </span>
           ) : null}
           <span className="break-all font-mono text-xs font-bold text-primary">
-            {t("aiaic.sale.ref", { ref: order.order_id })}
+            {t("aiaic.sale.ref", { ref: pageRef(order.order_id) })}
           </span>
         </>
       }
