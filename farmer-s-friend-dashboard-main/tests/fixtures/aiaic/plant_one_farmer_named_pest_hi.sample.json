@@ -1,0 +1,599 @@
+{
+ "_recorded": {
+  "by": "reports/plant_2026-10-30/fixtures/make_samples.py",
+  "kit": "engine/tests/plant_one_samples_kit.py",
+  "synthetic": true,
+  "never_shown_to_a_farmer": true,
+  "route": "POST /aqiaic/plant/analyze",
+  "about": "a named pest on its host",
+  "asked": "in process (FastAPI TestClient) on the real application, no port and no database; the photo a synthetic one drawn by the kit (case.photo)",
+  "plant_service": "stood in by the answers the probe P0 saved for one photo (p0, each file with its SHA-256), as the plant service sends them (case.plant_service); a call that fails is said as fails",
+  "p0": [
+   {
+    "file": "reports/plant_2026-10-30/probe/answers_bioclip.json",
+    "sha256": "9af872094e3fc1ddf1626d3d9435ea7d929e13e4b8bd1a39e0c9b8cd9b435fb7",
+    "photo": "3.jpeg"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/answers_staged_crop_identification_v3_laptop_t251.json",
+    "sha256": "c2977699429539740528b4aa6a0cb6f58a22f094df03bffcd827222a6a36f424",
+    "photo": "3.jpeg",
+    "link": "crop_identification_v3"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/crop_identification_v3.json",
+    "sha256": "50dbf5e3333f2cb54098812a7b1b34308efadb18cecc2e58563d914c293044fe",
+    "link": "crop_identification_v3",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/A1b_pest_v2.json",
+    "sha256": "fadf5e03f1a64d2ce6f5a72e922dfb8d22c889231eaddc160a1eb6f4267325f3",
+    "photo": "3.jpeg",
+    "link": "pest_v2"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/pest_v2.json",
+    "sha256": "485b2066b1a2c93db5418ddf166c830fa53c5036b500c17e6f5be014fce44d58",
+    "link": "pest_v2",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/A1c_wilting_check.json",
+    "sha256": "d573d15fa50b85e5d6efb864b6c2e29f0b51813e1ba41c05b0bb53df113a1ed4",
+    "photo": "3.jpeg",
+    "link": "wilting_check"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/wilting_check.json",
+    "sha256": "0fe61aa2d3199ed0037099d27da59951585114d0b44d9ae6b5bbc3f656af5873",
+    "link": "wilting_check",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/answers_staged_crop_identification_v2_laptop_t251.json",
+    "sha256": "b473463925330538ecc5cc6e88ac1bc41d694e5c0cbb1fa5b35488bc20d67a3a",
+    "photo": "3.jpeg",
+    "link": "crop_identification_v2"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/crop_identification_v2.json",
+    "sha256": "9de66336c26309f17bda305b0995e306de3a9b07029800c6bc8d9312eba5ce7f",
+    "link": "crop_identification_v2",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   }
+  ],
+  "set_aside": {
+   "trace": "taken out of the answer (the request's own id and moment)",
+   "check_id": "the case's fixed, made-up id (case.check_id), so a second run writes the same bytes"
+  },
+  "replaced_at": "R: lane PL-R records the plant's answers again from the measured image",
+  "case": {
+   "form": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "photo": "texture",
+   "switches": {},
+   "signed_in": null,
+   "check_id": "00000000-0000-4000-8000-000000000021",
+   "plant_service": {
+    "/bioclip": {
+     "answer": {
+      "available": true,
+      "configured": true,
+      "identified": "custard apple",
+      "scientific_name": "Annona squamosa",
+      "confidence": 0.9866,
+      "plant_probability": 0.9121,
+      "is_crop": null,
+      "is_plant": true,
+      "abstained": false,
+      "alternatives": [
+       {
+        "label": "sapota chikoo",
+        "scientific_name": "Manilkara zapota",
+        "confidence": 0.0091
+       },
+       {
+        "label": "bael tree",
+        "scientific_name": "Aegle marmelos",
+        "confidence": 0.0009
+       },
+       {
+        "label": "guava tree",
+        "scientific_name": "Psidium guajava",
+        "confidence": 0.0007
+       },
+       {
+        "label": "bamboo",
+        "scientific_name": "Bambusa bambos",
+        "confidence": 0.0005
+       }
+      ]
+     }
+    },
+    "/check": {
+     "answers": {
+      "crop_identification_v3": {
+       "status": "not_sure",
+       "crop": null,
+       "confidence": 0.3761,
+       "alternatives": [
+        {
+         "crop": "custard_apple",
+         "confidence": 0.3761
+        },
+        {
+         "crop": "tobacco",
+         "confidence": 0.0957
+        },
+        {
+         "crop": "orange",
+         "confidence": 0.0734
+        }
+       ],
+       "low_data": false,
+       "disease_head_crop": null,
+       "threshold": 0.8300000000000001,
+       "model": "crop_detector",
+       "seconds": 0.35,
+       "link_id": "crop_identification_v3",
+       "file": "crop_identification_v3/crop_detector.pt",
+       "sha256": "3e29ce699aaaf8a932a0f128c0690e622d16d9493792c888f16cf2dd11bd49dd"
+      },
+      "pest_v2": {
+       "status": "pest",
+       "pest": "grasshoppers_locusts",
+       "group": "grasshopper",
+       "confidence": 0.9092,
+       "group_confidence": 0.9092,
+       "low_data": false,
+       "pest_threshold": 0.5,
+       "group_threshold": 0.5,
+       "kind": "pest",
+       "trap": false,
+       "beneficial": false,
+       "top": [
+        [
+         "grasshoppers_locusts",
+         0.9092
+        ],
+        [
+         "lime_butterfly",
+         0.0727
+        ],
+        [
+         "hadda_beetle",
+         0.0017
+        ]
+       ],
+       "link_id": "pest_v2",
+       "file": "pest_v2.pt",
+       "sha256": "043325820791bdc2454e6b4d6f5377a1f865be652261208468b859a61542fb2b"
+      },
+      "wilting_check": {
+       "status": "named",
+       "level": "mild",
+       "confidence": 0.8271,
+       "scores": {
+        "none": 0.0591,
+        "mild": 0.8271,
+        "severe": 0.1137
+       },
+       "line": 0.65,
+       "rollup_line": 0.62,
+       "rollup": {
+        "status": "named",
+        "label": "stressed",
+        "confidence": 0.9409
+       },
+       "reason_code": null,
+       "link_id": "wilting_check",
+       "file": "water_stress_v2.pt",
+       "sha256": "0963ed259a8c547a12f3ff5c961d1f0824806e8672c96394a0e7c7bdf3438afd"
+      },
+      "crop_identification_v2": {
+       "status": "detected",
+       "crop": "custard_apple",
+       "confidence": 0.8401,
+       "alternatives": [
+        {
+         "crop": "custard_apple",
+         "confidence": 0.8401
+        },
+        {
+         "crop": "peach",
+         "confidence": 0.0793
+        },
+        {
+         "crop": "mango",
+         "confidence": 0.0187
+        }
+       ],
+       "low_data": false,
+       "disease_head_crop": null,
+       "threshold": 0.72,
+       "model": "crop_detector",
+       "seconds": 0.354,
+       "link_id": "crop_identification_v2",
+       "file": "crop_identification_v2/crop_detector.pt",
+       "sha256": "4e05bc4e964299ae4d13ff6d193fcff59772eaf7e478a6a648bbe3b98b1c4efc"
+      }
+     },
+     "crop": "capsicum"
+    }
+   }
+  },
+  "hops": [
+   {
+    "route": "/bioclip"
+   },
+   {
+    "route": "/check",
+    "links": "crop_identification_v3,pest_v2,wilting_check"
+   },
+   {
+    "route": "/check",
+    "links": "crop_identification_v2"
+   }
+  ]
+ },
+ "synthetic": true,
+ "status": 200,
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "hi",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 400,
+    "height": 300,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "crop_identification_v2",
+    "answered_as": "backup",
+    "answer": {
+     "key": "custard_apple",
+     "label": "custard_apple",
+     "members": null,
+     "confidence": 0.8401,
+     "line": 0.72,
+     "low_data": false,
+     "weak_on_produce": true,
+     "declared": null,
+     "name": "सीताफल",
+     "catalogue_labels": [
+      "seetapal"
+     ]
+    }
+   },
+   "pest": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "pest_v2",
+    "answered_as": "major",
+    "answer": {
+     "kind": "pest",
+     "key": "grasshoppers_locusts",
+     "group": "grasshopper",
+     "confidence": 0.9092,
+     "line": 0.5,
+     "low_data": false,
+     "trap": false,
+     "beneficial": false,
+     "name": "टिड्डे (प्रजाति नहीं पहचानी गई)",
+     "off_host": false
+    }
+   },
+   "wilting": {
+    "status": "not_recognised",
+    "reason_code": "cannot_tell",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "hi",
+   "headline": "यह सीताफल जैसा दिखता है।",
+   "headline_from": "crop_identification_v2",
+   "answered_by_text": "यह उत्तर हमारी पहले की फसल पहचान का है: वह बैकअप जाँच है।",
+   "lines": [
+    "जिनसे इसने नहीं सीखा, खेत की ऐसी फ़ोटो पर हमारी जाँच में, जब इस जाँच ने सीताफल कहा, तब यह सही थी: 68 में से 65।",
+    "किसानों की अपनी फ़ोटो पर इसे परखा नहीं गया है।",
+    "कटी हुई उपज की फ़ोटो पर यह जाँच अक्सर ग़लत रही।"
+   ],
+   "ask_which": null,
+   "not_recognised": false,
+   "not_recognised_next": null,
+   "wilting": {
+    "tone": "grey",
+    "title": "क्या पत्तियाँ मुरझाई हुई दिखती हैं?",
+    "headline": "नहीं बता सकते: इसने केवल सोयाबीन पर सीखा है, और दूसरी फ़सलों के स्वस्थ पौधों को भी अक्सर मुरझाया हुआ कहती है।",
+    "lines": [
+     "यह जाँच 22 अक्टूबर 2026 को सिखाई गई।"
+    ],
+    "self_check": "आपकी पत्तियाँ ढीली दिखती हों, तो कुछ भी करने से पहले जाँचें: पौधे के पास खुरपी से एक बित्ता गहरा खोदें और मिट्टी उँगलियों में दबाकर देखें। मिट्टी सूखी हो और भुरभुरा जाए, तो पौधों को पानी कम पड़ रहा हो सकता है। मिट्टी गीली हो, तो ज़्यादा पानी से फ़ायदा नहीं होगा: पानी न बढ़ाएँ।",
+    "how_often": "उन खेतों की जाँच-फ़ोटो पर जो इसने नहीं देखे थे (फ़सल: सोयाबीन), जवाब देने पर यह 10 में से लगभग 7 बार सही निकली। जिस फ़सल को इसने कभी नहीं सीखा, उसकी फ़ोटो पर (फ़सल: आलू) यह 10 में से लगभग 6 बार सही निकली, और वहाँ इसने स्वस्थ पौधों को भी 10 में से लगभग 9 बार मुरझाया हुआ कहा।",
+    "untested": "सीताफल पर इसकी जाँच नहीं हुई है।",
+    "uncalibrated": "इसने विदेश में सोयाबीन के पूरे पौधों पर लगे स्थिर कैमरों की फ़ोटो से सीखा: इसने भारत का खेत या एक पत्ती की फ़ोन फ़ोटो कभी नहीं देखी। इसे निदान नहीं, केवल एक संकेत मानें।",
+    "why_line": "अंक एक रेखा से ऊपर हो, तभी यह जाँच स्तर बताती है। यह रेखा इसी काम के लिए अलग रखी गई 540 फ़ोटो पर ऐसे तय की गई कि उन पर इसके जवाब 10 में से कम से कम 9 बार सही थे; नई फ़ोटो पर यह कम बार सही निकली (ऊपर देखें)। यह अंक सही होने की संभावना नहीं है।",
+    "not_for_produce": "यह जाँच खेत में खड़े पौधों की पत्तियाँ देखती है। कटी हुई उपज की फ़ोटो पर इसके जवाब का कोई मतलब नहीं है।",
+    "people": {
+     "text": "कई पौधे मुरझा रहे हों, गीली मिट्टी में भी पौधे मुरझाएँ, वही पौधे अगले दिनों में फिर ढीले पड़ें, या सुबह तक ताज़ा न हों, तो किसान कॉल सेंटर को फ़ोन करें (मुफ़्त): 1800-180-1551, या अपने कृषि विज्ञान केंद्र से पूछें।",
+     "phone": "1800-180-1551"
+    }
+   },
+   "pest": {
+    "tone": "amber",
+    "title": "क्या फ़ोटो में कोई कीट दिखता है?",
+    "headline": "शायद टिड्डे (प्रजाति नहीं पहचानी गई), खेत की फ़ोटो पर पुष्टि नहीं हुई; ख़र्च करने से पहले अपने कृषि सहायक से पूछें।",
+    "answered_by_text": "यह उत्तर हमारी सबसे नई कीट जाँच का है।",
+    "lines": [
+     "क्या आपको फ़ोटो में या पौधों पर कोई कीट दिखता है? पत्तियों के नीचे भी देखें। न मिले, तो इस जवाब का कोई मतलब नहीं: बिना कीट वाली फ़ोटो पर भी यह जाँच कीट का नाम बता सकती है।",
+     "नाम आने से ख़र्च करने का कारण नहीं बनता। यह जाँच केवल हानिकारक कीट जानती है, इसलिए हानिरहित या उपयोगी कीट को भी हानिकारक कीट का नाम मिल सकता है। कुछ करना है या नहीं, यह कीटों की संख्या से तय होता है: आपके कृषि सहायक बताएँगे।",
+     "इसका समूह: टिड्डे और झींगुर।",
+     "गन्ने की क्षतिग्रस्त पत्तियों की 120 फ़ोटो में से 101 पर इसने कीट बताया। क्षतिग्रस्त पत्ती पर यह अक्सर ऐसा कीट बताती है जो शायद वहाँ हो ही नहीं।",
+     "यह जाँच खड़े पौधों पर कीट देखती है। कटी हुई उपज या रखे हुए अनाज की फ़ोटो पर इसके जवाब का कोई मतलब नहीं है।"
+    ],
+    "how_often": "जिस स्रोत से इसने सीखा उसके बाहर की 5,349 फ़ोटो की जाँच में, जब इसने कीट बताया तब 10 में से लगभग 2 बार सही समूह पहचाना, और 10 में से लगभग 4 बार फ़ोटो पर कीट न होने का लेबल था। उनमें से 1,898 फ़ोटो पर, जो उन संग्रहों की हैं जिन पर हमारी पहले की कीट जाँच परखी गई थी, इसने 10 में से लगभग 4 बार सही समूह पहचाना। ये आँकड़े समूह के हैं, ठीक उसी कीट के नहीं।",
+    "uncalibrated": "किसानों की अपनी फ़ोटो पर परखी नहीं गई: इसे निदान नहीं, केवल एक संकेत मानें।"
+   },
+   "what_it_checks": "यह बताता है कि पौधा कौन सा लगता है, क्या उसकी पत्तियाँ मुरझाई हुई दिखती हैं और क्या फ़ोटो में कोई कीट दिखता है। यह रोग या धब्बों की जाँच नहीं करता।",
+   "uncalibrated": "ये जाँचें किसानों की अपनी फ़ोटो पर परखी नहीं गई हैं: इनके जवाबों को निदान नहीं, केवल एक संकेत मानें।",
+   "next_step": {
+    "text": "फसल पर धब्बे, कीट या रोग? किसान कॉल सेंटर को फ़ोन करें (मुफ़्त): 1800-180-1551, या अपने कृषि विज्ञान केंद्र या तालुका कृषि अधिकारी से पूछें।",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "00000000-0000-4000-8000-000000000021",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "crop_identification",
+     "label": "custard_apple",
+     "confidence": 0.8401,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "apple",
+      "areca",
+      "ash_gourd",
+      "bajra",
+      "banana",
+      "beans",
+      "ber",
+      "betel",
+      "bitter_gourd",
+      "blueberry",
+      "bottle_gourd",
+      "brinjal",
+      "cabbage_cauliflower",
+      "carambola",
+      "carrot",
+      "cashew",
+      "cherry",
+      "chilli_capsicum",
+      "clove",
+      "coconut",
+      "coffee",
+      "coriander",
+      "cotton",
+      "cowpea",
+      "cucumber",
+      "dragon_fruit",
+      "fig",
+      "garlic",
+      "ginger",
+      "gram",
+      "grape",
+      "groundnut",
+      "guava",
+      "jackfruit",
+      "jamun",
+      "jowar",
+      "jute",
+      "lemon",
+      "lemongrass",
+      "lentil",
+      "linseed",
+      "luffa",
+      "maize",
+      "malabar_spinach",
+      "mango",
+      "methi",
+      "mint",
+      "moong",
+      "moringa",
+      "mulberry",
+      "mustard",
+      "nachni",
+      "okra",
+      "olive",
+      "onion",
+      "orange",
+      "paddy",
+      "papaya",
+      "peach",
+      "pineapple",
+      "pomegranate",
+      "potato",
+      "radish",
+      "raspberry",
+      "safflower",
+      "sapota",
+      "sesame",
+      "soybean",
+      "spinach",
+      "squash",
+      "strawberry",
+      "sugarcane",
+      "sunflower",
+      "taro",
+      "tea",
+      "tobacco",
+      "tomato",
+      "tur",
+      "turmeric",
+      "urad",
+      "watermelon",
+      "wheat",
+      "other_plant",
+      "not_a_plant"
+     ],
+     "correction_names": {
+      "apple": "सेब",
+      "areca": "सुपारी",
+      "ash_gourd": "पेठा",
+      "bajra": "बाजरा",
+      "banana": "केला",
+      "beans": "सेम",
+      "ber": "बेर",
+      "betel": "पान",
+      "bitter_gourd": "करेला",
+      "blueberry": "ब्लूबेरी",
+      "bottle_gourd": "लौकी",
+      "brinjal": "बैंगन",
+      "cabbage_cauliflower": "पत्तागोभी या फूलगोभी",
+      "carambola": "कमरख",
+      "carrot": "गाजर",
+      "cashew": "काजू",
+      "cherry": "चेरी",
+      "chilli_capsicum": "मिर्च या शिमला मिर्च",
+      "clove": "लौंग",
+      "coconut": "नारियल",
+      "coffee": "कॉफ़ी",
+      "coriander": "धनिया",
+      "cotton": "कपास",
+      "cowpea": "लोबिया",
+      "cucumber": "खीरा",
+      "dragon_fruit": "ड्रैगन फ्रूट",
+      "fig": "अंजीर",
+      "garlic": "लहसुन",
+      "ginger": "अदरक",
+      "gram": "चना",
+      "grape": "अंगूर",
+      "groundnut": "मूंगफली",
+      "guava": "अमरूद",
+      "jackfruit": "कटहल",
+      "jamun": "जामुन",
+      "jowar": "ज्वार",
+      "jute": "जूट (पटसन)",
+      "lemon": "नींबू",
+      "lemongrass": "लेमनग्रास",
+      "lentil": "मसूर",
+      "linseed": "अलसी",
+      "luffa": "तोरई",
+      "maize": "मक्का",
+      "malabar_spinach": "पोई",
+      "mango": "आम",
+      "methi": "मेथी",
+      "mint": "पुदीना",
+      "moong": "मूंग",
+      "moringa": "सहजन",
+      "mulberry": "शहतूत",
+      "mustard": "सरसों",
+      "nachni": "रागी",
+      "okra": "भिंडी",
+      "olive": "जैतून",
+      "onion": "प्याज",
+      "orange": "संतरा",
+      "paddy": "धान",
+      "papaya": "पपीता",
+      "peach": "आड़ू",
+      "pineapple": "अनानास",
+      "pomegranate": "अनार",
+      "potato": "आलू",
+      "radish": "मूली",
+      "raspberry": "रास्पबेरी",
+      "safflower": "कुसुम",
+      "sapota": "चीकू",
+      "sesame": "तिल",
+      "soybean": "सोयाबीन",
+      "spinach": "पालक",
+      "squash": "स्क्वैश",
+      "strawberry": "स्ट्रॉबेरी",
+      "sugarcane": "गन्ना",
+      "sunflower": "सूरजमुखी",
+      "taro": "अरबी",
+      "tea": "चाय",
+      "tobacco": "तंबाकू",
+      "tomato": "टमाटर",
+      "tur": "अरहर",
+      "turmeric": "हल्दी",
+      "urad": "उड़द",
+      "watermelon": "तरबूज",
+      "wheat": "गेहूं",
+      "other_plant": "दूसरा पौधा",
+      "not_a_plant": "पौधा नहीं"
+     },
+     "record_text": null
+    },
+    {
+     "head": "pest_check",
+     "label": "grasshoppers_locusts",
+     "confidence": 0.9092,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "american_bollworm",
+      "aphids",
+      "black_cutworm",
+      "fruit_flies",
+      "green_stink_bug",
+      "no_insect",
+      "semilooper_thysanoplusia",
+      "tobacco_caterpillar",
+      "two_spotted_spider_mite",
+      "aphid",
+      "beetle",
+      "bug",
+      "fly",
+      "grasshopper",
+      "hopper",
+      "mite",
+      "moth_caterpillar",
+      "psyllid",
+      "thrips"
+     ],
+     "correction_names": {
+      "american_bollworm": "अमेरिकन सुंडी / चने की फली छेदक",
+      "aphids": "माहू (प्रजाति नहीं पहचानी गई)",
+      "black_cutworm": "काली कटुआ सुंडी",
+      "fruit_flies": "फल मक्खी",
+      "green_stink_bug": "हरा बदबूदार बग",
+      "no_insect": "कीट, माइट या घोंघा नहीं दिख रहा",
+      "semilooper_thysanoplusia": "अर्धकुंडलक सुंडी",
+      "tobacco_caterpillar": "तंबाकू की सुंडी (स्पोडोप्टेरा)",
+      "two_spotted_spider_mite": "दो धब्बों वाली लाल मकड़ी",
+      "aphid": "माहू",
+      "beetle": "भृंग और घुन (और उनकी सुंडियाँ)",
+      "bug": "बग वर्ग के कीट (बदबूदार बग, पौध बग)",
+      "fly": "मक्खियाँ, फल मक्खियाँ और मिज (और उनके मैगट)",
+      "grasshopper": "टिड्डे और झींगुर",
+      "hopper": "फुदके, तेला और थूक कीट",
+      "mite": "माइट (बरूथी)",
+      "moth_caterpillar": "पतंगे, तितलियाँ और उनकी सुंडियाँ",
+      "psyllid": "सिल्ला (फुदकने वाले रस चूसक कीट)",
+      "thrips": "थ्रिप्स"
+     },
+     "record_text": null
+    }
+   ],
+   "consent_notice": "यह फ़ोटो भी साझा करें। यह हमारे अपने सर्वर पर रहेगी, पौधे की जाँच को परखने और अगली जाँच को सिखाने के लिए; हर सुधार को एक व्यक्ति जाँचता है। आप इसे कभी भी वापस ले सकते हैं, और अपना खाता मिटाने पर यह मिट जाती है।",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "00000000-0000-4000-8000-000000000021"
+ }
+}

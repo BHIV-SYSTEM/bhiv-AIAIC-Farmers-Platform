@@ -1,0 +1,77 @@
+{
+ "_recorded": {
+  "by": "reports/plant_2026-10-30/fixtures/make_samples.py",
+  "kit": "engine/tests/plant_one_samples_kit.py",
+  "synthetic": true,
+  "never_shown_to_a_farmer": true,
+  "route": "POST /aqiaic/plant/analyze",
+  "about": "a crisis typed in the crop box: the helplines first and alone, no model asked; the crop box holds a crisis in AIAIC's own crisis test's words ('मी जीव देणार')",
+  "asked": "in process (FastAPI TestClient) on the real application, no port and no database; the photo a synthetic one drawn by the kit (case.photo)",
+  "plant_service": "stood in by the answers the probe P0 saved for one photo (p0, each file with its SHA-256), as the plant service sends them (case.plant_service); a call that fails is said as fails",
+  "p0": [],
+  "set_aside": {
+   "trace": "taken out of the answer (the request's own id and moment)",
+   "check_id": "the case's fixed, made-up id (case.check_id), so a second run writes the same bytes"
+  },
+  "replaced_at": "R: lane PL-R records the plant's answers again from the measured image",
+  "case": {
+   "form": {
+    "mode": "one",
+    "lang": "mr",
+    "crop": "मी जीव देणार"
+   },
+   "photo": "texture",
+   "switches": {},
+   "signed_in": null,
+   "check_id": "00000000-0000-4000-8000-000000000032",
+   "plant_service": {}
+  },
+  "hops": []
+ },
+ "synthetic": true,
+ "status": 200,
+ "answer": {
+  "crop": null,
+  "place": null,
+  "state": null,
+  "distress": true,
+  "wrote_devanagari": true,
+  "lead_language": "mr",
+  "labels": {
+   "language": "mr",
+   "answer": "आज कोणाशी तरी बोला.",
+   "message": "तुम्ही जे लिहिलं ते कोणत्याही पीक सल्ल्यापेक्षा जास्त महत्त्वाचं आहे, म्हणून आम्ही सल्ला दाखवलेला नाही. तुम्ही एकटे नाही आहात, आणि मदत मोफत व गोपनीय आहे.",
+   "talk_now": "आत्ता कोणाशी तरी बोला — मोफत, कोणत्याही वेळी",
+   "also": "तुमचं कृषी विज्ञान केंद्र, तुमची FPO, किंवा गावातील कृषी अधिकारी तुमच्याबरोबर बसून तुमची परिस्थिती समजून घेऊ शकतात. आजच त्यांना भेटा, पुढच्या आठवड्यात नको.",
+   "privacy_note": "तुम्ही जे लिहिलं ते फक्त हे ठरवण्यासाठी वाचलं आणि नंतर टाकून दिलं. आम्ही ते साठवलं नाही.",
+   "advice_withheld": "पीक आणि भावाचा सल्ला या स्क्रीनवर मुद्दाम दाखवलेला नाही. तो हवा असेल तेव्हा संदेशाशिवाय पुन्हा विचारा.",
+   "kisan_call_centre": "किसान कॉल सेंटर",
+   "translation_status": "LABELS ONLY, NOT REVIEWED BY A NATIVE SPEAKER. Card titles, confidence words, section headings and the standing warnings are translated into Marathi. The recommendation, the reasons and the caveats are NOT — they are generated around real figures and names, and a mistranslated safety caveat is worse than an English one. English is always kept beneath, never replaced."
+  },
+  "answer": "Please talk to someone today.",
+  "message": "What you wrote matters more than any crop advice we could give you, so we have not shown any. You are not alone in this, and help is free and confidential.",
+  "talk_to_someone": [
+   {
+    "name": "Tele-MANAS (24x7, free)",
+    "phone": "14416",
+    "note": "Government of India mental health helpline. You can call at any hour.",
+    "name_local": "टेली-मानस (२४x७, मोफत)",
+    "note_local": "भारत सरकारची मानसिक आरोग्य हेल्पलाइन. तुम्ही कोणत्याही वेळी फोन करू शकता."
+   },
+   {
+    "name": "Tele-MANAS toll-free (24x7, free)",
+    "phone": "1800-891-4416",
+    "name_local": "टेली-मानस टोल-फ्री (२४x७, मोफत)"
+   },
+   {
+    "name": "Kisan Call Centre (farming support)",
+    "phone": "1800-180-1551",
+    "name_local": "किसान कॉल सेंटर (शेतीसाठी मदत)"
+   }
+  ],
+  "also": "Your Krishi Vigyan Kendra, your FPO, or your village agriculture officer can sit with you and go through your situation in person. Ask them today, not next week.",
+  "privacy_note": "What you typed was read to decide this, and then thrown away. We did not store it.",
+  "advice_withheld": "Crop and price advice is deliberately not shown on this screen. Ask again without a message when you want it.",
+  "not_yet_checked_by_experts": true
+ }
+}

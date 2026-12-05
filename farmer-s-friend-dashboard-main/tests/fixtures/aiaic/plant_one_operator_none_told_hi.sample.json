@@ -1,0 +1,1078 @@
+{
+ "_recorded": {
+  "by": "reports/plant_2026-10-30/fixtures/make_samples.py",
+  "kit": "engine/tests/plant_one_samples_kit.py",
+  "synthetic": true,
+  "never_shown_to_a_farmer": true,
+  "route": "POST /aqiaic/plant/analyze",
+  "about": "an operator, no crop told: the disease chain runs on the crop the chain named",
+  "asked": "in process (FastAPI TestClient) on the real application, no port and no database; the photo a synthetic one drawn by the kit (case.photo)",
+  "plant_service": "stood in by the answers the probe P0 saved for one photo (p0, each file with its SHA-256), as the plant service sends them (case.plant_service); a call that fails is said as fails",
+  "p0": [
+   {
+    "file": "reports/plant_2026-10-30/probe/answers_bioclip.json",
+    "sha256": "9af872094e3fc1ddf1626d3d9435ea7d929e13e4b8bd1a39e0c9b8cd9b435fb7",
+    "photo": "mango.jpg"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/answers_staged_crop_identification_v3_laptop_t251.json",
+    "sha256": "c2977699429539740528b4aa6a0cb6f58a22f094df03bffcd827222a6a36f424",
+    "photo": "mango.jpg",
+    "link": "crop_identification_v3"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/crop_identification_v3.json",
+    "sha256": "50dbf5e3333f2cb54098812a7b1b34308efadb18cecc2e58563d914c293044fe",
+    "link": "crop_identification_v3",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/answers_staged_crop_identification_v2_laptop_t251.json",
+    "sha256": "b473463925330538ecc5cc6e88ac1bc41d694e5c0cbb1fa5b35488bc20d67a3a",
+    "photo": "mango.jpg",
+    "link": "crop_identification_v2"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/crop_identification_v2.json",
+    "sha256": "9de66336c26309f17bda305b0995e306de3a9b07029800c6bc8d9312eba5ce7f",
+    "link": "crop_identification_v2",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/P0_crop_chain_answers_crop_detector_october.json",
+    "sha256": "2be974c8521bf74fef4035beac7bc6a20b7213d98eef62825a281bd6e47cf9d4",
+    "photo": "mango.jpg",
+    "link": "crop_detector_october"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/crop_detector_october.json",
+    "sha256": "f87722a68d672834c155754322c2a29de9ed50bac9d913fdffa79e5b6ce8be45",
+    "link": "crop_detector_october",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/A1b_pest_v2.json",
+    "sha256": "fadf5e03f1a64d2ce6f5a72e922dfb8d22c889231eaddc160a1eb6f4267325f3",
+    "photo": "mango.jpg",
+    "link": "pest_v2"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/pest_v2.json",
+    "sha256": "485b2066b1a2c93db5418ddf166c830fa53c5036b500c17e6f5be014fce44d58",
+    "link": "pest_v2",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/A1b_pest_october.json",
+    "sha256": "de509f2a1a2d84f1d4473b61f025be5212bbed457df1cbd6299ec573b7e02ce5",
+    "photo": "mango.jpg",
+    "link": "pest_october"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/pest_october.json",
+    "sha256": "0d251640d84758dbea5d2811c604a0e922f63181264f280ce103fc2a2946e7ff",
+    "link": "pest_october",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/A1c_wilting_check.json",
+    "sha256": "d573d15fa50b85e5d6efb864b6c2e29f0b51813e1ba41c05b0bb53df113a1ed4",
+    "photo": "mango.jpg",
+    "link": "wilting_check"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/wilting_check.json",
+    "sha256": "0fe61aa2d3199ed0037099d27da59951585114d0b44d9ae6b5bbc3f656af5873",
+    "link": "wilting_check",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/P0_answers.json",
+    "sha256": "a5ab0cf8e6b533fa708f0d189730c7365294a73e61d34b730ed70daa75ea8c10",
+    "photo": "mango.jpg",
+    "link": "species_v1"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/species_v1.json",
+    "sha256": "29271b5806c818ae930ea33cb90397c2c9c015178572349bfea6c6590b27f3e2",
+    "link": "species_v1",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/P0_answers.json",
+    "sha256": "a5ab0cf8e6b533fa708f0d189730c7365294a73e61d34b730ed70daa75ea8c10",
+    "photo": "mango.jpg",
+    "link": "growth_stage"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/growth_stage.json",
+    "sha256": "9cc006a46b9c83152f07ce89b4ea8c6675f02e866acbccd75c1101cb8a1358ee",
+    "link": "growth_stage",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/P0_answers.json",
+    "sha256": "a5ab0cf8e6b533fa708f0d189730c7365294a73e61d34b730ed70daa75ea8c10",
+    "photo": "mango.jpg",
+    "link": "plant_part"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/plant_part.json",
+    "sha256": "519e97f9f6191cb1828962843f82a9800d366aa8c9329b5fd414793bcba5f1be",
+    "link": "plant_part",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/answers_crop_disease_v2.json",
+    "sha256": "880529652c51f921e1ec451b689612d9645beb5470af16812026041ad2910a2b",
+    "photo": "mango.jpg",
+    "link": "crop_disease_v2"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/crop_disease_v2.json",
+    "sha256": "23796731a4483b55ba99d0515791c6e616f50a026f198692013c47653768de64",
+    "link": "crop_disease_v2",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/answers_crop_disease_october.json",
+    "sha256": "1c53c177d9dd5cd35bff3365118a0b7fe7ee19d8666251600c9b3366bc040a69",
+    "photo": "mango.jpg",
+    "link": "crop_disease_october"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/crop_disease_october.json",
+    "sha256": "acfad585560e6b873c9e9d9822917dafddc58ed99a8751e1b2d198f010a5aafd",
+    "link": "crop_disease_october",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/answers_disease_v1_august.json",
+    "sha256": "f09a36c13f48e5a7ee0ccbf3ed8c48ff1121a26ccbd4f73802bdb36061ab426a",
+    "photo": "mango.jpg",
+    "link": "disease_v1_august"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/disease_v1_august.json",
+    "sha256": "3093f8515ae5be0ccf4889e77e1be85f834ba11c146b15475dbda651c7516b0e",
+    "link": "disease_v1_august",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/answers_crop_disease_v2.json",
+    "sha256": "880529652c51f921e1ec451b689612d9645beb5470af16812026041ad2910a2b",
+    "photo": "mango.jpg",
+    "read": "told: the crop P0 told the disease links"
+   }
+  ],
+  "set_aside": {
+   "trace": "taken out of the answer (the request's own id and moment)",
+   "check_id": "the case's fixed, made-up id (case.check_id), so a second run writes the same bytes"
+  },
+  "replaced_at": "R: lane PL-R records the plant's answers again from the measured image",
+  "case": {
+   "form": {
+    "mode": "one",
+    "lang": "hi",
+    "audience": "operator"
+   },
+   "photo": "texture",
+   "switches": {},
+   "signed_in": "reviewer",
+   "check_id": "00000000-0000-4000-8000-000000000072",
+   "plant_service": {
+    "/bioclip": {
+     "answer": {
+      "available": true,
+      "configured": true,
+      "identified": "mango tree",
+      "scientific_name": "Mangifera indica",
+      "confidence": 0.7533,
+      "plant_probability": 0.9997,
+      "is_crop": null,
+      "is_plant": true,
+      "abstained": false,
+      "alternatives": [
+       {
+        "label": "neem tree",
+        "scientific_name": "Azadirachta indica",
+        "confidence": 0.0853
+       },
+       {
+        "label": "custard apple",
+        "scientific_name": "Annona squamosa",
+        "confidence": 0.0739
+       },
+       {
+        "label": "papaya tree",
+        "scientific_name": "Carica papaya",
+        "confidence": 0.0511
+       },
+       {
+        "label": "croton ornamental",
+        "scientific_name": "Codiaeum variegatum",
+        "confidence": 0.0089
+       }
+      ]
+     }
+    },
+    "/check": {
+     "answers": {
+      "crop_identification_v3": {
+       "status": "detected",
+       "crop": "mango",
+       "confidence": 0.9677,
+       "alternatives": [
+        {
+         "crop": "mango",
+         "confidence": 0.9677
+        },
+        {
+         "crop": "peach",
+         "confidence": 0.0014
+        },
+        {
+         "crop": "tomato",
+         "confidence": 0.0011
+        }
+       ],
+       "low_data": false,
+       "disease_head_crop": null,
+       "threshold": 0.8300000000000001,
+       "model": "crop_detector",
+       "seconds": 0.346,
+       "link_id": "crop_identification_v3",
+       "file": "crop_identification_v3/crop_detector.pt",
+       "sha256": "3e29ce699aaaf8a932a0f128c0690e622d16d9493792c888f16cf2dd11bd49dd"
+      },
+      "crop_identification_v2": {
+       "status": "detected",
+       "crop": "mango",
+       "confidence": 0.9724,
+       "alternatives": [
+        {
+         "crop": "mango",
+         "confidence": 0.9724
+        },
+        {
+         "crop": "peach",
+         "confidence": 0.0027
+        },
+        {
+         "crop": "guava",
+         "confidence": 0.0018
+        }
+       ],
+       "low_data": false,
+       "disease_head_crop": null,
+       "threshold": 0.72,
+       "model": "crop_detector",
+       "seconds": 0.358,
+       "link_id": "crop_identification_v2",
+       "file": "crop_identification_v2/crop_detector.pt",
+       "sha256": "4e05bc4e964299ae4d13ff6d193fcff59772eaf7e478a6a648bbe3b98b1c4efc"
+      },
+      "crop_detector_october": {
+       "status": "detected",
+       "crop": "mango",
+       "confidence": 0.9956,
+       "alternatives": [
+        {
+         "crop": "mango",
+         "confidence": 0.9956
+        },
+        {
+         "crop": "hog_plum",
+         "confidence": 0.0006
+        },
+        {
+         "crop": "banana",
+         "confidence": 0.0002
+        }
+       ],
+       "low_data": false,
+       "disease_head_crop": null,
+       "threshold": 0.5,
+       "model": "crop_detector",
+       "seconds": 0.412,
+       "link_id": "crop_detector_october",
+       "file": "crop_detector.pt",
+       "sha256": "79860bf118c2006b8692fead4b18a900d2e4ab6d1ab56ed38a8640723effa0d1"
+      },
+      "pest_v2": {
+       "status": "no_insect",
+       "pest": null,
+       "group": "no_insect",
+       "confidence": 0.9802,
+       "group_confidence": 0.9802,
+       "low_data": false,
+       "pest_threshold": 0.5,
+       "group_threshold": 0.5,
+       "kind": "none",
+       "trap": false,
+       "beneficial": false,
+       "top": [
+        [
+         "no_insect",
+         0.9802
+        ],
+        [
+         "mango_hoppers",
+         0.0014
+        ],
+        [
+         "chilli_thrips",
+         0.001
+        ]
+       ],
+       "link_id": "pest_v2",
+       "file": "pest_v2.pt",
+       "sha256": "043325820791bdc2454e6b4d6f5377a1f865be652261208468b859a61542fb2b"
+      },
+      "pest_october": {
+       "status": "no_insect",
+       "pest": null,
+       "group": "no_insect",
+       "confidence": 0.8793,
+       "group_confidence": 0.8793,
+       "low_data": false,
+       "pest_threshold": 0.78,
+       "group_threshold": 0.5,
+       "kind": null,
+       "trap": false,
+       "beneficial": false,
+       "top": [
+        [
+         "no_insect",
+         0.8793
+        ],
+        [
+         "grape_erineum_mite",
+         0.0181
+        ],
+        [
+         "citrus_rust_mite",
+         0.0116
+        ]
+       ],
+       "link_id": "pest_october",
+       "file": "pest.pt",
+       "sha256": "a0a9209e4335945fedfed1122ccc12ab8cec8ad5207dc051ca1b04e793744abd"
+      },
+      "wilting_check": {
+       "status": "not_sure",
+       "level": null,
+       "confidence": 0.5091,
+       "scores": {
+        "none": 0.4594,
+        "mild": 0.5091,
+        "severe": 0.0314
+       },
+       "line": 0.65,
+       "rollup_line": 0.62,
+       "rollup": {
+        "status": "not_sure",
+        "label": null,
+        "confidence": 0.5406
+       },
+       "reason_code": null,
+       "link_id": "wilting_check",
+       "file": "water_stress_v2.pt",
+       "sha256": "0963ed259a8c547a12f3ff5c961d1f0824806e8672c96394a0e7c7bdf3438afd"
+      },
+      "species_v1": {
+       "status": "said",
+       "label": "Uncertain Species",
+       "confidence": 0.2399,
+       "line": 0.7,
+       "model": "species_model",
+       "link_id": "species_v1",
+       "file": "species_model.pth",
+       "sha256": "94de4e19b0e76990e6b96f434d81d2feef7a1d59a52b0795a19a9d695b2e91e9",
+       "seconds": 0.319,
+       "alternatives": [
+        {
+         "species": "Neem",
+         "confidence": 0.2018
+        },
+        {
+         "species": "Honge",
+         "confidence": 0.0726
+        },
+        {
+         "species": "Pepper",
+         "confidence": 0.067
+        }
+       ]
+      },
+      "growth_stage": {
+       "status": "said",
+       "label": "Vegetative",
+       "confidence": 0.7029,
+       "line": 0.7,
+       "model": "growth_model",
+       "link_id": "growth_stage",
+       "file": "growth_stage.pt",
+       "sha256": "6c78d1b8570563aca9319f667635b21c34c01f90ffd9ab738a5e1041d47c7a15",
+       "seconds": 0.22
+      },
+      "plant_part": {
+       "status": "said",
+       "label": null,
+       "confidence": 0.0,
+       "line": 0.7,
+       "model": "part_model",
+       "link_id": "plant_part",
+       "file": "Plant part.pt",
+       "sha256": "3b3c13efe5d8c7c9beb3d97538296784ad18d7569d94ff0d644ab2b101546c67",
+       "seconds": 0.227,
+       "detections": []
+      },
+      "crop_disease_v2": {
+       "status": "named",
+       "crop": "mango",
+       "condition": "healthy",
+       "kind": "healthy",
+       "name_en": "healthy",
+       "confidence": 0.9712,
+       "alternatives": [
+        {
+         "condition": "healthy",
+         "kind": "healthy",
+         "name_en": "healthy",
+         "confidence": 0.9712
+        },
+        {
+         "condition": "scab",
+         "kind": "disease",
+         "name_en": "scab",
+         "confidence": 0.0046
+        },
+        {
+         "condition": "dieback",
+         "kind": "disease",
+         "name_en": "dieback",
+         "confidence": 0.0044
+        }
+       ],
+       "threshold": 0.65,
+       "low_data": false,
+       "held_out": {
+        "collection": "mangodhds_fruits, mangoleafds2025_maharashtra",
+        "field_like": false,
+        "photos": 1877,
+        "accuracy": 0.4907,
+        "named_share": 0.5839,
+        "right_when_named": 0.6943,
+        "diseased_called_healthy": 0.0123,
+        "may_be_a_copy_of_another_collection": false
+       },
+       "crop_below_target": false,
+       "model": "crop_disease",
+       "seconds": 0.136,
+       "link_id": "crop_disease_v2",
+       "file": "crop_disease_v2/crop_disease.pt",
+       "sha256": "3597d1f21362499a7fafba941418131e5d51957b5bda40c334c339bdffc2aa8a"
+      },
+      "crop_disease_october": {
+       "status": "named",
+       "crop": "mango",
+       "condition": "healthy",
+       "kind": "healthy",
+       "name_en": "healthy",
+       "confidence": 0.9854,
+       "alternatives": [
+        {
+         "condition": "healthy",
+         "kind": "healthy",
+         "name_en": "healthy",
+         "confidence": 0.9854
+        },
+        {
+         "condition": "anthracnose",
+         "kind": "disease",
+         "name_en": "anthracnose",
+         "confidence": 0.0036
+        },
+        {
+         "condition": "dieback",
+         "kind": "disease",
+         "name_en": "dieback",
+         "confidence": 0.003
+        }
+       ],
+       "threshold": 0.63,
+       "low_data": false,
+       "held_out": {
+        "collection": "Project-AgML/MangoLeafBD_disease_classification",
+        "field_like": false,
+        "photos": 705,
+        "accuracy": 0.9986,
+        "named_share": 0.9986,
+        "right_when_named": 1.0,
+        "diseased_called_healthy": 0.0,
+        "may_be_a_copy_of_another_collection": true
+       },
+       "crop_below_target": false,
+       "model": "crop_disease",
+       "seconds": 0.345,
+       "link_id": "crop_disease_october",
+       "file": "crop_disease.pt",
+       "sha256": "35b2d8be93e15dfc87d7958b8f9f9b1c98ea0160356ebbc211d9a5c590ea6dc0"
+      },
+      "disease_v1_august": {
+       "status": "said",
+       "label": "Uncertain",
+       "confidence": 0.3869,
+       "line": 0.7,
+       "model": "disease_model",
+       "link_id": "disease_v1_august",
+       "file": "disease_model.pt",
+       "sha256": "13de82ce616ae7acb4bd3448ef9f657ee0e8001828434c2ada3201d6c391c367",
+       "seconds": 0.14
+      }
+     },
+     "crop": "mango"
+    },
+    "/health": {
+     "fails": "P0 saved no /health answer, so this stand-in gives none"
+    }
+   }
+  },
+  "hops": [
+   {
+    "route": "/bioclip"
+   },
+   {
+    "route": "/check",
+    "links": "crop_identification_v3,crop_identification_v2,crop_detector_october,pest_v2,pest_october,wilting_check,species_v1,growth_stage,plant_part"
+   },
+   {
+    "route": "/check",
+    "links": "crop_disease_v2,crop_disease_october,disease_v1_august",
+    "crop": "mango"
+   },
+   {
+    "route": "/health"
+   }
+  ]
+ },
+ "synthetic": true,
+ "status": 200,
+ "answer": {
+  "mode": "one",
+  "audience": "operator",
+  "lang": "hi",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 400,
+    "height": 300,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "crop_identification_v2",
+    "answered_as": "backup",
+    "answer": {
+     "key": "mango",
+     "label": "mango",
+     "members": null,
+     "confidence": 0.9724,
+     "line": 0.72,
+     "low_data": false,
+     "weak_on_produce": true,
+     "declared": null,
+     "name": "आम",
+     "catalogue_labels": [
+      "mango(raw-ripe)"
+     ]
+    },
+    "links": [
+     {
+      "id": "crop_identification_v3",
+      "order": 1,
+      "status": "passed_lead",
+      "label": "mango",
+      "confidence": 0.9677,
+      "line": 0.8300000000000001,
+      "reason_code": null,
+      "numbers": null,
+      "model": {
+       "id": "crop_identification_v3",
+       "model_version": null,
+       "file": "crop_identification_v3/crop_detector.pt",
+       "sha256": "3e29ce699aaaf8a932a0f128c0690e622d16d9493792c888f16cf2dd11bd49dd",
+       "created_utc": null
+      }
+     },
+     {
+      "id": "crop_identification_v2",
+      "order": 2,
+      "status": "answered",
+      "label": "mango",
+      "confidence": 0.9724,
+      "line": 0.72,
+      "reason_code": null,
+      "numbers": null,
+      "model": {
+       "id": "crop_identification_v2",
+       "model_version": null,
+       "file": "crop_identification_v2/crop_detector.pt",
+       "sha256": "4e05bc4e964299ae4d13ff6d193fcff59772eaf7e478a6a648bbe3b98b1c4efc",
+       "created_utc": null
+      }
+     },
+     {
+      "id": "crop_detector_october",
+      "order": 3,
+      "status": "answered",
+      "label": "mango",
+      "confidence": 0.9956,
+      "line": 0.5,
+      "reason_code": null,
+      "numbers": null,
+      "model": {
+       "id": "crop_detector_october",
+       "model_version": null,
+       "file": "crop_detector.pt",
+       "sha256": "79860bf118c2006b8692fead4b18a900d2e4ab6d1ab56ed38a8640723effa0d1",
+       "created_utc": null
+      }
+     },
+     {
+      "id": "bioclip",
+      "order": 4,
+      "status": "not_sure",
+      "label": null,
+      "confidence": 0.7533,
+      "line": null,
+      "reason_code": null,
+      "numbers": {
+       "measured_india": {
+        "measured_at": "2026-09-27T05:32:18+00:00",
+        "photos": 132,
+        "labelled_set": "iNaturalist observations in India, community-identified (most agree), research-grade or casual, openly licensed photos; label = the observation's taxon",
+        "threshold": 0.5,
+        "answers_at_threshold": 111,
+        "right_at_threshold": 96,
+        "accuracy_at_threshold": 0.865,
+        "accuracy_pct": 86,
+        "right_species_in_top5": 0.848,
+        "caveats": [
+         "A small sample per crop (at most the --per-crop value); a crop with few Indian photos has fewer.",
+         "iNaturalist photos are taken by enthusiasts: often flowers, pods or whole plants, not the single leaf a farmer might send.",
+         "The label is the community identification, not a lab verification.",
+         "Species is not variety, and this measures identification only: nothing here tests disease or health."
+        ]
+       },
+       "measured_for_this_name": {
+        "right": 0,
+        "of": 0,
+        "text": "AIAIC's test photos never produced this name, so how often it is right on Indian field photos is not measured."
+       }
+      },
+      "model": {
+       "id": "bioclip",
+       "model_version": null,
+       "file": null,
+       "sha256": null,
+       "created_utc": null
+      }
+     }
+    ],
+    "unscreened": false
+   },
+   "pest": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "pest_v2",
+    "answered_as": "major",
+    "answer": {
+     "kind": "no_insect",
+     "key": null,
+     "group": "no_insect",
+     "confidence": 0.9802,
+     "line": 0.5,
+     "low_data": false,
+     "trap": false,
+     "beneficial": false,
+     "name": "कीट, माइट या घोंघा नहीं दिख रहा",
+     "off_host": false
+    },
+    "links": [
+     {
+      "id": "pest_v2",
+      "order": 1,
+      "status": "answered",
+      "label": "no_insect",
+      "confidence": 0.9802,
+      "line": 0.5,
+      "reason_code": null,
+      "numbers": null,
+      "model": {
+       "id": "pest_v2",
+       "model_version": null,
+       "file": "pest_v2.pt",
+       "sha256": "043325820791bdc2454e6b4d6f5377a1f865be652261208468b859a61542fb2b",
+       "created_utc": null
+      }
+     },
+     {
+      "id": "pest_october",
+      "order": 2,
+      "status": "answered",
+      "label": "no_insect",
+      "confidence": 0.8793,
+      "line": 0.78,
+      "reason_code": null,
+      "numbers": null,
+      "model": {
+       "id": "pest_october",
+       "model_version": null,
+       "file": "pest.pt",
+       "sha256": "a0a9209e4335945fedfed1122ccc12ab8cec8ad5207dc051ca1b04e793744abd",
+       "created_utc": null
+      }
+     }
+    ],
+    "unscreened": false
+   },
+   "wilting": {
+    "status": "not_recognised",
+    "reason_code": "cannot_tell",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null,
+    "links": [
+     {
+      "id": "wilting_check",
+      "order": 1,
+      "status": "not_sure",
+      "label": null,
+      "confidence": 0.5091,
+      "line": 0.65,
+      "reason_code": null,
+      "numbers": null,
+      "model": {
+       "id": "wilting_check",
+       "model_version": null,
+       "file": "water_stress_v2.pt",
+       "sha256": "0963ed259a8c547a12f3ff5c961d1f0824806e8672c96394a0e7c7bdf3438afd",
+       "created_utc": null
+      }
+     }
+    ],
+    "unscreened": false
+   },
+   "disease": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "crop_disease_v2",
+    "answered_as": "major",
+    "answer": {
+     "crop": "mango",
+     "condition": "healthy",
+     "kind": "healthy",
+     "confidence": 0.9712,
+     "line": 0.65,
+     "low_data": false
+    },
+    "links": [
+     {
+      "id": "crop_disease_v2",
+      "order": 1,
+      "status": "answered",
+      "label": "healthy",
+      "confidence": 0.9712,
+      "line": 0.65,
+      "reason_code": null,
+      "numbers": null,
+      "model": {
+       "id": "crop_disease_v2",
+       "model_version": null,
+       "file": "crop_disease_v2/crop_disease.pt",
+       "sha256": "3597d1f21362499a7fafba941418131e5d51957b5bda40c334c339bdffc2aa8a",
+       "created_utc": null
+      }
+     },
+     {
+      "id": "crop_disease_october",
+      "order": 2,
+      "status": "answered",
+      "label": "healthy",
+      "confidence": 0.9854,
+      "line": 0.63,
+      "reason_code": null,
+      "numbers": null,
+      "model": {
+       "id": "crop_disease_october",
+       "model_version": null,
+       "file": "crop_disease.pt",
+       "sha256": "35b2d8be93e15dfc87d7958b8f9f9b1c98ea0160356ebbc211d9a5c590ea6dc0",
+       "created_utc": null
+      }
+     },
+     {
+      "id": "disease_v1_august",
+      "order": 3,
+      "status": "not_sure",
+      "label": "Uncertain",
+      "confidence": 0.3869,
+      "line": 0.7,
+      "reason_code": null,
+      "numbers": null,
+      "model": {
+       "id": "disease_v1_august",
+       "model_version": null,
+       "file": "disease_model.pt",
+       "sha256": "13de82ce616ae7acb4bd3448ef9f657ee0e8001828434c2ada3201d6c391c367",
+       "created_utc": null
+      }
+     }
+    ],
+    "unscreened": false,
+    "crop": "mango",
+    "crop_from": "crop_identification_v2",
+    "crop_to_confirm": null,
+    "ask_which": null
+   }
+  },
+  "farmer_view": null,
+  "numbers_read": false,
+  "older_heads": [
+   {
+    "id": "species_v1",
+    "status": "said",
+    "label": "Uncertain Species",
+    "confidence": 0.2399,
+    "line": 0.7,
+    "reason_code": null,
+    "record": "never_measured",
+    "model": {
+     "id": "species_v1",
+     "model_version": null,
+     "file": "species_model.pth",
+     "sha256": "94de4e19b0e76990e6b96f434d81d2feef7a1d59a52b0795a19a9d695b2e91e9",
+     "created_utc": null
+    }
+   },
+   {
+    "id": "growth_stage",
+    "status": "said",
+    "label": "Vegetative",
+    "confidence": 0.7029,
+    "line": 0.7,
+    "reason_code": null,
+    "record": "never_measured",
+    "model": {
+     "id": "growth_stage",
+     "model_version": null,
+     "file": "growth_stage.pt",
+     "sha256": "6c78d1b8570563aca9319f667635b21c34c01f90ffd9ab738a5e1041d47c7a15",
+     "created_utc": null
+    }
+   },
+   {
+    "id": "plant_part",
+    "status": "said",
+    "label": null,
+    "confidence": 0.0,
+    "line": 0.7,
+    "reason_code": null,
+    "record": "never_measured",
+    "model": {
+     "id": "plant_part",
+     "model_version": null,
+     "file": "Plant part.pt",
+     "sha256": "3b3c13efe5d8c7c9beb3d97538296784ad18d7569d94ff0d644ab2b101546c67",
+     "created_utc": null
+    }
+   }
+  ],
+  "withheld": [
+   {
+    "id": "nutrient",
+    "why_code": "trained_on_coffee_leaves"
+   },
+   {
+    "id": "pest_v1",
+    "why_code": "weights_do_not_fit_their_loader"
+   }
+  ],
+  "feedback": {
+   "check_id": "00000000-0000-4000-8000-000000000072",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "crop_identification",
+     "label": "mango",
+     "confidence": 0.9724,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "apple",
+      "areca",
+      "ash_gourd",
+      "bajra",
+      "banana",
+      "beans",
+      "ber",
+      "betel",
+      "bitter_gourd",
+      "blueberry",
+      "bottle_gourd",
+      "brinjal",
+      "cabbage_cauliflower",
+      "carambola",
+      "carrot",
+      "cashew",
+      "cherry",
+      "chilli_capsicum",
+      "clove",
+      "coconut",
+      "coffee",
+      "coriander",
+      "cotton",
+      "cowpea",
+      "cucumber",
+      "custard_apple",
+      "dragon_fruit",
+      "fig",
+      "garlic",
+      "ginger",
+      "gram",
+      "grape",
+      "groundnut",
+      "guava",
+      "jackfruit",
+      "jamun",
+      "jowar",
+      "jute",
+      "lemon",
+      "lemongrass",
+      "lentil",
+      "linseed",
+      "luffa",
+      "maize",
+      "malabar_spinach",
+      "methi",
+      "mint",
+      "moong",
+      "moringa",
+      "mulberry",
+      "mustard",
+      "nachni",
+      "okra",
+      "olive",
+      "onion",
+      "orange",
+      "paddy",
+      "papaya",
+      "peach",
+      "pineapple",
+      "pomegranate",
+      "potato",
+      "radish",
+      "raspberry",
+      "safflower",
+      "sapota",
+      "sesame",
+      "soybean",
+      "spinach",
+      "squash",
+      "strawberry",
+      "sugarcane",
+      "sunflower",
+      "taro",
+      "tea",
+      "tobacco",
+      "tomato",
+      "tur",
+      "turmeric",
+      "urad",
+      "watermelon",
+      "wheat",
+      "other_plant",
+      "not_a_plant"
+     ],
+     "record_text": null
+    },
+    {
+     "head": "pest_check",
+     "label": "no_insect",
+     "confidence": 0.9802,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "american_bollworm",
+      "aphids",
+      "banana_rhizome_weevil",
+      "black_cutworm",
+      "castor_semilooper",
+      "chilli_thrips",
+      "citrus_psylla",
+      "diamondback_moth",
+      "fall_armyworm",
+      "fruit_flies",
+      "grasshoppers_locusts",
+      "green_stink_bug",
+      "hadda_beetle",
+      "lime_butterfly",
+      "mango_hoppers",
+      "mango_stem_borer",
+      "rice_leaf_folder",
+      "semilooper_thysanoplusia",
+      "spotted_pod_borer",
+      "sugarcane_pyrilla",
+      "tobacco_caterpillar",
+      "trap_american_bollworm",
+      "trap_pink_bollworm",
+      "two_spotted_spider_mite",
+      "aphid",
+      "beetle",
+      "bug",
+      "fly",
+      "grasshopper",
+      "hopper",
+      "mite",
+      "moth_caterpillar",
+      "psyllid",
+      "thrips"
+     ],
+     "record_text": null
+    },
+    {
+     "head": "crop_disease_check",
+     "label": "healthy",
+     "confidence": 0.9712,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "anthracnose",
+      "bacterial_canker",
+      "cutting_weevil",
+      "dieback",
+      "gall_midge",
+      "powdery_mildew",
+      "scab",
+      "sooty_mould",
+      "stem_end_rot",
+      "not_this_crop"
+     ],
+     "record_text": null
+    }
+   ],
+   "consent_notice": "यह फ़ोटो भी साझा करें। यह हमारे अपने सर्वर पर रहेगी, पौधे की जाँच को परखने और अगली जाँच को सिखाने के लिए; हर सुधार को एक व्यक्ति जाँचता है। आप इसे कभी भी वापस ले सकते हैं, और अपना खाता मिटाने पर यह मिट जाती है।",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "00000000-0000-4000-8000-000000000072",
+  "reviewed_before": null
+ }
+}

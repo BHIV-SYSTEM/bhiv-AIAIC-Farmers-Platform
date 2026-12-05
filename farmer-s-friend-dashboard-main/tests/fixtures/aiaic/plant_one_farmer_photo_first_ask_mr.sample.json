@@ -1,0 +1,350 @@
+{
+ "_recorded": {
+  "by": "reports/plant_2026-10-30/fixtures/make_samples.py",
+  "kit": "engine/tests/plant_one_samples_kit.py",
+  "synthetic": true,
+  "never_shown_to_a_farmer": true,
+  "route": "POST /aqiaic/plant/analyze",
+  "about": "photo-first on, checks=crop: a merged class, so Correct asks which",
+  "asked": "in process (FastAPI TestClient) on the real application, no port and no database; the photo a synthetic one drawn by the kit (case.photo)",
+  "plant_service": "stood in by the answers the probe P0 saved for one photo (p0, each file with its SHA-256), as the plant service sends them (case.plant_service); a call that fails is said as fails",
+  "p0": [
+   {
+    "file": "reports/plant_2026-10-30/probe/answers_bioclip.json",
+    "sha256": "9af872094e3fc1ddf1626d3d9435ea7d929e13e4b8bd1a39e0c9b8cd9b435fb7",
+    "photo": "1.jpg"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/answers_staged_crop_identification_v3_laptop_t251.json",
+    "sha256": "c2977699429539740528b4aa6a0cb6f58a22f094df03bffcd827222a6a36f424",
+    "photo": "1.jpg",
+    "link": "crop_identification_v3"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/crop_identification_v3.json",
+    "sha256": "50dbf5e3333f2cb54098812a7b1b34308efadb18cecc2e58563d914c293044fe",
+    "link": "crop_identification_v3",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/answers_staged_crop_identification_v2_laptop_t251.json",
+    "sha256": "b473463925330538ecc5cc6e88ac1bc41d694e5c0cbb1fa5b35488bc20d67a3a",
+    "photo": "1.jpg",
+    "link": "crop_identification_v2"
+   },
+   {
+    "file": "reports/plant_2026-10-30/probe/raw/A2a_links/crop_identification_v2.json",
+    "sha256": "9de66336c26309f17bda305b0995e306de3a9b07029800c6bc8d9312eba5ce7f",
+    "link": "crop_identification_v2",
+    "read": "the file and sha256 at the answer's top (what part A2a saved of this link's loader)"
+   }
+  ],
+  "set_aside": {
+   "trace": "taken out of the answer (the request's own id and moment)",
+   "check_id": "the case's fixed, made-up id (case.check_id), so a second run writes the same bytes"
+  },
+  "replaced_at": "R: lane PL-R records the plant's answers again from the measured image",
+  "case": {
+   "form": {
+    "mode": "one",
+    "lang": "mr",
+    "checks": "crop",
+    "crops_listed": "cabbage,cauliflower,onion"
+   },
+   "photo": "texture",
+   "switches": {
+    "AIAIC_PLANT_PHOTO_FIRST": "1"
+   },
+   "signed_in": null,
+   "check_id": "00000000-0000-4000-8000-000000000059",
+   "plant_service": {
+    "/bioclip": {
+     "answer": {
+      "available": true,
+      "configured": true,
+      "identified": "cabbage",
+      "scientific_name": "Brassica oleracea",
+      "confidence": 1.0,
+      "plant_probability": 0.9996,
+      "is_crop": null,
+      "is_plant": true,
+      "abstained": false,
+      "alternatives": [
+       {
+        "label": "onion",
+        "scientific_name": "Allium cepa",
+        "confidence": 0.0
+       },
+       {
+        "label": "mustard",
+        "scientific_name": "Brassica juncea",
+        "confidence": 0.0
+       },
+       {
+        "label": "congress grass",
+        "scientific_name": "Parthenium hysterophorus",
+        "confidence": 0.0
+       },
+       {
+        "label": "parthenium weed",
+        "scientific_name": "Parthenium hysterophorus",
+        "confidence": 0.0
+       }
+      ]
+     }
+    },
+    "/check": {
+     "answers": {
+      "crop_identification_v3": {
+       "status": "detected",
+       "crop": "cabbage_cauliflower",
+       "confidence": 0.9756,
+       "alternatives": [
+        {
+         "crop": "cabbage_cauliflower",
+         "confidence": 0.9756
+        },
+        {
+         "crop": "green_peas",
+         "confidence": 0.0006
+        },
+        {
+         "crop": "cucumber",
+         "confidence": 0.0006
+        }
+       ],
+       "low_data": false,
+       "disease_head_crop": null,
+       "threshold": 0.8300000000000001,
+       "model": "crop_detector",
+       "seconds": 0.355,
+       "link_id": "crop_identification_v3",
+       "file": "crop_identification_v3/crop_detector.pt",
+       "sha256": "3e29ce699aaaf8a932a0f128c0690e622d16d9493792c888f16cf2dd11bd49dd"
+      },
+      "crop_identification_v2": {
+       "status": "detected",
+       "crop": "cabbage_cauliflower",
+       "confidence": 0.9865,
+       "alternatives": [
+        {
+         "crop": "cabbage_cauliflower",
+         "confidence": 0.9865
+        },
+        {
+         "crop": "spinach",
+         "confidence": 0.0005
+        },
+        {
+         "crop": "betel",
+         "confidence": 0.0005
+        }
+       ],
+       "low_data": false,
+       "disease_head_crop": null,
+       "threshold": 0.72,
+       "model": "crop_detector",
+       "seconds": 0.347,
+       "link_id": "crop_identification_v2",
+       "file": "crop_identification_v2/crop_detector.pt",
+       "sha256": "4e05bc4e964299ae4d13ff6d193fcff59772eaf7e478a6a648bbe3b98b1c4efc"
+      }
+     },
+     "crop": null
+    }
+   }
+  },
+  "hops": [
+   {
+    "route": "/bioclip"
+   },
+   {
+    "route": "/check",
+    "links": "crop_identification_v3"
+   },
+   {
+    "route": "/check",
+    "links": "crop_identification_v2"
+   }
+  ]
+ },
+ "synthetic": true,
+ "status": 200,
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "mr",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 400,
+    "height": 300,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "bioclip",
+    "answered_as": "general_open_model",
+    "answer": {
+     "key": "cabbage_cauliflower",
+     "label": "cabbage",
+     "members": [
+      {
+       "key": "cabbage",
+       "name": "कोबी"
+      },
+      {
+       "key": "cauliflower",
+       "name": "फूलकोबी"
+      }
+     ],
+     "confidence": 1.0,
+     "line": null,
+     "low_data": false,
+     "weak_on_produce": false,
+     "declared": null,
+     "name": "कोबी किंवा फूलकोबी",
+     "catalogue_labels": [
+      "cabbage",
+      "cauliflower"
+     ]
+    }
+   }
+  },
+  "farmer_view": {
+   "lang": "mr",
+   "headline": "हे असे रोप दिसते: कोबी किंवा फूलकोबी.",
+   "headline_from": "bioclip",
+   "answered_by_text": "हे उत्तर सर्वसाधारण खुल्या मॉडेलचे आहे: ते आम्ही प्रशिक्षित केलेले नाही.",
+   "lines": [
+    "भारतीय शेतांच्या फोटोंवरील आमच्या चाचणीत, फोटो तपासणीने 'कोबी' म्हटले तेव्हा ते 6 पैकी 5 वेळा बरोबर होते.",
+    "काढणी केलेल्या मालाच्या फोटोंवर तिची चाचणी झालेली नाही."
+   ],
+   "ask_which": {
+    "text": "यांपैकी कोणते आहे?",
+    "members": [
+     {
+      "key": "cabbage",
+      "name": "कोबी"
+     },
+     {
+      "key": "cauliflower",
+      "name": "फूलकोबी"
+     }
+    ]
+   },
+   "not_recognised": false,
+   "not_recognised_next": null,
+   "wilting": null,
+   "pest": null,
+   "what_it_checks": "हे फक्त रोप कोणते दिसते ते सांगते. रोग, कीड, ठिपके किंवा पानांचे कोमेजणे तपासत नाही.",
+   "uncalibrated": "या तपासण्या शेतकऱ्यांच्या स्वतःच्या फोटोंवर तपासलेल्या नाहीत: त्यांच्या उत्तरांना निदान नव्हे, फक्त एक संकेत समजा.",
+   "next_step": {
+    "text": "पिकावर ठिपके, कीड किंवा रोग? किसान कॉल सेंटरला फोन करा (मोफत): 1800-180-1551, किंवा तुमच्या कृषी विज्ञान केंद्राला किंवा तालुका कृषी अधिकाऱ्यांना विचारा.",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "00000000-0000-4000-8000-000000000059",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "crop_identification",
+     "label": "cabbage_cauliflower",
+     "confidence": 1.0,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "ashwagandha",
+      "bajra",
+      "banana",
+      "brinjal",
+      "cabbage",
+      "carrot",
+      "chilli",
+      "cotton",
+      "custard apple",
+      "garlic",
+      "gram",
+      "groundnut",
+      "jowar",
+      "lemongrass",
+      "lentil",
+      "maize",
+      "mint",
+      "moong",
+      "mustard",
+      "onion",
+      "paddy",
+      "potato",
+      "rice",
+      "safflower",
+      "sesamum",
+      "soybean",
+      "sugarcane",
+      "tomato",
+      "tur",
+      "urad",
+      "wheat",
+      "other_plant",
+      "not_a_plant"
+     ],
+     "correction_names": {
+      "ashwagandha": "अश्वगंधा",
+      "bajra": "बाजरी",
+      "banana": "केळी",
+      "brinjal": "वांगी",
+      "cabbage": "कोबी",
+      "carrot": "गाजर",
+      "chilli": "मिरची",
+      "cotton": "कापूस",
+      "custard apple": "सीताफळ",
+      "garlic": "लसूण",
+      "gram": "हरभरा",
+      "groundnut": "भुईमूग",
+      "jowar": "ज्वारी",
+      "lemongrass": "गवती चहा",
+      "lentil": "मसूर",
+      "maize": "मका",
+      "mint": "पुदिना",
+      "moong": "मूग",
+      "mustard": "मोहरी",
+      "onion": "कांदा",
+      "paddy": "भात",
+      "potato": "बटाटा",
+      "rice": "तांदूळ",
+      "safflower": "करडई",
+      "sesamum": "तीळ",
+      "soybean": "सोयाबीन",
+      "sugarcane": "ऊस",
+      "tomato": "टोमॅटो",
+      "tur": "तूर",
+      "urad": "उडीद",
+      "wheat": "गहू",
+      "other_plant": "दुसरी वनस्पती",
+      "not_a_plant": "वनस्पती नाही"
+     },
+     "record_text": null
+    }
+   ],
+   "consent_notice": "हा फोटोही शेअर करा. तो आमच्या स्वतःच्या सर्व्हरवर राहील, वनस्पती-तपासणी तपासण्यासाठी आणि पुढची तपासणी शिकवण्यासाठी; प्रत्येक दुरुस्ती एक व्यक्ती तपासते. तुम्ही तो कधीही मागे घेऊ शकता, आणि तुमचे खाते पुसल्यावर तो पुसला जातो.",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "00000000-0000-4000-8000-000000000059",
+  "photo_first": {
+   "correct": "ask",
+   "fill": null,
+   "choices": [
+    "cabbage",
+    "cauliflower"
+   ],
+   "list_sent": true
+  }
+ }
+}

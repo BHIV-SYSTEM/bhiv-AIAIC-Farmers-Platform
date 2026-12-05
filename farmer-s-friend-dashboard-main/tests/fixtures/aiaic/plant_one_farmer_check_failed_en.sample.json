@@ -1,0 +1,174 @@
+{
+ "_recorded": {
+  "by": "reports/plant_2026-10-30/fixtures/make_samples.py",
+  "kit": "engine/tests/plant_one_samples_kit.py",
+  "synthetic": true,
+  "never_shown_to_a_farmer": true,
+  "route": "POST /aqiaic/plant/analyze",
+  "about": "round 0 answered, then /check failed: BioCLIP's name stands, pest and wilting not available",
+  "asked": "in process (FastAPI TestClient) on the real application, no port and no database; the photo a synthetic one drawn by the kit (case.photo)",
+  "plant_service": "stood in by the answers the probe P0 saved for one photo (p0, each file with its SHA-256), as the plant service sends them (case.plant_service); a call that fails is said as fails",
+  "p0": [
+   {
+    "file": "reports/plant_2026-10-30/probe/answers_bioclip.json",
+    "sha256": "9af872094e3fc1ddf1626d3d9435ea7d929e13e4b8bd1a39e0c9b8cd9b435fb7",
+    "photo": "mango.jpg"
+   }
+  ],
+  "set_aside": {
+   "trace": "taken out of the answer (the request's own id and moment)",
+   "check_id": "the case's fixed, made-up id (case.check_id), so a second run writes the same bytes"
+  },
+  "replaced_at": "R: lane PL-R records the plant's answers again from the measured image",
+  "case": {
+   "form": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "photo": "texture",
+   "switches": {},
+   "signed_in": null,
+   "check_id": "00000000-0000-4000-8000-000000000037",
+   "plant_service": {
+    "/bioclip": {
+     "answer": {
+      "available": true,
+      "configured": true,
+      "identified": "mango tree",
+      "scientific_name": "Mangifera indica",
+      "confidence": 0.7533,
+      "plant_probability": 0.9997,
+      "is_crop": null,
+      "is_plant": true,
+      "abstained": false,
+      "alternatives": [
+       {
+        "label": "neem tree",
+        "scientific_name": "Azadirachta indica",
+        "confidence": 0.0853
+       },
+       {
+        "label": "custard apple",
+        "scientific_name": "Annona squamosa",
+        "confidence": 0.0739
+       },
+       {
+        "label": "papaya tree",
+        "scientific_name": "Carica papaya",
+        "confidence": 0.0511
+       },
+       {
+        "label": "croton ornamental",
+        "scientific_name": "Codiaeum variegatum",
+        "confidence": 0.0089
+       }
+      ]
+     }
+    },
+    "/check": {
+     "fails": "the stand-in plant service did not answer /check (a case of this sample)"
+    }
+   }
+  },
+  "hops": [
+   {
+    "route": "/bioclip"
+   },
+   {
+    "route": "/check",
+    "links": "crop_identification_v3,pest_v2,wilting_check"
+   },
+   {
+    "route": "/check",
+    "links": "crop_identification_v2,pest_october"
+   }
+  ]
+ },
+ "synthetic": true,
+ "status": 200,
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "en",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 400,
+    "height": 300,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "not_recognised",
+    "reason_code": "no_link_recognised",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "pest": {
+    "status": "not_available",
+    "reason_code": "service_unreachable",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "wilting": {
+    "status": "not_available",
+    "reason_code": "service_unreachable",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "en",
+   "headline": "We could not recognise this plant from this photo.",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": true,
+   "not_recognised_next": "Choose your crop from the list.",
+   "wilting": {
+    "tone": "grey",
+    "title": "Do the leaves look wilted?",
+    "headline": "The wilting check is not available right now.",
+    "lines": [],
+    "self_check": null,
+    "how_often": null,
+    "untested": null,
+    "uncalibrated": null,
+    "why_line": null,
+    "not_for_produce": "This check reads leaves on plants in a field. On a photo of harvested produce its answer means nothing.",
+    "people": null
+   },
+   "pest": {
+    "tone": "grey",
+    "title": "Is an insect seen in the photo?",
+    "headline": "The insect check is not available right now.",
+    "answered_by_text": null,
+    "lines": [],
+    "how_often": null,
+    "uncalibrated": null
+   },
+   "what_it_checks": "This names the plant, says whether its leaves look wilted, and says whether an insect is seen in the photo. It does not check for disease or spots.",
+   "uncalibrated": "These checks have not been tested on farmers' own photos: treat their answers as a hint, not a diagnosis.",
+   "next_step": {
+    "text": "Spots, pests or disease on your crop? Call the Kisan Call Centre (free): 1800-180-1551, or ask your Krishi Vigyan Kendra or taluka agriculture officer.",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "00000000-0000-4000-8000-000000000037",
+   "rate_within_minutes": 180,
+   "rateable": [],
+   "consent_notice": "Also share this photo. It stays on AIAIC's own server, for checking the plant check and for teaching a next one; a person checks every correction. You can take it back at any time, and it is deleted if you erase your account.",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "00000000-0000-4000-8000-000000000037"
+ }
+}

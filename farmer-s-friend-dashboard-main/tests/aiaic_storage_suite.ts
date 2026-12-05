@@ -1656,21 +1656,47 @@ test("S44 AIAIC's abstentions as they came: no recent price, or the newest too o
   }
 });
 
-test("S45 every storage sample here is the file AIAIC recorded, byte for byte, and says it is a sample", () => {
-  const manifest = JSON.parse(
-    fs.readFileSync(path.join(FIXTURES, "recording_manifest.sample.json"), "utf-8"),
-  ) as { files: Record<string, { sha256: string }> };
+test("S45 every sample here is the file AIAIC recorded, byte for byte, held by its own family's manifest, and says it is a sample: the storage plans by recording_manifest.sample.json, AIAIC's plant answers (lane PL-S, 6 Dec 2026) by plant_recording_manifest.sample.json; a sample no family names fails", () => {
+  // each family of samples, by its files' names, and the manifest AIAIC's maker wrote for it
+  const FAMILIES: [RegExp, string][] = [
+    [/^storage_plan_/, "recording_manifest.sample.json"],
+    [/^plant_one_/, "plant_recording_manifest.sample.json"],
+  ];
+  const held: Record<string, Record<string, { sha256: string }>> = {};
+  for (const [, manifest] of FAMILIES)
+    held[manifest] = (
+      JSON.parse(fs.readFileSync(path.join(FIXTURES, manifest), "utf-8")) as {
+        files: Record<string, { sha256: string }>;
+      }
+    ).files;
   const here = fs.readdirSync(FIXTURES).filter((n) => n.endsWith(".sample.json"));
-  const samples = here.filter((n) => n !== "recording_manifest.sample.json");
-  ok(samples.length >= 18, `only ${samples.length}`);
+  const samples = here.filter((n) => !(n in held));
+  const storage = samples.filter((n) => n.startsWith("storage_plan_")).length;
+  const plant = samples.filter((n) => n.startsWith("plant_one_")).length;
+  ok(storage >= 18, `only ${storage} storage samples`);
+  ok(plant >= 78, `only ${plant} plant samples`);
   for (const name of samples) {
-    const held = manifest.files[name];
-    ok(held, `${name} is not a recording of AIAIC's`);
+    const family = FAMILIES.find(([named]) => named.test(name));
+    ok(family, `${name} is a sample of no family here`);
+    const row = held[family[1]]?.[name];
+    ok(row, `${name} is not a recording of AIAIC's`);
     // the text AIAIC wrote: a Windows checkout may write CRLF over the file's LF (core.autocrlf)
     const text = fs.readFileSync(path.join(FIXTURES, name), "utf-8").replace(/\r\n/g, "\n");
     const sha = createHash("sha256").update(text, "utf-8").digest("hex");
-    assert.equal(sha, held?.sha256, `${name} is not the file AIAIC recorded`);
+    assert.equal(sha, row.sha256, `${name} is not the file AIAIC recorded`);
+    if (name.startsWith("plant_one_"))
+      assert.equal(
+        (JSON.parse(text) as { synthetic?: unknown }).synthetic,
+        true,
+        `${name} says it is synthetic`,
+      );
   }
+  // the plant's manifest names no file that is not here
+  for (const name of Object.keys(held["plant_recording_manifest.sample.json"] ?? {}))
+    ok(
+      here.includes(name),
+      `plant_recording_manifest.sample.json names ${name}, which is not here`,
+    );
 });
 
 test("S43 the page's first paint: its title, its four steps and the words that it is reading, never a blank", async () => {

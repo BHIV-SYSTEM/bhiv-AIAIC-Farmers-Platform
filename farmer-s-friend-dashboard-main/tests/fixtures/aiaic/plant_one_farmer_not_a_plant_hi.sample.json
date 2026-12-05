@@ -1,0 +1,199 @@
+{
+ "_recorded": {
+  "by": "reports/plant_2026-10-30/fixtures/make_samples.py",
+  "kit": "engine/tests/plant_one_samples_kit.py",
+  "synthetic": true,
+  "never_shown_to_a_farmer": true,
+  "route": "POST /aqiaic/plant/analyze",
+  "about": "the gate said this is not a plant",
+  "asked": "in process (FastAPI TestClient) on the real application, no port and no database; the photo a synthetic one drawn by the kit (case.photo)",
+  "plant_service": "stood in by the answers the probe P0 saved for one photo (p0, each file with its SHA-256), as the plant service sends them (case.plant_service); a call that fails is said as fails",
+  "p0": [
+   {
+    "file": "reports/plant_2026-10-30/probe/answers_bioclip.json",
+    "sha256": "9af872094e3fc1ddf1626d3d9435ea7d929e13e4b8bd1a39e0c9b8cd9b435fb7",
+    "photo": "4.jpeg"
+   }
+  ],
+  "set_aside": {
+   "trace": "taken out of the answer (the request's own id and moment)",
+   "check_id": "the case's fixed, made-up id (case.check_id), so a second run writes the same bytes"
+  },
+  "replaced_at": "R: lane PL-R records the plant's answers again from the measured image",
+  "case": {
+   "form": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "photo": "texture",
+   "switches": {},
+   "signed_in": null,
+   "check_id": "00000000-0000-4000-8000-000000000027",
+   "plant_service": {
+    "/bioclip": {
+     "answer": {
+      "available": true,
+      "configured": true,
+      "identified": null,
+      "scientific_name": null,
+      "confidence": null,
+      "is_crop": null,
+      "is_plant": false,
+      "abstained": true,
+      "plant_probability": 0.0388,
+      "alternatives": []
+     }
+    }
+   }
+  },
+  "hops": [
+   {
+    "route": "/bioclip"
+   }
+  ]
+ },
+ "synthetic": true,
+ "status": 200,
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "hi",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": false,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 400,
+    "height": 300,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "not_available",
+    "reason_code": "not_a_plant",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "pest": {
+    "status": "not_available",
+    "reason_code": "not_a_plant",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "wilting": {
+    "status": "not_available",
+    "reason_code": "not_a_plant",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "hi",
+   "headline": "यह किसी पौधे की फ़ोटो नहीं लगती। पौधे की ही फ़ोटो पास से लें।",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": false,
+   "not_recognised_next": null,
+   "wilting": null,
+   "pest": null,
+   "what_it_checks": "यह बताता है कि पौधा कौन सा लगता है, क्या उसकी पत्तियाँ मुरझाई हुई दिखती हैं और क्या फ़ोटो में कोई कीट दिखता है। यह रोग या धब्बों की जाँच नहीं करता।",
+   "uncalibrated": "ये जाँचें किसानों की अपनी फ़ोटो पर परखी नहीं गई हैं: इनके जवाबों को निदान नहीं, केवल एक संकेत मानें।",
+   "next_step": {
+    "text": "फसल पर धब्बे, कीट या रोग? किसान कॉल सेंटर को फ़ोन करें (मुफ़्त): 1800-180-1551, या अपने कृषि विज्ञान केंद्र या तालुका कृषि अधिकारी से पूछें।",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "00000000-0000-4000-8000-000000000027",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "bioclip_species",
+     "label": "not_a_plant",
+     "confidence": 0.0388,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "ashwagandha",
+      "bajra",
+      "banana",
+      "brinjal",
+      "cabbage",
+      "carrot",
+      "chilli",
+      "cotton",
+      "custard apple",
+      "garlic",
+      "gram",
+      "groundnut",
+      "jowar",
+      "lemongrass",
+      "lentil",
+      "maize",
+      "mint",
+      "moong",
+      "mustard",
+      "onion",
+      "paddy",
+      "potato",
+      "rice",
+      "safflower",
+      "sesamum",
+      "soybean",
+      "sugarcane",
+      "tomato",
+      "tur",
+      "urad",
+      "wheat",
+      "other_plant"
+     ],
+     "correction_names": {
+      "ashwagandha": "अश्वगंधा",
+      "bajra": "बाजरा",
+      "banana": "केला",
+      "brinjal": "बैंगन",
+      "cabbage": "पत्तागोभी",
+      "carrot": "गाजर",
+      "chilli": "मिर्च",
+      "cotton": "कपास",
+      "custard apple": "सीताफल",
+      "garlic": "लहसुन",
+      "gram": "चना",
+      "groundnut": "मूंगफली",
+      "jowar": "ज्वार",
+      "lemongrass": "लेमनग्रास",
+      "lentil": "मसूर",
+      "maize": "मक्का",
+      "mint": "पुदीना",
+      "moong": "मूंग",
+      "mustard": "सरसों",
+      "onion": "प्याज",
+      "paddy": "धान",
+      "potato": "आलू",
+      "rice": "चावल",
+      "safflower": "कुसुम",
+      "sesamum": "तिल",
+      "soybean": "सोयाबीन",
+      "sugarcane": "गन्ना",
+      "tomato": "टमाटर",
+      "tur": "अरहर",
+      "urad": "उड़द",
+      "wheat": "गेहूं",
+      "other_plant": "दूसरा पौधा"
+     },
+     "record_text": "अब तक 5 से कम लोगों ने इस नाम को रेट किया है।"
+    }
+   ],
+   "consent_notice": "यह फ़ोटो भी साझा करें। यह हमारे अपने सर्वर पर रहेगी, पौधे की जाँच को परखने और अगली जाँच को सिखाने के लिए; हर सुधार को एक व्यक्ति जाँचता है। आप इसे कभी भी वापस ले सकते हैं, और अपना खाता मिटाने पर यह मिट जाती है।",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "00000000-0000-4000-8000-000000000027"
+ }
+}
