@@ -5,14 +5,14 @@
   "synthetic": true,
   "never_shown_to_a_farmer": true,
   "route": "POST /aqiaic/plant/analyze",
-  "about": "round 0 answered, then /check failed: BioCLIP's name stands, pest and wilting not available",
+  "about": "round 0 answered, then /check failed: BioCLIP's name stands as the last link (its record on this name passes), pest and wilting not available",
   "asked": "in process (FastAPI TestClient) on the real application, no port and no database; the photo a synthetic one drawn by the kit (case.photo)",
   "plant_service": "stood in by the answers the probe P0 saved for one photo (p0, each file with its SHA-256), as the plant service sends them (case.plant_service); a call that fails is said as fails",
   "p0": [
    {
     "file": "reports/plant_2026-10-30/probe/answers_bioclip.json",
     "sha256": "9af872094e3fc1ddf1626d3d9435ea7d929e13e4b8bd1a39e0c9b8cd9b435fb7",
-    "photo": "mango.jpg"
+    "photo": "potato healthy.jpg"
    }
   ],
   "set_aside": {
@@ -34,33 +34,33 @@
      "answer": {
       "available": true,
       "configured": true,
-      "identified": "mango tree",
-      "scientific_name": "Mangifera indica",
-      "confidence": 0.7533,
-      "plant_probability": 0.9997,
+      "identified": "potato",
+      "scientific_name": "Solanum tuberosum",
+      "confidence": 0.9941,
+      "plant_probability": 0.9993,
       "is_crop": null,
       "is_plant": true,
       "abstained": false,
       "alternatives": [
        {
-        "label": "neem tree",
-        "scientific_name": "Azadirachta indica",
-        "confidence": 0.0853
+        "label": "tomato",
+        "scientific_name": "Solanum lycopersicum",
+        "confidence": 0.0019
        },
        {
-        "label": "custard apple",
-        "scientific_name": "Annona squamosa",
-        "confidence": 0.0739
+        "label": "chilli",
+        "scientific_name": "Capsicum annuum",
+        "confidence": 0.0019
        },
        {
-        "label": "papaya tree",
-        "scientific_name": "Carica papaya",
-        "confidence": 0.0511
+        "label": "soybean",
+        "scientific_name": "Glycine max",
+        "confidence": 0.0008
        },
        {
-        "label": "croton ornamental",
-        "scientific_name": "Codiaeum variegatum",
-        "confidence": 0.0089
+        "label": "ashwagandha",
+        "scientific_name": "Withania somnifera",
+        "confidence": 0.0006
        }
       ]
      }
@@ -103,11 +103,24 @@
   },
   "chains": {
    "crop": {
-    "status": "not_recognised",
-    "reason_code": "no_link_recognised",
-    "answered_by": null,
-    "answered_as": null,
-    "answer": null
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "bioclip",
+    "answered_as": "general_open_model",
+    "answer": {
+     "key": "potato",
+     "label": "potato",
+     "members": null,
+     "confidence": 0.9941,
+     "line": null,
+     "low_data": false,
+     "weak_on_produce": false,
+     "declared": null,
+     "name": "बटाटा",
+     "catalogue_labels": [
+      "potato"
+     ]
+    }
    },
    "pest": {
     "status": "not_available",
@@ -126,13 +139,16 @@
   },
   "farmer_view": {
    "lang": "mr",
-   "headline": "या फोटोवरून आम्हाला हे रोप ओळखता आले नाही.",
-   "headline_from": null,
-   "answered_by_text": null,
-   "lines": [],
+   "headline": "हे असे रोप दिसते: बटाटा.",
+   "headline_from": "bioclip",
+   "answered_by_text": "हे उत्तर सर्वसाधारण खुल्या मॉडेलचे आहे: ते आम्ही प्रशिक्षित केलेले नाही.",
+   "lines": [
+    "भारतीय शेतांच्या फोटोंवरील आमच्या चाचणीत, फोटो तपासणीने 'बटाटा' म्हटले तेव्हा ते 4 पैकी 4 वेळा बरोबर होते.",
+    "काढणी केलेल्या मालाच्या फोटोंवर तिची चाचणी झालेली नाही."
+   ],
    "ask_which": null,
-   "not_recognised": true,
-   "not_recognised_next": "यादीतून तुमचे पीक निवडा.",
+   "not_recognised": false,
+   "not_recognised_next": null,
    "wilting": {
     "tone": "grey",
     "title": "पाने कोमेजलेली दिसतात का?",
@@ -165,7 +181,84 @@
   "feedback": {
    "check_id": "00000000-0000-4000-8000-000000000038",
    "rate_within_minutes": 180,
-   "rateable": [],
+   "rateable": [
+    {
+     "head": "crop_identification",
+     "label": "potato",
+     "confidence": 0.9941,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "ashwagandha",
+      "bajra",
+      "banana",
+      "brinjal",
+      "cabbage",
+      "carrot",
+      "chilli",
+      "cotton",
+      "custard apple",
+      "garlic",
+      "gram",
+      "groundnut",
+      "jowar",
+      "lemongrass",
+      "lentil",
+      "maize",
+      "mint",
+      "moong",
+      "mustard",
+      "onion",
+      "paddy",
+      "rice",
+      "safflower",
+      "sesamum",
+      "soybean",
+      "sugarcane",
+      "tomato",
+      "tur",
+      "urad",
+      "wheat",
+      "other_plant",
+      "not_a_plant"
+     ],
+     "correction_names": {
+      "ashwagandha": "अश्वगंधा",
+      "bajra": "बाजरी",
+      "banana": "केळी",
+      "brinjal": "वांगी",
+      "cabbage": "कोबी",
+      "carrot": "गाजर",
+      "chilli": "मिरची",
+      "cotton": "कापूस",
+      "custard apple": "सीताफळ",
+      "garlic": "लसूण",
+      "gram": "हरभरा",
+      "groundnut": "भुईमूग",
+      "jowar": "ज्वारी",
+      "lemongrass": "गवती चहा",
+      "lentil": "मसूर",
+      "maize": "मका",
+      "mint": "पुदिना",
+      "moong": "मूग",
+      "mustard": "मोहरी",
+      "onion": "कांदा",
+      "paddy": "भात",
+      "rice": "तांदूळ",
+      "safflower": "करडई",
+      "sesamum": "तीळ",
+      "soybean": "सोयाबीन",
+      "sugarcane": "ऊस",
+      "tomato": "टोमॅटो",
+      "tur": "तूर",
+      "urad": "उडीद",
+      "wheat": "गहू",
+      "other_plant": "दुसरी वनस्पती",
+      "not_a_plant": "वनस्पती नाही"
+     },
+     "record_text": null
+    }
+   ],
    "consent_notice": "हा फोटोही शेअर करा. तो आमच्या स्वतःच्या सर्व्हरवर राहील, वनस्पती-तपासणी तपासण्यासाठी आणि पुढची तपासणी शिकवण्यासाठी; प्रत्येक दुरुस्ती एक व्यक्ती तपासते. तुम्ही तो कधीही मागे घेऊ शकता, आणि तुमचे खाते पुसल्यावर तो पुसला जातो.",
    "consent_notice_version": "n-491eb31c6928"
   },

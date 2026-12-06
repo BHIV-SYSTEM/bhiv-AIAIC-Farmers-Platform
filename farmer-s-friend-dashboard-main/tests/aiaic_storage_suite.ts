@@ -1658,6 +1658,10 @@ test("S44 AIAIC's abstentions as they came: no recent price, or the newest too o
 
 test("S45 every sample here is the file AIAIC recorded, byte for byte, held by its own family's manifest, and says it is a sample: the storage plans by recording_manifest.sample.json, AIAIC's plant answers (lane PL-S, 6 Dec 2026) by plant_recording_manifest.sample.json; a sample no family names fails", () => {
   // each family of samples, by its files' names, and the manifest AIAIC's maker wrote for it
+  // Held here: each sample's bytes to its family's manifest, and each plant sample synthetic. Not
+  // held here: which AIAIC commit the plant manifest names (aiaic.commit), nor that AIAIC's plant
+  // samples stand on its probe's saved answers: AIAIC's maker checks both, on the laptop that holds
+  // them (make_samples.py --check --annapoorna).
   const FAMILIES: [RegExp, string][] = [
     [/^storage_plan_/, "recording_manifest.sample.json"],
     [/^plant_one_/, "plant_recording_manifest.sample.json"],
@@ -1674,7 +1678,7 @@ test("S45 every sample here is the file AIAIC recorded, byte for byte, held by i
   const storage = samples.filter((n) => n.startsWith("storage_plan_")).length;
   const plant = samples.filter((n) => n.startsWith("plant_one_")).length;
   ok(storage >= 18, `only ${storage} storage samples`);
-  ok(plant >= 78, `only ${plant} plant samples`);
+  ok(plant >= 81, `only ${plant} plant samples`);
   for (const name of samples) {
     const family = FAMILIES.find(([named]) => named.test(name));
     ok(family, `${name} is a sample of no family here`);

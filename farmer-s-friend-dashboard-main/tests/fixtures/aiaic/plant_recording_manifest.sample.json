@@ -3,7 +3,7 @@
  "by": "reports/plant_2026-10-30/fixtures/make_samples.py (AIAIC's main checkout; it reads P0's saved answers, which only that laptop holds)",
  "kit": "engine/tests/plant_one_samples_kit.py",
  "aiaic": {
-  "commit": "8e86b0b80694ba0d82622db80a6cece380db6e79",
+  "commit": "069066e075741501ff9bbfcad3cd698154bd412a",
   "folder": "aiaic-frontend/src/test/recorded_plant"
  },
  "synthetic": true,
@@ -135,8 +135,8 @@
     "lang": "en"
    },
    "status": 200,
-   "sha256": "5e0b25070ed9f36e672ef245adde9db2deb2fd90cea1c3921b564296df004483",
-   "bytes": 20546
+   "sha256": "a7bd63258a4b4c5d882310eb3b65bbf8aa421856ba8d11ae2a2a799e00f3741c",
+   "bytes": 20578
   },
   "plant_one_farmer_wilting_level_mr.sample.json": {
    "route": "POST /aqiaic/plant/analyze",
@@ -145,8 +145,8 @@
     "lang": "mr"
    },
    "status": 200,
-   "sha256": "d1dc2b5203abac79d09b0c932866b2e5317058637fe652791d6aecd94cc65e0b",
-   "bytes": 28615
+   "sha256": "af1ca73f8498027d0366bcde92e31db9570c072b68264f04de640f24329ee4b1",
+   "bytes": 28647
   },
   "plant_one_farmer_wilting_level_hi.sample.json": {
    "route": "POST /aqiaic/plant/analyze",
@@ -155,8 +155,8 @@
     "lang": "hi"
    },
    "status": 200,
-   "sha256": "6c09940ca83c61578c4a055d9f9fdf75248d00569c77aabc16abcfd5c3a1597d",
-   "bytes": 27940
+   "sha256": "9e2fa89496904a165be516dc2c9f49aa877b5b2b16300be93c20d749740d1b73",
+   "bytes": 27972
   },
   "plant_one_farmer_no_insect_en.sample.json": {
    "route": "POST /aqiaic/plant/analyze",
@@ -378,8 +378,8 @@
     "lang": "en"
    },
    "status": 200,
-   "sha256": "be60fff7382c63c097595790d3d6f794b6203c32a613e32a3ef262f9c3993819",
-   "bytes": 5375
+   "sha256": "344ebe861cea6a04addde56ead1ab92369173db6e0561f3506779dd509d78d90",
+   "bytes": 11413
   },
   "plant_one_farmer_check_failed_mr.sample.json": {
    "route": "POST /aqiaic/plant/analyze",
@@ -388,8 +388,8 @@
     "lang": "mr"
    },
    "status": 200,
-   "sha256": "099dc7fff0680b7012362a74a352fa926be61eab1b11ed5114f2e2d50d23a82e",
-   "bytes": 6752
+   "sha256": "fe8f8e17a69df9f92b0d907ca1809afa4e13f92845338998f6660aecca624856",
+   "bytes": 9518
   },
   "plant_one_farmer_check_failed_hi.sample.json": {
    "route": "POST /aqiaic/plant/analyze",
@@ -398,8 +398,8 @@
     "lang": "hi"
    },
    "status": 200,
-   "sha256": "0a5649ee5f32afa67e8ffd73755325efd43f9e1784194a91fb4bda107129de08",
-   "bytes": 6702
+   "sha256": "4984684b5a2b9e20a208a06eb8a1c3831886b4170808d4b23c44c6f897772006",
+   "bytes": 9386
   },
   "plant_one_farmer_told_looks_like_yours_en.sample.json": {
    "route": "POST /aqiaic/plant/analyze",
@@ -847,6 +847,36 @@
    "status": 200,
    "sha256": "fe9f4686a800f0100f48ae3270dfa4ae6990bc5acf48f435c1fa534898c8aec2",
    "bytes": 25641
+  },
+  "plant_one_farmer_wilting_mild_en.sample.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "sha256": "07e7f6f36075e939fb4bb3034c1ea41a769c1aaad34fe3793d185117ce0c0c4c",
+   "bytes": 21097
+  },
+  "plant_one_farmer_wilting_mild_mr.sample.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "sha256": "5a8091f037ce856127c778c2e74c3e0a65e18bd0ced0b864f323a2d536149007",
+   "bytes": 29774
+  },
+  "plant_one_farmer_wilting_mild_hi.sample.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "sha256": "d806b331aadd939642006656e186a6638ffe64f80e1362b016bd42400431386f",
+   "bytes": 29129
   }
  }
 }

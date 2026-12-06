@@ -5,7 +5,7 @@
   "synthetic": true,
   "never_shown_to_a_farmer": true,
   "route": "POST /aqiaic/plant/analyze",
-  "about": "the wilting check says a level, on the crop it learned",
+  "about": "the wilting check says a level, on the crop it learned: none seen, so her card is grey",
   "asked": "in process (FastAPI TestClient) on the real application, no port and no database; the photo a synthetic one drawn by the kit (case.photo)",
   "plant_service": "stood in by the answers the probe P0 saved for one photo (p0, each file with its SHA-256), as the plant service sends them (case.plant_service); a call that fails is said as fails",
   "p0": [
