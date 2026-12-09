@@ -10,10 +10,12 @@ import {
   Loader2,
   PhoneCall,
   RotateCcw,
+  Send,
   ShieldAlert,
   Sprout,
+  Trash2,
 } from "lucide-react";
-import { useRef, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 
 import { ChoiceStep } from "@/components/farm/aiaic/kit/StepFlow";
 import { useI18n, type Lang } from "@/lib/i18n";
@@ -26,11 +28,12 @@ import {
   type PlantFail,
   type PlantHead,
   type PlantHelpline,
+  type PlantRateRefusal,
   type PlantResult,
   type PlantTile,
   type PlantTone,
 } from "@/lib/plant-answer";
-import { analyzePlantPhoto } from "@/lib/plant.functions";
+import { analyzePlantPhoto, ratePlantCheck, takePlantPhotoBack } from "@/lib/plant.functions";
 
 /**
  * HER PLANT CHECK (lane PL-ANN, 9 Dec 2026; the plan's C1b; AIAIC_BACKEND_CONTRACT.md section 44). Phone-first, one
@@ -383,6 +386,234 @@ export function PlantAnswer({
   );
 }
 
+type Verdict = "right" | "wrong" | "not_sure";
+const VERDICTS: readonly Verdict[] = ["right", "wrong", "not_sure"];
+const VERDICT_WORDS: Record<Verdict, string> = {
+  right: "plant.rate.right",
+  wrong: "plant.rate.wrong",
+  not_sure: "plant.rate.not_sure",
+};
+/** Each closed group of AIAIC's refusals (`reason_code`), by her words. */
+const REFUSED_WORDS: Record<PlantRateRefusal, string> = {
+  expired: "plant.rate.refused.expired",
+  sign_in: "plant.rate.refused.sign_in",
+  notice_changed: "plant.rate.refused.notice_changed",
+  photo: "plant.rate.refused.photo",
+  another_account: "plant.rate.refused.another_account",
+  not_saved: "plant.rate.refused.not_saved",
+  no_photo_kept: "plant.rate.refused.no_photo_kept",
+  other: "plant.rate.refused.other",
+  too_many: "plant.rate.refused.too_many",
+  unreachable: "plant.rate.refused.unreachable",
+};
+
+/**
+ * HER RATING OF ONE ANSWER (lane PL-ANN, 9 Dec 2026; the plan's C1c; AIAIC_BACKEND_CONTRACT.md section 3): Right, Wrong
+ * or Not sure, only on a row AIAIC listed as hers to rate (`heads`: the answer drawn there). Wrong offers only that
+ * answer's own corrections, each named in her language, or "I don't know". THE PHOTO BOX only when she is signed in and
+ * her token may go to the plant service (`canShare`), never ticked for her, AIAIC's own words beside it, their version
+ * sent back with the same photo her check sent. After a photo kept, a button takes it back, and AIAIC's sentence says
+ * what that does. Every refusal in her language; AIAIC's crisis answer, alone.
+ */
+export function PlantRate({
+  card,
+  heads,
+  image,
+  state,
+}: {
+  card: PlantCard;
+  heads: readonly PlantHead[];
+  /** The photo her check sent (a data URL), or null when none was. */
+  image: string | null;
+  state: string;
+}) {
+  const { t, lang } = useI18n();
+  const asked: Lang = lang === "mr" || lang === "hi" ? lang : "en";
+  const rateFn = useServerFn(ratePlantCheck);
+  const takeBackFn = useServerFn(takePlantPhotoBack);
+  const id = useId();
+  const rating = card.rating;
+  const row = rating?.rows.find((r) => heads.includes(r.head)) ?? null;
+  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [correction, setCorrection] = useState("");
+  const [share, setShare] = useState(false);
+  const [notice, setNotice] = useState<{ text: string; version: string } | null>(
+    rating?.notice && rating.noticeVersion
+      ? { text: rating.notice, version: rating.noticeVersion }
+      : null,
+  );
+  const boxShown = card.canShare && notice !== null && image !== null;
+  const send = useMutation({
+    mutationFn: async (ask: { verdict: Verdict; correctLabel: string; share: boolean }) =>
+      rateFn({
+        data: {
+          checkId: rating?.checkId ?? "",
+          head: row?.head ?? "crop_identification",
+          verdict: ask.verdict,
+          ...(ask.verdict === "wrong" && ask.correctLabel
+            ? { correctLabel: ask.correctLabel }
+            : {}),
+          share: ask.share,
+          ...(ask.share && notice && image ? { noticeVersion: notice.version, image } : {}),
+          lang: asked,
+          state,
+        },
+      }),
+    onSuccess: (got) => {
+      // the words about sharing changed since her check: the new ones, and the box unticked again
+      if (got.kind === "refused" && got.code === "notice_changed") {
+        setNotice(got.notice);
+        setShare(false);
+      }
+    },
+  });
+  const takeBack = useMutation({
+    mutationFn: async () =>
+      takeBackFn({ data: { checkId: rating?.checkId ?? "", lang: asked, state } }),
+  });
+
+  if (!rating || !row) return null;
+  // THE DISTRESS PATH OUTRANKS EVERYTHING: a crisis in what was sent, AIAIC's crisis card alone
+  if (send.data?.kind === "crisis") return <PlantCrisisCard crisis={send.data.crisis} />;
+  if (takeBack.data?.kind === "crisis") return <PlantCrisisCard crisis={takeBack.data.crisis} />;
+  const sent = send.data;
+  const back = takeBack.data;
+  return (
+    <div
+      className="mt-3 space-y-3 rounded-xl border-2 border-border bg-background p-3 text-foreground sm:p-4"
+      data-testid={`plant-rate-${row.head}`}
+    >
+      {sent?.kind === "saved" ? (
+        <div className="space-y-2" role="status" data-testid="plant-rate-saved">
+          <p className="break-words text-base font-bold">
+            {sent.message ?? t(sent.photoKept ? "plant.rate.saved_photo" : "plant.rate.saved")}
+          </p>
+          {sent.photoKept && back?.kind !== "withdrawn" ? (
+            <button
+              type="button"
+              data-testid="plant-withdraw"
+              disabled={takeBack.isPending}
+              onClick={() => takeBack.mutate()}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-border bg-card px-3 text-base font-bold text-foreground hover:bg-muted sm:w-auto"
+            >
+              <Trash2 aria-hidden className="size-4 shrink-0" />
+              {t(takeBack.isPending ? "plant.withdrawing" : "plant.withdraw")}
+            </button>
+          ) : null}
+          {back?.kind === "withdrawn" ? (
+            <p className="break-words text-base" data-testid="plant-withdrawn">
+              {back.message ?? t("plant.withdrawn")}
+            </p>
+          ) : null}
+          {back?.kind === "refused" || takeBack.isError ? (
+            <p
+              className="break-words text-base font-semibold"
+              data-testid="plant-withdraw-refused"
+              data-code={back?.kind === "refused" ? back.code : "unreachable"}
+            >
+              {back?.kind === "refused"
+                ? (back.message ?? t(REFUSED_WORDS[back.code]))
+                : t(REFUSED_WORDS.unreachable)}
+            </p>
+          ) : null}
+        </div>
+      ) : (
+        <>
+          {row.record ? (
+            <p className="break-words text-sm" data-testid="plant-rate-record">
+              {row.record}
+            </p>
+          ) : null}
+          <p className="break-words text-base font-bold">{t("plant.rate.ask")}</p>
+          <ChoiceStep
+            label={t("plant.rate.ask")}
+            className="grid grid-cols-3 gap-2"
+            choices={VERDICTS.map((v) => ({
+              value: v,
+              label: t(VERDICT_WORDS[v]),
+              testid: `plant-rate-${v}`,
+            }))}
+            pressed={(v) => v === verdict}
+            onChoose={(v) => {
+              setVerdict(v);
+              setCorrection("");
+            }}
+          />
+          {verdict === "wrong" && row.corrections.length ? (
+            <div className="space-y-1">
+              <label htmlFor={`${id}-what`} className="block text-base font-bold">
+                {t("plant.rate.what_is_it")}
+              </label>
+              <select
+                id={`${id}-what`}
+                value={correction}
+                onChange={(e) => setCorrection(e.target.value)}
+                data-testid="plant-rate-correction"
+                className="block min-h-14 w-full rounded-2xl border-2 border-border bg-background px-4 text-lg font-bold text-foreground"
+              >
+                <option value="">{t("plant.rate.dont_know")}</option>
+                {row.corrections.map((c) => (
+                  <option key={c.key} value={c.key}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
+          {verdict && boxShown && notice ? (
+            <label
+              className="flex items-start gap-3 rounded-xl border-2 border-border p-3"
+              data-testid="plant-share-box"
+            >
+              <input
+                type="checkbox"
+                checked={share}
+                onChange={(e) => setShare(e.target.checked)}
+                data-testid="plant-share"
+                data-notice-version={notice.version}
+                className="mt-1 size-6 shrink-0"
+              />
+              <span className="break-words text-sm sm:text-base" data-testid="plant-share-notice">
+                {notice.text}
+              </span>
+            </label>
+          ) : null}
+          {verdict ? (
+            <button
+              type="button"
+              data-testid="plant-rate-send"
+              disabled={send.isPending}
+              onClick={() =>
+                send.mutate({ verdict, correctLabel: correction, share: share && boxShown })
+              }
+              className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-lg font-bold text-primary-foreground shadow-sm hover:bg-primary/90"
+            >
+              {send.isPending ? (
+                <Loader2 aria-hidden className="size-5 shrink-0 animate-spin" />
+              ) : (
+                <Send aria-hidden className="size-5 shrink-0" />
+              )}
+              {t(send.isPending ? "plant.rate.sending" : "plant.rate.send")}
+            </button>
+          ) : null}
+          {sent?.kind === "refused" || send.isError ? (
+            <p
+              role="status"
+              className="break-words text-base font-semibold"
+              data-testid="plant-rate-refused"
+              data-code={sent?.kind === "refused" ? sent.code : "unreachable"}
+            >
+              {sent?.kind === "refused"
+                ? (sent.message ?? t(REFUSED_WORDS[sent.code]))
+                : t(REFUSED_WORDS.unreachable)}
+            </p>
+          ) : null}
+        </>
+      )}
+    </div>
+  );
+}
+
 /** Her plant check on her farm's page. `crop`, `state`: her farm's, sent as she chose them (never changed here). */
 export function PlantCheck({
   crop,
@@ -536,6 +767,16 @@ export function PlantCheck({
           card={result}
           // a merged class: her choice of its members asks again, of the same photo, with that crop told
           onWhich={photo ? (key) => mutation.mutate({ image: photo, crop: key }) : undefined}
+          // her rating of each answer AIAIC lists for her, with the same photo for its box
+          rate={(heads) => (
+            <PlantRate
+              key={`${result.rating?.checkId ?? result.fetchedAt}:${heads.join(",")}`}
+              card={result}
+              heads={heads}
+              image={photo}
+              state={state || "mh"}
+            />
+          )}
         />
       ) : null}
 

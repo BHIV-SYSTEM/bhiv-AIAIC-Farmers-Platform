@@ -8009,8 +8009,10 @@ test("A77 AE4-03-V3 her privacy page names the officers of an organisation worki
   // 29 Nov 2026 (lane A2b's fix round, the check's A2b-02): her screens' line and her trip's paragraph (her phone at a
   // real trip's Pay; what the transporter sees), held by the her-trip suite's P1; 3 Dec 2026 (lane A3's fix round, the
   // check's A3C-09): her lot's own trip, her "It reached me" and the listing sentence's version, held by its P2; 4 Dec
-  // 2026 (lane A4): her contact choice after a sale (her screens' line and its paragraph), held by the contact suite's C13
-  assert.equal(PAGE_UPDATED.privacy, "4 December 2026");
+  // 2026 (lane A4): her contact choice after a sale (her screens' line and its paragraph), held by the contact suite's C13;
+  // 9 Dec 2026 (lane PL-ANN): her plant line (her rating, the photo box she ticks, taking it back), held by the plant
+  // suite's P16
+  assert.equal(PAGE_UPDATED.privacy, "9 December 2026");
   // HER DEVICE LIST NAMES HER UNFINISHED WORK HER PHONE KEEPS (AUD-ANN-F1): the sale she started and did not finish, for
   // her account only and until when, and the registration's boxes, in this tab only; never her password
   const device =

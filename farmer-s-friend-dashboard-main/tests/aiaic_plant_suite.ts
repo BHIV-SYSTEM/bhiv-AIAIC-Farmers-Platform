@@ -1205,6 +1205,22 @@ function suite(app: App, window: Window & typeof globalThis) {
     if (handlers.size) return;
     const named: [string, unknown, unknown][] = [
       ["analyzePlantPhoto", app.fns.analyzePlantPhoto, { image: null, lang: "en" }],
+      [
+        "ratePlantCheck",
+        app.fns.ratePlantCheck,
+        {
+          checkId: "00000000-0000-4000-8000-000000000001",
+          head: "crop_identification",
+          verdict: "right",
+          share: false,
+          lang: "en",
+        },
+      ],
+      [
+        "takePlantPhotoBack",
+        app.fns.takePlantPhotoBack,
+        { checkId: "00000000-0000-4000-8000-000000000001", lang: "en" },
+      ],
     ];
     for (const [name, fn, data] of named) {
       const readerMw = {
@@ -1551,6 +1567,277 @@ function suite(app: App, window: Window & typeof globalThis) {
       } finally {
         await page.unmount();
       }
+    });
+    answer = null;
+  });
+  // ============================================================================ P16-P17: C1c
+
+  test("P16 her privacy page's plant line says only what AIAIC's contract says, with the page's date: the check's photo not kept, its line of fixed words found for nobody, her rating counted (under her account when signed in), her photo kept only when she ticks the box, signed in, until she takes it back or erases her account, no backup, a training round not undone; no period, and never that a model learns", () => {
+    const page = fs
+      .readFileSync(path.join(SRC, "content", "policies", "privacy.md"), "utf-8")
+      .replace(/\r\n/g, "\n");
+    const item = page.split("\n").find((l) => l.startsWith("- **Plant check:**")) ?? "";
+    for (const part of [
+      "without your account or the device id",
+      "AIAIC does not keep the photo of a check",
+      "in fixed words only, with nothing you typed, no account and no device id, so that line cannot be found as yours or erased",
+      "**Rating an answer** (Right, Wrong or Not sure) counts it with that answer; signed in, the rating is kept under your account",
+      "**Your photo is kept only if you share it:** signed in, by ticking the separate box under your rating (it is never ticked for you), beside AIAIC's own words about it",
+      "without its hidden details (such as where it was taken)",
+      "for checking the plant check and for teaching a next one (a person checks every correction)",
+      "until you take it back under your rating or erase your account",
+      "No backup holds it, and a training round already run with it is not undone",
+    ])
+      ok(item.includes(part), `her plant line says: ${part}`);
+    ok(!/\b(days?|weeks?|months?|years?|period|retention)\b/i.test(item), "no period is said");
+    ok(!/learns?\b/i.test(item), "never that a model learns");
+    for (const lang of LANGS)
+      for (const [key, said] of Object.entries(DICTS[lang]))
+        if (key.startsWith("plant."))
+          ok(!/learns?\b/i.test(said ?? ""), `${lang} ${key}: never that a model learns`);
+    const business = sourceOf("lib/business.ts");
+    ok(
+      business.includes('PAGE_UPDATED = { privacy: "9 December 2026" }'),
+      "the page's own date moved with its plant line: 9 December 2026",
+    );
+  });
+
+  /** Her finger on a choice, a box or a button of her rating. */
+  const press = async (el: Element | null, what: string) => {
+    ok(el, what);
+    await act(async () => (el as HTMLElement).click());
+  };
+  const choose = async (select: HTMLSelectElement | null, value: string) => {
+    ok(select, "her list of what it is");
+    await act(async () => {
+      select.value = value;
+      select.dispatchEvent(new window.Event("change", { bubbles: true }));
+    });
+  };
+
+  test("P17 her rating (C1c): Right, Wrong or Not sure on a row AIAIC lists for her; Wrong offers only that answer's own corrections in her language; the photo box only signed in, unticked, AIAIC's own words and version beside it, the same photo sent; after a photo kept, taking it back; every refusal in her words; AIAIC's crisis card alone; nothing to rate where AIAIC lists nothing", async () => {
+    await learn();
+    for (const lang of LANGS) {
+      const card = read(`plant_one_farmer_named_${lang}`, { today: false, canShare: true });
+      ok(card.kind === "card" && card.rating, `${lang}: a card she may rate, signed in`);
+      if (card.kind !== "card" || !card.rating) continue;
+      const rating = card.rating;
+      const row = rating.rows.find((r) => r.head === "crop_identification");
+      ok(row && row.corrections.length > 0, `${lang}: AIAIC's crop row with its corrections`);
+      ok(
+        rating.notice && rating.noticeVersion,
+        `${lang}: AIAIC's words about sharing, and their version`,
+      );
+      asked.length = 0;
+      answer = (fn) =>
+        fn === "analyzePlantPhoto"
+          ? card
+          : fn === "ratePlantCheck"
+            ? { kind: "saved", message: null, photoKept: true }
+            : { kind: "withdrawn", message: null };
+      await inStart(async () => {
+        const page = await mount(lang, () =>
+          h(app.card.PlantCheck, { crop: "onion", state: "mh" }),
+        );
+        try {
+          await choosePhoto(page.container);
+          const q = (sel: string) => page.container.querySelector(sel);
+          await until("her rating", () => !!q('[data-testid="plant-rate-crop_identification"]'));
+          const box = q('[data-testid="plant-rate-crop_identification"]') as HTMLElement;
+          assert.deepEqual(
+            [...box.querySelectorAll('[data-testid^="plant-rate-"]')]
+              .filter((b) => b.tagName === "BUTTON")
+              .map((b) => (b.textContent ?? "").trim()),
+            [
+              words(lang, "plant.rate.right"),
+              words(lang, "plant.rate.wrong"),
+              words(lang, "plant.rate.not_sure"),
+            ],
+            `${lang}: Right, Wrong, Not sure in her words`,
+          );
+          ok(!q('[data-testid="plant-share"]'), `${lang}: no photo box before her answer`);
+          ok(!q('[data-testid="plant-rate-send"]'), `${lang}: no Send before her answer`);
+          await press(q('[data-testid="plant-rate-wrong"]'), `${lang}: Wrong`);
+          const select = box.querySelector<HTMLSelectElement>(
+            '[data-testid="plant-rate-correction"]',
+          );
+          ok(select, `${lang}: what is it`);
+          assert.deepEqual(
+            [...select.options].map((o) => [o.value, o.textContent]),
+            [
+              ["", words(lang, "plant.rate.dont_know")],
+              ...row.corrections.map((c) => [c.key, c.name]),
+            ],
+            `${lang}: only that answer's own corrections, each named in her language`,
+          );
+          const share = q('[data-testid="plant-share"]') as HTMLInputElement | null;
+          ok(share, `${lang}: the photo box, signed in`);
+          assert.equal(share.checked, false, `${lang}: never ticked for her`);
+          assert.equal(
+            q('[data-testid="plant-share-notice"]')?.textContent,
+            rating.notice,
+            `${lang}: AIAIC's own words beside it`,
+          );
+          assert.equal(share.getAttribute("data-notice-version"), rating.noticeVersion);
+          const pick = row.corrections[0]?.key ?? "";
+          await choose(select, pick);
+          await press(share, `${lang}: she ticks it`);
+          await press(q('[data-testid="plant-rate-send"]'), `${lang}: Send`);
+          await until("her rating counted", () => !!q('[data-testid="plant-rate-saved"]'));
+          const rated = asked.filter((a) => a.name === "ratePlantCheck");
+          assert.equal(rated.length, 1, `${lang}: one rating`);
+          assert.deepEqual(
+            rated[0]?.data,
+            {
+              checkId: rating.checkId,
+              head: "crop_identification",
+              verdict: "wrong",
+              correctLabel: pick,
+              share: true,
+              noticeVersion: rating.noticeVersion,
+              image: PHOTO_URL,
+              lang,
+              state: "mh",
+            },
+            `${lang}: her answer, its correction, the box she ticked with its version, the same photo; no token`,
+          );
+          assert.equal(
+            q('[data-testid="plant-rate-saved"] p')?.textContent,
+            words(lang, "plant.rate.saved_photo"),
+            `${lang}: counted, her photo kept`,
+          );
+          await press(q('[data-testid="plant-withdraw"]'), `${lang}: Take my photo back`);
+          await until("taken back", () => !!q('[data-testid="plant-withdrawn"]'));
+          assert.deepEqual(
+            asked.filter((a) => a.name === "takePlantPhotoBack").map((a) => a.data),
+            [{ checkId: rating.checkId, lang, state: "mh" }],
+            `${lang}: her check's id, her language, her state`,
+          );
+          assert.equal(
+            q('[data-testid="plant-withdrawn"]')?.textContent,
+            words(lang, "plant.withdrawn"),
+          );
+          ok(!q('[data-testid="plant-withdraw"]'), `${lang}: no second take-back`);
+          if (lang !== "en")
+            ok(
+              !LATIN.test((box.textContent ?? "").replace(/AIAIC/g, "")),
+              `${lang}: no Latin letter in her rating: ${box.textContent}`,
+            );
+        } finally {
+          await page.unmount();
+        }
+      });
+    }
+
+    // a guest (her token may not go): no photo box; Right sends no correction, no photo, no version
+    const guest = read("plant_one_farmer_named_en", { today: false, canShare: false });
+    ok(guest.kind === "card", "a guest's card");
+    const rateAlone = async (
+      card: unknown,
+      reply: unknown,
+      run: (q: (sel: string) => Element | null) => Promise<void>,
+    ) => {
+      asked.length = 0;
+      answer = () => reply;
+      await inStart(async () => {
+        const page = await mount("en", () =>
+          h(app.card.PlantRate, {
+            card: card as never,
+            heads: ["crop_identification", "bioclip_species"],
+            image: PHOTO_URL,
+            state: "mh",
+          }),
+        );
+        try {
+          await run((sel) => page.container.querySelector(sel));
+        } finally {
+          await page.unmount();
+        }
+      });
+    };
+    await rateAlone(
+      guest,
+      { kind: "saved", message: "Thank you.", photoKept: false },
+      async (q) => {
+        await press(q('[data-testid="plant-rate-right"]'), "Right");
+        ok(!q('[data-testid="plant-share"]'), "a guest: no photo box");
+        ok(!q('[data-testid="plant-rate-correction"]'), "Right: no list");
+        await press(q('[data-testid="plant-rate-send"]'), "Send");
+        await until("counted", () => !!q('[data-testid="plant-rate-saved"]'));
+        assert.deepEqual(asked[0]?.data, {
+          checkId: guest.kind === "card" ? guest.rating?.checkId : "",
+          head: "crop_identification",
+          verdict: "right",
+          share: false,
+          lang: "en",
+          state: "mh",
+        });
+        assert.equal(
+          q('[data-testid="plant-rate-saved"] p')?.textContent,
+          "Thank you.",
+          "AIAIC's sentence",
+        );
+        ok(!q('[data-testid="plant-withdraw"]'), "no photo kept: nothing to take back");
+      },
+    );
+
+    // every refusal said in her words (AIAIC's sentence when it came in her language)
+    const signedIn = read("plant_one_farmer_named_en", { today: false, canShare: true });
+    for (const code of reader.RATE_REFUSALS)
+      await rateAlone(
+        signedIn,
+        { kind: "refused", code, message: null, notice: null },
+        async (q) => {
+          await press(q('[data-testid="plant-rate-not_sure"]'), "Not sure");
+          await press(q('[data-testid="plant-rate-send"]'), "Send");
+          await until(code, () => !!q('[data-testid="plant-rate-refused"]'));
+          assert.equal(q('[data-testid="plant-rate-refused"]')?.getAttribute("data-code"), code);
+          assert.equal(
+            q('[data-testid="plant-rate-refused"]')?.textContent,
+            words("en", `plant.rate.refused.${code}`),
+            `${code} in her words`,
+          );
+        },
+      );
+    // the words about sharing changed: the new ones beside the box, unticked again
+    await rateAlone(
+      signedIn,
+      {
+        kind: "refused",
+        code: "notice_changed",
+        message: null,
+        notice: { text: "New words about sharing.", version: "n-2" },
+      },
+      async (q) => {
+        await press(q('[data-testid="plant-rate-right"]'), "Right");
+        await press(q('[data-testid="plant-share"]'), "she ticks it");
+        await press(q('[data-testid="plant-rate-send"]'), "Send");
+        await until(
+          "the new words",
+          () => q('[data-testid="plant-share-notice"]')?.textContent === "New words about sharing.",
+        );
+        const share = q('[data-testid="plant-share"]') as HTMLInputElement;
+        assert.equal(share.getAttribute("data-notice-version"), "n-2", "their version");
+        assert.equal(share.checked, false, "unticked again");
+      },
+    );
+    // a crisis in what she sent: AIAIC's crisis card alone
+    const crisis = read("plant_one_farmer_crisis_en");
+    await rateAlone(
+      signedIn,
+      crisis.kind === "crisis" ? { kind: "crisis", crisis: crisis.crisis } : null,
+      async (q) => {
+        await press(q('[data-testid="plant-rate-right"]'), "Right");
+        await press(q('[data-testid="plant-rate-send"]'), "Send");
+        await until("the crisis card", () => !!q('[data-testid="plant-crisis"]'));
+        ok(!q('[data-testid="plant-rate-send"]'), "nothing else of the rating");
+      },
+    );
+    // nothing to rate where AIAIC lists nothing (its service down: no row)
+    const down = read("plant_one_farmer_service_down_en");
+    ok(down.kind === "card" && !down.rating, "AIAIC lists nothing to rate");
+    await rateAlone(down, null, async (q) => {
+      ok(!q('[data-testid^="plant-rate-"]'), "no rating");
     });
     answer = null;
   });
