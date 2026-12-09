@@ -211,3 +211,87 @@ no stage, price, payment or refusal out. Nothing to set.
   from a `git archive` of one AIAIC commit, on a `*_test` database, practice records only (its header says how to run
   it); `trip_recording_manifest.json` names that commit and each file's sha256, and the her-trip suite holds every file
   to it. Never edit them by hand: run the recorder again.
+
+## Her plant check: one photo, every check (`mode=one`; since 9 Dec 2026, lane PL-ANN)
+
+On her answer page (`/result`), her plant check asks AIAIC's plant service about one photo and draws her card from
+AIAIC's answer, field by field (`src/lib/plant.server.ts`, `src/lib/plant.functions.ts`, `src/lib/plant-answer.ts`,
+`src/components/farm/PlantCheck.tsx`; AIAIC's backend contract, section 44, and section 3, "Rating an answer").
+
+- **The setting.** `PLANT_BASE_URL`, optional: the plant service's address (AIAIC's own,
+  `https://krishisampada.blackholeinfiverse.com/api/aqiaic/plant`, when it is not set; the deploy passes it through,
+  `cicd.yml` and `docker-compose.production.template.yml`). For her rating to carry her account, and for her to take a
+  shared photo back, it must be at `AIAIC_BASE_URL`'s own origin, an https address or a private one: her token is sent
+  nowhere else. Elsewhere her rating is counted without her account and no photo box is shown.
+- **The check** (`POST {PLANT_BASE_URL}/analyze`). Her server pins `mode=one` (her phone names no mode) and sends her
+  language and her crop and state boxes whole, so AIAIC's distress scan reads them first; never an `audience`, so crop
+  disease never reaches a farmer; `checks` only on photo-first's walk (below). The photo is made smaller on her phone
+  first (its long side at most 1,600 px, a JPEG at 0.85, which also leaves on her phone the details a camera writes
+  into a photo, such as where it was taken), and goes as `plant.jpg`, at most 12 MB. The headers are this app's usual
+  ones to AIAIC, `X-AIAIC-Channel: farmer_app` among them, and never her account, her device's id, the farmer app's key
+  or her address. A photo over 12 MB, or one her phone cannot read, is not sent; a box that can hold her words still
+  goes to AIAIC's distress scan first.
+- **The 422 fallback** (B-11). An AIAIC before its plant deploy answers `mode=one` with a 422 whose `detail` names
+  `mode`. Her server then asks once more with `mode=bioclip` (the same photo and boxes) and draws today's card, its check
+  named in her words, with nothing to rate. Any other 422, and the second answer whatever it is, are not asked again;
+  photo-first never falls back.
+- **Her card.** AIAIC's crisis answer comes first and alone: its words in her language (else her own), the helplines to
+  tap, named by her words. Otherwise: the tiles in the answer's order; each check's answer (the crop's name with the
+  check that named it, a backup said as one; the wilting and pest cards in amber or grey, never green); the uncalibrated
+  sentence; what the check does not do; the call; a quiet link to Help. Every word is AIAIC's `farmer_view` in her
+  language or her own dictionaries'; an answer with a line not in her language is never drawn in part (one fixed
+  sentence instead). "Not recognised" changes nothing she chose. A check that ends without a card is one of her closed
+  codes (`not_set_up`, `too_large`, `wrong_type`, `not_readable`, `too_many`, `unreachable`, `refused`, `unread`), said
+  in her words, never AIAIC's detail. Her phone keeps only her last card (her review page shows it), read again on
+  load: never a crisis, a failure, the rating's check or the photo box.
+- **Her rating** (`POST {PLANT_BASE_URL}/feedback`): Right, Wrong or Not sure, only on what AIAIC lists for her
+  (`feedback.rateable`), with the check's id, the answer's head, her language and her state; Wrong offers only that
+  answer's own corrections in her language (`correction_names`), or "I don't know". Signed in, a separate box under her
+  rating shares her photo, never ticked for her, beside AIAIC's own words about it (`consent_notice`); ticked, her
+  server sends `share_photo`, the words' version (`notice_version`) and the same photo. When AIAIC says its words
+  changed (`notice_changed`), the new words are shown and the box is unticked. Once AIAIC says her photo is kept, **Take
+  my photo back** (`POST {PLANT_BASE_URL}/feedback/withdraw`, signed in, as the account that shared it) asks AIAIC to
+  remove it, and AIAIC's sentence is said. Each refusal is one closed group in her words, or AIAIC's own sentence when it
+  is in her language. Today's card (B-11) is rated nowhere.
+- **Her privacy page** (`src/content/policies/privacy.md`, its date with it) says only what AIAIC's contract says: the
+  checked photo is not kept, a line of fixed words of each check is kept that cannot be found as hers, a rating is
+  counted (under her account when signed in), and a photo is kept only when she ticks the box, signed in, until she
+  takes it back or erases her account.
+- **AIAIC's limits** (its defaults, read at AIAIC `7c1e5191`): 30 photos a minute from one address
+  (`AIAIC_PLANT_RATE_LIMIT`) and 30 ratings a minute (`AIAIC_PLANT_FEEDBACK_RATE_LIMIT`). This app reaches AIAIC from
+  its one server address, so all its farmers share those; past them each is told, in her words, to wait a minute.
+
+### Photo-first: her crop named from a photo, behind AIAIC's switch (OFF)
+
+- **The switch.** Her landing and her ask form ask AIAIC on each visit, through her server
+  (`GET {PLANT_BASE_URL}/status?only=photo_first`), and draw nothing of photo-first unless AIAIC answers
+  `photo_first.enabled: true` (anything else, or no answer, is off). The switch is AIAIC's own
+  (`AIAIC_PLANT_PHOTO_FIRST` on AIAIC's server), off, and turned on only on the owner's word: this app has no switch of
+  its own and needs no deploy for it.
+- **On**, her landing shows one card after its own actions, which opens `/ask#photo-first`; her ask form shows
+  photo-first just above the crop list, open at once when she came by that link. Her photo goes with `mode=one`,
+  `checks=crop`, no audience and no crop, and `crops_listed`: the crop list's own labels as a JSON list (a label over 64
+  characters is left out, and a list over 8,000 characters is not sent, so AIAIC only says the name).
+- **What Correct may do is AIAIC's** (`photo_first.correct`): `fill` fills that label only when she presses Correct,
+  through the crop list's own setter, the button naming it by the list's own name; `ask` offers only AIAIC's `choices`
+  that her list holds; `suggest`, `leave`, and an answer with no `photo_first` block, fill nothing and say so ("not on
+  your crop list" only when AIAIC read her list, `list_sent`). A label her list does not hold is never filled. **Choose
+  myself** closes it with her lists as they were; a check that failed says so in her words and changes nothing;
+  AIAIC's crisis answer is its crisis card alone. `/ask?crop=` pre-fills as before.
+
+### Its tests
+
+`tests/aiaic_plant_suite.ts` (P1 to P18) replays AIAIC's plant answers, `tests/fixtures/aiaic/plant_one_*.sample.json`:
+SYNTHETIC samples, made by AIAIC's real app with the plant service stood in, never shown to a farmer and never a
+measurement. `plant_recording_manifest.sample.json` names the AIAIC commit they came from and each file's sha256, and
+the storage suite's S45 holds every file to it. The suite's server half answers from a stand-in on this machine, and
+nothing leaves it. The today suite's TD39 walks photo-first on the real landing and ask form. Never run
+`tests/verify_live_api.ts`: it posts a photo to AIAIC's live server.
+
+### Checking this branch on the owner's laptop
+
+The worktree `D:/aiaic_wt/ann_2b2` has no install of its own: its `farmer-s-friend-dashboard-main/node_modules` is a
+junction into `D:/aiaic_wt/ann_sync06/farmer-s-friend-dashboard-main/node_modules` (leaflet among its packages). Check
+that the junction resolves before a run, and never install into it (no `npm install`, no `npm ci`). The suites run with
+the tsx already in the npm cache (never `npx` fetching one); then `tsc --noEmit`, ESLint, and
+`node node_modules/vite/bin/vite.js build` (`bun` is not installed there).
