@@ -18,6 +18,7 @@ export type {
   PlantRating,
   PlantResult,
   PlantTile,
+  SharedPhoto,
   WiltingCard,
 } from "./plant-answer";
 
@@ -110,12 +111,22 @@ const withdrawInput = z.object({
   checkId: z.string().regex(/^[A-Za-z0-9-]{8,64}$/),
   lang: LANG,
   state: BOX,
+  /** The mark of the account her phone keeps this photo for (`accountMark`): her server asks AIAIC only as that one. */
+  who: z
+    .string()
+    .regex(/^[0-9a-f]{16}$/)
+    .optional(),
 });
 
-/** Her shared photo taken back (`POST /aqiaic/plant/feedback/withdraw`), signed in. */
+/** Her shared photo taken back (`POST /aqiaic/plant/feedback/withdraw`), signed in, as the account that shared it. */
 export const takePlantPhotoBack = createServerFn({ method: "POST" })
   .validator((data: unknown) => withdrawInput.parse(data))
   .handler(async ({ data }) => {
     const { withdrawPlantPhoto } = await import("./plant.server");
-    return withdrawPlantPhoto({ checkId: data.checkId, lang: data.lang, state: data.state });
+    return withdrawPlantPhoto({
+      checkId: data.checkId,
+      lang: data.lang,
+      state: data.state,
+      who: data.who,
+    });
   });

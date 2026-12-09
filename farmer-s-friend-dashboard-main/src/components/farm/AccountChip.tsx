@@ -32,8 +32,9 @@ import {
 import { eraseMyAccount, markNoticeRead, signOutFarmer } from "@/lib/aiaic-account.functions";
 import { forgetPersonalReads, useMine, useMyNotices } from "@/lib/aiaic-hooks";
 import { useMe } from "@/lib/aiaic-me";
-import { forgetSellStart } from "@/lib/aiaic-today";
+import { accountMark, forgetSellStart } from "@/lib/aiaic-today";
 import { offerViews, saleRef } from "@/lib/aiaic-trade";
+import { forgetSharedPhotosOf } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import { ListenButton } from "@/components/farm/aiaic/ListenButton";
 
@@ -60,6 +61,8 @@ export function AccountChip() {
       forgetPersonalReads(qc);
       // a sale she started and left, kept on this phone, ends with her account (AUD-ANN-F1)
       forgetSellStart();
+      // and so does the list of plant photos she shared (AIAIC deletes them with her account; PLA-01)
+      forgetSharedPhotosOf(accountMark(me.data?.username));
       await qc.invalidateQueries();
       void navigate({ to: "/" });
     },

@@ -3566,7 +3566,7 @@ function suite(app: App, window: Window & typeof globalThis) {
   });
 
   // ================================================================ the night fix of 17 Nov 2026 (AUD-ANN-F1)
-  test("TD28 a sale kept on a shared phone is her account's alone (the night audit's AUD-ANN-F1): kept by one account (A, with her answers), her home signed in as another (B) offers nothing, says none of A's answers and forgets it; A is offered her own; a guest is offered nothing and nothing is kept for one; a sale kept with no account's mark is offered to nobody; her username is never kept on the phone; a sign-in by another account forgets it, hers keeps it; her sign-out and her account's erasure forget it", async () => {
+  test("TD28 a sale kept on a shared phone is her account's alone (the night audit's AUD-ANN-F1): kept by one account (A, with her answers), her home signed in as another (B) offers nothing, says none of A's answers and forgets it; A is offered her own; a guest is offered nothing and nothing is kept for one; a sale kept with no account's mark is offered to nobody; her username is never kept on the phone; a sign-in by another account forgets it, hers keeps it; her sign-out and her account's erasure forget it; and (lane PL-ANN's fix round, 9 Dec 2026, its check's PLA-01) the record of a plant photo she shared stays through her sign-out, so that she can still take the photo back, and goes with her account's erasure, never another account's", async () => {
     const T = app.today;
     const now = Date.now();
     const A = "practice-farmer-a";
@@ -3685,8 +3685,13 @@ function suite(app: App, window: Window & typeof globalThis) {
       }
     }
     // her sign-out, and her account's erasure, through her account chip: forgotten
+    const shared = await import("../src/lib/farm-storage");
+    const [photoA, photoB] = ["a", "b"].map((n) => `00000000-0000-4000-8000-00000000000${n}`);
     for (const how of ["out", "erase"] as const) {
       keepA();
+      // the plant photos A and B shared on this phone, as her plant check keeps them (never the photo)
+      shared.keepSharedPhoto({ who: markA, checkId: photoA, head: "crop_identification" });
+      shared.keepSharedPhoto({ who: markB, checkId: photoB, head: "pest_check" });
       const c = await mount("en", screenOf(EMPTY), { keep: true, user: A, chip: true });
       try {
         await ready(c);
@@ -3706,6 +3711,13 @@ function suite(app: App, window: Window & typeof globalThis) {
           kept(),
           null,
           how === "out" ? "signed out: forgotten" : "her account erased: forgotten",
+        );
+        assert.deepEqual(
+          shared.loadSharedPhotos().map((p) => p.checkId),
+          how === "out" ? [photoB, photoA] : [photoB],
+          how === "out"
+            ? "signed out: the photo she shared stays on this phone, to be taken back"
+            : "her account erased: the photo she shared is forgotten, never B's",
         );
       } finally {
         world.sent.length = 0;

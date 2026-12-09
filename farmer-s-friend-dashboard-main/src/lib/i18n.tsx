@@ -163,9 +163,9 @@ const en: Dict = {
     "Take a clear photo of one leaf or plant. The system will describe what it can see. It will not tell you which medicine to spray.",
   "plant.working": "Looking at your photo…",
   "plant.photo.alt": "The plant photo you sent",
-  "plant.notconnected.title": "Photo check not set up on this server",
+  "plant.notconnected.title": "Photo check not available here",
   "plant.notconnected.body":
-    "The plant photo service is not set up on this server, so no photo can be checked. Everything else on this screen still works.",
+    "No photo can be checked here. Everything else on this screen still works.",
   "plant.failed.body":
     "The plant photo service did not answer. Nothing is being guessed about your plant. Please try again later.",
   "plant.disclaimer":
@@ -205,7 +205,7 @@ const en: Dict = {
   "plant.fail.refused":
     "This photo could not be checked as it was sent. Please try again with another photo.",
   "plant.fail.unread":
-    "The plant check answered, but its answer cannot be shown here. Nothing is being guessed about your plant. Please try again later.",
+    "The plant check answered, but its answer cannot be shown here. Nothing is being guessed about your plant. For a question about your plant, ask AIAIC's team on the Help tab.",
   "plant.rate.ask": "Was this answer right?",
   "plant.rate.right": "Right",
   "plant.rate.wrong": "Wrong",
@@ -214,27 +214,45 @@ const en: Dict = {
   "plant.rate.dont_know": "I don't know",
   "plant.rate.send": "Send",
   "plant.rate.sending": "Sending…",
+  "plant.rate.title": "Your answers to this check",
+  "plant.rate.about.crop": "About the plant",
+  "plant.rate.about.wilting": "About the leaves",
+  "plant.rate.about.pest": "About insects",
+  "plant.rate.photo_title": "Your photo",
+  "plant.rate.photo_share": "Share it with my answer",
+  "plant.rate.photo_keep": "Do not share it",
+  "plant.rate.send_title": "Send your answer",
   "plant.rate.saved": "Thank you. Your answer is counted.",
   "plant.rate.saved_photo": "Thank you. Your answer is counted, and your photo is kept.",
   "plant.rate.refused.expired": "This check can no longer be rated. Take a new photo to rate it.",
   "plant.rate.refused.sign_in": "Sign in to share your photo.",
+  "plant.rate.refused.sign_in_back":
+    "Sign in with the account that shared this photo, then take it back.",
   "plant.rate.refused.notice_changed":
     "The words about sharing your photo have changed. Read them again, and tick the box only if you agree.",
   "plant.rate.refused.photo":
     "Your photo could not be shared, so nothing was saved. Send again without the photo.",
   "plant.rate.refused.another_account": "This check was rated from another account.",
-  "plant.rate.refused.not_saved": "It could not be saved just now. Please try again later.",
+  "plant.rate.refused.not_saved": "It could not be saved just now. Please send it again.",
   "plant.rate.refused.no_photo_kept": "No photo of yours is kept for this check.",
   "plant.rate.refused.other": "This could not be sent.",
   "plant.rate.refused.too_many": "Too many tries just now. Please wait a minute and try again.",
-  "plant.rate.refused.unreachable": "AIAIC could not be reached. Please try again later.",
+  "plant.rate.refused.unreachable":
+    "AIAIC could not be reached. Please try again in a few minutes.",
   "plant.withdraw": "Take my photo back",
   "plant.withdrawing": "Taking it back…",
   "plant.withdrawn": "Your photo is taken back.",
+  "plant.shared.open": "Photos you shared ({count})",
+  "plant.shared.lead":
+    "A photo you shared with your answer stays with AIAIC until you take it back or erase your account.",
+  "plant.shared.item.crop": "Shared on {day}, with your answer about the plant",
+  "plant.shared.item.wilting": "Shared on {day}, with your answer about the leaves",
+  "plant.shared.item.pest": "Shared on {day}, with your answer about insects",
   "plant.pf.open": "Name my crop from a photo",
   "plant.pf.lead":
     "Take a photo of your crop: AIAIC says which crop it is. Only when you press Correct is that crop chosen.",
   "plant.pf.correct": "Correct: {name}",
+  "plant.pf.correct_unnamed": "Correct: the crop named above",
   "plant.pf.which": "Which of these is it?",
   "plant.pf.suggest": "This crop is not on your crop list, so nothing was chosen.",
   "plant.pf.leave": "Nothing was chosen.",
@@ -647,9 +665,8 @@ const hi: Dict = {
     "एक पत्ते या पौधे की साफ फोटो लें। सिस्टम बताएगा कि उसे क्या दिख रहा है। कौन सी दवा छिड़कें, यह नहीं बताएगा।",
   "plant.working": "आपकी फोटो देखी जा रही है…",
   "plant.photo.alt": "आपने भेजी पौधे की फोटो",
-  "plant.notconnected.title": "इस सर्वर पर फोटो जाँच नहीं जोड़ी गई है",
-  "plant.notconnected.body":
-    "पौधे की फोटो देखने वाली सेवा इस सर्वर पर नहीं जोड़ी गई है, इसलिए फोटो नहीं जाँची जा सकती। बाकी सब काम कर रहा है।",
+  "plant.notconnected.title": "यहाँ फोटो जाँच उपलब्ध नहीं है",
+  "plant.notconnected.body": "यहाँ कोई फोटो नहीं जाँची जा सकती। बाकी सब काम कर रहा है।",
   "plant.failed.body":
     "फोटो सेवा ने जवाब नहीं दिया। आपके पौधे के बारे में कोई अंदाज़ा नहीं लगाया जा रहा। कुछ देर बाद कोशिश करें।",
   "plant.disclaimer":
@@ -687,7 +704,7 @@ const hi: Dict = {
   "plant.fail.refused":
     "यह फोटो भेजे गए रूप में जाँची नहीं जा सकी। कृपया दूसरी फोटो से फिर कोशिश करें।",
   "plant.fail.unread":
-    "फोटो जाँच ने उत्तर दिया, पर उसे यहाँ दिखाया नहीं जा सकता। आपके पौधे के बारे में कोई अनुमान नहीं लगाया जा रहा। कृपया बाद में फिर कोशिश करें।",
+    "फोटो जाँच ने उत्तर दिया, पर उसे यहाँ दिखाया नहीं जा सकता। आपके पौधे के बारे में कोई अनुमान नहीं लगाया जा रहा। पौधे के बारे में सवाल हो तो मदद टैब पर AIAIC की टीम से पूछें।",
   "plant.rate.ask": "क्या यह जवाब सही था?",
   "plant.rate.right": "सही",
   "plant.rate.wrong": "गलत",
@@ -696,28 +713,45 @@ const hi: Dict = {
   "plant.rate.dont_know": "मुझे नहीं पता",
   "plant.rate.send": "भेजें",
   "plant.rate.sending": "भेज रहे हैं…",
+  "plant.rate.title": "इस जाँच पर आपके जवाब",
+  "plant.rate.about.crop": "पौधे के बारे में",
+  "plant.rate.about.wilting": "पत्तियों के बारे में",
+  "plant.rate.about.pest": "कीटों के बारे में",
+  "plant.rate.photo_title": "आपकी फोटो",
+  "plant.rate.photo_share": "मेरे जवाब के साथ भेजें",
+  "plant.rate.photo_keep": "न भेजें",
+  "plant.rate.send_title": "अपना जवाब भेजें",
   "plant.rate.saved": "धन्यवाद। आपका जवाब गिना गया।",
   "plant.rate.saved_photo": "धन्यवाद। आपका जवाब गिना गया, और आपकी फोटो रखी गई है।",
   "plant.rate.refused.expired":
     "इस जाँच पर अब जवाब नहीं दिया जा सकता। जवाब देने के लिए नई फोटो लें।",
   "plant.rate.refused.sign_in": "फोटो भेजने के लिए साइन इन करें।",
+  "plant.rate.refused.sign_in_back":
+    "जिस खाते से यह फोटो भेजी थी, उससे साइन इन करें, फिर उसे वापस लें।",
   "plant.rate.refused.notice_changed":
     "फोटो भेजने के बारे में शब्द बदल गए हैं। उन्हें फिर से पढ़ें, और सहमत हों तभी डिब्बा चुनें।",
   "plant.rate.refused.photo":
     "फोटो नहीं भेजी जा सकी, इसलिए कुछ भी सहेजा नहीं गया। फोटो के बिना फिर से भेजें।",
   "plant.rate.refused.another_account": "इस जाँच पर किसी दूसरे खाते से जवाब दिया गया है।",
-  "plant.rate.refused.not_saved": "अभी सहेजा नहीं जा सका। कृपया बाद में फिर कोशिश करें।",
+  "plant.rate.refused.not_saved": "इस समय सहेजा नहीं जा सका। कृपया फिर से भेजें।",
   "plant.rate.refused.no_photo_kept": "इस जाँच की आपकी कोई फोटो रखी नहीं गई है।",
   "plant.rate.refused.other": "यह भेजा नहीं जा सका।",
   "plant.rate.refused.too_many": "अभी बहुत कोशिशें हुईं। एक मिनट रुककर फिर कोशिश करें।",
-  "plant.rate.refused.unreachable": "AIAIC से संपर्क नहीं हो सका। कृपया बाद में फिर कोशिश करें।",
+  "plant.rate.refused.unreachable": "AIAIC से संपर्क नहीं हो सका। कुछ मिनट बाद फिर कोशिश करें।",
   "plant.withdraw": "मेरी फोटो वापस लें",
   "plant.withdrawing": "वापस ले रहे हैं…",
   "plant.withdrawn": "आपकी फोटो वापस ले ली गई है।",
+  "plant.shared.open": "आपकी भेजी फोटो ({count})",
+  "plant.shared.lead":
+    "जवाब के साथ भेजी फोटो AIAIC के पास तब तक रहती है जब तक आप उसे वापस न लें या अपना खाता न मिटाएँ।",
+  "plant.shared.item.crop": "{day} को पौधे के बारे में जवाब के साथ भेजी",
+  "plant.shared.item.wilting": "{day} को पत्तियों के बारे में जवाब के साथ भेजी",
+  "plant.shared.item.pest": "{day} को कीटों के बारे में जवाब के साथ भेजी",
   "plant.pf.open": "फोटो से मेरी फ़सल पहचानें",
   "plant.pf.lead":
     "अपनी फ़सल की फोटो लें: AIAIC बताएगा कि यह कौन-सी फ़सल है। आप सही दबाएँ, तभी वह फ़सल चुनी जाएगी।",
   "plant.pf.correct": "सही: {name}",
+  "plant.pf.correct_unnamed": "सही: ऊपर बताई गई फ़सल",
   "plant.pf.which": "इनमें से कौन-सी है?",
   "plant.pf.suggest": "यह फ़सल आपकी फ़सलों की सूची में नहीं है, इसलिए कुछ नहीं चुना गया।",
   "plant.pf.leave": "कुछ नहीं चुना गया।",
@@ -1119,9 +1153,8 @@ const mr: Dict = {
     "एका पानाचा किंवा झाडाचा स्पष्ट फोटो काढा. यंत्रणा जे दिसते ते सांगेल. कोणते औषध फवारायचे हे सांगणार नाही.",
   "plant.working": "तुमचा फोटो पाहत आहोत…",
   "plant.photo.alt": "तुम्ही पाठवलेला झाडाचा फोटो",
-  "plant.notconnected.title": "या सर्व्हरवर फोटो तपासणी जोडलेली नाही",
-  "plant.notconnected.body":
-    "झाडाचा फोटो पाहणारी सेवा या सर्व्हरवर जोडलेली नाही, म्हणून फोटो तपासता येत नाही. बाकी सर्व चालू आहे.",
+  "plant.notconnected.title": "येथे फोटो तपासणी उपलब्ध नाही",
+  "plant.notconnected.body": "येथे फोटो तपासता येत नाही. बाकी सर्व चालू आहे.",
   "plant.failed.body":
     "फोटो सेवेने उत्तर दिले नाही. तुमच्या झाडाबद्दल काहीही अंदाज बांधला जात नाही. नंतर पुन्हा प्रयत्न करा.",
   "plant.disclaimer":
@@ -1161,7 +1194,7 @@ const mr: Dict = {
   "plant.fail.refused":
     "हा फोटो पाठवल्याप्रमाणे तपासता आला नाही. कृपया दुसऱ्या फोटोने पुन्हा प्रयत्न करा.",
   "plant.fail.unread":
-    "फोटो तपासणीने उत्तर दिलं, पण ते इथे दाखवता येत नाही. तुमच्या झाडाबद्दल कोणताही अंदाज लावला जात नाही. कृपया नंतर पुन्हा प्रयत्न करा.",
+    "फोटो तपासणीने उत्तर दिलं, पण ते इथे दाखवता येत नाही. तुमच्या झाडाबद्दल कोणताही अंदाज लावला जात नाही. झाडाबद्दल प्रश्न असल्यास मदत टॅबवर AIAIC च्या टीमला विचारा.",
   "plant.rate.ask": "हे उत्तर बरोबर होते का?",
   "plant.rate.right": "बरोबर",
   "plant.rate.wrong": "चूक",
@@ -1170,28 +1203,45 @@ const mr: Dict = {
   "plant.rate.dont_know": "मला माहीत नाही",
   "plant.rate.send": "पाठवा",
   "plant.rate.sending": "पाठवत आहे…",
+  "plant.rate.title": "या तपासणीवर तुमची उत्तरे",
+  "plant.rate.about.crop": "झाडाबद्दल",
+  "plant.rate.about.wilting": "पानांबद्दल",
+  "plant.rate.about.pest": "कीटकांबद्दल",
+  "plant.rate.photo_title": "तुमचा फोटो",
+  "plant.rate.photo_share": "माझ्या उत्तरासोबत पाठवा",
+  "plant.rate.photo_keep": "पाठवू नका",
+  "plant.rate.send_title": "तुमचे उत्तर पाठवा",
   "plant.rate.saved": "धन्यवाद. तुमचे उत्तर मोजले गेले.",
   "plant.rate.saved_photo": "धन्यवाद. तुमचे उत्तर मोजले गेले, आणि तुमचा फोटो ठेवला आहे.",
   "plant.rate.refused.expired":
     "या तपासणीला आता उत्तर देता येत नाही. उत्तर देण्यासाठी नवीन फोटो घ्या.",
   "plant.rate.refused.sign_in": "फोटो पाठवण्यासाठी साइन इन करा.",
+  "plant.rate.refused.sign_in_back":
+    "हा फोटो ज्या खात्यातून पाठवला त्या खात्याने साइन इन करा, मग तो परत घ्या.",
   "plant.rate.refused.notice_changed":
     "फोटो पाठवण्याबद्दलचे शब्द बदलले आहेत. ते पुन्हा वाचा, आणि मान्य असेल तरच चौकट निवडा.",
   "plant.rate.refused.photo":
     "फोटो पाठवता आला नाही, म्हणून काहीही जतन झाले नाही. फोटोशिवाय पुन्हा पाठवा.",
   "plant.rate.refused.another_account": "या तपासणीला दुसऱ्या खात्यातून उत्तर दिले गेले आहे.",
-  "plant.rate.refused.not_saved": "आत्ता जतन करता आले नाही. कृपया नंतर पुन्हा प्रयत्न करा.",
+  "plant.rate.refused.not_saved": "आत्ता जतन करता आले नाही. कृपया पुन्हा पाठवा.",
   "plant.rate.refused.no_photo_kept": "या तपासणीचा तुमचा कोणताही फोटो ठेवलेला नाही.",
   "plant.rate.refused.other": "हे पाठवता आले नाही.",
   "plant.rate.refused.too_many": "आत्ता खूप प्रयत्न झाले. एक मिनिट थांबून पुन्हा प्रयत्न करा.",
-  "plant.rate.refused.unreachable": "AIAIC शी संपर्क झाला नाही. कृपया नंतर पुन्हा प्रयत्न करा.",
+  "plant.rate.refused.unreachable": "AIAIC शी संपर्क झाला नाही. काही मिनिटांनी पुन्हा प्रयत्न करा.",
   "plant.withdraw": "माझा फोटो परत घ्या",
   "plant.withdrawing": "परत घेत आहे…",
   "plant.withdrawn": "तुमचा फोटो परत घेतला आहे.",
+  "plant.shared.open": "तुम्ही पाठवलेले फोटो ({count})",
+  "plant.shared.lead":
+    "उत्तरासोबत पाठवलेला फोटो तुम्ही परत घेईपर्यंत किंवा तुमचे खाते पुसून टाकेपर्यंत AIAIC कडे राहतो.",
+  "plant.shared.item.crop": "{day} रोजी झाडाबद्दलच्या उत्तरासोबत पाठवला",
+  "plant.shared.item.wilting": "{day} रोजी पानांबद्दलच्या उत्तरासोबत पाठवला",
+  "plant.shared.item.pest": "{day} रोजी कीटकांबद्दलच्या उत्तरासोबत पाठवला",
   "plant.pf.open": "फोटोवरून माझे पीक ओळखा",
   "plant.pf.lead":
     "तुमच्या पिकाचा फोटो काढा: हे कोणते पीक आहे ते AIAIC सांगेल. तुम्ही बरोबर दाबल्यावरच ते पीक निवडले जाईल.",
   "plant.pf.correct": "बरोबर: {name}",
+  "plant.pf.correct_unnamed": "बरोबर: वर सांगितलेले पीक",
   "plant.pf.which": "यापैकी कोणते आहे?",
   "plant.pf.suggest": "हे पीक तुमच्या पिकांच्या यादीत नाही, म्हणून काहीही निवडले नाही.",
   "plant.pf.leave": "काहीही निवडले नाही.",

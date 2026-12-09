@@ -48,7 +48,14 @@ export function readAsDataUrl(photo: Blob): Promise<string> {
   });
 }
 
-/** Her bound on a photo (AIAIC's own, 12 MB): a larger one is not sent. */
+/**
+ * Her bound on a photo: a larger one is not sent. A COPY OF AIAIC'S OWN SETTING, NOT READ FROM IT (the one check's
+ * PLA-06): AIAIC refuses a photo over `AIAIC_PLANT_MAX_IMAGE_MB` (12 by default, as MB of 1,024 x 1,024 bytes) and one
+ * over `AIAIC_PLANT_MAX_IMAGE_MPX` (40 megapixels by default), deployment settings of AIAIC's server that its status does
+ * not report. Her `plant.limits` line says both, and her integration guide names both settings beside this bound: a
+ * change of either on AIAIC's side changes this bound and that line with it. The plant suite's P20 holds the three
+ * together.
+ */
 export const MAX_PHOTO_BYTES = 12 * 1024 * 1024;
 
 /**

@@ -7497,7 +7497,7 @@ test("A65 her details on the kit are refused box by box by the press's own rule:
   }
 });
 
-test("A66 her words (29 Nov 2026, lane A2b, item 3): no note says an AIAIC or a server is not updated yet (ANN-W2); the plant banner says it is not set up on this server, in en, mr and hi, with no word for 'yet' (ANN-W3); each dated report says it is one (ANN-H1); 'push 2', a name the push being built now shares, is never named in her code (ANN-H2)", () => {
+test("A66 her words (29 Nov 2026, lane A2b, item 3): no note says an AIAIC or a server is not updated yet (ANN-W2); the plant banner says the photo check is not available here, in en, mr and hi, with no word for 'yet' (ANN-W3) and, since lane PL-ANN's fix round (9 Dec 2026, its check's PLA-07), no word of a server; each dated report says it is one (ANN-H1); 'push 2', a name the push being built now shares, is never named in her code (ANN-H2)", () => {
   const files: string[] = [];
   const walk = (dir: string): void => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true }))
@@ -7517,13 +7517,14 @@ test("A66 her words (29 Nov 2026, lane A2b, item 3): no note says an AIAIC or a 
     "no note says an AIAIC or a server is not updated yet: when absent, as before",
   );
   // ANN-W3
-  assert.equal(DICTS.en["plant.notconnected.title"], "Photo check not set up on this server");
+  assert.equal(DICTS.en["plant.notconnected.title"], "Photo check not available here");
   for (const lang of LANGS) {
     const said = `${DICTS[lang]["plant.notconnected.title"]} ${DICTS[lang]["plant.notconnected.body"]}`;
     assert.ok(
       !/\byet\b|अजून|अभी|demonstration|प्रात्यक्षिक|डेमो/.test(said),
       `${lang}: the banner: no 'yet'`,
     );
+    assert.ok(!/\bserver\b|सर्व्हर|सर्वर/i.test(said), `${lang}: the banner: no word of a server`);
   }
   // ANN-H1
   const root = path.join(APP, "..");

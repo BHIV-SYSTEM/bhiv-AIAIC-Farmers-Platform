@@ -13,7 +13,9 @@
  *   boxes, when one can hold her words (her crop, a state that is not a code), still go to AIAIC's crisis scan first.
  * - THE RATING AND THE WITHDRAW: her token, only from her httpOnly session (`herSession`), and only to the plant
  *   service at AIAIC's own address (the origin her token was given for, https or a private one); never from her phone.
- *   A photo is shared only when she ticked the box, signed in, with the notice's version, and it is the same photo.
+ *   A photo is shared only when she ticked the box, signed in, with the notice's version, and it is the same photo. A
+ *   photo kept comes back with the mark of the account that shared it (`keptFor`), and a withdraw asked under another
+ *   account's mark is asked of nobody (the one check's PLA-01).
  * - PHOTO-FIRST'S SWITCH: `GET {PLANT_BASE_URL}/status?only=photo_first`; on only when AIAIC says `enabled: true`.
  */
 import {
@@ -23,6 +25,8 @@ import {
   signInAllowed,
 } from "./aiaic-base.server";
 import { herSession, type HerSession } from "./aiaic-identity.server";
+// the mark of an account her phone keeps a shared photo for (never the username itself)
+import { accountMark } from "./aiaic-today";
 import { isTimeout, outsideFetch } from "./outside-call.server";
 // her bound on a photo, AIAIC's own 12 MB: the one her phone keeps too
 import { MAX_PHOTO_BYTES } from "./photo-shrink";
@@ -247,18 +251,29 @@ export async function ratePlant(input: PlantRate): Promise<PlantRated> {
     limitMs: RATE_MS,
     token: session?.token ?? null,
   });
-  return readRated(heard, input.lang, "rate");
+  const rated = readRated(heard, input.lang, "rate");
+  // her photo kept: the mark of the account that shared it, so her phone can offer it back to that account alone
+  const mark = session ? accountMark(session.username) : null;
+  return rated.kind === "saved" && rated.photoKept && mark ? { ...rated, keptFor: mark } : rated;
 }
 
-/** Her shared photo taken back, on her own check: signed in, as the account that shared it. */
+/**
+ * Her shared photo taken back: signed in, as the account that shared it. `who`: the mark her phone keeps the photo
+ * under; another account signed in now is asked nothing (AIAIC would answer it `no_photo_kept`, and her phone would then
+ * forget a photo still kept for the account that shared it).
+ */
 export async function withdrawPlantPhoto(input: {
   checkId: string;
   lang: PlantLang;
   state?: string | undefined;
+  who?: string | undefined;
 }): Promise<PlantRated> {
   const base = plantBase();
-  const session = base ? sessionForPlant(base) : null;
-  if (!base || !session) return refusedRate("sign_in");
+  if (!base) return refusedRate("unreachable");
+  const session = sessionForPlant(base);
+  if (!session) return refusedRate("sign_in_back");
+  if (input.who !== undefined && input.who !== accountMark(session.username))
+    return refusedRate("sign_in_back");
   const fields: [string, string][] = [
     ["check_id", input.checkId],
     ["lang", input.lang],

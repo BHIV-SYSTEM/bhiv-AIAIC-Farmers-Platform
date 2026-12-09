@@ -4,7 +4,7 @@ import { Camera, Check, Loader2, X } from "lucide-react";
 import { useId, useState } from "react";
 
 import { PhotoPick } from "@/components/farm/PhotoPick";
-import { PlantCrisisCard, PlantFailed } from "@/components/farm/PlantCheck";
+import { CallButton, PlantCrisisCard, PlantFailed } from "@/components/farm/PlantCheck";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { usePhotoFirstOn } from "@/lib/photo-first";
 import { photoToSend } from "@/lib/photo-shrink";
@@ -17,17 +17,20 @@ import { checkPhotoFirst } from "@/lib/plant.functions";
  * AIAIC's switch says `enabled: true` (`usePhotoFirstOn`, asked on each visit). Her photo goes with her list's labels
  * (`checks=crop` and `crops_listed`, by her server); what "Correct" may do is AIAIC's (`photo_first.correct`), and only
  * a label her list holds is ever filled, by her list's own setter (`onFill`), and only when she presses it:
- * - `fill`: "Correct", naming that crop by her list's own name for it;
- * - `ask`: which of AIAIC's `choices`, only those her list holds (never a guessed one);
+ * - `fill`: "Correct", naming that crop in her language (AIAIC's own name for it, else her list's), or, with no name in
+ *   her language, as "the crop named above" (AIAIC's headline names it): never by its key;
+ * - `ask`: which of AIAIC's `choices`, only those her list holds (never a guessed one), each named in her language;
  * - `suggest`: AIAIC's sentence names the crop, and nothing is filled;
  * - `leave`, or no block (the switch went off between the status and the photo): nothing is filled.
- * "Choose myself" closes it with her lists as they were; a check that failed says so in her words and changes nothing;
- * AIAIC's crisis answer is its crisis card, alone.
+ * AIAIC's whole `farmer_view` is drawn, in the order her card draws it: the headline, the check that named it, its
+ * lines, what Correct may do, what to do next, the uncalibrated sentence, what the check does not do, and the call (the
+ * one check's PLA-02). "Choose myself" closes it with her lists as they were; a check that failed says so in her words
+ * and changes nothing; AIAIC's crisis answer is its crisis card, alone.
  */
 export function PhotoFirst({
   state,
   listed,
-  display,
+  nameOf,
   onFill,
   startOpen = false,
 }: {
@@ -35,8 +38,8 @@ export function PhotoFirst({
   state: string;
   /** The labels her crop list offers (her district's, else her app's list), in its order: sent as they are. */
   listed: readonly string[];
-  /** Her list's own name for one of its labels. */
-  display: (label: string) => string;
+  /** Her list's own name for one of its labels, in her language; null when her list holds none (never the key). */
+  nameOf: (label: string) => string | null;
   /** Her crop list's own setter. */
   onFill: (label: string) => void;
   /** Open at once: she came by its link (`/ask#photo-first`). */
@@ -154,7 +157,7 @@ export function PhotoFirst({
 
       {result?.kind === "failed" ? <PlantFailed fail={result.fail} /> : null}
       {result?.kind === "card" ? (
-        <PhotoFirstAnswer card={result} listed={listed} display={display} onFill={fill} />
+        <PhotoFirstAnswer card={result} listed={listed} nameOf={nameOf} onFill={fill} />
       ) : null}
 
       <button
@@ -170,16 +173,19 @@ export function PhotoFirst({
   );
 }
 
+/** A Latin letter: never in a crop's name on a Marathi or Hindi card. */
+const LATIN = /[A-Za-z]/;
+
 /** AIAIC's answer to her photo (its sentences, in her language), and what "Correct" may do with it. */
 function PhotoFirstAnswer({
   card,
   listed,
-  display,
+  nameOf,
   onFill,
 }: {
   card: PlantCard;
   listed: readonly string[];
-  display: (label: string) => string;
+  nameOf: (label: string) => string | null;
   onFill: (label: string) => void;
 }) {
   const { t } = useI18n();
@@ -187,10 +193,25 @@ function PhotoFirstAnswer({
   const pf = card.photoFirst;
   // only a label her list holds now, exactly as AIAIC sent it back (her list may have changed since her photo went)
   const held = (label: string | null): label is string => label !== null && listed.includes(label);
+  // A CROP NAMED ONLY IN HER LANGUAGE (PLA-08): AIAIC's own name for it (its ask's members), else her list's; a name
+  // with a Latin letter on a Marathi or Hindi card is none
+  const hers = (name: string | null | undefined): string | null =>
+    name && (v.lang === "en" || !LATIN.test(name)) ? name : null;
+  const nameFor = (label: string): string | null =>
+    hers(v.ask_which?.members.find((m) => m.key === label)?.name) ?? hers(nameOf(label));
   const fill = pf?.correct === "fill" && held(pf.fill) ? pf.fill : null;
-  const choices = pf?.correct === "ask" ? [...new Set(pf.choices.filter(held))] : [];
+  const fillName = fill ? nameFor(fill) : null;
+  const asked = pf?.correct === "ask" ? [...new Set(pf.choices.filter(held))] : [];
+  // a choice with no name in her language is not offered: she cannot tell what it is
+  const choices = asked.flatMap((label) => {
+    const name = nameFor(label);
+    return name ? [{ label, name }] : [];
+  });
   // nothing to press: the crop is on no label of her list (AIAIC read her list), or her lists stay as they were
-  const nothing = pf?.listSent && pf.correct !== "leave" ? "plant.pf.suggest" : "plant.pf.leave";
+  const nothing =
+    pf?.listSent && pf.correct !== "leave" && !(pf.correct === "ask" && asked.length > 0)
+      ? "plant.pf.suggest"
+      : "plant.pf.leave";
   return (
     <div
       className="space-y-3"
@@ -230,23 +251,25 @@ function PhotoFirstAnswer({
           className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-primary px-5 text-xl font-extrabold text-primary-foreground shadow-md transition hover:bg-primary/90"
         >
           <Check aria-hidden className="size-6 shrink-0" />
-          <span className="break-words">{t("plant.pf.correct", { name: display(fill) })}</span>
+          <span className="break-words">
+            {fillName ? t("plant.pf.correct", { name: fillName }) : t("plant.pf.correct_unnamed")}
+          </span>
         </button>
       ) : choices.length ? (
         <div className="space-y-2" data-testid="pf-which">
           <p className="break-words text-base font-bold">
             {v.ask_which?.text ?? t("plant.pf.which")}
           </p>
-          {choices.map((label) => (
+          {choices.map((c) => (
             <button
-              key={label}
+              key={c.label}
               type="button"
               data-testid="pf-choice"
-              data-label={label}
-              onClick={() => onFill(label)}
+              data-label={c.label}
+              onClick={() => onFill(c.label)}
               className="flex min-h-14 w-full items-center justify-center rounded-2xl border-2 border-primary bg-card px-4 text-lg font-extrabold text-primary transition hover:bg-secondary"
             >
-              <span className="break-words">{display(label)}</span>
+              <span className="break-words">{c.name}</span>
             </button>
           ))}
         </div>
@@ -272,6 +295,22 @@ function PhotoFirstAnswer({
         >
           {v.uncalibrated}
         </p>
+      ) : null}
+      {v.what_it_checks ? (
+        <p className="break-words text-sm sm:text-base" data-testid="pf-what-it-checks">
+          {v.what_it_checks}
+        </p>
+      ) : null}
+      {v.next_step ? (
+        <div
+          data-testid="pf-next-step"
+          className="rounded-xl border-2 border-primary/30 bg-card p-3.5 sm:p-4"
+        >
+          <p className="break-words text-sm font-bold sm:text-base" data-testid="pf-next-step-text">
+            {v.next_step.text}
+          </p>
+          {v.next_step.phone ? <CallButton phone={v.next_step.phone} testid="pf-call" /> : null}
+        </div>
       ) : null}
     </div>
   );

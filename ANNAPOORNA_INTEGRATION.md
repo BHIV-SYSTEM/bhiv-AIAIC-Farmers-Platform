@@ -236,30 +236,54 @@ AIAIC's answer, field by field (`src/lib/plant.server.ts`, `src/lib/plant.functi
   named in her words, with nothing to rate. Any other 422, and the second answer whatever it is, are not asked again;
   photo-first never falls back.
 - **Her card.** AIAIC's crisis answer comes first and alone: its words in her language (else her own), the helplines to
-  tap, named by her words. Otherwise: the tiles in the answer's order; each check's answer (the crop's name with the
-  check that named it, a backup said as one; the wilting and pest cards in amber or grey, never green); the uncalibrated
-  sentence; what the check does not do; the call; a quiet link to Help. Every word is AIAIC's `farmer_view` in her
-  language or her own dictionaries'; an answer with a line not in her language is never drawn in part (one fixed
-  sentence instead). "Not recognised" changes nothing she chose. A check that ends without a card is one of her closed
-  codes (`not_set_up`, `too_large`, `wrong_type`, `not_readable`, `too_many`, `unreachable`, `refused`, `unread`), said
-  in her words, never AIAIC's detail. Her phone keeps only her last card (her review page shows it), read again on
-  load: never a crisis, a failure, the rating's check or the photo box.
-- **Her rating** (`POST {PLANT_BASE_URL}/feedback`): Right, Wrong or Not sure, only on what AIAIC lists for her
-  (`feedback.rateable`), with the check's id, the answer's head, her language and her state; Wrong offers only that
-  answer's own corrections in her language (`correction_names`), or "I don't know". Signed in, a separate box under her
-  rating shares her photo, never ticked for her, beside AIAIC's own words about it (`consent_notice`); ticked, her
-  server sends `share_photo`, the words' version (`notice_version`) and the same photo. When AIAIC says its words
-  changed (`notice_changed`), the new words are shown and the box is unticked. Once AIAIC says her photo is kept, **Take
-  my photo back** (`POST {PLANT_BASE_URL}/feedback/withdraw`, signed in, as the account that shared it) asks AIAIC to
-  remove it, and AIAIC's sentence is said. Each refusal is one closed group in her words, or AIAIC's own sentence when it
-  is in her language. Today's card (B-11) is rated nowhere.
+  tap, named by her words; a crisis answer to her rating or to "Take my photo back" is raised the same way (her plant
+  check then holds only the crisis card). Otherwise: the tiles in the answer's order; each check's answer (the crop's
+  name with the check that named it, a backup said as one; the wilting and pest cards in amber or grey, never green);
+  the uncalibrated sentence; what the check does not do; the call; her rating (below); a quiet link to Help. Every word
+  is AIAIC's `farmer_view` in her language or her own dictionaries'; an answer with a line not in her language is never
+  drawn in part (one fixed sentence instead). "Not recognised" changes nothing she chose. A check that ends without a
+  card is one of her closed codes (`not_set_up`, `too_large`, `wrong_type`, `not_readable`, `too_many`, `unreachable`,
+  `refused`, `unread`), said in her words, never AIAIC's detail: none speaks of a server or promises a fix (`unread`
+  sends her question to the Help tab), a D-296 word stands only with its reason (D-323: "try again" after a while where
+  AIAIC's photo service did not answer), and the plant suite's P19 holds every `plant.*` line to that, with no Latin
+  word on Marathi or Hindi but AIAIC's name. Her phone keeps her last card (her review page shows it), read again
+  on load: never a crisis, a failure, the rating's check or the photo box; and, apart from it, the record of each photo
+  she shared (below).
+- **Her rating** (`POST {PLANT_BASE_URL}/feedback`), after her whole answer, ONE ANSWER AT A TIME on her step kit, in
+  her card's order (the next slides in once AIAIC has counted one): Right, Wrong or Not sure, only on what AIAIC lists
+  for her (`feedback.rateable`) and her card draws, with the check's id, the answer's head, her language and her state;
+  on Wrong, which one it is: only that answer's own corrections in her language (`correction_names`), or "I don't know".
+  Signed in, the photo question comes once for the check, with the first answer she rates: a separate box, never ticked
+  for her, beside AIAIC's own words about it (`consent_notice`); ticked, her server sends `share_photo`, the words'
+  version (`notice_version`) and the same photo; then Send. When AIAIC says its words changed (`notice_changed`), the
+  new words are shown, the box is unticked and the photo question is asked again. AIAIC's `expired` and
+  `another_account` end the check's rating; after any other refusal her answer can be sent again. Each refusal is one
+  closed group in her words, or AIAIC's own sentence when it is in her language. Today's card (B-11) is rated nowhere.
+- **Taking a shared photo back** (`POST {PLANT_BASE_URL}/feedback/withdraw`, signed in, as the account that shared
+  it). Once AIAIC says her photo is kept (`photo_kept`), her server adds to its answer the mark of the signed-in
+  account (`keptFor`: `accountMark`, a one-way digest of the username, never the username), and her phone keeps a
+  record of that photo: the check's id, the answer's head and India's day, with that mark, never the photo
+  (`aiaic.plant.shared`, `src/lib/farm-storage.ts`; AIAIC lists no one's shared photos, so a client keeps the check's
+  id). **Take my photo back** is offered under her rating, and at the first step of her plant check under "Photos you
+  shared", for the account signed in on that phone (its own records only), until AIAIC answers `withdrawn` or
+  `no_photo_kept`, either of which forgets the record. Her phone sends the mark back; her server asks AIAIC only when it
+  is the signed-in account's, and otherwise says `sign_in_back` in her words without asking (so another account's
+  `no_photo_kept` never forgets her record). The records are forgotten when she erases her account here, and stay when
+  she signs out (she can still take the photo back); clearing the site's data loses them, and erasing her account still
+  removes the photo on AIAIC (its contract, section 3).
 - **Her privacy page** (`src/content/policies/privacy.md`, its date with it) says only what AIAIC's contract says: the
   checked photo is not kept, a line of fixed words of each check is kept that cannot be found as hers, a rating is
   counted (under her account when signed in), and a photo is kept only when she ticks the box, signed in, until she
-  takes it back or erases her account.
+  takes it back (under her rating, or under "Photos you shared" on the phone she shared it from) or erases her account;
+  its device list names the record her phone keeps of a shared photo.
 - **AIAIC's limits** (its defaults, read at AIAIC `7c1e5191`): 30 photos a minute from one address
   (`AIAIC_PLANT_RATE_LIMIT`) and 30 ratings a minute (`AIAIC_PLANT_FEEDBACK_RATE_LIMIT`). This app reaches AIAIC from
   its one server address, so all its farmers share those; past them each is told, in her words, to wait a minute.
+- **Her photo's bound is a copy of AIAIC's settings, not read from them** (AIAIC's status does not report them): her
+  12 MB (`MAX_PHOTO_BYTES`, `src/lib/photo-shrink.ts`, as MB of 1,024 x 1,024 bytes) is AIAIC's
+  `AIAIC_PLANT_MAX_IMAGE_MB` (12), and her line "Photo up to 12 MB and 40 megapixels" (`plant.limits`, in each
+  language) says it with AIAIC's `AIAIC_PLANT_MAX_IMAGE_MPX` (40), both AIAIC's defaults at `7c1e5191`. When either
+  changes on AIAIC's server, change her bound and her line with it; the plant suite's P20 holds the three together.
 
 ### Photo-first: her crop named from a photo, behind AIAIC's switch (OFF)
 
@@ -273,15 +297,20 @@ AIAIC's answer, field by field (`src/lib/plant.server.ts`, `src/lib/plant.functi
   `checks=crop`, no audience and no crop, and `crops_listed`: the crop list's own labels as a JSON list (a label over 64
   characters is left out, and a list over 8,000 characters is not sent, so AIAIC only says the name).
 - **What Correct may do is AIAIC's** (`photo_first.correct`): `fill` fills that label only when she presses Correct,
-  through the crop list's own setter, the button naming it by the list's own name; `ask` offers only AIAIC's `choices`
-  that her list holds; `suggest`, `leave`, and an answer with no `photo_first` block, fill nothing and say so ("not on
-  your crop list" only when AIAIC read her list, `list_sent`). A label her list does not hold is never filled. **Choose
-  myself** closes it with her lists as they were; a check that failed says so in her words and changes nothing;
-  AIAIC's crisis answer is its crisis card alone. `/ask?crop=` pre-fills as before.
+  through the crop list's own setter; `ask` offers only AIAIC's `choices` that her list holds; `suggest`, `leave`, and
+  an answer with no `photo_first` block, fill nothing and say so ("not on your crop list" only when AIAIC read her list,
+  `list_sent`). A label her list does not hold is never filled. **A crop is named only in her language**: by AIAIC's
+  own name for it (a member of its `ask_which`), else her crop list's name in her language (AIAIC's, from her
+  district's list; on English, the list's own title); never by the key, and never by a name with a Latin letter on a
+  Marathi or Hindi screen (Correct then says "the crop named above", AIAIC's headline naming it, and an unnamed choice
+  is not offered). Her answer is drawn whole, in her card's order: the headline, the check that named it, its lines,
+  what Correct may do, what to do next, the uncalibrated sentence, what the check does not do, and the next step with
+  its call. **Choose myself** closes it with her lists as they were; a check that failed says so in her words and
+  changes nothing; AIAIC's crisis answer is its crisis card alone. `/ask?crop=` pre-fills as before.
 
 ### Its tests
 
-`tests/aiaic_plant_suite.ts` (P1 to P18) replays AIAIC's plant answers, `tests/fixtures/aiaic/plant_one_*.sample.json`:
+`tests/aiaic_plant_suite.ts` (P1 to P20) replays AIAIC's plant answers, `tests/fixtures/aiaic/plant_one_*.sample.json`:
 SYNTHETIC samples, made by AIAIC's real app with the plant service stood in, never shown to a farmer and never a
 measurement. `plant_recording_manifest.sample.json` names the AIAIC commit they came from and each file's sha256, and
 the storage suite's S45 holds every file to it. The suite's server half answers from a stand-in on this machine, and
@@ -294,4 +323,6 @@ The worktree `D:/aiaic_wt/ann_2b2` has no install of its own: its `farmer-s-frie
 junction into `D:/aiaic_wt/ann_sync06/farmer-s-friend-dashboard-main/node_modules` (leaflet among its packages). Check
 that the junction resolves before a run, and never install into it (no `npm install`, no `npm ci`). The suites run with
 the tsx already in the npm cache (never `npx` fetching one); then `tsc --noEmit`, ESLint, and
-`node node_modules/vite/bin/vite.js build` (`bun` is not installed there).
+`node node_modules/vite/bin/vite.js build` (`bun` is not installed there). The build keeps its caches in
+`node_modules/.nitro/` and `node_modules/.vite-temp/`, so through the junction each build here writes into
+`ann_sync06`'s install: whether that is accepted, or this worktree gets its own install first, is the owner's decision.

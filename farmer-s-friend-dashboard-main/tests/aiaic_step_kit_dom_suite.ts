@@ -1612,6 +1612,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     "aiaic.farm": "the browser storage's name for her saved farm (lib/farm-storage.ts)",
     "aiaic.feedback": "the browser storage's name for her feedback (lib/farm-storage.ts)",
     "aiaic.plant": "the browser storage's name for her plant checks (lib/farm-storage.ts)",
+    "aiaic.plant.shared":
+      "the browser storage's name for the plant photos she shared, each by its check's id (lib/farm-storage.ts)",
     "aiaic.register.draft":
       "the tab storage's name for the registration's boxes (routes/register.tsx)",
     "aiaic.today.sell_started":

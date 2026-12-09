@@ -15,7 +15,9 @@
  * - of `feedback`, the rows of the farmer's own heads (the name, the pest card, the wilting card, the gate's "not a
  *   plant"), each correction only with its words in her language; never `crop_disease_check`;
  * - a crisis: AIAIC's crisis words in her language, and its helplines' numbers;
- * - every failure a closed code (`PlantFail`), said by her dictionaries, never AIAIC's `detail`.
+ * - every failure a closed code (`PlantFail`), said by her dictionaries, never AIAIC's `detail`;
+ * - each photo she shared, as her phone keeps it to take it back (`sharedPhotoOf`): the check's id, the answer she rated
+ *   with it, the day and her account's mark; never the photo.
  */
 
 export type PlantLang = "en" | "mr" | "hi";
@@ -101,6 +103,13 @@ export const PLANT_HEADS = [
   "bioclip_species",
 ] as const;
 export type PlantHead = (typeof PLANT_HEADS)[number];
+/** The check of her card each head's answer is drawn in: the name (either crop head), the wilting card, the pest card. */
+export const CHECK_OF_HEAD: Record<PlantHead, PlantCheckName> = {
+  crop_identification: "crop",
+  bioclip_species: "crop",
+  wilting_check: "wilting",
+  pest_check: "pest",
+};
 export type PlantRateRow = {
   head: PlantHead;
   /** AIAIC's own label of the answer shown: sent back as it came, never drawn. */
@@ -561,6 +570,8 @@ export function keptPlantCard(x: unknown): PlantCard | null {
 export const RATE_REFUSALS = [
   "expired",
   "sign_in",
+  // a withdraw asked by nobody signed in, or by another account than the one that shared the photo
+  "sign_in_back",
   "notice_changed",
   "photo",
   "another_account",
@@ -576,7 +587,7 @@ export type PlantRateRefusal = (typeof RATE_REFUSALS)[number];
 const REFUSAL_OF = new Map<string, PlantRateRefusal>([
   ["no_such_check", "expired"],
   ["photo_needs_sign_in", "sign_in"],
-  ["withdraw_needs_sign_in", "sign_in"],
+  ["withdraw_needs_sign_in", "sign_in_back"],
   ["notice_changed", "notice_changed"],
   ["photo_without_consent", "photo"],
   ["photo_missing", "photo"],
@@ -590,7 +601,13 @@ const REFUSAL_OF = new Map<string, PlantRateRefusal>([
 ]);
 
 export type PlantRated =
-  | { kind: "saved"; message: string | null; photoKept: boolean }
+  | {
+      kind: "saved";
+      message: string | null;
+      photoKept: boolean;
+      /** Her photo kept: the mark of the account that shared it (`accountMark`), set by her server from her session. */
+      keptFor?: string;
+    }
   | { kind: "withdrawn"; message: string | null }
   | {
       kind: "refused";
@@ -646,4 +663,29 @@ export function readRated(
         ? { text: notice, version }
         : null,
   };
+}
+
+// ------------------------------------------------------------------------------------------------ her shared photos
+
+/**
+ * A PHOTO SHE SHARED, AS HER PHONE KEEPS IT (the one check's PLA-01, 9 Dec 2026): so that she can take it back after its
+ * card has gone (AIAIC_BACKEND_CONTRACT.md section 3: "A client must hold the check_id of what it shared to offer this;
+ * there is no route that lists a person's shared photos"). Only the account's mark (`accountMark`, a one-way digest of
+ * the username, never the username), the check's id, the answer she rated with it and India's day: never the photo,
+ * never a name. Offered back only to the account whose mark it carries.
+ */
+export type SharedPhoto = { who: string; checkId: string; head: PlantHead; day: string };
+const MARK = /^[0-9a-f]{16}$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** A kept record read again: only its four fields, each as this file names it; anything else is none. */
+export function sharedPhotoOf(x: unknown): SharedPhoto | null {
+  const r = record(x);
+  if (!r) return null;
+  const { who, checkId, head, day } = r;
+  if (typeof who !== "string" || !MARK.test(who)) return null;
+  if (typeof checkId !== "string" || !CHECK_ID.test(checkId)) return null;
+  if (!isOneOf(PLANT_HEADS, head)) return null;
+  if (typeof day !== "string" || !DAY.test(day)) return null;
+  return { who, checkId, head, day };
 }

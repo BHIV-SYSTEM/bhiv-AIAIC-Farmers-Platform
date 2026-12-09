@@ -158,6 +158,10 @@ function AskForm() {
   const formatDistrict = (key: string) =>
     districtNameMap.get(key.toLowerCase()) || displayName(key);
   const formatCrop = (key: string) => cropNameMap.get(key.toLowerCase()) || displayName(key);
+  // PHOTO-FIRST NAMES A CROP ONLY IN HER LANGUAGE (the one check's PLA-08): AIAIC's own name from her district's crop
+  // list; on English, the list's own title; else none, and its card names the crop by AIAIC's words, never by the key
+  const cropNameIn = (key: string): string | null =>
+    cropNameMap.get(key.toLowerCase()) ?? (activeLang === "en" ? displayName(key) : null);
 
   // WHAT THE LISTS DO NOT HOLD IS NOT A CHOICE (the audit of 1 Nov 2026, F12): a value from the address or the saved farm stays only
   // while its list, once read, holds it. Words left on the phone by an older page go with it. `FarmGate` has read the address; WHAT
@@ -358,7 +362,7 @@ function AskForm() {
         <PhotoFirst
           state={state}
           listed={availableCrops}
-          display={formatCrop}
+          nameOf={cropNameIn}
           onFill={setCrop}
           startOpen={photoFirstAsked}
         />

@@ -2,8 +2,9 @@
  * Small localStorage helpers. All of these are browser-only and must be called
  * from an effect or an event handler, never during render or SSR.
  */
+import { dayOf } from "./aiaic-trade";
 import type { ServiceResult } from "./aiaic-types";
-import { keptPlantCard, type PlantCard } from "./plant-answer";
+import { keptPlantCard, sharedPhotoOf, type PlantCard, type SharedPhoto } from "./plant-answer";
 
 const FARM_KEY = "aiaic.farm";
 const CACHE_PREFIX = "aiaic.cache.";
@@ -197,4 +198,72 @@ export function loadPlantResult(): PlantCard | null {
   } catch {
     return null;
   }
+}
+
+const SHARED_KEY = "aiaic.plant.shared";
+/** At most this many shared photos are kept on her phone, the newest first. */
+const SHARED_MAX = 200;
+
+/**
+ * THE PHOTOS SHE SHARED, AS HER PHONE KEEPS THEM (the one check's PLA-01, 9 Dec 2026), so that "Take my photo back" is
+ * offered at the start of her plant check after its card has gone: for each, only the account's mark, the check's id, the
+ * answer she rated with it and India's day (`SharedPhoto`; never the photo, never a name). One per check (AIAIC keeps one
+ * photo of a check). Kept through a sign-out (the photo stays kept for her account), offered only to the account whose
+ * mark it carries, forgotten once AIAIC says it is taken back or holds no photo of hers for that check, and when she
+ * erases her account here. Read again on every load: a record that is not one goes.
+ */
+export function loadSharedPhotos(): SharedPhoto[] {
+  if (!canUseStorage()) return [];
+  let raw: string | null = null;
+  try {
+    raw = window.localStorage.getItem(SHARED_KEY);
+  } catch {
+    return [];
+  }
+  if (!raw) return [];
+  let parsed: unknown = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    parsed = null;
+  }
+  const kept: SharedPhoto[] = [];
+  for (const x of Array.isArray(parsed) ? parsed : []) {
+    const one = sharedPhotoOf(x);
+    if (one && !kept.some((e) => e.checkId === one.checkId) && kept.length < SHARED_MAX)
+      kept.push(one);
+  }
+  if (JSON.stringify(kept) !== raw) writeSharedPhotos(kept);
+  return kept;
+}
+
+function writeSharedPhotos(list: SharedPhoto[]): void {
+  try {
+    if (list.length) window.localStorage.setItem(SHARED_KEY, JSON.stringify(list));
+    else window.localStorage.removeItem(SHARED_KEY);
+  } catch {
+    /* storage full or blocked: nothing kept, and nothing offered back */
+  }
+}
+
+/** A photo AIAIC says it kept, for the account that shared it (`who`, its mark): today's day in India is added. */
+export function keepSharedPhoto(photo: Omit<SharedPhoto, "day">, now: number = Date.now()): void {
+  if (!canUseStorage()) return;
+  const one = sharedPhotoOf({ ...photo, day: dayOf(new Date(now).toISOString()) });
+  if (!one) return;
+  writeSharedPhotos(
+    [one, ...loadSharedPhotos().filter((e) => e.checkId !== one.checkId)].slice(0, SHARED_MAX),
+  );
+}
+
+/** A photo AIAIC says is taken back, or holds none of hers for that check: it goes from her phone. */
+export function forgetSharedPhoto(checkId: string): void {
+  if (!canUseStorage()) return;
+  writeSharedPhotos(loadSharedPhotos().filter((e) => e.checkId !== checkId));
+}
+
+/** Her account erased here (AIAIC deletes her shared photos with it): every record of that account goes. */
+export function forgetSharedPhotosOf(who: string | null): void {
+  if (!canUseStorage() || !who) return;
+  writeSharedPhotos(loadSharedPhotos().filter((e) => e.who !== who));
 }
