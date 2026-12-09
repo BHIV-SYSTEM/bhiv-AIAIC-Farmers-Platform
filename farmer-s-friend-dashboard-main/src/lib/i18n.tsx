@@ -161,7 +161,6 @@ const en: Dict = {
   "plant.title": "Check a plant photo",
   "plant.lead":
     "Take a clear photo of one leaf or plant. The system will describe what it can see. It will not tell you which medicine to spray.",
-  "plant.take": "Take or choose a photo",
   "plant.working": "Looking at your photo…",
   "plant.photo.alt": "The plant photo you sent",
   "plant.notconnected.title": "Photo check not set up on this server",
@@ -171,8 +170,44 @@ const en: Dict = {
     "The plant photo service did not answer. Nothing is being guessed about your plant. Please try again later.",
   "plant.disclaimer":
     "These are observations only, not a disease diagnosis and not a spray instruction. Show the photo to your Krishi Vigyan Kendra before buying any medicine.",
+  "plant.camera": "Take a photo",
+  "plant.gallery": "Choose a photo from the phone",
+  "plant.limits": "Photo up to 12 MB and 40 megapixels",
+  "plant.again": "Check another photo",
+  "plant.tiles": "At a glance",
+  "plant.tile.crop": "The plant",
+  "plant.tile.wilting": "The leaves",
+  "plant.tile.pest": "Insects",
+  "plant.tile.recognised": "Answered below",
+  "plant.tile.not_recognised": "Not recognised",
+  "plant.tile.cannot_tell": "Cannot tell",
+  "plant.tile.not_available": "Not checked",
+  "plant.call": "Call",
+  "plant.today.answered_by": "Answered by the general open model, not trained by AIAIC.",
+  "plant.today.uncalibrated":
+    "These checks have not been tested on farmers' own photos: treat their answers as a hint, not a diagnosis.",
+  "plant.help_link": "A question about this answer? Ask AIAIC's team on the Help tab.",
+  "plant.crisis.answer": "Please talk to someone today.",
+  "plant.crisis.message":
+    "What you wrote matters more than any crop advice, so none is shown here. You are not alone in this, and help is free and confidential.",
+  "plant.crisis.talk_now": "Talk to someone now: free, at any hour",
+  "plant.crisis.also":
+    "Your Krishi Vigyan Kendra, your farmer producer company or your village agriculture officer can sit with you and go through your situation in person. Ask them today.",
+  "plant.crisis.helpline": "Helpline",
+  "plant.fail.title": "No answer for this photo",
+  "plant.fail.too_large":
+    "This photo is too large to check. Take it again with the camera button, or choose a smaller photo.",
+  "plant.fail.wrong_type":
+    "This kind of file cannot be checked. Send a photo taken with your phone's camera.",
+  "plant.fail.not_readable": "This photo could not be read. Take the photo again.",
+  "plant.fail.too_many":
+    "Too many photos were checked from here just now. Please wait a minute, then try again.",
+  "plant.fail.refused":
+    "This photo could not be checked as it was sent. Please try again with another photo.",
+  "plant.fail.unread":
+    "The plant check answered, but its answer cannot be shown here. Nothing is being guessed about your plant. Please try again later.",
   "review.plant": "Last photo check (this device)",
-  "review.plant.none": "No photo has been checked on this device yet.",
+  "review.plant.none": "No photo check from this device to show.",
   "review.feedback.shared": "Feedback collected from all farmers",
   "feedback.thanks.local":
     "Thank you. Your answer is saved on this device — it could not be sent to the team right now.",
@@ -269,19 +304,6 @@ const en: Dict = {
   "ask.state": "State",
   "state.maharashtra": "Maharashtra",
   "state.madhyapradesh": "Madhya Pradesh",
-  "plant.notice.title": "Analysis Notice",
-  "plant.distress.title": "Emergency Agricultural Support",
-  "plant.distress.body":
-    "Severe crop stress or loss indication detected. Please reach out to agricultural helplines immediately.",
-  "plant.visualObservation": "Visual Observation",
-  "plant.species": "Species",
-  "plant.stage": "Stage",
-  "plant.limit.title": "Important Agricultural Limit",
-  "plant.callHelpline": "Call Helpline",
-  "plant.requestId": "Reference Request ID",
-  "plant.observations": "Observations",
-  "plant.noObservations": "Photo processed without specific observations.",
-  "plant.observationNote": "Observations only. Not a definitive plant disease or health diagnosis.",
   "chart.title": "Mandi Price History & 5-Year Benchmark Range",
   "chart.subtitle": "Official Agmarknet daily price series ({days} days) for {district} • {crop}",
   "chart.latest": "Latest: {day}",
@@ -590,7 +612,6 @@ const hi: Dict = {
   "plant.title": "पौधे की फोटो जाँचें",
   "plant.lead":
     "एक पत्ते या पौधे की साफ फोटो लें। सिस्टम बताएगा कि उसे क्या दिख रहा है। कौन सी दवा छिड़कें, यह नहीं बताएगा।",
-  "plant.take": "फोटो लें या चुनें",
   "plant.working": "आपकी फोटो देखी जा रही है…",
   "plant.photo.alt": "आपने भेजी पौधे की फोटो",
   "plant.notconnected.title": "इस सर्वर पर फोटो जाँच नहीं जोड़ी गई है",
@@ -600,8 +621,42 @@ const hi: Dict = {
     "फोटो सेवा ने जवाब नहीं दिया। आपके पौधे के बारे में कोई अंदाज़ा नहीं लगाया जा रहा। कुछ देर बाद कोशिश करें।",
   "plant.disclaimer":
     "ये सिर्फ देखी गई बातें हैं — न रोग की पुष्टि, न दवा का आदेश। दवा खरीदने से पहले कृषि विज्ञान केंद्र को फोटो दिखाएँ।",
+  "plant.camera": "फोटो लें",
+  "plant.gallery": "फ़ोन से फोटो चुनें",
+  "plant.limits": "फोटो 12 एमबी और 40 मेगापिक्सेल तक",
+  "plant.again": "दूसरी फोटो जाँचें",
+  "plant.tiles": "एक नज़र में",
+  "plant.tile.crop": "पौधा",
+  "plant.tile.wilting": "पत्तियाँ",
+  "plant.tile.pest": "कीट",
+  "plant.tile.recognised": "उत्तर नीचे",
+  "plant.tile.not_recognised": "पहचान नहीं हुई",
+  "plant.tile.cannot_tell": "कह नहीं सकते",
+  "plant.tile.not_available": "जाँच नहीं हुई",
+  "plant.call": "फ़ोन करें",
+  "plant.today.answered_by": "यह उत्तर सामान्य खुले मॉडल का है: उसे हमने प्रशिक्षित नहीं किया।",
+  "plant.today.uncalibrated":
+    "ये जाँचें किसानों की अपनी फ़ोटो पर परखी नहीं गई हैं: इनके जवाबों को निदान नहीं, केवल एक संकेत मानें।",
+  "plant.help_link": "इस उत्तर के बारे में सवाल है? मदद टैब पर AIAIC की टीम से पूछें।",
+  "plant.crisis.answer": "आज किसी से बात करें।",
+  "plant.crisis.message":
+    "आपने जो लिखा वह किसी भी फसल सलाह से ज़्यादा ज़रूरी है, इसलिए यहाँ कोई सलाह नहीं दिखाई गई। आप अकेले नहीं हैं, और मदद मुफ़्त और गोपनीय है।",
+  "plant.crisis.talk_now": "अभी किसी से बात करें — मुफ़्त, किसी भी समय",
+  "plant.crisis.also":
+    "आपका कृषि विज्ञान केंद्र, आपकी किसान उत्पादक कंपनी या गाँव का कृषि अधिकारी आपके साथ बैठकर आपकी स्थिति समझ सकते हैं। आज ही उनसे मिलें।",
+  "plant.crisis.helpline": "हेल्पलाइन",
+  "plant.fail.title": "इस फोटो के लिए कोई उत्तर नहीं",
+  "plant.fail.too_large":
+    "यह फोटो जाँच के लिए बहुत बड़ी है। कैमरा बटन से फिर से फोटो लें, या छोटी फोटो चुनें।",
+  "plant.fail.wrong_type": "इस तरह की फ़ाइल जाँची नहीं जा सकती। फ़ोन के कैमरे से ली गई फोटो भेजें।",
+  "plant.fail.not_readable": "यह फोटो पढ़ी नहीं जा सकी। फिर से फोटो लें।",
+  "plant.fail.too_many": "यहाँ से अभी बहुत सारी फोटो जाँची गईं। एक मिनट रुकें, फिर कोशिश करें।",
+  "plant.fail.refused":
+    "यह फोटो भेजे गए रूप में जाँची नहीं जा सकी। कृपया दूसरी फोटो से फिर कोशिश करें।",
+  "plant.fail.unread":
+    "फोटो जाँच ने उत्तर दिया, पर उसे यहाँ दिखाया नहीं जा सकता। आपके पौधे के बारे में कोई अनुमान नहीं लगाया जा रहा। कृपया बाद में फिर कोशिश करें।",
   "review.plant": "पिछली फोटो जाँच (इस फ़ोन पर)",
-  "review.plant.none": "इस फ़ोन पर अभी कोई फोटो जाँची नहीं गई।",
+  "review.plant.none": "इस फ़ोन से दिखाने लायक कोई फोटो जाँच नहीं।",
   "review.feedback.shared": "सभी किसानों से मिली प्रतिक्रिया",
   "feedback.thanks.local":
     "धन्यवाद। आपका जवाब इस फ़ोन पर सुरक्षित है — टीम तक अभी नहीं भेजा जा सका।",
@@ -695,18 +750,6 @@ const hi: Dict = {
   "ask.state": "राज्य",
   "state.maharashtra": "महाराष्ट्र",
   "state.madhyapradesh": "मध्य प्रदेश",
-  "plant.notice.title": "विश्लेषण सूचना",
-  "plant.distress.title": "आपातकालीन कृषि सहायता",
-  "plant.distress.body": "गंभीर फ़सल नुकसान का संकेत। कृपया तुरंत हेल्पलाइन पर संपर्क करें।",
-  "plant.visualObservation": "दृश्य अवलोकन",
-  "plant.species": "प्रजाति",
-  "plant.stage": "अवस्था",
-  "plant.limit.title": "ज़रूरी कृषि सीमा",
-  "plant.callHelpline": "हेल्पलाइन पर कॉल करें",
-  "plant.requestId": "अनुरोध संदर्भ आईडी",
-  "plant.observations": "अवलोकन",
-  "plant.noObservations": "फोटो की जाँच हुई लेकिन कोई विशेष लक्षण नहीं मिला।",
-  "plant.observationNote": "केवल दृश्य पहचान। यह कोई पक्का रोग निदान या स्वास्थ्य जाँच नहीं है।",
   "chart.title": "मंडी भाव इतिहास और 5 साल की बेंचमार्क श्रेणी",
   "chart.subtitle": "एगमार्कनेट दैनिक भाव श्रृंखला ({days} दिन), ज़िला {district} • {crop}",
   "chart.latest": "नवीनतम: {day}",
@@ -1007,7 +1050,6 @@ const mr: Dict = {
   "plant.title": "झाडाचा फोटो तपासा",
   "plant.lead":
     "एका पानाचा किंवा झाडाचा स्पष्ट फोटो काढा. यंत्रणा जे दिसते ते सांगेल. कोणते औषध फवारायचे हे सांगणार नाही.",
-  "plant.take": "फोटो काढा किंवा निवडा",
   "plant.working": "तुमचा फोटो पाहत आहोत…",
   "plant.photo.alt": "तुम्ही पाठवलेला झाडाचा फोटो",
   "plant.notconnected.title": "या सर्व्हरवर फोटो तपासणी जोडलेली नाही",
@@ -1017,8 +1059,44 @@ const mr: Dict = {
     "फोटो सेवेने उत्तर दिले नाही. तुमच्या झाडाबद्दल काहीही अंदाज बांधला जात नाही. नंतर पुन्हा प्रयत्न करा.",
   "plant.disclaimer":
     "ही केवळ निरीक्षणे आहेत — रोगाचे निदान नाही आणि फवारणीचा आदेश नाही. औषध घेण्यापूर्वी कृषी विज्ञान केंद्राला फोटो दाखवा.",
+  "plant.camera": "फोटो काढा",
+  "plant.gallery": "फोनमधील फोटो निवडा",
+  "plant.limits": "फोटो 12 एमबी आणि 40 मेगापिक्सेलपर्यंत",
+  "plant.again": "दुसरा फोटो तपासा",
+  "plant.tiles": "एका नजरेत",
+  "plant.tile.crop": "झाड",
+  "plant.tile.wilting": "पाने",
+  "plant.tile.pest": "कीटक",
+  "plant.tile.recognised": "उत्तर खाली",
+  "plant.tile.not_recognised": "ओळखता आले नाही",
+  "plant.tile.cannot_tell": "सांगता येत नाही",
+  "plant.tile.not_available": "तपासले नाही",
+  "plant.call": "फोन करा",
+  "plant.today.answered_by":
+    "हे उत्तर सर्वसाधारण खुल्या मॉडेलचे आहे: ते आम्ही प्रशिक्षित केलेले नाही.",
+  "plant.today.uncalibrated":
+    "या तपासण्या शेतकऱ्यांच्या स्वतःच्या फोटोंवर तपासलेल्या नाहीत: त्यांच्या उत्तरांना निदान नव्हे, फक्त एक संकेत समजा.",
+  "plant.help_link": "या उत्तराबद्दल प्रश्न आहे? मदत टॅबवर AIAIC च्या टीमला विचारा.",
+  "plant.crisis.answer": "आज कोणाशी तरी बोला.",
+  "plant.crisis.message":
+    "तुम्ही जे लिहिलं ते कोणत्याही पीक सल्ल्यापेक्षा जास्त महत्त्वाचं आहे, म्हणून इथे कोणताही सल्ला दाखवलेला नाही. तुम्ही एकटे नाही आहात, आणि मदत मोफत व गोपनीय आहे.",
+  "plant.crisis.talk_now": "आत्ता कोणाशी तरी बोला — मोफत, कोणत्याही वेळी",
+  "plant.crisis.also":
+    "तुमचं कृषी विज्ञान केंद्र, तुमची शेतकरी उत्पादक कंपनी किंवा गावातील कृषी अधिकारी तुमच्याबरोबर बसून तुमची परिस्थिती समजून घेऊ शकतात. आजच त्यांना भेटा.",
+  "plant.crisis.helpline": "हेल्पलाइन",
+  "plant.fail.title": "या फोटोसाठी उत्तर नाही",
+  "plant.fail.too_large":
+    "हा फोटो तपासण्यासाठी खूप मोठा आहे. कॅमेरा बटणाने पुन्हा फोटो काढा, किंवा लहान फोटो निवडा.",
+  "plant.fail.wrong_type":
+    "या प्रकारची फाइल तपासता येत नाही. फोनच्या कॅमेऱ्याने काढलेला फोटो पाठवा.",
+  "plant.fail.not_readable": "हा फोटो वाचता आला नाही. पुन्हा फोटो काढा.",
+  "plant.fail.too_many": "इथून आत्ताच खूप फोटो तपासले गेले. एक मिनिट थांबा, मग पुन्हा प्रयत्न करा.",
+  "plant.fail.refused":
+    "हा फोटो पाठवल्याप्रमाणे तपासता आला नाही. कृपया दुसऱ्या फोटोने पुन्हा प्रयत्न करा.",
+  "plant.fail.unread":
+    "फोटो तपासणीने उत्तर दिलं, पण ते इथे दाखवता येत नाही. तुमच्या झाडाबद्दल कोणताही अंदाज लावला जात नाही. कृपया नंतर पुन्हा प्रयत्न करा.",
   "review.plant": "शेवटची फोटो तपासणी (या फोनवर)",
-  "review.plant.none": "या फोनवर अजून कोणताही फोटो तपासलेला नाही.",
+  "review.plant.none": "या फोनवरून दाखवण्यासारखी फोटो तपासणी नाही.",
   "review.feedback.shared": "सर्व शेतकऱ्यांकडून मिळालेला प्रतिसाद",
   "feedback.thanks.local":
     "धन्यवाद. तुमचे उत्तर या फोनवर जतन झाले — टीमपर्यंत आत्ता पाठवता आले नाही.",
@@ -1113,19 +1191,6 @@ const mr: Dict = {
   "ask.state": "राज्य",
   "state.maharashtra": "महाराष्ट्र",
   "state.madhyapradesh": "मध्य प्रदेश",
-  "plant.notice.title": "विश्लेषण सूचना",
-  "plant.distress.title": "तातडीची कृषी सहाय्यता",
-  "plant.distress.body":
-    "पिकाच्या गंभीर नुकसानीचे संकेत. कृपया ताबडतोब कृषी हेल्पलाइनवर संपर्क साधा.",
-  "plant.visualObservation": "दृश्य निरीक्षण",
-  "plant.species": "प्रजाती",
-  "plant.stage": "अवस्था",
-  "plant.limit.title": "महत्त्वाची कृषी मर्यादा",
-  "plant.callHelpline": "हेल्पलाइनवर फोन करा",
-  "plant.requestId": "विनंती संदर्भ आयडी",
-  "plant.observations": "निरीक्षणे",
-  "plant.noObservations": "फोटो तपासला गेला, पण कोणतेही विशिष्ट लक्षण आढळले नाही.",
-  "plant.observationNote": "फक्त दृश्य निरीक्षण. हे पिकाचा रोग किंवा आरोग्याचे पक्के निदान नाही.",
   "chart.title": "मंडी भाव इतिहास आणि ५ वर्षांची बेंचमार्क श्रेणी",
   "chart.subtitle":
     "अधिकृत एग्मार्कनेट दैनंदिन भाव मालिका ({days} दिवस), जिल्हा {district} • {crop}",

@@ -9,7 +9,7 @@ import { useAddressNames } from "@/lib/aiaic-address";
 import { farmSearchSchema, intelligenceQueryOptions, parseServices } from "@/lib/aiaic-query";
 import { supabase } from "@/integrations/supabase/client";
 import { loadPlantResult } from "@/lib/farm-storage";
-import type { PlantResult } from "@/lib/plant.functions";
+import type { PlantCard } from "@/lib/plant-answer";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/review")({
@@ -50,10 +50,11 @@ function ReviewPacket() {
   const query = useQuery(intelligenceQueryOptions(search));
 
   const [copied, setCopied] = useState(false);
-  const [plant, setPlant] = useState<PlantResult | null>(null);
+  // her last plant card, read again on load: only what she was shown, never an older card's raw answer (lane PL-ANN)
+  const [plant, setPlant] = useState<PlantCard | null>(null);
 
   useEffect(() => {
-    setPlant(loadPlantResult<PlantResult>());
+    setPlant(loadPlantResult());
   }, []);
 
   // Feedback now lives in the shared store, so the whole team sees the same

@@ -1624,7 +1624,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     "farmer.money.direct.buyer_says_any": "AIAIC's own code for its sentence",
     "farmer.money.direct.ask": "AIAIC's own code for its sentence",
     "host.docker.internal": "a host name (lib/aiaic-base.server.ts)",
-    "plant.jpg": "a file name (lib/plant.functions.ts)",
+    "plant.jpg": "a file name (lib/plant.server.ts)",
     "transactions.json": "a file name (lib/transactions.server.ts)",
   };
   /** Key families: a prefix her code builds keys from (`${family}.${code}`, `${key}.title`); each must lead to keys. */

@@ -3,6 +3,7 @@
  * from an effect or an event handler, never during render or SSR.
  */
 import type { ServiceResult } from "./aiaic-types";
+import { keptPlantCard, type PlantCard } from "./plant-answer";
 
 const FARM_KEY = "aiaic.farm";
 const CACHE_PREFIX = "aiaic.cache.";
@@ -159,21 +160,40 @@ export function loadFeedback(): FeedbackEntry[] {
 
 const PLANT_KEY = "aiaic.plant";
 
-/** Last photo-check result, kept so the expert review page can show it too. */
+/**
+ * Her last plant card, kept so her review page can show it too (lane PL-ANN, 9 Dec 2026): only the card she was shown,
+ * read again by `keptPlantCard` (never a crisis, a failure, the rating's check or the photo box).
+ */
 export function savePlantResult(result: unknown): void {
   if (!canUseStorage()) return;
+  const card = keptPlantCard(result);
+  if (!card) return;
   try {
-    window.localStorage.setItem(PLANT_KEY, JSON.stringify(result));
+    window.localStorage.setItem(PLANT_KEY, JSON.stringify(card));
   } catch {
     /* ignore */
   }
 }
 
-export function loadPlantResult<T>(): T | null {
+/**
+ * Her last plant card, read again on load: what an older card held that `keptPlantCard` does not name (its `raw`,
+ * its `observations`) goes from her phone, and a card it cannot read goes whole.
+ */
+export function loadPlantResult(): PlantCard | null {
   if (!canUseStorage()) return null;
   try {
     const raw = window.localStorage.getItem(PLANT_KEY);
-    return raw ? (JSON.parse(raw) as T) : null;
+    if (!raw) return null;
+    let card: PlantCard | null = null;
+    try {
+      card = keptPlantCard(JSON.parse(raw));
+    } catch {
+      card = null;
+    }
+    if (!card) window.localStorage.removeItem(PLANT_KEY);
+    else if (JSON.stringify(card) !== raw)
+      window.localStorage.setItem(PLANT_KEY, JSON.stringify(card));
+    return card;
   } catch {
     return null;
   }

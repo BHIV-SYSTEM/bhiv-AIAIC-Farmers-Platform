@@ -1,37 +1,389 @@
 import { useMutation } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  AlertCircle,
-  AlertTriangle,
+  Bug,
   Camera,
-  Info,
+  CircleHelp,
+  ImagePlus,
   Leaf,
   Loader2,
   PhoneCall,
+  RotateCcw,
   ShieldAlert,
-  Sparkles,
+  Sprout,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
-import { StateBlock } from "@/components/farm/StateBlock";
-import { analyzePlantPhoto, type PlantResult } from "@/lib/plant.functions";
+import { ChoiceStep } from "@/components/farm/aiaic/kit/StepFlow";
 import { useI18n, type Lang } from "@/lib/i18n";
+import { readAsDataUrl, shrinkPhoto } from "@/lib/photo-shrink";
+import {
+  PLANT_CHECKS,
+  type PlantCard,
+  type PlantCheckName,
+  type PlantCrisis,
+  type PlantFail,
+  type PlantHead,
+  type PlantHelpline,
+  type PlantResult,
+  type PlantTile,
+  type PlantTone,
+} from "@/lib/plant-answer";
+import { analyzePlantPhoto } from "@/lib/plant.functions";
 
 /**
- * Plant Observation check powered by the confirmed AIAIC Plant Intelligence endpoint:
- * POST http://163.128.209.18:8017/aqiaic/plant/analyze (mode=bioclip)
- *
- * Mandatory Honesty Constraints:
- * 1. This endpoint provides plant identification/observations, NOT a confirmed disease diagnosis.
- * 2. It is never labeled as disease detection or a definitive health diagnosis.
- * 3. Farmer view renders in strict order:
- *    - headline
- *    - lines
- *    - not_a_health_check
- *    - next_step.text
- *    - next_step.phone (tap-to-call)
- * 4. If distress=true, helpline is prominently highlighted.
+ * HER PLANT CHECK (lane PL-ANN, 9 Dec 2026; the plan's C1b; AIAIC_BACKEND_CONTRACT.md section 44). Phone-first, one
+ * thing at a time: two big buttons (the camera, a saved photo); the photo made smaller on her phone (1,600 px, JPEG
+ * 0.85); then AIAIC's answer, every word AIAIC's `farmer_view` in her language, or her own dictionaries' words:
+ * - A CRISIS ANSWER'S CARD FIRST AND ALONE: AIAIC's crisis words leading, the helplines tap-to-call by her own names
+ *   for them (`help.*`), and nothing else of the check;
+ * - else the visual summary first (the tiles, in the answer's order), then the name with the check that named it
+ *   (`answered_by_text`, a backup labelled as one), what it is worth (`lines`), a merged class asked (`ask_which`), the
+ *   wilting card and the pest card (amber or grey, never green), the uncalibrated sentence, what this check does not
+ *   do, the call, and a quiet way to her Help tab (G17);
+ * - "not recognised" changes nothing she chose: AIAIC's sentence of what to do next is said, and her crop stays.
+ * Crop disease never reaches her: her server never asks for it, and her reader drops what she may not see.
  */
+
+/** Her bound on a photo (AIAIC's own): a larger one is not sent, and her server still asks AIAIC's crisis scan first. */
+const MAX_BYTES = 12 * 1024 * 1024;
+
+/** The helplines her dictionaries name, by their digits: Tele-MANAS (14416 and its toll-free number), and the Kisan
+ *  Call Centre. */
+const HELPLINE_WORDS = new Map<string, string>([
+  ["14416", "help.telemanas.name"],
+  ["18008914416", "help.telemanas.name"],
+  ["18001801551", "help.kcc.name"],
+]);
+/** Her own list, when AIAIC's crisis answer named no helpline. */
+const HELPLINES: PlantHelpline[] = [
+  { phone: "14416", name: null },
+  { phone: "1800-891-4416", name: null },
+  { phone: "1800-180-1551", name: null },
+];
+
+/** Each closed code, by her words: its title and its sentence. */
+const FAIL_WORDS: Record<PlantFail, readonly [string, string]> = {
+  not_set_up: ["plant.notconnected.title", "plant.notconnected.body"],
+  too_large: ["plant.fail.title", "plant.fail.too_large"],
+  wrong_type: ["plant.fail.title", "plant.fail.wrong_type"],
+  not_readable: ["plant.fail.title", "plant.fail.not_readable"],
+  too_many: ["plant.fail.title", "plant.fail.too_many"],
+  unreachable: ["plant.fail.title", "plant.failed.body"],
+  refused: ["plant.fail.title", "plant.fail.refused"],
+  unread: ["plant.fail.title", "plant.fail.unread"],
+};
+
+const TILE_NAME: Record<PlantCheckName, string> = {
+  crop: "plant.tile.crop",
+  pest: "plant.tile.pest",
+  wilting: "plant.tile.wilting",
+};
+
+// whole class names (a class built at run time is dropped from the built stylesheet)
+const TONE_CARD: Record<PlantTone, string> = {
+  amber:
+    "space-y-2 rounded-2xl border-2 border-warning bg-warning-soft p-4 text-warning-foreground sm:p-5",
+  grey: "space-y-2 rounded-2xl border-2 border-border bg-muted p-4 text-foreground sm:p-5",
+};
+const TONE_TILE: Record<PlantTone | "none", string> = {
+  amber:
+    "flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-warning bg-warning-soft p-2 text-center text-warning-foreground",
+  grey: "flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-border bg-muted p-2 text-center text-foreground",
+  none: "flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-border bg-card p-2 text-center text-foreground",
+};
+
+function tileWords(tile: PlantTile): string {
+  if (tile.state === "recognised") return "plant.tile.recognised";
+  if (tile.state === "not_available") return "plant.tile.not_available";
+  return tile.cannot_tell ? "plant.tile.cannot_tell" : "plant.tile.not_recognised";
+}
+
+function TileIcon({ check }: { check: PlantCheckName }) {
+  if (check === "pest") return <Bug aria-hidden className="size-6 shrink-0" />;
+  if (check === "wilting") return <Sprout aria-hidden className="size-6 shrink-0" />;
+  return <Leaf aria-hidden className="size-6 shrink-0" />;
+}
+
+/** A number to call, by her word for it. */
+function CallButton({ phone, testid }: { phone: string; testid: string }) {
+  const { t } = useI18n();
+  return (
+    <a
+      href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
+      data-testid={testid}
+      className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 text-base font-bold text-primary-foreground shadow-sm hover:bg-primary/90 sm:inline-flex sm:w-auto sm:px-4"
+    >
+      <PhoneCall aria-hidden className="size-4 shrink-0" />
+      <span>
+        {t("plant.call")} {phone}
+      </span>
+    </a>
+  );
+}
+
+function Lines({ lines, testid }: { lines: string[]; testid: string }) {
+  if (!lines.length) return null;
+  return (
+    <ul className="space-y-1.5" data-testid={testid}>
+      {lines.map((line, i) => (
+        <li key={i} className="flex items-start gap-2 text-sm sm:text-base">
+          <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-current" />
+          <span className="min-w-0 flex-1 break-words">{line}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Said({
+  text,
+  testid,
+  strong = false,
+}: {
+  text: string | null;
+  testid: string;
+  strong?: boolean;
+}) {
+  if (!text) return null;
+  return (
+    <p
+      data-testid={testid}
+      className={
+        strong ? "break-words text-sm font-bold sm:text-base" : "break-words text-sm sm:text-base"
+      }
+    >
+      {text}
+    </p>
+  );
+}
+
+/** AIAIC's crisis card, first and alone: its words in her language (else hers), the helplines named by her words. */
+export function PlantCrisisCard({ crisis }: { crisis: PlantCrisis }) {
+  const { t } = useI18n();
+  const lines = crisis.helplines.length ? crisis.helplines : HELPLINES;
+  return (
+    <div
+      role="alert"
+      data-crisis=""
+      data-testid="plant-crisis"
+      className="rounded-2xl border-2 border-destructive bg-danger-soft p-4 text-danger-foreground sm:p-5"
+    >
+      <h3 className="flex items-center gap-2 break-words text-lg font-extrabold sm:text-xl">
+        <ShieldAlert aria-hidden className="size-6 shrink-0 text-destructive" />
+        <span>{crisis.answer ?? t("plant.crisis.answer")}</span>
+      </h3>
+      <p className="mt-2 break-words text-base font-semibold">
+        {crisis.message ?? t("plant.crisis.message")}
+      </p>
+      <p className="mt-3 break-words text-base font-bold">
+        {crisis.talkNow ?? t("plant.crisis.talk_now")}
+      </p>
+      <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {lines.map((h) => {
+          const digits = h.phone.replace(/[^0-9+]/g, "");
+          const known = HELPLINE_WORDS.get(digits);
+          return (
+            <a
+              key={h.phone}
+              href={`tel:${digits}`}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-destructive px-3 text-center text-base font-bold text-destructive-foreground shadow hover:opacity-90"
+            >
+              <PhoneCall aria-hidden className="size-4 shrink-0" />
+              <span className="break-words">
+                {known ? t(known) : (h.name ?? t("plant.crisis.helpline"))} ({h.phone})
+              </span>
+            </a>
+          );
+        })}
+      </div>
+      <p className="mt-3 break-words text-sm font-semibold">
+        {crisis.also ?? t("plant.crisis.also")}
+      </p>
+      {crisis.privacyNote ? <p className="mt-2 break-words text-xs">{crisis.privacyNote}</p> : null}
+    </div>
+  );
+}
+
+/** A check that ended with no card: her words for its closed code. */
+export function PlantFailed({ fail }: { fail: PlantFail }) {
+  const { t } = useI18n();
+  const [title, body] = FAIL_WORDS[fail];
+  return (
+    <div
+      role="status"
+      data-testid="plant-fail"
+      data-fail={fail}
+      className="rounded-2xl border-2 border-warning bg-warning-soft p-4 text-warning-foreground"
+    >
+      <p className="break-words text-lg font-bold">{t(title)}</p>
+      <p className="mt-1 break-words text-base">{t(body)}</p>
+    </div>
+  );
+}
+
+/**
+ * Her card: the tiles first, then each check's answer in the answer's order, then what every answer says.
+ * `rate(heads)`: her rating of the answer drawn there (C1c), when there is one; `onWhich`: a merged class's member.
+ */
+export function PlantAnswer({
+  card,
+  onWhich,
+  rate,
+}: {
+  card: PlantCard;
+  onWhich?: ((key: string) => void) | undefined;
+  rate?: ((heads: readonly PlantHead[]) => ReactNode) | undefined;
+}) {
+  const { t } = useI18n();
+  const v = card.view;
+  const answeredBy =
+    v.answered_by_text ?? (card.today?.openModel ? t("plant.today.answered_by") : null);
+  const uncalibrated =
+    v.uncalibrated ?? (card.today?.uncalibrated ? t("plant.today.uncalibrated") : null);
+  const order = card.tiles.length ? card.tiles.map((x) => x.check) : [...PLANT_CHECKS];
+  return (
+    <div className="space-y-4" lang={v.lang} aria-live="polite" data-testid="plant-card">
+      {card.tiles.length ? (
+        <ul
+          aria-label={t("plant.tiles")}
+          className="grid grid-cols-3 gap-2"
+          data-testid="plant-tiles"
+        >
+          {card.tiles.map((tile) => (
+            <li
+              key={tile.check}
+              data-testid={`plant-tile-${tile.check}`}
+              data-state={tile.state}
+              data-tone={tile.tone ?? "none"}
+              className={TONE_TILE[tile.tone ?? "none"]}
+            >
+              <TileIcon check={tile.check} />
+              <span className="block break-words text-sm font-extrabold">
+                {t(TILE_NAME[tile.check])}
+              </span>
+              <span className="block break-words text-xs font-semibold">{t(tileWords(tile))}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {order.map((check) => {
+        if (check === "crop")
+          return (
+            <article
+              key="crop"
+              data-testid="plant-crop"
+              className="space-y-2 rounded-2xl border-2 border-border bg-card p-4 sm:p-5"
+            >
+              <h3 className="break-words text-xl font-extrabold text-foreground sm:text-2xl">
+                {v.headline}
+              </h3>
+              <Said text={answeredBy} testid="plant-answered-by" strong />
+              <Lines lines={v.lines} testid="plant-lines" />
+              {v.ask_which && onWhich ? (
+                <div className="space-y-2" data-testid="plant-which">
+                  <p className="break-words text-base font-bold">{v.ask_which.text}</p>
+                  <ChoiceStep
+                    label={v.ask_which.text}
+                    choices={v.ask_which.members.map((m) => ({
+                      value: m.key,
+                      label: m.name,
+                      testid: `plant-which-${m.key}`,
+                    }))}
+                    pressed={() => false}
+                    onChoose={onWhich}
+                  />
+                </div>
+              ) : null}
+              <Said text={v.not_recognised_next} testid="plant-next" strong />
+              {rate ? rate(["crop_identification", "bioclip_species"]) : null}
+            </article>
+          );
+        if (check === "wilting" && v.wilting) {
+          const w = v.wilting;
+          return (
+            <article
+              key="wilting"
+              data-testid="plant-wilting"
+              data-tone={w.tone}
+              className={TONE_CARD[w.tone]}
+            >
+              <p className="text-sm font-bold">{w.title}</p>
+              <h3 className="break-words text-lg font-extrabold">{w.headline}</h3>
+              <Lines lines={w.lines} testid="plant-wilting-lines" />
+              <Said text={w.self_check} testid="plant-wilting-self-check" strong />
+              <Said text={w.how_often} testid="plant-wilting-how-often" />
+              <Said text={w.untested} testid="plant-wilting-untested" />
+              <Said text={w.why_line} testid="plant-wilting-why" />
+              <Said text={w.uncalibrated} testid="plant-wilting-uncalibrated" strong />
+              <Said text={w.not_for_produce} testid="plant-wilting-produce" />
+              {w.people ? (
+                <div data-testid="plant-wilting-people">
+                  <Said text={w.people.text} testid="plant-wilting-people-text" />
+                  {w.people.phone ? (
+                    <CallButton phone={w.people.phone} testid="plant-wilting-call" />
+                  ) : null}
+                </div>
+              ) : null}
+              {rate ? rate(["wilting_check"]) : null}
+            </article>
+          );
+        }
+        if (check === "pest" && v.pest) {
+          const p = v.pest;
+          return (
+            <article
+              key="pest"
+              data-testid="plant-pest"
+              data-tone={p.tone}
+              className={TONE_CARD[p.tone]}
+            >
+              <p className="text-sm font-bold">{p.title}</p>
+              <h3 className="break-words text-lg font-extrabold">{p.headline}</h3>
+              <Said text={p.answered_by_text} testid="plant-pest-answered-by" strong />
+              <Lines lines={p.lines} testid="plant-pest-lines" />
+              <Said text={p.how_often} testid="plant-pest-how-often" />
+              <Said text={p.uncalibrated} testid="plant-pest-uncalibrated" strong />
+              {rate ? rate(["pest_check"]) : null}
+            </article>
+          );
+        }
+        return null;
+      })}
+
+      {uncalibrated ? (
+        <p
+          data-testid="plant-uncalibrated"
+          className="break-words rounded-xl border-2 border-warning bg-warning-soft p-3 text-sm font-semibold text-warning-foreground sm:text-base"
+        >
+          {uncalibrated}
+        </p>
+      ) : null}
+      <Said text={v.what_it_checks} testid="plant-what-it-checks" />
+      {v.next_step ? (
+        <div
+          data-testid="plant-next-step"
+          className="rounded-xl border-2 border-primary/30 bg-card p-3.5 sm:p-4"
+        >
+          <Said text={v.next_step.text} testid="plant-next-step-text" strong />
+          {v.next_step.phone ? <CallButton phone={v.next_step.phone} testid="plant-call" /> : null}
+        </div>
+      ) : null}
+      <Link
+        to="/help"
+        data-testid="plant-help"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground underline underline-offset-4"
+      >
+        <CircleHelp aria-hidden className="size-4 shrink-0" />
+        {t("plant.help_link")}
+      </Link>
+    </div>
+  );
+}
+
+/** Her plant check on her farm's page. `crop`, `state`: her farm's, sent as she chose them (never changed here). */
 export function PlantCheck({
   crop,
   state = "mh",
@@ -42,299 +394,162 @@ export function PlantCheck({
   onResult?: (result: PlantResult | null) => void;
 }) {
   const { t, lang } = useI18n();
+  const asked: Lang = lang === "mr" || lang === "hi" ? lang : "en";
   const analyze = useServerFn(analyzePlantPhoto);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [preview, setPreview] = useState<string | null>(null);
+  const camera = useRef<HTMLInputElement>(null);
+  const gallery = useRef<HTMLInputElement>(null);
+  const [photo, setPhoto] = useState<string | null>(null);
 
   const mutation = useMutation({
-    mutationFn: async (file: File) => {
-      const image = await readAsDataUrl(file);
-      setPreview(image);
-      return analyze({
+    mutationFn: async (ask: { image: string | null; crop: string | undefined }) =>
+      analyze({
         data: {
-          image,
-          filename: file.name,
-          mode: "bioclip",
-          lang: (["en", "mr", "hi"].includes(lang) ? lang : "en") as Lang,
+          image: ask.image,
+          lang: asked,
           state: state || "mh",
-          ...(crop ? { crop } : {}),
+          ...(ask.crop ? { crop: ask.crop } : {}),
         },
-      });
-    },
+      }),
     onSuccess: (result) => onResult?.(result),
     onError: () => onResult?.(null),
   });
 
-  const result = mutation.data;
-  const fv = result?.farmerView;
+  const pick = async (file: File | undefined) => {
+    if (!file) return;
+    let image: string | null = "";
+    try {
+      const smaller = await shrinkPhoto(file);
+      // over 12 MB it is not sent: her server says so, after AIAIC's crisis scan of her boxes
+      image = smaller.size > MAX_BYTES ? null : await readAsDataUrl(smaller);
+    } catch {
+      image = ""; // her phone could not read it: her server says so, after the same scan
+    }
+    setPhoto(image || null);
+    mutation.mutate({ image, crop });
+  };
+  const again = () => {
+    mutation.reset();
+    setPhoto(null);
+  };
+  const result: PlantResult | undefined = mutation.isError
+    ? { kind: "failed", fail: "unreachable", fetchedAt: "" }
+    : mutation.data;
+
+  // THE DISTRESS PATH OUTRANKS EVERYTHING: AIAIC's crisis card alone, nothing else of the check
+  if (result?.kind === "crisis")
+    return (
+      <section aria-label={t("plant.title")} data-testid="plant-check">
+        <PlantCrisisCard crisis={result.crisis} />
+      </section>
+    );
 
   return (
     <section
       aria-labelledby="plant-heading"
-      className="rounded-2xl border-2 border-border bg-card p-4 sm:rounded-3xl sm:p-5"
+      data-testid="plant-check"
+      className="space-y-4 rounded-2xl border-2 border-border bg-card p-4 sm:rounded-3xl sm:p-5"
     >
-      <div className="flex items-start justify-between gap-2.5 sm:gap-3">
-        <div className="min-w-0 flex-1">
-          <h2
-            id="plant-heading"
-            className="flex items-center gap-2 break-words text-lg font-bold text-foreground sm:text-xl"
-          >
-            <Leaf aria-hidden className="size-5 shrink-0 text-primary sm:size-6" />
-            <span className="break-words">
-              {t("plant.title") || "Plant Photo Check (Observation)"}
-            </span>
-          </h2>
-          <p className="mt-1 break-words text-sm text-foreground/80 sm:text-base">
-            {t("plant.lead") ||
-              "Take a clear leaf photo for visual plant identification. Note: This identifies species/features; it is not a disease diagnosis."}
-          </p>
-        </div>
-
-        <span className="shrink-0 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-bold text-secondary-foreground sm:px-3 sm:py-1">
-          BioCLIP v1
-        </span>
-      </div>
-
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        capture="environment"
-        className="sr-only"
-        onChange={(event) => {
-          const file = event.target.files?.[0];
-          if (file) mutation.mutate(file);
-          event.target.value = "";
-        }}
-      />
-
-      <button
-        type="button"
-        onClick={() => inputRef.current?.click()}
-        disabled={mutation.isPending}
-        className="mt-4 flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-primary px-5 text-xl font-extrabold text-primary-foreground shadow-md transition hover:bg-primary/90 disabled:opacity-60"
+      <h2
+        id="plant-heading"
+        className="flex items-center gap-2 break-words text-lg font-bold text-foreground sm:text-xl"
       >
-        {mutation.isPending ? (
-          <Loader2 aria-hidden className="size-6 animate-spin" />
-        ) : (
-          <Camera aria-hidden className="size-6" />
-        )}
-        {mutation.isPending
-          ? t("plant.working") || "Analyzing Photo…"
-          : t("plant.take") || "Take or Upload Leaf Photo"}
-      </button>
+        <Leaf aria-hidden className="size-5 shrink-0 text-primary sm:size-6" />
+        <span className="break-words">{t("plant.title")}</span>
+      </h2>
 
-      {preview ? (
-        <div className="relative mt-4 overflow-hidden rounded-2xl border border-border">
-          <img
-            src={preview}
-            alt={t("plant.photo.alt") || "Uploaded plant leaf photo"}
-            className="max-h-56 w-full object-cover"
+      {!mutation.isPending && !result ? (
+        <div className="space-y-3" data-testid="plant-photo-step">
+          <p className="break-words text-sm text-foreground/80 sm:text-base">{t("plant.lead")}</p>
+          <input
+            ref={camera}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            capture="environment"
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden
+            data-testid="plant-camera-file"
+            onChange={(event) => {
+              void pick(event.target.files?.[0]);
+              event.target.value = "";
+            }}
           />
-          <div className="absolute bottom-2 right-2 rounded-lg bg-black/60 px-2 py-0.5 text-xs text-white backdrop-blur">
-            Max 12 MB • 40 MP
-          </div>
+          <input
+            ref={gallery}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="sr-only"
+            tabIndex={-1}
+            aria-hidden
+            data-testid="plant-gallery-file"
+            onChange={(event) => {
+              void pick(event.target.files?.[0]);
+              event.target.value = "";
+            }}
+          />
+          <button
+            type="button"
+            data-testid="plant-camera"
+            onClick={() => camera.current?.click()}
+            className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-primary px-5 text-xl font-extrabold text-primary-foreground shadow-md transition hover:bg-primary/90"
+          >
+            <Camera aria-hidden className="size-6 shrink-0" />
+            <span className="break-words">{t("plant.camera")}</span>
+          </button>
+          <button
+            type="button"
+            data-testid="plant-gallery"
+            onClick={() => gallery.current?.click()}
+            className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl border-2 border-primary bg-card px-5 text-xl font-extrabold text-primary transition hover:bg-secondary"
+          >
+            <ImagePlus aria-hidden className="size-6 shrink-0" />
+            <span className="break-words">{t("plant.gallery")}</span>
+          </button>
+          <p className="break-words text-sm text-muted-foreground" data-testid="plant-limits">
+            {t("plant.limits")}
+          </p>
         </div>
       ) : null}
 
-      <div className="mt-4">
-        {mutation.isError ? (
-          <StateBlock
-            tone="danger"
-            icon={AlertCircle}
-            title={t("state.failed.title") || "Photo Check Failed"}
-            body={
-              t("state.failed.body") ||
-              "Could not analyze the photo. Please check your connection and try again."
-            }
-          />
-        ) : null}
+      {photo ? (
+        <img
+          src={photo}
+          alt={t("plant.photo.alt")}
+          className="max-h-56 w-full rounded-2xl border border-border object-cover"
+        />
+      ) : null}
 
-        {result && !result.configured ? (
-          <StateBlock
-            tone="warning"
-            icon={Info}
-            title={t("plant.notconnected.title") || "Photo Check Offline"}
-            body={
-              t("plant.notconnected.body") ||
-              "The plant intelligence subsystem is not configured on this environment."
-            }
-          />
-        ) : null}
+      {mutation.isPending ? (
+        <p
+          role="status"
+          className="flex items-center gap-2 text-base font-semibold"
+          data-testid="plant-working"
+        >
+          <Loader2 aria-hidden className="size-5 shrink-0 animate-spin" />
+          {t("plant.working")}
+        </p>
+      ) : null}
 
-        {result && result.configured && !result.ok ? (
-          <div className="rounded-2xl border-2 border-warning bg-warning-soft p-4 text-warning-foreground">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="size-5 shrink-0" />
-              <h3 className="text-lg font-bold">{t("plant.notice.title")}</h3>
-            </div>
-            <p className="mt-2 text-base font-semibold">
-              {result.detail || "Could not analyze this image."}
-            </p>
-            {result.requestId ? (
-              <p className="mt-2 font-mono text-xs opacity-70">
-                {t("plant.requestId")}: {result.requestId}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
+      {result?.kind === "failed" ? <PlantFailed fail={result.fail} /> : null}
+      {result?.kind === "card" ? (
+        <PlantAnswer
+          card={result}
+          // a merged class: her choice of its members asks again, of the same photo, with that crop told
+          onWhich={photo ? (key) => mutation.mutate({ image: photo, crop: key }) : undefined}
+        />
+      ) : null}
 
-        {result?.ok ? (
-          <div className="space-y-4">
-            {/* Distress Banner if flagged */}
-            {result.distress ? (
-              <div className="rounded-2xl border-2 border-destructive bg-danger-soft p-4 text-danger-foreground">
-                <div className="flex items-center gap-2">
-                  <ShieldAlert className="size-5 shrink-0 text-destructive sm:size-6" />
-                  <h3 className="break-words text-base font-extrabold sm:text-lg">
-                    {t("plant.distress.title")}
-                  </h3>
-                </div>
-                <p className="mt-1 break-words text-sm font-semibold">{t("plant.distress.body")}</p>
-                <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <a
-                    href="tel:18001801551"
-                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-destructive px-3 text-center text-sm font-bold text-destructive-foreground shadow hover:opacity-90"
-                  >
-                    <PhoneCall className="size-4 shrink-0" />
-                    <span>{t("help.kcc.name")} (1800-180-1551)</span>
-                  </a>
-                  <a
-                    href="tel:14416"
-                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-destructive px-3 text-center text-sm font-bold text-destructive hover:bg-destructive/10"
-                  >
-                    {t("help.telemanas.name")} (14416)
-                  </a>
-                </div>
-              </div>
-            ) : null}
-
-            {/* Farmer View Rendered in Strict Required Order:
-                1. headline
-                2. lines
-                3. not_a_health_check
-                4. next_step.text
-                5. next_step.phone
-            */}
-            {fv ? (
-              <div className="rounded-2xl border-2 border-border bg-card p-4 space-y-3.5 shadow-sm sm:p-5 sm:space-y-4">
-                {/* 1. Headline */}
-                {fv.headline ? (
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground sm:text-xs">
-                      {t("plant.visualObservation")}
-                    </span>
-                    <h3 className="mt-1 break-words text-xl font-extrabold text-foreground sm:text-2xl">
-                      {fv.headline}
-                    </h3>
-                  </div>
-                ) : null}
-
-                {/* 2. All entries in lines */}
-                {fv.lines && fv.lines.length > 0 ? (
-                  <ul className="space-y-2 border-t border-border pt-3">
-                    {fv.lines.map((line, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-2 text-sm text-foreground/90 sm:text-base"
-                      >
-                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
-                        <span className="min-w-0 flex-1 break-words">{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-
-                {/* Additional species/stage tags if available */}
-                {result.species || result.stage ? (
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {result.species ? (
-                      <span className="rounded-lg bg-secondary px-2.5 py-1 text-xs font-bold text-secondary-foreground">
-                        {t("plant.species")}: {result.species}
-                      </span>
-                    ) : null}
-                    {result.stage ? (
-                      <span className="rounded-lg bg-secondary px-2.5 py-1 text-xs font-bold text-secondary-foreground">
-                        {t("plant.stage")}: {result.stage}
-                      </span>
-                    ) : null}
-                  </div>
-                ) : null}
-
-                {/* 3. Not a health check honest notice */}
-                <div className="rounded-xl border border-warning/40 bg-warning-soft p-3 text-xs font-semibold text-warning-foreground sm:text-sm">
-                  <p className="flex items-center gap-1.5 font-bold">
-                    <Info className="size-4 shrink-0" />
-                    {t("plant.limit.title")}
-                  </p>
-                  <p className="mt-1 break-words">
-                    {fv.not_a_health_check ||
-                      "This only says which plant it looks like. It does not check for disease, pests or spots."}
-                  </p>
-                </div>
-
-                {/* 4 & 5. Next step text and phone */}
-                {fv.next_step ? (
-                  <div className="rounded-xl border border-primary/30 bg-success-soft p-3.5 sm:p-4">
-                    <p className="break-words text-sm font-semibold text-foreground/90">
-                      {fv.next_step.text}
-                    </p>
-                    {fv.next_step.phone ? (
-                      <a
-                        href={`tel:${fv.next_step.phone.replace(/[^0-9]/g, "")}`}
-                        className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 text-sm font-bold text-primary-foreground shadow-sm hover:bg-primary/90 sm:inline-flex sm:w-auto sm:px-4 sm:text-base"
-                      >
-                        <PhoneCall className="size-4 shrink-0" />
-                        <span>
-                          {t("plant.callHelpline")}: {fv.next_step.phone}
-                        </span>
-                      </a>
-                    ) : null}
-                  </div>
-                ) : null}
-
-                {/* Safe Request ID trace */}
-                {result.requestId ? (
-                  <p className="break-all font-mono text-[11px] text-muted-foreground pt-1">
-                    {t("plant.requestId")}: {result.requestId}
-                  </p>
-                ) : null}
-              </div>
-            ) : (
-              /* Fallback if farmer_view is missing but raw observations are present */
-              <div className="rounded-2xl border-2 border-border bg-background p-4">
-                <p className="text-sm font-semibold text-muted-foreground">
-                  {t("plant.observations")}
-                </p>
-                {result.observations.length ? (
-                  <dl className="mt-2 space-y-1.5">
-                    {result.observations.map((obs) => (
-                      <div key={obs.label} className="flex flex-wrap gap-x-2 text-base">
-                        <dt className="font-bold text-foreground">{obs.label}:</dt>
-                        <dd className="text-foreground/80">{obs.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : (
-                  <p className="text-base text-foreground/75">{t("plant.noObservations")}</p>
-                )}
-                <p className="mt-3 rounded-xl bg-warning-soft p-3 text-xs font-semibold text-warning-foreground">
-                  {t("plant.observationNote")}
-                </p>
-              </div>
-            )}
-          </div>
-        ) : null}
-      </div>
+      {result ? (
+        <button
+          type="button"
+          onClick={again}
+          data-testid="plant-again"
+          className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-border bg-background px-4 text-lg font-bold text-foreground hover:bg-muted"
+        >
+          <RotateCcw aria-hidden className="size-5 shrink-0" />
+          {t("plant.again")}
+        </button>
+      ) : null}
     </section>
   );
-}
-
-function readAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error("read_failed"));
-    reader.readAsDataURL(file);
-  });
 }
