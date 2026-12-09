@@ -47,3 +47,19 @@ export function readAsDataUrl(photo: Blob): Promise<string> {
     reader.readAsDataURL(photo);
   });
 }
+
+/** Her bound on a photo (AIAIC's own, 12 MB): a larger one is not sent. */
+export const MAX_PHOTO_BYTES = 12 * 1024 * 1024;
+
+/**
+ * The photo to send, made smaller, as a data URL: null when it is still over 12 MB (not sent: her server says so, after
+ * AIAIC's crisis scan of her boxes); "" when her phone could not read it (her server says so, after the same scan).
+ */
+export async function photoToSend(file: File): Promise<string | null> {
+  try {
+    const smaller = await shrinkPhoto(file);
+    return smaller.size > MAX_PHOTO_BYTES ? null : await readAsDataUrl(smaller);
+  } catch {
+    return "";
+  }
+}

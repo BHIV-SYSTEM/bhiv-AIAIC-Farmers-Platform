@@ -24,6 +24,8 @@ import {
 } from "./aiaic-base.server";
 import { herSession, type HerSession } from "./aiaic-identity.server";
 import { isTimeout, outsideFetch } from "./outside-call.server";
+// her bound on a photo, AIAIC's own 12 MB: the one her phone keeps too
+import { MAX_PHOTO_BYTES } from "./photo-shrink";
 import {
   failedResult,
   namesMode,
@@ -41,8 +43,6 @@ import {
 
 /** Where the plant check is asked when `PLANT_BASE_URL` is not set: AIAIC's own site. */
 export const PLANT_FALLBACK_BASE = "https://krishisampada.blackholeinfiverse.com/api/aqiaic/plant";
-/** Her bound on a photo, as AIAIC's own (12 MB). */
-export const MAX_PHOTO_BYTES = 12 * 1024 * 1024;
 
 const CHECK_MS = 45_000; // a farmer's whole check has 40 s at most on AIAIC's side
 const PHOTO_FIRST_MS = 20_000; // photo-first's check has a quarter of AIAIC's budget, 15 s by default

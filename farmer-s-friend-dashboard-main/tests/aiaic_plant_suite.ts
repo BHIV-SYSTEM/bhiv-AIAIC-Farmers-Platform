@@ -285,6 +285,9 @@ async function loadApp() {
   const identity = await import("../src/lib/aiaic-identity.server");
   const storage = await import("../src/lib/farm-storage");
   const card = await import("../src/components/farm/PlantCheck");
+  // photo-first (E3) and her ask form's crop list, wired as her ask form wires them (P18)
+  const photoFirst = await import("../src/components/farm/PhotoFirst");
+  const bigSelect = await import("../src/components/farm/BigSelect");
   return {
     React,
     createRoot,
@@ -300,6 +303,8 @@ async function loadApp() {
     identity,
     storage,
     card,
+    photoFirst,
+    bigSelect,
   };
 }
 type App = Awaited<ReturnType<typeof loadApp>>;
@@ -1221,6 +1226,8 @@ function suite(app: App, window: Window & typeof globalThis) {
         app.fns.takePlantPhotoBack,
         { checkId: "00000000-0000-4000-8000-000000000001", lang: "en" },
       ],
+      ["getPhotoFirst", app.fns.getPhotoFirst, undefined],
+      ["checkPhotoFirst", app.fns.checkPhotoFirst, { image: null, lang: "en", listed: [] }],
     ];
     for (const [name, fn, data] of named) {
       const readerMw = {
@@ -1838,6 +1845,318 @@ function suite(app: App, window: Window & typeof globalThis) {
     ok(down.kind === "card" && !down.rating, "AIAIC lists nothing to rate");
     await rateAlone(down, null, async (q) => {
       ok(!q('[data-testid^="plant-rate-"]'), "no rating");
+    });
+    answer = null;
+  });
+
+  // ============================================================================ P18: photo-first (E3)
+
+  /** Her list's own name for a label (her ask form's `formatCrop`), told apart from the label itself. */
+  const herName = (label: string) => `(${label})`;
+  /** Her ask form's crop list with photo-first just above it, wired as `routes/ask.tsx` wires them: her list's labels,
+   *  its own names for them, and its own setter; `crop-value` is what her form would send. */
+  function AskCrop({ listed, start, open }: { listed: string[]; start: string; open: boolean }) {
+    const [crop, setCrop] = React.useState(start);
+    return h(
+      "div",
+      null,
+      h(app.photoFirst.PhotoFirst, {
+        state: "mh",
+        listed,
+        display: herName,
+        onFill: setCrop,
+        startOpen: open,
+      }),
+      h(app.bigSelect.BigSelect, {
+        label: "crop",
+        anyLabel: "any crop",
+        options: listed,
+        display: herName,
+        value: crop,
+        onChange: setCrop,
+      }),
+      h("output", { "data-testid": "crop-value" }, crop),
+    );
+  }
+  type Q = (sel: string) => Element | null;
+  /** Photo-first opened by her press and her photo chosen from her gallery (a made-up one), until AIAIC's answer, its
+   *  failure or its crisis card is drawn. */
+  const photoFirstAsk = async (q: Q) => {
+    await until("photo-first's button", () => !!q('[data-testid="pf-open"]'));
+    await press(q('[data-testid="pf-open"]'), "photo-first's button");
+    ok(
+      q('[data-testid="pf-camera"]') &&
+        q('[data-testid="pf-gallery"]') &&
+        q('[data-testid="pf-limits"]'),
+      "her two photo buttons and the photo's limits",
+    );
+    const input = q('[data-testid="pf-gallery-file"]') as HTMLInputElement | null;
+    ok(input, "photo-first's gallery box");
+    const file = new window.File([PHOTO_BYTES], "my-field-photo.jpg", { type: "image/jpeg" });
+    Object.defineProperty(input, "files", { value: [file], configurable: true });
+    await act(async () => {
+      input.dispatchEvent(new window.Event("change", { bubbles: true }));
+    });
+    await until("AIAIC's answer", () =>
+      ["card", "failed", "crisis"].includes(
+        q('[data-testid="photo-first"]')?.getAttribute("data-step") ?? "",
+      ),
+    );
+  };
+
+  test("P18 photo-first (E3) on her ask form's crop list: nothing drawn unless AIAIC's switch says enabled: true (off, a word, a number, not said, AIAIC not reached); on, one button that opens her two photo buttons; her photo asked with her state, her language and her list's labels, no crop told; AIAIC's own sentences, and only what its photo_first allows: fill fills only on Correct, by her list's own setter and named by her list's own name; ask offers only AIAIC's choices her list holds; suggest, leave and no block fill nothing and say so; a label her list does not hold is never filled; Choose myself closes with her list as it was; a check that failed says so in her words and changes nothing; AIAIC's crisis answer is its card alone", async () => {
+    await learn();
+    let enabled: unknown = false;
+    let checked: unknown = null;
+    answer = (fn) => {
+      if (fn === "getPhotoFirst") {
+        if (enabled === "throw") throw new Error("AIAIC not reached (this suite)");
+        return { enabled };
+      }
+      if (fn === "checkPhotoFirst") {
+        if (checked === "throw") throw new Error("AIAIC not reached (this suite)");
+        return checked;
+      }
+      throw new Error(`no answer planned for ${fn}`);
+    };
+    const LISTED = ["grape", "onion", "tomato"];
+    /** Her crop list (onion chosen) with photo-first above it, in her language. */
+    const at = async (
+      lang: Lang,
+      listed: string[],
+      run: (q: Q, crop: () => string) => Promise<void>,
+      open = false,
+    ) => {
+      await inStart(async () => {
+        const page = await mount(lang, () => h(AskCrop, { listed, start: "onion", open }));
+        try {
+          const q: Q = (sel) => page.container.querySelector(sel);
+          await run(q, () => q('[data-testid="crop-value"]')?.textContent ?? "");
+        } finally {
+          await page.unmount();
+        }
+      });
+    };
+    const step = (q: Q) => q('[data-testid="photo-first"]')?.getAttribute("data-step");
+
+    // 1. the switch: nothing drawn unless AIAIC says enabled: true
+    const switches: [unknown, string][] = [
+      [false, "off"],
+      ["true", "true as a word"],
+      [1, "1"],
+      [undefined, "not said"],
+      ["throw", "AIAIC not reached"],
+    ];
+    for (const [value, what] of switches) {
+      enabled = value;
+      asked.length = 0;
+      await at(
+        "en",
+        LISTED,
+        async (q, crop) => {
+          await settle(60);
+          ok(
+            asked.some((a) => a.name === "getPhotoFirst"),
+            `${what}: the switch asked on her visit`,
+          );
+          ok(!q('[data-testid="photo-first"]'), `${what}: nothing of photo-first drawn`);
+          assert.equal(crop(), "onion", `${what}: her list as it was`);
+        },
+        true,
+      );
+      ok(!asked.some((a) => a.name === "checkPhotoFirst"), `${what}: no photo asked`);
+    }
+    enabled = true;
+
+    // 2. on: one button; opened, her two photo buttons; Choose myself closes it, her list as it was
+    asked.length = 0;
+    await at("en", LISTED, async (q, crop) => {
+      await until("photo-first's button", () => !!q('[data-testid="pf-open"]'));
+      assert.equal(step(q), "closed", "closed until she opens it");
+      ok(!q('[data-testid="pf-camera"]'), "no photo button before she opens it");
+      await press(q('[data-testid="pf-open"]'), "photo-first's button");
+      assert.equal(step(q), "photo", "open");
+      ok(
+        q('[data-testid="pf-camera"]') && q('[data-testid="pf-gallery"]'),
+        "her two photo buttons",
+      );
+      await press(q('[data-testid="pf-myself"]'), "Choose myself");
+      assert.equal(step(q), "closed", "closed again");
+      assert.equal(crop(), "onion", "her list as it was");
+    });
+    ok(!asked.some((a) => a.name === "checkPhotoFirst"), "no photo asked");
+
+    // 3. AIAIC's answers in her language (its samples), each doing only what its photo_first allows
+    for (const lang of LANGS) {
+      for (const c of ["fill", "ask", "suggest", "leave", "off"] as const) {
+        const name = `plant_one_farmer_photo_first_${c}_${lang}`;
+        const card = asCard(name);
+        const pf = card.photoFirst;
+        // the labels AIAIC was sent, in the reverse order, so that no label is ever filled by its place on her list
+        const listed = String(sample(name)._recorded.case?.form?.["crops_listed"] ?? "")
+          .split(",")
+          .reverse();
+        ok(listed.includes("onion"), `${name}: her list holds onion`);
+        checked = card;
+        asked.length = 0;
+        await at(lang, listed, async (q, crop) => {
+          await photoFirstAsk(q);
+          const sent = asked.filter((a) => a.name === "checkPhotoFirst");
+          assert.equal(sent.length, 1, `${name}: her photo asked once`);
+          assert.deepEqual(
+            sent[0]?.data,
+            { image: PHOTO_URL, state: "mh", lang, listed },
+            `${name}: her photo, her state, her language and her list's labels, no crop told`,
+          );
+          assert.equal(
+            q('[data-testid="pf-headline"]')?.textContent,
+            card.view.headline,
+            `${name}: AIAIC's own sentence`,
+          );
+          assert.equal(
+            q('[data-testid="pf-card"]')?.getAttribute("data-correct"),
+            pf?.correct ?? "none",
+            `${name}: what AIAIC allows`,
+          );
+          assert.equal(crop(), "onion", `${name}: nothing filled before her press`);
+          if (pf?.correct === "fill") {
+            const correct = q('[data-testid="pf-correct"]');
+            ok(correct && pf.fill, `${name}: Correct`);
+            assert.equal(correct.getAttribute("data-label"), pf.fill, `${name}: AIAIC's label`);
+            assert.equal(
+              correct.textContent,
+              words(lang, "plant.pf.correct").replace("{name}", herName(pf.fill)),
+              `${name}: Correct, naming it by her list's own name`,
+            );
+            ok(!q('[data-testid="pf-choice"]'), `${name}: nothing else to choose`);
+            await press(correct, `${name}: Correct`);
+            assert.equal(crop(), pf.fill, `${name}: filled by her list's own setter`);
+            assert.equal(step(q), "closed", `${name}: photo-first closed`);
+          } else if (pf?.correct === "ask") {
+            const offered = [...document.querySelectorAll('[data-testid="pf-choice"]')];
+            assert.deepEqual(
+              offered.map((b) => b.getAttribute("data-label")),
+              pf.choices,
+              `${name}: only AIAIC's choices`,
+            );
+            assert.deepEqual(
+              offered.map((b) => b.textContent),
+              pf.choices.map(herName),
+              `${name}: each by her list's own name`,
+            );
+            ok(!q('[data-testid="pf-correct"]'), `${name}: never a guessed one filled`);
+            assert.equal(
+              q('[data-testid="pf-which"] p')?.textContent,
+              card.view.ask_which?.text ?? words(lang, "plant.pf.which"),
+              `${name}: which, asked`,
+            );
+            await press(offered[offered.length - 1] ?? null, `${name}: her choice`);
+            assert.equal(crop(), pf.choices[pf.choices.length - 1], `${name}: her choice filled`);
+            assert.equal(step(q), "closed", `${name}: photo-first closed`);
+          } else {
+            ok(
+              !q('[data-testid="pf-correct"]') && !q('[data-testid="pf-choice"]'),
+              `${name}: nothing to press`,
+            );
+            const key = c === "suggest" ? "plant.pf.suggest" : "plant.pf.leave";
+            const nothing = q('[data-testid="pf-nothing"]');
+            assert.equal(nothing?.getAttribute("data-said"), key, `${name}: ${key}`);
+            assert.equal(nothing?.textContent, words(lang, key), `${name}: in her words`);
+            if (card.view.not_recognised && card.view.not_recognised_next)
+              assert.equal(
+                q('[data-testid="pf-next"]')?.textContent,
+                card.view.not_recognised_next,
+                `${name}: AIAIC's sentence of what to do next`,
+              );
+            await press(q('[data-testid="pf-myself"]'), `${name}: Choose myself`);
+            assert.equal(step(q), "closed", `${name}: closed`);
+          }
+          if (pf?.correct !== "fill" && pf?.correct !== "ask")
+            assert.equal(crop(), "onion", `${name}: her list as it was`);
+        });
+      }
+    }
+
+    // 4. a label her list does not hold is never filled (AIAIC's samples, DERIVED in memory as each line says)
+    const derived = (name: string, change: (pf: Record<string, unknown>) => void) => {
+      const a = answerOf(name);
+      change(rec(a["photo_first"]));
+      return reader.readPlantAnswer({ status: 200, body: a }, "en", "2026-12-09T00:00:00.000Z", {
+        today: false,
+        canShare: false,
+      });
+    };
+    // her list changed after her photo went: AIAIC's fill is not on it
+    checked = asCard("plant_one_farmer_photo_first_fill_en");
+    await at("en", ["onion", "tomato"], async (q, crop) => {
+      await photoFirstAsk(q);
+      ok(!q('[data-testid="pf-correct"]'), "a fill her list does not hold: no Correct");
+      assert.equal(q('[data-testid="pf-nothing"]')?.getAttribute("data-said"), "plant.pf.suggest");
+      assert.equal(crop(), "onion", "nothing filled");
+    });
+    // a choice her list does not hold ("kale", DERIVED) is not offered
+    checked = derived("plant_one_farmer_photo_first_ask_en", (pf) => {
+      pf["choices"] = ["cabbage", "kale"];
+    });
+    await at("en", ["cabbage", "cauliflower", "onion"], async (q) => {
+      await photoFirstAsk(q);
+      assert.deepEqual(
+        [...document.querySelectorAll('[data-testid="pf-choice"]')].map((b) =>
+          b.getAttribute("data-label"),
+        ),
+        ["cabbage"],
+        "only a choice her list holds",
+      );
+    });
+    // no list read (list_sent false, DERIVED): never "not on your list"
+    checked = derived("plant_one_farmer_photo_first_suggest_en", (pf) => {
+      pf["list_sent"] = false;
+    });
+    await at("en", ["onion", "tomato"], async (q, crop) => {
+      await photoFirstAsk(q);
+      assert.equal(
+        q('[data-testid="pf-nothing"]')?.getAttribute("data-said"),
+        "plant.pf.leave",
+        "no list read: nothing chosen, never that the crop is not on her list",
+      );
+      assert.equal(crop(), "onion");
+    });
+
+    // 5. a check that failed: said in her words, her list as it was
+    const failures: [unknown, string][] = [
+      ["throw", "unreachable"],
+      [reader.failedResult("too_large", "2026-12-09T00:00:00.000Z"), "too_large"],
+    ];
+    for (const [plan, fail] of failures) {
+      checked = plan;
+      await at("en", LISTED, async (q, crop) => {
+        await photoFirstAsk(q);
+        assert.equal(
+          q('[data-testid="plant-fail"]')?.getAttribute("data-fail"),
+          fail,
+          `${fail}: said`,
+        );
+        ok(!q('[data-testid="pf-card"]'), `${fail}: no card`);
+        assert.equal(crop(), "onion", `${fail}: her list as it was`);
+        await press(q('[data-testid="pf-myself"]'), `${fail}: Choose myself`);
+        assert.equal(step(q), "closed", `${fail}: closed`);
+        assert.equal(crop(), "onion", `${fail}: still as it was`);
+      });
+    }
+
+    // 6. AIAIC's crisis answer: its card alone
+    checked = read("plant_one_farmer_crisis_en");
+    await at("en", LISTED, async (q, crop) => {
+      await photoFirstAsk(q);
+      assert.equal(step(q), "crisis", "the crisis card");
+      ok(q('[data-testid="photo-first"] [data-testid="plant-crisis"]'), "AIAIC's crisis card");
+      ok(
+        !q('[data-testid="pf-myself"]') &&
+          !q('[data-testid="pf-card"]') &&
+          !q('[data-testid="pf-camera"]'),
+        "nothing else of photo-first",
+      );
+      assert.equal(crop(), "onion", "her list as it was");
     });
     answer = null;
   });

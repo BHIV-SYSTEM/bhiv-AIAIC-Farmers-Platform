@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, useRouterState } from "@tanstack/react-router";
 import { TalukaSelect } from "@/components/farm/aiaic/TalukaSelect";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, MapPin, WifiOff } from "lucide-react";
 
 import { BigSelect } from "@/components/farm/BigSelect";
+import { PhotoFirst } from "@/components/farm/PhotoFirst";
 import { FarmGate } from "@/components/farm/aiaic/FarmGate";
 import {
   catalogOptions,
@@ -83,6 +84,8 @@ function AskForm() {
   const { words: landWords, heard: readLand } = useNumberBoxHeard(land, activeLang);
   // A list's search box: words that match nothing on the list are read too.
   const hearWords = useHearWords(activeLang);
+  // photo-first opens at once when she came by its link (`/ask#photo-first`); AIAIC's switch still decides if it is drawn
+  const photoFirstAsked = useRouterState({ select: (s) => s.location.hash === "photo-first" });
   const districtsQuery = useQuery({
     queryKey: ["places-districts", state, activeLang],
     queryFn: () => getPlacesDistricts({ data: { state, lang: activeLang } }),
@@ -349,6 +352,16 @@ function AskForm() {
             selectClassName="mt-2 block min-h-14 w-full rounded-2xl border-2 border-border bg-card px-4 text-lg font-bold"
           />
         ) : null}
+
+        {/* PHOTO-FIRST (lane PL-ANN, 9 Dec 2026; the plan's E3): above the crop list, drawn only while AIAIC's switch
+            says it is on; "Correct" fills only a crop this list holds, through the list's own setter, on her press */}
+        <PhotoFirst
+          state={state}
+          listed={availableCrops}
+          display={formatCrop}
+          onFill={setCrop}
+          startOpen={photoFirstAsked}
+        />
 
         {/* Crop Selector */}
         <BigSelect

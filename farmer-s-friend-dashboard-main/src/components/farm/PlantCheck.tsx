@@ -3,9 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
   Bug,
-  Camera,
   CircleHelp,
-  ImagePlus,
   Leaf,
   Loader2,
   PhoneCall,
@@ -15,11 +13,12 @@ import {
   Sprout,
   Trash2,
 } from "lucide-react";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 
+import { PhotoPick } from "@/components/farm/PhotoPick";
 import { ChoiceStep } from "@/components/farm/aiaic/kit/StepFlow";
 import { useI18n, type Lang } from "@/lib/i18n";
-import { readAsDataUrl, shrinkPhoto } from "@/lib/photo-shrink";
+import { photoToSend } from "@/lib/photo-shrink";
 import {
   PLANT_CHECKS,
   type PlantCard,
@@ -48,9 +47,6 @@ import { analyzePlantPhoto, ratePlantCheck, takePlantPhotoBack } from "@/lib/pla
  * - "not recognised" changes nothing she chose: AIAIC's sentence of what to do next is said, and her crop stays.
  * Crop disease never reaches her: her server never asks for it, and her reader drops what she may not see.
  */
-
-/** Her bound on a photo (AIAIC's own): a larger one is not sent, and her server still asks AIAIC's crisis scan first. */
-const MAX_BYTES = 12 * 1024 * 1024;
 
 /** The helplines her dictionaries name, by their digits: Tele-MANAS (14416 and its toll-free number), and the Kisan
  *  Call Centre. */
@@ -627,8 +623,6 @@ export function PlantCheck({
   const { t, lang } = useI18n();
   const asked: Lang = lang === "mr" || lang === "hi" ? lang : "en";
   const analyze = useServerFn(analyzePlantPhoto);
-  const camera = useRef<HTMLInputElement>(null);
-  const gallery = useRef<HTMLInputElement>(null);
   const [photo, setPhoto] = useState<string | null>(null);
 
   const mutation = useMutation({
@@ -645,16 +639,9 @@ export function PlantCheck({
     onError: () => onResult?.(null),
   });
 
-  const pick = async (file: File | undefined) => {
-    if (!file) return;
-    let image: string | null = "";
-    try {
-      const smaller = await shrinkPhoto(file);
-      // over 12 MB it is not sent: her server says so, after AIAIC's crisis scan of her boxes
-      image = smaller.size > MAX_BYTES ? null : await readAsDataUrl(smaller);
-    } catch {
-      image = ""; // her phone could not read it: her server says so, after the same scan
-    }
+  const pick = async (file: File) => {
+    // over 12 MB (null) or unreadable on her phone (""), it is not sent: her server says so, after AIAIC's crisis scan
+    const image = await photoToSend(file);
     setPhoto(image || null);
     mutation.mutate({ image, crop });
   };
@@ -691,54 +678,7 @@ export function PlantCheck({
       {!mutation.isPending && !result ? (
         <div className="space-y-3" data-testid="plant-photo-step">
           <p className="break-words text-sm text-foreground/80 sm:text-base">{t("plant.lead")}</p>
-          <input
-            ref={camera}
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            capture="environment"
-            className="sr-only"
-            tabIndex={-1}
-            aria-hidden
-            data-testid="plant-camera-file"
-            onChange={(event) => {
-              void pick(event.target.files?.[0]);
-              event.target.value = "";
-            }}
-          />
-          <input
-            ref={gallery}
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            className="sr-only"
-            tabIndex={-1}
-            aria-hidden
-            data-testid="plant-gallery-file"
-            onChange={(event) => {
-              void pick(event.target.files?.[0]);
-              event.target.value = "";
-            }}
-          />
-          <button
-            type="button"
-            data-testid="plant-camera"
-            onClick={() => camera.current?.click()}
-            className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-primary px-5 text-xl font-extrabold text-primary-foreground shadow-md transition hover:bg-primary/90"
-          >
-            <Camera aria-hidden className="size-6 shrink-0" />
-            <span className="break-words">{t("plant.camera")}</span>
-          </button>
-          <button
-            type="button"
-            data-testid="plant-gallery"
-            onClick={() => gallery.current?.click()}
-            className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl border-2 border-primary bg-card px-5 text-xl font-extrabold text-primary transition hover:bg-secondary"
-          >
-            <ImagePlus aria-hidden className="size-6 shrink-0" />
-            <span className="break-words">{t("plant.gallery")}</span>
-          </button>
-          <p className="break-words text-sm text-muted-foreground" data-testid="plant-limits">
-            {t("plant.limits")}
-          </p>
+          <PhotoPick testid="plant" onPick={(file) => void pick(file)} />
         </div>
       ) : null}
 

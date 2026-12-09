@@ -1,11 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AlertTriangle, ChevronRight, ListChecks, RotateCcw, Warehouse } from "lucide-react";
+import {
+  AlertTriangle,
+  Camera,
+  ChevronRight,
+  ListChecks,
+  RotateCcw,
+  Warehouse,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { LanguageSwitcher } from "@/components/farm/LanguageSwitcher";
 import { useAddressNames } from "@/lib/aiaic-address";
 import { loadFarm, type SavedFarm } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
+import { usePhotoFirstOn } from "@/lib/photo-first";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,6 +40,8 @@ function Home() {
   const [saved, setSaved] = useState<SavedFarm | null>(null);
   // The saved crop and district as the lists call them: never the raw keys, and nothing the lists do not hold (F11, F12).
   const place = useAddressNames(saved ?? {}, lang as "en" | "mr" | "hi");
+  // photo-first's switch, asked of AIAIC on each visit: its link is drawn only while AIAIC says it is on
+  const photoFirst = usePhotoFirstOn();
 
   // Saved farm lives in the browser, so read it after hydration.
   useEffect(() => {
@@ -137,6 +147,28 @@ function Home() {
         </span>
         <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
       </Link>
+
+      {/* PHOTO-FIRST (lane PL-ANN, 9 Dec 2026; the plan's E3): drawn only while AIAIC's switch says it is on, after the
+          landing's own actions so the first screen she knew is unchanged; it opens her ask form on its photo button */}
+      {photoFirst ? (
+        <Link
+          to="/ask"
+          hash="photo-first"
+          className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 border-primary/40 bg-card px-4 py-2.5 transition-colors hover:bg-secondary sm:min-h-16 sm:rounded-3xl"
+          data-testid="home-photo-first"
+        >
+          <Camera aria-hidden className="size-6 shrink-0 text-primary sm:size-7" />
+          <span className="min-w-0 flex-1">
+            <span className="block break-words text-lg font-extrabold text-foreground sm:text-xl">
+              {t("plant.pf.open")}
+            </span>
+            <span className="block break-words text-sm text-muted-foreground sm:text-base">
+              {t("plant.pf.lead")}
+            </span>
+          </span>
+          <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
+        </Link>
+      ) : null}
 
       <section
         aria-labelledby="disclaimer-heading"

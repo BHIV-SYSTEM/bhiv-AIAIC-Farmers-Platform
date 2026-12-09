@@ -123,6 +123,8 @@ export type PlantPhotoFirst = {
   correct: "fill" | "ask" | "suggest" | "leave";
   fill: string | null;
   choices: string[];
+  /** AIAIC read her picker's list (`list_sent`): `suggest` then says the crop is on none of its labels. */
+  listSent: boolean;
 };
 const CORRECT = ["fill", "ask", "suggest", "leave"] as const;
 
@@ -390,6 +392,7 @@ function photoFirstOf(v: unknown): PlantPhotoFirst | null {
     correct: o["correct"],
     fill: label(fill) ? (fill as string) : null,
     choices: Array.isArray(o["choices"]) ? (o["choices"].filter(label) as string[]) : [],
+    listSent: o["list_sent"] === true,
   };
 }
 
