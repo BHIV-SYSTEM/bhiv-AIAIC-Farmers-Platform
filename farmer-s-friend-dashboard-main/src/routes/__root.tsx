@@ -17,6 +17,7 @@ import { AccountNotices } from "../components/farm/AccountChip";
 import { AppUpdatedNotice } from "../components/farm/AppUpdatedNotice";
 import { BottomNav } from "../components/farm/BottomNav";
 import { FooterNote } from "../components/farm/FooterNote";
+import { SweepPhonePlace } from "../components/farm/location/KeptPlace";
 
 function NotFoundComponent() {
   return (
@@ -133,6 +134,8 @@ function RootComponent() {
         <div className="flex min-h-screen flex-col bg-background text-foreground">
           {/* after a deploy, an old server function: "The app was updated." (lane AN, item 3) */}
           <AppUpdatedNotice />
+          {/* her place kept on this phone, gone once unused past AIAIC's days (push 3, lane LOC-ANN; RC-08, F-08) */}
+          <SweepPhonePlace />
           <TopNav />
           <AccountNotices />
           <main className="flex-1 pb-20 sm:pb-24">

@@ -34,9 +34,11 @@ import { forgetPersonalReads, useMine, useMyNotices } from "@/lib/aiaic-hooks";
 import { useMe } from "@/lib/aiaic-me";
 import { accountMark, forgetSellStart } from "@/lib/aiaic-today";
 import { offerViews, saleRef } from "@/lib/aiaic-trade";
-import { forgetSharedPhotosOf } from "@/lib/farm-storage";
+import { endPlaceOnPhone } from "@/lib/aiaic-trade.functions";
+import { forgetSearches, forgetSharedPhotosOf } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import { ListenButton } from "@/components/farm/aiaic/ListenButton";
+import { forgetPhoneCopy, MyLocation } from "@/components/farm/location/KeptPlace";
 
 /**
  * THE ACCOUNT CHIP in the top bar (push 4b, 25 Oct 2026): a signed-in farmer's name and Sign out; a guest, Sign in.
@@ -51,6 +53,13 @@ export function AccountChip() {
   const [eraseAsked, setEraseAsked] = useState(false);
   const outFn = useServerFn(signOutFarmer);
   const eraseFn = useServerFn(eraseMyAccount);
+  const endPhoneFn = useServerFn(endPlaceOnPhone);
+  // her place kept on this phone (and her phone's agreement at AIAIC) and her searches go with her session and with her
+  // account (push 3, lane LOC-ANN; the legal read's RC-08, the brief's LA-SELL): the next person on this phone finds none
+  const forgetHerPlaceAndSearches = (mark: string | null) => {
+    forgetPhoneCopy(() => endPhoneFn());
+    if (mark) forgetSearches(mark);
+  };
   // her account erased by herself (push 4b audit, R-10): AIAIC's DELETE /farmer/me; the next page says it once
   const erase = useMutation({
     mutationFn: () => eraseFn(),
@@ -63,6 +72,7 @@ export function AccountChip() {
       forgetSellStart();
       // and so does the list of plant photos she shared (AIAIC deletes them with her account; PLA-01)
       forgetSharedPhotosOf(accountMark(me.data?.username));
+      forgetHerPlaceAndSearches(accountMark(me.data?.username));
       await qc.invalidateQueries();
       void navigate({ to: "/" });
     },
@@ -74,6 +84,7 @@ export function AccountChip() {
       forgetPersonalReads(qc);
       // signed out: a sale she started and left is no longer kept on this phone for the next person (AUD-ANN-F1)
       forgetSellStart();
+      forgetHerPlaceAndSearches(accountMark(me.data?.username));
       await qc.invalidateQueries();
       void navigate({ to: "/" });
     },
@@ -125,6 +136,10 @@ export function AccountChip() {
               <LogOut className="size-4" aria-hidden />
               {t("aiaic.account.sign_out")}
             </button>
+            {/* her location (push 3, lane LOC-ANN; RC-08, RC-15): her kept place, Forget, her agreements */}
+            <div className="mt-1 max-w-72 border-t border-border px-2 pt-2">
+              <MyLocation testid="account-location" />
+            </div>
             {eraseAsked ? (
               <div className="mt-1 space-y-2 border-t border-border px-2 pt-2" role="group">
                 <p className="text-sm font-semibold text-foreground">

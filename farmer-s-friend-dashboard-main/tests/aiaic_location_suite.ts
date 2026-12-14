@@ -17,6 +17,8 @@
  *   suite with AIAIC's samples: six ways a press ends; the keep box again under a changed notice (F-05); one failure in
  *   English, Marathi and Hindi; her form filled through its own setters, a part not found left empty with one line, the
  *   focus on the first empty field.
+ * - L16-L17, HER KEPT PLACE (`KeptPlace.tsx`): RC-08's sweep at every start of her app (F-08); her kept place where she
+ *   sees it, "Forget my location" and her agreements (RC-08, RC-15), a guest's and an account's, in three languages.
  *
  * NOTHING LEAVES THIS MACHINE: the only server any call reaches is this suite's stand-in on 127.0.0.1; every other
  * connection and `fetch` is refused and kept, and a test that met one fails (L1 meets two on purpose, and says so). No
@@ -200,6 +202,7 @@ async function loadApp() {
   const business = await import("../src/lib/business");
   const reader = await import("../src/lib/plant-answer");
   const button = await import("../src/components/farm/location/StartFromPhoto");
+  const kept = await import("../src/components/farm/location/KeptPlace");
   const { Route: AskRoute } = await import("../src/routes/ask");
   return {
     React,
@@ -223,6 +226,7 @@ async function loadApp() {
     business,
     reader,
     button,
+    kept,
     AskRoute,
   };
 }
@@ -659,7 +663,16 @@ function suite(app: App, window: Window & typeof globalThis) {
     crop: string;
     signedIn: boolean;
     keepPhone: (() => unknown)[];
+    // AIAIC's status as her server read it, when a case sets it whole (RC-32's own "off", with no days)
+    statusData: unknown;
+    statusFails: boolean;
+    myLocation: () => unknown;
+    forget: () => unknown;
   };
+  const KEPT = () => ({
+    ok: true,
+    data: loc.myLocationOf(answerOf("location_my_location_kept")),
+  });
   const world: World = {
     lang: "en",
     status: "location_status_on",
@@ -668,6 +681,10 @@ function suite(app: App, window: Window & typeof globalThis) {
     crop: "plant_one_farmer_photo_first_fill_en",
     signedIn: false,
     keepPhone: [],
+    statusData: null,
+    statusFails: false,
+    myLocation: KEPT,
+    forget: () => ({ ok: true, data: answerOf("location_forget_my_location") }),
   };
   const asked: { name: string; data: Record<string, unknown> }[] = [];
   const handlers = new Map<unknown, string>();
@@ -685,7 +702,15 @@ function suite(app: App, window: Window & typeof globalThis) {
           erasedNote: false,
         };
       case "getLocateStatus":
-        return { ok: true, data: loc.locateStatusOf(answerOf(world.status)) };
+        if (world.statusFails) return { ok: false, problem: { code: "aiaic_unavailable" } };
+        return {
+          ok: true,
+          data: world.statusData ?? loc.locateStatusOf(answerOf(world.status)),
+        };
+      case "readMyLocation":
+        return world.myLocation();
+      case "forgetMyLocation":
+        return world.forget();
       case "getLocateNotice":
         return { ok: true, data: answerOf(`location_notice_${lang}`) };
       case "getButtonCrop":
@@ -790,6 +815,8 @@ function suite(app: App, window: Window & typeof globalThis) {
         { district: "nashik", state: "mh", lang: "en" },
       ],
       ["getCatalog", app.catalog.getCatalog, undefined],
+      ["readMyLocation", app.fns.readMyLocation, undefined],
+      ["forgetMyLocation", app.fns.forgetMyLocation, undefined],
     ];
     for (const [name, fn, data] of named) {
       const readerMw = {
@@ -842,6 +869,10 @@ function suite(app: App, window: Window & typeof globalThis) {
     world.crop = "plant_one_farmer_photo_first_fill_en";
     world.signedIn = false;
     world.keepPhone = [];
+    world.statusData = null;
+    world.statusFails = false;
+    world.myLocation = KEPT;
+    world.forget = () => ({ ok: true, data: answerOf("location_forget_my_location") });
     Object.assign(world, over);
     asked.length = 0;
     geo.asked = [];
@@ -885,6 +916,39 @@ function suite(app: App, window: Window & typeof globalThis) {
     return {
       container,
       done,
+      unmount: async () => {
+        await act(async () => reactRoot.unmount());
+        container.remove();
+      },
+    };
+  };
+  /** Any part of her app, alone, in her language, with this suite's answers (as `mountButton`). */
+  const mountThis = async (lang: Lang, part: unknown) => {
+    const R = app.router;
+    const qc = new app.QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
+    const root = R.createRootRoute({
+      component: () =>
+        h(app.QueryClientProvider, {
+          client: qc,
+          children: h(app.I18nProvider, { initialLang: lang, children: part as never }),
+        }),
+    });
+    const router = R.createRouter({
+      routeTree: root,
+      history: R.createMemoryHistory({ initialEntries: ["/help"] }),
+    });
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const reactRoot = app.createRoot(container);
+    await act(async () => {
+      await router.load();
+      reactRoot.render(h(R.RouterProvider, { router: router as never }));
+    });
+    await settle(120);
+    return {
+      container,
       unmount: async () => {
         await act(async () => reactRoot.unmount());
         container.remove();
@@ -1302,6 +1366,270 @@ function suite(app: App, window: Window & typeof globalThis) {
         }
       });
     }
+  });
+
+  // ============================================================================ L16-L17: her kept place
+
+  /** India's day `n` days before today (her phone's copy keeps India's days). */
+  const daysAgo = (n: number) =>
+    new Date(Date.now() - n * 86_400_000 + 5.5 * 3_600_000).toISOString().slice(0, 10);
+  /** Her phone's copy as her confirm step writes it, last used `used` days ago (kept `kept` days ago). */
+  const phoneCopy = (used: number, kept = used) =>
+    window.localStorage.setItem(
+      "aiaic.location",
+      JSON.stringify({
+        lat: 16.13,
+        lon: 73.68,
+        state: "mh",
+        district: "sindhudurg",
+        taluka: "Kudal",
+        notice_version: NOTICE_VERSION,
+        kept_on: daysAgo(kept),
+        last_used_on: daysAgo(used),
+      }),
+    );
+  const copyThere = () => window.localStorage.getItem("aiaic.location") !== null;
+  const held = () => {
+    app.my.holdPoint({
+      point: { lat: 16.13, lon: 73.68, accuracy_m: 12 },
+      noticeVersion: NOTICE_VERSION,
+      lang: "en",
+      purpose: "use_once",
+      state: "mh",
+      district: "sindhudurg",
+      taluka: "Kudal",
+      kept: false,
+    } as never);
+    ok(app.my.heldPoint(), "a point held for her trips");
+  };
+
+  test("L16 RC-08's sweep at every start of her app (F-08): her phone's copy unused for longer than AIAIC's days, counted from its last use, goes whoever is signed in; with nobody signed in her phone's agreement is ended at AIAIC, signed in none is sent; a copy within its days stays; AIAIC naming no days (its switch off, RC-32's own off) means 365; nothing is read before AIAIC's status answers; her app's root draws the sweep", async () => {
+    await learn();
+    const cases: [
+      what: string,
+      over: Partial<World>,
+      used: number,
+      kept: number,
+      stays: boolean,
+      ends: number,
+    ][] = [
+      ["a guest, unused 400 days", {}, 400, 400, false, 1],
+      ["signed in, unused 400 days", { signedIn: true }, 400, 400, false, 0],
+      ["a guest, kept 400 days ago, used 10 days ago (F-02)", {}, 10, 400, true, 0],
+      [
+        "a guest, unused 366 days, AIAIC's switch off (no days: 365)",
+        { status: "location_status_off" },
+        366,
+        366,
+        false,
+        1,
+      ],
+      [
+        "a guest, unused 300 days, RC-32's off (no days: 365)",
+        { statusData: loc.LOCATE_OFF },
+        300,
+        300,
+        true,
+        0,
+      ],
+    ];
+    for (const [what, over, used, kept, stays, ends] of cases) {
+      fresh(over);
+      phoneCopy(used, kept);
+      await inStart(async () => {
+        const m = await mountThis("en", h(app.kept.SweepPhonePlace, {}));
+        try {
+          await until(`${what}: her status read`, () => named("getLocateStatus").length > 0);
+          await settle(80);
+          assert.equal(copyThere(), stays, `${what}: ${stays ? "kept" : "gone"}`);
+          assert.equal(
+            named("endPlaceOnPhone").length,
+            ends,
+            `${what}: ${ends ? "her agreement ended" : "nothing withdrawn"}`,
+          );
+          assert.equal(m.container.textContent, "", `${what}: nothing drawn`);
+        } finally {
+          await m.unmount();
+        }
+      });
+    }
+    // her status unanswered (AIAIC unreachable): nothing read, the copy as it was
+    fresh({ statusFails: true });
+    phoneCopy(400);
+    await inStart(async () => {
+      const m = await mountThis("en", h(app.kept.SweepPhonePlace, {}));
+      try {
+        await until("her status asked", () => named("getLocateStatus").length > 0);
+        await settle(80);
+        assert.equal(copyThere(), true, "AIAIC unreachable: the copy as it was");
+        assert.equal(named("endPlaceOnPhone").length, 0, "nothing withdrawn");
+      } finally {
+        await m.unmount();
+      }
+    });
+    ok(
+      sourceOf("routes/__root.tsx").includes("<SweepPhonePlace />"),
+      "her app's root draws the sweep, on every page",
+    );
+    window.localStorage.clear();
+  });
+
+  test("L17 her kept place where she sees it (RC-08, RC-15): a guest's on this phone with \"Forget my location\" (the copy gone, her phone's agreement ended at AIAIC, the held point let go), nothing for a guest who keeps none; an account's, its days and every agreement she gave (purpose, the notice's version, the language shown, the days, standing or ended and why), \"Forget my location\" asked of AIAIC, a refusal said with the place still shown; none kept said; in English, Marathi and Hindi with no Latin letter outside names and codes", async () => {
+    await learn();
+    // a guest with none: nothing drawn
+    fresh();
+    await inStart(async () => {
+      const m = await mountThis("en", h(app.kept.MyLocation, {}));
+      try {
+        assert.equal(by(m.container, "my-location"), null, "a guest who keeps none: nothing");
+      } finally {
+        await m.unmount();
+      }
+    });
+    // a guest's copy, then Forget
+    fresh();
+    phoneCopy(3, 20);
+    held();
+    await inStart(async () => {
+      const m = await mountThis("en", h(app.kept.MyLocation, {}));
+      try {
+        await until("her phone's copy shown", () => Boolean(by(m.container, "my-location-kept")));
+        const k = by(m.container, "my-location-kept");
+        assert.equal(k?.getAttribute("data-kind"), "phone", "this phone's");
+        assert.equal(
+          k?.querySelector("p")?.textContent,
+          words("en", "aiaic.location.kept.phone", { place: "Kudal, Sindhudurg, Maharashtra" }),
+          "the place in words, and that anyone who uses this phone can see it",
+        );
+        ok(
+          (by(m.container, "my-location-days")?.textContent ?? "").endsWith(
+            words("en", "aiaic.location.kept.removed", { days: "365" }),
+          ),
+          "its days, AIAIC's",
+        );
+        assert.equal(
+          by(m.container, "my-location-consents"),
+          null,
+          "a guest's agreements are not shown here (none is hers to read)",
+        );
+        assert.equal(
+          by(m.container, "my-location-forget")?.textContent,
+          app.loc.NOTICE_BUTTON_WORDS.en["forget"],
+          "AIAIC's own button words",
+        );
+        await press(m.container, "my-location-forget");
+        assert.equal(copyThere(), false, "the copy gone");
+        assert.equal(named("endPlaceOnPhone").length, 1, "her phone's agreement ended at AIAIC");
+        assert.equal(app.my.heldPoint(), null, "the held point let go");
+        assert.equal(
+          by(m.container, "my-location-forgotten")?.textContent,
+          words("en", "aiaic.location.forgotten"),
+          "said",
+        );
+      } finally {
+        await m.unmount();
+      }
+    });
+    // an account's, in three languages
+    for (const lang of LANGS) {
+      fresh({ lang, signedIn: true });
+      held();
+      await inStart(async () => {
+        const m = await mountThis(lang, h(app.kept.MyLocation, {}));
+        try {
+          await until(`${lang}: her account's place`, () =>
+            Boolean(by(m.container, "my-location-kept")),
+          );
+          assert.equal(named("readMyLocation").length, 1, `${lang}: asked once, as her`);
+          const k = by(m.container, "my-location-kept");
+          assert.equal(k?.getAttribute("data-kind"), "account", `${lang}: her account's`);
+          const nashik = { en: "Nashik", mr: "नाशिक", hi: "नासिक" }[lang];
+          const niphad = { en: "Niphad", mr: "निफाड", hi: "Niphad" }[lang];
+          const state = words(lang, "state.maharashtra");
+          assert.equal(
+            k?.querySelector("p")?.textContent,
+            words(lang, "aiaic.location.kept.account", { place: `${niphad}, ${nashik}, ${state}` }),
+            `${lang}: the place in her words (the district by its key, never the key itself)`,
+          );
+          const day = (iso: string) =>
+            (lang === "en"
+              ? { "2026-12-01": "1 Dec 2026", "2026-12-10": "10 Dec 2026" }[iso]
+              : { "2026-12-01": "1/12/2026", "2026-12-10": "10/12/2026" }[iso]) as string;
+          assert.equal(
+            by(m.container, "my-location-days")?.textContent,
+            `${words(lang, "aiaic.location.kept.days", { kept: day("2026-12-01"), used: day("2026-12-10") })} ${words(lang, "aiaic.location.kept.removed", { days: "365" })}`,
+            `${lang}: its days`,
+          );
+          const consent = by(m.container, "my-location-consent-keep_account");
+          ok(consent, `${lang}: her agreement to keep it`);
+          assert.equal(consent.getAttribute("data-ended"), "no", `${lang}: standing`);
+          assert.equal(
+            consent.textContent,
+            `${words(lang, "aiaic.location.purpose.keep_account")}: ${words(lang, "aiaic.location.consent.version", { version: NOTICE_VERSION })}, ${words(lang, "aiaic.location.consent.when", { language: "English", given: day("2026-12-01"), used: day("2026-12-10") })} ${words(lang, "aiaic.location.consent.standing")}`,
+            `${lang}: what it was for, the notice, the language shown, the days, standing`,
+          );
+          ok(by(m.container, "my-location-consent-use_once"), `${lang}: her use once, too`);
+          if (lang !== "en") {
+            const shown = m.container.cloneNode(true) as HTMLElement;
+            for (const n of [...shown.querySelectorAll("[data-name]")]) n.remove();
+            const latin = (shown.textContent ?? "").replace(/AIAIC/g, "").match(/[A-Za-z]+/g) ?? [];
+            assert.deepEqual(latin, [], `${lang}: no Latin word on her screen`);
+          }
+          if (lang === "en") {
+            // Forget, refused: said, the place still shown; then Forget, done
+            world.forget = () => ({ ok: false, problem: { code: "aiaic_unavailable" } });
+            await press(m.container, "my-location-forget");
+            await until("the refusal said", () =>
+              Boolean(by(m.container, "my-location-forget-failed")),
+            );
+            ok(by(m.container, "my-location-kept"), "the place still shown");
+            world.forget = () => ({ ok: true, data: answerOf("location_forget_my_location") });
+            world.myLocation = () => ({
+              ok: true,
+              data: loc.myLocationOf(answerOf("location_my_location_none")),
+            });
+            await press(m.container, "my-location-forget");
+            await until("forgotten", () => Boolean(by(m.container, "my-location-forgotten")));
+            assert.equal(named("forgetMyLocation").length, 2, "asked of AIAIC each press");
+            assert.equal(by(m.container, "my-location-kept"), null, "no place shown");
+            assert.equal(app.my.heldPoint(), null, "the held point let go");
+            assert.equal(
+              by(m.container, "my-location-none"),
+              null,
+              "no second line once forgotten",
+            );
+          }
+        } finally {
+          await m.unmount();
+        }
+      });
+    }
+    // an account with none: said, and no agreement recorded
+    fresh({ signedIn: true });
+    world.myLocation = () => ({
+      ok: true,
+      data: loc.myLocationOf(answerOf("location_my_location_none")),
+    });
+    await inStart(async () => {
+      const m = await mountThis("en", h(app.kept.MyLocation, {}));
+      try {
+        await until("none said", () => Boolean(by(m.container, "my-location-none")));
+        assert.equal(
+          by(m.container, "my-location-none")?.textContent,
+          words("en", "aiaic.location.kept.none"),
+          "none kept",
+        );
+        assert.equal(
+          by(m.container, "my-location-consents-none")?.textContent,
+          words("en", "aiaic.location.consent.none"),
+          "no agreement",
+        );
+        assert.equal(by(m.container, "my-location-forget"), null, "nothing to forget");
+      } finally {
+        await m.unmount();
+      }
+    });
+    window.localStorage.clear();
   });
 
   test("L15 her ask form (`/ask`): what she confirmed fills its own fields through their setters; a part not found is left empty with one line at its field, and the focus goes to the first empty field", async () => {

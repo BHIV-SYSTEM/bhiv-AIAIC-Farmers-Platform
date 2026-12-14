@@ -1859,6 +1859,29 @@ export const AIAIC_EN: Dict = {
   "aiaic.location.from.nearest_district_centre": "nearest district centre",
   "aiaic.location.notice.changed":
     "The notice about your location has changed, so your location was not used. Read it again: you can agree to it, or choose your district and taluka yourself.",
+  "aiaic.location.kept.loading": "Reading your kept place…",
+  "aiaic.location.kept.failed": "Your kept place could not be read just now.",
+  "aiaic.location.kept.account": "Kept with your AIAIC account: {place}.",
+  "aiaic.location.kept.phone":
+    "Kept only on this phone: {place}. Anyone who uses this phone can see it.",
+  "aiaic.location.kept.days": "Kept on {kept}; last used on {used}.",
+  "aiaic.location.kept.removed": "Removed after {days} days unused.",
+  "aiaic.location.kept.agree_again":
+    'The notice about your location has changed, so your kept place is not used until you agree again: press "Start from a photo and my location" and tick the keep box after you confirm your place, or forget it here.',
+  "aiaic.location.kept.none":
+    'No place is kept for you. To keep one, press "Start from a photo and my location" and tick the keep box after you confirm your place.',
+  "aiaic.location.forget_failed":
+    "Your location could not be forgotten just now. Press the button again.",
+  "aiaic.location.consent.none": "No agreement about your location is recorded.",
+  "aiaic.location.consent.version": "notice {version}",
+  "aiaic.location.consent.when": "shown in {language}; agreed on {given}; last used on {used}.",
+  "aiaic.location.consent.standing": "It stands.",
+  "aiaic.location.consent.ended_on": "Ended on {day}: {why}.",
+  "aiaic.location.consent.why.forgotten": "you chose to forget your location",
+  "aiaic.location.consent.why.swept": "it was removed after going unused",
+  "aiaic.location.consent.why.account_erased": "the account was erased",
+  "aiaic.location.consent.why.device_forgotten": "this phone was forgotten",
+  "aiaic.location.consent.why.superseded": "you agreed to a newer notice",
 };
 
 export const AIAIC_MR: Dict = {
@@ -3698,6 +3721,28 @@ export const AIAIC_MR: Dict = {
   "aiaic.location.from.nearest_district_centre": "सर्वात जवळचे जिल्हा मुख्यालय",
   "aiaic.location.notice.changed":
     "तुमच्या ठिकाणाविषयीची सूचना बदलली आहे, म्हणून तुमचे ठिकाण वापरले गेले नाही. ती पुन्हा वाचा: तुम्ही तिला संमती देऊ शकता, किंवा तुमचा जिल्हा आणि तालुका स्वतः निवडू शकता.",
+  "aiaic.location.kept.loading": "तुमचे ठेवलेले ठिकाण वाचत आहोत…",
+  "aiaic.location.kept.failed": "तुमचे ठेवलेले ठिकाण आत्ता वाचता आले नाही.",
+  "aiaic.location.kept.account": "तुमच्या AIAIC खात्यासोबत ठेवलेले: {place}.",
+  "aiaic.location.kept.phone":
+    "फक्त या फोनवर ठेवलेले: {place}. हा फोन वापरणारे कोणीही ते पाहू शकतात.",
+  "aiaic.location.kept.days": "ठेवले: {kept}; शेवटचा वापर: {used}.",
+  "aiaic.location.kept.removed": "{days} दिवस न वापरल्यास काढले जाते.",
+  "aiaic.location.kept.agree_again":
+    'तुमच्या ठिकाणाविषयीची सूचना बदलली आहे, म्हणून तुम्ही पुन्हा संमती देईपर्यंत तुमचे ठेवलेले ठिकाण वापरले जात नाही: "फोटो आणि माझ्या ठिकाणापासून सुरू करा" दाबा आणि ठिकाण निश्चित केल्यावर ठेवण्याचा बॉक्स निवडा, किंवा ते इथे विसरा.',
+  "aiaic.location.kept.none":
+    'तुमच्यासाठी कोणतेही ठिकाण ठेवलेले नाही. ठेवायचे असल्यास, "फोटो आणि माझ्या ठिकाणापासून सुरू करा" दाबा आणि ठिकाण निश्चित केल्यावर ठेवण्याचा बॉक्स निवडा.',
+  "aiaic.location.forget_failed": "तुमचे ठिकाण आत्ता विसरता आले नाही. बटण पुन्हा दाबा.",
+  "aiaic.location.consent.none": "तुमच्या ठिकाणाविषयी कोणतीही संमती नोंदलेली नाही.",
+  "aiaic.location.consent.version": "सूचना {version}",
+  "aiaic.location.consent.when": "{language} मध्ये दाखवली; संमती: {given}; शेवटचा वापर: {used}.",
+  "aiaic.location.consent.standing": "ती चालू आहे.",
+  "aiaic.location.consent.ended_on": "संपली: {day}: {why}.",
+  "aiaic.location.consent.why.forgotten": "तुम्ही तुमचे ठिकाण विसरायचे ठरवले",
+  "aiaic.location.consent.why.swept": "न वापरल्यामुळे ते काढले गेले",
+  "aiaic.location.consent.why.account_erased": "खाते पुसले गेले",
+  "aiaic.location.consent.why.device_forgotten": "हा फोन विसरला गेला",
+  "aiaic.location.consent.why.superseded": "तुम्ही नव्या सूचनेला संमती दिली",
 };
 
 export const AIAIC_HI: Dict = {
@@ -5526,4 +5571,27 @@ export const AIAIC_HI: Dict = {
   "aiaic.location.from.nearest_district_centre": "सबसे नज़दीकी ज़िला मुख्यालय",
   "aiaic.location.notice.changed":
     "आपके स्थान के बारे में सूचना बदल गई है, इसलिए आपका स्थान इस्तेमाल नहीं हुआ। उसे फिर से पढ़ें: आप उस पर सहमति दे सकते हैं, या अपना ज़िला और तालुका ख़ुद चुन सकते हैं।",
+  "aiaic.location.kept.loading": "आपका रखा हुआ स्थान पढ़ रहे हैं…",
+  "aiaic.location.kept.failed": "आपका रखा हुआ स्थान अभी पढ़ा नहीं जा सका।",
+  "aiaic.location.kept.account": "आपके AIAIC खाते के साथ रखा गया: {place}।",
+  "aiaic.location.kept.phone":
+    "सिर्फ़ इस फ़ोन पर रखा गया: {place}। इस फ़ोन का इस्तेमाल करने वाला कोई भी इसे देख सकता है।",
+  "aiaic.location.kept.days": "रखा गया: {kept}; आख़िरी इस्तेमाल: {used}।",
+  "aiaic.location.kept.removed": "{days} दिन इस्तेमाल न होने पर हटा दिया जाता है।",
+  "aiaic.location.kept.agree_again":
+    'आपके स्थान के बारे में सूचना बदल गई है, इसलिए जब तक आप फिर से सहमति नहीं देते, आपका रखा हुआ स्थान इस्तेमाल नहीं होता: "फोटो और मेरे स्थान से शुरू करें" दबाएँ और स्थान पक्का करने के बाद रखने वाला बॉक्स चुनें, या इसे यहाँ भुला दें।',
+  "aiaic.location.kept.none":
+    'आपके लिए कोई स्थान नहीं रखा गया है। रखना हो तो "फोटो और मेरे स्थान से शुरू करें" दबाएँ और स्थान पक्का करने के बाद रखने वाला बॉक्स चुनें।',
+  "aiaic.location.forget_failed": "आपका स्थान अभी भुलाया नहीं जा सका। बटन फिर से दबाएँ।",
+  "aiaic.location.consent.none": "आपके स्थान के बारे में कोई सहमति दर्ज नहीं है।",
+  "aiaic.location.consent.version": "सूचना {version}",
+  "aiaic.location.consent.when":
+    "{language} में दिखाई गई; सहमति: {given}; आख़िरी इस्तेमाल: {used}।",
+  "aiaic.location.consent.standing": "यह लागू है।",
+  "aiaic.location.consent.ended_on": "समाप्त: {day}: {why}।",
+  "aiaic.location.consent.why.forgotten": "आपने अपना स्थान भुलाने का चुनाव किया",
+  "aiaic.location.consent.why.swept": "इस्तेमाल न होने पर इसे हटा दिया गया",
+  "aiaic.location.consent.why.account_erased": "खाता मिटा दिया गया",
+  "aiaic.location.consent.why.device_forgotten": "यह फ़ोन भुला दिया गया",
+  "aiaic.location.consent.why.superseded": "आपने नई सूचना पर सहमति दी",
 };

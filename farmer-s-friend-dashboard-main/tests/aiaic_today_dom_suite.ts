@@ -291,8 +291,10 @@ async function loadApp() {
   // plant answer; her built-in crop list, the ask form's own when her lists are not read (TD39)
   const { getPhotoFirst, checkPhotoFirst } = await import("../src/lib/plant.functions");
   // her location button's status on the ask form (push 3, lane LOC-ANN): answered as AIAIC says it off, so her form is as
-  // before here (her location suite holds the button itself)
-  const { getLocateStatus } = await import("../src/lib/aiaic-trade.functions");
+  // before here (her location suite holds the button itself); her kept place in her account's menu (none kept), and her
+  // phone's agreement ended when she signs out or erases her account (RC-08)
+  const { getLocateStatus, readMyLocation, endPlaceOnPhone } =
+    await import("../src/lib/aiaic-trade.functions");
   const { LOCATE_OFF } = await import("../src/lib/aiaic-location");
   const { readPlantAnswer } = await import("../src/lib/plant-answer");
   const { CROPS } = await import("../src/lib/aiaic-labels");
@@ -350,6 +352,8 @@ async function loadApp() {
     getPhotoFirst,
     checkPhotoFirst,
     getLocateStatus,
+    readMyLocation,
+    endPlaceOnPhone,
     LOCATE_OFF,
     readPlantAnswer,
     CROPS,
@@ -503,6 +507,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     getPhotoFirst: app.getPhotoFirst,
     checkPhotoFirst: app.checkPhotoFirst,
     getLocateStatus: app.getLocateStatus,
+    readMyLocation: app.readMyLocation,
+    endPlaceOnPhone: app.endPlaceOnPhone,
   };
   // the ask form's and Help's own reads (lane AD, TD31), and /result's reads but AIAIC's advice (its fix round, TD33):
   // answered as AIAIC not answering, each page's own failed read
@@ -570,6 +576,12 @@ function suite(app: App, window: Window & typeof globalThis) {
         // her location button (lane LOC-ANN): AIAIC says it off, so it is not drawn
         if (name === "getLocateStatus")
           return { ...ctx, result: { ok: true, data: app.LOCATE_OFF } };
+        if (name === "readMyLocation")
+          return { ...ctx, result: { ok: true, data: { kept: null, consents: [] } } };
+        if (name === "endPlaceOnPhone") {
+          world.sent.push(name);
+          return { ...ctx, result: { ok: true, data: {} } };
+        }
         // photo-first (lane PL-ANN, E3): its switch as the case sets it; her photo's check where a case plans its answer
         if (name === "getPhotoFirst") {
           world.switchAsked += 1;
@@ -3702,6 +3714,21 @@ function suite(app: App, window: Window & typeof globalThis) {
       // the plant photos A and B shared on this phone, as her plant check keeps them (never the photo)
       shared.keepSharedPhoto({ who: markA, checkId: photoA, head: "crop_identification" });
       shared.keepSharedPhoto({ who: markB, checkId: photoB, head: "pest_check" });
+      // a place kept on this phone (a guest kept it before A signed in) and the searches A and a guest made here (push 3,
+      // lane LOC-ANN: RC-08, LA-SELL)
+      ok(
+        shared.writePhonePlace({
+          lat: 19.997,
+          lon: 73.79,
+          state: "mh",
+          district: "nashik",
+          taluka: "Niphad",
+          notice_version: "n-995e5b592cfd",
+        }),
+        "a place kept on this phone",
+      );
+      shared.keepSearch(markA, { crop: "onion", region: "nashik", state: "mh" });
+      shared.keepSearch(null, { crop: "grape", region: "nashik", state: "mh" });
       const c = await mount("en", screenOf(EMPTY), { keep: true, user: A, chip: true });
       try {
         await ready(c);
@@ -3722,6 +3749,14 @@ function suite(app: App, window: Window & typeof globalThis) {
           null,
           how === "out" ? "signed out: forgotten" : "her account erased: forgotten",
         );
+        assert.equal(
+          shared.readPhonePlace().place,
+          null,
+          `${how}: the place kept on this phone forgotten`,
+        );
+        ok(world.sent.includes("endPlaceOnPhone"), `${how}: its agreement ended at AIAIC`);
+        assert.deepEqual(shared.readSearches(markA), [], `${how}: A's searches forgotten`);
+        assert.equal(shared.readSearches(null).length, 1, `${how}: a guest's search stays hers`);
         assert.deepEqual(
           shared.loadSharedPhotos().map((p) => p.checkId),
           how === "out" ? [photoB, photoA] : [photoB],
