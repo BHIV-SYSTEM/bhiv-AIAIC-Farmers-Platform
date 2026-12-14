@@ -18,6 +18,7 @@ import { SimpleAdviceHero } from "@/components/farm/SimpleAdviceHero";
 import { FailureBlock, LoadingBlock, StateBlock } from "@/components/farm/StateBlock";
 import { StorageVerdictCard } from "@/components/farm/aiaic/StorageVerdictCard";
 import { TransportCostCard } from "@/components/farm/aiaic/TransportCostCard";
+import { adviceKey } from "@/lib/my-location";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -378,6 +379,7 @@ export function ItemDetail({
             quantityQ={10}
             fromState={farm.state}
             fromDistrict={farm.region}
+            forAdvice={adviceKey(farm)}
             toMandi={advisedMandi}
           />
         ) : null}

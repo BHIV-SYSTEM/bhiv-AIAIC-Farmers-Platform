@@ -2,11 +2,13 @@
  * WHERE HER TRIP STARTS (push 3, lane LOC-ANN, LA-START; AIAIC's contract section 45.5; the legal read's RC-08; LOC-WEB's
  * check, F-04 and F-05; as AIAIC's website, `kit/KeptPlace.jsx`'s `useTripStart` and `KeepAgain`).
  *
- * The point she confirmed with the button on this visit (held in this tab's memory only), else her kept place: signed
- * in, her account's (`{kind: "kept"}`); a guest, this phone's copy (its point sent with the purpose `keep_phone` and the
- * version she agreed to). Each only for the district (and the taluka, when the card names one) it was matched to; a kept
- * place whose notice changed (`agree_again`) is not used, and none is used while AIAIC's status says off. Each trip's
- * line, note and refusal says whose location it started from (F-04): this phone's, or her kept place.
+ * The point she confirmed with the button for the advice this card's page shows (held in this tab's memory only, and
+ * only on that advice's own pages: `my-location.ts`, "The advice it was found for"; the one check's CK-F2), else her
+ * kept place: signed in, her account's (`{kind: "kept"}`); a guest, this phone's copy (its point sent with the purpose
+ * `keep_phone` and the version she agreed to). Each only for the district (and the taluka, when the card names one) it
+ * was matched to; a kept place whose notice changed (`agree_again`) is not used, and none is used while AIAIC's status
+ * says off. Each trip's line, note and refusal says whose location it started from (F-04): this phone's, or her kept
+ * place.
  */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -69,12 +71,15 @@ const idOf = (h: HeldPoint): number => {
 const same = (a: string | null | undefined, b: string | null | undefined) =>
   (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
 
-/** Her trip's start for the district (and taluka) a card asks from. `reread` reads this phone's copy again. */
+/** Her trip's start for the district (and taluka) a card asks from. `reread` reads this phone's copy again. `advice`:
+ *  the advice the card's page shows (`adviceKey`; none on a page of no advice, such as her sale or her orders): only
+ *  with it may the point she confirmed for that advice start the trip. */
 export function useTripStart(p: {
   estate: "mh" | "mp";
   district: string;
   taluka?: string | null | undefined;
   reread?: number;
+  advice?: string | null | undefined;
 }): StartState {
   const { lang } = useI18n();
   const qc = useQueryClient();
@@ -108,7 +113,7 @@ export function useTripStart(p: {
   if (!live.settled || me.isPending) return START_READING;
   if (!on || !me.data) return null;
   const district = p.district.toLowerCase();
-  const point = pointFor(held, { estate: p.estate, district, taluka: p.taluka });
+  const point = pointFor(held, { estate: p.estate, district, taluka: p.taluka, advice: p.advice });
   if (point)
     return {
       tag: `point-${idOf(point)}`,

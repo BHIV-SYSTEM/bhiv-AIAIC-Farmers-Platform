@@ -69,6 +69,7 @@ export function TransportCostCard({
   fromText,
   toMandi,
   fromTaluka,
+  forAdvice = null,
   tripAskedHere = false,
   className = "",
 }: {
@@ -85,6 +86,10 @@ export function TransportCostCard({
   toMandi?: string | null | undefined;
   /** Her taluka (28 Oct 2026): her trip starts at its main town; only the distance and the cost change. */
   fromTaluka?: string | null | undefined;
+  /** The advice this card's page shows (`adviceKey`: `/result` and `/advice/<service>`): only there may the point she
+   *  confirmed for that advice start her trip; on any other page (her sale, her orders) none does (the one check's
+   *  CK-F2). */
+  forAdvice?: string | null | undefined;
   /** Her sale's page, where her ask for AIAIC's transport opens (29 Nov 2026, the check's A2b-01): her ways' AIAIC tile
    *  says a vehicle of her own and draws no shared price (`TripWaysTiles`'s `askHere`). */
   tripAskedHere?: boolean;
@@ -126,7 +131,13 @@ export function TransportCostCard({
   // phone with no withdrawal sent, and AIAIC's new notice and the keep box are shown here (F-05).
   const fields = useNoticeFields();
   const [reread, setReread] = useState(0);
-  const herStart = useTripStart({ estate, district, taluka: fromTaluka, reread });
+  const herStart = useTripStart({
+    estate,
+    district,
+    taluka: fromTaluka,
+    reread,
+    advice: forAdvice,
+  });
   const [changed, setChanged] = useState(false);
   const [fellBack, setFellBack] = useState<Whose | null>(null);
   const [keepAgain, setKeepAgain] = useState<{ phone: PhonePlace; notice: Notice } | null>(null);

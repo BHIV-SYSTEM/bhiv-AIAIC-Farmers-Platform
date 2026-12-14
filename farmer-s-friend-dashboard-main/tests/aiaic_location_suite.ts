@@ -22,6 +22,11 @@
  * - L18, HER TRIP FROM HER LOCATION (`TransportCostCard.tsx`, `TripStart.tsx`): the point she confirmed, her account's
  *   kept place or her phone's copy as the start, each said as whose it is (F-04), with Change; a refused start let go
  *   and said; too near said; her phone's copy under a changed notice: the keep box again (F-05).
+ * - L22-L24, THE ONE CHECK'S FINDINGS (14 Dec 2026, CK-F1 to CK-F6): AIAIC's produce line beside every crop the button
+ *   names (fill, ask and suggest; none with leave, none when AIAIC sends none); the button, and every line that tells her
+ *   to press it, only on a secure page while AIAIC's status (and its keep) is on; the point she confirmed let go at a new
+ *   press, "Back to the form" and "Try again", given to the advice her form asks for the place she confirmed, starting
+ *   only that advice's trips (`/result`, `/advice/<service>`), and let go when she leaves them (L7: never on her phone).
  *
  * NOTHING LEAVES THIS MACHINE: the only server any call reaches is this suite's stand-in on 127.0.0.1; every other
  * connection and `fetch` is refused and kept, and a test that met one fails (L1 meets two on purpose, and says so). No
@@ -216,6 +221,7 @@ async function loadApp() {
   const kept = await import("../src/components/farm/location/KeptPlace");
   const card = await import("../src/components/farm/aiaic/TransportCostCard");
   const routeMap = await import("../src/components/farm/aiaic/route-map");
+  const scope = await import("../src/components/farm/location/HeldPointScope");
   const { Route: AskRoute } = await import("../src/routes/ask");
   return {
     React,
@@ -244,6 +250,7 @@ async function loadApp() {
     kept,
     card,
     routeMap,
+    scope,
     AskRoute,
   };
 }
@@ -705,6 +712,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     forget: () => unknown;
     // her trip: AIAIC's answers in turn (a case plans them), else from her start's sample or the plain trip's
     estimates: ((data: Record<string, unknown>) => unknown)[];
+    // AIAIC's answer to the button's photo, changed in memory before her server reads it (L22: its produce line)
+    cropEdit: ((body: Record<string, unknown>, lang: Lang) => void) | null;
   };
   const recordedAnswer = (name: string) =>
     (
@@ -735,6 +744,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     myLocation: KEPT,
     forget: () => ({ ok: true, data: answerOf("location_forget_my_location") }),
     estimates: [],
+    cropEdit: null,
   };
   const asked: { name: string; data: Record<string, unknown> }[] = [];
   const handlers = new Map<unknown, string>();
@@ -805,13 +815,16 @@ function suite(app: App, window: Window & typeof globalThis) {
         };
       case "getPhotoFirst":
         return { enabled: false };
-      case "checkButtonCrop":
+      case "checkButtonCrop": {
+        const body = answerOf(world.crop);
+        world.cropEdit?.(body, lang);
         return app.reader.readPlantAnswer(
-          { status: sample(world.crop).status, body: answerOf(world.crop) },
+          { status: sample(world.crop).status, body },
           lang,
           "2026-12-14T00:00:00.000Z",
           { today: false, canShare: false },
         );
+      }
       case "keepPlaceOnPhone": {
         const next = world.keepPhone.shift();
         return next ? next() : { ok: true, data: { kept: true } };
@@ -935,6 +948,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     world.myLocation = KEPT;
     world.forget = () => ({ ok: true, data: answerOf("location_forget_my_location") });
     world.estimates = [];
+    world.cropEdit = null;
     Object.assign(world, over);
     asked.length = 0;
     geo.asked = [];
@@ -1027,9 +1041,10 @@ function suite(app: App, window: Window & typeof globalThis) {
   };
   const named = (name: string) => asked.filter((a) => a.name === name);
 
-  test("L7 her press, both found (360 px): the switch read at her press, her photo first, AIAIC's notice before the browser is asked, her point rounded and sent in a body, the confirm step as AIAIC pre-selects it (each choice's source, the attribution, the keep box unticked), her photo checked with her confirmed district's list, Correct, then the indicator (a mark and a word per row, one sentence each) and her press to the form", async () => {
+  test("L7 her press, both found (360 px): the switch read at her press, her photo first, AIAIC's notice before the browser is asked, her point rounded and sent in a body, the confirm step as AIAIC pre-selects it (each choice's source, the attribution, the keep box unticked), her photo checked with her confirmed district's list, Correct, then the indicator (a mark and a word per row, one sentence each) and her press to the form; without her yes to keep it, her point is on her phone nowhere (no key of this page's storage, nor a cookie, holds its numbers: the one check's CK-F5)", async () => {
     await learn();
     fresh();
+    window.sessionStorage.clear();
     await inStart(async () => {
       const m = await mountButton("en");
       try {
@@ -1163,6 +1178,20 @@ function suite(app: App, window: Window & typeof globalThis) {
           window.localStorage.getItem("aiaic.location"),
           null,
           "nothing kept on her phone without her yes",
+        );
+        // THE ONE CHECK'S CK-F5: under no other name either. Every key and value of this page's local and session
+        // storage, and its cookies, read whole: none holds her point's numbers (rounded, or as her phone gave them)
+        const stored: string[] = [];
+        for (const store of [window.localStorage, window.sessionStorage])
+          for (let i = 0; i < store.length; i += 1) {
+            const key = store.key(i) ?? "";
+            stored.push(`${key}=${store.getItem(key) ?? ""}`);
+          }
+        stored.push(`cookie=${document.cookie}`);
+        assert.deepEqual(
+          stored.filter((s) => /16\.13|73\.68/.test(s)),
+          [],
+          "her point under no name on her phone (local and session storage, cookies)",
         );
         assert.equal(
           named("keepPlaceOnPhone").length + named("keepMyLocation").length,
@@ -1689,8 +1718,10 @@ function suite(app: App, window: Window & typeof globalThis) {
     window.localStorage.clear();
   });
 
-  test("L18 her trip from her location (LA-START; AIAIC's contract 45.5; F-04, F-05): the point she confirmed, her account's kept place, or her phone's copy as the trip's start, in the body, each said as whose it is (the From line, the notes, the map) with Change giving her district box back; a start AIAIC refuses is let go and said, the trip measured from her district; too near said; her phone's copy under a changed notice goes from her phone with no withdrawal, and the keep box comes back unticked; none while AIAIC says off; no Latin letter on her Marathi line but the place", async () => {
+  test("L18 her trip from her location (LA-START; AIAIC's contract 45.5; F-04, F-05): the point she confirmed (on a card of the advice it was given to: the one check's CK-F2), her account's kept place, or her phone's copy as the trip's start, in the body, each said as whose it is (the From line, the notes, the map) with Change giving her district box back; the point she confirmed starts no trip of another advice (the same district), of no advice (her sale, her orders), or before her form asks; a start AIAIC refuses is let go and said, the trip measured from her district; too near said; her phone's copy under a changed notice goes from her phone with no withdrawal, and the keep box comes back unticked; none while AIAIC says off; no Latin letter on her Marathi line but the place", async () => {
     await learn();
+    // the advice her form asked (`/result`'s address), to which her form gave the point she confirmed
+    const ADVICE = app.my.adviceKey({ state: "mh", region: "nashik", crop: "onion" });
     const CARD = {
       crop: "onion",
       cropLabel: "Onion",
@@ -1698,6 +1729,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       fromState: "mh",
       fromDistrict: "nashik",
       toMandi: "Lasalgaon",
+      forAdvice: ADVICE,
     };
     const NASHIK_POINT = {
       point: { lat: 20.08, lon: 74.107, accuracy_m: 12 },
@@ -1708,6 +1740,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       district: "nashik",
       taluka: "Niphad",
       kept: false,
+      advice: ADVICE,
     };
     const trips = () => named("getTransportEstimate").map((a) => a.data);
     const lastTrip = () => trips().at(-1) ?? {};
@@ -1798,6 +1831,37 @@ function suite(app: App, window: Window & typeof globalThis) {
       "Nashik",
       "without a start, her district as before",
     );
+
+    // (1b) THE ADVICE IT WAS FOUND FOR (the one check's CK-F2): the same point starts no trip on a card of another
+    // advice (the same district: her next advice in this tab, no new press), on a card of no advice (her sale, her
+    // orders), or before her form has given it to an advice
+    for (const [what, forAdvice, given] of [
+      [
+        "another advice, the same district",
+        app.my.adviceKey({ state: "mh", region: "nashik", crop: "tomato" }),
+        ADVICE,
+      ],
+      ["a card of no advice (her sale, her orders)", null, ADVICE],
+      ["a point her form has given to no advice", ADVICE, null],
+    ] as const) {
+      fresh();
+      app.my.holdPoint({ ...NASHIK_POINT, advice: given } as never);
+      await inStart(async () => {
+        const m = await mountThis("en", h(app.card.TransportCostCard, { ...CARD, forAdvice }));
+        try {
+          await until(`${what}: the trip asked`, () => trips().length > 0);
+          await settle(60);
+          assert.deepEqual(
+            trips().map((d) => d["start"] ?? null),
+            trips().map(() => null),
+            `${what}: no trip from her point`,
+          );
+          none(fromLine(m.container), `${what}: no From line`);
+        } finally {
+          await m.unmount();
+        }
+      });
+    }
 
     // (2) signed in: her account's kept place
     fresh({ signedIn: true });
@@ -2313,6 +2377,8 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   test("L20 \"Forget my location\" beside every use of her kept place (AIAIC's notice; her privacy page; RC-08): her trip card started from her account's place or this phone's copy offers it under its From line; signed in, AIAIC forgets her account's place; a guest's copy goes from this phone and her phone's agreement is ended at AIAIC; the card says so and measures from her district again; a refusal is said with her place still used; a point she confirmed on this visit (nothing of it kept) has none; in Marathi, no Latin letter", async () => {
     await learn();
+    // the advice her form asked, to which it gave the point she confirmed (the one check's CK-F2)
+    const ADVICE = app.my.adviceKey({ state: "mh", region: "nashik", crop: "onion" });
     const CARD = {
       crop: "onion",
       cropLabel: "Onion",
@@ -2320,6 +2386,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       fromState: "mh",
       fromDistrict: "nashik",
       toMandi: "Lasalgaon",
+      forAdvice: ADVICE,
     };
     const trips = () => named("getTransportEstimate").map((a) => a.data);
     const lastTrip = () => trips().at(-1) ?? {};
@@ -2350,6 +2417,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       district: "nashik",
       taluka: "Niphad",
       kept: false,
+      advice: ADVICE,
     } as never);
     await withCard("en", async (root) => {
       await until("her start said", () => Boolean(fromLine(root)));
@@ -2627,6 +2695,659 @@ function suite(app: App, window: Window & typeof globalThis) {
       ok(!/\b(yet|later|pending|planned|coming|not built)\b/i.test(l), `D-296: ${l.slice(0, 60)}`);
       ok(!l.includes("{{"), `no slot: ${l.slice(0, 60)}`);
     }
+  });
+
+  // ============================================================================ L22-L24: the one check's findings
+
+  /** AIAIC's produce line for the button's photo (`plant.button.produce_line`), in AIAIC's own words in each language
+   *  (its templates at 38e83920, `engine/presentation/templates/<lang>.json`). No recording carries one (AIAIC's
+   *  recorder sends no photo from the button), so the button's answer here is AIAIC's recording with this one field
+   *  added in memory, as AIAIC adds it (`plant_routes.py`, `_with_photo_first`: with every block but `leave`). */
+  const PRODUCE: Record<Lang, string> = {
+    en: "This check was measured on photos of growing plants, not of harvested produce: check that the name is right.",
+    mr: "ही तपासणी उभ्या पिकांच्या फोटोंवर मोजली आहे, काढणी केलेल्या मालाच्या फोटोंवर नाही: नाव बरोबर आहे का ते तपासा.",
+    hi: "यह जाँच खड़ी फ़सल की फ़ोटो पर मापी गई है, कटी हुई उपज की फ़ोटो पर नहीं: नाम सही है या नहीं, देख लें।",
+  };
+  const fromButton = (body: Record<string, unknown>, lang: Lang) => {
+    const pf = body["photo_first"];
+    if (pf && typeof pf === "object" && rec(pf)["correct"] !== "leave")
+      rec(pf)["produce_line"] = { code: "plant.button.produce_line", text: PRODUCE[lang] };
+  };
+
+  test("L22 AIAIC's produce line beside every crop the button names (the one check's CK-F1; AIAIC's contract 46; the owner's rule of 10 Dec 2026): on the button's answer it is drawn whenever AIAIC sends it, in AIAIC's own words in her language, in the card whose headline names the crop: with fill, with ask (none of its crops on her list), with suggest (her place not shared, so no list; her place found, the crop on none of its labels), in English, Marathi and Hindi; none with leave, for which AIAIC sends none, and none when AIAIC's answer carries none (nothing is written here)", async () => {
+    await learn();
+    const cases: [
+      what: string,
+      crop: string,
+      lang: Lang,
+      shared: boolean,
+      sent: boolean,
+      correct: string,
+    ][] = [
+      ["fill, her place found", "plant_one_farmer_photo_first_fill_en", "en", true, true, "fill"],
+      [
+        "ask, none of its crops on her list",
+        "plant_one_farmer_photo_first_ask_en",
+        "en",
+        true,
+        true,
+        "ask",
+      ],
+      [
+        "suggest, her place not shared (no list)",
+        "plant_one_farmer_photo_first_suggest_en",
+        "en",
+        false,
+        true,
+        "suggest",
+      ],
+      [
+        "suggest, her place found (the crop on none of its labels)",
+        "plant_one_farmer_photo_first_suggest_en",
+        "en",
+        true,
+        true,
+        "suggest",
+      ],
+      [
+        "suggest in Marathi, her place not shared",
+        "plant_one_farmer_photo_first_suggest_mr",
+        "mr",
+        false,
+        true,
+        "suggest",
+      ],
+      [
+        "suggest in Hindi, her place not shared",
+        "plant_one_farmer_photo_first_suggest_hi",
+        "hi",
+        false,
+        true,
+        "suggest",
+      ],
+      [
+        "leave (AIAIC sends none)",
+        "plant_one_farmer_photo_first_leave_en",
+        "en",
+        true,
+        true,
+        "leave",
+      ],
+      [
+        "fill, AIAIC's answer carrying none",
+        "plant_one_farmer_photo_first_fill_en",
+        "en",
+        true,
+        false,
+        "fill",
+      ],
+    ];
+    for (const [what, crop, lang, shared, sent, correct] of cases) {
+      fresh({ lang, crop, cropEdit: sent ? fromButton : null });
+      if (!shared) geo.answer = { code: 1 };
+      await inStart(async () => {
+        const m = await mountButton(lang);
+        try {
+          await press(m.container, "loc-open");
+          await until(`${what}: the photo step`, () => Boolean(by(m.container, "loc-photo-step")));
+          await choosePhoto(m.container);
+          await until(`${what}: the notice`, () => Boolean(by(m.container, "loc-notice-use")));
+          await press(m.container, "loc-notice-use");
+          if (shared) {
+            await until(`${what}: the confirm step`, () =>
+              Boolean(by(m.container, "loc-confirm-use")),
+            );
+            await press(m.container, "loc-confirm-use");
+          }
+          await until(`${what}: the crop step`, () => Boolean(by(m.container, "loc-crop")));
+          const card = by(m.container, "pf-card");
+          ok(card, `${what}: AIAIC's answer drawn`);
+          assert.equal(card.getAttribute("data-correct"), correct, `${what}: AIAIC's block`);
+          ok(by(card, "pf-headline")?.textContent, `${what}: its headline`);
+          const line = by(card, "pf-produce-line");
+          if (sent && correct !== "leave") {
+            assert.equal(
+              line?.textContent,
+              PRODUCE[lang],
+              `${what}: AIAIC's produce line, in its own words`,
+            );
+            if (lang !== "en") ok(!LATIN.test(line?.textContent ?? ""), `${what}: no Latin letter`);
+          } else none(line, `${what}: no produce line`);
+        } finally {
+          await m.unmount();
+        }
+      });
+    }
+  });
+
+  test("L23 the button, and every line that tells her to press it, only where it can be drawn (the one check's CK-F4 and CK-F3): on a page that is not secure (`window.isSecureContext` false: the browser gives no location there) the button is not drawn though AIAIC's status is on and read; on a secure page it is; her account's \"No place is kept for you\" and \"agree again\" lines tell her to press it and tick the keep box only while both can be drawn here (AIAIC's status on, its keep on, a secure page), else they say only what is true; in English, Marathi and Hindi, no Latin letter on a Marathi or Hindi line", async () => {
+    await learn();
+    const secureIs = (value: boolean) =>
+      Object.defineProperty(window, "isSecureContext", { value, configurable: true });
+    // the button: none on a page that is not secure; on a secure page, drawn
+    for (const secure of [false, true]) {
+      fresh();
+      secureIs(secure);
+      try {
+        await inStart(async () => {
+          const m = await mountThis(
+            "en",
+            h(app.button.StartFromPhoto, { estate: "mh", onDone: () => undefined }),
+          );
+          try {
+            await until("her status read", () => named("getLocateStatus").length > 0);
+            if (secure)
+              await until("a secure page: the button", () => Boolean(by(m.container, "loc-open")));
+            else {
+              await settle(120);
+              none(by(m.container, "loc-open"), "a page that is not secure: no button");
+              none(by(m.container, "loc"), "a page that is not secure: nothing of it drawn");
+            }
+          } finally {
+            await m.unmount();
+          }
+        });
+      } finally {
+        secureIs(true);
+      }
+    }
+    // her account's lines: none kept, and a kept place whose notice changed
+    const NONE = () => ({
+      ok: true,
+      data: loc.myLocationOf(answerOf("location_my_location_none")),
+    });
+    const AGAIN = () => {
+      const k = KEPT() as {
+        ok: true;
+        data: { kept: Record<string, unknown>; consents: unknown[] };
+      };
+      return { ...k, data: { ...k.data, kept: { ...k.data.kept, agree_again: true } } };
+    };
+    const LINES = [
+      ["none", "aiaic.location.kept.none"],
+      ["agree-again", "aiaic.location.kept.agree_again"],
+    ] as const;
+    const said = async (
+      lang: Lang,
+      over: Partial<World>,
+      secure: boolean,
+      line: (typeof LINES)[number][0],
+    ) => {
+      fresh({ lang, signedIn: true, myLocation: line === "none" ? NONE : AGAIN, ...over });
+      secureIs(secure);
+      let got: { how: string | null; text: string } = { how: null, text: "" };
+      try {
+        await inStart(async () => {
+          const m = await mountThis(lang, h(app.kept.MyLocation, {}));
+          try {
+            await until(`${line}: said`, () => Boolean(by(m.container, `my-location-${line}`)));
+            await settle(60);
+            const p = by(m.container, `my-location-${line}`);
+            got = { how: p?.getAttribute("data-how") ?? null, text: p?.textContent ?? "" };
+          } finally {
+            await m.unmount();
+          }
+        });
+      } finally {
+        secureIs(true);
+      }
+      return got;
+    };
+    const WHERE: [what: string, over: Partial<World>, secure: boolean, how: boolean][] = [
+      ["AIAIC's status on, its keep on, a secure page", {}, true, true],
+      ["AIAIC's switch off", { status: "location_status_off" }, true, false],
+      ["its keep off", { status: "location_status_keep_off" }, true, false],
+      ["a page that is not secure", {}, false, false],
+      ["AIAIC's status not read (unreachable)", { statusFails: true }, true, false],
+    ];
+    for (const [what, over, secure, how] of WHERE)
+      for (const [line, key] of LINES)
+        assert.deepEqual(
+          await said("en", over, secure, line),
+          { how: how ? "yes" : "no", text: words("en", how ? key : `${key}_no_button`) },
+          `${what}, ${line}: ${how ? "how to keep one" : "only what is true"}`,
+        );
+    for (const lang of ["mr", "hi"] as const)
+      for (const [line, key] of LINES) {
+        const got = await said(lang, { status: "location_status_off" }, true, line);
+        assert.deepEqual(
+          got,
+          { how: "no", text: words(lang, `${key}_no_button`) },
+          `${lang}, AIAIC's switch off, ${line}: in her words`,
+        );
+        ok(!LATIN.test(got.text), `${lang}, ${line}: no Latin letter`);
+      }
+    // the lines said without the button name no press of it, and fill no slot
+    for (const lang of LANGS)
+      for (const [, key] of LINES) {
+        const w = words(lang, `${key}_no_button`);
+        ok(!w.includes(words(lang, "aiaic.location.button")), `${lang} ${key}: names no button`);
+        ok(!w.includes("{"), `${lang} ${key}: no slot`);
+      }
+  });
+
+  test("L24 the point she confirmed lives only as long as the advice it was found for (the one check's CK-F6 and CK-F2): \"Back to the form\", \"Try again\" and a new press each let it go; on her form (`/ask`) it is given to the advice her form asks, when asked for the place she confirmed, and that advice's pages (`/result`, `/advice/<service>`) start her trips from it; it is let go when she leaves them (another advice of the same district with no new press, her form again, her sale), when she leaves her form without asking, and when her form asks for a place chosen by hand; her app's root watches every page, and only an advice's pages give a trip card an advice", async () => {
+    await learn();
+
+    // (a) the button alone (CK-F6)
+    const confirmed = async (root: ParentNode) => {
+      await press(root, "loc-open");
+      await until("the photo step", () => Boolean(by(root, "loc-photo-step")));
+      await choosePhoto(root);
+      await until("the notice", () => Boolean(by(root, "loc-notice-use")));
+      await press(root, "loc-notice-use");
+      await until("the confirm step", () => Boolean(by(root, "loc-confirm-use")));
+      await press(root, "loc-confirm-use");
+      await until("the crop step", () => Boolean(by(root, "pf-correct")));
+      ok(my.heldPoint(), "her point held at her confirm");
+    };
+    fresh();
+    await inStart(async () => {
+      const m = await mountButton("en");
+      try {
+        await confirmed(m.container);
+        await press(m.container, "loc-cancel");
+        ok(by(m.container, "loc-open"), "closed");
+        assert.equal(my.heldPoint(), null, '"Back to the form": her point let go');
+        assert.equal(m.done.length, 0, "nothing given to her form");
+        await confirmed(m.container);
+        await press(m.container, "pf-correct");
+        await until("the indicator", () => Boolean(by(m.container, "loc-again")));
+        await press(m.container, "loc-again");
+        assert.equal(my.heldPoint(), null, '"Try again": her point let go');
+        await until("the photo step again", () => Boolean(by(m.container, "loc-cancel")));
+        await press(m.container, "loc-cancel");
+        await confirmed(m.container);
+        await press(m.container, "pf-correct");
+        await until("the indicator", () => Boolean(by(m.container, "loc-finish")));
+        await press(m.container, "loc-finish");
+        ok(
+          my.heldPoint() && my.heldPoint()?.advice === null,
+          "her press to the form: held, given to no advice before her form asks",
+        );
+        await press(m.container, "loc-open");
+        assert.equal(my.heldPoint(), null, "a new press: her point let go");
+      } finally {
+        await m.unmount();
+      }
+    });
+
+    // (b) the rule (`my-location.ts`)
+    const pointAt = (over: Record<string, unknown> = {}) =>
+      ({
+        point: { lat: 16.13, lon: 73.68, accuracy_m: 12 },
+        noticeVersion: NOTICE_VERSION,
+        lang: "en",
+        purpose: "use_once",
+        state: "mh",
+        district: "sindhudurg",
+        taluka: "Kudal",
+        kept: false,
+        advice: null,
+        ...over,
+      }) as never;
+    const GRAPE = my.adviceKey({ state: "mh", region: "sindhudurg", crop: "grape" });
+    const TOMATO = my.adviceKey({ state: "mh", region: "sindhudurg", crop: "tomato" });
+    assert.equal(GRAPE, "mh|sindhudurg|grape", "an advice's key: its state, district and crop");
+    assert.equal(
+      my.adviceKey({ state: "MH", region: " Sindhudurg ", crop: "Grape", taluka: "Kudal" }),
+      GRAPE,
+      "read as her pages read them; the taluka no part of it (her details' way back drops it)",
+    );
+    assert.equal(
+      my.adviceKey({ region: "sindhudurg", crop: "grape" }),
+      GRAPE,
+      "no state: Maharashtra, as her pages read it",
+    );
+    assert.equal(
+      my.adviceKey({ state: "Madhya Pradesh", region: "indore", crop: "soybean" }),
+      "mp|indore|soybean",
+      "Madhya Pradesh by its name too, as her pages read it",
+    );
+    ok(TOMATO !== GRAPE, "another crop: another advice");
+    // her form asks
+    const afterAsk = (held: Record<string, unknown> | null, asked: Record<string, unknown>) => {
+      my.forgetHeldPoint();
+      if (held) my.holdPoint(pointAt(held));
+      my.heldPointAsked(asked);
+      return my.heldPoint();
+    };
+    const ASKED = { state: "mh", region: "sindhudurg", taluka: "Kudal", crop: "grape" };
+    assert.equal(afterAsk({}, ASKED)?.advice, GRAPE, "asked for the place she confirmed: given");
+    assert.equal(
+      afterAsk({}, { ...ASKED, taluka: "" })?.advice,
+      GRAPE,
+      "asked with no taluka: given",
+    );
+    assert.equal(
+      afterAsk({ taluka: null }, { ...ASKED, taluka: "" })?.advice,
+      GRAPE,
+      "a point matched to its district alone, asked with no taluka: given",
+    );
+    const LET_GO: [string, Record<string, unknown>, Record<string, unknown>][] = [
+      ["another district (a place chosen by hand)", {}, { ...ASKED, region: "nashik" }],
+      ["no district her list holds", {}, { ...ASKED, region: "" }],
+      ["another taluka (chosen by hand)", {}, { ...ASKED, taluka: "Malvan" }],
+      ["a taluka she chose, for a point matched to its district alone", { taluka: null }, ASKED],
+      ["another state", {}, { ...ASKED, state: "mp" }],
+      ["her form asked again with no new press", { advice: GRAPE }, ASKED],
+    ];
+    for (const [what, held, asked] of LET_GO)
+      assert.equal(afterAsk(held, asked), null, `${what}: let go`);
+    assert.equal(afterAsk(null, ASKED), null, "none held: none given");
+    // a trip card's start
+    const given = pointAt({ advice: GRAPE });
+    const CARD_AT = { estate: "mh", district: "sindhudurg", taluka: "Kudal" };
+    assert.equal(
+      my.pointFor(given, { ...CARD_AT, advice: GRAPE }),
+      given,
+      "its advice's card: from it",
+    );
+    assert.equal(
+      my.pointFor(given, { ...CARD_AT, taluka: null, advice: GRAPE }),
+      given,
+      "its advice's card naming no taluka: from it",
+    );
+    const NO_START: [string, unknown, Record<string, unknown>][] = [
+      ["another advice's card, the same district", given, { ...CARD_AT, advice: TOMATO }],
+      ["a card of no advice (her sale, her orders)", given, { ...CARD_AT, advice: null }],
+      ["a card that names no advice", given, CARD_AT],
+      ["a point given to no advice", pointAt(), { ...CARD_AT, advice: GRAPE }],
+      ["another taluka", given, { ...CARD_AT, taluka: "Malvan", advice: GRAPE }],
+      ["another district", given, { ...CARD_AT, district: "nashik", advice: GRAPE }],
+      ["another state", given, { ...CARD_AT, estate: "mp", advice: GRAPE }],
+    ];
+    for (const [what, held, place] of NO_START)
+      assert.equal(my.pointFor(held as never, place as never), null, `${what}: none`);
+    // the page she is on
+    const ADDRESS = {
+      region: "sindhudurg",
+      taluka: "Kudal",
+      crop: "grape",
+      state: "mh",
+      services: "market,storage",
+    };
+    assert.equal(my.heldPointPage("/ask", {}), my.FORM_PAGE, "her form");
+    assert.equal(my.heldPointPage("/ask/", ADDRESS), my.FORM_PAGE, "her form, a slash after");
+    assert.equal(my.heldPointPage("/result", ADDRESS), GRAPE, "its advice's answer");
+    assert.equal(my.heldPointPage("/advice/market", { ...ADDRESS, i: 0 }), GRAPE, "its details");
+    assert.equal(
+      my.heldPointPage("/advice/storage", { ...ADDRESS, taluka: undefined }),
+      GRAPE,
+      "its details, by their way back with no taluka",
+    );
+    assert.equal(
+      my.heldPointPage("/result", { ...ADDRESS, crop: "tomato" }),
+      TOMATO,
+      "another advice's answer",
+    );
+    for (const p of ["/", "/help", "/listing/new", "/orders/o-1", "/review", "/storage"])
+      assert.equal(my.heldPointPage(p, ADDRESS), "", `${p}: a page of no advice's trips`);
+    // kept only where it belongs
+    const KEPT_ON: [string, Record<string, unknown>, string, boolean][] = [
+      ["given to no advice, on her form", {}, my.FORM_PAGE, true],
+      ["given to no advice, she left her form", {}, "", false],
+      ["given to no advice, on an advice's page her form did not ask", {}, GRAPE, false],
+      ["given, on its advice's pages", { advice: GRAPE }, GRAPE, true],
+      ["given, on another advice's page", { advice: GRAPE }, TOMATO, false],
+      ["given, her form again", { advice: GRAPE }, my.FORM_PAGE, false],
+      ["given, any other page", { advice: GRAPE }, "", false],
+    ];
+    for (const [what, held, page, stays] of KEPT_ON) {
+      my.holdPoint(pointAt(held));
+      my.keepHeldPointOn(page);
+      assert.equal(my.heldPoint() !== null, stays, `${what}: ${stays ? "kept" : "let go"}`);
+    }
+    my.forgetHeldPoint();
+
+    // (c) end to end (CK-F2): her form (`/ask`, the real page), an advice's pages and her sale, each drawing her trip
+    // card as the real pages do (`/result` and `/advice/<service>` give it their advice's key, as `result.tsx` and
+    // `advice.$service.tsx` do; her sale none), and her app's root watching the page (`HeldPointScope`, as
+    // `__root.tsx` draws it)
+    const R = app.router;
+    const qc = new app.QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
+    const root = R.createRootRoute({
+      component: () =>
+        h(app.QueryClientProvider, {
+          client: qc,
+          children: h(app.I18nProvider, {
+            initialLang: "en",
+            children: h(React.Fragment, null, h(app.scope.HeldPointScope), h(R.Outlet)),
+          }),
+        }),
+    });
+    const tripPage = (advice: boolean, quantityQ: number) =>
+      function TripPage() {
+        const search = R.useRouterState({ select: (s) => s.location.search }) as Record<
+          string,
+          unknown
+        >;
+        return h(app.card.TransportCostCard, {
+          crop: String(search["crop"] ?? ""),
+          cropLabel: String(search["crop"] ?? ""),
+          quantityQ,
+          fromState: String(search["state"] ?? "mh"),
+          fromDistrict: String(search["region"] ?? ""),
+          fromTaluka: typeof search["taluka"] === "string" ? search["taluka"] : undefined,
+          toMandi: "Lasalgaon",
+          ...(advice ? { forAdvice: app.my.adviceKey(search) } : {}),
+        });
+      };
+    const page = (path: string, component: unknown) =>
+      R.createRoute({ getParentRoute: () => root, path, component: component as never });
+    const askRoute = app.AskRoute.update({
+      id: "/ask",
+      path: "/ask",
+      getParentRoute: () => root,
+    } as never);
+    const router = R.createRouter({
+      routeTree: root.addChildren([
+        askRoute as never,
+        page("/result", tripPage(true, 10)),
+        page("/advice/$service", tripPage(true, 10)),
+        // her sale's card (a weight of its own: its trip is asked anew, not read from an advice's)
+        page("/listing/new", tripPage(false, 4)),
+        page("/help", () => h("p", { "data-testid": "help-page" }, "Help")),
+      ]),
+      history: R.createMemoryHistory({ initialEntries: ["/ask"] }),
+    });
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const reactRoot = app.createRoot(container);
+    const pathNow = () => router.state.location.pathname;
+    const searchNow = () => ({ ...(router.state.location.search as Record<string, unknown>) });
+    const go = async (to: string, search: Record<string, unknown> = {}, service?: string) => {
+      await act(async () => {
+        await router.navigate({ to, search, ...(service ? { params: { service } } : {}) } as never);
+      });
+      await settle(80);
+    };
+    const trips = () => named("getTransportEstimate").map((a) => a.data);
+    const startsSince = (n: number) =>
+      trips()
+        .slice(n)
+        .map((d) => d["start"] ?? null);
+    const fromLine = () => by(container, "trip-from-location");
+    const FROM_POINT = {
+      kind: "point",
+      lat: 16.13,
+      lon: 73.68,
+      accuracy_m: 12,
+      notice_version: NOTICE_VERSION,
+      lang: "en",
+      purpose: "use_once",
+    };
+    const onForm = async () => {
+      await until(
+        "her form's button",
+        () => pathNow() === "/ask" && Boolean(by(container, "loc-open")),
+      );
+      await confirmed(container);
+      await press(container, "pf-correct");
+      await until("the indicator", () => Boolean(by(container, "loc-finish")));
+      await press(container, "loc-finish");
+      await settle(100);
+      ok(
+        my.heldPoint() && my.heldPoint()?.advice === null,
+        "on her form: held, given to no advice before her form asks",
+      );
+    };
+    const ask = async () => {
+      const button = [...container.querySelectorAll("button")].find(
+        (b) => b.textContent === words("en", "ask.submit"),
+      );
+      ok(button, "her form's own button");
+      await act(async () => button.click());
+      await settle(120);
+      await until("her advice's page", () => pathNow() === "/result");
+    };
+    fresh();
+    await inStart(async () => {
+      await act(async () => {
+        await router.load();
+        reactRoot.render(h(R.RouterProvider, { router: router as never }));
+      });
+      try {
+        // 1. her form asks for the place she confirmed: the point given to that advice; its pages start her trips from it
+        await onForm();
+        await ask();
+        const asked1 = searchNow();
+        assert.deepEqual(
+          [asked1["region"], asked1["taluka"], asked1["crop"], asked1["state"]],
+          ["sindhudurg", "Kudal", "grape", "mh"],
+          "her form asked for what she confirmed",
+        );
+        assert.equal(my.heldPoint()?.advice, GRAPE, "given to the advice her form asked");
+        await until(
+          "its answer: her trip from her point",
+          () => fromLine()?.getAttribute("data-whose") === "phone",
+        );
+        await until("her trip asked", () => trips().some((d) => d["start"] !== undefined));
+        assert.deepEqual(
+          trips().find((d) => d["start"] !== undefined)?.["start"],
+          FROM_POINT,
+          "her point in the body, as she confirmed it",
+        );
+        await go("/advice/$service", { ...asked1, i: 0 }, "market");
+        ok(my.heldPoint(), "its details: still held");
+        await until(
+          "its details: her trip from her point",
+          () => fromLine()?.getAttribute("data-whose") === "phone",
+        );
+        await go("/result", asked1);
+        ok(my.heldPoint(), "its answer again: still held");
+        await until(
+          "its answer again: her trip from her point",
+          () => fromLine()?.getAttribute("data-whose") === "phone",
+        );
+        // 2. another advice, the same district, with no new press (the check's probe): let go, its trip from her district
+        let before = trips().length;
+        await go("/result", { ...asked1, crop: "tomato" });
+        assert.equal(my.heldPoint(), null, "another advice: her point let go");
+        await until("the other advice's trip asked", () => trips().length > before);
+        await settle(60);
+        assert.deepEqual(
+          startsSince(before),
+          startsSince(before).map(() => null),
+          "no trip of the other advice from her point",
+        );
+        none(fromLine(), "the other advice: no From line");
+        // 3. her form again, from her advice: let go
+        await go("/ask");
+        await onForm();
+        await ask();
+        assert.equal(my.heldPoint()?.advice, GRAPE, "a new press: given again");
+        await go("/ask");
+        assert.equal(my.heldPoint(), null, "her form again: her point let go");
+        // 4. her sale, from her advice: let go, her sale's trip from her district
+        await onForm();
+        await ask();
+        assert.equal(my.heldPoint()?.advice, GRAPE, "given");
+        before = trips().length;
+        await go("/listing/new", {
+          crop: "grape",
+          region: "sindhudurg",
+          taluka: "Kudal",
+          state: "mh",
+        });
+        assert.equal(my.heldPoint(), null, "her sale: her point let go");
+        await until("her sale's trip asked", () => trips().length > before);
+        await settle(60);
+        assert.deepEqual(
+          startsSince(before),
+          startsSince(before).map(() => null),
+          "no trip of her sale from her point",
+        );
+        none(fromLine(), "her sale: no From line");
+        // 5. she leaves her form without asking: let go
+        await go("/ask");
+        await onForm();
+        await go("/help");
+        ok(by(container, "help-page"), "another page");
+        assert.equal(my.heldPoint(), null, "she left her form without asking: her point let go");
+        // 6. her form asks for a place chosen by hand: let go
+        await go("/ask");
+        await onForm();
+        const district = document.getElementById("ask-district");
+        const box = district?.querySelector<HTMLButtonElement>("button[aria-expanded]");
+        ok(box, "her district box");
+        await act(async () => box.click());
+        await settle();
+        const nashik = [
+          ...(district?.querySelectorAll<HTMLButtonElement>("button[aria-pressed]") ?? []),
+        ].find((b) => (b.textContent ?? "").trim() === "Nashik");
+        ok(nashik, "Nashik on her list");
+        await act(async () => nashik.click());
+        await settle(80);
+        ok(my.heldPoint(), "while she is on her form: still held");
+        before = trips().length;
+        await ask();
+        assert.equal(searchNow()["region"], "nashik", "her form asked for the district she chose");
+        assert.equal(my.heldPoint(), null, "a place chosen by hand: her point let go");
+        await until("its trip asked", () => trips().length > before);
+        await settle(60);
+        assert.deepEqual(
+          startsSince(before),
+          startsSince(before).map(() => null),
+          "no trip of it from her point",
+        );
+        none(fromLine(), "no From line");
+      } finally {
+        await act(async () => reactRoot.unmount());
+        container.remove();
+      }
+    });
+    my.forgetHeldPoint();
+    window.localStorage.clear();
+
+    // (d) the real pages, as drawn above: her app's root watches every page; only an advice's pages give a trip card an
+    // advice (her sale's and her orders' cards none); her form gives her point to the advice it asks, with what it asks
+    ok(
+      sourceOf("routes/__root.tsx").includes("<HeldPointScope />"),
+      "her app's root watches the page, on every page",
+    );
+    ok(
+      sourceOf("routes/result.tsx").includes("forAdvice={adviceKey(search)}"),
+      "`/result` gives its trip card its advice",
+    );
+    const details = sourceOf("routes/advice.$service.tsx");
+    ok(
+      details.includes("forAdvice={adviceKey(farm)}") && details.includes("farm={search}"),
+      "`/advice/<service>` gives its trip card its advice (its own address)",
+    );
+    ok(
+      sourceOf("routes/ask.tsx").includes(
+        "heldPointAsked({ state, region: placeHeld, taluka: talukaHeld, crop: cropHeld });",
+      ),
+      "her form gives her point to the advice it asks, with what it asks",
+    );
+    assert.deepEqual(
+      [...walkSrc()].filter((f) => sourceOf(f).includes("forAdvice={")).sort(),
+      ["routes/advice.$service.tsx", "routes/result.tsx"],
+      "only an advice's pages give a trip card an advice",
+    );
   });
 }
 

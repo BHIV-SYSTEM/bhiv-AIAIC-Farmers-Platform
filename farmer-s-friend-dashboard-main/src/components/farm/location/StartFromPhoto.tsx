@@ -31,8 +31,8 @@ import {
 import { displayName } from "@/lib/catalog-query";
 import { writePhonePlace } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
-import { useLiveLocation } from "@/lib/location-status";
-import { askBrowser, canAsk, forgetHeldPoint, holdPoint, type Point } from "@/lib/my-location";
+import { buttonDrawn, useLiveLocation, useSecurePage } from "@/lib/location-status";
+import { askBrowser, forgetHeldPoint, holdPoint, type Point } from "@/lib/my-location";
 import { photoToSend } from "@/lib/photo-shrink";
 import type { PlantResult } from "@/lib/plant-answer";
 import { checkButtonCrop, getButtonCrop } from "@/lib/plant.functions";
@@ -63,7 +63,9 @@ import { LocationNotice, keepWords, useLocationNotice, useNoticeFields } from ".
  *      setters, leaves a part not found empty with one short line, and moves the focus to the first empty field.
  * "Back to the form" closes it at any step with the form as it was. Nothing is retried by itself ("Try again" and the
  * button are hers to press). AIAIC's crisis answer to her photo is its card, first and alone. The point she confirmed is
- * held in this tab's memory for this advice's trips only (`holdPoint`); each press starts with none held.
+ * held in this tab's memory only (`holdPoint`), for the trips of the advice her form asks next and only on that advice's
+ * pages (`my-location.ts`, "The advice it was found for"); each press, "Try again" and "Back to the form" start with
+ * none held.
  */
 
 export type PartStatus = "found" | "failed" | "skipped";
@@ -125,8 +127,7 @@ export function StartFromPhoto({
   const endPhoneFn = useServerFn(endPlaceOnPhone);
 
   // a secure page with the browser's location, known only in the browser (her server draws no button)
-  const [secure, setSecure] = useState(false);
-  useEffect(() => setSecure(canAsk()), []);
+  const secure = useSecurePage();
 
   const [phase, setPhase] = useState<Phase>("closed");
   const [photo, setPhoto] = useState<string | null>(null);
@@ -153,7 +154,7 @@ export function StartFromPhoto({
     if (phase !== "closed") heading.current?.focus();
   }, [phase]);
 
-  if (status?.enabled !== true || !secure) return null;
+  if (!buttonDrawn(status, secure)) return null;
 
   const reset = () => {
     forgetHeldPoint();
@@ -330,6 +331,8 @@ export function StartFromPhoto({
       district: p.district,
       taluka: p.taluka ?? null,
       kept: false,
+      // given to the advice her form asks next (`heldPointAsked`): no trip takes it before
+      advice: null,
     });
     placeDone(p);
   };

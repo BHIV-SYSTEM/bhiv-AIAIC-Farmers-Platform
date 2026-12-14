@@ -8,6 +8,7 @@ import { Check, MapPin, WifiOff } from "lucide-react";
 import { BigSelect } from "@/components/farm/BigSelect";
 import { PhotoFirst } from "@/components/farm/PhotoFirst";
 import { StartFromPhoto, type Located } from "@/components/farm/location/StartFromPhoto";
+import { heldPointAsked } from "@/lib/my-location";
 import { FarmGate } from "@/components/farm/aiaic/FarmGate";
 import {
   catalogOptions,
@@ -286,6 +287,9 @@ function AskForm() {
       taluka: talukaHeld,
       talukaOf: talukaHeld ? placeHeld : "",
     });
+    // the point she confirmed with "Start from a photo and my location" goes with this advice, for its trips only,
+    // when it is asked for the place she confirmed; else it is let go (push 3, lane LOC-ANN; the one check's CK-F2)
+    heldPointAsked({ state, region: placeHeld, taluka: talukaHeld, crop: cropHeld });
     navigate({
       to: "/result",
       search: {

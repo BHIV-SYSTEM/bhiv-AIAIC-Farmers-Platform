@@ -27,7 +27,7 @@ import {
   type PhonePlace,
 } from "@/lib/farm-storage";
 import { LANGUAGES, useI18n } from "@/lib/i18n";
-import { useLiveLocation } from "@/lib/location-status";
+import { keepOffered, useLiveLocation, useSecurePage } from "@/lib/location-status";
 import { forgetHeldPoint } from "@/lib/my-location";
 import { getPlacesDistricts } from "@/lib/places.functions";
 
@@ -296,6 +296,10 @@ export function MyLocation({
   const signedIn = me.data?.signedIn === true;
   const guest = me.data ? !me.data.signedIn : false;
   const days = status?.kept_days ?? null;
+  // "press Start from a photo and my location and tick the keep box" is said only while both can be drawn here (AIAIC's
+  // status on, its keep on, a secure page); otherwise her place's lines say only what is true (the one check's CK-F3)
+  const secure = useSecurePage();
+  const how = keepOffered(status, secure);
   const account = useQuery({
     queryKey: ["aiaic-my-location"],
     queryFn: () => readFn(),
@@ -400,8 +404,13 @@ export function MyLocation({
               role="status"
               className="text-sm font-semibold text-foreground"
               data-testid={`${testid}-agree-again`}
+              data-how={how ? "yes" : "no"}
             >
-              {t("aiaic.location.kept.agree_again")}
+              {t(
+                how
+                  ? "aiaic.location.kept.agree_again"
+                  : "aiaic.location.kept.agree_again_no_button",
+              )}
             </p>
           ) : null}
           <button
@@ -425,8 +434,12 @@ export function MyLocation({
         </div>
       ) : null}
       {signedIn && mine && !mine.kept && !forgotten ? (
-        <p className="text-sm text-foreground/80" data-testid={`${testid}-none`}>
-          {t("aiaic.location.kept.none")}
+        <p
+          className="text-sm text-foreground/80"
+          data-testid={`${testid}-none`}
+          data-how={how ? "yes" : "no"}
+        >
+          {t(how ? "aiaic.location.kept.none" : "aiaic.location.kept.none_no_button")}
         </p>
       ) : null}
       {mine ? <Consents consents={mine.consents} testid={testid} /> : null}

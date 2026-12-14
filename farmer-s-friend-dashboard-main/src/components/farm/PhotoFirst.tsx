@@ -178,7 +178,8 @@ const LATIN = /[A-Za-z]/;
 
 /** AIAIC's answer to her photo (its sentences, in her language), and what "Correct" may do with it. Shared with the
  *  button on her advice form (push 3, lane LOC-ANN: `StartFromPhoto`), so the fill, ask, suggest and leave rule has one
- *  copy in this app; the button's answer draws AIAIC's produce line beside the crop it names. */
+ *  copy in this app; AIAIC's produce line is drawn whenever AIAIC sends it (it sends one only for the button's photo,
+ *  with every block but `leave`), so it stands beside every crop the button names. */
 export function PhotoFirstAnswer({
   card,
   listed,
@@ -244,7 +245,10 @@ export function PhotoFirstAnswer({
         </ul>
       ) : null}
 
-      {pf?.produceLine && (fill || choices.length) ? (
+      {/* AIAIC's produce line, whenever it sends one (with the button's photo, every block that names a crop: fill, ask
+          and suggest, as AIAIC's website draws it), beside the crop the headline names, whether or not a crop can be
+          pressed here (the one check's CK-F1) */}
+      {pf?.produceLine ? (
         <p className="break-words text-sm font-semibold sm:text-base" data-testid="pf-produce-line">
           {pf.produceLine}
         </p>

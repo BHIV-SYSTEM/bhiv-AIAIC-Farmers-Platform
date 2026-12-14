@@ -26,6 +26,7 @@ import { catalogOptions, catalogQueryOptions, subjectSupport } from "@/lib/catal
 import { getFarmerAdvice } from "@/lib/farmer-advice.functions";
 import { getPriceSeries } from "@/lib/places.functions";
 import { mandiKey } from "@/lib/aiaic-trip";
+import { adviceKey } from "@/lib/my-location";
 import { problem } from "@/lib/aiaic-trade";
 import type { ServiceResult } from "@/lib/aiaic-types";
 import {
@@ -413,6 +414,7 @@ function ResultAnswer() {
                 fromState={search.state}
                 fromDistrict={search.region}
                 fromTaluka={search.taluka}
+                forAdvice={adviceKey(search)}
                 toMandi={advisedMandi}
               />
             ) : null}

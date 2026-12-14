@@ -392,7 +392,9 @@ off: the switches are AIAIC's, read through her server on each visit.
      says `keep_enabled: true` (AIAIC's `AIAIC_LOCATION_KEEP`);
   3. **the crop**, checked against her confirmed district's crop list (with no list when her place was not found, so
      AIAIC fills nothing), "Correct" doing only what AIAIC's `photo_first.correct` says; or another crop from the list;
-     or "I will choose myself";
+     or "I will choose myself". AIAIC's produce line (`photo_first.produce_line`: the check was measured on photos of
+     growing plants, not of harvested produce) is drawn on its answer whenever AIAIC sends it, so beside every crop
+     the button names (with fill, ask and suggest; AIAIC sends none with leave);
   4. **the indicator**: Crop and Place, each found, not found (its reason, in words that never blame her) or skipped,
      each with a mark and a word;
   5. **the form**, filled through its own setters with what she confirmed; a part not found is left empty, with one
@@ -402,10 +404,19 @@ off: the switches are AIAIC's, read through her server on each visit.
   answer to her photo is its card, first and alone. A refusal of `POST /places/locate` is said by her place's row in
   her words (her location not sent, under RC-32; a point her phone could not tell; otherwise the place service not
   available now); a `notice_changed` answer shows AIAIC's new notice for her next press. The point she confirmed is
-  held in that tab's memory only, for that advice's trips; each press starts with none held.
+  held in that tab's memory only (never on her phone without her yes to keep it), for the trips of the advice it was
+  found for: her form gives it to the advice it asks when that advice is for the place she confirmed, and only that
+  advice's pages (`/result` and `/advice/<service>`, for the same state, district and crop) start their trips from
+  it. It is let go when she leaves those pages (another advice, her form again, her sale, any other page), when she
+  leaves her form without asking, when her form asks for a place she chose by hand, and at "Back to the form", "Try
+  again" and each new press (`my-location.ts`; the app's root watches the page: `HeldPointScope` in
+  `routes/__root.tsx`). Her sale's and her orders' trips never start from it.
 - **Her kept place** (`KeptPlace.tsx`). Signed in: kept with her account (`PUT /farmer/me/location`) only when she ticks
   the box and confirms, and shown under her name at the top (the account menu, `AccountChip.tsx`) with the day it was
-  kept, "Forget my location" and every location agreement AIAIC recorded for her (RC-15). A guest: kept only on this
+  kept, "Forget my location" and every location agreement AIAIC recorded for her (RC-15). With none kept, or one whose
+  notice changed, the menu tells her to press the button and tick the keep box only while both can be drawn there
+  (AIAIC's status on, its keep on, a secure page); otherwise it says only that none is kept, or that the kept place is
+  not used until she agrees again (with Forget). A guest: kept only on this
   phone (`aiaic.location` in its storage: her point as AIAIC rounded it, her state, district and taluka, the notice's
   version, and India's days it was kept and last used), written only after AIAIC recorded her yes, never sent to be
   stored (each use sends it as her point, with the purpose `keep_phone`), and shown on the Help tab with "Forget my
@@ -418,7 +429,8 @@ off: the switches are AIAIC's, read through her server on each visit.
   forgets the copy and a guest's searches (AIAIC then ends the phone's location agreements itself, so no withdrawal is
   sent).
 - **Her trips from her location** (`TransportCostCard.tsx`, `TripStart.tsx`). Her trip's estimate starts from the point
-  she confirmed with the button on this visit (held in that tab only), else from her kept place (signed in, her
+  she confirmed with the button, on a card of the advice it was given to (held in that tab only: see the button
+  above), else from her kept place (signed in, her
   account's, sent as `{kind: "kept"}`; a guest, this phone's copy, sent as her point with the purpose `keep_phone` and
   the notice's version she agreed to), each only for the district (and the taluka, when the card names one) it was
   matched to; none while AIAIC's status says off, and never a kept place whose notice changed. The card then says

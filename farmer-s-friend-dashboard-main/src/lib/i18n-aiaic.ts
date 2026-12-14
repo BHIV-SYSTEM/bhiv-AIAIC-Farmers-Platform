@@ -1870,6 +1870,9 @@ export const AIAIC_EN: Dict = {
     'The notice about your location has changed, so your kept place is not used until you agree again: press "Start from a photo and my location" and tick the keep box after you confirm your place, or forget it here.',
   "aiaic.location.kept.none":
     'No place is kept for you. To keep one, press "Start from a photo and my location" and tick the keep box after you confirm your place.',
+  "aiaic.location.kept.none_no_button": "No place is kept for you.",
+  "aiaic.location.kept.agree_again_no_button":
+    "The notice about your location has changed, so your kept place is not used until you agree again. You can forget it here.",
   "aiaic.location.forget_failed":
     "Your location could not be forgotten just now. Press the button again.",
   "aiaic.location.consent.none": "No agreement about your location is recorded.",
@@ -3732,6 +3735,9 @@ export const AIAIC_MR: Dict = {
     'तुमच्या ठिकाणाविषयीची सूचना बदलली आहे, म्हणून तुम्ही पुन्हा संमती देईपर्यंत तुमचे ठेवलेले ठिकाण वापरले जात नाही: "फोटो आणि माझ्या ठिकाणापासून सुरू करा" दाबा आणि ठिकाण निश्चित केल्यावर ठेवण्याचा बॉक्स निवडा, किंवा ते इथे विसरा.',
   "aiaic.location.kept.none":
     'तुमच्यासाठी कोणतेही ठिकाण ठेवलेले नाही. ठेवायचे असल्यास, "फोटो आणि माझ्या ठिकाणापासून सुरू करा" दाबा आणि ठिकाण निश्चित केल्यावर ठेवण्याचा बॉक्स निवडा.',
+  "aiaic.location.kept.none_no_button": "तुमच्यासाठी कोणतेही ठिकाण ठेवलेले नाही.",
+  "aiaic.location.kept.agree_again_no_button":
+    "तुमच्या ठिकाणाविषयीची सूचना बदलली आहे, म्हणून तुम्ही पुन्हा संमती देईपर्यंत तुमचे ठेवलेले ठिकाण वापरले जात नाही. तुम्ही ते इथे विसरू शकता.",
   "aiaic.location.forget_failed": "तुमचे ठिकाण आत्ता विसरता आले नाही. बटण पुन्हा दाबा.",
   "aiaic.location.consent.none": "तुमच्या ठिकाणाविषयी कोणतीही संमती नोंदलेली नाही.",
   "aiaic.location.consent.version": "सूचना {version}",
@@ -5582,6 +5588,9 @@ export const AIAIC_HI: Dict = {
     'आपके स्थान के बारे में सूचना बदल गई है, इसलिए जब तक आप फिर से सहमति नहीं देते, आपका रखा हुआ स्थान इस्तेमाल नहीं होता: "फोटो और मेरे स्थान से शुरू करें" दबाएँ और स्थान पक्का करने के बाद रखने वाला बॉक्स चुनें, या इसे यहाँ भुला दें।',
   "aiaic.location.kept.none":
     'आपके लिए कोई स्थान नहीं रखा गया है। रखना हो तो "फोटो और मेरे स्थान से शुरू करें" दबाएँ और स्थान पक्का करने के बाद रखने वाला बॉक्स चुनें।',
+  "aiaic.location.kept.none_no_button": "आपके लिए कोई स्थान नहीं रखा गया है।",
+  "aiaic.location.kept.agree_again_no_button":
+    "आपके स्थान के बारे में सूचना बदल गई है, इसलिए जब तक आप फिर से सहमति नहीं देते, आपका रखा हुआ स्थान इस्तेमाल नहीं होता। आप इसे यहाँ भुला सकते हैं।",
   "aiaic.location.forget_failed": "आपका स्थान अभी भुलाया नहीं जा सका। बटन फिर से दबाएँ।",
   "aiaic.location.consent.none": "आपके स्थान के बारे में कोई सहमति दर्ज नहीं है।",
   "aiaic.location.consent.version": "सूचना {version}",
