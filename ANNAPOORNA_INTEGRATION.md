@@ -326,3 +326,137 @@ the tsx already in the npm cache (never `npx` fetching one); then `tsc --noEmit`
 `node node_modules/vite/bin/vite.js build` (`bun` is not installed there). The build keeps its caches in
 `node_modules/.nitro/` and `node_modules/.vite-temp/`, so through the junction each build here writes into
 `ann_sync06`'s install: whether that is accepted, or this worktree gets its own install first, is the owner's decision.
+
+## Her location: the button on her ask form, her kept place, her trips, her searches and a dropped photo (since 14 Dec 2026, push 3, lane LOC-ANN)
+
+Her location is asked only when she presses for it, after AIAIC's own notice, and goes to AIAIC only through her
+server, in a request's body: never in an address, a log line, her saved farm or a search (`src/lib/aiaic-location.ts`,
+`src/lib/my-location.ts`, `src/lib/location-status.ts`, `src/components/farm/location/`; AIAIC's backend contract,
+sections 45 and 46). Each step is the one AIAIC's own website's button takes. Nothing in this app switches it on or
+off: the switches are AIAIC's, read through her server on each visit.
+
+- **AIAIC's calls** (her server functions in `src/lib/aiaic-trade.functions.ts` and `src/lib/plant.functions.ts`, the
+  calls in `src/lib/aiaic-trade.server.ts` and `src/lib/plant.server.ts`). Every server function that can carry her
+  point or a start is a POST with it in its body; the location suite's L4 fails if a GET server function takes a
+  `lat`, a `lon` or a `start`.
+  - `GET /places/locate/status` (`getLocateStatus`): AIAIC's switch (`AIAIC_LIVE_LOCATION` on AIAIC's server) with its
+    rounding, its days and its notice's version, asked again by each page that draws a location button (and at every
+    start of the app, for the sweep below) and kept in no store of her phone. Nothing of her location is drawn unless
+    AIAIC says `enabled: true` and names its notice's version; off, unread or unreachable, every page is as before.
+  - `GET /places/locate/notice?lang=` (`getLocateNotice`): AIAIC's notice in her language, shown as served.
+  - `POST /places/locate` (`locateMe`): her point, rounded on her phone to the status's `decimals` (3 when it names
+    none: about 100 m), its accuracy in whole metres, the notice's version, the language shown at her press and the
+    purpose `use_once`; AIAIC answers her district and taluka, each with where it came from, for her to check.
+  - `POST /places/locate/consent` (`keepPlaceOnPhone`, `endPlaceOnPhone`): a guest's yes to keeping her place only on
+    this phone, recorded before her phone writes it, and its end (`withdraw: true`).
+  - `PUT`, `GET` and `DELETE /farmer/me/location` (`keepMyLocation`, `readMyLocation`, `forgetMyLocation`; signed in,
+    as her): her place kept with her account, read with her location agreements (her point is not carried to the
+    page), and forgotten.
+  - `POST /transport/estimate` with a `start` (`getTransportEstimate`): her trip measured from her location; with no
+    start her server asks AIAIC's `GET /transport/estimate` as before. `getStorageVerdict` (`POST /storage/verdict`) and
+    `getNearbyMandis` (`POST /transport/nearby-mandis`) take a start in their body the same way, and with none ask
+    AIAIC's GET as before; no page of hers sends them a start.
+  - On the plant service, the button's crop step: `GET {PLANT_BASE_URL}/status?only=button_crop` (`getButtonCrop`; the
+    switch is AIAIC's `AIAIC_PLANT_BUTTON_CROP`) and `POST {PLANT_BASE_URL}/analyze` with `mode=one`, `checks=crop`,
+    `from_button=true` and `crops_listed` (`checkButtonCrop`).
+- **What an http address means (RC-32).** Her server sends a call that carries her point or a start, or reads her kept
+  place (`POST /places/locate`, each POST with a `start`, `PUT` and `GET /farmer/me/location`), only while it may send
+  her sign-in to `AIAIC_BASE_URL` (`signInAllowed`: https anywhere; plain http only to this machine or a private
+  address). Otherwise nothing is sent: her server says the status is off by itself (`why_not:
+  aiaic_location_needs_https`), so no location button is drawn and every form is as before, and a call that would carry
+  her location is refused by name, `aiaic_location_needs_https` ("Your location was not sent: this app reaches AIAIC
+  over an address that is not protected. Choose your place from the lists."). Under the deploy files' default address
+  (`http://163.128.209.18:8017`, in `cicd.yml` and `docker-compose.production.template.yml`) her server sends none of
+  them, and no location button is drawn. A browser also gives a location only to a secure page: on an http page of
+  Annapoorna the button is not drawn.
+  **The owner's items:** Annapoorna served at an https address; `AIAIC_BASE_URL` set to an https (or a private)
+  address of AIAIC; and `AIAIC_FARMER_APP_KEY` set to the same value on both servers (it travels only to an https or a
+  private address). While AIAIC's server holds that key, it believes this server's `X-AIAIC-Guest` only from a call
+  that carries the same key: if this server does not send it, a guest's press is refused by AIAIC (`device_id_needed`:
+  her place's row then says the place service is not available now, and the form is as before); a signed-in farmer's
+  press is named by her sign-in.
+- **The button**, "Start from a photo and my location" (`StartFromPhoto.tsx`), first among her ask form's fields
+  (`/ask`), drawn only while AIAIC's status says on and the page is secure. On every press, one step at a time:
+  1. **the photo** (camera, gallery, or one dropped on the box), asked only while AIAIC's plant status says
+     `button_crop` is on (read at her press); or "Go on without a photo";
+  2. **her place**: AIAIC's notice (`LocationNotice.tsx`), layer 1 with layer 2 behind its link "What happens to my
+     location, your rights and how to complain", in AIAIC's words with only the slots it names for this app filled
+     (the operator and the grievance officer from `src/lib/business.ts`, the privacy page as a link: a notice naming
+     any other slot is treated as one that did not load, so `{{` is never shown); in Marathi and Hindi the translation
+     line under each title with "Read it in English"; the notice's version shown small. "Use my location" is drawn only
+     once the notice and its version have loaded, and only it asks the browser: once, for its mildest reading
+     (`enableHighAccuracy: false`, within 15 s, a reading up to 5 minutes old), never again by itself. Then
+     `POST /places/locate` and the confirm step: each reading said for what it is (AIAIC's notes in her language, where
+     each choice came from), nothing used until she presses "Use this place", and there layer 3's box "Keep my
+     location", unticked (her account's words signed in, this phone's for a guest), drawn only while AIAIC's status
+     says `keep_enabled: true` (AIAIC's `AIAIC_LOCATION_KEEP`);
+  3. **the crop**, checked against her confirmed district's crop list (with no list when her place was not found, so
+     AIAIC fills nothing), "Correct" doing only what AIAIC's `photo_first.correct` says; or another crop from the list;
+     or "I will choose myself";
+  4. **the indicator**: Crop and Place, each found, not found (its reason, in words that never blame her) or skipped,
+     each with a mark and a word;
+  5. **the form**, filled through its own setters with what she confirmed; a part not found is left empty, with one
+     line at its field and the focus on the first empty field.
+
+  "Back to the form" closes it at any step with the form as it was; nothing is tried again by itself; AIAIC's crisis
+  answer to her photo is its card, first and alone. A refusal of `POST /places/locate` is said by her place's row in
+  her words (her location not sent, under RC-32; a point her phone could not tell; otherwise the place service not
+  available now); a `notice_changed` answer shows AIAIC's new notice for her next press. The point she confirmed is
+  held in that tab's memory only, for that advice's trips; each press starts with none held.
+- **Her kept place** (`KeptPlace.tsx`). Signed in: kept with her account (`PUT /farmer/me/location`) only when she ticks
+  the box and confirms, and shown under her name at the top (the account menu, `AccountChip.tsx`) with the day it was
+  kept, "Forget my location" and every location agreement AIAIC recorded for her (RC-15). A guest: kept only on this
+  phone (`aiaic.location` in its storage: her point as AIAIC rounded it, her state, district and taluka, the notice's
+  version, and India's days it was kept and last used), written only after AIAIC recorded her yes, never sent to be
+  stored (each use sends it as her point, with the purpose `keep_phone`), and shown on the Help tab with "Forget my
+  location". A copy unused for longer than AIAIC's `kept_days` (365 when AIAIC names none), counted from its last use,
+  goes at every start of the app whoever is signed in (`SweepPhonePlace`, in `routes/__root.tsx`); with nobody signed
+  in, her phone's agreement is ended at AIAIC too. "Forget my location" stands beside every use of her kept place (the
+  account menu, Help, and her trip's card when its trip starts from it): signed in, `DELETE /farmer/me/location`; a
+  guest's, the copy goes from the phone and her phone's agreement is ended at AIAIC. Signing out and erasing her
+  account forget the phone's copy (ending its agreement) and her searches; Help's "Forget this phone's questions"
+  forgets the copy and a guest's searches (AIAIC then ends the phone's location agreements itself, so no withdrawal is
+  sent).
+- **Her trips from her location** (`TransportCostCard.tsx`, `TripStart.tsx`). Her trip's estimate starts from the point
+  she confirmed with the button on this visit (held in that tab only), else from her kept place (signed in, her
+  account's, sent as `{kind: "kept"}`; a guest, this phone's copy, sent as her point with the purpose `keep_phone` and
+  the notice's version she agreed to), each only for the district (and the taluka, when the card names one) it was
+  matched to; none while AIAIC's status says off, and never a kept place whose notice changed. The card then says
+  "From this phone's location (...)" or "From your kept place (...)" with Change (which gives the district box back)
+  in place of the district box; AIAIC's note says what the trip was measured from (each note code has its words in
+  English, Marathi and Hindi, and the trade suite's A10 holds every recorded note to them); "Forget my location" stands
+  beside a start from her kept place. A start AIAIC refuses is let go and the trip measured from her district as
+  before, said in one line (a trip too short to measure is said as that); a phone's copy refused under a changed notice
+  goes from her phone (no withdrawal sent), and AIAIC's new notice and the keep box are shown on the card. Every other
+  start is worded as before.
+- **Her searches into her sale** (`aiaic.searches` in `src/lib/farm-storage.ts`, `routes/result.tsx`,
+  `AiaicSellForm.tsx`). When her answer page (`/result`) shows an advice for a crop and district, her phone keeps it as
+  the lists hold it: whose (her account's mark, never her username, or none for a guest), the crop, district, taluka
+  and state, and India's day; never a moment, never her point, never on a crisis; her last 10 within 30 days, read
+  again on every load. Her answer page offers "Sell this crop" (to `/listing/new` with the crop and district the lists
+  hold; never on a crisis). Her sale's page, opened with nothing named in its address and no unfinished sale of hers
+  kept, offers "From your searches" (hers only, newest first, each named by AIAIC's names in her language) above
+  "Start from scratch" (the form as it opens today) and "Forget my searches"; a search chosen fills the state, district
+  and crop through the form's own rules (`startDistrict`; the crop taken once her district's list holds it) and goes on
+  to the first step still to answer.
+- **A dropped photo** (`PhotoPick.tsx`, her only photo input: the plant check, photo-first and the button's photo
+  step). Her camera and gallery buttons stand in one drop zone ("Or drop a photo here" on a wider screen). It takes the
+  first file dropped, only when it is a JPEG, PNG or WebP (the same list as the file boxes' `accept`), and refuses any
+  other by its name, never sent. Every photo is made smaller on her phone as before (`src/lib/photo-shrink.ts`).
+- **Her privacy page** (`src/content/policies/privacy.md`): AIAIC's location notice v2, part C, word for word (the
+  section "Your location" before "Help questions", the Maps line, and its lines in the storage and transport item, the
+  device list, the sharing list and her rights); then how to ask (the username she signs in with, or the app's own
+  presses on a phone without an account), the grievance officer's answer within one month, and naming a person to use
+  her rights; and, in the device list, the searches her phone keeps. Its day, `PAGE_UPDATED.privacy` in
+  `src/lib/business.ts`, is 14 December 2026, the Indian day of the change; the suites pin it (the contact suite's C13,
+  the her-trip suite's P1 and P2, the plant suite's P16, the trade suite's A77), so a push on another day moves it and
+  its pins together. The location suite's L21 holds the page to those words.
+- **Its tests.** `tests/aiaic_location_suite.ts` (L1 to L21) replays AIAIC's location answers,
+  `tests/fixtures/aiaic/location_*.sample.json`: SYNTHETIC samples made by AIAIC's real app in process with no live
+  call (AIAIC's `engine/tests/location_samples_kit.py`), never shown to a farmer and never a measurement.
+  `location_recording_manifest.sample.json` names the AIAIC commit they came from and each file's sha256, and the
+  storage suite's S45 holds every file to it. The suite's server half answers from a stand-in on this machine, and
+  the browser's location is a stand-in too: nothing leaves the machine (no maps service, no AIAIC). The step kit,
+  today, sell kit, trade and her-trip suites hold the rest (every key in each language, the real ask page, her sale's
+  searches, every new note code in English, Marathi and Hindi). Never run `tests/verify_live_api.ts`: it posts to
+  AIAIC's live server.

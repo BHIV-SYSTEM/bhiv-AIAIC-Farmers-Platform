@@ -47,7 +47,7 @@ const money = z.number().positive().max(1_000_000);
 const noticeVersion = z.string().regex(/^[A-Za-z0-9._-]{1,64}$/);
 /** HER START (push 3, lane LOC-ANN): her point, rounded on her phone, with the notice's version, the language shown at her
  *  press and the purpose; or her account's kept place. Only ever in a POST's body (RC-07: no GET function here takes a
- *  `lat`, a `lon` or a `start`, `aiaic_location_suite.ts` L-RC07). */
+ *  `lat`, a `lon` or a `start`, `aiaic_location_suite.ts` L4). */
 const tripStart = z.union([
   z
     .object({
