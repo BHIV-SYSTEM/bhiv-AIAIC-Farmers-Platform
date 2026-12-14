@@ -1,0 +1,918 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "storage_verdict_from_kept_operator",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": "no key: reading (2) not asked",
+      "geoapify_road": "a synthetic route made by the kit (synthetic: true), never Geoapify's",
+      "price_evidence": "the committed evidence only (baseline_only): no machine's runtime overlay",
+      "signed_in": "an admin acting for her",
+      "kept_place": "her kept place and agreements as the kit writes them (Niphad, Nashik)"
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/storage/verdict",
+    "headers": {
+      "X-AIAIC-Channel": "dashboard"
+    },
+    "body": {
+      "crop": "onion",
+      "district": "Nashik",
+      "state": "mh",
+      "quantity_q": 10,
+      "lang": "en",
+      "start": {
+        "kind": "kept"
+      }
+    }
+  },
+  "status": 200,
+  "answer": {
+    "state": "maharashtra",
+    "district": "Nashik",
+    "district_shown": "Nashik",
+    "crop": "onion",
+    "crop_shown": "Onion",
+    "lang": "en",
+    "quantity_q": 10.0,
+    "quantity_given": true,
+    "verdict": {
+      "code": "unsure",
+      "reason_code": "prices_too_old",
+      "leans": null,
+      "word": "Not sure",
+      "text": "Not sure: the newest price for onion is too old to act on",
+      "tone": "neutral",
+      "confidence": {
+        "band": "insufficient",
+        "text": "Not enough information",
+        "label": "How sure",
+        "reasons": [
+          "No decision could be worked out for this answer, so no level can be given."
+        ]
+      },
+      "months": null,
+      "months_text": null,
+      "warehouse": {
+        "operator": "MSWC",
+        "operator_shown": "MSWC",
+        "operator_full": "Maharashtra State Warehousing Corporation",
+        "name": "Ambad",
+        "kind": "general",
+        "basis": "named_town",
+        "category": "B",
+        "name_shown": "Ambad",
+        "place_shown": "Ambad",
+        "town": "Ambad",
+        "town_shown": "Ambad",
+        "state": "maharashtra",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "km": 53.6,
+        "km_method": "road",
+        "rs_per_q_month": null,
+        "farmer_rate": null,
+        "trip": {
+          "measured": true,
+          "cost": {
+            "low_rs": 1997,
+            "high_rs": 2604
+          },
+          "per_quintal": {
+            "low_rs": 199,
+            "high_rs": 261
+          },
+          "text": "Transport for 10 quintals: ₹1,997 to ₹2,604",
+          "per_quintal_text": "₹199 to ₹261 a quintal"
+        },
+        "wdra": {
+          "registered": true,
+          "valid_until": "2027-08-07",
+          "registrations": 1,
+          "file_date": "2026-08-27",
+          "source": "WDRA registered warehouses export, Maharashtra and Madhya Pradesh files dated 27 Aug 2026",
+          "text": "Registered with WDRA, valid until 2027-08-07"
+        },
+        "under_half_full": null
+      },
+      "chosen_by": {
+        "code": "nearest",
+        "rule": "The warehouse the farmer named, when they named one; else, among the nearest few of each operator, the one where storing leaves the most per quintal in a typical year after storage, loss and the trip there: first among those where the engine itself said store for some length (the best such length), then among those where storing can be counted at all (the best length); two gains closer than the two trips' own ranges count as level, and the nearer of those wins, the verdict staying what it was; then one with a published rate for the crop; then the nearer (straight line), the cheaper rate, the operator and the name.",
+        "text": "The nearest warehouse listed"
+      },
+      "net_gain_per_q": null,
+      "gain_before_transport_per_q": null,
+      "parts_per_q": null,
+      "engine_says": {},
+      "decision_ids": [],
+      "assumptions": [
+        {
+          "code": "listed_as_without_your_location",
+          "text": "The warehouses are listed and chosen as when you choose your district and taluka yourself; only the trips are measured from your location"
+        }
+      ],
+      "uncalibrated": "Not yet checked by farm scientists: use as guidance, not a guarantee."
+    },
+    "warehouses": [
+      {
+        "operator": "MSWC",
+        "operator_shown": "MSWC",
+        "operator_full": "Maharashtra State Warehousing Corporation",
+        "name": "Ambad",
+        "name_shown": "Ambad",
+        "sr": "1427",
+        "kind": "general",
+        "category": "B",
+        "basis": "named_town",
+        "note": null,
+        "also_here": [],
+        "hired_premises_run_from_here": 0,
+        "town": "Ambad",
+        "town_shown": "Ambad",
+        "place_shown": "Ambad",
+        "state": "maharashtra",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "point": {
+          "lat": 19.94999,
+          "lon": 73.74315,
+          "geocoder": "nominatim",
+          "osm_ref": "node/660236320",
+          "geocoded_on": "2026-10-24",
+          "area": "urban",
+          "place_class": "suburb"
+        },
+        "straight_km": 7.1,
+        "rate": null,
+        "farmer_rate": null,
+        "trip": {
+          "measured": true,
+          "distance": {
+            "km": 53.6,
+            "method": "road",
+            "provider": "geoapify",
+            "straight_km": 40.7,
+            "mode": "light_truck",
+            "minutes": 80,
+            "source": "road route by Geoapify (light_truck); map data © OpenStreetMap contributors"
+          },
+          "route": null,
+          "route_type": {
+            "key": null,
+            "possible": [
+              "urban_urban",
+              "rural_urban"
+            ],
+            "factor_low": 1.0,
+            "factor_high": 1.1,
+            "assumption": true
+          },
+          "vehicle": {
+            "key": "ace_dost_pickup",
+            "name": "ACE / DOST / PICKUP (1.5 TON)",
+            "names": {
+              "en": "ACE / DOST / PICKUP (1.5 TON)",
+              "mr": "एस / दोस्त / पिकअप (1.5 टन)",
+              "hi": "एस / दोस्त / पिकअप (1.5 टन)"
+            },
+            "capacity_kg": 1500,
+            "capacity_q": 15,
+            "routing_mode": "light_truck",
+            "rate": "market"
+          },
+          "trips": 1,
+          "loads_q": [
+            10.0
+          ],
+          "cost": {
+            "low_rs": 1997,
+            "high_rs": 2604
+          },
+          "per_quintal": {
+            "low_rs": 199,
+            "high_rs": 261
+          },
+          "attribution": [
+            {
+              "text": "© OpenStreetMap contributors",
+              "url": "https://www.openstreetmap.org/copyright",
+              "licence": "ODbL 1.0"
+            },
+            {
+              "text": "Powered by Geoapify",
+              "url": "https://www.geoapify.com/"
+            }
+          ],
+          "text": "Transport for 10 quintals: ₹1,997 to ₹2,604",
+          "per_quintal_text": "₹199 to ₹261 a quintal"
+        },
+        "wdra": {
+          "registered": true,
+          "valid_until": "2027-08-07",
+          "registrations": 1,
+          "file_date": "2026-08-27",
+          "source": "WDRA registered warehouses export, Maharashtra and Madhya Pradesh files dated 27 Aug 2026",
+          "text": "Registered with WDRA, valid until 2027-08-07"
+        },
+        "under_half_full": null,
+        "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
+        "source_date": "2026-10-24",
+        "storing": {
+          "code": "unsure",
+          "reason_code": "prices_too_old",
+          "word": "Not sure",
+          "months": null,
+          "months_text": null,
+          "net_gain_per_q": null,
+          "decision_ids": []
+        },
+        "rule": {
+          "step": 3,
+          "store_gain_rs": null,
+          "counted_gain_rs": null
+        },
+        "chosen": true
+      },
+      {
+        "operator": "CWC",
+        "operator_shown": "CWC",
+        "operator_full": "Central Warehousing Corporation",
+        "name": "NASIK ROAD",
+        "name_shown": "NASIK ROAD",
+        "sr": "34",
+        "kind": "general",
+        "category": "1090",
+        "basis": "named_town",
+        "note": null,
+        "also_here": [],
+        "hired_premises_run_from_here": 0,
+        "town": "Nashik Road",
+        "town_shown": "Nashik Road",
+        "place_shown": "NASIK ROAD (Nashik Road)",
+        "state": "maharashtra",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "point": {
+          "lat": 19.95048,
+          "lon": 73.83885,
+          "geocoder": "nominatim",
+          "osm_ref": "node/13447487624",
+          "geocoded_on": "2026-10-24",
+          "area": "urban",
+          "place_class": "suburb"
+        },
+        "straight_km": 7.3,
+        "rate": null,
+        "farmer_rate": null,
+        "trip": {
+          "measured": true,
+          "distance": {
+            "km": 41.7,
+            "method": "road",
+            "provider": "geoapify",
+            "straight_km": 31.5,
+            "mode": "light_truck",
+            "minutes": 62,
+            "source": "road route by Geoapify (light_truck); map data © OpenStreetMap contributors"
+          },
+          "route": null,
+          "route_type": {
+            "key": null,
+            "possible": [
+              "urban_urban",
+              "rural_urban"
+            ],
+            "factor_low": 1.0,
+            "factor_high": 1.1,
+            "assumption": true
+          },
+          "vehicle": {
+            "key": "ace_dost_pickup",
+            "name": "ACE / DOST / PICKUP (1.5 TON)",
+            "names": {
+              "en": "ACE / DOST / PICKUP (1.5 TON)",
+              "mr": "एस / दोस्त / पिकअप (1.5 टन)",
+              "hi": "एस / दोस्त / पिकअप (1.5 टन)"
+            },
+            "capacity_kg": 1500,
+            "capacity_q": 15,
+            "routing_mode": "light_truck",
+            "rate": "market"
+          },
+          "trips": 1,
+          "loads_q": [
+            10.0
+          ],
+          "cost": {
+            "low_rs": 1553,
+            "high_rs": 2026
+          },
+          "per_quintal": {
+            "low_rs": 155,
+            "high_rs": 203
+          },
+          "attribution": [
+            {
+              "text": "© OpenStreetMap contributors",
+              "url": "https://www.openstreetmap.org/copyright",
+              "licence": "ODbL 1.0"
+            },
+            {
+              "text": "Powered by Geoapify",
+              "url": "https://www.geoapify.com/"
+            }
+          ],
+          "text": "Transport for 10 quintals: ₹1,553 to ₹2,026",
+          "per_quintal_text": "₹155 to ₹203 a quintal"
+        },
+        "wdra": null,
+        "under_half_full": null,
+        "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
+        "source_date": "2026-04-01",
+        "storing": {
+          "code": "unsure",
+          "reason_code": "prices_too_old",
+          "word": "Not sure",
+          "months": null,
+          "months_text": null,
+          "net_gain_per_q": null,
+          "decision_ids": []
+        },
+        "rule": {
+          "step": 3,
+          "store_gain_rs": null,
+          "counted_gain_rs": null
+        },
+        "chosen": false
+      },
+      {
+        "operator": "MSWC",
+        "operator_shown": "MSWC",
+        "operator_full": "Maharashtra State Warehousing Corporation",
+        "name": "Sinner",
+        "name_shown": "Sinner",
+        "sr": "1425",
+        "kind": "general",
+        "category": "B",
+        "basis": "named_town",
+        "note": "OpenStreetMap names the town Sinnar",
+        "also_here": [],
+        "hired_premises_run_from_here": 0,
+        "town": "Sinnar",
+        "town_shown": "Sinnar",
+        "place_shown": "Sinner (Sinnar)",
+        "state": "maharashtra",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "point": {
+          "lat": 19.84531,
+          "lon": 74.00002,
+          "geocoder": "nominatim",
+          "osm_ref": "node/2299042250",
+          "geocoded_on": "2026-10-24",
+          "area": "urban",
+          "place_class": "town"
+        },
+        "straight_km": 27.8,
+        "rate": null,
+        "farmer_rate": null,
+        "trip": {
+          "measured": true,
+          "distance": {
+            "km": 37.6,
+            "method": "road",
+            "provider": "geoapify",
+            "straight_km": 28.4,
+            "mode": "light_truck",
+            "minutes": 56,
+            "source": "road route by Geoapify (light_truck); map data © OpenStreetMap contributors"
+          },
+          "route": null,
+          "route_type": {
+            "key": null,
+            "possible": [
+              "urban_urban",
+              "rural_urban"
+            ],
+            "factor_low": 1.0,
+            "factor_high": 1.1,
+            "assumption": true
+          },
+          "vehicle": {
+            "key": "ace_dost_pickup",
+            "name": "ACE / DOST / PICKUP (1.5 TON)",
+            "names": {
+              "en": "ACE / DOST / PICKUP (1.5 TON)",
+              "mr": "एस / दोस्त / पिकअप (1.5 टन)",
+              "hi": "एस / दोस्त / पिकअप (1.5 टन)"
+            },
+            "capacity_kg": 1500,
+            "capacity_q": 15,
+            "routing_mode": "light_truck",
+            "rate": "market"
+          },
+          "trips": 1,
+          "loads_q": [
+            10.0
+          ],
+          "cost": {
+            "low_rs": 1400,
+            "high_rs": 1827
+          },
+          "per_quintal": {
+            "low_rs": 140,
+            "high_rs": 183
+          },
+          "attribution": [
+            {
+              "text": "© OpenStreetMap contributors",
+              "url": "https://www.openstreetmap.org/copyright",
+              "licence": "ODbL 1.0"
+            },
+            {
+              "text": "Powered by Geoapify",
+              "url": "https://www.geoapify.com/"
+            }
+          ],
+          "text": "Transport for 10 quintals: ₹1,400 to ₹1,827",
+          "per_quintal_text": "₹140 to ₹183 a quintal"
+        },
+        "wdra": {
+          "registered": true,
+          "valid_until": "2027-08-09",
+          "registrations": 1,
+          "file_date": "2026-08-27",
+          "source": "WDRA registered warehouses export, Maharashtra and Madhya Pradesh files dated 27 Aug 2026",
+          "text": "Registered with WDRA, valid until 2027-08-09"
+        },
+        "under_half_full": null,
+        "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
+        "source_date": "2026-10-24",
+        "storing": {
+          "code": "unsure",
+          "reason_code": "prices_too_old",
+          "word": "Not sure",
+          "months": null,
+          "months_text": null,
+          "net_gain_per_q": null,
+          "decision_ids": []
+        },
+        "rule": {
+          "step": 3,
+          "store_gain_rs": null,
+          "counted_gain_rs": null
+        },
+        "chosen": false
+      },
+      {
+        "operator": "MSWC",
+        "operator_shown": "MSWC",
+        "operator_full": "Maharashtra State Warehousing Corporation",
+        "name": "Musalgaon",
+        "name_shown": "Musalgaon",
+        "sr": "1430",
+        "kind": "general",
+        "category": "B",
+        "basis": "named_town",
+        "note": null,
+        "also_here": [],
+        "hired_premises_run_from_here": 0,
+        "town": "Musalgaon",
+        "town_shown": "Musalgaon",
+        "place_shown": "Musalgaon",
+        "state": "maharashtra",
+        "district_key": "nashik",
+        "district_shown": "Nashik",
+        "point": {
+          "lat": 19.83468,
+          "lon": 74.05359,
+          "geocoder": "nominatim",
+          "osm_ref": "node/5705969375",
+          "geocoded_on": "2026-10-24",
+          "area": "rural",
+          "place_class": "village"
+        },
+        "straight_km": 33.0,
+        "rate": null,
+        "farmer_rate": null,
+        "trip": {
+          "measured": true,
+          "distance": {
+            "km": 36.9,
+            "method": "road",
+            "provider": "geoapify",
+            "straight_km": 27.8,
+            "mode": "light_truck",
+            "minutes": 55,
+            "source": "road route by Geoapify (light_truck); map data © OpenStreetMap contributors"
+          },
+          "route": null,
+          "route_type": {
+            "key": null,
+            "possible": [
+              "rural_urban",
+              "rural_rural"
+            ],
+            "factor_low": 1.1,
+            "factor_high": 1.2,
+            "assumption": true
+          },
+          "vehicle": {
+            "key": "ace_dost_pickup",
+            "name": "ACE / DOST / PICKUP (1.5 TON)",
+            "names": {
+              "en": "ACE / DOST / PICKUP (1.5 TON)",
+              "mr": "एस / दोस्त / पिकअप (1.5 टन)",
+              "hi": "एस / दोस्त / पिकअप (1.5 टन)"
+            },
+            "capacity_kg": 1500,
+            "capacity_q": 15,
+            "routing_mode": "light_truck",
+            "rate": "market"
+          },
+          "trips": 1,
+          "loads_q": [
+            10.0
+          ],
+          "cost": {
+            "low_rs": 1512,
+            "high_rs": 1956
+          },
+          "per_quintal": {
+            "low_rs": 151,
+            "high_rs": 196
+          },
+          "attribution": [
+            {
+              "text": "© OpenStreetMap contributors",
+              "url": "https://www.openstreetmap.org/copyright",
+              "licence": "ODbL 1.0"
+            },
+            {
+              "text": "Powered by Geoapify",
+              "url": "https://www.geoapify.com/"
+            }
+          ],
+          "text": "Transport for 10 quintals: ₹1,512 to ₹1,956",
+          "per_quintal_text": "₹151 to ₹196 a quintal"
+        },
+        "wdra": {
+          "registered": true,
+          "valid_until": "2027-08-12",
+          "registrations": 1,
+          "file_date": "2026-08-27",
+          "source": "WDRA registered warehouses export, Maharashtra and Madhya Pradesh files dated 27 Aug 2026",
+          "text": "Registered with WDRA, valid until 2027-08-12"
+        },
+        "under_half_full": {
+          "month": "2026-08",
+          "occupancy_pct": 24,
+          "source": "https://mswarehousing.com/Mar-mswc/wp-content/uploads/2026/09/occupancy-below-50-Aug-2026.pdf",
+          "text": "Under half full in Aug 2026"
+        },
+        "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
+        "source_date": "2026-10-24",
+        "storing": {
+          "code": "unsure",
+          "reason_code": "prices_too_old",
+          "word": "Not sure",
+          "months": null,
+          "months_text": null,
+          "net_gain_per_q": null,
+          "decision_ids": []
+        },
+        "rule": {
+          "step": 3,
+          "store_gain_rs": null,
+          "counted_gain_rs": null
+        },
+        "chosen": false
+      },
+      {
+        "operator": "CWC",
+        "operator_shown": "CWC",
+        "operator_full": "Central Warehousing Corporation",
+        "name": "PUNTAMBA",
+        "name_shown": "PUNTAMBA",
+        "sr": "35",
+        "kind": "general",
+        "category": "950",
+        "basis": "named_town",
+        "note": "Puntamba is in Rahata taluka",
+        "also_here": [],
+        "hired_premises_run_from_here": 0,
+        "town": "Puntamba",
+        "town_shown": "Puntamba",
+        "place_shown": "PUNTAMBA",
+        "state": "maharashtra",
+        "district_key": "ahmednagar",
+        "district_shown": "Ahilyanagar",
+        "point": {
+          "lat": 19.76848,
+          "lon": 74.61849,
+          "geocoder": "nominatim",
+          "osm_ref": "node/794375036",
+          "geocoded_on": "2026-10-24",
+          "area": "rural",
+          "place_class": "village"
+        },
+        "straight_km": 90.4,
+        "rate": null,
+        "farmer_rate": null,
+        "trip": {
+          "measured": true,
+          "distance": {
+            "km": 82.8,
+            "method": "estimate",
+            "straight_km": 63.7,
+            "factor": 1.3,
+            "why_not_road": "geoapify_second_limit_reached",
+            "source": "straight line x 1.3 between the two points: an estimate, not a road distance"
+          },
+          "route": null,
+          "route_type": {
+            "key": null,
+            "possible": [
+              "rural_urban",
+              "rural_rural"
+            ],
+            "factor_low": 1.1,
+            "factor_high": 1.2,
+            "assumption": true
+          },
+          "vehicle": {
+            "key": "ace_dost_pickup",
+            "name": "ACE / DOST / PICKUP (1.5 TON)",
+            "names": {
+              "en": "ACE / DOST / PICKUP (1.5 TON)",
+              "mr": "एस / दोस्त / पिकअप (1.5 टन)",
+              "hi": "एस / दोस्त / पिकअप (1.5 टन)"
+            },
+            "capacity_kg": 1500,
+            "capacity_q": 15,
+            "routing_mode": "light_truck",
+            "rate": "market"
+          },
+          "trips": 1,
+          "loads_q": [
+            10.0
+          ],
+          "cost": {
+            "low_rs": 3393,
+            "high_rs": 4388
+          },
+          "per_quintal": {
+            "low_rs": 339,
+            "high_rs": 439
+          },
+          "attribution": [
+            {
+              "text": "© OpenStreetMap contributors",
+              "url": "https://www.openstreetmap.org/copyright",
+              "licence": "ODbL 1.0"
+            }
+          ],
+          "text": "Transport for 10 quintals: ₹3,393 to ₹4,388",
+          "per_quintal_text": "₹339 to ₹439 a quintal"
+        },
+        "wdra": null,
+        "under_half_full": null,
+        "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
+        "source_date": "2026-04-01",
+        "storing": {
+          "code": "unsure",
+          "reason_code": "prices_too_old",
+          "word": "Not sure",
+          "months": null,
+          "months_text": null,
+          "net_gain_per_q": null,
+          "decision_ids": []
+        },
+        "rule": {
+          "step": 3,
+          "store_gain_rs": null,
+          "counted_gain_rs": null
+        },
+        "chosen": false
+      },
+      {
+        "operator": "CWC",
+        "operator_shown": "CWC",
+        "operator_full": "Central Warehousing Corporation",
+        "name": "AMBERNATH",
+        "name_shown": "AMBERNATH",
+        "sr": "19",
+        "kind": "general",
+        "category": "1400",
+        "basis": "named_town",
+        "note": null,
+        "also_here": [],
+        "hired_premises_run_from_here": 0,
+        "town": "Ambernath",
+        "town_shown": "Ambernath",
+        "place_shown": "AMBERNATH",
+        "state": "maharashtra",
+        "district_key": "thane",
+        "district_shown": "Thane",
+        "point": {
+          "lat": 19.20156,
+          "lon": 73.20048,
+          "geocoder": "nominatim",
+          "osm_ref": "relation/13184373",
+          "geocoded_on": "2026-10-24",
+          "area": "urban",
+          "place_class": "town"
+        },
+        "straight_km": 107.8,
+        "rate": null,
+        "farmer_rate": null,
+        "trip": {
+          "measured": true,
+          "distance": {
+            "km": 177.1,
+            "method": "estimate",
+            "straight_km": 136.2,
+            "factor": 1.3,
+            "why_not_road": "geoapify_second_limit_reached",
+            "source": "straight line x 1.3 between the two points: an estimate, not a road distance"
+          },
+          "route": null,
+          "route_type": {
+            "key": null,
+            "possible": [
+              "urban_urban",
+              "rural_urban"
+            ],
+            "factor_low": 1.0,
+            "factor_high": 1.1,
+            "assumption": true
+          },
+          "vehicle": {
+            "key": "ace_dost_pickup",
+            "name": "ACE / DOST / PICKUP (1.5 TON)",
+            "names": {
+              "en": "ACE / DOST / PICKUP (1.5 TON)",
+              "mr": "एस / दोस्त / पिकअप (1.5 टन)",
+              "hi": "एस / दोस्त / पिकअप (1.5 टन)"
+            },
+            "capacity_kg": 1500,
+            "capacity_q": 15,
+            "routing_mode": "light_truck",
+            "rate": "market"
+          },
+          "trips": 1,
+          "loads_q": [
+            10.0
+          ],
+          "cost": {
+            "low_rs": 5498,
+            "high_rs": 7170
+          },
+          "per_quintal": {
+            "low_rs": 549,
+            "high_rs": 717
+          },
+          "attribution": [
+            {
+              "text": "© OpenStreetMap contributors",
+              "url": "https://www.openstreetmap.org/copyright",
+              "licence": "ODbL 1.0"
+            }
+          ],
+          "text": "Transport for 10 quintals: ₹5,498 to ₹7,170",
+          "per_quintal_text": "₹549 to ₹717 a quintal"
+        },
+        "wdra": {
+          "registered": true,
+          "valid_until": "2031-03-19",
+          "registrations": 1,
+          "file_date": "2026-08-27",
+          "source": "WDRA registered warehouses export ('registered-wh-public', Maharashtra file dated 27 Aug 2026; https://wdra.gov.in/web/wdra/registered-warehouses)",
+          "text": "Registered with WDRA, valid until 2031-03-19"
+        },
+        "under_half_full": null,
+        "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
+        "source_date": "2026-04-01",
+        "storing": {
+          "code": "unsure",
+          "reason_code": "prices_too_old",
+          "word": "Not sure",
+          "months": null,
+          "months_text": null,
+          "net_gain_per_q": null,
+          "decision_ids": []
+        },
+        "rule": {
+          "step": 3,
+          "store_gain_rs": null,
+          "counted_gain_rs": null
+        },
+        "chosen": false
+      }
+    ],
+    "operators_not_listed": [],
+    "warehouses_left_out": {
+      "CWC": {
+        "not_farm_storage": {
+          "container_freight_station": 1,
+          "bonded": 1,
+          "inland_container_depot": 1,
+          "rail_terminal": 1
+        },
+        "not_placed": 4
+      },
+      "MSWC": {
+        "not_farm_storage": {
+          "peg": 2,
+          "no_capacity_printed": 2,
+          "bonded": 1
+        },
+        "not_placed": 9
+      }
+    },
+    "wdra": {
+      "district": "Nashik",
+      "n_registered": 21,
+      "n_active": 15,
+      "active_capacity_mt": 106325.0,
+      "total_capacity_mt": 113795.0,
+      "has_active_registered_warehouse": true,
+      "as_of": "2026-08-27",
+      "source": "WDRA public registered-warehouse directory (wdra.gov.in), counts per district"
+    },
+    "wdra_others": {
+      "n": 1,
+      "names": [
+        "B T KADLAG CONSTRUCTION PVT LTD"
+      ],
+      "more": 0,
+      "operator_types": [
+        "company"
+      ],
+      "file_date": "2026-08-27",
+      "source": "WDRA registered warehouses export ('registered-wh-public', Maharashtra file dated 27 Aug 2026; https://wdra.gov.in/web/wdra/registered-warehouses)",
+      "text": "Also registered with WDRA in Nashik: 1 warehouse run by an organisation (B T KADLAG CONSTRUCTION PVT LTD)"
+    },
+    "price": null,
+    "past_years": null,
+    "first_year": null,
+    "last_year": null,
+    "storage_cost": {
+      "value": null,
+      "kind": "none"
+    },
+    "loss_pct_month": {
+      "value": null,
+      "kind": "not_given"
+    },
+    "sources": [
+      {
+        "what": "distance",
+        "date": null,
+        "text": "Road distance 54 km (route: Geoapify, map: OpenStreetMap)"
+      },
+      {
+        "what": "transport",
+        "date": null,
+        "text": "Transport for 10 quintals: ACE / DOST / PICKUP (1.5 TON), ₹199 to ₹261 a quintal, from published truck rates, not a quote"
+      },
+      {
+        "what": "wdra",
+        "date": "2026-08-27",
+        "text": "WDRA's file of 2026-08-27: 15 active of 21 registered warehouses in Nashik"
+      },
+      {
+        "what": "wdra_registrations",
+        "date": "2026-08-27",
+        "text": "WDRA registrations: WDRA's list of 2026-08-27"
+      },
+      {
+        "what": "occupancy",
+        "operator": "MSWC",
+        "date": "2026-08",
+        "text": "Under half full: MSWC's statement of Aug 2026"
+      }
+    ],
+    "attribution": [
+      {
+        "text": "© OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL 1.0"
+      },
+      {
+        "text": "Powered by Geoapify",
+        "url": "https://www.geoapify.com/"
+      }
+    ],
+    "pending_native_review": false,
+    "lang_note": null
+  }
+}

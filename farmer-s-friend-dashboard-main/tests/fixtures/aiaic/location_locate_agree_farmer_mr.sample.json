@@ -1,0 +1,238 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "locate_agree_farmer_mr",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": {
+        "file": "engine/tests/data/geoapify_reverse/reverse_2026-10-23.sample.json",
+        "sha256": "3142e06bb57976a3ceb4bbbcd766fdcd67e53b30512024e2e5041531385aab22",
+        "answer_at": [
+          "16.13000",
+          "73.68000"
+        ],
+        "synthetic": false
+      }
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/places/locate",
+    "headers": {
+      "X-AIAIC-Channel": "farmer_app"
+    },
+    "body": {
+      "lat": 16.13,
+      "lon": 73.68,
+      "notice_version": "n-995e5b592cfd",
+      "lang": "mr",
+      "purpose": "use_once",
+      "accuracy_m": 50,
+      "device_id": "sample-device-locweb-only"
+    }
+  },
+  "status": 200,
+  "answer": {
+    "point": {
+      "lat": 16.13,
+      "lon": 73.68,
+      "decimals": 3,
+      "rounding_m": 100
+    },
+    "state": "maharashtra",
+    "state_from": "geoapify",
+    "readings": {
+      "aiaic_places": {
+        "answered": true,
+        "why_not": null,
+        "nearest_talukas": [
+          {
+            "state": "maharashtra",
+            "district_key": "sindhudurg",
+            "taluka": "Kudal",
+            "taluka_key": "kudal",
+            "names": {
+              "en": "Kudal",
+              "translated": {
+                "mr": true,
+                "hi": false
+              },
+              "mr": "कुडाळ",
+              "hi": "Kudal"
+            },
+            "located_by": "district_centre_town",
+            "km": 0.0
+          },
+          {
+            "state": "maharashtra",
+            "district_key": "sindhudurg",
+            "taluka": "Malvan",
+            "taluka_key": "malvan",
+            "names": {
+              "en": "Malvan",
+              "translated": {
+                "mr": true,
+                "hi": true
+              },
+              "mr": "मालवण",
+              "hi": "मालवण"
+            },
+            "located_by": "taluka_town",
+            "km": 24.0
+          },
+          {
+            "state": "maharashtra",
+            "district_key": "sindhudurg",
+            "taluka": "Kankavli",
+            "taluka_key": "kankavli",
+            "names": {
+              "en": "Kankavli",
+              "translated": {
+                "mr": false,
+                "hi": false
+              },
+              "mr": "Kankavli",
+              "hi": "Kankavli"
+            },
+            "located_by": "taluka_area_centre",
+            "km": 28.0
+          }
+        ]
+      },
+      "geoapify": {
+        "answered": true,
+        "why_not": null,
+        "state": "maharashtra",
+        "district_key": "sindhudurg",
+        "taluka": "Kudal",
+        "taluka_key": "kudal",
+        "parent_named": false
+      }
+    },
+    "agree": {
+      "district": true,
+      "taluka": true
+    },
+    "choices": {
+      "districts": [
+        {
+          "district_key": "sindhudurg",
+          "names": {
+            "en": "sindhudurg",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "सिंधुदुर्ग",
+            "hi": "सिंधुदुर्ग"
+          },
+          "from": [
+            "geoapify",
+            "aiaic_places"
+          ]
+        }
+      ],
+      "talukas": [
+        {
+          "district_key": "sindhudurg",
+          "taluka": "Kudal",
+          "taluka_key": "kudal",
+          "names": {
+            "en": "Kudal",
+            "translated": {
+              "mr": true,
+              "hi": false
+            },
+            "mr": "कुडाळ",
+            "hi": "Kudal"
+          },
+          "from": [
+            "geoapify",
+            "aiaic_places"
+          ],
+          "km": 0.0,
+          "located_by": "district_centre_town"
+        },
+        {
+          "district_key": "sindhudurg",
+          "taluka": "Malvan",
+          "taluka_key": "malvan",
+          "names": {
+            "en": "Malvan",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "मालवण",
+            "hi": "मालवण"
+          },
+          "from": [
+            "aiaic_places"
+          ],
+          "km": 24.0,
+          "located_by": "taluka_town"
+        },
+        {
+          "district_key": "sindhudurg",
+          "taluka": "Kankavli",
+          "taluka_key": "kankavli",
+          "names": {
+            "en": "Kankavli",
+            "translated": {
+              "mr": false,
+              "hi": false
+            },
+            "mr": "Kankavli",
+            "hi": "Kankavli"
+          },
+          "from": [
+            "aiaic_places"
+          ],
+          "km": 28.0,
+          "located_by": "taluka_area_centre"
+        }
+      ]
+    },
+    "preselected": {
+      "state": "maharashtra",
+      "district_key": "sindhudurg",
+      "taluka": "Kudal",
+      "taluka_key": "kudal"
+    },
+    "notes": [
+      {
+        "code": "phone_location_now",
+        "text": "तुमचा फोन आत्ता जिथे आहे ते हे ठिकाण आहे. तुमचे शेत दुसरीकडे असेल, तर तुमच्या शेताचे ठिकाण निवडा."
+      },
+      {
+        "code": "confirm_before_use",
+        "text": "तुम्ही ठिकाण निश्चित करेपर्यंत काहीही वापरले जात नाही."
+      },
+      {
+        "code": "nearest_taluka_town",
+        "text": "AIAIC कडे तालुक्यांच्या सीमा नाहीत, म्हणून दाखवलेला तालुका म्हणजे ज्याचे मुख्य गाव सर्वात जवळ आहे तो, जो तुमचा नसूही शकतो: तो तपासा, किंवा तुमचा तालुका निवडा."
+      }
+    ],
+    "native_check": "not_done",
+    "attribution": [
+      {
+        "text": "© OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL 1.0"
+      },
+      {
+        "text": "Powered by Geoapify",
+        "url": "https://www.geoapify.com/"
+      }
+    ],
+    "used": false,
+    "notice_version": "n-995e5b592cfd",
+    "lang": "mr"
+  }
+}

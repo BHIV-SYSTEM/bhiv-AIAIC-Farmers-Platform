@@ -1,0 +1,34 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "status_off",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": "no key: reading (2) not asked"
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/places/locate/status"
+  },
+  "status": 200,
+  "answer": {
+    "live_location": {
+      "enabled": false,
+      "why_not": "live_location_off",
+      "readings": null,
+      "decimals": null,
+      "rounding_m": null,
+      "coarse_m": null,
+      "kept_days": null,
+      "keep_enabled": null,
+      "notice_version": null
+    }
+  }
+}

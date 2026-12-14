@@ -1,0 +1,151 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "locate_mp_farmer_en",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": "no key: reading (2) not asked"
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/places/locate",
+    "headers": {
+      "X-AIAIC-Channel": "farmer_app"
+    },
+    "body": {
+      "lat": 22.72,
+      "lon": 75.86,
+      "notice_version": "n-995e5b592cfd",
+      "lang": "en",
+      "purpose": "use_once",
+      "accuracy_m": 5,
+      "device_id": "sample-device-locweb-only"
+    }
+  },
+  "status": 200,
+  "answer": {
+    "point": {
+      "lat": 22.72,
+      "lon": 75.86,
+      "decimals": 3,
+      "rounding_m": 100
+    },
+    "state": "madhya pradesh",
+    "state_from": "nearest_district_centre",
+    "readings": {
+      "aiaic_places": {
+        "answered": false,
+        "why_not": "no_taluka_list",
+        "nearest_talukas": []
+      },
+      "geoapify": {
+        "answered": false,
+        "why_not": "no_key",
+        "state": null,
+        "district_key": null,
+        "taluka": null,
+        "taluka_key": null,
+        "parent_named": false
+      }
+    },
+    "agree": {
+      "district": null,
+      "taluka": null
+    },
+    "choices": {
+      "districts": [
+        {
+          "district_key": "indore",
+          "names": {
+            "en": "indore",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "इंदूर",
+            "hi": "इंदौर"
+          },
+          "from": [
+            "nearest_district_centre"
+          ]
+        },
+        {
+          "district_key": "dewas",
+          "names": {
+            "en": "dewas",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "देवास",
+            "hi": "देवास"
+          },
+          "from": [
+            "nearest_district_centre"
+          ]
+        },
+        {
+          "district_key": "ujjain",
+          "names": {
+            "en": "ujjain",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "उज्जैन",
+            "hi": "उज्जैन"
+          },
+          "from": [
+            "nearest_district_centre"
+          ]
+        }
+      ],
+      "talukas": []
+    },
+    "preselected": null,
+    "notes": [
+      {
+        "code": "phone_location_now",
+        "text": "This is where your phone is now. If your farm is elsewhere, choose your farm's place."
+      },
+      {
+        "code": "confirm_before_use",
+        "text": "Nothing is used until you confirm the place."
+      },
+      {
+        "code": "geoapify_not_answered",
+        "text": "Geoapify could not be asked or did not answer, so only AIAIC's own places are used."
+      },
+      {
+        "code": "state_from_nearest_centre",
+        "text": "AIAIC holds no state boundaries, so the state shown is that of the nearest district centre, and nothing is chosen for you: check the state, and choose your place."
+      },
+      {
+        "code": "madhya_pradesh_district_only",
+        "text": "AIAIC holds no tehsil list for Madhya Pradesh, so only the district can be found here, and none is chosen for you: choose yours."
+      },
+      {
+        "code": "nearest_district_centres",
+        "text": "These are the district centres nearest to this location."
+      }
+    ],
+    "native_check": "not_needed",
+    "attribution": [
+      {
+        "text": "© OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL 1.0"
+      }
+    ],
+    "used": false,
+    "notice_version": "n-995e5b592cfd",
+    "lang": "en"
+  }
+}

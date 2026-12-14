@@ -1656,7 +1656,7 @@ test("S44 AIAIC's abstentions as they came: no recent price, or the newest too o
   }
 });
 
-test("S45 every sample here is the file AIAIC recorded, byte for byte, held by its own family's manifest, and says it is a sample: the storage plans by recording_manifest.sample.json, AIAIC's plant answers (lane PL-S, 6 Dec 2026) by plant_recording_manifest.sample.json; a sample no family names fails", () => {
+test("S45 every sample here is the file AIAIC recorded, byte for byte, held by its own family's manifest, and says it is a sample: the storage plans by recording_manifest.sample.json, AIAIC's plant answers (lane PL-S, 6 Dec 2026) by plant_recording_manifest.sample.json, AIAIC's location answers (lane LOC-ANN, 14 Dec 2026) by location_recording_manifest.sample.json; a sample no family names fails", () => {
   // each family of samples, by its files' names, and the manifest AIAIC's maker wrote for it
   // Held here: each sample's bytes to its family's manifest, and each plant sample synthetic. Not
   // held here: which AIAIC commit the plant manifest names (aiaic.commit), nor that AIAIC's plant
@@ -1665,6 +1665,9 @@ test("S45 every sample here is the file AIAIC recorded, byte for byte, held by i
   const FAMILIES: [RegExp, string][] = [
     [/^storage_plan_/, "recording_manifest.sample.json"],
     [/^plant_one_/, "plant_recording_manifest.sample.json"],
+    // AIAIC's location answers, copied by its maker's --annapoorna (make_location_samples.py; AIAIC's commit in the
+    // manifest's aiaic_commit, which the maker checked holds every text)
+    [/^location_/, "location_recording_manifest.sample.json"],
   ];
   const held: Record<string, Record<string, { sha256: string }>> = {};
   for (const [, manifest] of FAMILIES)
@@ -1677,8 +1680,10 @@ test("S45 every sample here is the file AIAIC recorded, byte for byte, held by i
   const samples = here.filter((n) => !(n in held));
   const storage = samples.filter((n) => n.startsWith("storage_plan_")).length;
   const plant = samples.filter((n) => n.startsWith("plant_one_")).length;
+  const location = samples.filter((n) => n.startsWith("location_")).length;
   ok(storage >= 18, `only ${storage} storage samples`);
   ok(plant >= 81, `only ${plant} plant samples`);
+  ok(location >= 27, `only ${location} location samples`);
   for (const name of samples) {
     const family = FAMILIES.find(([named]) => named.test(name));
     ok(family, `${name} is a sample of no family here`);
@@ -1688,19 +1693,20 @@ test("S45 every sample here is the file AIAIC recorded, byte for byte, held by i
     const text = fs.readFileSync(path.join(FIXTURES, name), "utf-8").replace(/\r\n/g, "\n");
     const sha = createHash("sha256").update(text, "utf-8").digest("hex");
     assert.equal(sha, row.sha256, `${name} is not the file AIAIC recorded`);
-    if (name.startsWith("plant_one_"))
+    if (name.startsWith("plant_one_") || name.startsWith("location_"))
       assert.equal(
         (JSON.parse(text) as { synthetic?: unknown }).synthetic,
         true,
         `${name} says it is synthetic`,
       );
   }
-  // the plant's manifest names no file that is not here
-  for (const name of Object.keys(held["plant_recording_manifest.sample.json"] ?? {}))
-    ok(
-      here.includes(name),
-      `plant_recording_manifest.sample.json names ${name}, which is not here`,
-    );
+  // the plant's and the location's manifests name no file that is not here
+  for (const manifest of [
+    "plant_recording_manifest.sample.json",
+    "location_recording_manifest.sample.json",
+  ])
+    for (const name of Object.keys(held[manifest] ?? {}))
+      ok(here.includes(name), `${manifest} names ${name}, which is not here`);
 });
 
 test("S43 the page's first paint: its title, its four steps and the words that it is reading, never a blank", async () => {

@@ -119,8 +119,13 @@
      "same_state": "true"
     }
    },
-   "sha256": "2a3ea2b317a4eacffb8b7bef34c6ebdf419db43ea4bbdfab1960a4b486e3e93d",
-   "bytes": 12679
+   "sha256": "59c58187998b7dc078f8c01961f62e1f1a89dfe2a035c1f6ca74d621b9612116",
+   "bytes": 15061,
+   "copied_from": {
+    "commit": "38e83920e48e634bc17252db81a57f97dc94d572",
+    "file": "aiaic-frontend/src/test/recorded_transport/transport_nearby_nashik.json",
+    "at": "2026-12-13T11:16:35+00:00"
+   }
   },
   "transport_estimate_lasalgaon_named.json": {
    "recorder": "reports/push2_2026-10-23/W2_record_transport.py",
@@ -151,8 +156,13 @@
      "same_state": "true"
     }
    },
-   "sha256": "c7a6000a89aaf6cfd7d0e903cada70a33d88d69a637b03a10d5ff0cf038bb49d",
-   "bytes": 12194
+   "sha256": "b15b977fde8874d7b15444b0a42ce27e6ac7b27ae088d4444e64b5c6bfecfa57",
+   "bytes": 14546,
+   "copied_from": {
+    "commit": "38e83920e48e634bc17252db81a57f97dc94d572",
+    "file": "aiaic-frontend/src/test/recorded_transport/transport_nearby_satna.json",
+    "at": "2026-12-10T01:43:34+00:00"
+   }
   },
   "transport_estimate_satna_ramnagar_satna_10q.json": {
    "recorder": "reports/push2_2026-10-23/W2_record_transport.py",

@@ -1,0 +1,299 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "notice_mr",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": "no key: reading (2) not asked"
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/places/locate/notice",
+    "query": {
+      "lang": "mr"
+    }
+  },
+  "status": 200,
+  "answer": {
+    "notice_version": "n-995e5b592cfd",
+    "lang": "mr",
+    "native_check": "not_done",
+    "layers": {
+      "farmer": {
+        "title": "तुमचे ठिकाण वापरायचे का?",
+        "translation_line": {
+          "text": "या भाषांतराची तपासणी मूळ भाषिकाने केलेली नाही. इंग्रजी सूचना एक बटण दाबून पाहता येते:",
+          "button": "इंग्रजीत वाचा"
+        },
+        "paragraphs": [
+          "तुमचा फोन AIAIC ला तो आत्ता कुठे आहे हे एकदाच सांगेल: त्याचे अक्षांश आणि रेखांश, तुमच्या फोनवरच सुमारे 100 मीटर पर्यंत कमी अचूक केलेले, आणि ते किती अचूक आहे. AIAIC ते फक्त तुमचा जिल्हा आणि तालुका शोधण्यासाठी वापरते, जे तुम्ही काहीही वापरले जाण्यापूर्वी तपासता आणि बदलू शकता, आणि इथून बाजार समित्या व गोदामांपर्यंतचे प्रवास मोजण्यासाठी. यासाठी ते कमी अचूक केलेला बिंदू, आणि तुमच्याबद्दल दुसरे काहीही नाही, Geoapify ला पाठवू शकते, जी युरोपियन युनियनमधील नकाशा सेवा आहे. तुम्ही \"माझे ठिकाण ठेवा\" निवडल्याशिवाय AIAIC तुमचे ठिकाण साठवत नाही.",
+          "निवड तुमची आहे: त्याशिवाय सर्व काही चालते, आणि तुमचा सल्ला तोच राहतो."
+        ],
+        "buttons": {
+          "use": "माझे ठिकाण वापरा",
+          "choose": "मी स्वतः निवडेन"
+        },
+        "more": "माझ्या ठिकाणाचे काय होते, तुमचे हक्क आणि तक्रार कशी करावी",
+        "contact": "प्रश्न किंवा तक्रारी: {{grievance_officer_name}}, {{grievance_officer_email}}."
+      },
+      "operator": {
+        "title": "या उपकरणाचे ठिकाण वापरायचे का?",
+        "translation_line": {
+          "text": "या भाषांतराची तपासणी मूळ भाषिकाने केलेली नाही. इंग्रजी सूचना एक बटण दाबून पाहता येते:",
+          "button": "इंग्रजीत वाचा"
+        },
+        "paragraphs": [
+          "हे उपकरण AIAIC ला ते आत्ता कुठे आहे हे एकदाच सांगेल: त्याचे अक्षांश आणि रेखांश, या उपकरणावरच सुमारे 100 मीटर पर्यंत कमी अचूक केलेले, आणि ते किती अचूक आहे. AIAIC ते फक्त या सल्ल्यासाठी वापरते: जिल्हा आणि तालुका शोधण्यासाठी, जे तुम्ही काहीही वापरले जाण्यापूर्वी तपासता आणि बदलू शकता, आणि इथून बाजार समित्या व गोदामांपर्यंतचे प्रवास मोजण्यासाठी. यासाठी ते कमी अचूक केलेला बिंदू, आणि तुमच्याबद्दल दुसरे काहीही नाही, Geoapify ला पाठवू शकते, जी युरोपियन युनियनमधील नकाशा सेवा आहे. हे ठिकाण कोणासाठीही ठेवले जात नाही, ना या उपकरणावर ना कोणत्याही खात्यावर; AIAIC फक्त तुम्ही संमती दिल्याची नोंद ठेवते, ठिकाणाशिवाय.",
+          "निवड तुमची आहे: त्याशिवाय सर्व काही चालते, आणि सल्ला तोच राहतो."
+        ],
+        "buttons": {
+          "use": "या उपकरणाचे ठिकाण वापरा",
+          "choose": "मी स्वतः निवडेन"
+        },
+        "more": "या ठिकाणाचे काय होते, तुमचे हक्क आणि तक्रार कशी करावी",
+        "contact": "प्रश्न किंवा तक्रारी: {{grievance_officer_name}}, {{grievance_officer_email}}."
+      },
+      "details": {
+        "title": "तुमचे ठिकाण: AIAIC त्याचे काय करते",
+        "translation_line": {
+          "text": "या भाषांतराची तपासणी मूळ भाषिकाने केलेली नाही. इंग्रजी सूचना एक बटण दाबून पाहता येते:",
+          "button": "इंग्रजीत वाचा"
+        },
+        "sections": [
+          {
+            "section": "responsible",
+            "heading": "जबाबदार कोण.",
+            "paragraphs": [
+              "{{operator_name}}, {{registered_address}}, हे ॲप आणि कृषी संपदा (AIAIC) चालवते, आणि तुमचे ठिकाण कसे वापरले जाते ते ठरवते."
+            ],
+            "items": []
+          },
+          {
+            "section": "used",
+            "heading": "काय वापरले जाते.",
+            "paragraphs": [
+              "तुमच्या फोनचे ठिकाण (अक्षांश आणि रेखांश) आणि तुमचा फोन ते किती अचूक असल्याचे सांगतो, फक्त तुम्ही \"माझे ठिकाण वापरा\" दाबल्यावर. ते तुमच्या फोनमधून बाहेर जाण्यापूर्वी तुमच्या फोनवरच सुमारे 100 मीटर पर्यंत कमी अचूक केले जाते. तुमच्या फोनची उंची, दिशा आणि वेग कधीही पाठवले जात नाहीत. पार्श्वभूमीत काहीही वाचले जात नाही, आणि तुम्ही पुन्हा दाबल्याशिवाय काहीही पुन्हा वाचले जात नाही."
+            ],
+            "items": []
+          },
+          {
+            "section": "purpose",
+            "heading": "कशासाठी.",
+            "paragraphs": [
+              "फक्त यासाठी: (1) तुमच्या सल्ल्यासाठी तुमचा जिल्हा आणि तालुका शोधणे; (2) तुम्ही जिथे आहात तिथून बाजार समिती किंवा गोदामापर्यंतच्या प्रवासाचे अंतर मोजणे, आणि सर्वात जवळच्या शोधणे; (3) तुम्ही \"माझे ठिकाण ठेवा\" निवडल्यास, तुमचा पुढचा सल्ला आणि प्रवास तिथून सुरू करणे. तुमचा सल्ला तुम्ही निश्चित केलेल्या जिल्हा आणि तालुक्यावरून ठरतो; फक्त प्रवासाचे अंतर त्या बिंदूपासून मोजले जाते."
+            ],
+            "items": []
+          },
+          {
+            "section": "happens",
+            "heading": "त्याचे काय होते.",
+            "paragraphs": [],
+            "items": [
+              "AIAIC तुमचा जिल्हा आणि तालुका स्वतःच्या ठिकाणांच्या याद्यांमधून शोधते, आणि ठिकाणाचे नाव सांगण्यासाठी व रस्त्याचे अंतर मोजण्यासाठी कमी अचूक केलेला बिंदू, आणि तुमच्याबद्दल दुसरे काहीही नाही, Geoapify ला देखील पाठवू शकते, जी AIAIC साठी काम करणारी नकाशा सेवा आहे. Geoapify चे सर्व्हर युरोपियन युनियनमध्ये, भारताबाहेर आहेत, आणि ते सांगते की ते सहसा एखादी विनंती एका दिवसापेक्षा जास्त ठेवत नाही. तुमचे नाव, फोन नंबर, खाते आणि इंटरनेट पत्ता त्याला कधीही पाठवला जात नाही.",
+              "तुम्हाला दिसणारा नकाशा OpenStreetMap च्या सर्व्हरवरून येतो: दाखवलेल्या भागाची नकाशा-चित्रे तुमचा फोन त्यांच्याकडे मागतो, त्यामुळे त्यांना तुमच्या फोनचा इंटरनेट पत्ता आणि तो भाग दिसतो.",
+              "तुम्ही \"माझे ठिकाण ठेवा\" निवडल्याशिवाय AIAIC हा बिंदू साठवत नाही. तो तुमच्या उत्तरासाठी वापरला जातो; त्यावरून मोजलेला प्रवास सर्व्हरच्या स्मृतीत एका दिवसापर्यंत राहू शकतो, त्याच्या डिस्कवर कधीही नाही. तुम्ही स्वतः निवडता तेव्हा जसे, तसेच तुम्ही निश्चित केलेले जिल्हा आणि तालुका AIAIC ठेवते, आणि तुम्ही पाहिलेल्या बाजार समितीबद्दल, तुम्ही \"तुमच्या ठिकाणापासून\" मोजले हे, अंतर किंवा बिंदूशिवाय.",
+              "तुम्ही संमती दिल्याची नोंद AIAIC ठेवते: कोणती सूचना, कोणत्या भाषेत, कोणत्या वापरासाठी आणि कोणत्या दिवशी. खाते नसलेल्या फोनवर, हे ॲप तुमच्या फोनवर ठेवत असलेल्या यादृच्छिक ओळख-क्रमांकापासून बनवलेला एक कोड तुमच्या नावाऐवजी वापरला जातो. या नोंदीत तुमचे ठिकाण कधीही नसते. ती तिच्या शेवटच्या वापरानंतर एका वर्षाने, किंवा तुम्ही संमती मागे घेतल्यानंतर एका वर्षाने पुसली जाते; तुम्ही तुमचे खाते पुसल्यास, ती त्या वर्षभर तुमच्या खात्याशिवाय राहते.",
+              "AIAIC दररोज मोजते की प्रत्येक जिल्हा आणि तालुक्यात किती वेळा ठिकाणे शोधली, ठेवली, वापरली किंवा विसरली गेली; या मोजणीत कोणतीही व्यक्ती किंवा कोणताही बिंदू नसतो."
+            ]
+          },
+          {
+            "section": "keep",
+            "heading": "तुम्ही ते ठेवल्यास.",
+            "paragraphs": [
+              "तुम्ही \"माझे ठिकाण ठेवा\" निवडल्यास, कमी अचूक केलेला बिंदू, तुमचा जिल्हा आणि तालुका, आणि तुम्ही संमती दिलेला दिवस तुमचा पुढचा सल्ला आणि प्रवास सुरू करण्यासाठी ठेवले जातात: तुम्ही साइन इन असताना तुमच्या AIAIC खात्यावर, किंवा नसताना फक्त या फोनवर. कोणत्याही बॅकअप प्रतीत ते नसते. तुम्ही \"माझे ठिकाण विसरा\" दाबल्यावर, तुमचे खाते पुसल्यावर, तुमच्या ब्राउझरमधून या ॲपचा डेटा साफ केल्यावर (फक्त या फोनवर ठेवलेले ठिकाण), आणि 12 महिने न वापरल्यावर ते काढले जातात."
+            ],
+            "items": []
+          },
+          {
+            "section": "sees",
+            "heading": "ते कोण पाहते.",
+            "paragraphs": [
+              "तुम्ही. AIAIC च्या पानांवर त्याच्या चमूला, प्रत्येक शेतकऱ्यासाठी असते तसा, तुमचा जिल्हा आणि तालुका दिसतो, आणि तुम्ही ठिकाण ठेवले आहे का व कोणत्या दिवशी; ते तुमच्यासाठी सल्ला तपासतात तेव्हा, त्यांना तुमच्या ठेवलेल्या ठिकाणापासून मोजलेली प्रवासाची अंतरे दिसतात, आणि AIAIC ची पाने त्यांना ठिकाण स्वतः कधीही दाखवत नाहीत. AIAIC चा सर्व्हर चालवणारे लोक त्याचा डेटाबेस उघडू शकतात, जिथे ठेवलेले ठिकाण असते, जसे ते AIAIC ठेवत असलेले इतर सर्व काही उघडू शकतात. खरेदीदार, वाहतूक आणि इतर भागीदार, आणि AIAIC सोबत काम करणाऱ्या संस्थांचे अधिकारी तुमचे ठिकाण कधीही पाहत नाहीत: तुम्ही स्वीकारलेल्या ऑर्डरसाठी, भागीदाराला तुमच्या यादीत नमूद केलेला जिल्हा आणि तालुका दिसतो."
+            ],
+            "items": []
+          },
+          {
+            "section": "operators",
+            "heading": "AIAIC च्या ऑपरेटरांच्या पानांवर.",
+            "paragraphs": [
+              "तिथे बटण या उपकरणाचे ठिकाण त्या सल्ल्यासाठी एकदाच वापरते. ते कोणासाठीही ठेवले जात नाही, आणि \"माझे ठिकाण ठेवा\" दिले जात नाही. उपकरण वापरणाऱ्या व्यक्तीने संमती दिल्याची नोंदच फक्त AIAIC ठेवते (त्यांचे खाते किंवा, साइन इन नसलेल्या उपकरणावर, ब्राउझर त्या उपकरणावर ठेवत असलेल्या यादृच्छिक ओळख-क्रमांकापासून बनवलेला कोड; सूचनेची आवृत्ती, भाषा आणि दिवस), ठिकाण कधीही नाही."
+            ],
+            "items": []
+          },
+          {
+            "section": "rights",
+            "heading": "तुमची निवड आणि तुमचे हक्क.",
+            "paragraphs": [
+              "तुमचे ठिकाण देणे ऐच्छिक आहे; त्याशिवायही तुमचा सल्ला तोच राहतो. तुम्ही 18 वर्षांपेक्षा लहान असल्यास, इथे तुमचे ठिकाण वापरू नका: तुमचे ठिकाण स्वतः निवडा.",
+              "तुमचे ठेवलेले ठिकाण ते जिथे वापरले जाते तिथे तुम्ही पाहू शकता, आणि तुमचे ठिकाण पुन्हा निवडून ते बदलू शकता. तुम्ही संमती जितक्या सहज दिली तितक्याच सहज ती कधीही मागे घेऊ शकता: तुमच्या ठेवलेल्या ठिकाणाच्या प्रत्येक वापराशेजारी आणि, साइन इन असताना, तुमच्या खात्यात \"माझे ठिकाण विसरा\" दाबा. त्यानंतर ठेवलेले ठिकाण लगेच पुसले जाते, आणि AIAIC ते पुन्हा वापरत नाही व त्यावरून Geoapify ला काहीही पाठवत नाही. जे ठिकाण फक्त या फोनवर ठेवलेले आहे, त्यापासून आधीच मोजलेला प्रवास, कोणत्याही वापरानंतर असतो तसा, सर्व्हरच्या स्मृतीत एका दिवसापर्यंत राहू शकतो.",
+              "AIAIC कडे तुमच्याबद्दल जे आहे ते पाहण्यासाठी, दुरुस्त करण्यासाठी किंवा पुसण्यासाठी, किंवा कोणत्याही प्रश्नासाठी किंवा तक्रारीसाठी, तक्रार निवारण अधिकाऱ्यांना लिहा, {{grievance_officer_name}}, {{grievance_officer_email}}.",
+              "14 मे 2027 पासून, तक्रार निवारण अधिकाऱ्यांनी तुमची तक्रार सोडवली नाही, तर तुम्ही भारतीय डेटा संरक्षण मंडळाकडेही तक्रार करू शकता."
+            ],
+            "items": []
+          }
+        ],
+        "policy": "संपूर्ण गोपनीयता धोरण: {{privacy_link}}."
+      },
+      "keep": {
+        "account": "माझे ठिकाण ठेवा: पुढच्या वेळेसाठी माझ्या AIAIC खात्यासोबत (जिल्हा, तालुका आणि सुमारे 100 मीटर पर्यंत कमी अचूक केलेला बिंदू). 12 महिने न वापरल्यास काढले जाते; मला ते कधीही विसरता येईल.",
+        "phone": "माझे ठिकाण ठेवा: पुढच्या वेळेसाठी फक्त या फोनवर (जिल्हा, तालुका आणि सुमारे 100 मीटर पर्यंत कमी अचूक केलेला बिंदू). हा फोन वापरणारे कोणीही ते पाहू शकतात. 12 महिने न वापरल्यास काढले जाते; मला ते कधीही विसरता येईल."
+      }
+    },
+    "buttons": {
+      "use_my_location": "माझे ठिकाण वापरा",
+      "choose_myself": "मी स्वतः निवडेन",
+      "use_this_device": "या उपकरणाचे ठिकाण वापरा",
+      "keep": "माझे ठिकाण ठेवा",
+      "forget": "माझे ठिकाण विसरा",
+      "read_in_english": "इंग्रजीत वाचा"
+    },
+    "labels": {
+      "from_your_location": "तुमच्या ठिकाणापासून"
+    },
+    "english": {
+      "layers": {
+        "farmer": {
+          "title": "Use your location?",
+          "translation_line": null,
+          "paragraphs": [
+            "Your phone will tell AIAIC where it is now, once: its latitude and longitude, rounded on your phone to about 100 metres, and how exact it is. AIAIC uses it only to find your district and taluka, which you check and can change before anything is used, and to measure trips from here to mandis and warehouses. To do this it may send the rounded point, and nothing else about you, to Geoapify, a maps service in the European Union. AIAIC does not save your location unless you choose \"Keep my location\".",
+            "It is your choice: everything works without it, and your advice is the same."
+          ],
+          "buttons": {
+            "use": "Use my location",
+            "choose": "I will choose myself"
+          },
+          "more": "What happens to my location, your rights and how to complain",
+          "contact": "Questions or complaints: {{grievance_officer_name}}, {{grievance_officer_email}}."
+        },
+        "operator": {
+          "title": "Use this device's location?",
+          "translation_line": null,
+          "paragraphs": [
+            "This device will tell AIAIC where it is now, once: its latitude and longitude, rounded on this device to about 100 metres, and how exact it is. AIAIC uses it only for this advice: to find the district and taluka, which you check and can change before anything is used, and to measure trips from here to mandis and warehouses. To do this it may send the rounded point, and nothing else about you, to Geoapify, a maps service in the European Union. The location is not kept for anyone, on this device or on any account; AIAIC keeps only a record that you agreed, without the location.",
+            "It is your choice: everything works without it, and the advice is the same."
+          ],
+          "buttons": {
+            "use": "Use this device's location",
+            "choose": "I will choose myself"
+          },
+          "more": "What happens to the location, your rights and how to complain",
+          "contact": "Questions or complaints: {{grievance_officer_name}}, {{grievance_officer_email}}."
+        },
+        "details": {
+          "title": "Your location: what AIAIC does with it",
+          "translation_line": null,
+          "sections": [
+            {
+              "section": "responsible",
+              "heading": "Who is responsible.",
+              "paragraphs": [
+                "{{operator_name}}, {{registered_address}}, runs this app and Krishi Sampada (AIAIC), and decides how your location is used."
+              ],
+              "items": []
+            },
+            {
+              "section": "used",
+              "heading": "What is used.",
+              "paragraphs": [
+                "Your phone's location (latitude and longitude) and how exact your phone says it is, only when you press \"Use my location\". It is rounded on your phone to about 100 metres before it leaves your phone. Your phone's height, direction and speed are never sent. Nothing is read in the background, and nothing is read again unless you press again."
+              ],
+              "items": []
+            },
+            {
+              "section": "purpose",
+              "heading": "What for.",
+              "paragraphs": [
+                "Only these: (1) to find your district and taluka for your advice; (2) to measure the distance of a trip from where you are to a mandi or a warehouse, and to find the nearest ones; (3) if you choose \"Keep my location\", to start your next advice and trips from it. Your advice is worked out from the district and taluka you confirm; only a trip's distance is measured from the point."
+              ],
+              "items": []
+            },
+            {
+              "section": "happens",
+              "heading": "What happens to it.",
+              "paragraphs": [],
+              "items": [
+                "AIAIC finds your district and taluka from its own lists of places, and may also send the rounded point, and nothing else about you, to Geoapify, a maps service that works for AIAIC, to name the place and to measure road distances. Geoapify's servers are in the European Union, outside India, and it says it normally keeps a request for no more than a day. Your name, phone number, account and internet address are never sent to it.",
+                "The map you see is drawn from OpenStreetMap's servers: your phone asks them for the map pictures of the area shown, so they see your phone's internet address and that area.",
+                "AIAIC does not save the point unless you choose \"Keep my location\". It is used for your answer; a trip measured from it can stay in the server's memory for up to a day, never on its disk. AIAIC keeps the district and taluka you confirmed, as when you choose them yourself, and, for a mandi you look at, that you measured \"from your location\", without the distance or the point.",
+                "AIAIC keeps a record that you agreed: which notice, in which language, for which use, and on which day. On a phone without an account, a code made from the random id this app keeps on your phone stands in for your name. The record never holds your location. It is deleted a year after its last use, or a year after you withdraw; if you erase your account, it stays that year without your account.",
+                "AIAIC counts, each day, how many times locations were found, kept, used or forgotten in each district and taluka, with no person and no point."
+              ]
+            },
+            {
+              "section": "keep",
+              "heading": "If you keep it.",
+              "paragraphs": [
+                "If you choose \"Keep my location\", the rounded point, your district and taluka, and the day you agreed are kept to start your next advice and trips: on your AIAIC account when you are signed in, or only on this phone when you are not. No backup copy holds it. They are removed when you press \"Forget my location\", when you erase your account, when you clear this app's data from your browser (a place kept only on this phone), and after 12 months unused."
+              ],
+              "items": []
+            },
+            {
+              "section": "sees",
+              "heading": "Who sees it.",
+              "paragraphs": [
+                "You. On AIAIC's pages its team sees your district and taluka, as for every farmer, and whether you kept a place and on which day; when they check advice for you, they see trip distances measured from your kept place, and AIAIC's pages never show them the location itself. The people who run AIAIC's server can open its database, where a kept place is held, as they can open everything else AIAIC keeps. Buyers, transport and other partners, and the officers of organisations working with AIAIC never see your location: for an order you accepted, a partner sees the district and taluka your listing names."
+              ],
+              "items": []
+            },
+            {
+              "section": "operators",
+              "heading": "On AIAIC's operators' pages.",
+              "paragraphs": [
+                "There the button uses this device's location, once, for that advice. It is not kept for anyone, and \"Keep my location\" is not offered. AIAIC keeps only the record that the person using the device agreed (their account or, on a device not signed in, a code made from the random id the browser keeps on that device; the notice's version, the language and the day), never the location."
+              ],
+              "items": []
+            },
+            {
+              "section": "rights",
+              "heading": "Your choice and your rights.",
+              "paragraphs": [
+                "Sharing your location is optional; your advice is the same without it. If you are under 18, do not use your location here: choose your place yourself.",
+                "You can see your kept place wherever it is used, and change it by choosing your place again. You can withdraw at any time, as easily as you agreed: press \"Forget my location\", beside every use of your kept place and, when signed in, in your account. The kept place is then deleted at once, and AIAIC uses it no more and sends nothing more from it to Geoapify. A trip already measured from a place kept only on this phone can stay in the server's memory for up to a day, as after any use.",
+                "To see, correct or erase what AIAIC holds about you, or for any question or complaint, write to the grievance officer, {{grievance_officer_name}}, {{grievance_officer_email}}.",
+                "From 14 May 2027, if the grievance officer does not resolve your complaint, you can also complain to the Data Protection Board of India."
+              ],
+              "items": []
+            }
+          ],
+          "policy": "The full privacy policy: {{privacy_link}}."
+        },
+        "keep": {
+          "account": "Keep my location with my AIAIC account for next time (district, taluka and a point rounded to about 100 metres). Removed after 12 months unused; I can forget it at any time.",
+          "phone": "Keep my location only on this phone for next time (district, taluka and a point rounded to about 100 metres). Anyone who uses this phone can see it. Removed after 12 months unused; I can forget it at any time."
+        }
+      },
+      "buttons": {
+        "use_my_location": "Use my location",
+        "choose_myself": "I will choose myself",
+        "use_this_device": "Use this device's location",
+        "keep": "Keep my location",
+        "forget": "Forget my location",
+        "read_in_english": "Read it in English"
+      },
+      "labels": {
+        "from_your_location": "from your location"
+      }
+    },
+    "app_fills": [
+      "operator_name",
+      "registered_address",
+      "grievance_officer_name",
+      "grievance_officer_email",
+      "privacy_link"
+    ],
+    "engine_filled": {
+      "decimals": 3,
+      "rounding_m": 100,
+      "kept_days": 365,
+      "board_line": true
+    }
+  }
+}

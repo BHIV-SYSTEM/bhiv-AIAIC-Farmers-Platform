@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/push2_2026-10-23/W2_record_transport.py",
     "route": "GET /transport/nearby-mandis",
-    "at": "2026-11-06T11:44:54+00:00",
+    "at": "2026-12-10T01:43:34+00:00",
     "status": 200,
     "request": {
       "params": {
@@ -189,6 +189,35 @@
         }
       },
       {
+        "mandi": "Devandranagar APMC",
+        "also_named": [
+          "Devandranagar"
+        ],
+        "state": "madhya pradesh",
+        "district_key": "panna",
+        "also_filed_under": [],
+        "place": "Devendranagar",
+        "lat": 24.61598,
+        "lon": 80.37857,
+        "located_by": "mandi_town",
+        "point_kind": "town",
+        "place_class": "town",
+        "area": "urban",
+        "geocoder": "nominatim",
+        "geocoded_on": "2026-12-09",
+        "straight_km": 45.9,
+        "road_km_estimate": 59.7,
+        "names": {
+          "en": "Devandranagar APMC",
+          "translated": {
+            "mr": false,
+            "hi": false
+          },
+          "mr": "Devandranagar बाजार समिती",
+          "hi": "Devandranagar मंडी"
+        }
+      },
+      {
         "mandi": "Ramnagar APMC",
         "also_named": [],
         "state": "madhya pradesh",
@@ -361,42 +390,13 @@
           "mr": "Pawai बाजार समिती",
           "hi": "पवई मंडी"
         }
-      },
-      {
-        "mandi": "Umariya APMC",
-        "also_named": [
-          "Umariya"
-        ],
-        "state": "madhya pradesh",
-        "district_key": "umaria",
-        "also_filed_under": [],
-        "place": "Umariya",
-        "lat": 23.80665,
-        "lon": 80.94642,
-        "located_by": "mandi_town",
-        "point_kind": "area_centre",
-        "place_class": "unknown",
-        "area": "unknown",
-        "geocoder": "nominatim",
-        "geocoded_on": "2026-10-23",
-        "straight_km": 85.7,
-        "road_km_estimate": 111.4,
-        "names": {
-          "en": "Umariya APMC",
-          "translated": {
-            "mr": true,
-            "hi": true
-          },
-          "mr": "उमरिया बाजार समिती",
-          "hi": "उमरिया मंडी"
-        }
       }
     ],
     "count": 12,
     "held": {
-      "mandis": 927,
-      "at_their_own_town": 485,
-      "at_their_district_centre": 442
+      "mandis": 736,
+      "at_their_own_town": 572,
+      "at_their_district_centre": 164
     },
     "distance_is": "straight line between the two points, in km; road_km_estimate is that x 1.3, an estimate. GET /transport/estimate gives the road distance when one can be had.",
     "attribution": [
@@ -407,9 +407,9 @@
       }
     ],
     "points_source": {
-      "built_on": "2026-10-29",
+      "built_on": "2026-12-10",
       "title": "District centres and mandi towns of Maharashtra and Madhya Pradesh: points, place classes, sources",
-      "rule": "A name is read to its town (a sub-yard 'X(Y)' tries Y, then X). An answer is kept only when it is a settlement, an administrative area or a marketplace in the mandi's state, the geocoder's own district for it is the mandi's district (or the district it was carved from), or, where it names none, the mandi's district centre is the nearest one, and it lies within 200 km of that centre; a Geoapify answer must also carry the town's own name. Where the mandi's town is one of its district's official talukas (Maharashtra), an answer whose own taluka (the geocoder's county) names another taluka is refused (since 29 Oct 2026). Anything else is refused, never guessed."
+      "rule": "A name is read to its town (a sub-yard 'X(Y)' tries Y, then X; a Y that names the mandi's own district says which district and is not a town: only X, since 9 Dec 2026). An answer is kept only when it is a settlement, an administrative area or a marketplace in the mandi's state, the geocoder's own district for it is the mandi's district (or the district it was carved from), or, where it names none, the mandi's district centre is the nearest one, and it lies within 200 km of that centre; a Geoapify answer must also carry the town's own name, by the name rule below (the Nominatim answers kept on 23 Oct 2026 were judged without a name check and are not judged again: a name check on them would remove placed rows whose answer bears another name, renamed towns among them, which the rule's own evidence cannot settle). Where the mandi's town is one of its district's official talukas (Maharashtra), an answer whose own taluka (the geocoder's county) names another taluka is refused (since 29 Oct 2026). Anything else is refused, never guessed. A row the rules above refuse and the reviewed table (engine/transport/data/ask_as_reviewed.csv) names is asked again, from the cache, by the name the table gives (an official taluka's name, or the name of an OpenStreetMap object read by hand), with its district, then with its state only, then with each district carved out of its district; and kept only by the same rules: a settlement, an administrative area or a marketplace in the state, never a whole district or taluka; the geocoder's district the row's, or the one it was carved from or carved out of it, or none named and the row's district centre the nearest; within 200 km of that centre; the asked name by the name rule; in the official taluka the table gives (Maharashtra), the geocoder's county naming no other taluka; and then, among the places these rules leave (a same-named place of another taluka is never one of them), where several lie more than 5 km apart, only the one town among them, else none. The table holds no coordinate; a row it does not place stays refused with its own reason, and the attempt is listed here. THE NAME RULE (one for every points builder since 9 Dec 2026, engine/transport/place_name_rule.py): an answer names the place asked when one of the names it carries (a Nominatim answer's name and, asked with namedetails, its other name tags; a Geoapify answer's name, city, town, village, hamlet and suburb), folded, equals the asked name, folded: letters only, lower case, the administrative words a geocoder or a list adds dropped (taluka, tahsil, tehsil, taluk, sub-district, sub-division, district, rural, urban, city, town: Geoapify's 'Ramtek Town' names Ramtek), a bracket's words kept ('Arvi (Lahan)' is not Arvi), and the spellings iya/ia, ee/i, oo/u, w/v and aa/a made one. Nothing looser: 'Chikhali Budruk' is not Chikhali, and another spelling of an official name ('Chopada' for Chopda) is asked again only by the name a reviewed table gives, never by a looser fold."
     }
   }
 }

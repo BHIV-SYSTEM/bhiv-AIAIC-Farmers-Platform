@@ -1,0 +1,265 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "locate_differ_farmer_en",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": {
+        "file": "engine/tests/data/geoapify_reverse/reverse_2026-10-23.sample.json",
+        "sha256": "3142e06bb57976a3ceb4bbbcd766fdcd67e53b30512024e2e5041531385aab22",
+        "answer_at": [
+          "19.07600",
+          "72.87770"
+        ],
+        "synthetic": false
+      }
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/places/locate",
+    "headers": {
+      "X-AIAIC-Channel": "farmer_app"
+    },
+    "body": {
+      "lat": 19.076,
+      "lon": 72.878,
+      "notice_version": "n-995e5b592cfd",
+      "lang": "en",
+      "purpose": "use_once",
+      "accuracy_m": 5,
+      "device_id": "sample-device-locweb-only"
+    }
+  },
+  "status": 200,
+  "answer": {
+    "point": {
+      "lat": 19.076,
+      "lon": 72.878,
+      "decimals": 3,
+      "rounding_m": 100
+    },
+    "state": "maharashtra",
+    "state_from": "geoapify",
+    "readings": {
+      "aiaic_places": {
+        "answered": true,
+        "why_not": null,
+        "nearest_talukas": [
+          {
+            "state": "maharashtra",
+            "district_key": "thane",
+            "taluka": "Thane",
+            "taluka_key": "thane",
+            "names": {
+              "en": "Thane",
+              "mr": "ठाणे",
+              "hi": "ठाणे",
+              "translated": {
+                "mr": true,
+                "hi": true
+              }
+            },
+            "located_by": "district_centre_town",
+            "km": 19.0
+          },
+          {
+            "state": "maharashtra",
+            "district_key": "raigad",
+            "taluka": "Uran",
+            "taluka_key": "uran",
+            "names": {
+              "en": "Uran",
+              "translated": {
+                "mr": true,
+                "hi": true
+              },
+              "mr": "उरण",
+              "hi": "उरण"
+            },
+            "located_by": "taluka_town",
+            "km": 22.6
+          },
+          {
+            "state": "maharashtra",
+            "district_key": "raigad",
+            "taluka": "Panvel",
+            "taluka_key": "panvel",
+            "names": {
+              "en": "Panvel",
+              "translated": {
+                "mr": true,
+                "hi": true
+              },
+              "mr": "पनवेल",
+              "hi": "पनवेल"
+            },
+            "located_by": "taluka_town",
+            "km": 27.4
+          }
+        ]
+      },
+      "geoapify": {
+        "answered": true,
+        "why_not": null,
+        "state": "maharashtra",
+        "district_key": "mumbai sub",
+        "taluka": null,
+        "taluka_key": null,
+        "parent_named": false
+      }
+    },
+    "agree": {
+      "district": false,
+      "taluka": null
+    },
+    "choices": {
+      "districts": [
+        {
+          "district_key": "mumbai sub",
+          "names": {
+            "en": "Mumbai Suburban",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "मुंबई उपनगर",
+            "hi": "मुंबई उपनगर"
+          },
+          "from": [
+            "geoapify"
+          ]
+        },
+        {
+          "district_key": "thane",
+          "names": {
+            "en": "thane",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "ठाणे",
+            "hi": "ठाणे"
+          },
+          "from": [
+            "aiaic_places"
+          ]
+        },
+        {
+          "district_key": "raigad",
+          "names": {
+            "en": "raigad",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "रायगड",
+            "hi": "रायगड"
+          },
+          "from": [
+            "aiaic_places"
+          ]
+        }
+      ],
+      "talukas": [
+        {
+          "district_key": "thane",
+          "taluka": "Thane",
+          "taluka_key": "thane",
+          "names": {
+            "en": "Thane",
+            "mr": "ठाणे",
+            "hi": "ठाणे",
+            "translated": {
+              "mr": true,
+              "hi": true
+            }
+          },
+          "from": [
+            "aiaic_places"
+          ],
+          "km": 19.0,
+          "located_by": "district_centre_town"
+        },
+        {
+          "district_key": "raigad",
+          "taluka": "Uran",
+          "taluka_key": "uran",
+          "names": {
+            "en": "Uran",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "उरण",
+            "hi": "उरण"
+          },
+          "from": [
+            "aiaic_places"
+          ],
+          "km": 22.6,
+          "located_by": "taluka_town"
+        },
+        {
+          "district_key": "raigad",
+          "taluka": "Panvel",
+          "taluka_key": "panvel",
+          "names": {
+            "en": "Panvel",
+            "translated": {
+              "mr": true,
+              "hi": true
+            },
+            "mr": "पनवेल",
+            "hi": "पनवेल"
+          },
+          "from": [
+            "aiaic_places"
+          ],
+          "km": 27.4,
+          "located_by": "taluka_town"
+        }
+      ]
+    },
+    "preselected": null,
+    "notes": [
+      {
+        "code": "phone_location_now",
+        "text": "This is where your phone is now. If your farm is elsewhere, choose your farm's place."
+      },
+      {
+        "code": "confirm_before_use",
+        "text": "Nothing is used until you confirm the place."
+      },
+      {
+        "code": "nearest_taluka_town",
+        "text": "AIAIC holds no taluka boundaries, so the taluka shown is the one whose main town is nearest, which may not be yours: check it, or choose your own."
+      },
+      {
+        "code": "districts_differ",
+        "text": "AIAIC's own places and Geoapify name different districts, so none is chosen for you: choose yours."
+      }
+    ],
+    "native_check": "not_needed",
+    "attribution": [
+      {
+        "text": "© OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL 1.0"
+      },
+      {
+        "text": "Powered by Geoapify",
+        "url": "https://www.geoapify.com/"
+      }
+    ],
+    "used": false,
+    "notice_version": "n-995e5b592cfd",
+    "lang": "en"
+  }
+}
