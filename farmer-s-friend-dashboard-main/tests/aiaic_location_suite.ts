@@ -2598,7 +2598,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       "never the time or your location, and none for an answer to words that read as distress",
       `your last ${app.storage.SEARCHES_KEPT} within ${app.storage.SEARCHES_DAYS} days`,
       "a mark made from your account's username (never the username itself), so that only your account is offered them",
-      "those kept while nobody is signed in are offered to anyone who uses this phone without signing in",
+      "those kept while nobody is signed in are offered to no one, as selling needs an account",
       "when you sign out or erase your account",
     ])
       ok(searches.includes(part), `her searches: ${part}`);
