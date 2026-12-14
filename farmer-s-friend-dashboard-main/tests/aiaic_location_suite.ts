@@ -49,6 +49,12 @@ const ok: (value: unknown, message: string) => asserts value = (value, message) 
   assert.equal(Boolean(value), true, message);
 };
 
+/** Nothing drawn there. A boolean check: Node 22's strict equal, given a message, still diffs its two values, and on a
+ * jsdom element (its React fiber links reach the whole page) that diff dies and the failure's message is lost. */
+const none = (el: Element | null | undefined, message: string) => {
+  assert.equal(el === null || el === undefined, true, message);
+};
+
 // ------------------------------------------------------------------------------- the guard: nothing leaves
 
 let standinPort = -1;
@@ -205,6 +211,7 @@ async function loadApp() {
   const business = await import("../src/lib/business");
   const reader = await import("../src/lib/plant-answer");
   const button = await import("../src/components/farm/location/StartFromPhoto");
+  const pick = await import("../src/components/farm/PhotoPick");
   const kept = await import("../src/components/farm/location/KeptPlace");
   const card = await import("../src/components/farm/aiaic/TransportCostCard");
   const routeMap = await import("../src/components/farm/aiaic/route-map");
@@ -231,6 +238,7 @@ async function loadApp() {
     business,
     reader,
     button,
+    pick,
     kept,
     card,
     routeMap,
@@ -1173,7 +1181,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       try {
         await press(m.container, "loc-open");
         await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
-        assert.equal(by(m.container, "loc-photo-step"), null, "no photo step");
+        none(by(m.container, "loc-photo-step"), "no photo step");
         ok(by(m.container, "loc-photo-off"), "said why");
         await press(m.container, "loc-notice-use");
         await until("the confirm step", () => Boolean(by(m.container, "loc-confirm-use")));
@@ -1241,7 +1249,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         await press(m.container, "loc-notice-use");
         await until("the confirm step", () => Boolean(by(m.container, "loc-confirm")));
         ok(m.container.querySelector('[data-code="outside_both_states"]'), "AIAIC's note said");
-        assert.equal(by(m.container, "loc-district"), null, "no district offered");
+        none(by(m.container, "loc-district"), "no district offered");
         await press(m.container, "loc-go-on");
         assert.deepEqual(
           rowOf(m.container, "place"),
@@ -1278,7 +1286,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         await until("the crop step", () => Boolean(by(m.container, "loc-crop")));
         assert.equal(geo.asked.length, 0, "the browser never asked");
         assert.equal(named("locateMe").length, 0, "AIAIC never asked of her place");
-        assert.equal(by(m.container, "pf-choice"), null, "no list: nothing to press");
+        none(by(m.container, "pf-choice"), "no list: nothing to press");
         await press(m.container, "loc-crop-go-on");
         assert.deepEqual(
           rowOf(m.container, "place"),
@@ -1312,8 +1320,8 @@ function suite(app: App, window: Window & typeof globalThis) {
         await until("the confirm step", () => Boolean(by(m.container, "loc-confirm-use")));
         await press(m.container, "loc-confirm-use");
         await until("the crisis card", () => Boolean(by(m.container, "loc-crisis")));
-        assert.equal(by(m.container, "loc-done"), null, "no indicator");
-        assert.equal(by(m.container, "pf-card"), null, "no card of the check");
+        none(by(m.container, "loc-done"), "no indicator");
+        none(by(m.container, "pf-card"), "no card of the check");
         assert.equal(m.done.length, 0, "nothing given to her form");
       } finally {
         await m.unmount();
@@ -1533,7 +1541,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     await inStart(async () => {
       const m = await mountThis("en", h(app.kept.MyLocation, {}));
       try {
-        assert.equal(by(m.container, "my-location"), null, "a guest who keeps none: nothing");
+        none(by(m.container, "my-location"), "a guest who keeps none: nothing");
       } finally {
         await m.unmount();
       }
@@ -1559,9 +1567,8 @@ function suite(app: App, window: Window & typeof globalThis) {
           ),
           "its days, AIAIC's",
         );
-        assert.equal(
+        none(
           by(m.container, "my-location-consents"),
-          null,
           "a guest's agreements are not shown here (none is hers to read)",
         );
         assert.equal(
@@ -1643,13 +1650,9 @@ function suite(app: App, window: Window & typeof globalThis) {
             await press(m.container, "my-location-forget");
             await until("forgotten", () => Boolean(by(m.container, "my-location-forgotten")));
             assert.equal(named("forgetMyLocation").length, 2, "asked of AIAIC each press");
-            assert.equal(by(m.container, "my-location-kept"), null, "no place shown");
+            none(by(m.container, "my-location-kept"), "no place shown");
             assert.equal(app.my.heldPoint(), null, "the held point let go");
-            assert.equal(
-              by(m.container, "my-location-none"),
-              null,
-              "no second line once forgotten",
-            );
+            none(by(m.container, "my-location-none"), "no second line once forgotten");
           }
         } finally {
           await m.unmount();
@@ -1676,7 +1679,7 @@ function suite(app: App, window: Window & typeof globalThis) {
           words("en", "aiaic.location.consent.none"),
           "no agreement",
         );
-        assert.equal(by(m.container, "my-location-forget"), null, "nothing to forget");
+        none(by(m.container, "my-location-forget"), "nothing to forget");
       } finally {
         await m.unmount();
       }
@@ -1905,7 +1908,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     await withCard("en", async (root) => {
       await until("let go, said", () => Boolean(by(root, "trip-fell-back")));
       assert.equal(app.my.heldPoint(), null, "her point under the old notice let go");
-      assert.equal(by(root, "trip-keep-again"), null, "no keep box for a point she confirmed");
+      none(by(root, "trip-keep-again"), "no keep box for a point she confirmed");
     });
     fresh();
     phoneCopy(3, 40);
@@ -1971,7 +1974,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         ["keep_phone n-000000000000", "none", `keep_phone ${NOTICE_VERSION}`],
         "asked under the old notice; from her district while the keep box waits (never an empty card); then from her copy kept anew",
       );
-      assert.equal(by(root, "trip-keep-again"), null, "the box gone once kept");
+      none(by(root, "trip-keep-again"), "the box gone once kept");
     });
 
     // (5) AIAIC says off: no start, as before
@@ -2095,13 +2098,224 @@ function suite(app: App, window: Window & typeof globalThis) {
           "Kudal",
           "the taluka filled",
         );
-        assert.equal(by(m.container, "ask-fill-place"), null, "no line at the district");
-        assert.equal(by(m.container, "ask-fill-crop"), null, "no line at the crop");
+        none(by(m.container, "ask-fill-place"), "no line at the district");
+        none(by(m.container, "ask-fill-crop"), "no line at the crop");
       } finally {
         await m.unmount();
       }
     });
   });
+
+  // ============================================================================ L19: a photo dropped (LA-PHOTO)
+
+  type Transfer = { files: File[]; types: string[]; dropEffect: string; effectAllowed: string };
+  /** One drag event on an element, as a browser sends it with its files (jsdom has no DataTransfer of its own). */
+  const drag = (el: Element, type: string, files: File[]) => {
+    const transfer: Transfer = {
+      files,
+      types: ["Files"],
+      dropEffect: "none",
+      effectAllowed: "all",
+    };
+    const ev = new window.Event(type, { bubbles: true, cancelable: true });
+    Object.defineProperty(ev, "dataTransfer", { value: transfer });
+    el.dispatchEvent(ev);
+    return { ev, transfer };
+  };
+  /** Files dragged over an element and dropped on it; whether the ring showed while they were over it. */
+  const dropOn = async (el: Element, files: File[]) => {
+    const seen: { over?: ReturnType<typeof drag>; dropped?: ReturnType<typeof drag> } = {};
+    await act(async () => {
+      drag(el, "dragenter", files);
+      seen.over = drag(el, "dragover", files);
+    });
+    const ring = el.hasAttribute("data-over");
+    await act(async () => {
+      seen.dropped = drag(el, "drop", files);
+    });
+    await settle(60);
+    ok(seen.over && seen.dropped, "dragged and dropped");
+    return { ring, over: seen.over, dropped: seen.dropped };
+  };
+
+  test("L19 a photo dropped on her two photo buttons (LA-PHOTO): the first file dropped is taken only when it is a JPEG, PNG or WebP, as one she chose; any other (a PDF, a HEIC, a GIF, a JPEG second after a PDF) is refused by its name and never given on; the browser never opens what she drops in place of her page; the ring does not flicker over the buttons; camera and gallery kept with the file boxes' own list; the hint and the refusal in Marathi and Hindi with no Latin letter outside the file's name; at the button's photo step the dropped photo is the one checked; her only file boxes are these", async () => {
+    const PP = app.pick.PhotoPick;
+    const photo = (name: string, type = "image/jpeg") =>
+      new window.File([PHOTO_BYTES], name, { type });
+    const other = (name: string, type: string) => new window.File(["%PDF-1.4"], name, { type });
+    const PDF = "application/pdf";
+    const taken: File[] = [];
+    const m = await mountThis("en", h(PP, { testid: "pp", onPick: (f: File) => taken.push(f) }));
+    try {
+      const zone = by(m.container, "pp-drop");
+      ok(zone, "the drop zone");
+      // camera and gallery kept, on the zone, with the file boxes' own list
+      ok(by(zone, "pp-camera") && by(zone, "pp-gallery"), "camera and gallery, on the zone");
+      const cameraBox = by(m.container, "pp-camera-file") as HTMLInputElement | null;
+      const galleryBox = by(m.container, "pp-gallery-file") as HTMLInputElement | null;
+      ok(cameraBox && galleryBox, "the two file boxes");
+      assert.equal(cameraBox.accept, "image/jpeg,image/png,image/webp", "the camera's types");
+      assert.equal(galleryBox.accept, "image/jpeg,image/png,image/webp", "the gallery's types");
+      assert.equal(cameraBox.getAttribute("capture"), "environment", "the camera opens the camera");
+      assert.equal(galleryBox.hasAttribute("capture"), false, "the gallery opens her photos");
+      assert.equal(
+        by(m.container, "pp-drop-hint")?.textContent,
+        words("en", "plant.photo.drop"),
+        "the hint",
+      );
+      // refused, each by its name, nothing given on, the browser never opening it
+      for (const [file, name] of [
+        [other("field-notes.pdf", PDF), "field-notes.pdf"],
+        [other("IMG_2041.HEIC", "image/heic"), "IMG_2041.HEIC"],
+        [other("leaf.gif", "image/gif"), "leaf.gif"],
+      ] as const) {
+        const d = await dropOn(zone, [file]);
+        ok(d.ring, `${name}: the ring while it is over the buttons`);
+        assert.equal(d.over.transfer.dropEffect, "copy", `${name}: a copy, said to the browser`);
+        ok(
+          d.over.ev.defaultPrevented && d.dropped.ev.defaultPrevented,
+          `${name}: the browser does not open it in place of her page`,
+        );
+        assert.equal(zone.hasAttribute("data-over"), false, `${name}: the ring gone at the drop`);
+        const refused = by(m.container, "pp-drop-refused");
+        ok(refused, `${name} refused`);
+        assert.equal(
+          refused.textContent,
+          words("en", "plant.photo.drop_refused", { name }),
+          `${name}: said by its name`,
+        );
+        assert.equal(
+          refused.querySelector("[data-name]")?.textContent,
+          name,
+          `${name}: its name marked as a name`,
+        );
+        assert.equal(refused.getAttribute("role"), "alert", `${name}: said aloud`);
+      }
+      // the first file decides: a PDF first, a photo second
+      await dropOn(zone, [other("notes.pdf", PDF), photo("leaf.jpg")]);
+      assert.equal(
+        by(m.container, "pp-drop-refused")?.querySelector("[data-name]")?.textContent,
+        "notes.pdf",
+        "the first file decides",
+      );
+      // something dragged that is no file (a link, some words): nothing
+      await dropOn(zone, []);
+      assert.equal(taken.length, 0, "nothing refused is given on");
+      // taken: a JPEG (first, before a PDF), a PNG and a WebP, each as she chose it; the refusal let go
+      await dropOn(zone, [photo("leaf.jpg"), other("notes.pdf", PDF)]);
+      none(by(m.container, "pp-drop-refused"), "the refusal let go once a photo is taken");
+      await dropOn(zone, [photo("leaf.png", "image/png")]);
+      await dropOn(zone, [photo("leaf.webp", "image/webp")]);
+      assert.deepEqual(
+        taken.map((f) => [f.name, f.type, f.size]),
+        [
+          ["leaf.jpg", "image/jpeg", PHOTO_BYTES.length],
+          ["leaf.png", "image/png", PHOTO_BYTES.length],
+          ["leaf.webp", "image/webp", PHOTO_BYTES.length],
+        ],
+        "each taken as she chose it",
+      );
+      // the gallery still takes her photo, and lets a refusal go too
+      await dropOn(zone, [other("notes.pdf", PDF)]);
+      ok(by(m.container, "pp-drop-refused"), "refused again");
+      Object.defineProperty(galleryBox, "files", {
+        value: [photo("from-gallery.jpg")],
+        configurable: true,
+      });
+      await act(async () => {
+        galleryBox.dispatchEvent(new window.Event("change", { bubbles: true }));
+      });
+      await settle();
+      assert.equal(taken.at(-1)?.name, "from-gallery.jpg", "the gallery kept");
+      none(by(m.container, "pp-drop-refused"), "the refusal let go by the gallery");
+      // the ring stays while she crosses onto a button inside, and goes when she leaves the zone
+      const camera = by(zone, "pp-camera");
+      ok(camera, "the camera's button");
+      await act(async () => {
+        drag(zone, "dragenter", [photo("a.jpg")]);
+        drag(camera, "dragenter", [photo("a.jpg")]);
+        drag(zone, "dragleave", [photo("a.jpg")]);
+      });
+      ok(zone.hasAttribute("data-over"), "still over: she is on a button inside");
+      await act(async () => {
+        drag(camera, "dragleave", [photo("a.jpg")]);
+      });
+      assert.equal(zone.hasAttribute("data-over"), false, "gone when she leaves the zone");
+    } finally {
+      await m.unmount();
+    }
+    // the hint and the refusal in Marathi and Hindi
+    for (const lang of ["mr", "hi"] as const) {
+      const n = await mountThis(lang, h(PP, { testid: "pp", onPick: () => undefined }));
+      try {
+        const zone = by(n.container, "pp-drop");
+        ok(zone, `${lang}: the zone`);
+        const hint = by(n.container, "pp-drop-hint")?.textContent ?? "";
+        assert.equal(hint, words(lang, "plant.photo.drop"), `${lang}: the hint`);
+        ok(!LATIN.test(hint), `${lang}: no Latin letter in the hint`);
+        await dropOn(zone, [other("field-notes.pdf", PDF)]);
+        const refused = by(n.container, "pp-drop-refused");
+        ok(refused, `${lang}: refused`);
+        assert.equal(
+          refused.textContent,
+          words(lang, "plant.photo.drop_refused", { name: "field-notes.pdf" }),
+          `${lang}: in her words`,
+        );
+        const bare = refused.cloneNode(true) as HTMLElement;
+        bare.querySelectorAll("[data-name]").forEach((e) => e.remove());
+        ok(!LATIN.test(bare.textContent ?? ""), `${lang}: no Latin letter outside the file's name`);
+      } finally {
+        await n.unmount();
+      }
+    }
+    // at the button's photo step: a refusal keeps her there; the photo dropped is the one checked, as a chosen one
+    await learn();
+    fresh({ crop: "plant_one_farmer_photo_first_ask_en" });
+    await inStart(async () => {
+      const b = await mountButton("en");
+      try {
+        await press(b.container, "loc-open");
+        await until("the photo step", () => Boolean(by(b.container, "loc-photo-step")));
+        const zone = by(b.container, "loc-photo-drop");
+        ok(zone, "the button's photo step takes a drop");
+        await dropOn(zone, [other("field-notes.pdf", PDF)]);
+        ok(by(b.container, "loc-photo-drop-refused"), "refused at the button's photo step");
+        ok(by(b.container, "loc-photo-step"), "still at the photo step");
+        await dropOn(zone, [photo("my-field-photo.jpg")]);
+        await until("the notice", () => Boolean(by(b.container, "loc-notice-choose")));
+        await press(b.container, "loc-notice-choose");
+        await until("the crop step", () => Boolean(by(b.container, "loc-crop")));
+        const checks = named("checkButtonCrop");
+        assert.equal(checks.length, 1, "one photo checked: the refused file never sent");
+        assert.equal(
+          checks[0]?.data["image"],
+          `data:image/jpeg;base64,${Buffer.from(PHOTO_BYTES).toString("base64")}`,
+          "the photo dropped, sent as a chosen one is",
+        );
+      } finally {
+        await b.unmount();
+      }
+    });
+    // her only file boxes are PhotoPick's, and her plant check, photo-first and the button draw it
+    const boxes = [...walkSrc()].filter((f) => /type="file"|type: "file"/.test(sourceOf(f)));
+    assert.deepEqual(boxes, ["components/farm/PhotoPick.tsx"], "her only file boxes");
+    for (const user of [
+      "components/farm/PlantCheck.tsx",
+      "components/farm/PhotoFirst.tsx",
+      "components/farm/location/StartFromPhoto.tsx",
+    ])
+      ok(/<PhotoPick\s+testid=/.test(sourceOf(user)), `${user} draws PhotoPick`);
+  });
+}
+
+/** Every source file under `src/`, as paths relative to it with forward slashes. */
+function* walkSrc(dir = SRC): Generator<string> {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) yield* walkSrc(full);
+    else if (/\.(tsx?|jsx?)$/.test(entry.name))
+      yield path.relative(SRC, full).split(path.sep).join("/");
+  }
 }
 
 // ------------------------------------------------------------------------------------------------ run
