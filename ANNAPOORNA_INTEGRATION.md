@@ -438,7 +438,8 @@ off: the switches are AIAIC's, read through her server on each visit.
   kept, offers "From your searches" (hers only, newest first, each named by AIAIC's names in her language) above
   "Start from scratch" (the form as it opens today) and "Forget my searches"; a search chosen fills the state, district
   and crop through the form's own rules (`startDistrict`; the crop taken once her district's list holds it) and goes on
-  to the first step still to answer.
+  to the first step still to answer. A guest's searches are kept (with no account's mark) but offered nowhere: her
+  sale's page needs her account, and her privacy page says so; Help's "Forget this phone's questions" forgets them.
 - **A dropped photo** (`PhotoPick.tsx`, her only photo input: the plant check, photo-first and the button's photo
   step). Her camera and gallery buttons stand in one drop zone ("Or drop a photo here" on a wider screen). It takes the
   first file dropped, only when it is a JPEG, PNG or WebP (the same list as the file boxes' `accept`), and refuses any
