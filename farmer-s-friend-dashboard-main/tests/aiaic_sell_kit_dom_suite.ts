@@ -2521,6 +2521,174 @@ function suite(app: App, window: Window & typeof globalThis) {
     });
   });
 
+  // ============================================================ KA26 (push 3, lane LOC-ANN, LA-SELL)
+  test("KA26 her searches into her sale (push 3, lane LOC-ANN, LA-SELL): opened with nothing in its address and nothing of hers kept, her sale offers her own searches (her account's alone: another account's and a guest's never), each by AIAIC's names, above Start from scratch and Forget my searches; a search chosen opens the form with its district and crop by the form's own rules, on the next step; Start from scratch opens it as today; Forget my searches forgets hers only and says so; an address naming her crop, or a start of hers kept, opens the form as today; in Marathi no English word but names", async () => {
+    const SEARCHES = "aiaic.searches";
+    const mark = app.today.accountMark("practice-farmer") as string;
+    const other = app.today.accountMark("practice-farmer-b") as string;
+    // India's day, as her phone keeps it
+    const day = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+    const KEPT = [
+      { who: mark, crop: "onion", region: "nashik", taluka: null, state: "mh", day },
+      { who: other, crop: "grape", region: "nashik", taluka: null, state: "mh", day },
+      { who: null, crop: "tomato", region: "nashik", taluka: null, state: "mh", day },
+    ];
+    const opened = async (address: string, lang: Lang, start = false, list = KEPT) => {
+      window.localStorage.clear();
+      window.sessionStorage.clear();
+      window.localStorage.setItem(SEARCHES, JSON.stringify(list));
+      if (start)
+        app.today.keepSellAnswers(
+          mark,
+          {
+            state: "mh",
+            district: "nashik",
+            taluka: null,
+            crop: "onion",
+            quantity: 40,
+            grade: "none",
+            price: null,
+            step: "price",
+          },
+          "",
+          Date.now() - 30_000,
+        );
+      return mountSale(address, lang, { keep: true });
+    };
+    const offered = (p: Page) => p.q('[data-testid="sell-searches"]');
+    await inStart(async () => {
+      // (1) hers only, by AIAIC's names; chosen: the form opens with its district, on the crop step (Nashik's crops in
+      // English are unrecorded, said as AIAIC not answering); in Marathi its crop is taken once the list holds it
+      const p = await opened("/listing/new", "en");
+      try {
+        await waitFor(() => offered(p), "her searches offered");
+        assert.equal(
+          p.q('[data-testid="sell-searches"] h2')?.textContent,
+          words("en", "aiaic.searches.title"),
+        );
+        ok(p.q('[data-testid="sell-search-0"]'), "her search");
+        noEl(
+          p.q('[data-testid="sell-search-1"]'),
+          "another account's search, or a guest's, is never offered",
+        );
+        await waitFor(
+          () =>
+            (p.q('[data-testid="sell-search-0"]')?.textContent ?? "").includes("Nashik") || null,
+          "her district by AIAIC's name",
+        );
+        assert.equal(
+          p.q('[data-testid="sell-scratch"]')?.textContent,
+          words("en", "aiaic.searches.scratch"),
+        );
+        assert.equal(
+          p.q('[data-testid="sell-searches-forget"]')?.textContent,
+          words("en", "aiaic.searches.forget"),
+        );
+        noEl(p.step("where"), "no step before she chooses");
+        await tap(p.q('[data-testid="sell-search-0"]'), "her search");
+        await openSettled(p, "crop");
+        assert.equal(p.stateOf("where"), "done", "her district from her search");
+        ok(p.step("where")?.textContent?.includes("Nashik"), "Nashik, said");
+        await p.setLang("mr");
+        await waitFor(
+          () =>
+            p.q('[data-testid="sell-crop-onion"]')?.getAttribute("aria-pressed") === "true" ||
+            p.stateOf("crop") === "done" ||
+            null,
+          "her crop from her search, taken once her district's list holds it",
+        );
+        assert.deepEqual(
+          JSON.parse(window.localStorage.getItem(SEARCHES) ?? "[]"),
+          KEPT,
+          "choosing keeps her searches as they were",
+        );
+      } finally {
+        await p.unmount();
+      }
+      // (1b) a search in another district than her profile's (Nashik): its own district, never her profile's
+      const pune = { who: mark, crop: "onion", region: "pune", taluka: null, state: "mh", day };
+      const d = await opened("/listing/new", "en", false, [pune]);
+      try {
+        await waitFor(() => offered(d), "her search offered");
+        await tap(d.q('[data-testid="sell-search-0"]'), "her search in Pune");
+        await openSettled(d, "crop");
+        ok(d.step("where")?.textContent?.includes("Pune"), "Pune, from her search");
+        assert.equal(
+          (d.step("where")?.textContent ?? "").includes("Nashik"),
+          false,
+          "never her profile's district",
+        );
+      } finally {
+        await d.unmount();
+      }
+      // (2) Start from scratch: the form as it opens today (her profile's district, no crop)
+      const s = await opened("/listing/new", "en");
+      try {
+        await waitFor(() => offered(s), "her searches offered");
+        await tap(s.q('[data-testid="sell-scratch"]'), "Start from scratch");
+        await openSettled(s, "crop");
+        noEl(offered(s), "the searches gone");
+        await s.setLang("mr");
+        await waitFor(() => s.q('[data-testid="sell-crop-onion"]'), "Nashik's crops");
+        await settle(150);
+        assert.equal(
+          s.q('[data-testid="sell-crop-onion"]')?.getAttribute("aria-pressed"),
+          "false",
+          "no crop chosen for her",
+        );
+        assert.equal(s.stateOf("crop"), "open", "her crop step open");
+      } finally {
+        await s.unmount();
+      }
+      // (3) Forget my searches: hers forgotten, the others' kept; said; the form as today
+      const f = await opened("/listing/new", "en");
+      try {
+        await waitFor(() => offered(f), "her searches offered");
+        await tap(f.q('[data-testid="sell-searches-forget"]'), "Forget my searches");
+        assert.equal(
+          f.q('[data-testid="sell-searches-forgotten"]')?.textContent,
+          words("en", "aiaic.searches.forgotten"),
+        );
+        assert.deepEqual(
+          JSON.parse(window.localStorage.getItem(SEARCHES) ?? "[]"),
+          KEPT.slice(1),
+          "hers only forgotten",
+        );
+        await openSettled(f, "crop");
+      } finally {
+        await f.unmount();
+      }
+      // (4) an address naming her crop and district, or a start of hers kept: the form as today, nothing offered
+      for (const [address, start, at] of [
+        ["/listing/new?crop=onion&region=nashik", false, "crop"],
+        ["/listing/new?step=price", true, "price"],
+      ] as const) {
+        const a = await opened(address, "en", start);
+        try {
+          for (let i = 0; i < 40 && !a.step(at); i++) await settle(50);
+          ok(a.step(at), `${address}: the form`);
+          noEl(offered(a), `${address}: nothing offered`);
+        } finally {
+          await a.unmount();
+        }
+      }
+      // (5) in Marathi: no English word on the offer but names (each search's crop and place are AIAIC's names)
+      const m = await opened("/listing/new", "mr");
+      try {
+        const list = await waitFor(() => offered(m), "her searches offered");
+        const copy = list.cloneNode(true) as HTMLElement;
+        for (const n of [...copy.querySelectorAll("[data-name]")]) n.remove();
+        assert.deepEqual(
+          (copy.textContent ?? "").match(/[A-Za-z]+/g) ?? [],
+          [],
+          "mr: no English word on her searches",
+        );
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+
   test("KA25 her sale's press made while the phone has no network says so in her words, never as AIAIC not answering; her answers stay on the page and the card says so, with a person to call; nothing is sent by itself when the network is back, and her next press is the same press, under the same key (lane A3, builder 2, 3 Dec 2026: the Crowe round's T2-ANN-02 and T1-12 D6)", async () => {
     const A = "practice-farmer";
     const nav = window.navigator;

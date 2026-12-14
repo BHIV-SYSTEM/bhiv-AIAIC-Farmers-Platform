@@ -1,7 +1,7 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ChevronDown, ChevronUp, Loader2, RefreshCw } from "lucide-react";
+import { ChevronDown, ChevronRight, ChevronUp, Loader2, RefreshCw } from "lucide-react";
 import {
   useCallback,
   useContext,
@@ -21,7 +21,9 @@ import { cropsOffered } from "@/lib/aiaic-storage";
 import {
   QUANTITY_CHOICES,
   answerLanded,
+  cropName as cropNameOf,
   dayOf,
+  districtName as districtNameOf,
   newPressKey,
   pressKeyHolder,
   problem,
@@ -44,6 +46,7 @@ import {
   sellStillOpen,
   type SellAnswers,
 } from "@/lib/aiaic-today";
+import { forgetSearches, readSearches, type Search } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import {
   getPlacesCrops,
@@ -190,7 +193,7 @@ export function AiaicSellForm({
         me.isPending ? (
           <Loading />
         ) : (
-          <SellForm
+          <SellStart
             key={who ?? ""}
             who={who}
             data={data}
@@ -203,7 +206,14 @@ export function AiaicSellForm({
   );
 }
 
-function SellForm({
+/**
+ * HER SEARCHES INTO HER SALE (push 3, lane LOC-ANN, LA-SELL): opened with nothing named in its address and none of her
+ * answers kept from before, her sale first offers her own searches (`/result` keeps them; her account's alone), newest
+ * first, above "Start from scratch" (the form as it opens today) and "Forget my searches". A search chosen opens the form
+ * with its state, district and crop through the form's own rules (`startDistrict`; the crop taken once her district's
+ * list holds it), so it goes on to the first step still to answer. Each search is said by AIAIC's names in her language.
+ */
+function SellStart({
   who,
   data,
   initialCrop,
@@ -213,6 +223,160 @@ function SellForm({
   data: MineForScreen;
   initialCrop?: string | undefined;
   initialDistrict?: string | undefined;
+}) {
+  const { t, lang } = useI18n();
+  const districtsFn = useServerFn(getPlacesDistricts);
+  const cropsFn = useServerFn(getPlacesCrops);
+  const titleId = useId();
+  // read once, as the page opens: none when the address names her crop or district, or a start of hers is kept
+  const [searches, setSearches] = useState<Search[]>(() => {
+    if (initialCrop || initialDistrict) return [];
+    const start = readSellStart(who);
+    if (start && sellStillOpen(start, data.mine)) return [];
+    return readSearches(who);
+  });
+  const [from, setFrom] = useState<Search | null>(null);
+  const [scratch, setScratch] = useState(false);
+  const [forgotten, setForgotten] = useState(false);
+
+  // AIAIC's names: each state's districts, then each district's crops (the form's own reads, under its own keys)
+  const states = [...new Set(searches.map((s) => s.state))];
+  const districtReads = useQueries({
+    queries: states.map((state) => ({
+      queryKey: ["places-districts", state, lang],
+      queryFn: () => districtsFn({ data: { state, lang } }),
+      staleTime: 30 * 60_000,
+    })),
+  });
+  const rowsOf = (state: Estate) => {
+    const d = districtReads[states.indexOf(state)]?.data;
+    return d?.ok ? d.districts : [];
+  };
+  const keyOf = (s: Search) => startDistrict(rowsOf(s.state), [s.region]);
+  const places = [
+    ...new Map(
+      searches
+        .map((s) => ({ state: s.state, district: keyOf(s) }))
+        .filter((p) => p.district)
+        .map((p) => [`${p.state}|${p.district}`, p] as const),
+    ).values(),
+  ];
+  const cropReads = useQueries({
+    queries: places.map((p) => ({
+      queryKey: ["places-crops", p.state, p.district, lang],
+      queryFn: () => cropsFn({ data: { district: p.district, state: p.state, lang } }),
+      staleTime: 30 * 60_000,
+    })),
+  });
+  const cropShown = (s: Search) => {
+    const district = keyOf(s);
+    const read =
+      cropReads[places.findIndex((p) => p.state === s.state && p.district === district)]?.data;
+    const want = s.crop.toLowerCase();
+    const hit = (read?.ok ? read.crops : []).find(
+      (c) => c.crop === want || c.name_en.toLowerCase() === want,
+    );
+    return hit?.name ?? cropNameOf(data.cropNames, s.crop);
+  };
+  const placeShown = (s: Search) => {
+    const district = keyOf(s);
+    const row = rowsOf(s.state).find((d) => d.key === district);
+    return [s.taluka, row?.name ?? districtNameOf(data.districtNames, district || s.region)]
+      .filter(Boolean)
+      .join(", ");
+  };
+  const forget = () => {
+    forgetSearches(who);
+    setSearches([]);
+    setForgotten(true);
+  };
+
+  if (!from && !scratch && searches.length)
+    return (
+      <section className="space-y-4" aria-labelledby={titleId} data-testid="sell-searches">
+        <h1 className="text-2xl font-black text-foreground sm:text-3xl">{t("aiaic.sell.title")}</h1>
+        <h2 id={titleId} className="text-lg font-black text-foreground">
+          {t("aiaic.searches.title")}
+        </h2>
+        <ul className="space-y-2">
+          {searches.map((s, i) => (
+            <li key={`${s.state}|${s.region}|${s.taluka ?? ""}|${s.crop}`}>
+              <button
+                type="button"
+                onClick={() => setFrom(s)}
+                className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border-2 border-border bg-card px-4 py-3 text-left hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                data-testid={`sell-search-${i}`}
+              >
+                <span className="min-w-0">
+                  <span
+                    className="block break-words text-base font-bold text-foreground"
+                    data-name=""
+                  >
+                    {cropShown(s)}
+                  </span>
+                  <span className="block break-words text-sm text-muted-foreground" data-name="">
+                    {placeShown(s)}
+                  </span>
+                </span>
+                <ChevronRight aria-hidden className="size-5 shrink-0 text-primary" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={() => setScratch(true)}
+          className="flex min-h-12 w-full items-center justify-center rounded-2xl border-2 border-primary/50 px-4 text-base font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          data-testid="sell-scratch"
+        >
+          {t("aiaic.searches.scratch")}
+        </button>
+        <p className="text-xs text-muted-foreground">{t("aiaic.searches.note")}</p>
+        <button
+          type="button"
+          onClick={forget}
+          className="min-h-11 text-sm font-bold text-foreground/80 underline"
+          data-testid="sell-searches-forget"
+        >
+          {t("aiaic.searches.forget")}
+        </button>
+      </section>
+    );
+  return (
+    <>
+      {forgotten ? (
+        <p
+          role="status"
+          className="mb-3 rounded-xl bg-muted px-3 py-2 text-sm font-semibold text-foreground"
+          data-testid="sell-searches-forgotten"
+        >
+          {t("aiaic.searches.forgotten")}
+        </p>
+      ) : null}
+      <SellForm
+        who={who}
+        data={data}
+        initialCrop={from?.crop ?? initialCrop}
+        initialDistrict={from?.region ?? initialDistrict}
+        initialState={from?.state}
+      />
+    </>
+  );
+}
+
+function SellForm({
+  who,
+  data,
+  initialCrop,
+  initialDistrict,
+  initialState,
+}: {
+  who: string | null;
+  data: MineForScreen;
+  initialCrop?: string | undefined;
+  initialDistrict?: string | undefined;
+  /** the state of a search she chose (LA-SELL); else her profile's */
+  initialState?: Estate | undefined;
 }) {
   const { t, lang } = useI18n();
   const activeLang = lang === "mr" || lang === "hi" ? lang : "en";
@@ -244,7 +408,9 @@ function SellForm({
   // her answers from before, read once as the form opens (it is drawn only in the browser, once her records are read)
   const [kept] = useState<SellAnswers | null>(() => keptAtOpening(data.mine, who));
   const keptQty = kept?.quantity ?? null;
-  const [estate, setEstate] = useState<Estate>(kept?.state ?? estateOf(place.state));
+  const [estate, setEstate] = useState<Estate>(
+    kept?.state ?? initialState ?? estateOf(place.state),
+  );
   const [district, setDistrict] = useState(kept?.district ?? "");
   // her taluka (28 Oct 2026): her lot's trips start at its main town
   const [taluka, setTaluka] = useState(kept?.taluka ?? "");

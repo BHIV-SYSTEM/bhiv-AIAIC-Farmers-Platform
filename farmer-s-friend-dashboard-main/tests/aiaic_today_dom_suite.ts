@@ -475,6 +475,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     sent: [] as string[],
     // AIAIC's answer to /farmer/advice as her server reads it (TD33: a recording, through `farmerAdviceOf`); none: refused
     advice: null as unknown,
+    // AIAIC's crops of a district where a case sets them (TD40); none: as AIAIC not answering
+    crops: null as unknown,
     // photo-first (lane PL-ANN, E3): its switch, off as AIAIC's stands unless a case turns it on (TD39); how often a page
     // asked it; her photos' checks as her phone sent them, and the answer a case plans for them
     photoFirst: false,
@@ -592,6 +594,7 @@ function suite(app: App, window: Window & typeof globalThis) {
           return { ...ctx, result: world.photoAnswer };
         }
         if (name === "getFarmerAdvice" && world.advice) return { ...ctx, result: world.advice };
+        if (name === "getPlacesCrops" && world.crops) return { ...ctx, result: world.crops };
         if (name && (UNREACHED.has(name) || name === "getFarmerAdvice"))
           throw new TypeError("AIAIC did not answer (this suite)");
         unanswered.push(String(name ?? "a server function this suite does not know"));
@@ -4748,6 +4751,86 @@ function suite(app: App, window: Window & typeof globalThis) {
   });
 
   // ============================================================================================ TD39
+  test("TD40 /result keeps her search for Sell my yield and links her sale (push 3, lane LOC-ANN, LA-SELL): the crop and district the lists hold, as hers (a guest's: no account; signed in: her account's mark), with India's day and never her point or a moment; 'Sell this crop' to her sale's page with that crop and district; on a crisis neither", async () => {
+    const advice = adviceOf("farmer_advice_onion_nashik_mr_named.json").read as Record<
+      string,
+      unknown
+    >;
+    // AIAIC's recorded crops of Nashik (its Marathi list: the crop keys are what /result holds)
+    const CROPS_NASHIK = (
+      JSON.parse(
+        fs.readFileSync(path.join(FIXTURES, "places_crops_nashik_mh_mr.json"), "utf-8"),
+      ) as { answer: { crops: unknown[]; first_page: unknown[] } }
+    ).answer;
+    world.crops = { ok: true, crops: CROPS_NASHIK.crops, firstPage: CROPS_NASHIK.first_page };
+    const day = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+    const at = "/result?region=Nashik&crop=onion&state=mh";
+    try {
+      for (const signedIn of [false, true]) {
+        const page = await mount("en", screenOf(EMPTY, "en"), { at, signedIn, advice });
+        try {
+          const link = await waitFor(
+            () => page.container.querySelector('[data-testid="result-sell-this"]'),
+            `${signedIn}: Sell this crop`,
+          );
+          assert.equal(hrefOf(link), "/listing/new?crop=onion&region=Nashik");
+          assert.equal(link.textContent, words("en", "aiaic.searches.sell_this"));
+          const kept = await waitFor(
+            () => window.localStorage.getItem("aiaic.searches"),
+            `${signedIn}: her search kept`,
+          );
+          assert.deepEqual(
+            JSON.parse(kept),
+            [
+              {
+                who: signedIn ? app.today.accountMark(world.username) : null,
+                crop: "onion",
+                region: "Nashik",
+                taluka: null,
+                state: "mh",
+                day,
+              },
+            ],
+            `${signedIn}: the crop, district, taluka and state the lists hold, as hers, with India's day only`,
+          );
+        } finally {
+          await page.unmount();
+        }
+      }
+      // AIAIC's answer said as a crisis (its `distress` set here, in memory): no link, nothing kept
+      const crisis = await mount("en", screenOf(EMPTY, "en"), {
+        at,
+        signedIn: true,
+        advice: { ...advice, distress: { reason: "planted for this case" } },
+      });
+      try {
+        // her advice read and said as a crisis: the crisis card, or the page without its money cards
+        await waitFor(
+          () =>
+            crisis.container.querySelector("[data-crisis]") ??
+            crisis.container.querySelector("#simple-advice-heading") ??
+            null,
+          "the crisis answer drawn",
+        );
+        await settle();
+        assert.equal(
+          crisis.container.querySelector('[data-testid="result-sell-this"]'),
+          null,
+          "no Sell this crop on a crisis",
+        );
+        assert.equal(
+          window.localStorage.getItem("aiaic.searches"),
+          null,
+          "nothing kept on a crisis",
+        );
+      } finally {
+        await crisis.unmount();
+      }
+    } finally {
+      world.crops = null;
+    }
+  });
+
   test("TD39 photo-first stays behind AIAIC's switch on her real landing and ask form (lane PL-ANN, 9 Dec 2026; the plan's E3): off, as AIAIC's switch stands, neither page draws its button or says its words, though each asks the switch on her visit, and no photo is asked; on, her landing's card, after the landing's own actions, opens /ask#photo-first, where it is open just above the crop list with her two photo buttons; an address's crop is kept as today; her photo goes with the crop list's own labels and no crop told, nothing is filled before her press, and Correct fills the crop list through its own setter, the list then naming it and photo-first closed; in English, Marathi and Hindi", async () => {
     // AIAIC's recorded fill answer in her language (a SYNTHETIC sample), DERIVED in memory: its `fill` and `choices` moved
     // from the label AIAIC was sent ("grape") to her built-in list's label for the same crop ("Grapes"), as AIAIC answers
