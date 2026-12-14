@@ -44,6 +44,7 @@ import { ProblemCard } from "./AiaicBits";
 import { TripWaysTiles } from "./TripWaysTiles";
 import { RouteMap } from "./RouteMap";
 import { routeMapOf } from "./route-map";
+import { ForgetMyLocation } from "../location/KeptPlace";
 import { useNoticeFields } from "../location/LocationNotice";
 import { KeepAgain, useTripStart, type HerStart } from "../location/TripStart";
 
@@ -129,6 +130,8 @@ export function TransportCostCard({
   const [changed, setChanged] = useState(false);
   const [fellBack, setFellBack] = useState<Whose | null>(null);
   const [keepAgain, setKeepAgain] = useState<{ phone: PhonePlace; notice: Notice } | null>(null);
+  // "Forget my location" pressed beside her kept place, on this card (its place read again: the trip from her district)
+  const [forgotHere, setForgotHere] = useState(false);
   const startReading = herStart !== null && "reading" in herStart;
   const using: HerStart | null =
     !changed && !fellBack && !keepAgain && herStart && !("reading" in herStart) ? herStart : null;
@@ -302,6 +305,26 @@ export function TransportCostCard({
                   </button>
                 </span>
               </div>
+            ) : null}
+            {/* beside every use of her kept place (AIAIC's notice; as AIAIC's website's trip card): her account's
+                place or this phone's copy, never a point she confirmed on this visit (nothing of it is kept) */}
+            {using?.whose === "kept" ? (
+              <ForgetMyLocation
+                testid="trip-forget"
+                onForgotten={() => {
+                  setForgotHere(true);
+                  setReread((n) => n + 1);
+                }}
+              />
+            ) : null}
+            {forgotHere && !using ? (
+              <p
+                role="status"
+                className="text-sm font-semibold text-foreground"
+                data-testid="trip-forgotten"
+              >
+                {t("aiaic.location.forgotten")}
+              </p>
             ) : null}
             <label className={cn("block", using ? "hidden" : "")}>
               <span className="text-[11px] font-bold text-muted-foreground">

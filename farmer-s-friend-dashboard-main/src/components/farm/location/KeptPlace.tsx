@@ -80,6 +80,84 @@ export function SweepPhonePlace() {
   return null;
 }
 
+/**
+ * "FORGET MY LOCATION" AS ONE PRESS DOES IT, wherever it stands (her account's menu, Help, beside a trip started from her
+ * kept place): signed in, AIAIC forgets her account's place (`DELETE /farmer/me/location`) and it is read again
+ * everywhere; a guest's, this phone's copy goes and her phone's agreement is ended at AIAIC (RC-08). The point this tab
+ * holds for her is let go either way. `onForgotten` runs once it is gone; a refusal leaves everything as it was.
+ */
+function useForgetKept(onForgotten: () => void) {
+  const me = useMe();
+  const qc = useQueryClient();
+  const forgetFn = useServerFn(forgetMyLocation);
+  const endFn = useServerFn(endPlaceOnPhone);
+  const signedIn = me.data?.signedIn === true;
+  const forget = useMutation({
+    mutationFn: () => forgetFn(),
+    onSuccess: (r) => {
+      if (!r.ok) return;
+      qc.setQueryData(["aiaic-my-location"], (d: unknown) => {
+        const v = d as { ok?: boolean; data?: Record<string, unknown> } | undefined;
+        return v?.ok && v.data ? { ...v, data: { ...v.data, kept: null } } : d;
+      });
+      void qc.invalidateQueries({ queryKey: ["aiaic-my-location"] });
+      forgetHeldPoint();
+      onForgotten();
+    },
+  });
+  return {
+    press: () => {
+      if (signedIn) {
+        forget.mutate();
+        return;
+      }
+      forgetPhoneCopy(() => endFn());
+      onForgotten();
+    },
+    pending: forget.isPending,
+    failed: forget.isError || (forget.data !== undefined && !forget.data.ok),
+  };
+}
+
+/**
+ * "FORGET MY LOCATION" BESIDE A USE OF HER KEPT PLACE (AIAIC's notice: "press "Forget my location", beside every use of
+ * your kept place"; as AIAIC's website, `kit/TransportCard.jsx`): drawn by a card whose trip starts from her kept place
+ * (her account's, or this phone's copy). Once she presses it the place is forgotten as everywhere else, the card is told
+ * (`onForgotten`: it measures from her district again) and one line says so.
+ */
+export function ForgetMyLocation({
+  testid,
+  onForgotten,
+}: {
+  testid: string;
+  onForgotten: () => void;
+}) {
+  const { t } = useI18n();
+  const forget = useForgetKept(onForgotten);
+  return (
+    <div className="space-y-1" data-testid={testid}>
+      <button
+        type="button"
+        onClick={forget.press}
+        disabled={forget.pending}
+        className="min-h-11 rounded-xl border-2 border-border px-3 py-2 text-sm font-bold text-foreground disabled:opacity-60"
+        data-testid={`${testid}-press`}
+      >
+        {t("aiaic.location.forget")}
+      </button>
+      {forget.failed ? (
+        <p
+          role="alert"
+          className="text-sm font-semibold text-destructive"
+          data-testid={`${testid}-failed`}
+        >
+          {t("aiaic.location.forget_failed")}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 /** A place or a code AIAIC sends as written, marked as such (`data-name`): never translated, never read as her words. */
 const SLOT = "\u0000";
 function Marked({ text, value }: { text: string; value: string }) {
@@ -212,10 +290,8 @@ export function MyLocation({
 }) {
   const { t, lang } = useI18n();
   const me = useMe();
-  const qc = useQueryClient();
   const status = useLiveLocation();
   const readFn = useServerFn(readMyLocation);
-  const forgetFn = useServerFn(forgetMyLocation);
   const endFn = useServerFn(endPlaceOnPhone);
   const signedIn = me.data?.signedIn === true;
   const guest = me.data ? !me.data.signedIn : false;
@@ -234,18 +310,9 @@ export function MyLocation({
     if (!guest) return;
     setPhone(readPhoneCopy(days, false, () => endFn()));
   }, [guest, days, endFn]);
-  const forget = useMutation({
-    mutationFn: () => forgetFn(),
-    onSuccess: (r) => {
-      if (!r.ok) return;
-      qc.setQueryData(["aiaic-my-location"], (d: unknown) => {
-        const v = d as { ok?: boolean; data?: Record<string, unknown> } | undefined;
-        return v?.ok && v.data ? { ...v, data: { ...v.data, kept: null } } : d;
-      });
-      void qc.invalidateQueries({ queryKey: ["aiaic-my-location"] });
-      forgetHeldPoint();
-      setForgotten(true);
-    },
+  const forget = useForgetKept(() => {
+    setPhone(null);
+    setForgotten(true);
   });
   const mine = signedIn && account.data?.ok ? account.data.data : null;
   const shown: Shown | null =
@@ -275,16 +342,8 @@ export function MyLocation({
   const place = usePlaceWords(shown);
   if (!me.data || (guest && !phone && !forgotten)) return null;
   const failed = signedIn && (account.isError || (account.data !== undefined && !account.data.ok));
-  const forgetFailed = forget.isError || (forget.data !== undefined && !forget.data.ok);
-  const press = () => {
-    if (signedIn) {
-      forget.mutate();
-      return;
-    }
-    forgetPhoneCopy(() => endFn());
-    setPhone(null);
-    setForgotten(true);
-  };
+  const forgetFailed = forget.failed;
+  const press = forget.press;
   return (
     <section className={className} data-testid={testid} aria-labelledby={`${testid}-title`}>
       <h2 id={`${testid}-title`} className="text-base font-extrabold text-foreground">
@@ -348,7 +407,7 @@ export function MyLocation({
           <button
             type="button"
             onClick={press}
-            disabled={forget.isPending}
+            disabled={forget.pending}
             className="min-h-11 rounded-xl border-2 border-border px-3 py-2 text-sm font-bold text-foreground disabled:opacity-60"
             data-testid={`${testid}-forget`}
           >

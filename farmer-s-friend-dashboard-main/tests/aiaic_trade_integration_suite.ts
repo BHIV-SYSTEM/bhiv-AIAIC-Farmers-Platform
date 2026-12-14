@@ -7810,7 +7810,7 @@ test("B21 AN-1 a form this phone would not refuse goes to AIAIC, whose crisis mi
   }
 });
 
-test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its own (AIAIC's website rule, its 4b743b02): her Selling section, as her own parser draws it, is its seven items by their leads, in order, and nothing else; officers are named only in their own item, in her sharing list's pointer to it, and as the grievance officer, each in its own words (lane A3, 3 Dec 2026)", () => {
+test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its own (AIAIC's website rule, its 4b743b02): her Selling section, as her own parser draws it, is its seven items by their leads, in order, and nothing else; officers are named only in their own item, in her sharing list's pointer to it, as the grievance officer, and in her location's item, where they never see it, each in its own words (lane A3, 3 Dec 2026; lane LOC-ANN, 14 Dec 2026)", () => {
   const page = fs
     .readFileSync(path.join(APP, "src", "content", "policies", "privacy.md"), "utf-8")
     .replace(/\r\n/g, "\n");
@@ -7850,6 +7850,9 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
   // grievance officer (a person of the operator's, named above)
   const POINTER =
     "the officers of an organisation working with AIAIC (only what is described under Selling)";
+  // her location's "Who sees it" (push 3, lane LOC-ANN; AIAIC's notice v2, part C3): officers never see her location
+  const LOCATION_NEVER =
+    "Buyers, transport and other partners, and the officers of organisations working with AIAIC never see your location";
   const said = blocks.flatMap((b) =>
     b.kind === "ul" ? b.items.map(wordsOf) : [wordsOf(b.inline)],
   );
@@ -7857,6 +7860,7 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
     if (text.startsWith("What officers see of your sales:")) continue;
     const rest = text
       .replace(POINTER, "")
+      .replace(LOCATION_NEVER, "")
       .replace(/grievance officer/g, "")
       .replace(/\{\{grievance_officer_[a-z_]+\}\}/g, "");
     assert.ok(
@@ -7868,6 +7872,11 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
     said.filter((t) => t.includes(POINTER)).length,
     1,
     "the sharing list points to the officers' item, once",
+  );
+  assert.equal(
+    said.filter((t) => t.includes(LOCATION_NEVER)).length,
+    1,
+    "her location's item says officers never see her location, once",
   );
 });
 
@@ -8069,8 +8078,9 @@ test("A77 AE4-03-V3 her privacy page names the officers of an organisation worki
   // check's A3C-09): her lot's own trip, her "It reached me" and the listing sentence's version, held by its P2; 4 Dec
   // 2026 (lane A4): her contact choice after a sale (her screens' line and its paragraph), held by the contact suite's C13;
   // 9 Dec 2026 (lane PL-ANN): her plant line (her rating, the photo box she ticks, taking it back), held by the plant
-  // suite's P16
-  assert.equal(PAGE_UPDATED.privacy, "9 December 2026");
+  // suite's P16; 14 Dec 2026 (push 3, lane LOC-ANN): her location (AIAIC's notice v2, part C, and the legal read's RC-17
+  // and RC-18), held by the location suite's L21
+  assert.equal(PAGE_UPDATED.privacy, "14 December 2026");
   // HER DEVICE LIST NAMES HER UNFINISHED WORK HER PHONE KEEPS (AUD-ANN-F1): the sale she started and did not finish, for
   // her account only and until when, and the registration's boxes, in this tab only; never her password
   const device =

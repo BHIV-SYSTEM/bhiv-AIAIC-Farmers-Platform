@@ -212,6 +212,7 @@ async function loadApp() {
   const reader = await import("../src/lib/plant-answer");
   const button = await import("../src/components/farm/location/StartFromPhoto");
   const pick = await import("../src/components/farm/PhotoPick");
+  const policy = await import("../src/lib/policy-text");
   const kept = await import("../src/components/farm/location/KeptPlace");
   const card = await import("../src/components/farm/aiaic/TransportCostCard");
   const routeMap = await import("../src/components/farm/aiaic/route-map");
@@ -239,6 +240,7 @@ async function loadApp() {
     reader,
     button,
     pick,
+    policy,
     kept,
     card,
     routeMap,
@@ -1776,7 +1778,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       // Change: her district box back, the trip asked as before (no start)
       await press(root, "trip-from-change");
       await until("asked again without a start", () => lastTrip()["start"] === undefined);
-      assert.equal(fromLine(root), null, "no From line");
+      none(fromLine(root), "no From line");
       assert.equal(districtBoxShown(root), true, "her district box");
     });
     const est = answerOf("location_estimate_from_point_farmer_en") as never;
@@ -1826,7 +1828,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     await withCard("en", async (root) => {
       await until("the trip asked", () => trips().length > 0);
       assert.equal(lastTrip()["start"], undefined, "no start from a place whose notice changed");
-      assert.equal(fromLine(root), null, "no From line");
+      none(fromLine(root), "no From line");
     });
 
     // (3) a guest's copy on this phone: its point with keep_phone and its version; its last use moves to today
@@ -1983,7 +1985,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     await withCard("en", async (root) => {
       await until("the trip asked", () => trips().length > 0);
       assert.equal(lastTrip()["start"], undefined, "no start");
-      assert.equal(fromLine(root), null, "no From line");
+      none(fromLine(root), "no From line");
     });
 
     // (6) Marathi: her From line, no Latin letter but the place
@@ -2305,6 +2307,293 @@ function suite(app: App, window: Window & typeof globalThis) {
       "components/farm/location/StartFromPhoto.tsx",
     ])
       ok(/<PhotoPick\s+testid=/.test(sourceOf(user)), `${user} draws PhotoPick`);
+  });
+
+  // ============================================================================ L20: Forget beside every use
+
+  test("L20 \"Forget my location\" beside every use of her kept place (AIAIC's notice; her privacy page; RC-08): her trip card started from her account's place or this phone's copy offers it under its From line; signed in, AIAIC forgets her account's place; a guest's copy goes from this phone and her phone's agreement is ended at AIAIC; the card says so and measures from her district again; a refusal is said with her place still used; a point she confirmed on this visit (nothing of it kept) has none; in Marathi, no Latin letter", async () => {
+    await learn();
+    const CARD = {
+      crop: "onion",
+      cropLabel: "Onion",
+      quantityQ: 10,
+      fromState: "mh",
+      fromDistrict: "nashik",
+      toMandi: "Lasalgaon",
+    };
+    const trips = () => named("getTransportEstimate").map((a) => a.data);
+    const lastTrip = () => trips().at(-1) ?? {};
+    const fromLine = (root: ParentNode) => by(root, "trip-from-location");
+    const withCard = async (lang: Lang, run: (root: HTMLElement) => Promise<void>) => {
+      await inStart(async () => {
+        const m = await mountThis(lang, h(app.card.TransportCostCard, CARD));
+        try {
+          await run(m.container);
+        } finally {
+          await m.unmount();
+        }
+      });
+    };
+    const NONE_KEPT = () => ({
+      ok: true,
+      data: loc.myLocationOf(answerOf("location_my_location_none")),
+    });
+
+    // a point she confirmed on this visit: nothing of it is kept, so nothing to forget
+    fresh();
+    app.my.holdPoint({
+      point: { lat: 20.08, lon: 74.107, accuracy_m: 12 },
+      noticeVersion: NOTICE_VERSION,
+      lang: "en",
+      purpose: "use_once",
+      state: "mh",
+      district: "nashik",
+      taluka: "Niphad",
+      kept: false,
+    } as never);
+    await withCard("en", async (root) => {
+      await until("her start said", () => Boolean(fromLine(root)));
+      assert.equal(fromLine(root)?.getAttribute("data-whose"), "phone", "this phone's location");
+      none(by(root, "trip-forget"), "no Forget for a point she confirmed");
+    });
+
+    // signed in, her account's place: a refusal said with her place still used; then forgotten at AIAIC, said, and the
+    // trip measured from her district
+    fresh({ signedIn: true });
+    world.forget = () => ({ ok: false, problem: { code: "aiaic_unavailable" } });
+    await withCard("en", async (root) => {
+      await until(
+        "her kept place used",
+        () => fromLine(root)?.getAttribute("data-whose") === "kept",
+      );
+      const button = by(root, "trip-forget-press");
+      ok(button, "Forget my location beside her kept place");
+      assert.equal(button.textContent, words("en", "aiaic.location.forget"), "AIAIC's own words");
+      await until("the trip asked from her place", () => trips().length > 0);
+      assert.deepEqual(lastTrip()["start"], { kind: "kept" }, "from her kept place");
+      await press(root, "trip-forget-press");
+      await until("the refusal said", () => Boolean(by(root, "trip-forget-failed")));
+      assert.equal(
+        by(root, "trip-forget-failed")?.textContent,
+        words("en", "aiaic.location.forget_failed"),
+        "said",
+      );
+      assert.equal(fromLine(root)?.getAttribute("data-whose"), "kept", "her place still used");
+      world.forget = () => ({ ok: true, data: answerOf("location_forget_my_location") });
+      world.myLocation = NONE_KEPT;
+      await press(root, "trip-forget-press");
+      await until("forgotten, said", () => Boolean(by(root, "trip-forgotten")));
+      assert.equal(
+        by(root, "trip-forgotten")?.textContent,
+        words("en", "aiaic.location.forgotten"),
+        "said",
+      );
+      assert.equal(named("forgetMyLocation").length, 2, "asked of AIAIC at each press");
+      assert.equal(named("endPlaceOnPhone").length, 0, "no phone's agreement to end, signed in");
+      none(fromLine(root), "no From line");
+      none(by(root, "trip-forget"), "nothing more to forget");
+      await until("asked again from her district", () => lastTrip()["start"] === undefined);
+    });
+
+    // a guest's copy on this phone: gone from the phone, her phone's agreement ended at AIAIC, said, measured from her
+    // district
+    fresh();
+    phoneCopy(3, 40);
+    const copy = JSON.parse(window.localStorage.getItem("aiaic.location") as string) as Record<
+      string,
+      unknown
+    >;
+    window.localStorage.setItem(
+      "aiaic.location",
+      JSON.stringify({ ...copy, district: "nashik", taluka: "Niphad", lat: 20.08, lon: 74.107 }),
+    );
+    await withCard("en", async (root) => {
+      await until(
+        "her kept place used",
+        () => fromLine(root)?.getAttribute("data-whose") === "kept",
+      );
+      await until("the trip asked from her copy", () => trips().length > 0);
+      assert.equal(
+        lastTrip()["start"] && (lastTrip()["start"] as Record<string, unknown>)["purpose"],
+        "keep_phone",
+        "from this phone's copy",
+      );
+      await press(root, "trip-forget-press");
+      await until("forgotten, said", () => Boolean(by(root, "trip-forgotten")));
+      assert.equal(copyThere(), false, "her copy gone from this phone");
+      await until(
+        "her phone's agreement ended at AIAIC",
+        () => named("endPlaceOnPhone").length === 1,
+      );
+      assert.equal(named("forgetMyLocation").length, 0, "no account's place asked of AIAIC");
+      none(fromLine(root), "no From line");
+      await until("asked again from her district", () => lastTrip()["start"] === undefined);
+    });
+
+    // in Marathi: AIAIC's own words, no Latin letter
+    fresh({ signedIn: true });
+    await withCard("mr", async (root) => {
+      await until(
+        "her kept place used",
+        () => fromLine(root)?.getAttribute("data-whose") === "kept",
+      );
+      const said = by(root, "trip-forget")?.textContent ?? "";
+      assert.equal(said, words("mr", "aiaic.location.forget"), "mr: her words");
+      ok(!LATIN.test(said), "mr: no Latin letter");
+    });
+    window.localStorage.clear();
+  });
+  // ============================================================================ L21: her privacy page (LA-PRIVACY)
+
+  /** AIAIC's location notice v2, part C (C1 to C6, lane LOC-LEGAL, 10 Dec 2026) and the legal read's RC-18 paragraph,
+   *  as a script read them from the notice's own file (never retyped). */
+  const PART_C = {
+    C1: 'For the road distance, AIAIC may ask Geoapify, a routing service in the European Union, with only the two places (one of them your rounded location, if you use it: see "Your location").',
+    C2: "- **Maps:** your browser loads the trip map's pictures from OpenStreetMap's servers, which see your device's internet address and the area shown.",
+    C3: [
+      "## Your location",
+      "",
+      "- **Only when you press for it.** On the Ask page, after you press \"Start from a photo and my location\", AIAIC's notice about your location is shown before your phone is asked for it; only when you press \"Use my location\" does your phone ask you, and it then gives its location once: its latitude and longitude, rounded on your phone (to about 100 metres, or to about 1 kilometre where AIAIC's operator sets it so; the notice says which), and how exact it is. Its height, direction and speed are never sent, and nothing is read in the background. It goes from your phone to Annapoorna's server over HTTPS, and from there to Krishi Sampada (AIAIC) either over HTTPS or without leaving the computer or private network Annapoorna's server runs on, always in the body of a request, never in a web address; Annapoorna's server keeps none of it and writes none of it in a log. AIAIC's own request to Geoapify, over HTTPS, carries the rounded point in that request's web address, and Geoapify keeps requests as said below.",
+      '- **What for, only:** to find your district and taluka, which you check and can change before anything is used; to measure trips from there to mandis and warehouses and find the nearest ones; and, if you choose "Keep my location", to start your next advice and trips from it. Your advice is worked out from the district and taluka you confirm; only a trip\'s distance is measured from the point.',
+      "- **Who receives it:** AIAIC. AIAIC finds your district and taluka from its own lists of places, and may also send the rounded point, and nothing else about you, to **Geoapify** (KEPTAGO LTD, N. Nikolaidi & T. Kolokotroni, 8011 Paphos, Cyprus), a maps service that works for AIAIC, to name the place and to measure road distances. Geoapify's servers are in the European Union, outside India, and it says it normally keeps a request for no more than a day. Your name, phone number, account and internet address are never sent to it. The map you see is drawn from **OpenStreetMap**'s servers: your phone asks them for the map pictures of the area shown, so they see your phone's internet address and that area.",
+      '- **What AIAIC keeps:** not the point, unless you choose "Keep my location". A trip measured from it can stay in AIAIC\'s server\'s memory for up to a day, never on its disk. AIAIC keeps the district and taluka you confirmed, as when you choose them yourself, and, for a mandi you look at, that you measured "from your location", without the distance or the point. It keeps a record that you agreed (which notice, in which language, for which use, on which day; as a guest, a code made from this app\'s device id instead of your name), never with your location, and deletes it a year after its last use, or a year after you withdraw; if you erase your account, or use "Forget this phone\'s questions" on the Help tab, it stays that year without your account or this phone\'s code. And it counts, each day, how many times locations were found, kept, used or forgotten in each district and taluka, with no person and no point.',
+      '- **If you keep it** (by ticking a separate box that is never ticked for you): the rounded point, your district and taluka and the day you agreed are kept to start your next advice and trips: on your AIAIC account when you are signed in, or only on this phone when you are not (anyone who uses this phone can see it). No backup copy holds it. It is removed when you press "Forget my location", when you erase your account, and after 12 months unused (or the period AIAIC\'s operator sets; the notice says which). A place kept only on this phone is also removed when you sign out on it, when you use "Forget this phone\'s questions" on the Help tab, and when you clear this site\'s data in your browser.',
+      "- **Who sees it:** you. On AIAIC's pages its team sees your district and taluka, as for every farmer, and whether you kept a place and on which day; when they check advice for you, they see trip distances measured from your kept place, and AIAIC's pages never show them the location itself. The people who run AIAIC's server can open its database, where a kept place is held, as they can open everything else AIAIC keeps. Buyers, transport and other partners, and the officers of organisations working with AIAIC never see your location: for an order you accepted, a partner sees the district and taluka your listing names.",
+      '- **Your choices:** sharing your location is optional, and your advice is the same without it. If you are under 18, do not use your location here: choose your place yourself. You can withdraw at any time, as easily as you agreed: press "Forget my location", beside every use of your kept place and, when signed in, under your name at the top. For anything else, see "Your rights" below.',
+    ],
+    C4: 'The app keeps in your browser: your language, your saved farm (state, district, crop, mandi, land size and chosen topics), recent answers, your "Was this useful?" answers and your last plant check result, the cookies named above, and a place you chose to keep only on this phone (see "Your location").',
+    C5: "Only as described above: Krishi Sampada (AIAIC) and its team, the officers of an organisation working with AIAIC (only what is described under Selling), the partners AIAIC assigns to an order (only what is described under Selling), the buyers who buy through AIAIC (only what is described under Selling), the BHIV Vaani voice service, the team's feedback store, Geoapify and Cashfree, AIAIC's payment processor (both through AIAIC), and Google Fonts and OpenStreetMap's map servers (both asked by your own browser); and authorities, when the law requires it. We do not sell personal data.",
+    C6: "From 14 May 2027, if the grievance officer does not resolve your complaint, you may also complain to the Data Protection Board of India.",
+    RC18: 'In a request, name the username you sign in with; on a phone without an account, use the app\'s own presses: "Forget this phone\'s questions" on the Help tab, and "Forget my location" for a place kept on this phone. The grievance officer answers within one month of receiving your message. You can name a person to use these rights for you if you die or cannot act: write to the grievance officer with their name and how to reach them.',
+  };
+  test("L21 her privacy page says her location as built (LA-PRIVACY; AIAIC's notice v2, part C, word for word; the legal read's RC-09, RC-17 and RC-18): Geoapify in the European Union with her rounded location; the trip map's OpenStreetMap pictures after the Fonts line; the section \"Your location\" before \"Help questions\", as her own parser draws it (its seven items by their leads, nothing else); the place kept only on this phone in her device list; OpenStreetMap in her sharing list; the Board's day, then the identifier, the one month and nomination; every name it quotes is her app's own words or AIAIC's served ones, and its 100 metres, 1 kilometre and 12 months are AIAIC's status's; no D-296 word and no slot in its new lines", () => {
+    const page = fs
+      .readFileSync(path.join(SRC, "content", "policies", "privacy.md"), "utf-8")
+      .replace(/\r\n/g, "\n");
+    const lines = page.split("\n");
+    const at = (pred: (l: string) => boolean, what: string): number => {
+      const hits = lines.flatMap((l, i) => (pred(l) ? [i] : []));
+      assert.equal(hits.length, 1, `${what}: one line`);
+      return hits[0] as number;
+    };
+    const line = (i: number) => lines[i] ?? "";
+    // C1 and C2
+    ok(
+      line(
+        at((l) => l.startsWith("- **Storage and transport:**"), "storage and transport"),
+      ).endsWith(" " + PART_C.C1),
+      "C1: Geoapify in the European Union, with her rounded location",
+    );
+    const fonts = at((l) => l.startsWith("- **Fonts:**"), "the Fonts line");
+    assert.equal(line(fonts + 1), PART_C.C2, "C2: the trip map's pictures, after the Fonts line");
+    // C3: the section whole, after that list and before "Help questions"
+    const sec = at((l) => l === "## Your location", "the section's heading");
+    assert.deepEqual(lines.slice(sec, sec + PART_C.C3.length), PART_C.C3, "C3, word for word");
+    assert.deepEqual([line(sec - 2), line(sec - 1)], [PART_C.C2, ""], "after the list's Maps line");
+    assert.deepEqual(
+      lines.slice(sec + PART_C.C3.length, sec + PART_C.C3.length + 2),
+      ["", "## Help questions"],
+      "before Help questions",
+    );
+    // C4, C5, C6, then RC-18's paragraph
+    ok(
+      line(at((l) => l.startsWith("The app keeps in your browser:"), "the device list")).startsWith(
+        PART_C.C4 + " ",
+      ),
+      "C4: her device list's first sentence",
+    );
+    assert.equal(
+      line(at((l) => l.startsWith("Only as described above:"), "the sharing line")),
+      PART_C.C5,
+      "C5: her sharing line",
+    );
+    const rights = at((l) => l.startsWith("To ask what data we hold about you"), "the rights line");
+    ok(line(rights).endsWith(" " + PART_C.C6), "C6: the Board's day (RC-17)");
+    assert.deepEqual(lines.slice(rights + 1, rights + 3), ["", PART_C.RC18], "RC-18, under it");
+    // as her own parser draws it: the section is one list of its seven items, by their leads, and nothing else
+    type Inl = { kind: string; text?: string; children?: Inl[] };
+    const wordsOf = (inline: Inl[]): string =>
+      inline.map((n) => (n.kind === "text" ? (n.text ?? "") : wordsOf(n.children ?? []))).join("");
+    const blocks = app.policy.parsePolicy(page) as unknown as {
+      kind: string;
+      inline?: Inl[];
+      items?: Inl[][];
+    }[];
+    const start = blocks.findIndex(
+      (b) => b.kind === "h2" && wordsOf(b.inline ?? []) === "Your location",
+    );
+    ok(start > -1, "her page's section");
+    const next = blocks.findIndex((b, i) => i > start && (b.kind === "h2" || b.kind === "h1"));
+    const section = blocks.slice(start + 1, next);
+    assert.deepEqual(
+      section.map((b) => b.kind),
+      ["ul"],
+      "the section is one list and nothing else",
+    );
+    const LEADS = [
+      "Only when you press for it.",
+      "What for, only:",
+      "Who receives it:",
+      "What AIAIC keeps:",
+      "If you keep it",
+      "Who sees it:",
+      "Your choices:",
+    ];
+    assert.deepEqual(
+      (section[0]?.items ?? []).map(
+        (item) =>
+          LEADS.find((lead) => wordsOf(item).startsWith(lead)) ?? wordsOf(item).slice(0, 60),
+      ),
+      LEADS,
+      "its seven items by their leads, in order",
+    );
+    // every name it quotes is a press of her app or AIAIC's served button, said as each says it
+    const notice = rec(answerOf("location_notice_en")["buttons"]);
+    const NAMES = new Map<string, string>([
+      [words("en", "aiaic.location.button"), "her button on the Ask page"],
+      [String(notice["use_my_location"]), "AIAIC's notice's button"],
+      [String(notice["keep"]), "AIAIC's keep box"],
+      [String(notice["forget"]), "AIAIC's Forget"],
+      [words("en", "aiaic.location.forget"), "her Forget"],
+      [words("en", "aiaic.help.forget"), "her Help tab's Forget"],
+      // not a press: how AIAIC's record of a mandi she looks at names a look measured from her location (the notice's
+      // own words)
+      ["from your location", "the notice's words for a look's record"],
+      // not a press: her page's own section, below
+      ["Your rights", "her page's section"],
+    ]);
+    ok(lines.indexOf("## Your rights") > sec, '"Your rights" is her page\'s section, below');
+    const added = [...PART_C.C3, PART_C.RC18].join("\n");
+    const quoted = [...added.matchAll(/"([^"]+)"/g)].map((m) => m[1] ?? "");
+    ok(quoted.length >= 8, "it quotes her presses");
+    for (const q of quoted) ok(NAMES.has(q), `"${q}" is a name her app or AIAIC says`);
+    assert.equal(words("en", "aiaic.location.forget"), String(notice["forget"]), "one Forget");
+    // what it says of AIAIC's settings is what AIAIC's status serves
+    const status = rec(answerOf("location_status_on")["live_location"]);
+    assert.deepEqual(
+      [status["rounding_m"], status["coarse_m"], status["kept_days"]],
+      [100, 1000, 365],
+      "AIAIC serves 100 metres, 1 kilometre and 365 days",
+    );
+    ok(
+      added.includes("to about 100 metres, or to about 1 kilometre") &&
+        added.includes("after 12 months unused"),
+      "said as served",
+    );
+    // the new lines: no word the owner's D-296 rule bars, and no slot
+    const fresh = [
+      PART_C.C1,
+      PART_C.C2,
+      ...PART_C.C3,
+      PART_C.C4,
+      PART_C.C5,
+      PART_C.C6,
+      PART_C.RC18,
+    ];
+    for (const l of fresh) {
+      ok(!/\b(yet|later|pending|planned|coming|not built)\b/i.test(l), `D-296: ${l.slice(0, 60)}`);
+      ok(!l.includes("{{"), `no slot: ${l.slice(0, 60)}`);
+    }
   });
 }
 

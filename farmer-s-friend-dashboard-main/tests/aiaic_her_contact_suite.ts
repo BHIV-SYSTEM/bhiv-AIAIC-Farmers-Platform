@@ -2495,8 +2495,8 @@ function suite(app: App, window: Window & typeof globalThis) {
       ok(item.includes(part), `her paragraph says: ${part}`);
     const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
     ok(
-      business.includes('PAGE_UPDATED = { privacy: "9 December 2026" }'),
-      "the page's own date: 9 December 2026 (lane A4's 4 December, then lane PL-ANN's plant line)",
+      business.includes('PAGE_UPDATED = { privacy: "14 December 2026" }'),
+      "the page's own date: 14 December 2026 (lane A4's 4 December, lane PL-ANN's plant line, then lane LOC-ANN's location)",
     );
   });
 
