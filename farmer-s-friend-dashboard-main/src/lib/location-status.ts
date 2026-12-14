@@ -21,6 +21,19 @@ export function useLiveLocation(): LocateStatus | null {
   return query.data?.ok ? query.data.data : null;
 }
 
+/** AIAIC's status and whether its read has ended (`settled`: answered, refused or unreachable): a trip waits only while
+ *  it is being read, never on a status that could not be read (push 3, lane LOC-ANN, LA-START). */
+export function useLiveLocationRead(): { status: LocateStatus | null; settled: boolean } {
+  const ask = useServerFn(getLocateStatus);
+  const query = useQuery({
+    queryKey: ["aiaic-locate-status"],
+    queryFn: () => ask(),
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+  return { status: query.data?.ok ? query.data.data : null, settled: !query.isPending };
+}
+
 /** On only while AIAIC says `enabled: true` and names its notice's version. */
 export function useLiveLocationOn(): boolean {
   return useLiveLocation()?.enabled === true;

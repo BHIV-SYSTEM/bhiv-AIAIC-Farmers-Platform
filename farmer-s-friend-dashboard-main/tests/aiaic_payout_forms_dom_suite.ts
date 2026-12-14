@@ -230,8 +230,10 @@ async function loadApp() {
   const { DestinationForm } = await import("../src/components/farm/aiaic/FromAiaicCard");
   const { CrisisFirst } = await import("../src/components/farm/aiaic/CrisisFirst");
   const { scanFirst } = await import("../src/lib/aiaic-account.functions");
-  const { getMyTrade, getNearbyMandis, getTransportEstimate, giveMyDestination } =
+  const { getLocateStatus, getMyTrade, getNearbyMandis, getTransportEstimate, giveMyDestination } =
     await import("../src/lib/aiaic-trade.functions");
+  const { whoAmI } = await import("../src/lib/aiaic-account.functions");
+  const { LOCATE_OFF } = await import("../src/lib/aiaic-location");
   const { getPlacesDistricts } = await import("../src/lib/places.functions");
   const { mineForBrowser } = await import("../src/lib/aiaic-trade.server");
   const { placeShown, rupeeRange } = await import("../src/lib/aiaic-trade");
@@ -257,6 +259,9 @@ async function loadApp() {
     getTransportEstimate,
     getPlacesDistricts,
     giveMyDestination,
+    getLocateStatus,
+    whoAmI,
+    LOCATE_OFF,
     mineForBrowser,
     placeShown,
     rupeeRange,
@@ -304,6 +309,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     getPlacesDistricts: app.getPlacesDistricts,
     getNearbyMandis: app.getNearbyMandis,
     getTransportEstimate: app.getTransportEstimate,
+    getLocateStatus: app.getLocateStatus,
+    whoAmI: app.whoAmI,
   };
   /** The transport card's reads (the audit of 6 Nov 2026, F2): each answered by AIAIC's recorded answer to what the card
    * sent (`recordedTrip`), after the read's own validator; what each sent is kept, in order. */
@@ -358,6 +365,21 @@ function suite(app: App, window: Window & typeof globalThis) {
         }
         // her records, read again after a press: AIAIC's recorded answer, as the page was given it
         if (name === "getMyTrade") return { ...ctx, result: mineAnswer };
+        // the card's start (push 3, lane LOC-ANN): AIAIC says her location off, and she is a guest, so her trip is
+        // asked from her district, as before
+        if (name === "getLocateStatus")
+          return { ...ctx, result: { ok: true, data: app.LOCATE_OFF } };
+        if (name === "whoAmI")
+          return {
+            ...ctx,
+            result: {
+              signedIn: false,
+              username: null,
+              displayName: null,
+              signedOutNote: false,
+              erasedNote: false,
+            },
+          };
         seen.unanswered.push(String(name ?? "a server function this suite does not know"));
         throw new Error("a server function this suite does not answer");
       },

@@ -1182,6 +1182,10 @@ export type TransportEstimate = {
       | { taluka: string; names?: { en?: string; mr?: string; hi?: string } | null }
       | null
       | undefined;
+    /** `her_point` when her trip started from her location (push 3; AIAIC's contract section 45.5): `lat` and `lon` are
+     *  then her rounded point, `rounded_m` its rounding */
+    start_kind?: string | null | undefined;
+    rounded_m?: number | null | undefined;
   };
   to: {
     mandi: string;
@@ -1359,6 +1363,9 @@ export function noteLines(
   t: Words,
   est: TransportEstimate,
   lang: "en" | "mr" | "hi",
+  /** Whose location the trip started from (push 3, LOC-WEB's check F-04): a note about "your location" is said as this
+   *  phone's or her kept place's (`<key>.phone`, `<key>.kept`), where her words hold that variant. */
+  whose: "phone" | "kept" | null = null,
 ): {
   notes: { code: string; text: string }[];
   sources: { key: string; name: string; date?: string | null; url?: string | null }[];
@@ -1375,7 +1382,8 @@ export function noteLines(
       if (typeof v === "number" || typeof v === "string") values[k] = v;
     }
     if (values["taluka"] !== undefined && own) values["taluka"] = own;
-    const said = t(key, values);
+    const variant = whose ? t(`${key}.${whose}`, values) : null;
+    const said = variant && variant !== `${key}.${whose}` ? variant : t(key, values);
     if (said === key && lang !== "en") continue;
     notes.push({ code: n.code, text: said === key ? (n.text ?? n.code) : said });
   }

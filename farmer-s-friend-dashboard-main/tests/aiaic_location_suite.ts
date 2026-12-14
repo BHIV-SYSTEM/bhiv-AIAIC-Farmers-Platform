@@ -19,6 +19,9 @@
  *   focus on the first empty field.
  * - L16-L17, HER KEPT PLACE (`KeptPlace.tsx`): RC-08's sweep at every start of her app (F-08); her kept place where she
  *   sees it, "Forget my location" and her agreements (RC-08, RC-15), a guest's and an account's, in three languages.
+ * - L18, HER TRIP FROM HER LOCATION (`TransportCostCard.tsx`, `TripStart.tsx`): the point she confirmed, her account's
+ *   kept place or her phone's copy as the start, each said as whose it is (F-04), with Change; a refused start let go
+ *   and said; too near said; her phone's copy under a changed notice: the keep box again (F-05).
  *
  * NOTHING LEAVES THIS MACHINE: the only server any call reaches is this suite's stand-in on 127.0.0.1; every other
  * connection and `fetch` is refused and kept, and a test that met one fails (L1 meets two on purpose, and says so). No
@@ -203,6 +206,8 @@ async function loadApp() {
   const reader = await import("../src/lib/plant-answer");
   const button = await import("../src/components/farm/location/StartFromPhoto");
   const kept = await import("../src/components/farm/location/KeptPlace");
+  const card = await import("../src/components/farm/aiaic/TransportCostCard");
+  const routeMap = await import("../src/components/farm/aiaic/route-map");
   const { Route: AskRoute } = await import("../src/routes/ask");
   return {
     React,
@@ -227,6 +232,8 @@ async function loadApp() {
     reader,
     button,
     kept,
+    card,
+    routeMap,
     AskRoute,
   };
 }
@@ -651,9 +658,27 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   // AIAIC's world, as this suite answers her server functions
   const NAMES: Record<Lang, Record<string, string>> = {
-    en: { sindhudurg: "Sindhudurg", grape: "Grape", onion: "Onion", tomato: "Tomato" },
-    mr: { sindhudurg: "सिंधुदुर्ग", grape: "द्राक्ष", onion: "कांदा", tomato: "टोमॅटो" },
-    hi: { sindhudurg: "सिंधुदुर्ग", grape: "अंगूर", onion: "प्याज़", tomato: "टमाटर" },
+    en: {
+      sindhudurg: "Sindhudurg",
+      nashik: "Nashik",
+      grape: "Grape",
+      onion: "Onion",
+      tomato: "Tomato",
+    },
+    mr: {
+      sindhudurg: "सिंधुदुर्ग",
+      nashik: "नाशिक",
+      grape: "द्राक्ष",
+      onion: "कांदा",
+      tomato: "टोमॅटो",
+    },
+    hi: {
+      sindhudurg: "सिंधुदुर्ग",
+      nashik: "नासिक",
+      grape: "अंगूर",
+      onion: "प्याज़",
+      tomato: "टमाटर",
+    },
   };
   type World = {
     lang: Lang;
@@ -668,7 +693,21 @@ function suite(app: App, window: Window & typeof globalThis) {
     statusFails: boolean;
     myLocation: () => unknown;
     forget: () => unknown;
+    // her trip: AIAIC's answers in turn (a case plans them), else from her start's sample or the plain trip's
+    estimates: ((data: Record<string, unknown>) => unknown)[];
   };
+  const recordedAnswer = (name: string) =>
+    (
+      JSON.parse(fs.readFileSync(path.join(FIXTURES, `${name}.json`), "utf-8")) as {
+        answer: unknown;
+      }
+    ).answer;
+  const ESTIMATE_ANSWER = (data: Record<string, unknown>) => ({
+    ok: true,
+    data: data["start"]
+      ? answerOf("location_estimate_from_point_farmer_en")
+      : recordedAnswer("transport_estimate_road"),
+  });
   const KEPT = () => ({
     ok: true,
     data: loc.myLocationOf(answerOf("location_my_location_kept")),
@@ -685,6 +724,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     statusFails: false,
     myLocation: KEPT,
     forget: () => ({ ok: true, data: answerOf("location_forget_my_location") }),
+    estimates: [],
   };
   const asked: { name: string; data: Record<string, unknown> }[] = [];
   const handlers = new Map<unknown, string>();
@@ -709,6 +749,10 @@ function suite(app: App, window: Window & typeof globalThis) {
         };
       case "readMyLocation":
         return world.myLocation();
+      case "getNearbyMandis":
+        return { ok: true, data: answerOf("location_nearby_from_point_farmer_en") };
+      case "getTransportEstimate":
+        return (world.estimates.shift() ?? ESTIMATE_ANSWER)(data);
       case "forgetMyLocation":
         return world.forget();
       case "getLocateNotice":
@@ -722,6 +766,7 @@ function suite(app: App, window: Window & typeof globalThis) {
           ok: true,
           districts: [
             { key: "sindhudurg", name: NAMES[lang]["sindhudurg"], name_en: "Sindhudurg" },
+            { key: "nashik", name: NAMES[lang]["nashik"], name_en: "Nashik" },
           ],
         };
       case "getPlacesCrops":
@@ -817,6 +862,12 @@ function suite(app: App, window: Window & typeof globalThis) {
       ["getCatalog", app.catalog.getCatalog, undefined],
       ["readMyLocation", app.fns.readMyLocation, undefined],
       ["forgetMyLocation", app.fns.forgetMyLocation, undefined],
+      ["getNearbyMandis", app.fns.getNearbyMandis, { district: "nashik", state: "mh" }],
+      [
+        "getTransportEstimate",
+        app.fns.getTransportEstimate,
+        { mandi: "Lasalgaon", quantity_q: 10, district: "nashik", state: "mh" },
+      ],
     ];
     for (const [name, fn, data] of named) {
       const readerMw = {
@@ -873,6 +924,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     world.statusFails = false;
     world.myLocation = KEPT;
     world.forget = () => ({ ok: true, data: answerOf("location_forget_my_location") });
+    world.estimates = [];
     Object.assign(world, over);
     asked.length = 0;
     geo.asked = [];
@@ -1629,6 +1681,322 @@ function suite(app: App, window: Window & typeof globalThis) {
         await m.unmount();
       }
     });
+    window.localStorage.clear();
+  });
+
+  test("L18 her trip from her location (LA-START; AIAIC's contract 45.5; F-04, F-05): the point she confirmed, her account's kept place, or her phone's copy as the trip's start, in the body, each said as whose it is (the From line, the notes, the map) with Change giving her district box back; a start AIAIC refuses is let go and said, the trip measured from her district; too near said; her phone's copy under a changed notice goes from her phone with no withdrawal, and the keep box comes back unticked; none while AIAIC says off; no Latin letter on her Marathi line but the place", async () => {
+    await learn();
+    const CARD = {
+      crop: "onion",
+      cropLabel: "Onion",
+      quantityQ: 10,
+      fromState: "mh",
+      fromDistrict: "nashik",
+      toMandi: "Lasalgaon",
+    };
+    const NASHIK_POINT = {
+      point: { lat: 20.08, lon: 74.107, accuracy_m: 12 },
+      noticeVersion: NOTICE_VERSION,
+      lang: "en",
+      purpose: "use_once",
+      state: "mh",
+      district: "nashik",
+      taluka: "Niphad",
+      kept: false,
+    };
+    const trips = () => named("getTransportEstimate").map((a) => a.data);
+    const lastTrip = () => trips().at(-1) ?? {};
+    const fromLine = (root: ParentNode) => by(root, "trip-from-location");
+    const districtBoxShown = (root: ParentNode) =>
+      !(root.querySelector("select[aria-label]")?.closest("label")?.className ?? "hidden")
+        .split(" ")
+        .includes("hidden");
+    const refusal =
+      (code: string, facts: Record<string, unknown> | null = null) =>
+      () => ({
+        ok: false,
+        problem: { code, message: null, status: 422, setting: null, facts, crisis: null },
+      });
+    const withCard = async (lang: Lang, run: (root: HTMLElement) => Promise<void>) => {
+      await inStart(async () => {
+        const m = await mountThis(lang, h(app.card.TransportCostCard, CARD));
+        try {
+          await run(m.container);
+        } finally {
+          await m.unmount();
+        }
+      });
+    };
+
+    // (1) the point she confirmed on this visit: this phone's location
+    fresh();
+    app.my.holdPoint(NASHIK_POINT as never);
+    await withCard("en", async (root) => {
+      await until("her start said", () => Boolean(fromLine(root)));
+      assert.equal(fromLine(root)?.getAttribute("data-whose"), "phone", "this phone's location");
+      ok(
+        (fromLine(root)?.textContent ?? "").startsWith(
+          words("en", "aiaic.location.trip.from.phone", { place: "Niphad, Nashik" }),
+        ),
+        `the From line: "${fromLine(root)?.textContent}"`,
+      );
+      assert.equal(districtBoxShown(root), false, "her district box hidden behind Change");
+      await until("the trip asked", () => trips().length > 0);
+      assert.deepEqual(
+        lastTrip()["start"],
+        {
+          kind: "point",
+          lat: 20.08,
+          lon: 74.107,
+          accuracy_m: 12,
+          notice_version: NOTICE_VERSION,
+          lang: "en",
+          purpose: "use_once",
+        },
+        "her point in the body, with the notice's version, the language and the purpose; no device id",
+      );
+      await until("the trip drawn", () =>
+        [...root.querySelectorAll("button")].some((b) => b.getAttribute("aria-expanded") !== null),
+      );
+      const more = [...root.querySelectorAll("button")].find(
+        (b) => b.getAttribute("aria-expanded") !== null,
+      );
+      ok(more, "How this was worked out");
+      await act(async () => more.click());
+      await settle();
+      ok(
+        (root.textContent ?? "").includes(
+          words("en", "aiaic.transport.note.from_your_location.phone", { rounded_m: "100" }),
+        ),
+        "the note says this phone's location (F-04)",
+      );
+      // Change: her district box back, the trip asked as before (no start)
+      await press(root, "trip-from-change");
+      await until("asked again without a start", () => lastTrip()["start"] === undefined);
+      assert.equal(fromLine(root), null, "no From line");
+      assert.equal(districtBoxShown(root), true, "her district box");
+    });
+    const est = answerOf("location_estimate_from_point_farmer_en") as never;
+    assert.equal(
+      app.routeMap.routeMapOf(
+        est,
+        "en",
+        "Nashik",
+        [],
+        words("en", "aiaic.location.your_location.phone"),
+      ).places[0]?.label,
+      words("en", "aiaic.location.your_location.phone"),
+      "the map's start said as whose it is",
+    );
+    assert.equal(
+      app.routeMap.routeMapOf(est, "en", "Nashik", []).places[0]?.label,
+      "Nashik",
+      "without a start, her district as before",
+    );
+
+    // (2) signed in: her account's kept place
+    fresh({ signedIn: true });
+    await withCard("en", async (root) => {
+      await until("her start said", () => Boolean(fromLine(root)));
+      assert.equal(fromLine(root)?.getAttribute("data-whose"), "kept", "her kept place");
+      ok(
+        (fromLine(root)?.textContent ?? "").startsWith(
+          words("en", "aiaic.location.trip.from.kept", { place: "Niphad, Nashik" }),
+        ),
+        `the From line: "${fromLine(root)?.textContent}"`,
+      );
+      await until("the trip asked", () => trips().length > 0);
+      assert.deepEqual(lastTrip()["start"], { kind: "kept" }, "her kept place, by its kind only");
+      await until("her place read again once used", () => named("readMyLocation").length >= 2);
+    });
+    // (2b) her account's kept place under a changed notice (`agree_again`): not used until she agrees again
+    fresh({
+      signedIn: true,
+      myLocation: () => {
+        const k = KEPT() as {
+          ok: true;
+          data: { kept: Record<string, unknown>; consents: unknown[] };
+        };
+        return { ...k, data: { ...k.data, kept: { ...k.data.kept, agree_again: true } } };
+      },
+    });
+    await withCard("en", async (root) => {
+      await until("the trip asked", () => trips().length > 0);
+      assert.equal(lastTrip()["start"], undefined, "no start from a place whose notice changed");
+      assert.equal(fromLine(root), null, "no From line");
+    });
+
+    // (3) a guest's copy on this phone: its point with keep_phone and its version; its last use moves to today
+    fresh();
+    phoneCopy(3, 40);
+    const copy = JSON.parse(window.localStorage.getItem("aiaic.location") as string) as Record<
+      string,
+      unknown
+    >;
+    window.localStorage.setItem(
+      "aiaic.location",
+      JSON.stringify({ ...copy, district: "nashik", taluka: "Niphad", lat: 20.08, lon: 74.107 }),
+    );
+    await withCard("en", async (root) => {
+      await until("her start said", () => Boolean(fromLine(root)));
+      assert.equal(
+        fromLine(root)?.getAttribute("data-whose"),
+        "kept",
+        "her kept place, on this phone",
+      );
+      await until("the trip asked", () => trips().length > 0);
+      assert.deepEqual(
+        lastTrip()["start"],
+        {
+          kind: "point",
+          lat: 20.08,
+          lon: 74.107,
+          notice_version: NOTICE_VERSION,
+          lang: "en",
+          purpose: "keep_phone",
+        },
+        "her phone's copy as her point, with keep_phone and the version she agreed to",
+      );
+      await until(
+        "its last use today",
+        () =>
+          (
+            JSON.parse(window.localStorage.getItem("aiaic.location") ?? "{}") as Record<
+              string,
+              unknown
+            >
+          )["last_used_on"] === daysAgo(0),
+      );
+    });
+
+    // (4) refusals: far from her district (let go, said); too near (said); a changed notice on her phone's copy
+    fresh();
+    app.my.holdPoint(NASHIK_POINT as never);
+    world.estimates = [refusal("point_far_from_district")];
+    await withCard("en", async (root) => {
+      await until("let go, said", () => Boolean(by(root, "trip-fell-back")));
+      assert.equal(
+        by(root, "trip-fell-back")?.textContent,
+        words("en", "aiaic.location.trip.fell_back.phone"),
+        "said whose",
+      );
+      await until(
+        "asked again from her district",
+        () => trips().length === 2 && lastTrip()["start"] === undefined,
+      );
+      assert.equal(districtBoxShown(root), true, "her district box");
+    });
+    fresh();
+    app.my.holdPoint(NASHIK_POINT as never);
+    world.estimates = [refusal("too_near_to_measure", { start: "her_point" })];
+    await withCard("en", async (root) => {
+      await until("too near said", () => Boolean(by(root, "trip-too-near")));
+      assert.equal(
+        by(root, "trip-too-near")?.textContent,
+        words("en", "aiaic.location.trip.too_near.phone"),
+        "whose",
+      );
+      assert.equal(trips().length, 1, "not asked again by itself");
+    });
+    // a point she confirmed, refused under a changed notice: let go from this tab and said; nothing to keep again
+    fresh();
+    app.my.holdPoint(NASHIK_POINT as never);
+    world.estimates = [refusal("notice_changed", { notice: answerOf("location_notice_en") })];
+    await withCard("en", async (root) => {
+      await until("let go, said", () => Boolean(by(root, "trip-fell-back")));
+      assert.equal(app.my.heldPoint(), null, "her point under the old notice let go");
+      assert.equal(by(root, "trip-keep-again"), null, "no keep box for a point she confirmed");
+    });
+    fresh();
+    phoneCopy(3, 40);
+    window.localStorage.setItem(
+      "aiaic.location",
+      JSON.stringify({
+        ...copy,
+        district: "nashik",
+        taluka: "Niphad",
+        lat: 20.08,
+        lon: 74.107,
+        notice_version: "n-000000000000",
+      }),
+    );
+    world.estimates = [refusal("notice_changed", { notice: answerOf("location_notice_en") })];
+    await withCard("en", async (root) => {
+      await until("the keep box again", () => Boolean(by(root, "trip-keep-again")));
+      assert.equal(window.localStorage.getItem("aiaic.location"), null, "her copy off her phone");
+      assert.equal(named("endPlaceOnPhone").length, 0, "no withdrawal sent");
+      const box = by(root, "trip-keep-box") as HTMLInputElement | null;
+      ok(box, "the keep box");
+      assert.equal(box.checked, false, "unticked");
+      assert.equal(
+        (by(root, "trip-keep-yes") as HTMLButtonElement | null)?.disabled,
+        true,
+        "Keep pressable only once ticked",
+      );
+      assert.equal(
+        by(root, "trip-keep-yes")?.textContent,
+        app.loc.NOTICE_BUTTON_WORDS.en["keep"],
+        "AIAIC's own words",
+      );
+      await act(async () => box.click());
+      await settle();
+      await press(root, "trip-keep-yes");
+      await until("kept again", () => named("keepPlaceOnPhone").length === 1);
+      assert.deepEqual(
+        named("keepPlaceOnPhone")[0]?.data,
+        { notice_version: NOTICE_VERSION, lang: "en" },
+        "her yes to the new notice, in the language shown",
+      );
+      await until(
+        "her copy back, under the new notice",
+        () =>
+          (
+            JSON.parse(window.localStorage.getItem("aiaic.location") ?? "{}") as Record<
+              string,
+              unknown
+            >
+          )["notice_version"] === NOTICE_VERSION,
+      );
+      await until(
+        "the trip asked again from it",
+        () =>
+          (lastTrip()["start"] as Record<string, unknown> | undefined)?.["notice_version"] ===
+          NOTICE_VERSION,
+      );
+      assert.deepEqual(
+        trips().map((d) => {
+          const st = d["start"] as Record<string, unknown> | undefined;
+          return st ? `${String(st["purpose"])} ${String(st["notice_version"])}` : "none";
+        }),
+        ["keep_phone n-000000000000", "none", `keep_phone ${NOTICE_VERSION}`],
+        "asked under the old notice; from her district while the keep box waits (never an empty card); then from her copy kept anew",
+      );
+      assert.equal(by(root, "trip-keep-again"), null, "the box gone once kept");
+    });
+
+    // (5) AIAIC says off: no start, as before
+    fresh({ status: "location_status_off" });
+    app.my.holdPoint(NASHIK_POINT as never);
+    await withCard("en", async (root) => {
+      await until("the trip asked", () => trips().length > 0);
+      assert.equal(lastTrip()["start"], undefined, "no start");
+      assert.equal(fromLine(root), null, "no From line");
+    });
+
+    // (6) Marathi: her From line, no Latin letter but the place
+    fresh({ lang: "mr" });
+    app.my.holdPoint({ ...NASHIK_POINT, lang: "mr" } as never);
+    await withCard("mr", async (root) => {
+      await until("her start said", () => Boolean(fromLine(root)));
+      const line = fromLine(root)?.cloneNode(true) as HTMLElement;
+      for (const n of [...line.querySelectorAll("[data-name]")]) n.remove();
+      assert.deepEqual(
+        (line.textContent ?? "").match(/[A-Za-z]+/g) ?? [],
+        [],
+        "mr: no Latin word on her From line",
+      );
+    });
+    app.my.forgetHeldPoint();
     window.localStorage.clear();
   });
 

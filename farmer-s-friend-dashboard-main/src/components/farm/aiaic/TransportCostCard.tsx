@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ChevronDown, ChevronUp, Info, MapPin, Navigation, Truck } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   QUANTITY_CHOICES,
@@ -19,6 +19,9 @@ import {
 } from "@/lib/aiaic-trade";
 import type { TripWays } from "@/lib/aiaic-trade";
 import { getNearbyMandis, getTransportEstimate } from "@/lib/aiaic-trade.functions";
+import { noticeOf, type LocationNotice as Notice, type Whose } from "@/lib/aiaic-location";
+import { forgetPhonePlace, type PhonePlace } from "@/lib/farm-storage";
+import { forgetHeldPoint } from "@/lib/my-location";
 import {
   chosenEntry,
   estateOf,
@@ -41,6 +44,8 @@ import { ProblemCard } from "./AiaicBits";
 import { TripWaysTiles } from "./TripWaysTiles";
 import { RouteMap } from "./RouteMap";
 import { routeMapOf } from "./route-map";
+import { useNoticeFields } from "../location/LocationNotice";
+import { KeepAgain, useTripStart, type HerStart } from "../location/TripStart";
 
 // her state, a mandi's letters-only key and its identity, the query keys and the requests: shared with the answer at a
 // glance, which asks the same trip (push 4; one key for one trip since the audit of 6 Nov 2026, N7)
@@ -114,6 +119,20 @@ export function TransportCostCard({
     setDistrict(startDistrict(districtList, [fromDistrict], fromText));
   }, [districtList, fromDistrict, fromText, district]);
 
+  // HER START (push 3, lane LOC-ANN, LA-START; AIAIC's contract 45.5): the point she confirmed on this visit, else her
+  // kept place, for this district; "Change" gives the district box back. A start AIAIC refuses is let go and the trip
+  // measured from her district as before, said (F-04); her phone's copy refused under a changed notice is taken off her
+  // phone with no withdrawal sent, and AIAIC's new notice and the keep box are shown here (F-05).
+  const fields = useNoticeFields();
+  const [reread, setReread] = useState(0);
+  const herStart = useTripStart({ estate, district, taluka: fromTaluka, reread });
+  const [changed, setChanged] = useState(false);
+  const [fellBack, setFellBack] = useState<Whose | null>(null);
+  const [keepAgain, setKeepAgain] = useState<{ phone: PhonePlace; notice: Notice } | null>(null);
+  const startReading = herStart !== null && "reading" in herStart;
+  const using: HerStart | null =
+    !changed && !fellBack && !keepAgain && herStart && !("reading" in herStart) ? herStart : null;
+
   // A wider list when an answer named a mandi, so that mandi is more likely held in it. Asked under the same keys, with
   // the same requests, as the answer at a glance asks (`useMandiTrip`): whichever is drawn first fills the other.
   const nearbyLimit = nearbyLimitFor(toMandi);
@@ -141,12 +160,53 @@ export function TransportCostCard({
   // The trip asked for the mandi chosen, by its own state and district (AIAIC finds one of two towns of one name by
   // them), and kept under its identity
   const trip: TripFrom = { estate, district, weight, taluka: fromTaluka };
+  // from her start: the same trip with `start` in its body, under its own key (her start's tag, never its numbers);
+  // without one, exactly as before (the answer at a glance shares it)
   const estimate = useQuery({
-    queryKey: tripQueryKey(entry, trip),
-    queryFn: () => estimateFn({ data: tripAsk(entry as NearbyMandi, trip) }),
-    enabled: Boolean(district && entry && weight > 0),
+    queryKey: using ? [...tripQueryKey(entry, trip), using.tag] : tripQueryKey(entry, trip),
+    queryFn: () =>
+      estimateFn({
+        data: {
+          ...tripAsk(entry as NearbyMandi, trip),
+          ...(using ? { start: using.start } : {}),
+        },
+      }),
+    enabled: Boolean(district && entry && weight > 0) && !startReading,
     staleTime: 30 * 60_000,
   });
+  // what AIAIC answered from her start, once per answer: used (her copy's last use moves, her account's place is read
+  // again); refused: too near is said in place of the card's refusal, any other lets the start go (said), and her
+  // phone's copy under a changed notice goes from her phone (no withdrawal) with the keep box shown again
+  const seen = useRef<unknown>(null);
+  useEffect(() => {
+    const d = estimate.data;
+    if (!using || !d || seen.current === d) return;
+    seen.current = d;
+    if (d.ok) {
+      using.used?.();
+      return;
+    }
+    const code = d.problem.code;
+    if (code === "too_near_to_measure") return;
+    if (code === "notice_changed" && using.phone) {
+      forgetPhonePlace();
+      const notice = noticeOf(d.problem.facts?.["notice"], fields);
+      if (notice) {
+        setKeepAgain({ phone: using.phone, notice });
+        return;
+      }
+    }
+    if (code === "notice_changed" && !using.phone && using.start.kind === "point")
+      forgetHeldPoint();
+    setFellBack(using.whose);
+  }, [estimate.data, using, fields]);
+  const tooNear =
+    using &&
+    estimate.data &&
+    !estimate.data.ok &&
+    estimate.data.problem.code === "too_near_to_measure"
+      ? using.whose
+      : null;
 
   const weights = useMemo(() => {
     const set = new Set<number>([...QUANTITY_CHOICES, quantityQ].filter((q) => q > 0));
@@ -164,10 +224,23 @@ export function TransportCostCard({
   const fromName = est
     ? districtList.find((d) => d.key === est.from.district_key)?.name
     : undefined;
+  // a trip from her location: its start said as whose it is, never as her district (F-04)
+  const fromWhose: Whose | null =
+    est && using && est.from.start_kind === "her_point" ? using.whose : null;
+  const home = fromWhose ? t(`aiaic.location.your_location.${fromWhose}`) : null;
   const map = useMemo(
-    () => (est ? routeMapOf(est, lang, fromName, mandis) : null),
-    [est, lang, fromName, mandis],
+    () => (est ? routeMapOf(est, lang, fromName, mandis, home) : null),
+    [est, lang, fromName, mandis, home],
   );
+  // her start's place in words: its taluka (AIAIC's names, else as held) and her district as the list names it
+  const startPlace = using
+    ? [
+        using.taluka ? (using.talukaNames?.[lang as "en" | "mr" | "hi"] ?? using.taluka) : null,
+        districtList.find((d) => d.key === using.district)?.name ?? using.district,
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : "";
 
   return (
     <section
@@ -194,7 +267,43 @@ export function TransportCostCard({
             <Navigation className="size-4 text-primary" aria-hidden />
           </div>
           <div className="min-w-0 flex-1 space-y-2">
-            <label className="block">
+            {/* her start as whose location it is, with Change (push 3, LA-START): a block of its own, so no tap on
+                its words presses Change, and the district box below stays as it was, hidden until Change */}
+            {using ? (
+              <div className="block">
+                <span className="text-[11px] font-bold text-muted-foreground">
+                  {t("aiaic.transport.from")}
+                </span>
+                <span
+                  className="mt-0.5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-primary/40 bg-background px-3 py-1.5"
+                  data-testid="trip-from-location"
+                  data-whose={using.whose}
+                >
+                  <span className="min-w-0 break-words text-sm font-bold text-foreground">
+                    {
+                      t(`aiaic.location.trip.from.${using.whose}`, { place: "\u0000" }).split(
+                        "\u0000",
+                      )[0]
+                    }
+                    <span data-name="">{startPlace}</span>
+                    {
+                      t(`aiaic.location.trip.from.${using.whose}`, { place: "\u0000" }).split(
+                        "\u0000",
+                      )[1]
+                    }
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setChanged(true)}
+                    className="min-h-11 rounded-lg px-2 text-sm font-bold text-primary underline"
+                    data-testid="trip-from-change"
+                  >
+                    {t("aiaic.location.trip.change")}
+                  </button>
+                </span>
+              </div>
+            ) : null}
+            <label className={cn("block", using ? "hidden" : "")}>
               <span className="text-[11px] font-bold text-muted-foreground">
                 {t("aiaic.transport.from")}
               </span>
@@ -232,6 +341,11 @@ export function TransportCostCard({
                 </select>
               </div>
             </label>
+            {fellBack ? (
+              <p className="text-xs font-semibold text-foreground/85" data-testid="trip-fell-back">
+                {t(`aiaic.location.trip.fell_back.${fellBack}`)}
+              </p>
+            ) : null}
             <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-foreground">
               {!district ? null : est ? (
                 <>
@@ -317,9 +431,28 @@ export function TransportCostCard({
       </div>
 
       {/* ONE vehicle, from the load */}
+      {keepAgain ? (
+        <KeepAgain
+          phone={keepAgain.phone}
+          notice={keepAgain.notice}
+          onKept={() => {
+            setKeepAgain(null);
+            setReread((n) => n + 1);
+          }}
+          onClose={() => setKeepAgain(null)}
+        />
+      ) : null}
       {estimate.isFetching && !est ? (
         <p className="rounded-2xl bg-muted p-4 text-center text-sm font-semibold text-muted-foreground">
           {t("aiaic.transport.loading")}
+        </p>
+      ) : tooNear ? (
+        <p
+          role="status"
+          className="rounded-2xl border-2 border-border bg-muted p-4 text-sm font-semibold text-foreground"
+          data-testid="trip-too-near"
+        >
+          {t(`aiaic.location.trip.too_near.${tooNear}`)}
         </p>
       ) : estimate.data && !estimate.data.ok ? (
         <ProblemCard problem={estimate.data.problem} onRetry={() => estimate.refetch()} />
@@ -360,7 +493,7 @@ export function TransportCostCard({
             )}
             {t("aiaic.transport.more")}
           </button>
-          {more ? <Notes est={est} /> : null}
+          {more ? <Notes est={est} whose={fromWhose} /> : null}
           <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <Info className="size-3.5 shrink-0" aria-hidden />
             {t("aiaic.transport.info_only")}
@@ -470,10 +603,10 @@ function SourcesLine({ est }: { est: TransportEstimate }) {
   );
 }
 
-function Notes({ est }: { est: TransportEstimate }) {
+function Notes({ est, whose }: { est: TransportEstimate; whose: Whose | null }) {
   const { t, lang } = useI18n();
   // her notes in her language and the pages their figures come from, each once (HONESTY-04, -11; `noteLines`)
-  const { notes, sources } = noteLines(t, est, lang);
+  const { notes, sources } = noteLines(t, est, lang, whose);
   return (
     <ul className="list-disc space-y-1 rounded-2xl bg-muted/60 p-3 pl-6 text-xs text-foreground/85">
       {notes.map((n) => (

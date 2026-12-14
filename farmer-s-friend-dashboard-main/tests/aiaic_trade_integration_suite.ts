@@ -164,10 +164,13 @@ import { SaleJourney } from "../src/components/farm/aiaic/SaleJourney";
 import * as account from "../src/lib/aiaic-account.server";
 import { FALLBACK_BASE_URL } from "../src/lib/aiaic-base.server";
 import {
+  getLocateStatus,
   getNearbyMandis,
   getTransportEstimate,
   giveMyDestination,
 } from "../src/lib/aiaic-trade.functions";
+import { whoAmI } from "../src/lib/aiaic-account.functions";
+import { LOCATE_OFF } from "../src/lib/aiaic-location";
 import * as client from "../src/lib/aiaic-trade.server";
 import * as demoStore from "../src/lib/demo-store.server";
 import * as identity from "../src/lib/aiaic-identity.server";
@@ -662,6 +665,19 @@ test("A10 every transport note and refusal AIAIC sends is worded in en, mr and h
   codes.add(`aiaic.refused.${refused.detail.reason_code}`);
   for (const route of ["urban_urban", "rural_urban", "rural_rural"])
     codes.add(`aiaic.transport.route.${route}`);
+  // push 3 (lane LOC-ANN, LA-START): her trips from her location, as AIAIC's samples answer them (SYNTHETIC), each note
+  // worded; every note about "your location" also said as this phone's or her kept place's (F-04); and the card's own
+  // lines for whose start it was, a start let go, and a trip too near
+  for (const name of [
+    "location_estimate_from_point_farmer_en.sample",
+    "location_estimate_from_kept_farmer.sample",
+  ])
+    for (const n of est(name).notes) codes.add(`aiaic.transport.note.${n.code}`);
+  for (const code of ["from_your_location", "near_your_location", "near_your_location_warehouse"])
+    for (const whose of ["", ".phone", ".kept"]) codes.add(`aiaic.transport.note.${code}${whose}`);
+  for (const line of ["trip.from", "trip.fell_back", "trip.too_near", "your_location"])
+    for (const whose of ["phone", "kept"]) codes.add(`aiaic.location.${line}.${whose}`);
+  codes.add("aiaic.location.trip.change");
   for (const key of codes) {
     for (const lang of ["en", "mr", "hi"] as const)
       assert.ok(DICTS[lang][key], `${lang} has no words for ${key}`);
@@ -1393,6 +1409,44 @@ async function tripReads(): Promise<Map<unknown, TripRead>> {
   return found;
 }
 
+/** The card's start (push 3, lane LOC-ANN, LA-START): her location's status and who she is, each by its own handler
+ * and answered here as AIAIC says her location off, to a guest, so the card asks her trip from her district, as before
+ * (the location suite asks it from her point and her kept place). Neither is a trip read: `asked` does not list them. */
+let startReadsLearnt: Map<unknown, unknown> | null = null;
+async function startReads(): Promise<Map<unknown, unknown>> {
+  if (startReadsLearnt) return startReadsLearnt;
+  const found = new Map<unknown, unknown>();
+  const fns: [unknown, unknown][] = [
+    [{ ok: true, data: LOCATE_OFF }, getLocateStatus],
+    [
+      {
+        signedIn: false,
+        username: null,
+        displayName: null,
+        signedOutNote: false,
+        erasedNote: false,
+      },
+      whoAmI,
+    ],
+  ];
+  for (const [answer, fn] of fns) {
+    const reader = {
+      options: {
+        client: async (ctx: Record<string, unknown>) => {
+          found.set(ctx["extractedFn"], answer);
+          return { ...ctx, result: null };
+        },
+      },
+    };
+    await runWithStartContext({ startOptions: { functionMiddleware: [reader] } } as never, () =>
+      (fn as (opts: { data: unknown }) => Promise<unknown>)({ data: null }),
+    );
+  }
+  assert.equal(found.size, 2, "each start read is told apart by its own handler");
+  startReadsLearnt = found;
+  return found;
+}
+
 /**
  * A PART OF A PAGE DRAWN AS THE BROWSER DRAWS IT, HERE ON THE SERVER (6 Nov 2026): rendered; then each read its render
  * made (each query, enabled, with no answer yet) is asked through its OWN query function, that is through the very server
@@ -1412,12 +1466,15 @@ async function drawn(
   unanswered: string[];
 }> {
   const reads = await tripReads();
+  const starts = await startReads();
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const asked: { read: TripRead; sent: Record<string, unknown> }[] = [];
   const unanswered: string[] = [];
   const rpc = {
     options: {
       client: async (ctx: Record<string, unknown>) => {
+        if (starts.has(ctx["extractedFn"]))
+          return { ...ctx, result: starts.get(ctx["extractedFn"]) };
         const read = reads.get(ctx["extractedFn"]);
         assert.ok(read, "a server function the transport card does not call");
         const validator = ctx["inputValidator"] as (d: unknown) => Record<string, unknown>;
