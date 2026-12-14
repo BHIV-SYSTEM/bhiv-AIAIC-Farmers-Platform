@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/trade/trips/{trip_id}/word",
-    "at": "2026-12-03T07:24:15+00:00",
+    "at": "2026-12-14T07:14:33+00:00",
     "status": 201,
     "request": {
       "body": {
@@ -10,22 +10,22 @@
       }
     },
     "scene": {
-      "trip_id": "trp_4a3fae7c2866de25d9fa",
-      "order_id": "ord_3b3adf3504ce5af2d77b",
+      "trip_id": "trp_99c6feedb393b3ca6a58",
+      "order_id": "ord_dc7bfda8512de947716a",
       "what": "her word"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
   },
   "answer": {
-    "trip_id": "trp_4a3fae7c2866de25d9fa",
+    "trip_id": "trp_99c6feedb393b3ca6a58",
     "word": {
-      "word_id": "twd_b45697082e8106884892",
+      "word_id": "twd_83433a76553925b4d852",
       "word": "handed_over",
       "kind": null,
-      "at": "2026-12-03T07:24:15.966687+00:00"
+      "at": "2026-12-14T07:14:33.763393+00:00"
     },
     "trace": {
-      "request_id": "d9aef087bdf04b7385ce3320a12f3ffe",
+      "request_id": "ce63fe69cb584b849ae91c7c5f8f4be3",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",
