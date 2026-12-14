@@ -1,22 +1,22 @@
 {
  "what": "Real answers of AIAIC's real routes, made by AIAIC's own recorders in-process (FastAPI's TestClient) on a *_test database made fresh for the run, every payment provider stood in for on the recording machine (no request left it), copied byte for byte under Annapoorna's names; one derived file, which says so. Replayed by tests/aiaic_trade_integration_suite.ts; never edited by hand; never shown to a farmer.",
  "by": "reports/handover_tools/rerecord_annapoorna_fixtures.py (AIAIC's repository)",
- "command": "python -X utf8 reports/handover_tools/rerecord_annapoorna_fixtures.py --aiaic <AIAIC's repository> --commit d2a91750354f486ff0fe6bb26f4fc21d842f7963 --app <Annapoorna's farmer-s-friend-dashboard-main folder> --scratch <a scratch folder> --python <a python with AIAIC's engine requirements> --database aiaic_annrec_p2a_test",
+ "command": "python -X utf8 reports/handover_tools/rerecord_annapoorna_fixtures.py --aiaic <AIAIC's repository> --commit 38e83920e48e634bc17252db81a57f97dc94d572 --app <Annapoorna's farmer-s-friend-dashboard-main folder> --scratch <a scratch folder> --python <a python with AIAIC's engine requirements> --database aiaic_annrec_locann_test",
  "tree": {
-  "commit": "d2a91750354f486ff0fe6bb26f4fc21d842f7963",
-  "committed": "2026-11-18T18:06:46+04:00",
-  "subject": "Lane Z2's skeptic findings are fixed: the guard finds the earlier provider's link domain and test handle, a buyer's kept crops are checked after a reload, her refusals stay free of English in Marathi and Hindi, the officers' rule names no timing an officer never reads, and two recorders' reasons name the merge and its date (lane Z2, fix round 1).",
+  "commit": "38e83920e48e634bc17252db81a57f97dc94d572",
+  "committed": "2026-12-14T04:39:47+04:00",
+  "subject": "The one check's findings fixed: whose location each start names, her keep again where the 409 is met, and her phone's searches keep the day only (lane LOC-WEB, check_LOC-WEB F-01 to F-08).",
   "taken_by": "git archive",
   "engine_changed_since": false
  },
- "recorded_at": "2026-11-18T16:34:50+00:00",
- "database": "aiaic_annrec_p2a_test (dropped and made again for the run, migrated, the committed price slice loaded)",
+ "recorded_at": "2026-12-14T07:26:16+00:00",
+ "database": "aiaic_annrec_locann_test (dropped and made again for the run, migrated, the committed price slice loaded)",
  "recorders": {
-  "reports/handover_tools/record_trip_and_payout_answers.py": "exit 0 in 28 s; last line: kept recorded_trade trip_x_close_by_person 200",
-  "reports/handover_tools/record_buyer_portal_answers.py": "exit 0 in 30 s; last line: 101 recordings kept: buyer_approved_linked_record, buyer_approved_new_record, buyer_buyers_after_erase, buyer_buyers_before_link, buyer_buyers_page, buyer_catalog_mh_en, buyer_catalog_mh_hi, buyer_cat",
-  "reports/handover_tools/record_connected_trade_answers.py": "exit 0 in 16 s; last line: recorded buyers_looking",
-  "reports/handover_tools/record_trade_answers.py": "exit 0 in 31 s; last line: PUBLISHED: 232 files placed in <the copy>\\aiaic-frontend\\src\\test\\recorded_trade; 0 no longer recorded removed",
-  "reports/handover_tools/record_role_portal_answers.py": "exit 0 in 28 s; last line: files after {'recorded_board': 19, 'recorded_trade': 440} (18 board samples and the manifest, 54 role files)"
+  "reports/handover_tools/record_trip_and_payout_answers.py": "exit 0 in 26 s; last line: kept recorded_trade trip_x_close_by_person 200",
+  "reports/handover_tools/record_buyer_portal_answers.py": "exit 0 in 33 s; last line: 101 recordings kept: buyer_approved_linked_record, buyer_approved_new_record, buyer_buyers_after_erase, buyer_buyers_before_link, buyer_buyers_page, buyer_catalog_mh_en, buyer_catalog_mh_hi, buyer_cat",
+  "reports/handover_tools/record_connected_trade_answers.py": "exit 0 in 19 s; last line: recorded buyers_looking",
+  "reports/handover_tools/record_trade_answers.py": "exit 0 in 34 s; last line: PUBLISHED: 232 files placed in <the copy>\\aiaic-frontend\\src\\test\\recorded_trade; 0 no longer recorded removed",
+  "reports/handover_tools/record_role_portal_answers.py": "exit 0 in 32 s; last line: files after {'recorded_board': 19, 'recorded_trade': 502} (18 board samples and the manifest, 60 role files)"
  },
  "not_made_here": "The storage samples (recording_manifest.sample.json), the advice, places, catalog, transport and safety recordings have recorders of their own, named in each file's _recorded.by.",
  "files": {
@@ -25,17 +25,17 @@
    "by": "reports/handover_tools/record_buyer_portal_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:33:32+00:00",
-   "sha256": "9db28e37bf6d5d658276fb894f4ca35c86f6fa9f56c5633a489d02787409fbb1",
-   "bytes": 69587
+   "at": "2026-12-14T07:24:44+00:00",
+   "sha256": "99e5cb00b3a387381491eb938658e65bde64d9247e93743f3e22174c45ecae0a",
+   "bytes": 70957
   },
   "buyer_farmer_notices_more_time.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/buyer_farmer_notices_more_time.json",
    "by": "reports/handover_tools/record_buyer_portal_answers.py",
    "route": "GET /notifications",
    "status": 200,
-   "at": "2026-11-18T16:33:31+00:00",
-   "sha256": "cc86321a2e74784384006a242a50076a165e7a2ce6b3f66c7bee1d1bcbb4f0f7",
+   "at": "2026-12-14T07:24:44+00:00",
+   "sha256": "060f7408575d61f4241b8e2eb4583e21e368ce87ac2826ed54aaa265e1fcf5cb",
    "bytes": 6630
   },
   "collect_mine_approval_pending.json": {
@@ -43,89 +43,89 @@
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:33:00+00:00",
-   "sha256": "fb79be62cf8e58ccdd27b3232964a0710521fec59c0f6dbcc9cd3105da4812a1",
-   "bytes": 68126
+   "at": "2026-12-14T07:24:10+00:00",
+   "sha256": "b01119b92300911a70b900816e89f177edc00a7cbb8e605fb5a1dc56f54c9f94",
+   "bytes": 69260
   },
   "collect_mine_paid.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/trip_her_mine_paid.json",
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:32:57+00:00",
-   "sha256": "a89d951f485c72ef4c336b1f574166f702ffe80d38eda0ccd9f2393b598a28c6",
-   "bytes": 40856
+   "at": "2026-12-14T07:24:06+00:00",
+   "sha256": "5e4e8cd5cbd7797b5143f0265042ec6e4f69585c6ed65e683a474ea79a1e0609",
+   "bytes": 41599
   },
   "collect_mine_processed.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/trip_her_mine_processed.json",
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:32:57+00:00",
-   "sha256": "9f7eb251b1a8e98e80e2cf45a7f7e2d49f51b4552902ff689636fe58ce8626d4",
-   "bytes": 41908
+   "at": "2026-12-14T07:24:07+00:00",
+   "sha256": "f30472d4fa8b8248571f4fc659828b71a001b1c9d7b3b282a805b7a9c38a6a47",
+   "bytes": 42643
   },
   "collect_mine_processing.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/trip_her_mine_processing.json",
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:32:57+00:00",
-   "sha256": "339811cd76202931344a1e252e64e55ff88c06d2125c0ed2c4d482fcad5c318c",
-   "bytes": 41907
+   "at": "2026-12-14T07:24:07+00:00",
+   "sha256": "65a761c44cac130a38ef0dbdeb13ce2c0031aeb8d1530a071861a2b36a0ed9f2",
+   "bytes": 42654
   },
   "collect_mine_queued.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/trip_her_mine_queued.json",
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:32:57+00:00",
-   "sha256": "7ae487b6e6f1b4f34d7e6c438bfa8af614ce023faab882b1a858f95fac5c4c32",
-   "bytes": 42392
+   "at": "2026-12-14T07:24:07+00:00",
+   "sha256": "e84c35a93842d39fc77dd21e854a84495070676b371334a0f3dbd57177bbf26e",
+   "bytes": 43139
   },
   "collect_mine_stale.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/trip_her_mine_stale.json",
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:33:00+00:00",
-   "sha256": "ffcf83f3689ea6542035822ac4413a171033d95413935a5afbc8256ed9ff77a0",
-   "bytes": 57995
+   "at": "2026-12-14T07:24:09+00:00",
+   "sha256": "b2bbb32d43eeb67cc1326607daecb4c4306a597dbfc3da71a2a0a7ff964961ea",
+   "bytes": 58947
   },
   "connected_farmer_mine_journey.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/connected_farmer_mine_journey.json",
    "by": "reports/handover_tools/record_connected_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:33:49+00:00",
-   "sha256": "dddaa622996e5f67bbfe8c27851f20df0fd07d30336f30defab668380a06d56b",
-   "bytes": 39919
+   "at": "2026-12-14T07:25:04+00:00",
+   "sha256": "8bd13f7dc201d60510c3ff7f0e35ec90d53aea7ecc0065004f16d01cf471f434",
+   "bytes": 40656
   },
   "connected_farmer_mine_pool_full.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/connected_farmer_mine_pool_full.json",
    "by": "reports/handover_tools/record_connected_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:33:47+00:00",
-   "sha256": "2b2664cd8cb98f02b1e688b9bf408788decdec7c88393c58997245bdeb4b87b8",
-   "bytes": 34082
+   "at": "2026-12-14T07:25:03+00:00",
+   "sha256": "89285ff991802133aa45b1a5d11dabe4be5d84e270bbb3abe1d228322bc9407d",
+   "bytes": 34684
   },
   "connected_farmer_mine_pool_offer.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/connected_farmer_mine_pool_offer.json",
    "by": "reports/handover_tools/record_connected_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:33:47+00:00",
-   "sha256": "61f39241a550d92e071ed09ecf80711d47324cb03bbb876492f6365d7401a14e",
-   "bytes": 33920
+   "at": "2026-12-14T07:25:03+00:00",
+   "sha256": "717f8f26a9241499bb403a083912634778da35615414b12ccbc10a1c1dbdff92",
+   "bytes": 34522
   },
   "farmer_app_accept_refused_lot_sold.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/farmer_app_accept_refused_lot_sold.json",
    "by": "reports/handover_tools/record_trade_answers.py",
-   "route": "POST /farmer/trade/offers/ofr_71c2c9e5de5807bb33d7/accept",
+   "route": "POST /farmer/trade/offers/ofr_ded9bd7b8c9a8c599088/accept",
    "status": 409,
-   "at": "2026-11-18T16:34:12+00:00",
-   "sha256": "32863afd1220956e4357438ad699e906c314ca8634f8a69b287a9db514361c65",
+   "at": "2026-12-14T07:25:29+00:00",
+   "sha256": "c0eb7aa20bb7d05d6ae37f77b149280b75d148ec1de7aabc223c3502deac6f58",
    "bytes": 938
   },
   "farmer_app_mine_after_pickup.json": {
@@ -133,44 +133,44 @@
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:34:10+00:00",
-   "sha256": "aa5f93d5dc7a98c8f5a7c5a40fe9a0dccd5520807fd09e388c83ed40f5ac4a5d",
-   "bytes": 40439
+   "at": "2026-12-14T07:25:27+00:00",
+   "sha256": "486e170b47bb98c093c4d63f09a4567321dc055f54ed505de682b9bd2c934c24",
+   "bytes": 41176
   },
   "farmer_app_mine_offer_expired.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/farmer_app_mine_offer_expired.json",
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:34:11+00:00",
-   "sha256": "c1a59a9925865507dfc3ab1e174b04183fa44f9ea6b0df14280d03af827f8482",
-   "bytes": 52102
+   "at": "2026-12-14T07:25:28+00:00",
+   "sha256": "c92d98590cb336edf844add70b1f845d7b2dcecb47a1793ebc8ac9c5788861fa",
+   "bytes": 53011
   },
   "farmer_app_mine_refund_owed.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/farmer_app_mine_refund_owed.json",
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:34:13+00:00",
-   "sha256": "20ebece4eac1cb9c70fd00feb749fec2df7085086ff9a983c39d56ea217315b5",
-   "bytes": 88605
+   "at": "2026-12-14T07:25:30+00:00",
+   "sha256": "04dce95c6258c87ef74e9b4dba259e1aed49863c96fd665ea0ce41fd66f4cc05",
+   "bytes": 90246
   },
   "farmer_app_mine_with_offer.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/farmer_app_mine_with_offer.json",
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:34:10+00:00",
-   "sha256": "62548c1c37a7c027fafc9879b67e545fa2ef949771aa7f85a716c82fdfa27e4f",
-   "bytes": 35394
+   "at": "2026-12-14T07:25:27+00:00",
+   "sha256": "2b7ac6ec04e6eca83e9e29c436af0308ebf7bad247113f6122dc1b7e0e325287",
+   "bytes": 35996
   },
   "farmer_app_not_a_farmer.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/farmer_app_not_a_farmer.json",
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 403,
-   "at": "2026-11-18T16:34:09+00:00",
-   "sha256": "1df52890e74317330684ff1a10ba9b7b76190b4fa030cd77481a2913ecc55f3c",
+   "at": "2026-12-14T07:25:27+00:00",
+   "sha256": "1e62662e0fcb5f26fd90e267c3ab057a15ec47b75c92b62146d4f5e6a81b8b7b",
    "bytes": 857
   },
   "farmer_app_price_far_refused.json": {
@@ -178,8 +178,8 @@
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "POST /farmer/trade/listings",
    "status": 422,
-   "at": "2026-11-18T16:34:11+00:00",
-   "sha256": "4ac0f27d230cdd4588d3773203ee34095f9a693947ef29ecd7f8bf5c5e57869e",
+   "at": "2026-12-14T07:25:28+00:00",
+   "sha256": "55660d0e85810331431ddc3fe137479db3bf83902b2bfa07f94a33c706b5a86a",
    "bytes": 1631
   },
   "farmer_app_session_expired.json": {
@@ -187,8 +187,8 @@
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 401,
-   "at": "2026-11-18T16:34:09+00:00",
-   "sha256": "2eee7f66a653ff765ac531a8dc823933438e0e5c08ce986449450886463fc085",
+   "at": "2026-12-14T07:25:27+00:00",
+   "sha256": "0dba7ea2db3e15d5fc249cd01be65b316f91edd2f1894a6842076ad93fba615f",
    "bytes": 794
   },
   "notices_money_processed.json": {
@@ -196,26 +196,26 @@
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
    "route": "GET /notifications",
    "status": 200,
-   "at": "2026-11-18T16:32:57+00:00",
-   "sha256": "3f798e914a0d4e5ab32dacdffdb2431a3645ccddaff1c00d164d3acdb0037127",
+   "at": "2026-12-14T07:24:07+00:00",
+   "sha256": "d9f26db25cb8d395f2037a21e024a03f08661934b3e4d4888edf197436a03c23",
    "bytes": 5048
   },
   "offer_compare_buyer_collects.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/trip_offer_compare_buyer_collects.json",
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
-   "route": "GET /trade/offers/ofr_0faf3b7e57f8fbd058c2/compare",
+   "route": "GET /trade/offers/ofr_35b4f93c86ca55d52b81/compare",
    "status": 200,
-   "at": "2026-11-18T16:32:56+00:00",
-   "sha256": "cb1cacde9dad8597c1a155e7c1ac20edb58a1fa14067e971eaa17eb6f2fe1d58",
+   "at": "2026-12-14T07:24:06+00:00",
+   "sha256": "3a8b27a334dd55483276a1a3a52489cbb7e8c5a8c7a2de93ac13a15d50a05054",
    "bytes": 9582
   },
   "offer_compare_depends_on_sharing.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/trip_offer_compare_depends_on_sharing.json",
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
-   "route": "GET /trade/offers/ofr_ff324799d48165bdb263/compare",
+   "route": "GET /trade/offers/ofr_3713aa4ed51a07d00572/compare",
    "status": 200,
-   "at": "2026-11-18T16:32:59+00:00",
-   "sha256": "8de6ba73540b6a7f3b9aadca4bc0e10f491e3c2a07ba3f85f7c0f0d4fed2cc81",
+   "at": "2026-12-14T07:24:09+00:00",
+   "sha256": "1bfc11e0c8df9581000d309bc332ba5d7aea51f7a858498dca4d7fa2dffda80b",
    "bytes": 9747
   },
   "payout_mine_dlite_direct.json": {
@@ -223,17 +223,17 @@
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:34:19+00:00",
-   "sha256": "cf4d3352713390a5d2ad77a98e01187b6bc87b43af396191e50e565ec83d83c0",
-   "bytes": 65912
+   "at": "2026-12-14T07:25:36+00:00",
+   "sha256": "cfbb61708b1089a2d576613fa768934e099824437afce759d1468ff2d420d8c3",
+   "bytes": 67107
   },
   "practice_accepted.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/practice_accepted.json",
    "by": "reports/handover_tools/record_trade_answers.py",
-   "route": "POST /farmer/trade/offers/ofr_1ab6f1a5ca077a69b5fe/accept",
+   "route": "POST /farmer/trade/offers/ofr_578fcfbbe7f76c02c6e5/accept",
    "status": 201,
-   "at": "2026-11-18T16:34:15+00:00",
-   "sha256": "9c9b921764d6013fa8cc0466a649e1c4988e404539bcb424dbec4e8f960cc36b",
+   "at": "2026-12-14T07:25:32+00:00",
+   "sha256": "0f21017af2cde9c18d768f01bf8a982e50d6a235093ebf8706ccd4dc54f6a4ab",
    "bytes": 2684
   },
   "practice_listed.json": {
@@ -241,62 +241,62 @@
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "POST /farmer/trade/listings",
    "status": 201,
-   "at": "2026-11-18T16:34:14+00:00",
-   "sha256": "d15204c47ef40b0616a1e8b0fea370527c147dc2f805ee652546b19e335ca2aa",
-   "bytes": 4057
+   "at": "2026-12-14T07:25:32+00:00",
+   "sha256": "2ea53cd4d7f7fea7fc12e5057fa5f23ad61b3b20f971b781882a1e9fa58002f5",
+   "bytes": 4090
   },
   "practice_mine_empty.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/practice_mine_empty.json",
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:34:14+00:00",
-   "sha256": "631f8afa254fcf08c2f77a7b0bf3571b43e6d537164a4c43315f04c28910bcbc",
-   "bytes": 30147
+   "at": "2026-12-14T07:25:31+00:00",
+   "sha256": "ec034ad392e16fd4dea4144b1f746e1ca21274a3e78d89c5b9d24da596c76c9d",
+   "bytes": 30712
   },
   "practice_mine_link_made.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/practice_mine_link_made.json",
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:34:15+00:00",
-   "sha256": "34efab25e5810cd3389370c3f2afea59ed2097ad4015ac06b7f8b838da90ca97",
-   "bytes": 39503
+   "at": "2026-12-14T07:25:32+00:00",
+   "sha256": "85c00e1cfe93a28dc8ac94997831d39ef6ee8e967ddcface0654bb79e4404cf3",
+   "bytes": 40240
   },
   "practice_mine_paid.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/practice_mine_paid.json",
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:34:15+00:00",
-   "sha256": "0ab4972687c15b919390483735d4bbbbcfaa45609ef53b8e65395b76be72a634",
-   "bytes": 39621
+   "at": "2026-12-14T07:25:33+00:00",
+   "sha256": "f6d8c703533bf7d39dc43133190b73d667cff8cc9319ea295e980f5de2d0764f",
+   "bytes": 40364
   },
   "practice_mine_with_offer.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/practice_mine_with_offer.json",
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade",
    "status": 200,
-   "at": "2026-11-18T16:34:15+00:00",
-   "sha256": "7e37f09c6bedecf15cc3a5592348399bba32f5b732b66138bbe16094c31ad4d9",
-   "bytes": 35433
+   "at": "2026-12-14T07:25:32+00:00",
+   "sha256": "5cff040cbac03e5ec79cae0c878e6a35d8b423eb1aa39cbbc8f6bd2f21870c69",
+   "bytes": 36035
   },
   "practice_price.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/practice_price.json",
    "by": "reports/handover_tools/record_trade_answers.py",
    "route": "GET /farmer/trade/price",
    "status": 200,
-   "at": "2026-11-18T16:34:14+00:00",
-   "sha256": "72a284546b19baa94e556fa177ce5ebb3a4273076e0f49bffb898f180d5db180",
-   "bytes": 7474
+   "at": "2026-12-14T07:25:31+00:00",
+   "sha256": "7dbe98e504fd6b8410ca9f9786b4d62c1fad5542c8fcdf6a740a247980ee7b56",
+   "bytes": 7503
   },
   "role_sharing_ended.json": {
    "from": "aiaic-frontend/src/test/recorded_trade/role_sharing_ended.json",
    "by": "reports/handover_tools/record_role_portal_answers.py",
    "route": "POST /farmer/trade/sharing",
    "status": 200,
-   "at": "2026-11-18T16:34:23+00:00",
-   "sha256": "6812fbe0249ff57ed2d4707f7383cb8806f99a1a5ce4a771f2301ab5ab6e0868",
+   "at": "2026-12-14T07:25:44+00:00",
+   "sha256": "0b0fa1958d5690865e30e53b3137d2a0488f15d659e208af0171fd69d1e3f0d0",
    "bytes": 1132
   },
   "role_sharing_given.json": {
@@ -304,8 +304,8 @@
    "by": "reports/handover_tools/record_role_portal_answers.py",
    "route": "POST /farmer/trade/sharing",
    "status": 201,
-   "at": "2026-11-18T16:34:23+00:00",
-   "sha256": "64cefeaa11b00187f6feb7471f9ec4be36eef219c0abc4dbfb1270d88a477e66",
+   "at": "2026-12-14T07:25:44+00:00",
+   "sha256": "4b6762ca813f80a893aa3d35515a01c0122c5f94e0f728b764c5d4c475d66c53",
    "bytes": 1238
   },
   "role_sharing_mine.json": {
@@ -313,8 +313,8 @@
    "by": "reports/handover_tools/record_role_portal_answers.py",
    "route": "GET /farmer/trade/sharing",
    "status": 200,
-   "at": "2026-11-18T16:34:23+00:00",
-   "sha256": "acca4b309febf35a0d6a7d3e856721a8d335905015e0cb358188fa6e0d8d21db",
+   "at": "2026-12-14T07:25:44+00:00",
+   "sha256": "9a25c1cb97a5c5a8c6dc4758a4ef8ae7fda23eb47b6c964624d7b3211d89b065",
    "bytes": 7277
   },
   "transport_estimate_niphad_lasalgaon_1q.json": {
@@ -322,8 +322,8 @@
    "by": "reports/handover_tools/record_trip_and_payout_answers.py",
    "route": "GET /transport/estimate",
    "status": 200,
-   "at": "2026-11-18T16:32:46+00:00",
-   "sha256": "85b9cac4d16de31cead7b056609dc1923018cd91c7f25d8d08ba621ffbb93e8c",
+   "at": "2026-12-14T07:23:56+00:00",
+   "sha256": "84c4015a0566b8db83b94ecee59153941dad5cc83c379874f2139a75e6334d49",
    "bytes": 11054
   },
   "derived_mine_report_without_amount.json": {
@@ -331,8 +331,8 @@
    "by": "reports/handover_tools/rerecord_annapoorna_fixtures.py (AIAIC's repository)",
    "route": "GET /farmer/trade",
    "status": 200,
-   "sha256": "fac50dfbd3c26e5f2eb660e6c0185bc2a784308977a355e948df9a63b71ea9b2",
-   "bytes": 67349
+   "sha256": "94a0d3f5341422791be2276910832ea5e7dae7cf6516b9c1048e1d0a7fdbee11",
+   "bytes": 68544
   }
  }
 }

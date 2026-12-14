@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_connected_trade_answers.py",
     "route": "GET /farmer/trade",
-    "at": "2026-11-18T16:33:49+00:00",
+    "at": "2026-12-14T07:25:04+00:00",
     "status": 200,
     "signed_in": true,
     "request": {
@@ -20,7 +20,7 @@
     "practice": true,
     "practice_note": "This is a practice account: what it sells is kept as rehearsal data (synthetic, marked so on the operators' dashboard too). No real money moves for it: a payment link for its orders is made only with Cashfree's test keys. Nothing of it counts as a farmer's income.",
     "party": {
-      "party_id": "frm_3c13686fe9df9c408122",
+      "party_id": "frm_4bbd226348fcaa1185c4",
       "kind": "farmer",
       "buyer_type": null,
       "tenant_id": "rec-connected",
@@ -32,16 +32,16 @@
       "consent_withdrawn_at": null,
       "interests": {},
       "synthetic": true,
-      "trace_id": "6f3020da504440ddba7e7b177d0ff700",
-      "created_at": "2026-11-18T16:33:40.885990+00:00",
+      "trace_id": "3ad1fd10261442b58380fed82a7b4a3c",
+      "created_at": "2026-12-14T07:24:56.836090+00:00",
       "from_the_app": true
     },
     "listings": [
       {
-        "listing_id": "lst_fd1e0a119e4cb3946517",
-        "lot_id": "lot_37ba8f678f416f190a85",
+        "listing_id": "lst_062d415c8f421d2a7254",
+        "lot_id": "lot_b705f55345e1785457cb",
         "tenant_id": "rec-connected",
-        "farmer_id": "frm_3c13686fe9df9c408122",
+        "farmer_id": "frm_4bbd226348fcaa1185c4",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -70,27 +70,28 @@
           "source_name": "Agmarknet"
         },
         "synthetic": true,
-        "trace_id": "6f3020da504440ddba7e7b177d0ff700",
-        "created_at": "2026-11-18T16:33:40.885990+00:00",
-        "updated_at": "2026-11-18T16:33:47.764070+00:00",
+        "trace_id": "3ad1fd10261442b58380fed82a7b4a3c",
+        "created_at": "2026-12-14T07:24:56.836090+00:00",
+        "updated_at": "2026-12-14T07:25:03.608648+00:00",
+        "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_81c8e2efa4a1ca5d9144",
+            "offer_id": "ofr_76f7bb749d75a40bfa01",
             "tenant_id": "rec-connected",
-            "listing_id": "lst_fd1e0a119e4cb3946517",
-            "buyer_id": "byr_3abefcdd0a8d330b47cd",
+            "listing_id": "lst_062d415c8f421d2a7254",
+            "buyer_id": "byr_c303ce8d076ad11faf9b",
             "price_per_q": 2450.0,
             "quantity_q": 12.0,
-            "delivery_terms": "Collection point: FPO collection centre, Nashik, on 2026-11-21; the buyer pays within 3 days of delivery, as it said",
+            "delivery_terms": "Collection point: FPO collection centre, Nashik, on 2026-12-17; the buyer pays within 3 days of delivery, as it said",
             "terms_code": "collection_point",
-            "valid_until": "2026-11-21",
+            "valid_until": "2026-12-17",
             "status": "accepted",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "ab877007c7ff47809afa6cda6d78be0e",
-            "created_at": "2026-11-18T16:33:47.584313+00:00",
-            "updated_at": "2026-11-18T16:33:47.764070+00:00",
-            "pool_id": "pol_e3dce06b16583dd75f5a",
+            "trace_id": "a7cd705321ba4677ba6e277a286be36d",
+            "created_at": "2026-12-14T07:25:03.444016+00:00",
+            "updated_at": "2026-12-14T07:25:03.608648+00:00",
+            "pool_id": "pol_46d203473e8aa4ae0c8a",
             "expired": false,
             "can_accept": false,
             "why_not_accept": {
@@ -115,7 +116,7 @@
               }
             },
             "pool": {
-              "pool_id": "pol_e3dce06b16583dd75f5a",
+              "pool_id": "pol_46d203473e8aa4ae0c8a",
               "crop": "onion",
               "target_q": 20.0,
               "joined_q": 12.0,
@@ -125,8 +126,8 @@
               "grade": null,
               "collection_point": "FPO collection centre",
               "district": "Nashik",
-              "collect_on": "2026-11-21",
-              "valid_until": "2026-11-21",
+              "collect_on": "2026-12-17",
+              "valid_until": "2026-12-17",
               "pay_within_days": 3,
               "status": "open",
               "simulated": true
@@ -139,21 +140,21 @@
     ],
     "orders": [
       {
-        "order_id": "ord_e40f12a8dd2a0803ab42",
-        "transaction_id": "txn_16ecb0f80f7b14feb752",
+        "order_id": "ord_2f9974c425d66bb42049",
+        "transaction_id": "txn_ef696a9ae51ef5012d73",
         "tenant_id": "rec-connected",
-        "offer_id": "ofr_81c8e2efa4a1ca5d9144",
-        "listing_id": "lst_fd1e0a119e4cb3946517",
-        "lot_id": "lot_37ba8f678f416f190a85",
-        "farmer_id": "frm_3c13686fe9df9c408122",
-        "buyer_id": "byr_3abefcdd0a8d330b47cd",
+        "offer_id": "ofr_76f7bb749d75a40bfa01",
+        "listing_id": "lst_062d415c8f421d2a7254",
+        "lot_id": "lot_b705f55345e1785457cb",
+        "farmer_id": "frm_4bbd226348fcaa1185c4",
+        "buyer_id": "byr_c303ce8d076ad11faf9b",
         "crop": "onion",
         "variety": null,
         "grade": null,
         "quantity_q": 12.0,
         "price_per_q": 2450.0,
         "amount_inr": 29400.0,
-        "delivery_terms": "Collection point: FPO collection centre, Nashik, on 2026-11-21; the buyer pays within 3 days of delivery, as it said",
+        "delivery_terms": "Collection point: FPO collection centre, Nashik, on 2026-12-17; the buyer pays within 3 days of delivery, as it said",
         "terms_code": "collection_point",
         "order_state": "in_fulfilment",
         "cancel_reason_code": null,
@@ -165,23 +166,23 @@
         "fee_state": "no_approved_fee_rule",
         "payment_route": "none",
         "synthetic": true,
-        "trace_id": "80f5b116b4914a619942b175517d8a14",
-        "created_at": "2026-11-18T16:33:47.764070+00:00",
-        "updated_at": "2026-11-18T16:33:47.929690+00:00",
-        "pool_id": "pol_e3dce06b16583dd75f5a",
+        "trace_id": "3f74c9255b00429791625b68fa66fa5d",
+        "created_at": "2026-12-14T07:25:03.608648+00:00",
+        "updated_at": "2026-12-14T07:25:03.779927+00:00",
+        "pool_id": "pol_46d203473e8aa4ae0c8a",
         "buyer_name": "Rehearsal onion dehydration unit",
         "buyer_type": "processor",
         "buyer_district": "Nashik",
         "lane": {
           "code": "being_readied",
-          "since": "2026-11-18T16:33:47.929690+00:00",
+          "since": "2026-12-14T07:25:03.779927+00:00",
           "waiting_on": "farmer",
           "synthetic": true
         },
         "fulfilment": [
           {
-            "event_id": "ful_66efa2fa1a7b25462210",
-            "order_id": "ord_e40f12a8dd2a0803ab42",
+            "event_id": "ful_3ea58b4fbc9c70024661",
+            "order_id": "ord_2f9974c425d66bb42049",
             "stage": "aggregation",
             "status": "done",
             "reference": null,
@@ -191,12 +192,12 @@
             },
             "evidence_kind": "simulated",
             "simulated": true,
-            "trace_id": "551ae3c7c4a24c15b26c652f106351ee",
-            "created_at": "2026-11-18T16:33:47.929690+00:00"
+            "trace_id": "3f77f41a6f124a14b6006593fe673088",
+            "created_at": "2026-12-14T07:25:03.779927+00:00"
           },
           {
-            "event_id": "ful_1343f7a7c6d00577622e",
-            "order_id": "ord_e40f12a8dd2a0803ab42",
+            "event_id": "ful_d567fcb34dc68be52357",
+            "order_id": "ord_2f9974c425d66bb42049",
             "stage": "quality_grading",
             "status": "done",
             "reference": null,
@@ -207,8 +208,8 @@
             },
             "evidence_kind": "simulated",
             "simulated": true,
-            "trace_id": "4252627a30dd46ff9a99f4180f2be2b0",
-            "created_at": "2026-11-18T16:33:48.845589+00:00"
+            "trace_id": "fb92daede7cf4da2821feecb46f9c2c1",
+            "created_at": "2026-12-14T07:25:04.630616+00:00"
           }
         ],
         "reconciliation": null,
@@ -221,7 +222,9 @@
           "link_made": false,
           "not_onward": null,
           "refund_owed_inr": null,
-          "refund_note": null
+          "refund_recorded": null,
+          "refund_note": null,
+          "refund_note_code": null
         },
         "money": {
           "route": "none",
@@ -275,11 +278,11 @@
           "lots": 1,
           "farmers": 1,
           "quantity_q": 11.8,
-          "recorded_at": "2026-11-18T16:33:47.929690+00:00",
+          "recorded_at": "2026-12-14T07:25:03.779927+00:00",
           "simulated": true
         },
         "pool": {
-          "pool_id": "pol_e3dce06b16583dd75f5a",
+          "pool_id": "pol_46d203473e8aa4ae0c8a",
           "crop": "onion",
           "target_q": 20.0,
           "joined_q": 12.0,
@@ -289,8 +292,8 @@
           "grade": null,
           "collection_point": "FPO collection centre",
           "district": "Nashik",
-          "collect_on": "2026-11-21",
-          "valid_until": "2026-11-21",
+          "collect_on": "2026-12-17",
+          "valid_until": "2026-12-17",
           "pay_within_days": 3,
           "status": "open",
           "simulated": true
@@ -311,6 +314,8 @@
             "sent": false,
             "reached": false
           },
+          "smaller_send": null,
+          "reached_word": null,
           "holds": null
         }
       }
@@ -377,6 +382,7 @@
         }
       }
     },
+    "trips": [],
     "x_destination": null,
     "collect_then_pay": true,
     "x_notice": {
@@ -406,9 +412,17 @@
         "प्रश्न या शिकायत: अभी तय नहीं।"
       ]
     },
+    "sell_notice": {
+      "version": "sell-2",
+      "versions": [
+        "sell-1",
+        "sell-2"
+      ],
+      "says": "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). Buyers registered with AIAIC see your lot's crop, quantity, days and district, never your phone number; AIAIC's team may also show them its taluka, its grade or your asking price, and the partners AIAIC assigns see its district and taluka. You can withdraw that at any time."
+    },
     "states_note": "Payment, VAJRA, settlement and fee are separate states. The payment moves only on Cashfree's verified word about a payment link made for the order's buyer (each order says whether one was made); VAJRA only on TANTRA's answer. AIAIC collects, then pays, on this server: the buyer pays their whole total, the payment fee with it, through a Cashfree payment link into AIAIC's account, and AIAIC sends the farmer their amount (the link's own figure) to their UPI ID or bank account through Cashfree Payouts on an operator's press, once per order and only after their produce has left them, or AIAIC's team records a bank transfer it made by hand, with its UTR. Each order's from_aiaic says its step: being prepared, not sent yet, while Cashfree holds the transfer (queued or pending); sent once the money has left AIAIC's account (Cashfree sent it to the farmer's bank) or a transfer made by hand is recorded; reached only on Cashfree's word that the farmer's bank credited it. The farmer's mobile number is kept only for an order where they asked an AIAIC person to call them, sealed, and deleted when that sale ends; only the staff the owner names see it, and each look is recorded.",
     "trace": {
-      "request_id": "81ef72309b364e2997815dd066350528",
+      "request_id": "b78e9363d9304946ac50803feb33ac86",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_trade_answers.py",
     "route": "GET /farmer/trade",
-    "at": "2026-11-18T16:34:14+00:00",
+    "at": "2026-12-14T07:25:31+00:00",
     "status": 200,
     "replay": null,
     "signed_in": true,
@@ -88,6 +88,7 @@
         }
       }
     },
+    "trips": [],
     "x_destination": null,
     "collect_then_pay": true,
     "x_notice": {
@@ -117,9 +118,17 @@
         "प्रश्न या शिकायत: अभी तय नहीं।"
       ]
     },
+    "sell_notice": {
+      "version": "sell-2",
+      "versions": [
+        "sell-1",
+        "sell-2"
+      ],
+      "says": "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). Buyers registered with AIAIC see your lot's crop, quantity, days and district, never your phone number; AIAIC's team may also show them its taluka, its grade or your asking price, and the partners AIAIC assigns see its district and taluka. You can withdraw that at any time."
+    },
     "states_note": "Payment, VAJRA, settlement and fee are separate states. The payment moves only on Cashfree's verified word about a payment link made for the order's buyer (each order says whether one was made); VAJRA only on TANTRA's answer. AIAIC collects, then pays, on this server: the buyer pays their whole total, the payment fee with it, through a Cashfree payment link into AIAIC's account, and AIAIC sends the farmer their amount (the link's own figure) to their UPI ID or bank account through Cashfree Payouts on an operator's press, once per order and only after their produce has left them, or AIAIC's team records a bank transfer it made by hand, with its UTR. Each order's from_aiaic says its step: being prepared, not sent yet, while Cashfree holds the transfer (queued or pending); sent once the money has left AIAIC's account (Cashfree sent it to the farmer's bank) or a transfer made by hand is recorded; reached only on Cashfree's word that the farmer's bank credited it. The farmer's mobile number is kept only for an order where they asked an AIAIC person to call them, sealed, and deleted when that sale ends; only the staff the owner names see it, and each look is recorded.",
     "trace": {
-      "request_id": "4af47a1c18c648cc809f6db0d3b069c6",
+      "request_id": "3203b4ffad7d45dbaa70550267b7c1ca",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

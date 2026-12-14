@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_trade_answers.py",
     "route": "GET /farmer/trade/price",
-    "at": "2026-11-18T16:34:14+00:00",
+    "at": "2026-12-14T07:25:31+00:00",
     "status": 200,
     "replay": null,
     "signed_in": true,
@@ -109,10 +109,10 @@
         "names": {
           "en": "APMC Sinner",
           "translated": {
-            "mr": false,
+            "mr": true,
             "hi": false
           },
-          "mr": "Sinner बाजार समिती",
+          "mr": "सिन्नर बाजार समिती",
           "hi": "Sinner मंडी"
         }
       },
@@ -122,11 +122,11 @@
         "names": {
           "en": "APMC Chandwad",
           "translated": {
-            "mr": false,
-            "hi": false
+            "mr": true,
+            "hi": true
           },
-          "mr": "Chandwad बाजार समिती",
-          "hi": "Chandwad मंडी"
+          "mr": "चांदवड बाजार समिती",
+          "hi": "चांदवड मंडी"
         }
       },
       {
@@ -238,7 +238,7 @@
       "hi": "नासिक"
     },
     "trace": {
-      "request_id": "fc810cabd92c430cba6d0a6663dd32eb",
+      "request_id": "2d4ab39a3dad40fab88c8ee2a50f5c95",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

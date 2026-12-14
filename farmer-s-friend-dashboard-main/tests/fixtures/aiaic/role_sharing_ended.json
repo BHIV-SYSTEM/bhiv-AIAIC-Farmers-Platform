@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_role_portal_answers.py",
     "route": "POST /farmer/trade/sharing",
-    "at": "2026-11-18T16:34:23+00:00",
+    "at": "2026-12-14T07:25:44+00:00",
     "status": 200,
     "request": {
       "params": {},
@@ -12,8 +12,8 @@
       }
     },
     "asked_as": "app_farmer",
-    "world_tag": "ec574ee1",
-    "today": "2026-11-18",
+    "world_tag": "7b407900",
+    "today": "2026-12-14",
     "price_clock": "2026-09-29",
     "masked": [
       "ended_at",
@@ -24,9 +24,9 @@
   "answer": {
     "field": "name",
     "shared": false,
-    "ended_at": "2026-11-18T16:34:42.678265+00:00",
+    "ended_at": "2026-12-14T07:26:04.486533+00:00",
     "trace": {
-      "request_id": "63923f683bed47e5a149509b4de0b574",
+      "request_id": "254ddf97efe54537974cd3d8476eb58d",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

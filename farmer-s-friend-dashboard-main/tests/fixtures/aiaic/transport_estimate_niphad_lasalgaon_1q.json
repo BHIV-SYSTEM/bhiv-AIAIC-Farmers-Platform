@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_trip_and_payout_answers.py",
     "route": "GET /transport/estimate",
-    "at": "2026-11-18T16:32:46+00:00",
+    "at": "2026-12-14T07:23:56+00:00",
     "status": 200,
     "request": {
       "params": {

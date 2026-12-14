@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_buyer_portal_answers.py",
     "route": "GET /notifications",
-    "at": "2026-11-18T16:33:31+00:00",
+    "at": "2026-12-14T07:24:44+00:00",
     "status": 200,
     "request": {
       "params": {},
@@ -19,17 +19,17 @@
         "kind": "trade_offer",
         "body": {
           "crop": "onion",
-          "offer_id": "ofr_dcbb2c8bb3b01107262c",
-          "farmer_id": "frm_a2d4d3c93acd6e97b787",
+          "offer_id": "ofr_8a6d58cc71501d469492",
+          "farmer_id": "frm_c7fb1e42bcd2b4b149d2",
           "more_time": true,
           "buyer_type": "retailer",
-          "listing_id": "lst_ec0360d2ed81bd5c53cd",
+          "listing_id": "lst_213eb6e0e3d2c62707ff",
           "quantity_q": 4.0,
           "price_per_q": 2500.0,
-          "valid_until": "2026-11-22",
+          "valid_until": "2026-12-18",
           "buyer_district": "Pune"
         },
-        "created_at": "2026-11-18T16:33:31.900505+00:00",
+        "created_at": "2026-12-14T07:24:44.378244+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -40,21 +40,21 @@
         ]
       },
       {
-        "notification_id": 69,
+        "notification_id": 68,
         "rule_id": null,
         "kind": "trade_offer",
         "body": {
           "crop": "onion",
-          "offer_id": "ofr_dcbb2c8bb3b01107262c",
-          "farmer_id": "frm_a2d4d3c93acd6e97b787",
+          "offer_id": "ofr_8a6d58cc71501d469492",
+          "farmer_id": "frm_c7fb1e42bcd2b4b149d2",
           "buyer_type": "retailer",
-          "listing_id": "lst_ec0360d2ed81bd5c53cd",
+          "listing_id": "lst_213eb6e0e3d2c62707ff",
           "quantity_q": 4.0,
           "price_per_q": 2500.0,
-          "valid_until": "2026-11-21",
+          "valid_until": "2026-12-17",
           "buyer_district": "Pune"
         },
-        "created_at": "2026-11-18T16:33:31.292758+00:00",
+        "created_at": "2026-12-14T07:24:43.797254+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -70,14 +70,14 @@
         "kind": "trade_buyer_paid",
         "body": {
           "crop": "onion",
-          "order_id": "ord_93ab6b9f9f29d52c15a0",
-          "farmer_id": "frm_a2d4d3c93acd6e97b787",
+          "order_id": "ord_8d542dd5f9b4de118bfd",
+          "farmer_id": "frm_c7fb1e42bcd2b4b149d2",
           "test_mode": true,
-          "listing_id": "lst_f0b6267698c8101011d0",
+          "listing_id": "lst_7c344ebad9b7435047af",
           "quantity_q": 3.0,
           "to_her_inr": 7411.5
         },
-        "created_at": "2026-11-18T16:33:30.099649+00:00",
+        "created_at": "2026-12-14T07:24:42.448681+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -93,16 +93,16 @@
         "kind": "trade_offer",
         "body": {
           "crop": "onion",
-          "offer_id": "ofr_7e025a160befacc2ba12",
-          "farmer_id": "frm_a2d4d3c93acd6e97b787",
+          "offer_id": "ofr_711c8bf3e0959bb0952e",
+          "farmer_id": "frm_c7fb1e42bcd2b4b149d2",
           "buyer_type": "wholesaler",
-          "listing_id": "lst_f0b6267698c8101011d0",
+          "listing_id": "lst_7c344ebad9b7435047af",
           "quantity_q": 3.0,
           "price_per_q": 2500.0,
           "valid_until": null,
           "buyer_district": "Pune"
         },
-        "created_at": "2026-11-18T16:33:29.857536+00:00",
+        "created_at": "2026-12-14T07:24:42.319445+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -118,16 +118,16 @@
         "kind": "trade_offer",
         "body": {
           "crop": "onion",
-          "offer_id": "ofr_6163cba547a5cd52d789",
-          "farmer_id": "frm_a2d4d3c93acd6e97b787",
+          "offer_id": "ofr_ad59bed7af9ae92d4777",
+          "farmer_id": "frm_c7fb1e42bcd2b4b149d2",
           "buyer_type": "wholesaler",
-          "listing_id": "lst_b947437db06645d701a1",
+          "listing_id": "lst_716a846f8e32eb777509",
           "quantity_q": 1.0,
           "price_per_q": 2500.0,
           "valid_until": null,
           "buyer_district": "Pune"
         },
-        "created_at": "2026-11-18T16:33:28.823157+00:00",
+        "created_at": "2026-12-14T07:24:41.355539+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -143,16 +143,16 @@
         "kind": "trade_offer",
         "body": {
           "crop": "onion",
-          "offer_id": "ofr_b1d48e5931b3c6dca712",
-          "farmer_id": "frm_a2d4d3c93acd6e97b787",
+          "offer_id": "ofr_654da7f46427c68cb4e3",
+          "farmer_id": "frm_c7fb1e42bcd2b4b149d2",
           "buyer_type": "wholesaler",
-          "listing_id": "lst_57d403f87abdc947dffc",
+          "listing_id": "lst_7a719185af22635c2bae",
           "quantity_q": 2.0,
           "price_per_q": 2500.0,
           "valid_until": null,
           "buyer_district": "Pune"
         },
-        "created_at": "2026-11-18T16:33:28.585340+00:00",
+        "created_at": "2026-12-14T07:24:41.133192+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -168,16 +168,16 @@
         "kind": "trade_offer",
         "body": {
           "crop": "onion",
-          "offer_id": "ofr_21b8ba9aa9663038950b",
-          "farmer_id": "frm_a2d4d3c93acd6e97b787",
+          "offer_id": "ofr_fc79e43efd50189c0bec",
+          "farmer_id": "frm_c7fb1e42bcd2b4b149d2",
           "buyer_type": "wholesaler",
-          "listing_id": "lst_0b3af1cc6e6a9094a0ae",
+          "listing_id": "lst_8c3e778d9088cb8320d8",
           "quantity_q": 3.0,
           "price_per_q": 2500.0,
           "valid_until": null,
           "buyer_district": "Pune"
         },
-        "created_at": "2026-11-18T16:33:25.794145+00:00",
+        "created_at": "2026-12-14T07:24:38.324352+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -193,16 +193,16 @@
         "kind": "trade_offer",
         "body": {
           "crop": "onion",
-          "offer_id": "ofr_5f840dd653ef1619f91a",
-          "farmer_id": "frm_a2d4d3c93acd6e97b787",
+          "offer_id": "ofr_eb9ba8e300a89fd102d8",
+          "farmer_id": "frm_c7fb1e42bcd2b4b149d2",
           "buyer_type": "wholesaler",
-          "listing_id": "lst_27fb3ab08f57b4c9ff83",
+          "listing_id": "lst_f87fc847b2412493b31f",
           "quantity_q": 8.0,
           "price_per_q": 2500.0,
           "valid_until": null,
           "buyer_district": "Pune"
         },
-        "created_at": "2026-11-18T16:33:20.945851+00:00",
+        "created_at": "2026-12-14T07:24:33.269691+00:00",
         "read_at": null,
         "deliveries": [
           {

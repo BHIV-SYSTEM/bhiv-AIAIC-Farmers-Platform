@@ -311,7 +311,8 @@ function suite(app: App, window: Window & typeof globalThis) {
   /** Her price read's answer held until a case lets it land (R2-4's VAP404-1: a slow read, or a crop changed at the check
    *  step, answered with the price step open); null, it lands at once. What it answers is taken when it is asked. */
   let priceHeld: Promise<void> | null = null;
-  /** Her records as AIAIC answers them when a case sets it (KA24: a sell sentence AIAIC holds); null, `MINE`. */
+  /** Her records as AIAIC answers them when a case sets it (KA24: a sell sentence AIAIC holds, or none); null,
+   *  `MINE`. */
   let mineAnswer: Record<string, unknown> | null = null;
   /** AIAIC's answer to her sale when a case sets it and it answers (KA24); null or undefined, as below. */
   let saleAnswer: ((sent: Record<string, unknown>) => unknown) | null = null;
@@ -789,6 +790,9 @@ function suite(app: App, window: Window & typeof globalThis) {
             quantity_q: 40,
             ask_price_per_q: suggested,
             grade: null,
+            // AIAIC's recorded records (practice_mine_empty, recorded at AIAIC 38e83920) carry its current sell
+            // sentence (E-DR11; KA24): her press sends the version she was shown
+            sell_notice_version: "sell-2",
           },
           "the sale as the flow holds it",
         );
@@ -2375,6 +2379,13 @@ function suite(app: App, window: Window & typeof globalThis) {
     const SN = notice.answer["sell_notice"] as { version: string; versions: string[] };
     assert.equal(SN.version, "sell-2", "AIAIC's current sell sentence");
     const withNotice = (sn: unknown) => ({ ...(MINE as Record<string, unknown>), sell_notice: sn });
+    /** DERIVED here, and said: the suite's own empty records with no sell sentence (an AIAIC that holds none), as AIAIC's
+     *  recorded ones carry its sentence since they were recorded again at AIAIC 38e83920 (14 Dec 2026). */
+    const withoutNotice = () => {
+      const m: Record<string, unknown> = { ...(MINE as Record<string, unknown>) };
+      delete m["sell_notice"];
+      return m;
+    };
     const A = "practice-farmer";
     const keepCheck = () => {
       window.localStorage.clear();
@@ -2396,7 +2407,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       );
     };
     const toCheckWith = async (lang: Lang, sn: unknown) => {
-      mineAnswer = sn === undefined ? null : withNotice(sn);
+      mineAnswer = sn === undefined ? withoutNotice() : withNotice(sn);
       keepCheck();
       const p = await mountSale("/listing/new?step=check", lang, { keep: true });
       await openSettled(p, "check");
