@@ -2466,7 +2466,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     C6: "From 14 May 2027, if the grievance officer does not resolve your complaint, you may also complain to the Data Protection Board of India.",
     RC18: 'In a request, name the username you sign in with; on a phone without an account, use the app\'s own presses: "Forget this phone\'s questions" on the Help tab, and "Forget my location" for a place kept on this phone. The grievance officer answers within one month of receiving your message. You can name a person to use these rights for you if you die or cannot act: write to the grievance officer with their name and how to reach them.',
   };
-  test("L21 her privacy page says her location as built (LA-PRIVACY; AIAIC's notice v2, part C, word for word; the legal read's RC-09, RC-17 and RC-18): Geoapify in the European Union with her rounded location; the trip map's OpenStreetMap pictures after the Fonts line; the section \"Your location\" before \"Help questions\", as her own parser draws it (its seven items by their leads, nothing else); the place kept only on this phone in her device list; OpenStreetMap in her sharing list; the Board's day, then the identifier, the one month and nomination; every name it quotes is her app's own words or AIAIC's served ones, and its 100 metres, 1 kilometre and 12 months are AIAIC's status's; no D-296 word and no slot in its new lines", () => {
+  test("L21 her privacy page says her location as built (LA-PRIVACY; AIAIC's notice v2, part C, word for word; the legal read's RC-09, RC-17 and RC-18): Geoapify in the European Union with her rounded location; the trip map's OpenStreetMap pictures after the Fonts line; the section \"Your location\" before \"Help questions\", as her own parser draws it (its seven items by their leads, nothing else); the place kept only on this phone in her device list, and her searches there (what each holds, never the time or her location, none on distress, the store's own 10 and 30 days, whose, and each press that forgets them, by her app's own names); OpenStreetMap in her sharing list; the Board's day, then the identifier, the one month and nomination; every name it quotes is her app's own words or AIAIC's served ones, and its 100 metres, 1 kilometre and 12 months are AIAIC's status's; no D-296 word and no slot in its new lines", () => {
     const page = fs
       .readFileSync(path.join(SRC, "content", "policies", "privacy.md"), "utf-8")
       .replace(/\r\n/g, "\n");
@@ -2580,12 +2580,45 @@ function suite(app: App, window: Window & typeof globalThis) {
         added.includes("after 12 months unused"),
       "said as served",
     );
+    // HER SEARCHES ON HER PHONE (LA-SELL's store, `aiaic.searches`), in her device list after C4: what each holds, never
+    // the time or her location, none on distress, the store's own numbers, whose, and every press that forgets them
+    const deviceLine = line(
+      at((l) => l.startsWith("The app keeps in your browser:"), "the device list"),
+    );
+    const LEAD = "**Your searches:**";
+    const from = deviceLine.indexOf(LEAD);
+    ok(
+      from === PART_C.C4.length + 1 && deviceLine.indexOf(LEAD, from + 1) === -1,
+      "her device list names her searches, once, right after C4",
+    );
+    const after = deviceLine.slice(from + LEAD.length);
+    const searches = LEAD + (after.includes("**") ? after.slice(0, after.indexOf("**")) : after);
+    for (const part of [
+      "the crop, district, taluka and state of each advice you got for a crop and district, with its day",
+      "never the time or your location, and none for an answer to words that read as distress",
+      `your last ${app.storage.SEARCHES_KEPT} within ${app.storage.SEARCHES_DAYS} days`,
+      "a mark made from your account's username (never the username itself), so that only your account is offered them",
+      "those kept while nobody is signed in are offered to anyone who uses this phone without signing in",
+      "when you sign out or erase your account",
+    ])
+      ok(searches.includes(part), `her searches: ${part}`);
+    const searchNames = [...searches.matchAll(/"([^"]+)"/g)].map((m) => m[1] ?? "");
+    ok(
+      searchNames.join("|") ===
+        [
+          words("en", "aiaic.searches.title"),
+          words("en", "aiaic.searches.forget"),
+          words("en", "aiaic.help.forget"),
+        ].join("|"),
+      `her searches quote her app's own names: ${searchNames.join(", ")}`,
+    );
     // the new lines: no word the owner's D-296 rule bars, and no slot
     const fresh = [
       PART_C.C1,
       PART_C.C2,
       ...PART_C.C3,
       PART_C.C4,
+      searches,
       PART_C.C5,
       PART_C.C6,
       PART_C.RC18,
