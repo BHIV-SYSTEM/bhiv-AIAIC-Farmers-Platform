@@ -176,8 +176,10 @@ export function PhotoFirst({
 /** A Latin letter: never in a crop's name on a Marathi or Hindi card. */
 const LATIN = /[A-Za-z]/;
 
-/** AIAIC's answer to her photo (its sentences, in her language), and what "Correct" may do with it. */
-function PhotoFirstAnswer({
+/** AIAIC's answer to her photo (its sentences, in her language), and what "Correct" may do with it. Shared with the
+ *  button on her advice form (push 3, lane LOC-ANN: `StartFromPhoto`), so the fill, ask, suggest and leave rule has one
+ *  copy in this app; the button's answer draws AIAIC's produce line beside the crop it names. */
+export function PhotoFirstAnswer({
   card,
   listed,
   nameOf,
@@ -242,6 +244,11 @@ function PhotoFirstAnswer({
         </ul>
       ) : null}
 
+      {pf?.produceLine && (fill || choices.length) ? (
+        <p className="break-words text-sm font-semibold sm:text-base" data-testid="pf-produce-line">
+          {pf.produceLine}
+        </p>
+      ) : null}
       {fill ? (
         <button
           type="button"

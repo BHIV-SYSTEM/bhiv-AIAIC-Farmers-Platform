@@ -75,6 +75,21 @@ const FIELDS: Record<Exclude<PolicyField, "commission_sentence">, string> = {
 };
 
 /**
+ * THE SLOTS AIAIC'S LOCATION NOTICE NAMES FOR THIS APP (push 3, lane LOC-ANN; the notice's `app_fills`; the legal read's
+ * RC-12): the operator's name and address and the grievance officer's name and email as this app's own pages fill them
+ * (one place for them), and this app's privacy page as a link in her words (`privacyWords`).
+ */
+export function noticeFields(privacyWords: string): Record<string, string> {
+  return {
+    operator_name: FIELDS.operator_name,
+    registered_address: FIELDS.registered_address,
+    grievance_officer_name: FIELDS.grievance_officer_name,
+    grievance_officer_email: FIELDS.grievance_officer_email,
+    privacy_link: `[${privacyWords}](/privacy)`,
+  };
+}
+
+/**
  * A page text with its `{{field}}`s filled. `commission_sentence` is given by the page that names it (the pricing
  * page, from AIAIC's live setting). A field with no value is left as written, so a missing value shows on the page
  * instead of silently dropping words.

@@ -7,6 +7,7 @@ import { Check, MapPin, WifiOff } from "lucide-react";
 
 import { BigSelect } from "@/components/farm/BigSelect";
 import { PhotoFirst } from "@/components/farm/PhotoFirst";
+import { StartFromPhoto, type Located } from "@/components/farm/location/StartFromPhoto";
 import { FarmGate } from "@/components/farm/aiaic/FarmGate";
 import {
   catalogOptions,
@@ -74,6 +75,9 @@ function AskForm() {
   const [mandi, setMandi] = useState(search.mandi ?? "");
   const [land, setLand] = useState(landOf(search.land));
   const [selected, setSelected] = useState<Service[]>(parseServices(search.services));
+  // WHAT THE BUTTON COULD NOT FILL (push 3, lane LOC-ANN; the owner's rule of 10 Dec 2026): each part not found is left
+  // empty, with one line at its field, until she fills it
+  const [missing, setMissing] = useState<{ place: boolean; crop: boolean } | null>(null);
 
   // Dynamic places query from confirmed /places/districts endpoint
   const activeLang = (["en", "mr", "hi"].includes(lang) ? lang : "en") as Lang;
@@ -222,6 +226,31 @@ function AskForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** "Start from a photo and my location" closed onto the form: what she confirmed, through the form's own setters; a
+   *  part not found left empty (no earlier choice comes back in its box), the focus on the first empty field. */
+  const located = (r: Located) => {
+    const p = r.place.status === "found" && r.place.state && r.place.district ? r.place : null;
+    const found = r.crop.status === "found" && r.crop.label ? r.crop.label : "";
+    if (p?.state && p.district) {
+      if (p.state !== state) setMandi("");
+      setState(p.state);
+      setRegion(p.district);
+      setTaluka(p.taluka ?? "");
+    } else {
+      setRegion("");
+      setTaluka("");
+    }
+    setCrop(found);
+    setMissing({ place: !p, crop: !found });
+    const first = !p ? "ask-district" : !found ? "ask-crop" : null;
+    if (first)
+      window.setTimeout(() => {
+        const box = document.getElementById(first)?.querySelector<HTMLButtonElement>("button");
+        box?.focus();
+        box?.scrollIntoView?.({ block: "center" });
+      }, 0);
+  };
+
   const toggle = (service: Service) => {
     setSelected((prev) =>
       prev.includes(service) ? prev.filter((s) => s !== service) : [...prev, service],
@@ -288,6 +317,10 @@ function AskForm() {
       ) : null}
 
       <div className="mt-6 space-y-6 sm:mt-8 sm:space-y-8">
+        {/* "START FROM A PHOTO AND MY LOCATION" (push 3, lane LOC-ANN): drawn only while AIAIC's location status says on
+            and the page is secure; it fills these fields only through their own setters, with what she confirmed */}
+        <StartFromPhoto estate={state === "mp" ? "mp" : "mh"} onDone={located} />
+
         {/* State Selector: Single column mobile-first */}
         <div>
           <label className="block text-lg font-bold text-foreground sm:text-xl">
@@ -333,18 +366,28 @@ function AskForm() {
         </div>
 
         {/* District Selector */}
-        <BigSelect
-          label={t("ask.district")}
-          anyLabel={t("ask.district.any")}
-          options={availableDistricts}
-          display={formatDistrict}
-          onUnmatched={hearWords}
-          value={region}
-          onChange={(v: string) => {
-            setRegion(v);
-            setTaluka("");
-          }}
-        />
+        <div id="ask-district">
+          {missing?.place && !region ? (
+            <p
+              className="mb-2 break-words text-base font-bold text-primary"
+              data-testid="ask-fill-place"
+            >
+              {t("aiaic.location.fill.place")}
+            </p>
+          ) : null}
+          <BigSelect
+            label={t("ask.district")}
+            anyLabel={t("ask.district.any")}
+            options={availableDistricts}
+            display={formatDistrict}
+            onUnmatched={hearWords}
+            value={region}
+            onChange={(v: string) => {
+              setRegion(v);
+              setTaluka("");
+            }}
+          />
+        </div>
 
         {/* Taluka Selector: right after the district (28 Oct 2026) */}
         {region ? (
@@ -368,15 +411,25 @@ function AskForm() {
         />
 
         {/* Crop Selector */}
-        <BigSelect
-          label={t("ask.crop")}
-          anyLabel={t("ask.crop.any")}
-          options={availableCrops}
-          display={formatCrop}
-          onUnmatched={hearWords}
-          value={crop}
-          onChange={setCrop}
-        />
+        <div id="ask-crop">
+          {missing?.crop && !crop ? (
+            <p
+              className="mb-2 break-words text-base font-bold text-primary"
+              data-testid="ask-fill-crop"
+            >
+              {t("aiaic.location.fill.crop")}
+            </p>
+          ) : null}
+          <BigSelect
+            label={t("ask.crop")}
+            anyLabel={t("ask.crop.any")}
+            options={availableCrops}
+            display={formatCrop}
+            onUnmatched={hearWords}
+            value={crop}
+            onChange={setCrop}
+          />
+        </div>
 
         {/* Mandi (APMC) if Market Service Selected */}
         {selected.includes("market") ? (

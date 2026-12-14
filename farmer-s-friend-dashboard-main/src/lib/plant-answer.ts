@@ -134,6 +134,9 @@ export type PlantPhotoFirst = {
   choices: string[];
   /** AIAIC read her picker's list (`list_sent`): `suggest` then says the crop is on none of its labels. */
   listSent: boolean;
+  /** The button's answer only (push 3, lane LOC-ANN; contract section 46): AIAIC's line drawn beside every crop the
+   *  button names (`produce_line`, code `plant.button.produce_line`), in her language; null when AIAIC sends none. */
+  produceLine: string | null;
 };
 const CORRECT = ["fill", "ask", "suggest", "leave"] as const;
 
@@ -402,7 +405,17 @@ function photoFirstOf(v: unknown): PlantPhotoFirst | null {
     fill: label(fill) ? (fill as string) : null,
     choices: Array.isArray(o["choices"]) ? (o["choices"].filter(label) as string[]) : [],
     listSent: o["list_sent"] === true,
+    produceLine: produceLineOf(o["produce_line"]),
   };
+}
+
+/** AIAIC's produce line (`{code: "plant.button.produce_line", text}`): its text, only with that code. */
+function produceLineOf(v: unknown): string | null {
+  const o = record(v);
+  const text = o?.["text"];
+  return o?.["code"] === "plant.button.produce_line" && typeof text === "string" && text.trim()
+    ? text
+    : null;
 }
 
 /**
@@ -512,6 +525,13 @@ export function readPlantAnswer(
 export function photoFirstEnabled(heard: PlantHeard): boolean {
   if ("fail" in heard || heard.status !== 200) return false;
   return record(record(heard.body)?.["photo_first"])?.["enabled"] === true;
+}
+
+/** The button's crop step's switch, read as photo-first's (push 3, lane LOC-ANN): only AIAIC's `button_crop.enabled`
+ *  true is on. */
+export function buttonCropEnabled(heard: PlantHeard): boolean {
+  if ("fail" in heard || heard.status !== 200) return false;
+  return record(record(heard.body)?.["button_crop"])?.["enabled"] === true;
 }
 
 // ------------------------------------------------------------------------------------------------ her phone

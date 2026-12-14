@@ -71,6 +71,39 @@ export const checkPhotoFirst = createServerFn({ method: "POST" })
     });
   });
 
+/**
+ * THE BUTTON'S PHOTO CHECK (push 3, lane LOC-ANN; the owner's rule of 10 Dec 2026): her photo at the button's first step,
+ * the crop chain alone (`checks=crop`, `from_button=true`), with her confirmed district's crop labels, or with none when
+ * her place was not found (AIAIC then fills nothing). Behind AIAIC's `button_crop` switch, never photo-first's.
+ */
+export const checkButtonCrop = createServerFn({ method: "POST" })
+  .validator((data: unknown) =>
+    z
+      .object({
+        image: PHOTO,
+        state: BOX,
+        lang: LANG,
+        listed: z.array(z.string().max(200)).max(400).optional(),
+      })
+      .parse(data),
+  )
+  .handler(async ({ data }) => {
+    const { checkPlant } = await import("./plant.server");
+    return checkPlant({
+      image: data.image,
+      state: data.state,
+      lang: data.lang,
+      listed: data.listed,
+      fromButton: true,
+    });
+  });
+
+/** The button's crop step's switch (`button_crop`), asked of AIAIC each visit: true only while AIAIC says it is on. */
+export const getButtonCrop = createServerFn({ method: "GET" }).handler(async () => {
+  const { buttonCropOn } = await import("./plant.server");
+  return { enabled: await buttonCropOn() };
+});
+
 /** Photo-first's switch, asked of AIAIC each visit: true only while AIAIC says it is on. */
 export const getPhotoFirst = createServerFn({ method: "GET" }).handler(async () => {
   const { photoFirstOn } = await import("./plant.server");

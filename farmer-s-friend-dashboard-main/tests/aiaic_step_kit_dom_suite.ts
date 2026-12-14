@@ -1614,6 +1614,10 @@ function suite(app: App, window: Window & typeof globalThis) {
     "aiaic.plant": "the browser storage's name for her plant checks (lib/farm-storage.ts)",
     "aiaic.plant.shared":
       "the browser storage's name for the plant photos she shared, each by its check's id (lib/farm-storage.ts)",
+    "aiaic.location":
+      "the browser storage's name for her phone's kept place (lib/farm-storage.ts; push 3, lane LOC-ANN)",
+    "aiaic.searches":
+      "the browser storage's name for her last searches, for Sell my yield (lib/farm-storage.ts; lane LOC-ANN)",
     "aiaic.register.draft":
       "the tab storage's name for the registration's boxes (routes/register.tsx)",
     "aiaic.today.sell_started":
@@ -1621,6 +1625,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     "farmer.money.direct.said_got":
       "AIAIC's own code for its sentence (lib/aiaic-today.ts TOLD_SAYS)",
     "farmer.money.direct.said_got_any": "AIAIC's own code for its sentence",
+    "plant.button.produce_line":
+      "AIAIC's own code for the button's produce line (lib/plant-answer.ts; push 3, lane LOC-ANN)",
     "farmer.money.direct.said_not_yet": "AIAIC's own code for its sentence",
     "farmer.money.direct.buyer_says": "AIAIC's own code for its sentence",
     "farmer.money.direct.buyer_says_any": "AIAIC's own code for its sentence",

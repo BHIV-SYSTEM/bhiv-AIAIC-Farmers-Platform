@@ -31,6 +31,7 @@ import { isTimeout, outsideFetch } from "./outside-call.server";
 // her bound on a photo, AIAIC's own 12 MB: the one her phone keeps too
 import { MAX_PHOTO_BYTES } from "./photo-shrink";
 import {
+  buttonCropEnabled,
   failedResult,
   namesMode,
   photoFirstEnabled,
@@ -148,6 +149,9 @@ export type PlantAsk = {
   lang: PlantLang;
   /** Photo-first's walk: the labels her crop picker lists for her district. */
   listed?: string[] | undefined;
+  /** The button on her advice form (push 3, lane LOC-ANN; the owner's rule of 10 Dec 2026): the crop step on every press,
+   *  `from_button=true`, with her confirmed district's list, or no list when her place was not found. */
+  fromButton?: boolean | undefined;
 };
 
 /** Her photo checked: her card, AIAIC's crisis card, or a closed code. */
@@ -155,7 +159,7 @@ export async function checkPlant(input: PlantAsk): Promise<PlantResult> {
   const fetchedAt = new Date().toISOString();
   const base = plantBase();
   if (!base) return failedResult("not_set_up", fetchedAt);
-  const firstStep = input.listed !== undefined;
+  const firstStep = input.listed !== undefined || input.fromButton === true;
   // her typed boxes, whole: AIAIC's crisis scan reads them first (photo-first tells no crop: the walk a farmer gets)
   const boxes: [string, string][] = [];
   const crop = input.crop?.trim();
@@ -179,12 +183,16 @@ export async function checkPlant(input: PlantAsk): Promise<PlantResult> {
   }
   if (firstStep) {
     asked.push(["checks", "crop"]);
+    // the button's press (AIAIC's contract section 46): its own field, so AIAIC answers it behind `button_crop`'s
+    // switch and never photo-first's; with no list when her place was not found (AIAIC then fills nothing)
+    if (input.fromButton === true) asked.push(["from_button", "true"]);
     // her picker's labels as a JSON list (a label holding a comma is read whole), each within AIAIC's 64 characters; a
     // list over AIAIC's 8,000 is not sent, and AIAIC then only says the name and fills nothing (`suggest`)
     const listed = JSON.stringify(
       (input.listed ?? []).filter((label) => label.length > 0 && label.length <= LABEL_MAX),
     );
-    if (listed.length <= CROPS_LISTED_MAX) asked.push(["crops_listed", listed]);
+    if (input.listed !== undefined && listed.length <= CROPS_LISTED_MAX)
+      asked.push(["crops_listed", listed]);
   }
   const canShare = !firstStep && sessionForPlant(base) !== null;
   const first = await ask(`${base}/analyze`, {
@@ -287,6 +295,16 @@ export async function withdrawPlantPhoto(input: {
     token: session.token,
   });
   return readRated(heard, input.lang, "withdraw");
+}
+
+/** The button's crop step's switch (push 3, lane LOC-ANN): true only while AIAIC says `button_crop.enabled` is true
+ *  (`AIAIC_PLANT_BUTTON_CROP`); off, unread or unreachable, false. Read as photo-first's is, kept in no store. */
+export async function buttonCropOn(): Promise<boolean> {
+  const base = plantBase();
+  if (!base) return false;
+  return buttonCropEnabled(
+    await ask(`${base}/status?only=button_crop`, { method: "GET", limitMs: STATUS_MS }),
+  );
 }
 
 /** Photo-first's switch: true only while AIAIC says `photo_first.enabled` is true; off, unread or unreachable, false. */

@@ -1720,6 +1720,145 @@ export const AIAIC_EN: Dict = {
   "aiaic.contact.refused.reason_not_for_this_choice":
     "This reason fits only when you chose to call the buyer yourself.",
   "aiaic.contact.refused.order_not_found": "This sale is no longer here.",
+  // push 3, lane LOC-ANN (14 Dec 2026): her location, the button, her searches
+  "aiaic.location.button": "Start from a photo and my location",
+  "aiaic.location.button_lead":
+    "A photo of your crop and where your phone is now fill this form for you. You check each one, and nothing is used until you do.",
+  "aiaic.location.photo.title": "Your crop's photo",
+  "aiaic.location.photo.lead":
+    "Take or choose one photo of your crop. It is checked only to name your crop.",
+  "aiaic.location.photo.skip": "Go on without a photo",
+  "aiaic.location.photo.taken": "Photo taken: it is checked once your place is set.",
+  "aiaic.location.place.title": "Your place",
+  "aiaic.location.place.reading": "Reading AIAIC's notice about your location…",
+  "aiaic.location.place.asking": "Asking your phone where it is…",
+  "aiaic.location.place.finding": "Finding your district and taluka…",
+  "aiaic.location.confirm.title": "Is this your place?",
+  "aiaic.location.confirm.district": "District",
+  "aiaic.location.confirm.taluka": "Taluka",
+  "aiaic.location.confirm.pick_district": "Choose your district",
+  "aiaic.location.confirm.pick_taluka": "Choose your taluka",
+  "aiaic.location.confirm.yes": "Use this place",
+  "aiaic.location.check.title": "Your crop from the photo",
+  "aiaic.location.result.title": "What was found",
+  "aiaic.location.result.crop": "Crop",
+  "aiaic.location.result.place": "Place",
+  "aiaic.location.result.found": "Found",
+  "aiaic.location.result.failed": "Not found",
+  "aiaic.location.result.skipped": "Skipped",
+  "aiaic.location.crop.found": "Crop found: {name}, as you confirmed.",
+  "aiaic.location.crop.off": "Crop not found: the photo check is not available now.",
+  "aiaic.location.crop.unreadable": "Crop not found: the photo could not be read.",
+  "aiaic.location.crop.not_sure": "Crop not found: the check was not sure which crop this is.",
+  "aiaic.location.crop.myself": "Crop skipped: you chose to pick it yourself.",
+  "aiaic.location.crop.no_photo": "Crop skipped: you went on without a photo.",
+  "aiaic.location.place.found": "Place found: {place}, as you confirmed.",
+  "aiaic.location.place.not_shared": "Place not found: your phone did not share its location.",
+  "aiaic.location.place.too_long": "Place not found: your phone took too long to tell where it is.",
+  "aiaic.location.place.could_not_tell": "Place not found: your phone could not tell where it is.",
+  "aiaic.location.place.cannot_ask":
+    "Place not found: this page cannot ask your phone where it is.",
+  "aiaic.location.place.nothing_near":
+    "Place not found: no district or taluka was found near this point.",
+  "aiaic.location.place.outside":
+    "Place not found: this point is outside Maharashtra and Madhya Pradesh.",
+  "aiaic.location.place.unavailable": "Place not found: the place service is not available now.",
+  "aiaic.location.place.not_sent":
+    "Place not found: your location was not sent, because this app reaches AIAIC over an address that is not protected.",
+  "aiaic.location.place.myself": "Place skipped: you chose to pick it yourself.",
+  "aiaic.location.fill.crop": "Choose your crop from the list",
+  "aiaic.location.fill.place": "Choose your district and taluka",
+  "aiaic.location.try_again": "Try again",
+  "aiaic.location.fail.settings": "How to let your phone share its location",
+  "aiaic.location.fail.settings_text":
+    "In your browser's settings, open Site settings, then Location, and allow this site. Then press the button again.",
+  "aiaic.location.keep.continue": "Continue",
+  "aiaic.location.keep.saving": "Keeping your place…",
+  "aiaic.location.keep.kept": "Your place is kept for next time.",
+  "aiaic.location.keep.failed":
+    "Your place could not be kept, so nothing was kept. Your advice is the same.",
+  "aiaic.location.keep.again":
+    "AIAIC's notice has changed: read it again, then tick the box if you still want your place kept.",
+  "aiaic.location.notice.version": "Notice {version}",
+  "aiaic.location.notice.read_in_own": "Read it in your language",
+  "aiaic.location.notice.less": "Show less",
+  "aiaic.location.notice.failed":
+    "AIAIC's notice about your location could not be read now, so your location is not asked.",
+  "aiaic.location.privacy": "this app's privacy page",
+  "aiaic.location.choose_myself": "I will choose myself",
+  "aiaic.location.forget": "Forget my location",
+  "aiaic.location.forgotten": "Your location is forgotten.",
+  "aiaic.location.kept.title": "Your kept place",
+  "aiaic.location.kept.line": "{place}, kept on {day}",
+  "aiaic.location.kept.phone_line": "{place}, kept on this phone only",
+  "aiaic.location.consents.title": "Your location agreements",
+  "aiaic.location.consent.line": "{purpose}: agreed on {day}, notice {version}",
+  "aiaic.location.consent.ended": "ended on {day}",
+  "aiaic.location.purpose.keep_account": "Kept with my account",
+  "aiaic.location.purpose.keep_phone": "Kept on this phone",
+  "aiaic.location.purpose.use_once": "Used once",
+  "aiaic.location.trip.from.phone": "From this phone's location ({place})",
+  "aiaic.location.trip.from.kept": "From your kept place ({place})",
+  "aiaic.location.trip.change": "Change",
+  "aiaic.location.trip.fell_back.phone":
+    "This phone's location could not be used for this trip, so it is measured from your district as before.",
+  "aiaic.location.trip.fell_back.kept":
+    "Your kept place could not be used for this trip, so it is measured from your district as before.",
+  "aiaic.location.your_location.phone": "This phone's location",
+  "aiaic.location.your_location.kept": "Your kept place",
+  "aiaic.location.trip.too_near.phone":
+    "This mandi is at this phone's location: AIAIC cannot measure a trip this short. Ask a transporter for this one.",
+  "aiaic.location.trip.too_near.kept":
+    "This mandi is at your kept place: AIAIC cannot measure a trip this short. Ask a transporter for this one.",
+  "aiaic.transport.note.from_your_location":
+    "Measured from your location, rounded to about {rounded_m} m.",
+  "aiaic.transport.note.from_your_location.phone":
+    "Measured from this phone's location, rounded to about {rounded_m} m.",
+  "aiaic.transport.note.from_your_location.kept":
+    "Measured from your kept place, rounded to about {rounded_m} m.",
+  "aiaic.transport.note.near_your_location":
+    "The mandi is near your location: on a trip this short, the rounding of your location can change the distance.",
+  "aiaic.transport.note.near_your_location.phone":
+    "The mandi is near this phone's location: on a trip this short, the rounding of that location can change the distance.",
+  "aiaic.transport.note.near_your_location.kept":
+    "The mandi is near your kept place: on a trip this short, the rounding of that place can change the distance.",
+  "aiaic.transport.note.near_your_location_warehouse":
+    "The warehouse is near your location: on a trip this short, the rounding of your location can change the distance.",
+  "aiaic.transport.note.near_your_location_warehouse.phone":
+    "The warehouse is near this phone's location: on a trip this short, the rounding of that location can change the distance.",
+  "aiaic.transport.note.near_your_location_warehouse.kept":
+    "The warehouse is near your kept place: on a trip this short, the rounding of that place can change the distance.",
+  "aiaic.refused.aiaic_location_needs_https":
+    "Your location was not sent: this app reaches AIAIC over an address that is not protected. Choose your place from the lists.",
+  "aiaic.refused.location_needs_sign_in": "Sign in to keep your place with your account.",
+  "aiaic.searches.sell_this": "Sell this crop",
+  "aiaic.searches.title": "From your searches",
+  "aiaic.searches.scratch": "Start from scratch",
+  "aiaic.searches.note":
+    "Kept only on this phone: the crop, district, taluka and state of your last 10 answers in 30 days, each with its day (never the time, never your location).",
+  "aiaic.searches.forget": "Forget my searches",
+  "aiaic.searches.forgotten": "Your searches are forgotten.",
+  "aiaic.location.cancel": "Back to the form",
+  "aiaic.location.done.fill": "Fill the form",
+  "aiaic.location.done.to_form": "Continue to the form",
+  "aiaic.location.photo.checking_on": "Checking whether the photo check is on…",
+  "aiaic.location.photo.off":
+    "The photo check is not available now, so no photo is asked for. Your place is next.",
+  "aiaic.location.check.another": "Another crop from the list",
+  "aiaic.location.check.use_another": "Use this crop",
+  "aiaic.location.crop.not_on_list":
+    "Crop not found: the crop the check named is not on your district's list.",
+  "aiaic.location.crop.no_list":
+    "Crop not found: with no district found, the crop the check named could not be matched to a list.",
+  "aiaic.location.crop.too_large": "Crop not found: the photo was too large to send.",
+  "aiaic.location.confirm.state": "State: {state}",
+  "aiaic.location.from.aiaic_places": "nearest taluka town, {km} km",
+  "aiaic.location.from.aiaic_places_plain": "nearest taluka town",
+  "aiaic.location.from.geoapify": "the map service's place",
+  "aiaic.location.from.carved_district": "newer district",
+  "aiaic.location.from.nearest_district_centre": "nearest district centre",
+  "aiaic.location.notice.changed":
+    "The notice about your location has changed, so your location was not used. Read it again: you can agree to it, or choose your district and taluka yourself.",
 };
 
 export const AIAIC_MR: Dict = {
@@ -3418,6 +3557,147 @@ export const AIAIC_MR: Dict = {
   "aiaic.contact.refused.reason_not_for_this_choice":
     "हे कारण तुम्ही खरेदीदाराला स्वतः फोन करायचे निवडले असेल तेव्हाच लागू होते.",
   "aiaic.contact.refused.order_not_found": "ही विक्री आता इथे नाही.",
+  // push 3, lane LOC-ANN (14 Dec 2026): her location, the button, her searches
+  "aiaic.location.button": "फोटो आणि माझ्या ठिकाणापासून सुरू करा",
+  "aiaic.location.button_lead":
+    "तुमच्या पिकाचा फोटो आणि तुमचा फोन आत्ता कुठे आहे, यावरून हा फॉर्म भरला जातो. तुम्ही प्रत्येक गोष्ट तपासता, आणि तपासल्याशिवाय काहीही वापरले जात नाही.",
+  "aiaic.location.photo.title": "तुमच्या पिकाचा फोटो",
+  "aiaic.location.photo.lead":
+    "तुमच्या पिकाचा एक फोटो काढा किंवा निवडा. तो फक्त तुमचे पीक ओळखण्यासाठी तपासला जातो.",
+  "aiaic.location.photo.skip": "फोटोशिवाय पुढे जा",
+  "aiaic.location.photo.taken": "फोटो घेतला: तुमचे ठिकाण ठरल्यावर तो तपासला जाईल.",
+  "aiaic.location.place.title": "तुमचे ठिकाण",
+  "aiaic.location.place.reading": "तुमच्या ठिकाणाबद्दल AIAIC ची सूचना वाचत आहोत…",
+  "aiaic.location.place.asking": "तुमचा फोन कुठे आहे ते विचारत आहोत…",
+  "aiaic.location.place.finding": "तुमचा जिल्हा आणि तालुका शोधत आहोत…",
+  "aiaic.location.confirm.title": "हे तुमचे ठिकाण आहे का?",
+  "aiaic.location.confirm.district": "जिल्हा",
+  "aiaic.location.confirm.taluka": "तालुका",
+  "aiaic.location.confirm.pick_district": "तुमचा जिल्हा निवडा",
+  "aiaic.location.confirm.pick_taluka": "तुमचा तालुका निवडा",
+  "aiaic.location.confirm.yes": "हे ठिकाण वापरा",
+  "aiaic.location.check.title": "फोटोवरून तुमचे पीक",
+  "aiaic.location.result.title": "काय सापडले",
+  "aiaic.location.result.crop": "पीक",
+  "aiaic.location.result.place": "ठिकाण",
+  "aiaic.location.result.found": "सापडले",
+  "aiaic.location.result.failed": "सापडले नाही",
+  "aiaic.location.result.skipped": "वगळले",
+  "aiaic.location.crop.found": "पीक सापडले: {name}, तुम्ही खात्री केल्याप्रमाणे.",
+  "aiaic.location.crop.off": "पीक सापडले नाही: फोटो तपासणी आत्ता उपलब्ध नाही.",
+  "aiaic.location.crop.unreadable": "पीक सापडले नाही: फोटो वाचता आला नाही.",
+  "aiaic.location.crop.not_sure": "पीक सापडले नाही: हे कोणते पीक आहे याची तपासणीला खात्री नव्हती.",
+  "aiaic.location.crop.myself": "पीक वगळले: तुम्ही ते स्वतः निवडायचे ठरवले.",
+  "aiaic.location.crop.no_photo": "पीक वगळले: तुम्ही फोटोशिवाय पुढे गेलात.",
+  "aiaic.location.place.found": "ठिकाण सापडले: {place}, तुम्ही खात्री केल्याप्रमाणे.",
+  "aiaic.location.place.not_shared": "ठिकाण सापडले नाही: तुमच्या फोनने त्याचे ठिकाण सांगितले नाही.",
+  "aiaic.location.place.too_long":
+    "ठिकाण सापडले नाही: तुमच्या फोनला ते कुठे आहे हे सांगायला खूप वेळ लागला.",
+  "aiaic.location.place.could_not_tell":
+    "ठिकाण सापडले नाही: तुमचा फोन ते कुठे आहे हे सांगू शकला नाही.",
+  "aiaic.location.place.cannot_ask":
+    "ठिकाण सापडले नाही: हे पान तुमच्या फोनला ते कुठे आहे हे विचारू शकत नाही.",
+  "aiaic.location.place.nothing_near":
+    "ठिकाण सापडले नाही: या बिंदूजवळ कोणताही जिल्हा किंवा तालुका सापडला नाही.",
+  "aiaic.location.place.outside":
+    "ठिकाण सापडले नाही: हा बिंदू महाराष्ट्र आणि मध्य प्रदेशाच्या बाहेर आहे.",
+  "aiaic.location.place.unavailable": "ठिकाण सापडले नाही: ठिकाण शोधण्याची सेवा आत्ता उपलब्ध नाही.",
+  "aiaic.location.place.not_sent":
+    "ठिकाण सापडले नाही: तुमचे ठिकाण पाठवले गेले नाही, कारण हे ॲप AIAIC पर्यंत सुरक्षित नसलेल्या पत्त्यावरून पोहोचते.",
+  "aiaic.location.place.myself": "ठिकाण वगळले: तुम्ही ते स्वतः निवडायचे ठरवले.",
+  "aiaic.location.fill.crop": "यादीतून तुमचे पीक निवडा",
+  "aiaic.location.fill.place": "तुमचा जिल्हा आणि तालुका निवडा",
+  "aiaic.location.try_again": "पुन्हा प्रयत्न करा",
+  "aiaic.location.fail.settings": "तुमच्या फोनला ठिकाण सांगू देण्याची पद्धत",
+  "aiaic.location.fail.settings_text":
+    "तुमच्या ब्राउझरच्या सेटिंग्जमध्ये साइट सेटिंग्ज, मग लोकेशन उघडा आणि या साइटला परवानगी द्या. मग बटण पुन्हा दाबा.",
+  "aiaic.location.keep.continue": "पुढे जा",
+  "aiaic.location.keep.saving": "तुमचे ठिकाण ठेवत आहोत…",
+  "aiaic.location.keep.kept": "तुमचे ठिकाण पुढच्या वेळेसाठी ठेवले आहे.",
+  "aiaic.location.keep.failed":
+    "तुमचे ठिकाण ठेवता आले नाही, म्हणून काहीही ठेवले नाही. तुमचा सल्ला तोच आहे.",
+  "aiaic.location.keep.again":
+    "AIAIC ची सूचना बदलली आहे: ती पुन्हा वाचा, आणि तुमचे ठिकाण ठेवायचे असेल तर चौकटीत खूण करा.",
+  "aiaic.location.notice.version": "सूचना {version}",
+  "aiaic.location.notice.read_in_own": "मराठीत वाचा",
+  "aiaic.location.notice.less": "कमी दाखवा",
+  "aiaic.location.notice.failed":
+    "तुमच्या ठिकाणाबद्दल AIAIC ची सूचना आत्ता वाचता आली नाही, म्हणून तुमचे ठिकाण विचारले जात नाही.",
+  "aiaic.location.privacy": "या ॲपचे गोपनीयता पान",
+  "aiaic.location.choose_myself": "मी स्वतः निवडेन",
+  "aiaic.location.forget": "माझे ठिकाण विसरा",
+  "aiaic.location.forgotten": "तुमचे ठिकाण विसरले आहे.",
+  "aiaic.location.kept.title": "तुमचे ठेवलेले ठिकाण",
+  "aiaic.location.kept.line": "{place}, {day} रोजी ठेवले",
+  "aiaic.location.kept.phone_line": "{place}, फक्त या फोनवर ठेवले",
+  "aiaic.location.consents.title": "तुमच्या ठिकाणाबद्दलच्या संमती",
+  "aiaic.location.consent.line": "{purpose}: {day} रोजी संमती, सूचना {version}",
+  "aiaic.location.consent.ended": "{day} रोजी संपली",
+  "aiaic.location.purpose.keep_account": "माझ्या खात्यासोबत ठेवले",
+  "aiaic.location.purpose.keep_phone": "या फोनवर ठेवले",
+  "aiaic.location.purpose.use_once": "एकदा वापरले",
+  "aiaic.location.trip.from.phone": "या फोनच्या ठिकाणापासून ({place})",
+  "aiaic.location.trip.from.kept": "तुमच्या ठेवलेल्या ठिकाणापासून ({place})",
+  "aiaic.location.trip.change": "बदला",
+  "aiaic.location.trip.fell_back.phone":
+    "या फोनचे ठिकाण या प्रवासासाठी वापरता आले नाही, म्हणून तो पूर्वीप्रमाणे तुमच्या जिल्ह्यापासून मोजला आहे.",
+  "aiaic.location.trip.fell_back.kept":
+    "तुमचे ठेवलेले ठिकाण या प्रवासासाठी वापरता आले नाही, म्हणून तो पूर्वीप्रमाणे तुमच्या जिल्ह्यापासून मोजला आहे.",
+  "aiaic.location.your_location.phone": "या फोनचे ठिकाण",
+  "aiaic.location.your_location.kept": "तुमचे ठेवलेले ठिकाण",
+  "aiaic.location.trip.too_near.phone":
+    "ही मंडी या फोनच्या ठिकाणीच आहे: एवढा लहान प्रवास AIAIC मोजू शकत नाही. यासाठी वाहतूकदाराला विचारा.",
+  "aiaic.location.trip.too_near.kept":
+    "ही मंडी तुमच्या ठेवलेल्या ठिकाणीच आहे: एवढा लहान प्रवास AIAIC मोजू शकत नाही. यासाठी वाहतूकदाराला विचारा.",
+  "aiaic.transport.note.from_your_location":
+    "तुमच्या ठिकाणापासून मोजले, ते ठिकाण सुमारे {rounded_m} मीटरपर्यंत कमी अचूक केलेले.",
+  "aiaic.transport.note.from_your_location.phone":
+    "या फोनच्या ठिकाणापासून मोजले, ते ठिकाण सुमारे {rounded_m} मीटरपर्यंत कमी अचूक केलेले.",
+  "aiaic.transport.note.from_your_location.kept":
+    "तुमच्या ठेवलेल्या ठिकाणापासून मोजले, ते ठिकाण सुमारे {rounded_m} मीटरपर्यंत कमी अचूक केलेले.",
+  "aiaic.transport.note.near_your_location":
+    "बाजार समिती तुमच्या ठिकाणाजवळ आहे: एवढ्या लहान प्रवासात तुमचे ठिकाण कमी अचूक केल्यामुळे अंतर बदलू शकते.",
+  "aiaic.transport.note.near_your_location.phone":
+    "बाजार समिती या फोनच्या ठिकाणाजवळ आहे: एवढ्या लहान प्रवासात ते ठिकाण कमी अचूक केल्यामुळे अंतर बदलू शकते.",
+  "aiaic.transport.note.near_your_location.kept":
+    "बाजार समिती तुमच्या ठेवलेल्या ठिकाणाजवळ आहे: एवढ्या लहान प्रवासात ते ठिकाण कमी अचूक केल्यामुळे अंतर बदलू शकते.",
+  "aiaic.transport.note.near_your_location_warehouse":
+    "गोदाम तुमच्या ठिकाणाजवळ आहे: एवढ्या लहान प्रवासात तुमचे ठिकाण कमी अचूक केल्यामुळे अंतर बदलू शकते.",
+  "aiaic.transport.note.near_your_location_warehouse.phone":
+    "गोदाम या फोनच्या ठिकाणाजवळ आहे: एवढ्या लहान प्रवासात ते ठिकाण कमी अचूक केल्यामुळे अंतर बदलू शकते.",
+  "aiaic.transport.note.near_your_location_warehouse.kept":
+    "गोदाम तुमच्या ठेवलेल्या ठिकाणाजवळ आहे: एवढ्या लहान प्रवासात ते ठिकाण कमी अचूक केल्यामुळे अंतर बदलू शकते.",
+  "aiaic.refused.aiaic_location_needs_https":
+    "तुमचे ठिकाण पाठवले गेले नाही: हे ॲप AIAIC पर्यंत सुरक्षित नसलेल्या पत्त्यावरून पोहोचते. यादीतून तुमचे ठिकाण निवडा.",
+  "aiaic.refused.location_needs_sign_in": "तुमचे ठिकाण तुमच्या खात्यासोबत ठेवण्यासाठी साइन इन करा.",
+  "aiaic.searches.sell_this": "हे पीक विका",
+  "aiaic.searches.title": "तुमच्या शोधांमधून",
+  "aiaic.searches.scratch": "सुरुवातीपासून सुरू करा",
+  "aiaic.searches.note":
+    "फक्त या फोनवर ठेवले: गेल्या 30 दिवसांतील तुमच्या शेवटच्या 10 उत्तरांचे पीक, जिल्हा, तालुका आणि राज्य, प्रत्येकाच्या दिवसासह (वेळ कधीच नाही, तुमचे ठिकाण कधीच नाही).",
+  "aiaic.searches.forget": "माझे शोध विसरा",
+  "aiaic.searches.forgotten": "तुमचे शोध विसरले आहेत.",
+  "aiaic.location.cancel": "फॉर्मकडे परत जा",
+  "aiaic.location.done.fill": "फॉर्ममध्ये भरा",
+  "aiaic.location.done.to_form": "फॉर्मकडे पुढे जा",
+  "aiaic.location.photo.checking_on": "फोटोवरून तपासणी चालू आहे का ते पाहत आहोत…",
+  "aiaic.location.photo.off":
+    "फोटोवरून तपासणी आत्ता उपलब्ध नाही, म्हणून फोटो मागितला जात नाही. पुढे तुमचे ठिकाण.",
+  "aiaic.location.check.another": "यादीतील दुसरे पीक",
+  "aiaic.location.check.use_another": "हे पीक वापरा",
+  "aiaic.location.crop.not_on_list":
+    "पीक सापडले नाही: तपासणीने सांगितलेले पीक तुमच्या जिल्ह्याच्या यादीत नाही.",
+  "aiaic.location.crop.no_list":
+    "पीक सापडले नाही: जिल्हा न सापडल्याने, तपासणीने सांगितलेले पीक कोणत्याही यादीशी जुळवता आले नाही.",
+  "aiaic.location.crop.too_large": "पीक सापडले नाही: फोटो पाठवण्यासाठी खूप मोठा होता.",
+  "aiaic.location.confirm.state": "राज्य: {state}",
+  "aiaic.location.from.aiaic_places": "सर्वात जवळचे तालुका गाव, {km} किमी",
+  "aiaic.location.from.aiaic_places_plain": "सर्वात जवळचे तालुका गाव",
+  "aiaic.location.from.geoapify": "नकाशा सेवेचे ठिकाण",
+  "aiaic.location.from.carved_district": "नवा जिल्हा",
+  "aiaic.location.from.nearest_district_centre": "सर्वात जवळचे जिल्हा मुख्यालय",
+  "aiaic.location.notice.changed":
+    "तुमच्या ठिकाणाविषयीची सूचना बदलली आहे, म्हणून तुमचे ठिकाण वापरले गेले नाही. ती पुन्हा वाचा: तुम्ही तिला संमती देऊ शकता, किंवा तुमचा जिल्हा आणि तालुका स्वतः निवडू शकता.",
 };
 
 export const AIAIC_HI: Dict = {
@@ -5107,4 +5387,143 @@ export const AIAIC_HI: Dict = {
   "aiaic.contact.refused.reason_not_for_this_choice":
     "यह कारण तभी लागू होता है जब आपने ख़ुद खरीदार को फ़ोन करना चुना हो।",
   "aiaic.contact.refused.order_not_found": "यह बिक्री अब यहाँ नहीं है।",
+  // push 3, lane LOC-ANN (14 Dec 2026): her location, the button, her searches
+  "aiaic.location.button": "फोटो और मेरे स्थान से शुरू करें",
+  "aiaic.location.button_lead":
+    "आपकी फ़सल की फोटो और आपका फ़ोन इस समय कहाँ है, इनसे यह फ़ॉर्म भरा जाता है। आप हर चीज़ जाँचते हैं, और जाँचे बिना कुछ भी इस्तेमाल नहीं होता।",
+  "aiaic.location.photo.title": "आपकी फ़सल की फोटो",
+  "aiaic.location.photo.lead":
+    "अपनी फ़सल की एक फोटो लें या चुनें। इसे सिर्फ़ आपकी फ़सल पहचानने के लिए जाँचा जाता है।",
+  "aiaic.location.photo.skip": "फोटो के बिना आगे बढ़ें",
+  "aiaic.location.photo.taken": "फोटो ली गई: आपका स्थान तय होने पर इसे जाँचा जाएगा।",
+  "aiaic.location.place.title": "आपका स्थान",
+  "aiaic.location.place.reading": "आपके स्थान के बारे में AIAIC की सूचना पढ़ी जा रही है…",
+  "aiaic.location.place.asking": "आपके फ़ोन से पूछा जा रहा है कि वह कहाँ है…",
+  "aiaic.location.place.finding": "आपका ज़िला और तालुका खोजा जा रहा है…",
+  "aiaic.location.confirm.title": "क्या यह आपका स्थान है?",
+  "aiaic.location.confirm.district": "ज़िला",
+  "aiaic.location.confirm.taluka": "तालुका",
+  "aiaic.location.confirm.pick_district": "अपना ज़िला चुनें",
+  "aiaic.location.confirm.pick_taluka": "अपना तालुका चुनें",
+  "aiaic.location.confirm.yes": "यह स्थान इस्तेमाल करें",
+  "aiaic.location.check.title": "फोटो से आपकी फ़सल",
+  "aiaic.location.result.title": "क्या मिला",
+  "aiaic.location.result.crop": "फ़सल",
+  "aiaic.location.result.place": "स्थान",
+  "aiaic.location.result.found": "मिला",
+  "aiaic.location.result.failed": "नहीं मिला",
+  "aiaic.location.result.skipped": "छोड़ा",
+  "aiaic.location.crop.found": "फ़सल मिली: {name}, जैसा आपने पक्का किया।",
+  "aiaic.location.crop.off": "फ़सल नहीं मिली: फोटो जाँच इस समय उपलब्ध नहीं है।",
+  "aiaic.location.crop.unreadable": "फ़सल नहीं मिली: फोटो पढ़ी नहीं जा सकी।",
+  "aiaic.location.crop.not_sure": "फ़सल नहीं मिली: जाँच को पक्का नहीं था कि यह कौन सी फ़सल है।",
+  "aiaic.location.crop.myself": "फ़सल छोड़ी: आपने इसे ख़ुद चुनना तय किया।",
+  "aiaic.location.crop.no_photo": "फ़सल छोड़ी: आप फोटो के बिना आगे बढ़े।",
+  "aiaic.location.place.found": "स्थान मिला: {place}, जैसा आपने पक्का किया।",
+  "aiaic.location.place.not_shared": "स्थान नहीं मिला: आपके फ़ोन ने अपना स्थान नहीं बताया।",
+  "aiaic.location.place.too_long":
+    "स्थान नहीं मिला: आपके फ़ोन को यह बताने में बहुत समय लगा कि वह कहाँ है।",
+  "aiaic.location.place.could_not_tell": "स्थान नहीं मिला: आपका फ़ोन नहीं बता सका कि वह कहाँ है।",
+  "aiaic.location.place.cannot_ask":
+    "स्थान नहीं मिला: यह पेज आपके फ़ोन से नहीं पूछ सकता कि वह कहाँ है।",
+  "aiaic.location.place.nothing_near":
+    "स्थान नहीं मिला: इस बिंदु के पास कोई ज़िला या तालुका नहीं मिला।",
+  "aiaic.location.place.outside": "स्थान नहीं मिला: यह बिंदु महाराष्ट्र और मध्य प्रदेश के बाहर है।",
+  "aiaic.location.place.unavailable": "स्थान नहीं मिला: स्थान खोजने की सेवा इस समय उपलब्ध नहीं है।",
+  "aiaic.location.place.not_sent":
+    "स्थान नहीं मिला: आपका स्थान नहीं भेजा गया, क्योंकि यह ऐप AIAIC तक ऐसे पते से पहुँचता है जो सुरक्षित नहीं है।",
+  "aiaic.location.place.myself": "स्थान छोड़ा: आपने इसे ख़ुद चुनना तय किया।",
+  "aiaic.location.fill.crop": "सूची से अपनी फ़सल चुनें",
+  "aiaic.location.fill.place": "अपना ज़िला और तालुका चुनें",
+  "aiaic.location.try_again": "फिर से कोशिश करें",
+  "aiaic.location.fail.settings": "अपने फ़ोन को स्थान बताने देने का तरीका",
+  "aiaic.location.fail.settings_text":
+    "अपने ब्राउज़र की सेटिंग्स में साइट सेटिंग्स, फिर लोकेशन खोलें और इस साइट को अनुमति दें। फिर बटन दोबारा दबाएँ।",
+  "aiaic.location.keep.continue": "आगे बढ़ें",
+  "aiaic.location.keep.saving": "आपका स्थान रखा जा रहा है…",
+  "aiaic.location.keep.kept": "आपका स्थान अगली बार के लिए रखा गया है।",
+  "aiaic.location.keep.failed":
+    "आपका स्थान रखा नहीं जा सका, इसलिए कुछ भी नहीं रखा गया। आपकी सलाह वही है।",
+  "aiaic.location.keep.again":
+    "AIAIC की सूचना बदल गई है: इसे दोबारा पढ़ें, और अगर आप फिर भी अपना स्थान रखना चाहते हैं तो बॉक्स पर निशान लगाएँ।",
+  "aiaic.location.notice.version": "सूचना {version}",
+  "aiaic.location.notice.read_in_own": "हिंदी में पढ़ें",
+  "aiaic.location.notice.less": "कम दिखाएँ",
+  "aiaic.location.notice.failed":
+    "आपके स्थान के बारे में AIAIC की सूचना इस समय पढ़ी नहीं जा सकी, इसलिए आपका स्थान नहीं पूछा जा रहा।",
+  "aiaic.location.privacy": "इस ऐप का गोपनीयता पेज",
+  "aiaic.location.choose_myself": "ख़ुद चुनें",
+  "aiaic.location.forget": "मेरा स्थान भूल जाएँ",
+  "aiaic.location.forgotten": "आपका स्थान भुला दिया गया है।",
+  "aiaic.location.kept.title": "आपका रखा हुआ स्थान",
+  "aiaic.location.kept.line": "{place}, {day} को रखा गया",
+  "aiaic.location.kept.phone_line": "{place}, सिर्फ़ इस फ़ोन पर रखा गया",
+  "aiaic.location.consents.title": "आपके स्थान से जुड़ी सहमतियाँ",
+  "aiaic.location.consent.line": "{purpose}: {day} को सहमति, सूचना {version}",
+  "aiaic.location.consent.ended": "{day} को समाप्त",
+  "aiaic.location.purpose.keep_account": "मेरे खाते के साथ रखा",
+  "aiaic.location.purpose.keep_phone": "इस फ़ोन पर रखा",
+  "aiaic.location.purpose.use_once": "एक बार इस्तेमाल किया",
+  "aiaic.location.trip.from.phone": "इस फ़ोन के स्थान से ({place})",
+  "aiaic.location.trip.from.kept": "आपके रखे हुए स्थान से ({place})",
+  "aiaic.location.trip.change": "बदलें",
+  "aiaic.location.trip.fell_back.phone":
+    "इस फ़ोन का स्थान इस यात्रा के लिए इस्तेमाल नहीं हो सका, इसलिए इसे पहले की तरह आपके ज़िले से नापा गया है।",
+  "aiaic.location.trip.fell_back.kept":
+    "आपका रखा हुआ स्थान इस यात्रा के लिए इस्तेमाल नहीं हो सका, इसलिए इसे पहले की तरह आपके ज़िले से नापा गया है।",
+  "aiaic.location.your_location.phone": "इस फ़ोन का स्थान",
+  "aiaic.location.your_location.kept": "आपका रखा हुआ स्थान",
+  "aiaic.location.trip.too_near.phone":
+    "यह मंडी इस फ़ोन के स्थान पर ही है: इतनी छोटी यात्रा AIAIC नाप नहीं सकता। इसके लिए ढुलाई वाले से पूछें।",
+  "aiaic.location.trip.too_near.kept":
+    "यह मंडी आपके रखे हुए स्थान पर ही है: इतनी छोटी यात्रा AIAIC नाप नहीं सकता। इसके लिए ढुलाई वाले से पूछें।",
+  "aiaic.transport.note.from_your_location":
+    "आपके स्थान से नापा गया, वह स्थान लगभग {rounded_m} मीटर तक कम सटीक किया हुआ।",
+  "aiaic.transport.note.from_your_location.phone":
+    "इस फ़ोन के स्थान से नापा गया, वह स्थान लगभग {rounded_m} मीटर तक कम सटीक किया हुआ।",
+  "aiaic.transport.note.from_your_location.kept":
+    "आपके रखे हुए स्थान से नापा गया, वह स्थान लगभग {rounded_m} मीटर तक कम सटीक किया हुआ।",
+  "aiaic.transport.note.near_your_location":
+    "मंडी आपके स्थान के पास है: इतने छोटे सफ़र में आपके स्थान को कम सटीक करने से दूरी बदल सकती है।",
+  "aiaic.transport.note.near_your_location.phone":
+    "मंडी इस फ़ोन के स्थान के पास है: इतने छोटे सफ़र में उस स्थान को कम सटीक करने से दूरी बदल सकती है।",
+  "aiaic.transport.note.near_your_location.kept":
+    "मंडी आपके रखे हुए स्थान के पास है: इतने छोटे सफ़र में उस स्थान को कम सटीक करने से दूरी बदल सकती है।",
+  "aiaic.transport.note.near_your_location_warehouse":
+    "गोदाम आपके स्थान के पास है: इतने छोटे सफ़र में आपके स्थान को कम सटीक करने से दूरी बदल सकती है।",
+  "aiaic.transport.note.near_your_location_warehouse.phone":
+    "गोदाम इस फ़ोन के स्थान के पास है: इतने छोटे सफ़र में उस स्थान को कम सटीक करने से दूरी बदल सकती है।",
+  "aiaic.transport.note.near_your_location_warehouse.kept":
+    "गोदाम आपके रखे हुए स्थान के पास है: इतने छोटे सफ़र में उस स्थान को कम सटीक करने से दूरी बदल सकती है।",
+  "aiaic.refused.aiaic_location_needs_https":
+    "आपका स्थान नहीं भेजा गया: यह ऐप AIAIC तक ऐसे पते से पहुँचता है जो सुरक्षित नहीं है। सूची से अपना स्थान चुनें।",
+  "aiaic.refused.location_needs_sign_in": "अपना स्थान अपने खाते के साथ रखने के लिए साइन इन करें।",
+  "aiaic.searches.sell_this": "यह फ़सल बेचें",
+  "aiaic.searches.title": "आपकी खोजों से",
+  "aiaic.searches.scratch": "शुरू से शुरू करें",
+  "aiaic.searches.note":
+    "सिर्फ़ इस फ़ोन पर रखा गया: पिछले 30 दिनों में आपके आख़िरी 10 जवाबों की फ़सल, ज़िला, तालुका और राज्य, हर एक अपने दिन के साथ (समय कभी नहीं, आपका स्थान कभी नहीं)।",
+  "aiaic.searches.forget": "मेरी खोजें भूल जाएँ",
+  "aiaic.searches.forgotten": "आपकी खोजें भुला दी गई हैं।",
+  "aiaic.location.cancel": "फ़ॉर्म पर वापस जाएँ",
+  "aiaic.location.done.fill": "फ़ॉर्म में भरें",
+  "aiaic.location.done.to_form": "फ़ॉर्म पर आगे बढ़ें",
+  "aiaic.location.photo.checking_on": "देख रहे हैं कि फोटो से जाँच चालू है या नहीं…",
+  "aiaic.location.photo.off":
+    "फोटो से जाँच इस समय उपलब्ध नहीं है, इसलिए फोटो नहीं माँगी जाती। आगे आपका स्थान।",
+  "aiaic.location.check.another": "सूची से दूसरी फ़सल",
+  "aiaic.location.check.use_another": "यह फ़सल इस्तेमाल करें",
+  "aiaic.location.crop.not_on_list":
+    "फ़सल नहीं मिली: जाँच ने जो फ़सल बताई, वह आपके ज़िले की सूची में नहीं है।",
+  "aiaic.location.crop.no_list":
+    "फ़सल नहीं मिली: ज़िला न मिलने से, जाँच ने जो फ़सल बताई उसे किसी सूची से मिलाया नहीं जा सका।",
+  "aiaic.location.crop.too_large": "फ़सल नहीं मिली: फोटो भेजने के लिए बहुत बड़ी थी।",
+  "aiaic.location.confirm.state": "राज्य: {state}",
+  "aiaic.location.from.aiaic_places": "सबसे नज़दीकी तालुका कस्बा, {km} किमी",
+  "aiaic.location.from.aiaic_places_plain": "सबसे नज़दीकी तालुका कस्बा",
+  "aiaic.location.from.geoapify": "नक्शा सेवा का स्थान",
+  "aiaic.location.from.carved_district": "नया ज़िला",
+  "aiaic.location.from.nearest_district_centre": "सबसे नज़दीकी ज़िला मुख्यालय",
+  "aiaic.location.notice.changed":
+    "आपके स्थान के बारे में सूचना बदल गई है, इसलिए आपका स्थान इस्तेमाल नहीं हुआ। उसे फिर से पढ़ें: आप उस पर सहमति दे सकते हैं, या अपना ज़िला और तालुका ख़ुद चुन सकते हैं।",
 };

@@ -162,6 +162,9 @@ const en: Dict = {
   "plant.lead":
     "Take a clear photo of one leaf or plant. The system will describe what it can see. It will not tell you which medicine to spray.",
   "plant.working": "Looking at your photo…",
+  "plant.photo.drop": "Or drop a photo here",
+  "plant.photo.drop_refused":
+    "This file is not a photo the check takes ({name}). Use a photo from your camera or gallery.",
   "plant.photo.alt": "The plant photo you sent",
   "plant.notconnected.title": "Photo check not available here",
   "plant.notconnected.body":
@@ -664,6 +667,9 @@ const hi: Dict = {
   "plant.lead":
     "एक पत्ते या पौधे की साफ फोटो लें। सिस्टम बताएगा कि उसे क्या दिख रहा है। कौन सी दवा छिड़कें, यह नहीं बताएगा।",
   "plant.working": "आपकी फोटो देखी जा रही है…",
+  "plant.photo.drop": "या फोटो यहाँ छोड़ें",
+  "plant.photo.drop_refused":
+    "यह फ़ाइल वह फोटो नहीं है जो जाँच लेती है ({name})। कैमरे या गैलरी की फोटो इस्तेमाल करें।",
   "plant.photo.alt": "आपने भेजी पौधे की फोटो",
   "plant.notconnected.title": "यहाँ फोटो जाँच उपलब्ध नहीं है",
   "plant.notconnected.body": "यहाँ कोई फोटो नहीं जाँची जा सकती। बाकी सब काम कर रहा है।",
@@ -1152,6 +1158,9 @@ const mr: Dict = {
   "plant.lead":
     "एका पानाचा किंवा झाडाचा स्पष्ट फोटो काढा. यंत्रणा जे दिसते ते सांगेल. कोणते औषध फवारायचे हे सांगणार नाही.",
   "plant.working": "तुमचा फोटो पाहत आहोत…",
+  "plant.photo.drop": "किंवा फोटो इथे टाका",
+  "plant.photo.drop_refused":
+    "ही फाइल तपासणी घेत असलेला फोटो नाही ({name}). कॅमेरा किंवा गॅलरीतील फोटो वापरा.",
   "plant.photo.alt": "तुम्ही पाठवलेला झाडाचा फोटो",
   "plant.notconnected.title": "येथे फोटो तपासणी उपलब्ध नाही",
   "plant.notconnected.body": "येथे फोटो तपासता येत नाही. बाकी सर्व चालू आहे.",

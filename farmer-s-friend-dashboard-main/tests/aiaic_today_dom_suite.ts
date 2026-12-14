@@ -290,6 +290,10 @@ async function loadApp() {
   // photo-first (lane PL-ANN, 9 Dec 2026; the plan's E3): its switch and its check, answered here; her reading of AIAIC's
   // plant answer; her built-in crop list, the ask form's own when her lists are not read (TD39)
   const { getPhotoFirst, checkPhotoFirst } = await import("../src/lib/plant.functions");
+  // her location button's status on the ask form (push 3, lane LOC-ANN): answered as AIAIC says it off, so her form is as
+  // before here (her location suite holds the button itself)
+  const { getLocateStatus } = await import("../src/lib/aiaic-trade.functions");
+  const { LOCATE_OFF } = await import("../src/lib/aiaic-location");
   const { readPlantAnswer } = await import("../src/lib/plant-answer");
   const { CROPS } = await import("../src/lib/aiaic-labels");
   return {
@@ -345,6 +349,8 @@ async function loadApp() {
     today,
     getPhotoFirst,
     checkPhotoFirst,
+    getLocateStatus,
+    LOCATE_OFF,
     readPlantAnswer,
     CROPS,
   };
@@ -496,6 +502,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     getStorageVerdict: app.getStorageVerdict,
     getPhotoFirst: app.getPhotoFirst,
     checkPhotoFirst: app.checkPhotoFirst,
+    getLocateStatus: app.getLocateStatus,
   };
   // the ask form's and Help's own reads (lane AD, TD31), and /result's reads but AIAIC's advice (its fix round, TD33):
   // answered as AIAIC not answering, each page's own failed read
@@ -560,6 +567,9 @@ function suite(app: App, window: Window & typeof globalThis) {
             result: (world[name === "registerFarmer" ? "register" : "signIn"] as () => unknown)(),
           };
         }
+        // her location button (lane LOC-ANN): AIAIC says it off, so it is not drawn
+        if (name === "getLocateStatus")
+          return { ...ctx, result: { ok: true, data: app.LOCATE_OFF } };
         // photo-first (lane PL-ANN, E3): its switch as the case sets it; her photo's check where a case plans its answer
         if (name === "getPhotoFirst") {
           world.switchAsked += 1;

@@ -1,0 +1,1483 @@
+/**
+ * HER LOCATION, HELD (push 3, lane LOC-ANN, 14 Dec 2026; the owner's word of 9 Dec 2026 and his rule for the button of
+ * 10 Dec 2026; AIAIC_BACKEND_CONTRACT.md sections 45 and 46; the legal read's RC-01, RC-02, RC-07, RC-08, RC-10, RC-11,
+ * RC-12 and RC-32; lane LOC-WEB's check, F-01 to F-08).
+ *
+ * Run:  npx tsx tests/aiaic_location_suite.ts   (AIAIC_TEST_JUNIT=<file.xml> also writes a JUnit file;
+ *       AIAIC_TEST_ONLY=L1,L2 runs only the tests whose names start so), from farmer-s-friend-dashboard-main/.
+ *
+ * - L1-L4, HER SERVER (`aiaic-trade.server.ts`, `aiaic-trade.functions.ts`): RC-32's address rule (nothing asked of an
+ *   address her sign-in may not go to); her point only in a request's body, never a device id (F-03); every server
+ *   function that can carry a point or a start a POST (RC-07); AIAIC's status and notice read as they come.
+ * - L5-L6, THE PURE RULES (`aiaic-location.ts`, `my-location.ts`, `farm-storage.ts`): the browser's mildest question,
+ *   her point rounded before anything sees it, AIAIC's answers read field by field (tests/fixtures/aiaic/location_*,
+ *   byte for byte AIAIC's: her storage suite's S45 holds them to their manifest; SYNTHETIC, never shown to a farmer);
+ *   her phone's kept place counted from its last use (F-02); her searches, the Indian day only (F-01).
+ * - L7-L15, THE BUTTON (`StartFromPhoto.tsx` on `/ask`), mounted in jsdom at 360 px, her server functions answered by this
+ *   suite with AIAIC's samples: six ways a press ends; the keep box again under a changed notice (F-05); one failure in
+ *   English, Marathi and Hindi; her form filled through its own setters, a part not found left empty with one line, the
+ *   focus on the first empty field.
+ *
+ * NOTHING LEAVES THIS MACHINE: the only server any call reaches is this suite's stand-in on 127.0.0.1; every other
+ * connection and `fetch` is refused and kept, and a test that met one fails (L1 meets two on purpose, and says so). No
+ * account, token, point or photo here is a real one.
+ */
+process.env["AIAIC_BASE_URL"] = "http://127.0.0.1:9";
+process.env["NODE_ENV"] = "test";
+delete process.env["PLANT_BASE_URL"];
+delete process.env["AIAIC_FARMER_APP_KEY"];
+
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import net from "node:net";
+import type { AddressInfo } from "node:net";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const SRC = path.join(here, "..", "src");
+const FIXTURES = path.join(here, "fixtures", "aiaic");
+const SUITE = "aiaic_location_suite";
+
+const ok: (value: unknown, message: string) => asserts value = (value, message) => {
+  assert.equal(Boolean(value), true, message);
+};
+
+// ------------------------------------------------------------------------------- the guard: nothing leaves
+
+let standinPort = -1;
+const outside: string[] = [];
+const connect = net.Socket.prototype.connect;
+net.Socket.prototype.connect = function guarded(this: net.Socket, ...args: unknown[]) {
+  const first = Array.isArray(args[0]) ? (args[0] as unknown[])[0] : args[0];
+  const o = typeof first === "object" && first !== null ? (first as Record<string, unknown>) : null;
+  const pipe =
+    (o !== null && typeof o["path"] === "string") ||
+    (typeof first === "string" && Number.isNaN(Number(first)));
+  const port = o ? Number(o["port"]) : Number(first);
+  const host = o ? String(o["host"] ?? "") : String(args[1] ?? "");
+  if (pipe || (port === standinPort && host === "127.0.0.1"))
+    return (connect as (...a: unknown[]) => net.Socket).apply(this, args);
+  outside.push(`a connection to ${host}:${port}`);
+  process.nextTick(() => this.destroy(new Error("refused by the suite's guard")));
+  return this;
+} as typeof net.Socket.prototype.connect;
+const realFetch = globalThis.fetch;
+globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+  const href = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  const url = new URL(href);
+  if (url.hostname === "127.0.0.1" && Number(url.port) === standinPort)
+    return realFetch(input, init);
+  outside.push(`fetch ${href}`);
+  throw new TypeError("refused by the suite's guard");
+}) as typeof fetch;
+const rejections: string[] = [];
+process.on("unhandledRejection", (e) => {
+  rejections.push(String(e).split("\n")[0] ?? "");
+});
+
+// ------------------------------------------------------------------------------------------- the runner
+
+type Result = { name: string; ok: boolean; ms: number; error?: string };
+const results: Result[] = [];
+const tests: { name: string; run: () => void | Promise<void> }[] = [];
+const only = (process.env["AIAIC_TEST_ONLY"] ?? "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+function test(name: string, run: () => void | Promise<void>) {
+  if (only.length && !only.some((o) => name.startsWith(o + " "))) return;
+  tests.push({ name, run });
+}
+
+type Lang = "en" | "mr" | "hi";
+const LANGS: Lang[] = ["en", "mr", "hi"];
+const LATIN = /[A-Za-z]/;
+const rec = (v: unknown) => v as Record<string, unknown>;
+const sourceOf = (rel: string) => fs.readFileSync(path.join(SRC, ...rel.split("/")), "utf-8");
+
+type Sample = {
+  status: number;
+  answer: Record<string, unknown>;
+  request?: Record<string, unknown>;
+};
+const sample = (name: string): Sample =>
+  JSON.parse(fs.readFileSync(path.join(FIXTURES, `${name}.sample.json`), "utf-8")) as Sample;
+const answerOf = (name: string) =>
+  JSON.parse(JSON.stringify(sample(name).answer)) as Record<string, unknown>;
+
+// ------------------------------------------------------------------------------------------- the stand-in
+
+type Planned = { status: number; body?: unknown };
+type Heard = {
+  method: string;
+  path: string;
+  query: string;
+  headers: http.IncomingHttpHeaders;
+  body: unknown;
+};
+const standin = { url: "", heard: [] as Heard[], plan: [] as Planned[], unplanned: [] as string[] };
+async function startStandin(): Promise<http.Server> {
+  const server = http.createServer((req, res) => {
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => chunks.push(c));
+    req.on("end", () => {
+      const u = new URL(req.url ?? "/", "http://127.0.0.1");
+      const text = Buffer.concat(chunks).toString("utf-8");
+      let body: unknown = null;
+      try {
+        body = text ? JSON.parse(text) : null;
+      } catch {
+        body = text;
+      }
+      standin.heard.push({
+        method: req.method ?? "",
+        path: u.pathname,
+        query: u.search,
+        headers: req.headers,
+        body,
+      });
+      const planned = standin.plan.shift();
+      if (!planned) {
+        standin.unplanned.push(`${req.method} ${u.pathname}`);
+        res.writeHead(500, { "content-type": "application/json" });
+        res.end(JSON.stringify({ detail: "the stand-in had no answer planned" }));
+        return;
+      }
+      res.writeHead(planned.status, { "content-type": "application/json" });
+      res.end(JSON.stringify(planned.body ?? null));
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", () => resolve()));
+  standinPort = (server.address() as AddressInfo).port;
+  standin.url = `http://127.0.0.1:${standinPort}`;
+  return server;
+}
+function aiaicAt(url: string) {
+  process.env["AIAIC_BASE_URL"] = url;
+  standin.heard.length = 0;
+  standin.plan.length = 0;
+  standin.unplanned.length = 0;
+}
+
+// ------------------------------------------------------------------------------------------- the photo
+
+const PHOTO_BYTES = Uint8Array.from([
+  0xff,
+  0xd8,
+  0xff,
+  0xe0,
+  ...Array.from({ length: 600 }, (_, i) => (i * 37 + 11) % 256),
+  0xff,
+  0xd9,
+]);
+const NOTICE_VERSION = "n-995e5b592cfd";
+const SIGNED_IN = {
+  token: "eyJ.this-suite.token-of-no-account",
+  username: "practice-farmer",
+  displayName: null,
+  expiresAt: Date.now() + 3_600_000,
+};
+
+async function loadApp() {
+  const React = await import("react");
+  const { createRoot } = await import("react-dom/client");
+  const router = await import("@tanstack/react-router");
+  const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+  const { runWithStartContext } = await import("@tanstack/start-storage-context");
+  const { DICTS, I18nProvider } = await import("../src/lib/i18n");
+  const server = await import("../src/lib/aiaic-trade.server");
+  const fns = await import("../src/lib/aiaic-trade.functions");
+  const plantFns = await import("../src/lib/plant.functions");
+  const places = await import("../src/lib/places.functions");
+  const catalog = await import("../src/lib/catalog.functions");
+  const account = await import("../src/lib/aiaic-account.functions");
+  const identity = await import("../src/lib/aiaic-identity.server");
+  const loc = await import("../src/lib/aiaic-location");
+  const my = await import("../src/lib/my-location");
+  const storage = await import("../src/lib/farm-storage");
+  const business = await import("../src/lib/business");
+  const reader = await import("../src/lib/plant-answer");
+  const button = await import("../src/components/farm/location/StartFromPhoto");
+  const { Route: AskRoute } = await import("../src/routes/ask");
+  return {
+    React,
+    createRoot,
+    router,
+    QueryClient,
+    QueryClientProvider,
+    runWithStartContext,
+    DICTS,
+    I18nProvider,
+    server,
+    fns,
+    plantFns,
+    places,
+    catalog,
+    account,
+    identity,
+    loc,
+    my,
+    storage,
+    business,
+    reader,
+    button,
+    AskRoute,
+  };
+}
+type App = Awaited<ReturnType<typeof loadApp>>;
+
+function domGlobals(window: Record<string, unknown>) {
+  const g = globalThis as unknown as Record<string, unknown>;
+  for (const k of Object.getOwnPropertyNames(window)) {
+    if (k in g) continue;
+    try {
+      Object.defineProperty(g, k, { value: window[k], configurable: true, writable: true });
+    } catch {
+      /* a name the global keeps */
+    }
+  }
+  for (const k of ["window", "document", "navigator", "localStorage", "sessionStorage"])
+    Object.defineProperty(g, k, {
+      value: k === "window" ? window : window[k],
+      configurable: true,
+      writable: true,
+    });
+  g["IS_REACT_ACT_ENVIRONMENT"] = true;
+}
+
+// ------------------------------------------------------------------------------------------------ the suite
+
+function suite(app: App, window: Window & typeof globalThis) {
+  const { React, DICTS, server, loc, my, storage, identity } = app;
+  const { act, createElement: h } = React;
+  const document = window.document;
+  const words = (lang: Lang, key: string, vars: Record<string, string> = {}) => {
+    const w = DICTS[lang][key];
+    ok(typeof w === "string" && w.length > 0, `${key} [${lang}] is one of her words`);
+    return Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(v), w as string);
+  };
+  const fields = (lang: Lang) => app.business.noticeFields(words(lang, "aiaic.location.privacy"));
+
+  // ============================================================================ L1-L4: her server
+
+  const POINT = {
+    lat: 20.08,
+    lon: 74.107,
+    accuracy_m: 12,
+    notice_version: NOTICE_VERSION,
+    lang: "en" as const,
+    purpose: "use_once" as const,
+  };
+  const START = { kind: "point" as const, ...POINT };
+  const ESTIMATE = {
+    mandi: "Lasalgaon",
+    quantity_q: 10,
+    district: "nashik",
+    state: "maharashtra",
+    from_place: "farm" as const,
+  };
+
+  test("L1 RC-32: under an address her sign-in may not go to (plain http to a public address), her server asks nothing about her location: the status is off with its own reason, her press and her trips' starts are refused by name, and no request is made; over https, and over plain http to host.docker.internal, the call is sent", async () => {
+    aiaicAt("http://203.0.113.10:8017");
+    const st = await server.locateStatus();
+    ok(st.ok, "the status answers");
+    assert.equal(st.data.enabled, false, "off");
+    assert.equal(st.data.why_not, "aiaic_location_needs_https", "its own reason");
+    const lo = await server.locate(POINT);
+    ok(!lo.ok && lo.problem.code === "aiaic_location_needs_https", "her press refused by name");
+    const est = await server.transportEstimate(ESTIMATE, START);
+    ok(!est.ok && est.problem.code === "aiaic_location_needs_https", "her trip's start refused");
+    const kept = await server.storageVerdict(
+      { crop: "onion", district: "nashik", state: "maharashtra", lang: "en" },
+      { kind: "kept" },
+    );
+    ok(!kept.ok && kept.problem.code === "aiaic_location_needs_https", "her kept start refused");
+    assert.deepEqual(outside, [], "no request at all");
+    assert.equal(standin.heard.length, 0, "nothing reached any server");
+    for (const base of ["https://aiaic.example.invalid", "http://host.docker.internal:8017"]) {
+      aiaicAt(base);
+      outside.length = 0;
+      await server.locateStatus();
+      ok(
+        outside.some((o) => o.startsWith(`fetch ${base}/places/locate/status`)),
+        `${base}: the status is asked (refused here by the suite's guard: nothing left) (${outside.join("; ")})`,
+      );
+      outside.length = 0;
+    }
+  });
+
+  test("L2 AIAIC's status and notice read as they come: on only with enabled true and a notice version; off, keep off and every field kept; the notice in her language, every slot it names one this app fills (else none: `{{` is never shown)", async () => {
+    aiaicAt(standin.url);
+    for (const [name, enabled, keep] of [
+      ["location_status_on", true, true],
+      ["location_status_off", false, null],
+      ["location_status_keep_off", true, false],
+    ] as const) {
+      standin.plan.push({ status: 200, body: answerOf(name) });
+      const st = await server.locateStatus();
+      ok(st.ok, `${name}: answered`);
+      assert.equal(st.data.enabled, enabled, `${name}: enabled`);
+      if (enabled) {
+        assert.equal(st.data.notice_version, NOTICE_VERSION, `${name}: the version`);
+        assert.equal(st.data.decimals, 3, `${name}: 3 decimals`);
+        assert.equal(st.data.keep_enabled, keep, `${name}: keep`);
+      } else assert.equal(st.data.why_not, "live_location_off", `${name}: its reason`);
+      const heard = standin.heard.at(-1);
+      ok(heard, `${name}: a call`);
+      assert.equal(
+        `${heard.method} ${heard.path}`,
+        "GET /places/locate/status",
+        `${name}: the route`,
+      );
+      assert.equal(heard.headers["authorization"], undefined, `${name}: nobody named`);
+      assert.equal(heard.headers["x-aiaic-guest"], undefined, `${name}: no device`);
+    }
+    // a status that says enabled without a version is off
+    const noVersion = answerOf("location_status_on");
+    delete rec(noVersion["live_location"])["notice_version"];
+    assert.equal(loc.locateStatusOf(noVersion).enabled, false, "no version: off");
+    for (const lang of LANGS) {
+      standin.plan.push({ status: 200, body: answerOf(`location_notice_${lang}`) });
+      const n = await server.locateNotice(lang);
+      ok(n.ok, `${lang}: the notice answers`);
+      assert.equal(standin.heard.at(-1)?.query, `?lang=${lang}`, `${lang}: asked in her language`);
+      const notice = loc.noticeOf(n.data, fields(lang));
+      ok(notice, `${lang}: a notice this app fills whole`);
+      assert.equal(notice.notice_version, NOTICE_VERSION, `${lang}: its version`);
+      const less = { ...fields(lang) };
+      delete less["grievance_officer_email"];
+      assert.equal(
+        loc.noticeOf(n.data, less),
+        null,
+        `${lang}: a slot this app does not fill: none`,
+      );
+    }
+  });
+
+  test("L3 her point only in a request's body, never a device id (F-03, RC-02): her press is POST /places/locate with exactly her rounded point, the notice's version, the language shown and the purpose, as a guest and signed in (her token); her trips' starts POST the same parameters with `start` (her point, or kind kept); without a start the reads are as before (GET, no point)", async () => {
+    aiaicAt(standin.url);
+    const keysOf = (b: unknown) => Object.keys(rec(b)).sort();
+    for (const signed of [false, true]) {
+      identity.sessionForTests(signed ? SIGNED_IN : null);
+      try {
+        standin.plan.push({ status: 200, body: answerOf("location_locate_agree_farmer_en") });
+        const r = await server.locate(POINT);
+        ok(r.ok, "answered");
+        const heard = standin.heard.at(-1);
+        ok(heard, "a call");
+        assert.equal(
+          `${heard.method} ${heard.path}${heard.query}`,
+          "POST /places/locate",
+          "a POST, no query",
+        );
+        assert.deepEqual(
+          keysOf(heard.body),
+          ["accuracy_m", "lang", "lat", "lon", "notice_version", "purpose"],
+          "exactly these fields",
+        );
+        assert.equal(rec(heard.body)["lat"], 20.08, "her point as sent");
+        assert.equal(
+          heard.headers["authorization"],
+          signed ? `Bearer ${SIGNED_IN.token}` : undefined,
+          "her token only signed in",
+        );
+      } finally {
+        identity.sessionForTests(undefined);
+      }
+    }
+    standin.plan.push({ status: 200, body: answerOf("location_estimate_from_point_farmer_en") });
+    await server.transportEstimate(ESTIMATE, START);
+    let heard = standin.heard.at(-1);
+    ok(heard, "the estimate was asked");
+    assert.equal(
+      `${heard.method} ${heard.path}${heard.query}`,
+      "POST /transport/estimate",
+      "a POST",
+    );
+    assert.deepEqual(
+      rec(heard.body)["start"],
+      {
+        kind: "point",
+        lat: 20.08,
+        lon: 74.107,
+        accuracy_m: 12,
+        notice_version: NOTICE_VERSION,
+        lang: "en",
+        purpose: "use_once",
+      },
+      "her start, no device id",
+    );
+    assert.equal(rec(heard.body)["mandi"], "Lasalgaon", "the same parameters");
+    standin.plan.push({ status: 200, body: answerOf("location_nearby_from_point_farmer_en") });
+    await server.nearbyMandis({ district: "nashik", state: "mh", limit: 5 }, { kind: "kept" });
+    heard = standin.heard.at(-1);
+    ok(heard, "the nearby mandis were asked");
+    assert.equal(`${heard.method} ${heard.path}`, "POST /transport/nearby-mandis", "a POST");
+    assert.deepEqual(rec(heard.body)["start"], { kind: "kept" }, "her kept place");
+    standin.plan.push({
+      status: 200,
+      body: answerOf("location_storage_verdict_from_kept_operator"),
+    });
+    await server.storageVerdict(
+      { crop: "onion", district: "nashik", state: "maharashtra", lang: "en" },
+      START,
+    );
+    heard = standin.heard.at(-1);
+    ok(heard, "the verdict was asked");
+    assert.equal(`${heard.method} ${heard.path}`, "POST /storage/verdict", "a POST");
+    for (const h0 of standin.heard)
+      ok(
+        !JSON.stringify(h0.body ?? {}).includes("device_id"),
+        `${h0.path}: no device id in a body`,
+      );
+    standin.plan.push({ status: 200, body: answerOf("location_estimate_from_kept_farmer") });
+    await server.transportEstimate({ ...ESTIMATE, mandi: "Pimpalgaon" });
+    heard = standin.heard.at(-1);
+    ok(heard, "the plain estimate was asked");
+    assert.equal(heard.method, "GET", "no start: a GET as before");
+    ok(!/lat=|lon=|start=/.test(heard.query), "no point in the address");
+  });
+
+  test("L4 RC-07: every server function that can carry her point or a start is a POST, and no GET function's input names a point or a start", () => {
+    const files = fs.readdirSync(path.join(SRC, "lib")).filter((f) => f.endsWith(".functions.ts"));
+    const POINTY = /\b(lat|lon|accuracy_m|start|tripStart)\b/;
+    let gets = 0;
+    for (const f of files) {
+      const code = sourceOf(`lib/${f}`);
+      const parts = code.split(/\nexport const /).slice(1);
+      for (const part of parts) {
+        const name = part.split(/\s/)[0] ?? "";
+        const m = /createServerFn\(\{\s*method:\s*"(GET|POST)"/.exec(part);
+        if (!m) continue;
+        const body = part.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+        const validator = /\.validator\(([\s\S]*?)\)\s*\.handler/.exec(body)?.[1] ?? "";
+        if (m[1] === "GET") {
+          gets += 1;
+          ok(!POINTY.test(validator), `${f} ${name}: a GET whose input names a point or a start`);
+        }
+      }
+    }
+    ok(gets > 10, `the GET functions were read (${gets})`);
+    const fns = sourceOf("lib/aiaic-trade.functions.ts");
+    for (const name of [
+      "locateMe",
+      "keepMyLocation",
+      "keepPlaceOnPhone",
+      "endPlaceOnPhone",
+      "readMyLocation",
+      "forgetMyLocation",
+      "getTransportEstimate",
+      "getStorageVerdict",
+      "getNearbyMandis",
+    ])
+      ok(
+        new RegExp(`export const ${name} = createServerFn\\(\\{ method: "POST" \\}\\)`).test(fns),
+        `${name} is a POST`,
+      );
+  });
+
+  // ============================================================================ L5-L6: the pure rules
+
+  test("L5 the browser's mildest question, her point rounded before anything sees it, and AIAIC's answers read field by field: each refusal said for what it means for her, the buttons' words exactly AIAIC's", async () => {
+    assert.deepEqual(
+      { ...my.GEO_OPTIONS },
+      { enableHighAccuracy: false, timeout: 15_000, maximumAge: 300_000 },
+      "D5",
+    );
+    assert.equal(my.roundTo(20.08049, 3), 20.08, "3 decimals");
+    assert.equal(my.roundTo(74.10751, 3), 74.108, "3 decimals up");
+    assert.equal(my.roundTo(20.08049, 9), 20.08, "a number of decimals AIAIC never names: 3");
+    assert.equal(my.failureOf({ code: 1 }), "not_shared", "1");
+    assert.equal(my.failureOf({ code: 3 }), "too_long", "3");
+    assert.equal(my.failureOf({ code: 2 }), "could_not_tell", "2");
+    // her phone's answer rounded before it is given to anyone; one question only
+    const asked: PositionOptions[] = [];
+    geo.answer = { lat: 20.0804912, lon: 74.1075123, accuracy: 12.6 };
+    geo.asked = asked;
+    const got = await my.askBrowser(3);
+    ok(got.ok, "a point");
+    assert.deepEqual(
+      got.point,
+      { lat: 20.08, lon: 74.108, accuracy_m: 13 },
+      "rounded on her phone",
+    );
+    assert.equal(asked.length, 1, "asked once");
+    assert.deepEqual({ ...asked[0] }, { ...my.GEO_OPTIONS }, "with D5's options");
+    geo.answer = { code: 1 };
+    const no = await my.askBrowser(3);
+    ok(!no.ok && no.why === "not_shared", "her no");
+    Object.defineProperty(window, "isSecureContext", { value: false, configurable: true });
+    try {
+      assert.equal(my.canAsk(), false, "an insecure page cannot ask");
+      const not = await my.askBrowser(3);
+      ok(!not.ok && not.why === "cannot_ask", "nothing asked");
+      assert.equal(asked.length, 2, "the browser was not asked");
+    } finally {
+      Object.defineProperty(window, "isSecureContext", { value: true, configurable: true });
+    }
+    // AIAIC's answers
+    const agree = loc.locateAnswerOf(answerOf("location_locate_agree_farmer_en"));
+    ok(agree, "agree");
+    assert.deepEqual(
+      [agree.preselected?.district_key, agree.preselected?.taluka],
+      ["sindhudurg", "Kudal"],
+      "both readings agree: pre-selected",
+    );
+    assert.equal(agree.attribution?.length, 2, "the attribution kept");
+    const coarse = loc.locateAnswerOf(answerOf("location_locate_coarse_farmer_en"));
+    assert.equal(coarse?.preselected?.taluka ?? null, null, "coarse: no taluka pre-selected (D6)");
+    const differ = loc.locateAnswerOf(answerOf("location_locate_differ_farmer_en"));
+    assert.equal(differ?.preselected ?? null, null, "the readings differ: nothing pre-selected");
+    const out = loc.locateAnswerOf(answerOf("location_locate_outside_farmer_en"));
+    assert.equal(loc.estateOfLocate(out?.state), null, "outside both states");
+    assert.equal(out?.choices.districts.length, 0, "no district offered");
+    assert.equal(loc.estateOfLocate("madhya pradesh"), "mp", "mp");
+    // a refusal said for what it means for her
+    assert.equal(loc.placeWhyOf("aiaic_location_needs_https"), "not_sent", "RC-32");
+    assert.equal(loc.placeWhyOf("point_not_valid"), "could_not_tell", "a point not read");
+    for (const code of loc.LOCATE_REFUSALS.filter((c) => c !== "point_not_valid"))
+      assert.equal(loc.placeWhyOf(code), "unavailable", `${code}: not available now`);
+    assert.equal(loc.cropWhyOf("too_large"), "too_large", "too large");
+    assert.equal(loc.cropWhyOf("not_readable"), "unreadable", "not readable");
+    assert.equal(loc.cropWhyOf("unreachable"), "off", "not reached: not available now");
+    // RC-11: the buttons' words, exactly AIAIC's, and her dictionaries' "I will choose myself" the same
+    for (const lang of LANGS) {
+      const served = rec(answerOf(`location_notice_${lang}`)["buttons"]);
+      for (const [k, v] of Object.entries(loc.NOTICE_BUTTON_WORDS[lang]))
+        assert.equal(served[k], v, `${lang} ${k}: AIAIC's words`);
+      assert.equal(
+        words(lang, "aiaic.location.choose_myself"),
+        loc.NOTICE_BUTTON_WORDS[lang]["choose_myself"],
+        `${lang}: her "I will choose myself" is AIAIC's`,
+      );
+    }
+    // F-04: whose location a start names
+    assert.equal(loc.whoseOf({ kind: "kept" }, false), "kept", "her kept place");
+    assert.equal(loc.whoseOf(START, false), "phone", "this phone's");
+    assert.equal(loc.whoseOf(START, true), "kept", "her phone's kept copy");
+    assert.equal(loc.whoseOf(null, false), null, "no start");
+  });
+
+  test("L6 her phone's kept place counted from its last use, never from the day it was kept (F-02), and her searches kept by India's day only, ten within thirty days, each her own (F-01)", () => {
+    window.localStorage.clear();
+    const day = (iso: string) => Date.parse(iso);
+    const place = {
+      lat: 16.13,
+      lon: 73.68,
+      state: "mh" as const,
+      district: "sindhudurg",
+      taluka: "Kudal",
+      notice_version: NOTICE_VERSION,
+    };
+    // kept 400 days ago, used 10 days ago: kept
+    ok(storage.writePhonePlace(place, day("2025-11-09T06:00:00Z")), "written");
+    // used in between (each use moves its last-used day), last 10 days ago
+    storage.touchPhonePlace(day("2026-06-01T06:00:00Z"));
+    storage.touchPhonePlace(day("2026-12-04T06:00:00Z"));
+    let r = storage.readPhonePlace(365, day("2026-12-14T06:00:00Z"));
+    ok(r.place && !r.expired, "used 10 days ago: kept, though kept 400 days ago");
+    assert.equal(r.place.kept_on, "2025-11-09", "kept on");
+    assert.equal(r.place.last_used_on, "2026-12-04", "last used");
+    // unused for 380 days: gone
+    window.localStorage.clear();
+    storage.writePhonePlace(place, day("2025-11-29T06:00:00Z"));
+    r = storage.readPhonePlace(365, day("2026-12-14T06:00:00Z"));
+    ok(!r.place && r.expired, "unused 380 days: gone");
+    assert.equal(window.localStorage.getItem("aiaic.location"), null, "and off her phone");
+    // her searches
+    window.localStorage.clear();
+    const at = day("2026-12-13T20:00:00Z"); // 01:30 on 14 Dec in India
+    storage.keepSearch(null, { crop: "onion", region: "nashik", state: "mh" }, at);
+    const one = storage.readSearches(null, at)[0];
+    ok(one, "kept");
+    assert.equal(one.day, "2026-12-14", "India's day");
+    ok(
+      !/T\d{2}|\d{2}:\d{2}/.test(window.localStorage.getItem("aiaic.searches") ?? ""),
+      "no moment of the day",
+    );
+    for (let i = 0; i < 12; i += 1)
+      storage.keepSearch(
+        "0123456789abcdef",
+        { crop: `crop${"abcdefghijkl"[i]}`, region: "nashik", state: "mh" },
+        at,
+      );
+    assert.equal(storage.readSearches("0123456789abcdef", at).length, 10, "ten kept");
+    assert.equal(storage.readSearches(null, at).length, 1, "a guest's own stays apart");
+    assert.equal(storage.readSearches("0123456789abcdef", at)[0]?.crop, "cropl", "newest first");
+    assert.equal(storage.readSearches(null, at + 31 * 86_400_000).length, 0, "31 days on: gone");
+    window.localStorage.clear();
+  });
+
+  // ============================================================================ L7-L15: the button
+
+  const settle = async (ms = 30) => {
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, ms));
+    });
+  };
+  const until = async (what: string, done: () => boolean) => {
+    for (let i = 0; i < 150; i += 1) {
+      if (done()) return;
+      await settle(20);
+    }
+    ok(done(), `in time: ${what}`);
+  };
+  const by = (root: ParentNode, id: string) =>
+    root.querySelector<HTMLElement>(`[data-testid="${id}"]`);
+  const press = async (root: ParentNode, id: string) => {
+    const el = by(root, id);
+    ok(el, `${id} is there`);
+    await act(async () => {
+      el.click();
+    });
+    await settle();
+  };
+  const choosePhoto = async (root: ParentNode) => {
+    const input = by(root, "loc-photo-gallery-file") as HTMLInputElement | null;
+    ok(input, "her gallery's file box");
+    const file = new window.File([PHOTO_BYTES], "my-field-photo.jpg", { type: "image/jpeg" });
+    Object.defineProperty(input, "files", { value: [file], configurable: true });
+    await act(async () => {
+      input.dispatchEvent(new window.Event("change", { bubbles: true }));
+    });
+    await settle(60);
+  };
+
+  // AIAIC's world, as this suite answers her server functions
+  const NAMES: Record<Lang, Record<string, string>> = {
+    en: { sindhudurg: "Sindhudurg", grape: "Grape", onion: "Onion", tomato: "Tomato" },
+    mr: { sindhudurg: "सिंधुदुर्ग", grape: "द्राक्ष", onion: "कांदा", tomato: "टोमॅटो" },
+    hi: { sindhudurg: "सिंधुदुर्ग", grape: "अंगूर", onion: "प्याज़", tomato: "टमाटर" },
+  };
+  type World = {
+    lang: Lang;
+    status: string;
+    buttonCrop: boolean;
+    locate: () => unknown;
+    crop: string;
+    signedIn: boolean;
+    keepPhone: (() => unknown)[];
+  };
+  const world: World = {
+    lang: "en",
+    status: "location_status_on",
+    buttonCrop: true,
+    locate: () => ({ ok: true, data: answerOf("location_locate_agree_farmer_en") }),
+    crop: "plant_one_farmer_photo_first_fill_en",
+    signedIn: false,
+    keepPhone: [],
+  };
+  const asked: { name: string; data: Record<string, unknown> }[] = [];
+  const handlers = new Map<unknown, string>();
+  const answer = (name: string, data: Record<string, unknown>): unknown => {
+    const lang = (
+      ["en", "mr", "hi"].includes(String(data["lang"])) ? data["lang"] : world.lang
+    ) as Lang;
+    switch (name) {
+      case "whoAmI":
+        return {
+          signedIn: world.signedIn,
+          username: world.signedIn ? SIGNED_IN.username : null,
+          displayName: null,
+          signedOutNote: false,
+          erasedNote: false,
+        };
+      case "getLocateStatus":
+        return { ok: true, data: loc.locateStatusOf(answerOf(world.status)) };
+      case "getLocateNotice":
+        return { ok: true, data: answerOf(`location_notice_${lang}`) };
+      case "getButtonCrop":
+        return { enabled: world.buttonCrop };
+      case "locateMe":
+        return world.locate();
+      case "getPlacesDistricts":
+        return {
+          ok: true,
+          districts: [
+            { key: "sindhudurg", name: NAMES[lang]["sindhudurg"], name_en: "Sindhudurg" },
+          ],
+        };
+      case "getPlacesCrops":
+        return {
+          ok: true,
+          crops: ["grape", "onion", "tomato"].map((c) => ({
+            crop: c,
+            name: NAMES[lang][c],
+            name_en: NAMES.en[c],
+            name_translated: true,
+          })),
+          firstPage: [],
+        };
+      case "getTripTalukas":
+        return {
+          ok: true,
+          data: {
+            talukas: [
+              {
+                taluka: "Kudal",
+                taluka_key: "kudal",
+                names: { en: "Kudal", mr: "कुडाळ", hi: "Kudal" },
+              },
+            ],
+          },
+        };
+      case "getPhotoFirst":
+        return { enabled: false };
+      case "checkButtonCrop":
+        return app.reader.readPlantAnswer(
+          { status: sample(world.crop).status, body: answerOf(world.crop) },
+          lang,
+          "2026-12-14T00:00:00.000Z",
+          { today: false, canShare: false },
+        );
+      case "keepPlaceOnPhone": {
+        const next = world.keepPhone.shift();
+        return next ? next() : { ok: true, data: { kept: true } };
+      }
+      case "endPlaceOnPhone":
+      case "keepMyLocation":
+        return { ok: true, data: {} };
+      default:
+        throw new Error(`not answered here: ${name}`);
+    }
+  };
+  const rpc = {
+    options: {
+      client: async (ctx: Record<string, unknown>) => {
+        const name = handlers.get(ctx["extractedFn"]) ?? "unknown";
+        asked.push({ name, data: rec(ctx["data"] ?? {}) });
+        return { ...ctx, result: answer(name, rec(ctx["data"] ?? {})) };
+      },
+    },
+  };
+  const inStart = (fn: () => Promise<void>) =>
+    app.runWithStartContext({ startOptions: { functionMiddleware: [rpc] } } as never, fn);
+  const learn = async () => {
+    if (handlers.size) return;
+    const named: [string, unknown, unknown][] = [
+      ["whoAmI", app.account.whoAmI, undefined],
+      ["getLocateStatus", app.fns.getLocateStatus, undefined],
+      ["getLocateNotice", app.fns.getLocateNotice, { lang: "en" }],
+      ["locateMe", app.fns.locateMe, POINT],
+      [
+        "keepPlaceOnPhone",
+        app.fns.keepPlaceOnPhone,
+        { notice_version: NOTICE_VERSION, lang: "en" },
+      ],
+      ["endPlaceOnPhone", app.fns.endPlaceOnPhone, undefined],
+      [
+        "keepMyLocation",
+        app.fns.keepMyLocation,
+        {
+          lat: 1,
+          lon: 1,
+          state: "mh",
+          district: "nashik",
+          notice_version: NOTICE_VERSION,
+          lang: "en",
+        },
+      ],
+      ["getTripTalukas", app.fns.getTripTalukas, { state: "mh", district: "nashik" }],
+      ["getButtonCrop", app.plantFns.getButtonCrop, undefined],
+      ["checkButtonCrop", app.plantFns.checkButtonCrop, { image: null, lang: "en" }],
+      ["getPhotoFirst", app.plantFns.getPhotoFirst, undefined],
+      ["getPlacesDistricts", app.places.getPlacesDistricts, { state: "mh", lang: "en" }],
+      [
+        "getPlacesCrops",
+        app.places.getPlacesCrops,
+        { district: "nashik", state: "mh", lang: "en" },
+      ],
+      ["getCatalog", app.catalog.getCatalog, undefined],
+    ];
+    for (const [name, fn, data] of named) {
+      const readerMw = {
+        options: {
+          client: async (ctx: Record<string, unknown>) => {
+            handlers.set(ctx["extractedFn"], name);
+            return { ...ctx, result: null };
+          },
+        },
+      };
+      await app.runWithStartContext(
+        { startOptions: { functionMiddleware: [readerMw] } } as never,
+        () => (fn as (opts: { data: unknown }) => Promise<unknown>)({ data }),
+      );
+    }
+    assert.equal(handlers.size, named.length, "each server function told apart");
+  };
+
+  /** Her browser's location: a point, or a failure's code; each question kept. */
+  const geo = {
+    answer: { lat: 16.1302, lon: 73.6801, accuracy: 12.4 } as
+      { lat: number; lon: number; accuracy: number } | { code: number },
+    asked: [] as PositionOptions[],
+  };
+  Object.defineProperty(window.navigator, "geolocation", {
+    configurable: true,
+    value: {
+      getCurrentPosition: (
+        yes: (p: unknown) => void,
+        no: (e: unknown) => void,
+        options: PositionOptions,
+      ) => {
+        geo.asked.push(options);
+        const a = geo.answer;
+        setTimeout(() => {
+          if ("code" in a) no({ code: a.code });
+          else yes({ coords: { latitude: a.lat, longitude: a.lon, accuracy: a.accuracy } });
+        }, 5);
+      },
+    },
+  });
+  Object.defineProperty(window, "isSecureContext", { value: true, configurable: true });
+  Object.defineProperty(window, "innerWidth", { value: 360, configurable: true });
+
+  const fresh = (over: Partial<World> = {}) => {
+    world.lang = "en";
+    world.status = "location_status_on";
+    world.buttonCrop = true;
+    world.locate = () => ({ ok: true, data: answerOf("location_locate_agree_farmer_en") });
+    world.crop = "plant_one_farmer_photo_first_fill_en";
+    world.signedIn = false;
+    world.keepPhone = [];
+    Object.assign(world, over);
+    asked.length = 0;
+    geo.asked = [];
+    geo.answer = { lat: 16.1302, lon: 73.6801, accuracy: 12.4 };
+    app.my.forgetHeldPoint();
+    window.localStorage.clear();
+  };
+
+  /** The button alone in her language, as `/ask` draws it; `done` keeps what it gave her form. */
+  const mountButton = async (lang: Lang) => {
+    const R = app.router;
+    const qc = new app.QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
+    const done: unknown[] = [];
+    const root = R.createRootRoute({
+      component: () =>
+        h(app.QueryClientProvider, {
+          client: qc,
+          children: h(app.I18nProvider, {
+            initialLang: lang,
+            children: h(app.button.StartFromPhoto, {
+              estate: "mh",
+              onDone: (x: unknown) => done.push(x),
+            }),
+          }),
+        }),
+    });
+    const router = R.createRouter({
+      routeTree: root,
+      history: R.createMemoryHistory({ initialEntries: ["/ask"] }),
+    });
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const reactRoot = app.createRoot(container);
+    await act(async () => {
+      await router.load();
+      reactRoot.render(h(R.RouterProvider, { router: router as never }));
+    });
+    await until("the button is drawn", () => Boolean(by(container, "loc-open")));
+    return {
+      container,
+      done,
+      unmount: async () => {
+        await act(async () => reactRoot.unmount());
+        container.remove();
+      },
+    };
+  };
+  const rowOf = (root: ParentNode, which: "crop" | "place") => {
+    const row = by(root, `loc-row-${which}`);
+    ok(row, `the ${which} row`);
+    return {
+      status: row.getAttribute("data-status"),
+      sentence: by(row, `loc-row-${which}-sentence`)?.textContent ?? "",
+    };
+  };
+  const named = (name: string) => asked.filter((a) => a.name === name);
+
+  test("L7 her press, both found (360 px): the switch read at her press, her photo first, AIAIC's notice before the browser is asked, her point rounded and sent in a body, the confirm step as AIAIC pre-selects it (each choice's source, the attribution, the keep box unticked), her photo checked with her confirmed district's list, Correct, then the indicator (a mark and a word per row, one sentence each) and her press to the form", async () => {
+    await learn();
+    fresh();
+    await inStart(async () => {
+      const m = await mountButton("en");
+      try {
+        assert.equal(named("getButtonCrop").length, 0, "nothing asked before her press");
+        await press(m.container, "loc-open");
+        await until("the photo step", () => Boolean(by(m.container, "loc-photo-step")));
+        assert.equal(named("getButtonCrop").length, 1, "the switch read at her press");
+        await choosePhoto(m.container);
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        ok(by(m.container, "loc-photo-taken"), "her photo is said taken");
+        assert.equal(geo.asked.length, 0, "the browser not asked before her press on the notice");
+        assert.equal(
+          by(m.container, "loc-notice-version")?.textContent?.includes(NOTICE_VERSION),
+          true,
+          "the version shown",
+        );
+        await press(m.container, "loc-notice-use");
+        await until("the confirm step", () => Boolean(by(m.container, "loc-confirm")));
+        assert.equal(geo.asked.length, 1, "asked once");
+        const sent = named("locateMe")[0]?.data;
+        ok(sent, "her press sent");
+        assert.deepEqual(
+          sent,
+          {
+            lat: 16.13,
+            lon: 73.68,
+            accuracy_m: 12,
+            notice_version: NOTICE_VERSION,
+            lang: "en",
+            purpose: "use_once",
+          },
+          "her point rounded, no device id",
+        );
+        const districts = [
+          ...m.container.querySelectorAll<HTMLInputElement>('[data-testid="loc-district"]'),
+        ];
+        assert.deepEqual(
+          districts.map((d) => [d.value, d.checked]),
+          [["sindhudurg", true]],
+          "pre-selected",
+        );
+        const talukas = [
+          ...m.container.querySelectorAll<HTMLInputElement>('[data-testid="loc-taluka"]'),
+        ];
+        assert.deepEqual(
+          talukas.filter((t) => t.checked).map((t) => t.value),
+          ["Kudal"],
+          "Kudal pre-selected",
+        );
+        ok(
+          by(m.container, "loc-attribution")?.textContent?.includes("OpenStreetMap"),
+          "the attribution",
+        );
+        const box = by(m.container, "loc-keep-box") as HTMLInputElement | null;
+        ok(box && !box.checked, "the keep box, unticked");
+        const notes = [...m.container.querySelectorAll('[data-testid="loc-notes"] li')].map((li) =>
+          li.getAttribute("data-code"),
+        );
+        assert.deepEqual(
+          notes,
+          ["phone_location_now", "confirm_before_use", "nearest_taluka_town"],
+          "AIAIC's notes in its order",
+        );
+        await press(m.container, "loc-confirm-use");
+        await until("the crop step", () => Boolean(by(m.container, "pf-correct")));
+        const check = named("checkButtonCrop")[0]?.data;
+        ok(check, "her photo checked");
+        assert.deepEqual(
+          check["listed"],
+          ["grape", "onion", "tomato"],
+          "her confirmed district's list",
+        );
+        assert.equal(check["state"], "mh", "her state");
+        ok(String(check["image"]).startsWith("data:image/"), "her photo");
+        await press(m.container, "pf-correct");
+        await until("the indicator", () => Boolean(by(m.container, "loc-done")));
+        assert.deepEqual(
+          rowOf(m.container, "crop"),
+          {
+            status: "found",
+            sentence: words("en", "aiaic.location.crop.found", { name: "Grape" }),
+          },
+          "the crop's row",
+        );
+        assert.deepEqual(
+          rowOf(m.container, "place"),
+          {
+            status: "found",
+            sentence: words("en", "aiaic.location.place.found", {
+              place: "Kudal, Sindhudurg, Maharashtra",
+            }),
+          },
+          "the place's row",
+        );
+        for (const which of ["crop", "place"]) {
+          const row = by(m.container, `loc-row-${which}`);
+          const mark = row?.querySelector("[aria-hidden]");
+          ok(
+            mark?.querySelector("svg") &&
+              mark.textContent?.includes(words("en", "aiaic.location.result.found")),
+            `${which}: a mark and a word`,
+          );
+        }
+        assert.equal(m.done.length, 0, "nothing filled before her press");
+        await press(m.container, "loc-finish");
+        assert.deepEqual(
+          m.done,
+          [
+            {
+              crop: { status: "found", label: "grape", name: "Grape" },
+              place: {
+                status: "found",
+                state: "mh",
+                district: "sindhudurg",
+                districtName: "Sindhudurg",
+                taluka: "Kudal",
+                talukaName: "Kudal",
+              },
+            },
+          ],
+          "what she confirmed, to her form",
+        );
+        const held = app.my.heldPoint();
+        ok(held, "her point held in memory for this advice's trips");
+        assert.deepEqual(
+          [held.point.lat, held.point.lon, held.purpose, held.district],
+          [16.13, 73.68, "use_once", "sindhudurg"],
+          "held as AIAIC rounded it",
+        );
+        assert.equal(
+          window.localStorage.getItem("aiaic.location"),
+          null,
+          "nothing kept on her phone without her yes",
+        );
+        assert.equal(
+          named("keepPlaceOnPhone").length + named("keepMyLocation").length,
+          0,
+          "nothing kept at AIAIC",
+        );
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+
+  test("L8 AIAIC's photo check off at her press: no photo asked, her crop's row says the photo check is not available now; her place found as before; no photo check asked", async () => {
+    await learn();
+    fresh({ buttonCrop: false });
+    await inStart(async () => {
+      const m = await mountButton("en");
+      try {
+        await press(m.container, "loc-open");
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        assert.equal(by(m.container, "loc-photo-step"), null, "no photo step");
+        ok(by(m.container, "loc-photo-off"), "said why");
+        await press(m.container, "loc-notice-use");
+        await until("the confirm step", () => Boolean(by(m.container, "loc-confirm-use")));
+        await press(m.container, "loc-confirm-use");
+        await until("the indicator", () => Boolean(by(m.container, "loc-done")));
+        assert.deepEqual(
+          rowOf(m.container, "crop"),
+          { status: "failed", sentence: words("en", "aiaic.location.crop.off") },
+          "the crop's row",
+        );
+        assert.equal(rowOf(m.container, "place").status, "found", "the place found");
+        assert.equal(named("checkButtonCrop").length, 0, "no photo check");
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+
+  test("L9 her phone does not share its location: her place's row says so, with how to let it (never her fault); her photo still checked, with no list (AIAIC then fills nothing), and her crop's row says why; AIAIC never asked of her place", async () => {
+    await learn();
+    fresh({ crop: "plant_one_farmer_photo_first_suggest_en" });
+    geo.answer = { code: 1 };
+    await inStart(async () => {
+      const m = await mountButton("en");
+      try {
+        await press(m.container, "loc-open");
+        await until("the photo step", () => Boolean(by(m.container, "loc-photo-step")));
+        await choosePhoto(m.container);
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        await press(m.container, "loc-notice-use");
+        await until("the crop step", () => Boolean(by(m.container, "loc-crop")));
+        const check = named("checkButtonCrop")[0]?.data;
+        ok(check && !("listed" in check), "checked with no list");
+        await press(m.container, "loc-crop-go-on");
+        assert.deepEqual(
+          rowOf(m.container, "place"),
+          { status: "failed", sentence: words("en", "aiaic.location.place.not_shared") },
+          "the place's row",
+        );
+        ok(by(m.container, "loc-settings"), "how to let her phone share it");
+        assert.deepEqual(
+          rowOf(m.container, "crop"),
+          { status: "failed", sentence: words("en", "aiaic.location.crop.no_list") },
+          "the crop's row",
+        );
+        assert.equal(named("locateMe").length, 0, "AIAIC not asked of her place");
+        await press(m.container, "loc-finish");
+        assert.equal(app.my.heldPoint(), null, "no point held");
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+
+  test("L10 a point outside both states: AIAIC's notes said, no district offered, her place's row says it is outside; no photo: her crop's row says she went on without one", async () => {
+    await learn();
+    fresh({ locate: () => ({ ok: true, data: answerOf("location_locate_outside_farmer_en") }) });
+    await inStart(async () => {
+      const m = await mountButton("en");
+      try {
+        await press(m.container, "loc-open");
+        await until("the photo step", () => Boolean(by(m.container, "loc-photo-skip")));
+        await press(m.container, "loc-photo-skip");
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        await press(m.container, "loc-notice-use");
+        await until("the confirm step", () => Boolean(by(m.container, "loc-confirm")));
+        ok(m.container.querySelector('[data-code="outside_both_states"]'), "AIAIC's note said");
+        assert.equal(by(m.container, "loc-district"), null, "no district offered");
+        await press(m.container, "loc-go-on");
+        assert.deepEqual(
+          rowOf(m.container, "place"),
+          { status: "failed", sentence: words("en", "aiaic.location.place.outside") },
+          "the place's row",
+        );
+        assert.deepEqual(
+          rowOf(m.container, "crop"),
+          { status: "skipped", sentence: words("en", "aiaic.location.crop.no_photo") },
+          "the crop's row",
+        );
+        assert.equal(
+          by(m.container, "loc-finish")?.textContent,
+          words("en", "aiaic.location.done.to_form"),
+          "nothing found: to the form",
+        );
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+
+  test('L11 "I will choose myself" at AIAIC\'s notice: the browser never asked, AIAIC never asked of her place, her place\'s row says she chose it herself; her photo checked with no list; "Back to the form" at any step leaves her form as it was', async () => {
+    await learn();
+    fresh({ crop: "plant_one_farmer_photo_first_ask_en" });
+    await inStart(async () => {
+      const m = await mountButton("en");
+      try {
+        await press(m.container, "loc-open");
+        await until("the photo step", () => Boolean(by(m.container, "loc-photo-step")));
+        await choosePhoto(m.container);
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-choose")));
+        await press(m.container, "loc-notice-choose");
+        await until("the crop step", () => Boolean(by(m.container, "loc-crop")));
+        assert.equal(geo.asked.length, 0, "the browser never asked");
+        assert.equal(named("locateMe").length, 0, "AIAIC never asked of her place");
+        assert.equal(by(m.container, "pf-choice"), null, "no list: nothing to press");
+        await press(m.container, "loc-crop-go-on");
+        assert.deepEqual(
+          rowOf(m.container, "place"),
+          { status: "skipped", sentence: words("en", "aiaic.location.place.myself") },
+          "the place's row",
+        );
+        assert.equal(rowOf(m.container, "crop").status, "failed", "the crop not filled");
+        // again, and back to the form at the notice
+        await press(m.container, "loc-again");
+        await until("the photo step again", () => Boolean(by(m.container, "loc-cancel")));
+        await press(m.container, "loc-cancel");
+        ok(by(m.container, "loc-open"), "closed");
+        assert.equal(m.done.length, 0, "nothing given to her form");
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+
+  test("L12 the distress path outranks everything: AIAIC's crisis answer to her photo is its crisis card, alone (no indicator, nothing given to her form)", async () => {
+    await learn();
+    fresh({ crop: "plant_one_farmer_crisis_en" });
+    await inStart(async () => {
+      const m = await mountButton("en");
+      try {
+        await press(m.container, "loc-open");
+        await until("the photo step", () => Boolean(by(m.container, "loc-photo-step")));
+        await choosePhoto(m.container);
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        await press(m.container, "loc-notice-use");
+        await until("the confirm step", () => Boolean(by(m.container, "loc-confirm-use")));
+        await press(m.container, "loc-confirm-use");
+        await until("the crisis card", () => Boolean(by(m.container, "loc-crisis")));
+        assert.equal(by(m.container, "loc-done"), null, "no indicator");
+        assert.equal(by(m.container, "pf-card"), null, "no card of the check");
+        assert.equal(m.done.length, 0, "nothing given to her form");
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+
+  test("L13 her keep box (RC-08, F-05): ticked as a guest, AIAIC records her yes first, then this phone keeps her place; a 409 (the notice changed) shows the confirm step again where she met it, the box unticked and AIAIC's changed words, nothing kept and nothing withdrawn", async () => {
+    await learn();
+    const changed = rec(rec(sample("location_locate_notice_changed_farmer_en").answer)["detail"]);
+    fresh({
+      keepPhone: [
+        () => ({
+          ok: false,
+          problem: {
+            code: "notice_changed",
+            message: null,
+            status: 409,
+            setting: null,
+            facts: { notice: changed["notice"] },
+            crisis: null,
+          },
+        }),
+      ],
+    });
+    await inStart(async () => {
+      const m = await mountButton("en");
+      try {
+        await press(m.container, "loc-open");
+        await until("the photo step", () => Boolean(by(m.container, "loc-photo-skip")));
+        await press(m.container, "loc-photo-skip");
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        await press(m.container, "loc-notice-use");
+        await until("the confirm step", () => Boolean(by(m.container, "loc-keep-box")));
+        await press(m.container, "loc-keep-box");
+        ok((by(m.container, "loc-keep-box") as HTMLInputElement).checked, "her tick");
+        await press(m.container, "loc-confirm-use");
+        await until("the keep refused", () => Boolean(by(m.container, "loc-keep-error")));
+        assert.equal(
+          by(m.container, "loc-keep-error")?.textContent,
+          words("en", "aiaic.location.keep.again"),
+          "said",
+        );
+        const box = by(m.container, "loc-keep-box") as HTMLInputElement | null;
+        ok(box && !box.checked, "the box again, unticked");
+        assert.equal(
+          window.localStorage.getItem("aiaic.location"),
+          null,
+          "nothing kept on her phone",
+        );
+        assert.equal(named("endPlaceOnPhone").length, 0, "nothing withdrawn");
+        await press(m.container, "loc-keep-box");
+        await press(m.container, "loc-confirm-use");
+        await until("the indicator", () => Boolean(by(m.container, "loc-done")));
+        const yes = named("keepPlaceOnPhone");
+        assert.equal(yes.length, 2, "her yes asked twice, once refused");
+        const kept = JSON.parse(window.localStorage.getItem("aiaic.location") ?? "null") as Record<
+          string,
+          unknown
+        > | null;
+        ok(kept, "kept on this phone after AIAIC recorded her yes");
+        assert.deepEqual(
+          [kept["district"], kept["taluka"], kept["lat"], kept["lon"]],
+          ["sindhudurg", "Kudal", 16.13, 73.68],
+          "her place, her point as AIAIC rounded it",
+        );
+        ok(by(m.container, "loc-kept"), "said kept");
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+
+  test("L14 one failure in English, Marathi and Hindi (360 px): her place's row in her words; no Latin letter on a Marathi or Hindi screen, names as written and AIAIC's name aside", async () => {
+    await learn();
+    for (const lang of LANGS) {
+      fresh({ lang });
+      geo.answer = { code: 3 };
+      await inStart(async () => {
+        const m = await mountButton(lang);
+        try {
+          await press(m.container, "loc-open");
+          await until(`${lang}: the photo step`, () => Boolean(by(m.container, "loc-photo-skip")));
+          await press(m.container, "loc-photo-skip");
+          await until(`${lang}: the notice`, () => Boolean(by(m.container, "loc-notice-use")));
+          await press(m.container, "loc-notice-use");
+          await until(`${lang}: the indicator`, () => Boolean(by(m.container, "loc-done")));
+          assert.deepEqual(
+            rowOf(m.container, "place"),
+            { status: "failed", sentence: words(lang, "aiaic.location.place.too_long") },
+            `${lang}: the place's row`,
+          );
+          if (lang !== "en") {
+            const shown = m.container.cloneNode(true) as HTMLElement;
+            for (const n of [...shown.querySelectorAll("[data-name]")]) n.remove();
+            const text = (shown.textContent ?? "").replace(/AIAIC/g, "");
+            const latin = text.match(/[A-Za-z]+/g) ?? [];
+            assert.deepEqual(latin, [], `${lang}: no Latin word on her screen`);
+          }
+        } finally {
+          await m.unmount();
+        }
+      });
+    }
+  });
+
+  test("L15 her ask form (`/ask`): what she confirmed fills its own fields through their setters; a part not found is left empty with one line at its field, and the focus goes to the first empty field", async () => {
+    await learn();
+    const R = app.router;
+    const mountAsk = async () => {
+      const qc = new app.QueryClient({ defaultOptions: { queries: { retry: false } } });
+      const root = R.createRootRoute({
+        component: () =>
+          h(app.QueryClientProvider, {
+            client: qc,
+            children: h(app.I18nProvider, { initialLang: "en", children: h(R.Outlet) }),
+          }),
+      });
+      const askRoute = app.AskRoute.update({
+        id: "/ask",
+        path: "/ask",
+        getParentRoute: () => root,
+      } as never);
+      const router = R.createRouter({
+        routeTree: root.addChildren([askRoute as never]),
+        history: R.createMemoryHistory({ initialEntries: ["/ask"] }),
+      });
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const reactRoot = app.createRoot(container);
+      await act(async () => {
+        await router.load();
+        reactRoot.render(h(R.RouterProvider, { router: router as never }));
+      });
+      await until("the button on her form", () => Boolean(by(container, "loc-open")));
+      return {
+        container,
+        unmount: async () => {
+          await act(async () => reactRoot.unmount());
+          container.remove();
+        },
+      };
+    };
+    // her place not shared, no photo: both fields left empty, a line at each, the focus on the district
+    fresh();
+    geo.answer = { code: 1 };
+    await inStart(async () => {
+      const m = await mountAsk();
+      try {
+        await press(m.container, "loc-open");
+        await until("the photo step", () => Boolean(by(m.container, "loc-photo-skip")));
+        await press(m.container, "loc-photo-skip");
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        await press(m.container, "loc-notice-use");
+        await until("the indicator", () => Boolean(by(m.container, "loc-finish")));
+        await press(m.container, "loc-finish");
+        await settle(60);
+        assert.equal(
+          by(m.container, "ask-fill-place")?.textContent,
+          words("en", "aiaic.location.fill.place"),
+          "the district's line",
+        );
+        assert.equal(
+          by(m.container, "ask-fill-crop")?.textContent,
+          words("en", "aiaic.location.fill.crop"),
+          "the crop's line",
+        );
+        const first = document.getElementById("ask-district")?.querySelector("button");
+        ok(first && document.activeElement === first, "the focus on the district");
+      } finally {
+        await m.unmount();
+      }
+    });
+    // both found: the district, taluka and crop filled; no line
+    fresh();
+    await inStart(async () => {
+      const m = await mountAsk();
+      try {
+        await press(m.container, "loc-open");
+        await until("the photo step", () => Boolean(by(m.container, "loc-photo-step")));
+        await choosePhoto(m.container);
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        await press(m.container, "loc-notice-use");
+        await until("the confirm step", () => Boolean(by(m.container, "loc-confirm-use")));
+        await press(m.container, "loc-confirm-use");
+        await until("the crop step", () => Boolean(by(m.container, "pf-correct")));
+        await press(m.container, "pf-correct");
+        await until("the indicator", () => Boolean(by(m.container, "loc-finish")));
+        await press(m.container, "loc-finish");
+        await settle(100);
+        const district =
+          document.getElementById("ask-district")?.querySelector("button")?.textContent ?? "";
+        const crop =
+          document.getElementById("ask-crop")?.querySelector("button")?.textContent ?? "";
+        ok(district.includes("Sindhudurg"), `the district filled (${district})`);
+        ok(crop.includes("Grape"), `the crop filled (${crop})`);
+        assert.equal(
+          (by(m.container, "aiaic-taluka") as HTMLSelectElement | null)?.value,
+          "Kudal",
+          "the taluka filled",
+        );
+        assert.equal(by(m.container, "ask-fill-place"), null, "no line at the district");
+        assert.equal(by(m.container, "ask-fill-crop"), null, "no line at the crop");
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+}
+
+// ------------------------------------------------------------------------------------------------ run
+
+async function main() {
+  const started = Date.now();
+  let ready = false;
+  let server: http.Server | null = null;
+  try {
+    server = await startStandin();
+    const { JSDOM } = (await import("jsdom")) as {
+      JSDOM: new (html: string, options: Record<string, unknown>) => { window: unknown };
+    };
+    const dom = new JSDOM(
+      '<!doctype html><html lang="en"><head><title></title></head><body></body></html>',
+      { url: "http://localhost/", pretendToBeVisual: true },
+    );
+    const window = dom.window as Window & typeof globalThis;
+    domGlobals(window as unknown as Record<string, unknown>);
+    const app = await loadApp();
+    suite(app, window);
+    ready = true;
+  } catch (e) {
+    const error = e instanceof Error ? (e.stack ?? e.message) : String(e);
+    results.push({
+      name: "the suite starts: the stand-in, jsdom and the app's modules",
+      ok: false,
+      ms: Date.now() - started,
+      error,
+    });
+    console.log(`FAIL the suite could not start\n${error}`);
+  }
+  if (ready)
+    for (const t of tests) {
+      const t0 = Date.now();
+      outside.length = 0;
+      rejections.length = 0;
+      try {
+        await t.run();
+        assert.deepEqual(standin.unplanned, [], "no call the test did not plan");
+        assert.deepEqual(outside, [], "nothing left this machine");
+        assert.deepEqual(rejections, [], "nothing ended in an unhandled rejection");
+        results.push({ name: t.name, ok: true, ms: Date.now() - t0 });
+        console.log(`PASS ${t.name}`);
+      } catch (e) {
+        const error = e instanceof Error ? (e.stack ?? e.message) : String(e);
+        results.push({ name: t.name, ok: false, ms: Date.now() - t0, error });
+        console.log(`FAIL ${t.name}\n${error}`);
+      }
+    }
+  await new Promise<void>((resolve) => (server ? server.close(() => resolve()) : resolve()));
+  const failed = results.filter((r) => !r.ok).length;
+  const junit = process.env["AIAIC_TEST_JUNIT"];
+  if (junit) {
+    const esc = (s: string) =>
+      s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const cases = results
+      .map(
+        (r) =>
+          `  <testcase classname="${SUITE}" name="${esc(r.name)}" time="${(r.ms / 1000).toFixed(3)}">` +
+          (r.ok ? "" : `<failure message="failed">${esc(r.error ?? "")}</failure>`) +
+          "</testcase>",
+      )
+      .join("\n");
+    fs.writeFileSync(
+      junit,
+      `<?xml version="1.0" encoding="utf-8"?>\n<testsuite name="${SUITE}" tests="${results.length}" failures="${failed}" errors="0" skipped="0" timestamp="${new Date(started).toISOString()}" time="${((Date.now() - started) / 1000).toFixed(3)}">\n${cases}\n</testsuite>\n`,
+      "utf-8",
+    );
+  }
+  console.log(`\n${results.length - failed} passed, ${failed} failed, of ${results.length}`);
+  process.exit(failed ? 1 : 0);
+}
+
+void main();

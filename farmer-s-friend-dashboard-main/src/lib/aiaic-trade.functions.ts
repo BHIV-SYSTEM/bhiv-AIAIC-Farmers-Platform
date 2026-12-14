@@ -7,6 +7,7 @@ import {
   type AiaicPricing,
   type AiaicResult,
   type BuyersLooking,
+  type Json,
   type LotWarehouses,
   type MineForScreen,
   type MySharing,
@@ -18,6 +19,7 @@ import {
   type TradeMode,
   type TransportEstimate,
 } from "./aiaic-trade";
+import type { LocateStatus, MyLocation } from "./aiaic-location";
 import {
   REPORT_REASONS,
   type ContactChosen,
@@ -41,6 +43,25 @@ const orderId = z.string().regex(/^ord_[0-9a-f]{20}$/);
 const planId = z.string().regex(/^gpl_[0-9a-f]{20}$/);
 const tripId = z.string().regex(/^trp_[0-9a-f]{20}$/);
 const money = z.number().positive().max(1_000_000);
+/** The notice's version as AIAIC names it (`n-` and hex; never pinned here: read from AIAIC's status and notice). */
+const noticeVersion = z.string().regex(/^[A-Za-z0-9._-]{1,64}$/);
+/** HER START (push 3, lane LOC-ANN): her point, rounded on her phone, with the notice's version, the language shown at her
+ *  press and the purpose; or her account's kept place. Only ever in a POST's body (RC-07: no GET function here takes a
+ *  `lat`, a `lon` or a `start`, `aiaic_location_suite.ts` L-RC07). */
+const tripStart = z.union([
+  z
+    .object({
+      kind: z.literal("point"),
+      lat: z.number().min(-90).max(90),
+      lon: z.number().min(-180).max(180),
+      accuracy_m: z.number().min(0).max(1_000_000).optional(),
+      notice_version: noticeVersion,
+      lang,
+      purpose: z.enum(["use_once", "keep_phone"]),
+    })
+    .strict(),
+  z.object({ kind: z.literal("kept") }).strict(),
+]);
 const qty = z.number().positive().max(100_000);
 
 export const getTradeMode = createServerFn({ method: "GET" }).handler(
@@ -213,7 +234,9 @@ export const getAiaicPricing = createServerFn({ method: "GET" }).handler(
   },
 );
 
-export const getTransportEstimate = createServerFn({ method: "GET" })
+/** A trip's estimate (`/transport/estimate`): a POST since push 3 (lane LOC-ANN, RC-07), so her start goes only in its
+ *  body; without a start AIAIC is asked as before (its GET, kept here for a while). */
+export const getTransportEstimate = createServerFn({ method: "POST" })
   .validator((d: unknown) =>
     z
       .object({
@@ -225,12 +248,14 @@ export const getTransportEstimate = createServerFn({ method: "GET" })
         mandi_district: z.string().trim().max(64).optional(),
         from_place: z.enum(["farm", "district_centre"]).default("farm"),
         taluka: z.string().trim().max(80).optional(),
+        start: tripStart.optional(),
       })
       .parse(d),
   )
   .handler(async ({ data }): Promise<AiaicResult<TransportEstimate>> => {
     const { transportEstimate } = await import("./aiaic-trade.server");
-    return transportEstimate(data);
+    const { start, ...q } = data;
+    return transportEstimate(q, start ?? null);
   });
 
 /** The boxes of a storage question: AIAIC reads the card and the plan by the same ones (contract sections 21 and 33). */
@@ -244,12 +269,14 @@ const storageAsk = z.object({
   loan_due_in_days: z.number().int().positive().max(3650).optional(),
 });
 
-/** AIAIC's storage verdict card (GET /storage/verdict): store or sell now and the nearest warehouses by name. */
-export const getStorageVerdict = createServerFn({ method: "GET" })
-  .validator((d: unknown) => storageAsk.parse(d))
+/** AIAIC's storage verdict card (`/storage/verdict`): store or sell now and the nearest warehouses by name. A POST since
+ *  push 3 (lane LOC-ANN, RC-07): it can carry her start, only in its body. */
+export const getStorageVerdict = createServerFn({ method: "POST" })
+  .validator((d: unknown) => storageAsk.extend({ start: tripStart.optional() }).parse(d))
   .handler(async ({ data }): Promise<AiaicResult<StorageVerdict>> => {
     const { storageVerdict } = await import("./aiaic-trade.server");
-    return storageVerdict(data);
+    const { start, ...q } = data;
+    return storageVerdict(q, start ?? null);
   });
 
 /** AIAIC's storage plan (GET /storage/plan): the storage page's whole answer, in one call. */
@@ -260,7 +287,9 @@ export const getStoragePlan = createServerFn({ method: "GET" })
     return storagePlan(data);
   });
 
-export const getNearbyMandis = createServerFn({ method: "GET" })
+/** The mandis near her (`/transport/nearby-mandis`): a POST since push 3 (lane LOC-ANN, RC-07), her start only in its
+ *  body. */
+export const getNearbyMandis = createServerFn({ method: "POST" })
   .validator((d: unknown) =>
     z
       .object({
@@ -268,13 +297,109 @@ export const getNearbyMandis = createServerFn({ method: "GET" })
         state,
         limit: z.number().int().min(1).max(50).default(15),
         taluka: z.string().trim().max(80).optional(),
+        start: tripStart.optional(),
       })
       .parse(d),
   )
   .handler(async ({ data }): Promise<AiaicResult<NearbyMandis>> => {
     const { nearbyMandis } = await import("./aiaic-trade.server");
-    return nearbyMandis(data);
+    const { start, ...q } = data;
+    return nearbyMandis(q, start ?? null);
   });
+
+// ------------------------------------------------------------------- her location (push 3, lane LOC-ANN, 14 Dec 2026)
+
+/** AIAIC's location status (`GET /places/locate/status`): the button is drawn only while it says enabled. No input. */
+export const getLocateStatus = createServerFn({ method: "GET" }).handler(
+  async (): Promise<AiaicResult<LocateStatus>> => {
+    const { locateStatus } = await import("./aiaic-trade.server");
+    return locateStatus();
+  },
+);
+
+/** AIAIC's notice about her location, in her language, as served (RC-01). */
+export const getLocateNotice = createServerFn({ method: "GET" })
+  .validator((d: unknown) => z.object({ lang }).strict().parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<Json>> => {
+    const { locateNotice } = await import("./aiaic-trade.server");
+    return locateNotice(data.lang);
+  });
+
+/** Her press: her point (rounded on her phone) to AIAIC, in a body, for her district and taluka (RC-02, RC-07). */
+export const locateMe = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        lat: z.number().min(-90).max(90),
+        lon: z.number().min(-180).max(180),
+        accuracy_m: z.number().min(0).max(1_000_000).optional(),
+        notice_version: noticeVersion,
+        lang,
+        purpose: z.enum(["use_once", "keep_phone"]),
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<Json>> => {
+    const { locate } = await import("./aiaic-trade.server");
+    return locate(data);
+  });
+
+/** A guest's "Keep my location only on this phone": her yes recorded by AIAIC first (her phone writes its copy after). */
+export const keepPlaceOnPhone = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({ notice_version: noticeVersion, lang }).strict().parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<Json>> => {
+    const { locateConsent } = await import("./aiaic-trade.server");
+    return locateConsent(data);
+  });
+
+/** A guest's phone copy forgotten: her yes ended at AIAIC (always the same answer). */
+export const endPlaceOnPhone = createServerFn({ method: "POST" }).handler(
+  async (): Promise<AiaicResult<Json>> => {
+    const { locateConsent } = await import("./aiaic-trade.server");
+    return locateConsent({ withdraw: true });
+  },
+);
+
+/** "Keep my location" with her account (signed in): `PUT /farmer/me/location`. */
+export const keepMyLocation = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        lat: z.number().min(-90).max(90),
+        lon: z.number().min(-180).max(180),
+        state,
+        district,
+        taluka: z.string().trim().max(80).optional(),
+        notice_version: noticeVersion,
+        lang,
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<Json>> => {
+    const { keepMyPlace } = await import("./aiaic-trade.server");
+    return keepMyPlace({
+      ...data,
+      state: data.state === "mp" ? "madhya pradesh" : "maharashtra",
+    });
+  });
+
+/** Her kept place and her location agreements (signed in): a POST, so its answer is never kept by a browser's cache. */
+export const readMyLocation = createServerFn({ method: "POST" }).handler(
+  async (): Promise<AiaicResult<MyLocation>> => {
+    const { myPlace } = await import("./aiaic-trade.server");
+    return myPlace();
+  },
+);
+
+/** "Forget my location" (signed in): `DELETE /farmer/me/location`. */
+export const forgetMyLocation = createServerFn({ method: "POST" }).handler(
+  async (): Promise<AiaicResult<Json>> => {
+    const { forgetMyPlace } = await import("./aiaic-trade.server");
+    return forgetMyPlace();
+  },
+);
 
 /** The WDRA-registered warehouses of her lot's district, in her language (lane A3, 3 Dec 2026): her lot trip's second
  *  list. A place list: no sign-in. */

@@ -82,6 +82,16 @@ import {
   type ContactStopped,
   type ReportReason,
 } from "./aiaic-contact";
+import {
+  LOCATE_OFF,
+  LOCATION_NEEDS_HTTPS,
+  locateStatusOf,
+  myLocationOf,
+  type LocateStatus,
+  type MyLocation,
+  type NoticeLang,
+  type TripStart,
+} from "./aiaic-location";
 import { buildKind, demoStoreAllowed } from "./demo-store.server";
 import type { Lang } from "./i18n";
 import { isTimeout, outsideFetch } from "./outside-call.server";
@@ -160,11 +170,14 @@ export function resetForTests(): void {
 type Query = Record<string, string | number | boolean | null | undefined>;
 type CallOpts = {
   path: string;
-  method?: "GET" | "POST";
+  method?: "GET" | "POST" | "PUT" | "DELETE";
   query?: Query;
   body?: unknown;
   /** The press's Idempotency-Key (writes). */
   key?: string;
+  /** A POST that changes nothing of hers (her point in a body, never in an address: lane LOC-ANN): a lost answer is said as
+   *  "AIAIC did not answer", as a read's is. */
+  read?: boolean;
   /**
    * Who the call is made as (push 4b):
    * - `trade`: her sale. HER OWN token when she is signed in (her own record; AIAIC's rules govern it), else the
@@ -241,7 +254,8 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
   // A WRITE WHOSE ANSWER DID NOT COME BACK (lane A4, A4-UNAVAILABLE): its call thrown, a proxy's error page, or a 5xx
   // with no reason of AIAIC's: AIAIC may have taken it, so it is never said as "nothing was changed" (a read is: it
   // changes nothing); the same press goes again with its same key (`answerLanded`)
-  const isWrite = (opts.method ?? "GET") === "POST";
+  // (a PUT or a DELETE is a write too: her kept place, lane LOC-ANN)
+  const isWrite = (opts.method ?? "GET") !== "GET" && opts.read !== true;
   const lost = isWrite ? "aiaic_answer_lost" : "aiaic_unavailable";
   const url = new URL(`${baseUrl}${opts.path}`);
   for (const [k, v] of Object.entries(opts.query ?? {})) {
@@ -1219,8 +1233,13 @@ export type EstimateInput = {
   taluka?: string | undefined;
 };
 
-/** GET /transport/estimate: a dated, sourced range (contract section 19); only its declared parameters are sent. */
-export async function transportEstimate(q: EstimateInput): Promise<AiaicResult<TransportEstimate>> {
+/** GET /transport/estimate: a dated, sourced range (contract section 19); only its declared parameters are sent. With her
+ *  start (her point, or her account's kept place: lane LOC-ANN), `POST /transport/estimate` with the same parameters and
+ *  the start in its body, asked as her and never kept here (her point is no key of a cache). */
+export async function transportEstimate(
+  q: EstimateInput,
+  start?: TripStart | null,
+): Promise<AiaicResult<TransportEstimate>> {
   const query: Query = {
     mandi: q.mandi,
     quantity_q: q.quantity_q,
@@ -1231,6 +1250,7 @@ export async function transportEstimate(q: EstimateInput): Promise<AiaicResult<T
     taluka: q.taluka,
     from_place: q.from_place,
   };
+  if (start) return fromHerStart<TransportEstimate>("/transport/estimate", query, start);
   return keptTransport(`estimate:${JSON.stringify(query)}`, () =>
     call<TransportEstimate>({ path: "/transport/estimate", query, as: "person" }),
   );
@@ -1261,8 +1281,12 @@ const storageQuery = (q: StorageAsk): Query => ({
  * GET /storage/verdict: store or sell now, and the nearest public warehouses by name (contract section 21); only its
  * declared parameters are sent, and an answer is kept for a while, like the transport card's.
  */
-export async function storageVerdict(q: StorageAsk): Promise<AiaicResult<StorageVerdict>> {
+export async function storageVerdict(
+  q: StorageAsk,
+  start?: TripStart | null,
+): Promise<AiaicResult<StorageVerdict>> {
   const query = storageQuery(q);
+  if (start) return fromHerStart<StorageVerdict>("/storage/verdict", query, start);
   return keptTransport(`storage:${JSON.stringify(query)}`, () =>
     call<StorageVerdict>({ path: "/storage/verdict", query, as: "person" }),
   );
@@ -1317,13 +1341,20 @@ export function nearbyForBrowser(raw: unknown): NearbyMandis {
   };
 }
 
-export async function nearbyMandis(q: {
-  district: string;
-  state: string;
-  limit: number;
-  taluka?: string | undefined;
-}): Promise<AiaicResult<NearbyMandis>> {
+export async function nearbyMandis(
+  q: {
+    district: string;
+    state: string;
+    limit: number;
+    taluka?: string | undefined;
+  },
+  start?: TripStart | null,
+): Promise<AiaicResult<NearbyMandis>> {
   const query: Query = { district: q.district, state: q.state, limit: q.limit, taluka: q.taluka };
+  if (start) {
+    const r = await fromHerStart<Record<string, unknown>>("/transport/nearby-mandis", query, start);
+    return r.ok ? { ok: true as const, data: nearbyForBrowser(r.data) } : r;
+  }
   return keptTransport(`nearby:${JSON.stringify(query)}`, async () => {
     const r = await call<Record<string, unknown>>({
       path: "/transport/nearby-mandis",
@@ -1333,6 +1364,141 @@ export async function nearbyMandis(q: {
     if (!r.ok) return r;
     return { ok: true as const, data: nearbyForBrowser(r.data) };
   });
+}
+
+// ------------------------------------------------------------------- her location (push 3, lane LOC-ANN, 14 Dec 2026)
+
+/**
+ * RC-32 (the legal read's LL-H): a call that carries her point or a start, or answers with her kept place, goes to AIAIC
+ * only while this server may send her sign-in to AIAIC's address (`signInAllowed`: https anywhere, plain http only to a
+ * private address); otherwise it is refused here by name, `aiaic_location_needs_https`, and nothing is sent.
+ */
+export function locationAllowed(): boolean {
+  return signInAllowed(resolveBaseUrl().baseUrl);
+}
+const notSent = (): { ok: false; problem: AiaicProblem } => ({
+  ok: false,
+  problem: problem(LOCATION_NEEDS_HTTPS),
+});
+
+/** The start as AIAIC's POST forms take it: her point (rounded on her phone) with the notice's version, the language
+ *  shown at her press and its purpose; or `{kind: "kept"}`. A guest is named by this server's X-AIAIC-Guest header,
+ *  never by a device id in a body (contract section 45; LOC-WEB's check, F-03). */
+function startBody(start: TripStart): Record<string, unknown> {
+  if (start.kind === "kept") return { kind: "kept" };
+  return {
+    kind: "point",
+    lat: start.lat,
+    lon: start.lon,
+    ...(start.accuracy_m === undefined ? {} : { accuracy_m: start.accuracy_m }),
+    notice_version: start.notice_version,
+    lang: start.lang,
+    purpose: start.purpose,
+  };
+}
+
+/** A POST form from her start: the GET's parameters (those set) and the start, in the body, asked as her. */
+async function fromHerStart<T>(
+  path: string,
+  query: Query,
+  start: TripStart,
+): Promise<AiaicResult<T>> {
+  if (!locationAllowed()) return notSent();
+  const body: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(query))
+    if (v !== undefined && v !== null && v !== "") body[k] = v;
+  body["start"] = startBody(start);
+  return call<T>({ path, method: "POST", body, as: "person", read: true });
+}
+
+/** `GET /places/locate/status`, field by field (kept in no store: asked again by each page that draws the button). Under
+ *  RC-32's address rule nothing is asked: the button is not drawn, and the form is as before. */
+export async function locateStatus(): Promise<AiaicResult<LocateStatus>> {
+  if (!locationAllowed())
+    return { ok: true, data: { ...LOCATE_OFF, why_not: LOCATION_NEEDS_HTTPS } };
+  const r = await call<unknown>({ path: "/places/locate/status", as: "none" });
+  return r.ok ? { ok: true, data: locateStatusOf(r.data) } : r;
+}
+
+/** `GET /places/locate/notice?lang=`: AIAIC's notice in her language, as served (its words are AIAIC's, RC-01). */
+export async function locateNotice(lang: NoticeLang): Promise<AiaicResult<Json>> {
+  return call<Json>({ path: "/places/locate/notice", query: { lang }, as: "none" });
+}
+
+/** What her press sends: her point rounded on her phone, the notice's version, the language shown at her press and the
+ *  purpose (RC-02, RC-10). */
+export type LocateAsk = {
+  lat: number;
+  lon: number;
+  accuracy_m?: number | undefined;
+  notice_version: string;
+  lang: NoticeLang;
+  purpose: "use_once" | "keep_phone";
+};
+
+/** `POST /places/locate`: her district and taluka from her point, which she checks before anything is used. */
+export async function locate(ask: LocateAsk): Promise<AiaicResult<Json>> {
+  if (!locationAllowed()) return notSent();
+  const body: Record<string, unknown> = {
+    lat: ask.lat,
+    lon: ask.lon,
+    ...(ask.accuracy_m === undefined ? {} : { accuracy_m: ask.accuracy_m }),
+    notice_version: ask.notice_version,
+    lang: ask.lang,
+    purpose: ask.purpose,
+  };
+  return call<Json>({ path: "/places/locate", method: "POST", body, as: "person", read: true });
+}
+
+/** `POST /places/locate/consent` for a guest's place kept on her phone: her yes recorded before her phone writes the copy,
+ *  or her yes ended (`withdraw`), always with the same answer. */
+export async function locateConsent(
+  ask: { notice_version: string; lang: NoticeLang } | { withdraw: true },
+): Promise<AiaicResult<Json>> {
+  const body =
+    "withdraw" in ask
+      ? { purpose: "keep_phone", withdraw: true }
+      : { purpose: "keep_phone", notice_version: ask.notice_version, lang: ask.lang };
+  return call<Json>({ path: "/places/locate/consent", method: "POST", body, as: "person" });
+}
+
+/** Her place kept with her account (signed in only): `PUT /farmer/me/location`, as her. */
+export async function keepMyPlace(ask: {
+  lat: number;
+  lon: number;
+  state: string;
+  district: string;
+  taluka?: string | null | undefined;
+  notice_version: string;
+  lang: NoticeLang;
+}): Promise<AiaicResult<Json>> {
+  if (!locationAllowed()) return notSent();
+  if (!herSession()) return { ok: false, problem: problem("location_needs_sign_in") };
+  const body: Record<string, unknown> = {
+    lat: ask.lat,
+    lon: ask.lon,
+    state: ask.state,
+    district: ask.district,
+    ...(ask.taluka ? { taluka: ask.taluka } : {}),
+    notice_version: ask.notice_version,
+    lang: ask.lang,
+  };
+  return call<Json>({ path: "/farmer/me/location", method: "PUT", body, as: "trade" });
+}
+
+/** Her kept place and her location agreements (signed in only): `GET /farmer/me/location`, as her; her point is not
+ *  carried to the page (`myLocationOf`). */
+export async function myPlace(): Promise<AiaicResult<MyLocation>> {
+  if (!locationAllowed()) return notSent();
+  if (!herSession()) return { ok: false, problem: problem("location_needs_sign_in") };
+  const r = await call<unknown>({ path: "/farmer/me/location", as: "trade" });
+  return r.ok ? { ok: true, data: myLocationOf(r.data) } : r;
+}
+
+/** "Forget my location" (signed in): `DELETE /farmer/me/location`, as her. */
+export async function forgetMyPlace(): Promise<AiaicResult<Json>> {
+  if (!herSession()) return { ok: false, problem: problem("location_needs_sign_in") };
+  return call<Json>({ path: "/farmer/me/location", method: "DELETE", as: "trade" });
 }
 
 /** AIAIC's WDRA list kept to what her lot's ask shows (lane A3, 3 Dec 2026), field by field: each warehouse's WDRA id
