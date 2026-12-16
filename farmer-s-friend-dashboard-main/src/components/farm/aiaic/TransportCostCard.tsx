@@ -288,7 +288,7 @@ export function TransportCostCard({
                 its words presses Change, and the district box below stays as it was, hidden until Change */}
             {using ? (
               <div className="block">
-                <span className="text-[11px] font-bold text-muted-foreground">
+                <span className="text-xs font-bold text-muted-foreground">
                   {t("aiaic.transport.from")}
                 </span>
                 <span
@@ -341,10 +341,12 @@ export function TransportCostCard({
               </p>
             ) : null}
             <label className={cn("block", using ? "hidden" : "")}>
-              <span className="text-[11px] font-bold text-muted-foreground">
+              <span className="text-xs font-bold text-muted-foreground">
                 {t("aiaic.transport.from")}
               </span>
-              <div className="mt-0.5 grid grid-cols-[5.5rem_1fr] gap-1.5">
+              {/* THE STATE OVER THE DISTRICT ON A PHONE, SIDE BY SIDE FROM 640 PX (push 3's audit, AUD-19: a 5.5 rem
+                  column cut "Maharashtra" to "Maha" at 360 px; 11 rem holds "Madhya Pradesh") */}
+              <div className="mt-0.5 grid grid-cols-1 gap-1.5 sm:grid-cols-[11rem_1fr]">
                 <select
                   aria-label={t("aiaic.sell.state")}
                   value={estate}
@@ -391,7 +393,7 @@ export function TransportCostCard({
                   </span>
                   <span
                     className={cn(
-                      "rounded-full border px-2 py-0.5 text-[11px]",
+                      "rounded-full border px-2 py-0.5 text-xs",
                       est.distance.method === "road"
                         ? "border-primary/40 bg-success-soft text-foreground"
                         : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300",
@@ -409,7 +411,7 @@ export function TransportCostCard({
               )}
             </div>
             <label className="block">
-              <span className="text-[11px] font-bold text-muted-foreground">
+              <span className="text-xs font-bold text-muted-foreground">
                 {t("aiaic.transport.to")}
               </span>
               <select
@@ -440,7 +442,7 @@ export function TransportCostCard({
       {/* Weight and goods */}
       <div className="grid grid-cols-2 gap-2.5">
         <label className="block">
-          <span className="text-[11px] font-bold text-muted-foreground">
+          <span className="text-xs font-bold text-muted-foreground">
             {t("aiaic.transport.weight")}
           </span>
           <select
@@ -456,7 +458,7 @@ export function TransportCostCard({
           </select>
         </label>
         <div>
-          <span className="text-[11px] font-bold text-muted-foreground">
+          <span className="text-xs font-bold text-muted-foreground">
             {t("aiaic.transport.goods")}
           </span>
           <p className="mt-0.5 flex min-h-12 items-center rounded-xl border-2 border-border bg-muted px-3 text-base font-semibold text-foreground">
@@ -531,14 +533,14 @@ export function TransportCostCard({
             {t("aiaic.transport.more")}
           </button>
           {more ? <Notes est={est} whose={fromWhose} /> : null}
-          <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Info className="size-3.5 shrink-0" aria-hidden />
             {t("aiaic.transport.info_only")}
           </p>
         </>
       ) : null}
 
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {credits.map((a, i) => (
           <span key={a.text}>
             {i ? " · " : null}
@@ -570,7 +572,7 @@ function VehicleCard({ est, lang }: { est: TransportEstimate; lang: string }) {
       </div>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-[11px] font-bold text-muted-foreground">{t("aiaic.transport.fare")}</p>
+          <p className="text-xs font-bold text-muted-foreground">{t("aiaic.transport.fare")}</p>
           <p className="text-xl font-black text-primary sm:text-2xl">
             {rupeeRange(est.cost.low_rs, est.cost.high_rs)}
           </p>
@@ -611,7 +613,7 @@ function SourcesLine({ est }: { est: TransportEstimate }) {
   const sources = sourcesSaid(t, est);
   const rt = est.route_type;
   return (
-    <div className="space-y-1 text-[11px] leading-snug text-muted-foreground">
+    <div className="space-y-1 text-xs leading-snug text-muted-foreground">
       <p>
         {t("aiaic.transport.sources", { sources: "" })}
         {sources.map((s, i) => (

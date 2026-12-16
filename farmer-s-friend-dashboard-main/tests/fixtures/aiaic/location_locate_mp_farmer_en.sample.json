@@ -64,7 +64,7 @@
         {
           "district_key": "indore",
           "names": {
-            "en": "indore",
+            "en": "Indore",
             "translated": {
               "mr": true,
               "hi": true
@@ -79,7 +79,7 @@
         {
           "district_key": "dewas",
           "names": {
-            "en": "dewas",
+            "en": "Dewas",
             "translated": {
               "mr": true,
               "hi": true
@@ -94,7 +94,7 @@
         {
           "district_key": "ujjain",
           "names": {
-            "en": "ujjain",
+            "en": "Ujjain",
             "translated": {
               "mr": true,
               "hi": true

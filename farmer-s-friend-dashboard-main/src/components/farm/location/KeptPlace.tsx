@@ -159,8 +159,8 @@ export function ForgetMyLocation({
 }
 
 /** A place or a code AIAIC sends as written, marked as such (`data-name`): never translated, never read as her words. */
-const SLOT = "\u0000";
-function Marked({ text, value }: { text: string; value: string }) {
+export const SLOT = "\u0000";
+export function Marked({ text, value }: { text: string; value: string }) {
   const [before, after = ""] = text.split(SLOT);
   return (
     <>
@@ -193,8 +193,11 @@ const stateOf = (s: string | null | undefined): "mh" | "mp" | null => {
 
 /** "Niphad, Nashik, Maharashtra": the district by its key from the district list in her language (AIAIC's
  *  `district_names` for Marathi and Hindi while the list is not read; its English entry is the key), the taluka from
- *  AIAIC's names or as her phone's copy holds it, the state in her words. */
-function usePlaceWords(s: Shown | null): string {
+ *  AIAIC's names or as her phone's copy holds it, the state in her words. Her trip card's keep-again block says her
+ *  phone's copy by it too (`TripStart.tsx`, push 3's audit, AUD-18). */
+export function usePlaceWords(
+  s: Pick<Shown, "state" | "district" | "districtNames" | "taluka" | "talukaNames"> | null,
+): string {
   const { t, lang } = useI18n();
   const asked = lang === "mr" || lang === "hi" ? lang : "en";
   const state = s?.state ?? null;

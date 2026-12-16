@@ -629,11 +629,34 @@ function suite(app: App, window: Window & typeof globalThis) {
     r = storage.readPhonePlace(365, day("2026-12-14T06:00:00Z"));
     ok(!r.place && r.expired, "unused 380 days: gone");
     assert.equal(window.localStorage.getItem("aiaic.location"), null, "and off her phone");
-    // her searches
+    // her searches: kept only for her account; a guest's answer keeps nothing (the owner's default of 14 Dec 2026, data
+    // minimisation; push 3's audit, AUD-12), and a guest's search kept before goes at the next read
     window.localStorage.clear();
     const at = day("2026-12-13T20:00:00Z"); // 01:30 on 14 Dec in India
     storage.keepSearch(null, { crop: "onion", region: "nashik", state: "mh" }, at);
-    const one = storage.readSearches(null, at)[0];
+    assert.equal(
+      window.localStorage.getItem("aiaic.searches"),
+      null,
+      "a guest's answer keeps nothing",
+    );
+    assert.equal(storage.readSearches(null, at).length, 0, "nothing offered to a guest");
+    const before = {
+      who: null,
+      crop: "grape",
+      region: "nashik",
+      taluka: null,
+      state: "mh",
+      day: "2026-12-13",
+    };
+    window.localStorage.setItem("aiaic.searches", JSON.stringify([before]));
+    assert.equal(
+      storage.readSearches("0123456789abcdef", at).length,
+      0,
+      "a guest's old search is no one's",
+    );
+    assert.equal(window.localStorage.getItem("aiaic.searches"), null, "and it goes at the read");
+    storage.keepSearch("0123456789abcdef", { crop: "onion", region: "nashik", state: "mh" }, at);
+    const one = storage.readSearches("0123456789abcdef", at)[0];
     ok(one, "kept");
     assert.equal(one.day, "2026-12-14", "India's day");
     ok(
@@ -647,9 +670,13 @@ function suite(app: App, window: Window & typeof globalThis) {
         at,
       );
     assert.equal(storage.readSearches("0123456789abcdef", at).length, 10, "ten kept");
-    assert.equal(storage.readSearches(null, at).length, 1, "a guest's own stays apart");
+    assert.equal(storage.readSearches(null, at).length, 0, "still none for a guest");
     assert.equal(storage.readSearches("0123456789abcdef", at)[0]?.crop, "cropl", "newest first");
-    assert.equal(storage.readSearches(null, at + 31 * 86_400_000).length, 0, "31 days on: gone");
+    assert.equal(
+      storage.readSearches("0123456789abcdef", at + 31 * 86_400_000).length,
+      0,
+      "31 days on: gone",
+    );
     window.localStorage.clear();
   });
 
@@ -1066,7 +1093,7 @@ function suite(app: App, window: Window & typeof globalThis) {
   };
   const named = (name: string) => asked.filter((a) => a.name === name);
 
-  test("L7 her press, both found (360 px): the switch read at her press, her photo first, AIAIC's notice before the browser is asked, her point rounded and sent in a body, the confirm step as AIAIC pre-selects it (each choice's source, the attribution, the keep box unticked), her photo checked with her confirmed district's list, Correct, then the indicator (a mark and a word per row, one sentence each) and her press to the form; without her yes to keep it, her point is on her phone nowhere (no key of this page's storage, nor a cookie, holds its numbers: the one check's CK-F5)", async () => {
+  test("L7 her press, both found (360 px): the switch read at her press, her photo first, AIAIC's notice before the browser is asked, her point rounded and sent in a body, the confirm step as AIAIC pre-selects it (each choice's source, the attribution, the keep box unticked), her photo checked with her confirmed district's list, Correct, then the indicator (a mark per row beside its one sentence: AUD-14) and her press to the form; without her yes to keep it, her point is on her phone nowhere (no key of this page's storage, nor a cookie, holds its numbers: the one check's CK-F5)", async () => {
     await learn();
     fresh();
     window.sessionStorage.clear();
@@ -1205,13 +1232,16 @@ function suite(app: App, window: Window & typeof globalThis) {
           },
           "the place's row",
         );
+        // a mark beside the one sentence, which says the part and what came of it once (push 3's audit, AUD-14: the
+        // part's name and the mark's word drawn above it said "Crop" and "found" twice)
         for (const which of ["crop", "place"]) {
           const row = by(m.container, `loc-row-${which}`);
           const mark = row?.querySelector("[aria-hidden]");
-          ok(
-            mark?.querySelector("svg") &&
-              mark.textContent?.includes(words("en", "aiaic.location.result.found")),
-            `${which}: a mark and a word`,
+          ok(mark?.querySelector("svg") && !mark.textContent?.trim(), `${which}: a mark, no word`);
+          assert.equal(
+            row?.textContent,
+            by(row as ParentNode, `loc-row-${which}-sentence`)?.textContent,
+            `${which}: the row says its sentence alone`,
           );
         }
         assert.equal(m.done.length, 0, "nothing filled before her press");
@@ -2059,6 +2089,14 @@ function suite(app: App, window: Window & typeof globalThis) {
     await withCard("en", async (root) => {
       await until("the keep box again", () => Boolean(by(root, "trip-keep-again")));
       assert.equal(window.localStorage.getItem("aiaic.location"), null, "her copy off her phone");
+      // and said, as the website's block says it (push 3's audit, AUD-18), the place marked as a name
+      const taken = by(root, "trip-keep-again-place");
+      assert.equal(
+        taken?.textContent,
+        words("en", "aiaic.location.keep_again.place", { place: "Niphad, Nashik, Maharashtra" }),
+        "the place taken off her phone, said",
+      );
+      assert.equal(taken?.querySelector("[data-name]")?.textContent, "Niphad, Nashik, Maharashtra");
       assert.equal(named("endPlaceOnPhone").length, 0, "no withdrawal sent");
       const box = by(root, "trip-keep-box") as HTMLInputElement | null;
       ok(box, "the keep box");
@@ -2739,18 +2777,17 @@ function suite(app: App, window: Window & typeof globalThis) {
       "never the time or your location, and none for an answer to words that read as distress",
       `your last ${app.storage.SEARCHES_KEPT} within ${app.storage.SEARCHES_DAYS} days`,
       "a mark made from your account's username (never the username itself), so that only your account is offered them",
-      "those kept while nobody is signed in are offered to no one, as selling needs an account",
+      // the owner's default of 14 Dec 2026 (push 3's audit, AUD-12): a guest's are kept nowhere
+      "while you are signed in, the crop, district, taluka and state",
+      "none is kept while nobody is signed in, as selling needs an account",
       "when you sign out or erase your account",
     ])
       ok(searches.includes(part), `her searches: ${part}`);
+    ok(!searches.includes("offered to no one"), "no guest's search is said to be kept");
     const searchNames = [...searches.matchAll(/"([^"]+)"/g)].map((m) => m[1] ?? "");
     ok(
       searchNames.join("|") ===
-        [
-          words("en", "aiaic.searches.title"),
-          words("en", "aiaic.searches.forget"),
-          words("en", "aiaic.help.forget"),
-        ].join("|"),
+        [words("en", "aiaic.searches.title"), words("en", "aiaic.searches.forget")].join("|"),
       `her searches quote her app's own names: ${searchNames.join(", ")}`,
     );
     // the new lines: no word the owner's D-296 rule bars, and no slot
@@ -3561,6 +3598,17 @@ function suite(app: App, window: Window & typeof globalThis) {
     const more =
       card.match(/aria-expanded=\{more\}\n\s*className="([^"]*)"/)?.[1]?.split(/\s+/) ?? [];
     ok(more.includes("min-h-11"), `"How this was worked out" is 44 px tall (${more.join(" ")})`);
+    // push 3's audit, AUD-19: no running text under 12 px (ten labels were 11 px), and the state list is never cut
+    // ("Maha" at 360 px): stacked over the district on a phone, 11 rem beside it from 640 px
+    assert.deepEqual(card.match(/\btext-\[(?:[0-9]|1[01])px\]/g) ?? [], [], "no text under 12 px");
+    const states = card.indexOf('aria-label={t("aiaic.sell.state")}');
+    ok(states > 0, "her state list");
+    const grids = [...card.slice(0, states).matchAll(/<div className="([^"]*\bgrid\b[^"]*)">/g)];
+    assert.equal(
+      grids[grids.length - 1]?.[1],
+      "mt-0.5 grid grid-cols-1 gap-1.5 sm:grid-cols-[11rem_1fr]",
+      "the state list's row",
+    );
     ok(
       sourceOf("components/farm/aiaic/RouteMap.tsx").includes('"route-map relative isolate'),
       "her map's frame is marked route-map",

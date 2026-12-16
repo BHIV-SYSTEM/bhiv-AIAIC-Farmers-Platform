@@ -33,7 +33,7 @@
   "answer": {
     "detail": {
       "reason_code": "notice_changed",
-      "message": "The notice about your location has changed, so your location was not used. Read it again: you can agree to it, or choose your district and taluka yourself.",
+      "message": "The notice about using a location has changed, so the location was not used. Read it again: you can agree to it, or choose the district and taluka yourself.",
       "notice": {
         "notice_version": "n-995e5b592cfd",
         "lang": "en",

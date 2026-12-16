@@ -165,8 +165,9 @@ function ResultAnswer() {
   ]);
 
   // HER SEARCH KEPT FOR "SELL MY YIELD" (push 3, lane LOC-ANN, LA-SELL): when the farm is saved, the answer she got as
-  // the lists hold it (the crop, district, taluka and state), as hers (her account's mark, or a guest's), with India's
-  // day: never her point, never on a crisis, never before AIAIC has said who is signed in
+  // the lists hold it (the crop, district, taluka and state), as hers (her account's mark), with India's day: never her
+  // point, never on a crisis, never before AIAIC has said who is signed in, and never a guest's (`keepSearch` keeps none
+  // while nobody is signed in: the owner's default of 14 Dec 2026, push 3's audit, AUD-12)
   const me = useMe();
   const who = me.data?.signedIn ? accountMark(me.data.username) : null;
   useEffect(() => {

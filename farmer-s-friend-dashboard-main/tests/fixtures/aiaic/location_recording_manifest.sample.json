@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "aiaic_commit": "38e83920e48e634bc17252db81a57f97dc94d572",
+  "aiaic_commit": "5e70dcf6",
   "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
   "files": {
     "location_status_on.sample.json": {
@@ -91,7 +91,7 @@
         }
       },
       "status": 200,
-      "sha256": "3cf3565652ca0b058665260217d0a83b453b9372ccb8c2ddc09e46c3c9dae999",
+      "sha256": "ddb10946dea4e23984eb6fb14d2b0a5fc0e217f8c2e63f69ccf025fea2fe196c",
       "bytes": 6332
     },
     "location_locate_agree_farmer_mr.sample.json": {
@@ -113,7 +113,7 @@
         }
       },
       "status": 200,
-      "sha256": "096989403e03bcfb0844072a270e765ed3d0b1c7dd94dfba97cbdd22ad0d5901",
+      "sha256": "b22fa762af336c4a0cf77313d795a9081b56514b2b491d8179397ae7f9303706",
       "bytes": 6856
     },
     "location_locate_agree_farmer_hi.sample.json": {
@@ -135,7 +135,7 @@
         }
       },
       "status": 200,
-      "sha256": "e0ae2330daf8eb687c99f98fb0ee89c79de77b8ff2ef607195433ba97dbe10b8",
+      "sha256": "272e1d0eef9713e46898d4cc865aec1c42d5fcf0851359ee7a8deb7491842e8e",
       "bytes": 6825
     },
     "location_locate_agree_operator_en.sample.json": {
@@ -157,7 +157,7 @@
         }
       },
       "status": 200,
-      "sha256": "bdbf40851949b117584efc3ecc2313d1e0b1461afb32e151c48beb3411ecd15f",
+      "sha256": "f0bf773d54f968e5f86a9b89ae87be9905ccd55d8c1d83970fcd6c03b4922d57",
       "bytes": 6333
     },
     "location_locate_differ_farmer_en.sample.json": {
@@ -179,7 +179,7 @@
         }
       },
       "status": 200,
-      "sha256": "dd2830efb3af91ef03864fb075fd9aa1e54792db257db04957ec1d0ad9c54083",
+      "sha256": "2f517f8cb8b522bbc13a6df7d0747d0ba68ee98303d3e5e5f823fb992efac7a9",
       "bytes": 6960
     },
     "location_locate_alone_farmer_en.sample.json": {
@@ -201,7 +201,7 @@
         }
       },
       "status": 200,
-      "sha256": "73a1ce652f68d176ca675f093a0e35a27be169a367c7c435616af5f48f5bc5bf",
+      "sha256": "a83b3dd808be2654b3d4d7313387d2552afb8a692ce6bfee28b19d1bc883ded9",
       "bytes": 6251
     },
     "location_locate_coarse_farmer_en.sample.json": {
@@ -223,7 +223,7 @@
         }
       },
       "status": 200,
-      "sha256": "4bb714b152f9657526320f670162ced72b8ab62426055ee778cbe51ca1bd745f",
+      "sha256": "cde6693d978b46a5db7d6e8d433dfe2e4fa744557df2c6a018dccb18d4982568",
       "bytes": 6498
     },
     "location_locate_mp_farmer_en.sample.json": {
@@ -245,7 +245,7 @@
         }
       },
       "status": 200,
-      "sha256": "adbce5e54ac784b7c8bf976d42f2721e2693ec3ed685d43aa4d62c40f0be32ab",
+      "sha256": "da9a5f6f9a2fb61e326cf6a9a7ba22ad4cbec37e1c00aed7ab16fdff2510b279",
       "bytes": 4162
     },
     "location_locate_outside_farmer_en.sample.json": {
@@ -289,8 +289,8 @@
         }
       },
       "status": 409,
-      "sha256": "e5ee11cca9702e3679fb7fb46897e28d952ae712536fefa6d81bf4167fd35a7f",
-      "bytes": 11877
+      "sha256": "cdd647f2082cfd1d7f15443305a53bdc7313c92f2b94c685e2ff72d6418abe77",
+      "bytes": 11878
     },
     "location_locate_device_id_needed_operator_en.sample.json": {
       "route": "POST /places/locate",
@@ -310,8 +310,8 @@
         }
       },
       "status": 422,
-      "sha256": "ecf1556e7c4e88750a8f16e526c170e2a71f26d2ba2f356b478807c28399ff98",
-      "bytes": 1217
+      "sha256": "0a1d557d703e4055f34de4a34b8a87791015e926dd0178e84b33cdf50d50499c",
+      "bytes": 1215
     },
     "location_estimate_from_point_farmer_en.sample.json": {
       "route": "POST /transport/estimate",
@@ -507,7 +507,7 @@
         }
       },
       "status": 200,
-      "sha256": "f8870e1442f64bb7d0acb48555c9e205a64b848f475035b496385d95993ec7e0",
+      "sha256": "dd97f67b027e6916ed01322e2734e96844d56f7a525678c47c890a880e15f9b5",
       "bytes": 2364
     },
     "location_my_location_none.sample.json": {

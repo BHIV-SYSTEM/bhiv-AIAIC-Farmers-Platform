@@ -981,16 +981,14 @@ function Confirm({
 }
 
 const MARK = {
-  found: { Icon: CheckCircle2, word: "aiaic.location.result.found", tone: "text-primary" },
-  failed: { Icon: XCircle, word: "aiaic.location.result.failed", tone: "text-destructive" },
-  skipped: {
-    Icon: MinusCircle,
-    word: "aiaic.location.result.skipped",
-    tone: "text-muted-foreground",
-  },
+  found: { Icon: CheckCircle2, tone: "text-primary" },
+  failed: { Icon: XCircle, tone: "text-destructive" },
+  skipped: { Icon: MinusCircle, tone: "text-muted-foreground" },
 } as const;
 
-/** One row of the indicator: its name, a mark and a word (hidden from a screen reader), and the one sentence it reads. */
+/** One row of the indicator: a mark (hidden from a screen reader) beside the one sentence it reads, which names the part
+ *  and what came of it once (push 3's audit, AUD-14: the part's name and the mark's word drawn above the sentence said
+ *  "Crop" and "found" twice; the website draws its row the same way). */
 function Row({
   which,
   status,
@@ -1000,25 +998,18 @@ function Row({
   status: PartStatus;
   sentence: string;
 }) {
-  const { t } = useI18n();
   const m = MARK[status];
   return (
     <li
-      className="rounded-2xl border-2 border-border p-3"
+      className="flex items-start gap-2 rounded-2xl border-2 border-border p-3"
       data-testid={`loc-row-${which}`}
       data-status={status}
     >
-      <span aria-hidden className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="text-sm font-bold text-foreground/80">
-          {t(`aiaic.location.result.${which}`)}
-        </span>
-        <span className={`inline-flex items-center gap-1 text-sm font-extrabold ${m.tone}`}>
-          <m.Icon className="size-5 shrink-0" />
-          {t(m.word)}
-        </span>
+      <span aria-hidden className={`mt-0.5 inline-flex shrink-0 ${m.tone}`}>
+        <m.Icon className="size-5 shrink-0" />
       </span>
       <span
-        className="mt-1 block break-words text-base font-semibold"
+        className="block min-w-0 break-words text-base font-semibold"
         data-testid={`loc-row-${which}-sentence`}
       >
         {sentence}

@@ -2544,6 +2544,9 @@ function suite(app: App, window: Window & typeof globalThis) {
       { who: other, crop: "grape", region: "nashik", taluka: null, state: "mh", day },
       { who: null, crop: "tomato", region: "nashik", taluka: null, state: "mh", day },
     ];
+    // a guest's search (kept before 17 Dec 2026) goes at the first read: none is kept while nobody is signed in (the
+    // owner's default of 14 Dec 2026; push 3's audit, AUD-12)
+    const KEPT_NOW = KEPT.filter((s) => s.who !== null);
     const opened = async (address: string, lang: Lang, start = false, list = KEPT) => {
       window.localStorage.clear();
       window.sessionStorage.clear();
@@ -2610,8 +2613,8 @@ function suite(app: App, window: Window & typeof globalThis) {
         );
         assert.deepEqual(
           JSON.parse(window.localStorage.getItem(SEARCHES) ?? "[]"),
-          KEPT,
-          "choosing keeps her searches as they were",
+          KEPT_NOW,
+          "choosing keeps her searches as they were (a guest's gone at the first read)",
         );
       } finally {
         await p.unmount();
@@ -2662,7 +2665,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         );
         assert.deepEqual(
           JSON.parse(window.localStorage.getItem(SEARCHES) ?? "[]"),
-          KEPT.slice(1),
+          KEPT_NOW.slice(1),
           "hers only forgotten",
         );
         await openSettled(f, "crop");

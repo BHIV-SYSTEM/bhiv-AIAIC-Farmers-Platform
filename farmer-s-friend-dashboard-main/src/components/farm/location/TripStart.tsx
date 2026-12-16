@@ -37,7 +37,7 @@ import {
   type HeldPoint,
 } from "@/lib/my-location";
 
-import { readPhoneCopy } from "./KeptPlace";
+import { Marked, readPhoneCopy, SLOT, usePlaceWords } from "./KeptPlace";
 import { keepWords, LocationNotice, useNoticeFields } from "./LocationNotice";
 
 /** A trip's start: `tag` tells its answers apart (never the point's numbers); `whose` says it (F-04); `phone` is a
@@ -186,6 +186,12 @@ export function KeepAgain({
   const [again, setAgain] = useState(false);
   const label = keepWords(shown, false);
   const page: NoticeLang = lang === "mr" || lang === "hi" ? lang : "en";
+  // the place that was taken off her phone, said as her kept place is said (the website's `loc.trip.keep_again.place`)
+  const place = usePlaceWords({
+    state: phone.state,
+    district: phone.district,
+    taluka: phone.taluka,
+  });
   const keep = async (shownIn: NoticeLang) => {
     setBusy(true);
     let kept = false;
@@ -226,6 +232,12 @@ export function KeepAgain({
       <p role="status" className="text-sm font-semibold text-foreground">
         {t("aiaic.location.notice.changed")}
       </p>
+      {/* HER COPY WAS TAKEN OFF HER PHONE, SAID (push 3's audit, AUD-18; the website's block says it) */}
+      {place ? (
+        <p className="text-sm text-foreground" data-testid="trip-keep-again-place">
+          <Marked text={t("aiaic.location.keep_again.place", { place: SLOT })} value={place} />
+        </p>
+      ) : null}
       <LocationNotice
         notice={shown}
         testid="trip-keep-notice"

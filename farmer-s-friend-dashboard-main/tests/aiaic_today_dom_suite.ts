@@ -3724,8 +3724,8 @@ function suite(app: App, window: Window & typeof globalThis) {
       // the plant photos A and B shared on this phone, as her plant check keeps them (never the photo)
       shared.keepSharedPhoto({ who: markA, checkId: photoA, head: "crop_identification" });
       shared.keepSharedPhoto({ who: markB, checkId: photoB, head: "pest_check" });
-      // a place kept on this phone (a guest kept it before A signed in) and the searches A and a guest made here (push 3,
-      // lane LOC-ANN: RC-08, LA-SELL)
+      // a place kept on this phone (a guest kept it before A signed in) and the searches A and B made here (push 3,
+      // lane LOC-ANN: RC-08, LA-SELL; a guest's search is kept nowhere since push 3's audit, AUD-12)
       ok(
         shared.writePhonePlace({
           lat: 19.997,
@@ -3738,7 +3738,9 @@ function suite(app: App, window: Window & typeof globalThis) {
         "a place kept on this phone",
       );
       shared.keepSearch(markA, { crop: "onion", region: "nashik", state: "mh" });
-      shared.keepSearch(null, { crop: "grape", region: "nashik", state: "mh" });
+      // another account's search on this phone (a guest's is kept nowhere: the owner's default, AUD-12)
+      shared.keepSearch(markB, { crop: "grape", region: "nashik", state: "mh" });
+      shared.keepSearch(null, { crop: "tomato", region: "nashik", state: "mh" });
       const c = await mount("en", screenOf(EMPTY), { keep: true, user: A, chip: true });
       try {
         await ready(c);
@@ -3766,7 +3768,12 @@ function suite(app: App, window: Window & typeof globalThis) {
         );
         ok(world.sent.includes("endPlaceOnPhone"), `${how}: its agreement ended at AIAIC`);
         assert.deepEqual(shared.readSearches(markA), [], `${how}: A's searches forgotten`);
-        assert.equal(shared.readSearches(null).length, 1, `${how}: a guest's search stays hers`);
+        assert.equal(
+          shared.readSearches(markB).length,
+          1,
+          `${how}: another account's search stays its own`,
+        );
+        assert.equal(shared.readSearches(null).length, 0, `${how}: none kept for a guest`);
         assert.deepEqual(
           shared.loadSharedPhotos().map((p) => p.checkId),
           how === "out" ? [photoB, photoA] : [photoB],
@@ -4758,7 +4765,7 @@ function suite(app: App, window: Window & typeof globalThis) {
   });
 
   // ============================================================================================ TD39
-  test("TD40 /result keeps her search for Sell my yield and links her sale (push 3, lane LOC-ANN, LA-SELL): the crop and district the lists hold, as hers (a guest's: no account; signed in: her account's mark), with India's day and never her point or a moment; 'Sell this crop' to her sale's page with that crop and district; on a crisis neither", async () => {
+  test("TD40 /result keeps her search for Sell my yield and links her sale (push 3, lane LOC-ANN, LA-SELL): the crop and district the lists hold, as hers (signed in: her account's mark; a guest's: none kept, the owner's default of 14 Dec 2026, push 3's audit AUD-12), with India's day and never her point or a moment; 'Sell this crop' to her sale's page with that crop and district; on a crisis neither", async () => {
     const advice = adviceOf("farmer_advice_onion_nashik_mr_named.json").read as Record<
       string,
       unknown
@@ -4782,6 +4789,16 @@ function suite(app: App, window: Window & typeof globalThis) {
           );
           assert.equal(hrefOf(link), "/listing/new?crop=onion&region=Nashik");
           assert.equal(link.textContent, words("en", "aiaic.searches.sell_this"));
+          if (!signedIn) {
+            // a guest's answer keeps nothing (the owner's default of 14 Dec 2026, data minimisation; AUD-12)
+            await settle(200);
+            assert.equal(
+              window.localStorage.getItem("aiaic.searches"),
+              null,
+              "a guest: nothing kept",
+            );
+            continue;
+          }
           const kept = await waitFor(
             () => window.localStorage.getItem("aiaic.searches"),
             `${signedIn}: her search kept`,
@@ -4790,7 +4807,7 @@ function suite(app: App, window: Window & typeof globalThis) {
             JSON.parse(kept),
             [
               {
-                who: signedIn ? app.today.accountMark(world.username) : null,
+                who: app.today.accountMark(world.username),
                 crop: "onion",
                 region: "Nashik",
                 taluka: null,

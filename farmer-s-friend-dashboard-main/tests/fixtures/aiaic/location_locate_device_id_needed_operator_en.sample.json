@@ -32,7 +32,7 @@
   "answer": {
     "detail": {
       "reason_code": "device_id_needed",
-      "message": "This page could not tell AIAIC who agreed, so your location was not used. You can choose your district and taluka yourself, as before."
+      "message": "This page could not tell AIAIC who agreed, so the location was not used. You can choose the district and taluka yourself, as before."
     }
   }
 }

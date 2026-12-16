@@ -418,7 +418,7 @@ export const SEARCHES_KEPT = 10;
 export const SEARCHES_DAYS = 30;
 
 /**
- * ONE ANSWER SHE GOT (`/result`, when it saves her farm): whose (her account's mark, or none for a guest), the crop,
+ * ONE ANSWER SHE GOT (`/result`, when it saves her farm): whose (her account's mark; a guest's is never kept), the crop,
  * district (its key), taluka and state the lists held, and India's day: never a moment (F-01), never her point, never a
  * crisis (`/result` writes none on a crisis, as it saves no farm then).
  */
@@ -476,7 +476,13 @@ function loadSearches(now: number): Search[] {
   const kept: Search[] = [];
   for (const x of Array.isArray(parsed) ? parsed : []) {
     const one = searchOf(x);
-    if (!one || daysFrom(one.day, today) > SEARCHES_DAYS || kept.some((k) => sameSearch(k, one)))
+    // a guest's search kept before 17 Dec 2026 goes too: none is kept while nobody is signed in (`keepSearch`)
+    if (
+      !one ||
+      one.who === null ||
+      daysFrom(one.day, today) > SEARCHES_DAYS ||
+      kept.some((k) => sameSearch(k, one))
+    )
       continue;
     if (kept.filter((k) => k.who === one.who).length < SEARCHES_KEPT) kept.push(one);
   }
@@ -493,7 +499,7 @@ function writeSearches(list: Search[]): void {
   }
 }
 
-/** Her searches, newest first: hers only (her account's mark; a guest's own when `who` is null). */
+/** Her searches, newest first: hers only (her account's mark); a guest has none (`keepSearch`). */
 export function readSearches(who: string | null, now: number = Date.now()): Search[] {
   return loadSearches(now).filter((s) => s.who === who);
 }
@@ -505,6 +511,9 @@ export function keepSearch(
   now: number = Date.now(),
 ): void {
   if (!canUseStorage()) return;
+  // A GUEST'S SEARCH IS KEPT NOWHERE (the owner's default of 14 Dec 2026, data minimisation; push 3's audit, AUD-12):
+  // nothing offers it, as selling needs an account, so none is kept while nobody is signed in
+  if (who === null) return;
   const one = searchOf({
     who,
     crop: s.crop,

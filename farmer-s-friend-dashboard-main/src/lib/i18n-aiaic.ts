@@ -1859,6 +1859,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.location.from.nearest_district_centre": "nearest district centre",
   "aiaic.location.notice.changed":
     "The notice about your location has changed, so your location was not used. Read it again: you can agree to it, or choose your district and taluka yourself.",
+  "aiaic.location.keep_again.place":
+    "The place you kept on this phone ({place}) was taken off it. To keep it again, read the notice below and tick the box.",
   "aiaic.location.kept.loading": "Reading your kept place…",
   "aiaic.location.kept.failed": "Your kept place could not be read just now.",
   "aiaic.location.kept.account": "Kept with your AIAIC account: {place}.",
@@ -3724,6 +3726,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.location.from.nearest_district_centre": "सर्वात जवळचे जिल्हा मुख्यालय",
   "aiaic.location.notice.changed":
     "तुमच्या ठिकाणाविषयीची सूचना बदलली आहे, म्हणून तुमचे ठिकाण वापरले गेले नाही. ती पुन्हा वाचा: तुम्ही तिला संमती देऊ शकता, किंवा तुमचा जिल्हा आणि तालुका स्वतः निवडू शकता.",
+  "aiaic.location.keep_again.place":
+    "तुम्ही या फोनवर ठेवलेले ठिकाण ({place}) फोनवरून काढले गेले. ते पुन्हा ठेवायचे असल्यास, खालील सूचना वाचा आणि बॉक्सवर खूण करा.",
   "aiaic.location.kept.loading": "तुमचे ठेवलेले ठिकाण वाचत आहोत…",
   "aiaic.location.kept.failed": "तुमचे ठेवलेले ठिकाण आत्ता वाचता आले नाही.",
   "aiaic.location.kept.account": "तुमच्या AIAIC खात्यासोबत ठेवलेले: {place}.",
@@ -5577,6 +5581,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.location.from.nearest_district_centre": "सबसे नज़दीकी ज़िला मुख्यालय",
   "aiaic.location.notice.changed":
     "आपके स्थान के बारे में सूचना बदल गई है, इसलिए आपका स्थान इस्तेमाल नहीं हुआ। उसे फिर से पढ़ें: आप उस पर सहमति दे सकते हैं, या अपना ज़िला और तालुका ख़ुद चुन सकते हैं।",
+  "aiaic.location.keep_again.place":
+    "आपने इस फ़ोन पर जो स्थान रखा था ({place}), वह फ़ोन से हटा दिया गया। उसे फिर से रखना हो तो नीचे दी गई सूचना पढ़ें और बॉक्स पर निशान लगाएँ।",
   "aiaic.location.kept.loading": "आपका रखा हुआ स्थान पढ़ रहे हैं…",
   "aiaic.location.kept.failed": "आपका रखा हुआ स्थान अभी पढ़ा नहीं जा सका।",
   "aiaic.location.kept.account": "आपके AIAIC खाते के साथ रखा गया: {place}।",

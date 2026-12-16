@@ -426,7 +426,7 @@ off: the switches are AIAIC's, read through her server on each visit.
   account menu, Help, and her trip's card when its trip starts from it): signed in, `DELETE /farmer/me/location`; a
   guest's, the copy goes from the phone and her phone's agreement is ended at AIAIC. Signing out and erasing her
   account forget the phone's copy (ending its agreement) and her searches; Help's "Forget this phone's questions"
-  forgets the copy and a guest's searches (AIAIC then ends the phone's location agreements itself, so no withdrawal is
+  forgets the copy (a guest keeps no searches: see below; AIAIC then ends the phone's location agreements itself, so no withdrawal is
   sent).
 - **Her trips from her location** (`TransportCostCard.tsx`, `TripStart.tsx`). Her trip's estimate starts from the point
   she confirmed with the button, on a card of the advice it was given to (held in that tab only: see the button
@@ -443,15 +443,16 @@ off: the switches are AIAIC's, read through her server on each visit.
   start is worded as before.
 - **Her searches into her sale** (`aiaic.searches` in `src/lib/farm-storage.ts`, `routes/result.tsx`,
   `AiaicSellForm.tsx`). When her answer page (`/result`) shows an advice for a crop and district, her phone keeps it as
-  the lists hold it: whose (her account's mark, never her username, or none for a guest), the crop, district, taluka
+  the lists hold it: whose (her account's mark, never her username; a guest's is never kept), the crop, district, taluka
   and state, and India's day; never a moment, never her point, never on a crisis; her last 10 within 30 days, read
   again on every load. Her answer page offers "Sell this crop" (to `/listing/new` with the crop and district the lists
   hold; never on a crisis). Her sale's page, opened with nothing named in its address and no unfinished sale of hers
   kept, offers "From your searches" (hers only, newest first, each named by AIAIC's names in her language) above
   "Start from scratch" (the form as it opens today) and "Forget my searches"; a search chosen fills the state, district
   and crop through the form's own rules (`startDistrict`; the crop taken once her district's list holds it) and goes on
-  to the first step still to answer. A guest's searches are kept (with no account's mark) but offered nowhere: her
-  sale's page needs her account, and her privacy page says so; Help's "Forget this phone's questions" forgets them.
+  to the first step still to answer. A guest's searches are kept nowhere (the owner's default of 14 Dec 2026, data
+  minimisation; push 3's audit, AUD-12): none while nobody is signed in, as her sale's page needs her account, and one a
+  guest's phone kept before goes at its next read; her privacy page says so.
 - **A dropped photo** (`PhotoPick.tsx`, her only photo input: the plant check, photo-first and the button's photo
   step). Her camera and gallery buttons stand in one drop zone ("Or drop a photo here" on a wider screen). It takes the
   first file dropped, only when it is a JPEG, PNG or WebP (the same list as the file boxes' `accept`), and refuses any
