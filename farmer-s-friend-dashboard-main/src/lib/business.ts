@@ -48,8 +48,11 @@ export const BUSINESS = {
  * section, Geoapify in the European Union with her rounded location, the trip map's OpenStreetMap pictures, the place
  * kept only on this phone in its device list, OpenStreetMap in its sharing list; under "Your rights" the Board's day
  * (the legal read's RC-17), the one month, the identifier a request names and nomination (RC-18).
+ * 17 Dec 2026, push 3's own day (its audit's fix round, AUD-12, the owner's default of 14 Dec): her searches are kept
+ * only while she is signed in, none while nobody is, so the Help tab's "Forget this phone's questions" no longer
+ * names them.
  */
-export const PAGE_UPDATED = { privacy: "14 December 2026" } as const;
+export const PAGE_UPDATED = { privacy: "17 December 2026" } as const;
 
 /** Krishi Sampada (AIAIC), where real sales and their payments are made. Its home page links all its own policies. */
 export const AIAIC_SITE_URL = "https://krishisampada.blackholeinfiverse.com/";

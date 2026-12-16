@@ -1824,8 +1824,8 @@ function suite(app: App, window: Window & typeof globalThis) {
           ok(!/learns?\b/i.test(said ?? ""), `${lang} ${key}: never that a model learns`);
     const business = sourceOf("lib/business.ts");
     ok(
-      business.includes('PAGE_UPDATED = { privacy: "14 December 2026" }'),
-      "the page's own date moved with its plant line (9 December 2026), then with her location's (14 December 2026)",
+      business.includes('PAGE_UPDATED = { privacy: "17 December 2026" }'),
+      "the page's own date moved with its plant line (9 December 2026), her location's (14 December 2026), then push 3's (17 December 2026)",
     );
   });
 

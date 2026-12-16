@@ -3114,8 +3114,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     );
     const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
     ok(
-      business.includes('PAGE_UPDATED = { privacy: "14 December 2026" }'),
-      "the page's own date: its words changed last on 14 December 2026 (lane LOC-ANN: her location)",
+      business.includes('PAGE_UPDATED = { privacy: "17 December 2026" }'),
+      "the page's own date: its words changed last on 17 December 2026 (push 3's fix round: a guest's searches)",
     );
   });
 
@@ -3150,8 +3150,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     );
     const business = fs.readFileSync(path.join(APP_DIR, "src", "lib", "business.ts"), "utf-8");
     ok(
-      business.includes('PAGE_UPDATED = { privacy: "14 December 2026" }'),
-      "the page's own date moved with its words (3 December 2026, lane A4's 4 December 2026, lane PL-ANN's 9 December 2026, then lane LOC-ANN's 14 December 2026)",
+      business.includes('PAGE_UPDATED = { privacy: "17 December 2026" }'),
+      "the page's own date moved with its words (3 December 2026, lane A4's 4 December 2026, lane PL-ANN's 9 December 2026, lane LOC-ANN's 14 December 2026, then push 3's 17 December 2026)",
     );
   });
 
