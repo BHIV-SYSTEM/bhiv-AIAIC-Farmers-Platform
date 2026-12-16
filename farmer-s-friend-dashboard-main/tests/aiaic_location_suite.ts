@@ -31,6 +31,10 @@
  *   `motion-safe:` (A1, A3); her account menu's place on her screen, as wide as its lines need (A4); and the same
  *   review's parts of L7 (each step drawn anew with her kit's slide, a choice's sources joined with "; ") and of L15
  *   (both found: the focus on the district field, now filled).
+ * - L27-L28, LANE LOC-DESIGN'S ONE CHECK (16 Dec 2026): a status within a step moves nothing, her browser's answer, her
+ *   place and her photo's check each held while the step's part is read (F-04); her trip card meets the floor: its lists
+ *   keep her kit's focus ring, "How this was worked out" and the map's zoom buttons are 44 px (F-07). L25 reads every
+ *   `animate-` class, an arbitrary one included, and any variant before it (F-05).
  *
  * NOTHING LEAVES THIS MACHINE: the only server any call reaches is this suite's stand-in on 127.0.0.1; every other
  * connection and `fetch` is refused and kept, and a test that met one fails (L1 meets two on purpose, and says so). No
@@ -751,6 +755,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     cropEdit: null,
   };
   const asked: { name: string; data: Record<string, unknown> }[] = [];
+  // a server function a case holds (L27): answered only once the case lets its promise go
+  const holds = new Map<string, Promise<unknown>>();
   const handlers = new Map<unknown, string>();
   const answer = (name: string, data: Record<string, unknown>): unknown => {
     const lang = (
@@ -845,6 +851,8 @@ function suite(app: App, window: Window & typeof globalThis) {
       client: async (ctx: Record<string, unknown>) => {
         const name = handlers.get(ctx["extractedFn"]) ?? "unknown";
         asked.push({ name, data: rec(ctx["data"] ?? {}) });
+        const held = holds.get(name);
+        if (held) await held;
         return { ...ctx, result: answer(name, rec(ctx["data"] ?? {})) };
       },
     },
@@ -913,11 +921,12 @@ function suite(app: App, window: Window & typeof globalThis) {
     assert.equal(handlers.size, named.length, "each server function told apart");
   };
 
-  /** Her browser's location: a point, or a failure's code; each question kept. */
+  /** Her browser's location: a point, or a failure's code; each question kept; `hold` (L27): answered once it goes. */
   const geo = {
     answer: { lat: 16.1302, lon: 73.6801, accuracy: 12.4 } as
       { lat: number; lon: number; accuracy: number } | { code: number },
     asked: [] as PositionOptions[],
+    hold: null as Promise<unknown> | null,
   };
   Object.defineProperty(window.navigator, "geolocation", {
     configurable: true,
@@ -929,10 +938,13 @@ function suite(app: App, window: Window & typeof globalThis) {
       ) => {
         geo.asked.push(options);
         const a = geo.answer;
-        setTimeout(() => {
-          if ("code" in a) no({ code: a.code });
-          else yes({ coords: { latitude: a.lat, longitude: a.lon, accuracy: a.accuracy } });
-        }, 5);
+        const give = () =>
+          setTimeout(() => {
+            if ("code" in a) no({ code: a.code });
+            else yes({ coords: { latitude: a.lat, longitude: a.lon, accuracy: a.accuracy } });
+          }, 5);
+        if (geo.hold) void geo.hold.then(give);
+        else give();
       },
     },
   });
@@ -955,7 +967,9 @@ function suite(app: App, window: Window & typeof globalThis) {
     world.cropEdit = null;
     Object.assign(world, over);
     asked.length = 0;
+    holds.clear();
     geo.asked = [];
+    geo.hold = null;
     geo.answer = { lat: 16.1302, lon: 73.6801, accuracy: 12.4 };
     app.my.forgetHeldPoint();
     window.localStorage.clear();
@@ -3408,7 +3422,14 @@ function suite(app: App, window: Window & typeof globalThis) {
     const parts = [...walkSrc()].filter((f) => f.startsWith("components/farm/location/"));
     ok(parts.includes("components/farm/location/StartFromPhoto.tsx"), "her location parts read");
     for (const f of parts) {
-      const bare = sourceOf(f).match(/(?<![\w:-])animate-(?:spin|pulse|bounce|ping|in)\b/g) ?? [];
+      // every `animate-` class with its variants, an arbitrary one (`animate-[...]`) included: motion only under
+      // `motion-safe:`; `animate-none` moves nothing (LOC-DESIGN's check, F-05: an arbitrary spin had passed)
+      const tokens = sourceOf(f).match(/[^\s"'`{}]*animate-(?:\[[^\]\s]*\]|[\w-]+)/g) ?? [];
+      const bare = tokens.filter((tok) => {
+        const at = tok.lastIndexOf("animate-");
+        if (tok.slice(at) === "animate-none") return false;
+        return !tok.slice(0, at).split(":").includes("motion-safe");
+      });
       assert.deepEqual(bare, [], `${f}: motion with no motion-safe:`);
     }
   });
@@ -3435,6 +3456,125 @@ function suite(app: App, window: Window & typeof globalThis) {
       group.includes("relative"),
       `her header's right group places her menu on a phone (${group.join(" ")})`,
     );
+  });
+
+  // ============================================================================ L27-L28: LOC-DESIGN's one check
+
+  test("L27 a status within a step moves nothing (LOC-DESIGN's check, F-04): her browser's answer, her place and her photo's check each held while the step's part is read; the place step stays one part through asking and finding, the crop step one part through checking, and the confirm step, the crop and what was found each arrive as a new part", async () => {
+    await learn();
+    fresh();
+    window.sessionStorage.clear();
+    let giveGeo: () => void = () => undefined;
+    let givePlace: () => void = () => undefined;
+    let giveCheck: () => void = () => undefined;
+    geo.hold = new Promise<void>((r) => {
+      giveGeo = r;
+    });
+    holds.set(
+      "locateMe",
+      new Promise<void>((r) => {
+        givePlace = r;
+      }),
+    );
+    holds.set(
+      "checkButtonCrop",
+      new Promise<void>((r) => {
+        giveCheck = r;
+      }),
+    );
+    await inStart(async () => {
+      const m = await mountButton("en");
+      try {
+        const part = () => by(m.container, "loc-view");
+        const phase = () => by(m.container, "loc")?.getAttribute("data-phase");
+        await press(m.container, "loc-open");
+        await until("the photo step", () => Boolean(by(m.container, "loc-photo-step")));
+        await choosePhoto(m.container);
+        await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        const placePart = part();
+        ok(placePart?.getAttribute("data-step") === "place", "the place step's own part");
+        await press(m.container, "loc-notice-use");
+        await until("asking", () => phase() === "asking");
+        ok(part() === placePart, "asking: the same part, no second slide");
+        await act(async () => {
+          giveGeo();
+        });
+        await until("finding", () => phase() === "locating");
+        ok(part() === placePart, "finding: the same part");
+        await act(async () => {
+          givePlace();
+        });
+        await until("the confirm step", () => Boolean(by(m.container, "loc-confirm")));
+        const confirmPart = part();
+        ok(confirmPart !== placePart, "the confirm step drawn anew");
+        await press(m.container, "loc-confirm-use");
+        await until("checking", () => phase() === "checking");
+        const cropPart = part();
+        ok(
+          cropPart?.getAttribute("data-step") === "crop",
+          "the crop step's own part while checking",
+        );
+        ok(cropPart !== confirmPart, "the crop step drawn anew");
+        await act(async () => {
+          giveCheck();
+        });
+        await until("the crop step", () => Boolean(by(m.container, "pf-correct")));
+        assert.equal(phase(), "crop", "the check answered");
+        ok(part() === cropPart, "the check's answer: the same part");
+        await press(m.container, "pf-correct");
+        await until("the indicator", () => Boolean(by(m.container, "loc-done")));
+        ok(part() !== cropPart, "what was found drawn anew");
+      } finally {
+        await m.unmount();
+      }
+    });
+  });
+
+  test("L28 her trip card meets the floor (LOC-DESIGN's check, F-07): the location work changed it, so every list keeps her kit's focus ring (the 3 px outline of her base `:focus-visible`, never taken away), \"How this was worked out\" is 44 px tall, and her map's zoom buttons are 44 px, by a rule one class more specific than Leaflet's own (its sheet loads after hers)", () => {
+    const card = sourceOf("components/farm/aiaic/TransportCostCard.tsx").replace(/\r\n/g, "\n");
+    const select = card.match(/const SELECT =\n\s*"([^"]*)";/)?.[1]?.split(/\s+/) ?? [];
+    ok(select.includes("min-h-12"), `her lists' height (${select.join(" ")})`);
+    assert.deepEqual(
+      card.match(/\boutline-(?:none|hidden)\b/g) ?? [],
+      [],
+      "no class takes her kit's focus ring away",
+    );
+    const lists = (card.match(/<select\b/g) ?? []).length;
+    ok(lists >= 4, `her card's lists read (${lists})`);
+    assert.equal(
+      (card.match(/className=\{(?:SELECT\}|cn\(SELECT,)/g) ?? []).length,
+      lists,
+      "every list of her card is her card's own list (SELECT)",
+    );
+    const base = sourceOf("styles.css").replace(/\r\n/g, "\n");
+    ok(
+      /:focus-visible \{\n\s*outline: 3px solid var\(--color-ring\);/.test(base),
+      "her base style draws the focus ring",
+    );
+    const more =
+      card.match(/aria-expanded=\{more\}\n\s*className="([^"]*)"/)?.[1]?.split(/\s+/) ?? [];
+    ok(more.includes("min-h-11"), `"How this was worked out" is 44 px tall (${more.join(" ")})`);
+    ok(
+      sourceOf("components/farm/aiaic/RouteMap.tsx").includes('"route-map relative isolate'),
+      "her map's frame is marked route-map",
+    );
+    const ours =
+      /(\.route-map \.leaflet-control-zoom\.leaflet-bar a) \{\n\s*width: (\d+)px;\n\s*height: (\d+)px;\n\s*line-height: (\d+)px;\n\}/.exec(
+        base,
+      );
+    ok(ours, "her rule for the zoom buttons");
+    assert.deepEqual(ours.slice(2).map(Number), [44, 44, 44], "44 px each way, and its line");
+    const sheet = fs.readFileSync(
+      path.join(here, "..", "node_modules", "leaflet", "dist", "leaflet.css"),
+      "utf-8",
+    );
+    const theirs = /(\.leaflet-touch \.leaflet-bar a) \{\s*width: (\d+)px;\s*height: (\d+)px;/.exec(
+      sheet,
+    );
+    ok(theirs, "Leaflet's own rule for its buttons on a touch screen");
+    ok(Number(theirs[2]) < 44, `Leaflet's own size (${theirs[2]} px)`);
+    const classes = (s: string) => (s.match(/\.[a-z-]+/g) ?? []).length;
+    ok(classes(ours[1]) > classes(theirs[1]), "her rule outranks Leaflet's, whichever loads last");
   });
 }
 

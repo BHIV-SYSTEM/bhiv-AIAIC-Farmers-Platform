@@ -199,3 +199,13 @@
     outline-offset: 2px;
   }
 }
+
+/* HER MAP'S ZOOM BUTTONS ARE 44 PX (lane LOC-DESIGN's check, F-07, 16 Dec 2026): Leaflet draws them 30 px on a touch
+   screen and 26 px otherwise. Every map of hers is `components/farm/aiaic/RouteMap.tsx`, its frame marked `route-map`.
+   Leaflet's own sheet is loaded with the map, after this one, so this rule is one class more specific than Leaflet's
+   (`.leaflet-touch .leaflet-bar a`), whatever their order. */
+.route-map .leaflet-control-zoom.leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}

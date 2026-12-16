@@ -51,8 +51,11 @@ import { KeepAgain, useTripStart, type HerStart } from "../location/TripStart";
 // her state, a mandi's letters-only key and its identity, the query keys and the requests: shared with the answer at a
 // glance, which asks the same trip (push 4; one key for one trip since the audit of 6 Nov 2026, N7)
 
+// her kit's own focus mark on every list of this card (lane LOC-DESIGN's check, F-07, 16 Dec 2026): the class that took
+// the outline away is gone, so the 3 px ring her base style draws on `:focus-visible` (`styles.css`) shows; a keyboard's
+// place had shown only as a border's colour
 const SELECT =
-  "min-h-12 w-full rounded-xl border-2 border-input bg-background px-3 text-base font-semibold text-foreground outline-none focus:border-ring";
+  "min-h-12 w-full rounded-xl border-2 border-input bg-background px-3 text-base font-semibold text-foreground focus:border-ring";
 
 /**
  * What moving her produce to a mandi may cost, as a card like a truck-booking app's: From -> To with the km, the
@@ -518,7 +521,7 @@ export function TransportCostCard({
             type="button"
             onClick={() => setMore((v) => !v)}
             aria-expanded={more}
-            className="inline-flex min-h-10 items-center gap-1 text-xs font-bold text-primary"
+            className="inline-flex min-h-11 items-center gap-1 text-xs font-bold text-primary"
           >
             {more ? (
               <ChevronUp className="size-4" aria-hidden />
