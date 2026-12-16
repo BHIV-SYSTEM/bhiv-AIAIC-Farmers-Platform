@@ -169,23 +169,27 @@ function marathiNames(): { crops: Record<string, string>; districts: Record<stri
   };
 }
 
-/** AIAIC's answer to a plant photo (a SYNTHETIC sample, never shown to a farmer), held to the bytes the plant samples'
- *  manifest names (TD39: photo-first, lane PL-ANN, 9 Dec 2026). */
+/** AIAIC's answer to a plant photo: its LIVE recording since R (16 Dec 2026, lane PL-R: recorded through a working
+ *  tree's API with the plant push's measured image behind it; before, a SYNTHETIC sample of the same name ending
+ *  `.sample.json`, which R replaced, and this reader still asked for it: TD39 failed from 77915dc until the main
+ *  session's fix of 16 Dec 2026), held to the bytes the plant manifest names and to its kind, live (TD39: photo-first,
+ *  lane PL-ANN, 9 Dec 2026). The samples that stay (check_failed's) are her plant suite's, never read here. */
 function plantSample(name: string): Record<string, unknown> {
-  const file = path.join(FIXTURES, `${name}.sample.json`);
-  ok(fs.existsSync(file), `${name}.sample.json is not in her fixtures`);
+  const file = path.join(FIXTURES, `${name}.json`);
+  ok(fs.existsSync(file), `${name}.json is not in her fixtures`);
   const manifest = JSON.parse(
-    fs.readFileSync(path.join(FIXTURES, "plant_recording_manifest.sample.json"), "utf-8"),
-  ) as { files: Record<string, { sha256?: string }> };
-  const held = manifest.files[`${name}.sample.json`]?.sha256;
-  ok(held, `${name}.sample.json is named by no plant manifest`);
-  assert.equal(lfSha(file), held, `${name}.sample.json is not the file the plant manifest names`);
+    fs.readFileSync(path.join(FIXTURES, "plant_recording_manifest.json"), "utf-8"),
+  ) as { files: Record<string, { sha256?: string; kind?: string }> };
+  const held = manifest.files[`${name}.json`];
+  ok(held?.sha256, `${name}.json is named by no plant manifest`);
+  assert.equal(held.kind, "live", `${name}.json is a live recording, as the plant manifest says`);
+  assert.equal(lfSha(file), held.sha256, `${name}.json is not the file the plant manifest names`);
   const r = JSON.parse(fs.readFileSync(file, "utf-8")) as {
     synthetic?: unknown;
     answer: Record<string, unknown>;
   };
-  assert.equal(r.synthetic, true, `${name} says it is synthetic`);
-  readFrom[name] = "her fixtures (the plant manifest's sha256; SYNTHETIC)";
+  assert.notEqual(r.synthetic, true, `${name} is a live recording, never a sample`);
+  readFrom[name] = "her fixtures (AIAIC's live recording; the plant manifest's sha256)";
   return r.answer;
 }
 
@@ -475,6 +479,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     sent: [] as string[],
     // AIAIC's answer to /farmer/advice as her server reads it (TD33: a recording, through `farmerAdviceOf`); none: refused
     advice: null as unknown,
+    // how often her page asked AIAIC's /farmer/advice (TD41: never, with no crop or no district)
+    adviceAsked: 0,
     // AIAIC's crops of a district where a case sets them (TD40); none: as AIAIC not answering
     crops: null as unknown,
     // photo-first (lane PL-ANN, E3): its switch, off as AIAIC's stands unless a case turns it on (TD39); how often a page
@@ -593,6 +599,7 @@ function suite(app: App, window: Window & typeof globalThis) {
           world.photoAsked.push(ctx["data"] as Record<string, unknown>);
           return { ...ctx, result: world.photoAnswer };
         }
+        if (name === "getFarmerAdvice") world.adviceAsked += 1;
         if (name === "getFarmerAdvice" && world.advice) return { ...ctx, result: world.advice };
         if (name === "getPlacesCrops" && world.crops) return { ...ctx, result: world.crops };
         if (name && (UNREACHED.has(name) || name === "getFarmerAdvice"))
@@ -4832,7 +4839,7 @@ function suite(app: App, window: Window & typeof globalThis) {
   });
 
   test("TD39 photo-first stays behind AIAIC's switch on her real landing and ask form (lane PL-ANN, 9 Dec 2026; the plan's E3): off, as AIAIC's switch stands, neither page draws its button or says its words, though each asks the switch on her visit, and no photo is asked; on, her landing's card, after the landing's own actions, opens /ask#photo-first, where it is open just above the crop list with her two photo buttons; an address's crop is kept as today; her photo goes with the crop list's own labels and no crop told, nothing is filled before her press, and Correct fills the crop list through its own setter, the list then naming it and photo-first closed; in English, Marathi and Hindi", async () => {
-    // AIAIC's recorded fill answer in her language (a SYNTHETIC sample), DERIVED in memory: its `fill` and `choices` moved
+    // AIAIC's recorded fill answer in her language (live since R), DERIVED in memory: its `fill` and `choices` moved
     // from the label AIAIC was sent ("grape") to her built-in list's label for the same crop ("Grapes"), as AIAIC answers
     // a list that holds it
     const answerFor = (lang: Lang) => {
@@ -5024,6 +5031,48 @@ function suite(app: App, window: Window & typeof globalThis) {
       world.photoAnswer = null;
       world.photoAsked.length = 0;
     }
+  });
+
+  test("TD41 /result asked with no crop, no district or neither (her ask form lets her leave each empty; lane PL-R's walk, A-1, 16 Dec 2026: the page stayed on 'Reading today's data...' for good, as TanStack Query 5 keeps a query never enabled pending): AIAIC's /farmer/advice is never asked, the page is drawn once its own reads end, its paragraph asks her to choose what is missing (never that no advice exists 'for this crop and location'), with a helpline to call and her plant check; in English, Marathi and Hindi", async () => {
+    const cases = [
+      { at: "/result?region=Nashik&state=mh", part: "crop" },
+      { at: "/result?crop=onion&state=mh", part: "place" },
+      { at: "/result?state=mh", part: "both" },
+    ] as const;
+    for (const lang of ["en", "mr", "hi"] as const)
+      for (const one of cases) {
+        const at = `${lang} ${one.at}`;
+        world.adviceAsked = 0;
+        const page = await mount(lang, screenOf(EMPTY, lang), { at: one.at, signedIn: false });
+        try {
+          const c = page.container;
+          const verdict = await waitFor(
+            () => c.querySelector("#simple-advice-heading")?.nextElementSibling,
+            `${at}: /result's paragraph drawn, no longer reading today's data`,
+          );
+          assert.equal(
+            foldSpace(verdict.textContent),
+            fill(lang, `advice.choose.${one.part}`),
+            `${at}: the paragraph asks her to choose what is missing`,
+          );
+          const text = foldSpace(c.textContent);
+          ok(
+            !text.includes(foldSpace(fill(lang, "result.loading"))),
+            `${at}: not reading any more`,
+          );
+          ok(
+            !text.includes(foldSpace(fill(lang, "advice.empty.simple"))),
+            `${at}: never that no advice exists for this crop and location`,
+          );
+          assert.equal(world.adviceAsked, 0, `${at}: AIAIC's /farmer/advice never asked`);
+          ok(c.querySelector('a[href^="tel:"]'), `${at}: a helpline to call, on the first view`);
+          // her plant check, under More details as on every /result
+          await press(c.querySelector("#toggle-advice-details-btn"), `${at}: More details`);
+          ok(c.querySelector('[data-testid="plant-check"]'), `${at}: her plant check`);
+        } finally {
+          await page.unmount();
+        }
+      }
   });
 
   return learn;

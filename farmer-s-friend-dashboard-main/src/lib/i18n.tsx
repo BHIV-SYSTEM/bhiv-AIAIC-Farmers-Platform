@@ -329,6 +329,9 @@ const en: Dict = {
   "advice.urgent.title": "Urgent Agricultural Warnings",
   "advice.empty.simple":
     "No verified agricultural advice is available for this crop and location today. Please check with your local Krishi Vigyan Kendra or call the Kisan Call Centre.",
+  "advice.choose.crop": "Choose your crop to get today's advice for it.",
+  "advice.choose.place": "Choose your district to get today's advice.",
+  "advice.choose.both": "Choose your district and your crop to get today's advice.",
   "advice.untranslated.notice": "{text}",
   "advice.distress.title": "Emergency Agricultural Support Alert",
   "advice.distress.fallback":
@@ -828,6 +831,9 @@ const hi: Dict = {
   "advice.urgent.title": "ज़रूरी कृषि चेतावनियाँ",
   "advice.empty.simple":
     "इस फ़सल और स्थान के लिए आज कोई जाँची हुई कृषि सलाह उपलब्ध नहीं है। कृपया अपने स्थानीय कृषि विज्ञान केंद्र से संपर्क करें या किसान कॉल सेंटर पर कॉल करें।",
+  "advice.choose.crop": "आज की सलाह पाने के लिए अपनी फ़सल चुनें।",
+  "advice.choose.place": "आज की सलाह पाने के लिए अपना ज़िला चुनें।",
+  "advice.choose.both": "आज की सलाह पाने के लिए अपना ज़िला और अपनी फ़सल चुनें।",
   "advice.untranslated.notice": "सिफ़ारिश (मूल अंग्रेज़ी में): {text}",
   "advice.distress.title": "आपातकालीन कृषि सहायता अलर्ट",
   "advice.distress.fallback":
@@ -1322,6 +1328,9 @@ const mr: Dict = {
   "advice.urgent.title": "तातडीच्या कृषी सूचना",
   "advice.empty.simple":
     "या पिकासाठी आणि ठिकाणासाठी आज कोणताही तपासलेला कृषी सल्ला उपलब्ध नाही. कृपया स्थानिक कृषी विज्ञान केंद्राशी संपर्क साधा किंवा किसान कॉल सेंटरवर फोन करा.",
+  "advice.choose.crop": "आजचा सल्ला मिळवण्यासाठी तुमचे पीक निवडा.",
+  "advice.choose.place": "आजचा सल्ला मिळवण्यासाठी तुमचा जिल्हा निवडा.",
+  "advice.choose.both": "आजचा सल्ला मिळवण्यासाठी तुमचा जिल्हा आणि तुमचे पीक निवडा.",
   "advice.untranslated.notice": "सल्ला (मूळ इंग्रजीमध्ये): {text}",
   "advice.distress.title": "तातडीची कृषी सहाय्यता सूचना",
   "advice.distress.fallback":

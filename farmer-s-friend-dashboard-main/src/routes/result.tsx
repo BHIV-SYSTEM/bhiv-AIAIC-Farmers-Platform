@@ -73,7 +73,16 @@ function ResultAnswer() {
   const services = parseServices(search.services);
   const activeLang = (["en", "mr", "hi"].includes(lang) ? lang : "en") as Lang;
 
-  // 1. Confirmed Farmer-Facing Advice Query (/farmer/advice)
+  // 1. Confirmed Farmer-Facing Advice Query (/farmer/advice): asked only with her crop and her district, which her ask
+  // form lets her leave empty ("All crops"); `missingPart` names what the page asks her to choose instead (A-1 below)
+  const adviceAsked = Boolean(search.crop && search.region);
+  const missingPart = adviceAsked
+    ? null
+    : !search.region && !search.crop
+      ? "both"
+      : !search.crop
+        ? "crop"
+        : "place";
   const farmerAdviceQuery = useQuery({
     queryKey: ["farmer-advice", search.crop, search.region, search.state, activeLang],
     queryFn: () =>
@@ -85,7 +94,7 @@ function ResultAnswer() {
           lang: activeLang,
         },
       }),
-    enabled: Boolean(search.crop && search.region),
+    enabled: adviceAsked,
     staleTime: 60_000,
   });
 
@@ -312,8 +321,11 @@ function ResultAnswer() {
         </div>
       </header>
 
-      {/* Primary Farmer Advice (Simple Advice First with Expandable Details) */}
-      {farmerAdviceQuery.isPending || query.isPending ? (
+      {/* Primary Farmer Advice (Simple Advice First with Expandable Details). THE ADVICE IS AWAITED ONLY WHEN IT WAS
+          ASKED FOR (lane PL-R's walk, A-1, 16 Dec 2026): with no crop or no district it is never asked, and TanStack Query 5
+          keeps a query never enabled pending, so this page stayed on "Reading today's data..." for good; now it is drawn
+          once its own reads end, and its paragraph asks her to choose what is missing */}
+      {(adviceAsked && farmerAdviceQuery.isPending) || query.isPending ? (
         <div className="mt-6">
           <LoadingBlock label={t("result.loading")} />
         </div>
@@ -325,6 +337,7 @@ function ResultAnswer() {
             everyCard={farmerAdviceQuery.data?.cards}
             subject={subject}
             askAHuman={farmerAdviceQuery.data?.ask_a_human}
+            askFor={missingPart}
             glance={
               search.crop && search.region && !isDistress ? (
                 <AnswerAtAGlance
