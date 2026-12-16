@@ -122,12 +122,19 @@ const rec = (v: unknown) => v as Record<string, unknown>;
 const sourceOf = (rel: string) => fs.readFileSync(path.join(SRC, ...rel.split("/")), "utf-8");
 
 type Sample = {
-  status: number;
+  status?: number;
+  _recorded?: { status?: number };
   answer: Record<string, unknown>;
   request?: Record<string, unknown>;
 };
+/** A location sample, or AIAIC's plant answer: recorded live since R (16 Dec 2026, lane PL-R), as `plant_one_*.json`. */
 const sample = (name: string): Sample =>
-  JSON.parse(fs.readFileSync(path.join(FIXTURES, `${name}.sample.json`), "utf-8")) as Sample;
+  JSON.parse(
+    fs.readFileSync(
+      path.join(FIXTURES, name.startsWith("plant_one_") ? `${name}.json` : `${name}.sample.json`),
+      "utf-8",
+    ),
+  ) as Sample;
 const answerOf = (name: string) =>
   JSON.parse(JSON.stringify(sample(name).answer)) as Record<string, unknown>;
 
@@ -829,7 +836,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         const body = answerOf(world.crop);
         world.cropEdit?.(body, lang);
         return app.reader.readPlantAnswer(
-          { status: sample(world.crop).status, body },
+          { status: sample(world.crop)._recorded?.status ?? sample(world.crop).status ?? 0, body },
           lang,
           "2026-12-14T00:00:00.000Z",
           { today: false, canShare: false },

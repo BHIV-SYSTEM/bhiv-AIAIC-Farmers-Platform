@@ -1,0 +1,183 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "not_a_plant",
+  "who": "farmer",
+  "about": "the gate said this is not a plant",
+  "form": {
+   "mode": "one",
+   "lang": "hi"
+  },
+  "photo": {
+   "path": "AQIAIC-Bucketpropagation/AQIAIC publish to bucket-1.png",
+   "sha256": "0bc33399505466aad7d3303a2a27377ab9e54ac3c6401e6676a5b6e7c89cfd2b",
+   "bytes": 122373,
+   "width": 1645,
+   "height": 1045
+  },
+  "photos_passed_over": [
+   {
+    "photo": "plant images/4.jpeg",
+    "lang": "en",
+    "status": 200,
+    "not_kept_because": [
+     "crop_status: 'not_recognised', not 'not_available'",
+     "crop_reason: 'photo_too_blurred', not 'not_a_plant'"
+    ]
+   }
+  ],
+  "signed_in": null,
+  "switches": {},
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T12:59:48+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "hi",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": false,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 1645,
+    "height": 1045,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "not_available",
+    "reason_code": "not_a_plant",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "pest": {
+    "status": "not_available",
+    "reason_code": "not_a_plant",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "wilting": {
+    "status": "not_available",
+    "reason_code": "not_a_plant",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "hi",
+   "headline": "यह किसी पौधे की फ़ोटो नहीं लगती। पौधे की ही फ़ोटो पास से लें।",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": false,
+   "not_recognised_next": null,
+   "wilting": null,
+   "pest": null,
+   "what_it_checks": "यह बताता है कि पौधा कौन सा लगता है, क्या उसकी पत्तियाँ मुरझाई हुई दिखती हैं और क्या फ़ोटो में कोई कीट दिखता है। यह रोग या धब्बों की जाँच नहीं करता।",
+   "uncalibrated": "ये जाँचें किसानों की अपनी फ़ोटो पर परखी नहीं गई हैं: इनके जवाबों को निदान नहीं, केवल एक संकेत मानें।",
+   "next_step": {
+    "text": "फसल पर धब्बे, कीट या रोग? किसान कॉल सेंटर को फ़ोन करें (मुफ़्त): 1800-180-1551, या अपने कृषि विज्ञान केंद्र या तालुका कृषि अधिकारी से पूछें।",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "2cfbc1a5-d30b-473d-b7dc-746148ed452f",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "bioclip_species",
+     "label": "not_a_plant",
+     "confidence": 0.0,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "ashwagandha",
+      "bajra",
+      "banana",
+      "brinjal",
+      "cabbage",
+      "carrot",
+      "chilli",
+      "cotton",
+      "custard apple",
+      "garlic",
+      "gram",
+      "groundnut",
+      "jowar",
+      "lemongrass",
+      "lentil",
+      "maize",
+      "mint",
+      "moong",
+      "mustard",
+      "onion",
+      "paddy",
+      "potato",
+      "rice",
+      "safflower",
+      "sesamum",
+      "soybean",
+      "sugarcane",
+      "tomato",
+      "tur",
+      "urad",
+      "wheat",
+      "other_plant"
+     ],
+     "correction_names": {
+      "ashwagandha": "अश्वगंधा",
+      "bajra": "बाजरा",
+      "banana": "केला",
+      "brinjal": "बैंगन",
+      "cabbage": "पत्तागोभी",
+      "carrot": "गाजर",
+      "chilli": "मिर्च",
+      "cotton": "कपास",
+      "custard apple": "सीताफल",
+      "garlic": "लहसुन",
+      "gram": "चना",
+      "groundnut": "मूंगफली",
+      "jowar": "ज्वार",
+      "lemongrass": "लेमनग्रास",
+      "lentil": "मसूर",
+      "maize": "मक्का",
+      "mint": "पुदीना",
+      "moong": "मूंग",
+      "mustard": "सरसों",
+      "onion": "प्याज",
+      "paddy": "धान",
+      "potato": "आलू",
+      "rice": "चावल",
+      "safflower": "कुसुम",
+      "sesamum": "तिल",
+      "soybean": "सोयाबीन",
+      "sugarcane": "गन्ना",
+      "tomato": "टमाटर",
+      "tur": "अरहर",
+      "urad": "उड़द",
+      "wheat": "गेहूं",
+      "other_plant": "दूसरा पौधा"
+     },
+     "record_text": "अब तक 5 से कम लोगों ने इस नाम को रेट किया है।"
+    }
+   ],
+   "consent_notice": "यह फ़ोटो भी साझा करें। यह हमारे अपने सर्वर पर रहेगी, पौधे की जाँच को परखने और अगली जाँच को सिखाने के लिए; हर सुधार को एक व्यक्ति जाँचता है। आप इसे कभी भी वापस ले सकते हैं, और अपना खाता मिटाने पर यह मिट जाती है।",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "2cfbc1a5-d30b-473d-b7dc-746148ed452f"
+ }
+}

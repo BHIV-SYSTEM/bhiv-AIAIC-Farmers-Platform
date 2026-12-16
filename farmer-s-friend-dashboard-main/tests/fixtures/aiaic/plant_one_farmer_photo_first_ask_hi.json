@@ -1,0 +1,212 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "photo_first_ask",
+  "who": "farmer",
+  "about": "photo-first on, checks=crop: a merged class, so Correct asks which",
+  "form": {
+   "mode": "one",
+   "lang": "hi",
+   "checks": "crop",
+   "crops_listed": "cabbage,cauliflower,onion"
+  },
+  "photo": {
+   "path": "plant-benchmark/1.jpg",
+   "sha256": "f148f41c7dc5ad896ca1b4cc873006da0067f4f855c4bd5da3cad9b13e5d0ed1",
+   "bytes": 185396,
+   "width": 375,
+   "height": 500
+  },
+  "photos_passed_over": [],
+  "signed_in": null,
+  "switches": {
+   "AIAIC_PLANT_PHOTO_FIRST": "1"
+  },
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T13:03:59+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "hi",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 375,
+    "height": 500,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "bioclip",
+    "answered_as": "general_open_model",
+    "answer": {
+     "key": "cabbage_cauliflower",
+     "label": "cabbage",
+     "members": [
+      {
+       "key": "cabbage",
+       "name": "पत्तागोभी"
+      },
+      {
+       "key": "cauliflower",
+       "name": "फूलगोभी"
+      }
+     ],
+     "confidence": 1.0,
+     "line": null,
+     "low_data": false,
+     "weak_on_produce": false,
+     "declared": null,
+     "name": "पत्तागोभी या फूलगोभी",
+     "catalogue_labels": [
+      "cabbage",
+      "cauliflower"
+     ]
+    }
+   }
+  },
+  "farmer_view": {
+   "lang": "hi",
+   "headline": "यह पत्तागोभी या फूलगोभी जैसा दिखता है।",
+   "headline_from": "bioclip",
+   "answered_by_text": "यह उत्तर सामान्य खुले मॉडल का है: उसे हमने प्रशिक्षित नहीं किया।",
+   "lines": [
+    "भारतीय खेतों की फ़ोटो पर हमारी जाँच में, जब फ़ोटो जाँच ने पत्तागोभी कहा, वह 6 में से 5 बार सही थी।",
+    "कटी हुई उपज की फ़ोटो पर इसकी जाँच नहीं हुई है।"
+   ],
+   "ask_which": {
+    "text": "इनमें से कौन सा है?",
+    "members": [
+     {
+      "key": "cabbage",
+      "name": "पत्तागोभी"
+     },
+     {
+      "key": "cauliflower",
+      "name": "फूलगोभी"
+     }
+    ]
+   },
+   "not_recognised": false,
+   "not_recognised_next": null,
+   "wilting": null,
+   "pest": null,
+   "what_it_checks": "यह बताता है कि पौधा कौन सा लगता है। यह रोग, कीट, धब्बों या मुरझाई पत्तियों की जाँच नहीं करता।",
+   "uncalibrated": "ये जाँचें किसानों की अपनी फ़ोटो पर परखी नहीं गई हैं: इनके जवाबों को निदान नहीं, केवल एक संकेत मानें।",
+   "next_step": {
+    "text": "फसल पर धब्बे, कीट या रोग? किसान कॉल सेंटर को फ़ोन करें (मुफ़्त): 1800-180-1551, या अपने कृषि विज्ञान केंद्र या तालुका कृषि अधिकारी से पूछें।",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "06046f1f-c7c0-48da-82da-4ebf4febd0bd",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "crop_identification",
+     "label": "cabbage_cauliflower",
+     "confidence": 1.0,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "ashwagandha",
+      "bajra",
+      "banana",
+      "brinjal",
+      "cabbage",
+      "carrot",
+      "chilli",
+      "cotton",
+      "custard apple",
+      "garlic",
+      "gram",
+      "groundnut",
+      "jowar",
+      "lemongrass",
+      "lentil",
+      "maize",
+      "mint",
+      "moong",
+      "mustard",
+      "onion",
+      "paddy",
+      "potato",
+      "rice",
+      "safflower",
+      "sesamum",
+      "soybean",
+      "sugarcane",
+      "tomato",
+      "tur",
+      "urad",
+      "wheat",
+      "other_plant",
+      "not_a_plant"
+     ],
+     "correction_names": {
+      "ashwagandha": "अश्वगंधा",
+      "bajra": "बाजरा",
+      "banana": "केला",
+      "brinjal": "बैंगन",
+      "cabbage": "पत्तागोभी",
+      "carrot": "गाजर",
+      "chilli": "मिर्च",
+      "cotton": "कपास",
+      "custard apple": "सीताफल",
+      "garlic": "लहसुन",
+      "gram": "चना",
+      "groundnut": "मूंगफली",
+      "jowar": "ज्वार",
+      "lemongrass": "लेमनग्रास",
+      "lentil": "मसूर",
+      "maize": "मक्का",
+      "mint": "पुदीना",
+      "moong": "मूंग",
+      "mustard": "सरसों",
+      "onion": "प्याज",
+      "paddy": "धान",
+      "potato": "आलू",
+      "rice": "चावल",
+      "safflower": "कुसुम",
+      "sesamum": "तिल",
+      "soybean": "सोयाबीन",
+      "sugarcane": "गन्ना",
+      "tomato": "टमाटर",
+      "tur": "अरहर",
+      "urad": "उड़द",
+      "wheat": "गेहूं",
+      "other_plant": "दूसरा पौधा",
+      "not_a_plant": "पौधा नहीं"
+     },
+     "record_text": "जाँच के इस संस्करण को किसी ने रेट नहीं किया है।"
+    }
+   ],
+   "consent_notice": "यह फ़ोटो भी साझा करें। यह हमारे अपने सर्वर पर रहेगी, पौधे की जाँच को परखने और अगली जाँच को सिखाने के लिए; हर सुधार को एक व्यक्ति जाँचता है। आप इसे कभी भी वापस ले सकते हैं, और अपना खाता मिटाने पर यह मिट जाती है।",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "06046f1f-c7c0-48da-82da-4ebf4febd0bd",
+  "photo_first": {
+   "correct": "ask",
+   "fill": null,
+   "choices": [
+    "cabbage",
+    "cauliflower"
+   ],
+   "list_sent": true
+  }
+ }
+}

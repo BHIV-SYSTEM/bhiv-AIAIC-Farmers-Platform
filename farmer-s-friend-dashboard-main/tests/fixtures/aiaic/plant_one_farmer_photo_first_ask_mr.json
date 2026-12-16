@@ -1,0 +1,212 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "photo_first_ask",
+  "who": "farmer",
+  "about": "photo-first on, checks=crop: a merged class, so Correct asks which",
+  "form": {
+   "mode": "one",
+   "lang": "mr",
+   "checks": "crop",
+   "crops_listed": "cabbage,cauliflower,onion"
+  },
+  "photo": {
+   "path": "plant-benchmark/1.jpg",
+   "sha256": "f148f41c7dc5ad896ca1b4cc873006da0067f4f855c4bd5da3cad9b13e5d0ed1",
+   "bytes": 185396,
+   "width": 375,
+   "height": 500
+  },
+  "photos_passed_over": [],
+  "signed_in": null,
+  "switches": {
+   "AIAIC_PLANT_PHOTO_FIRST": "1"
+  },
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T13:03:55+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "mr",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 375,
+    "height": 500,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "bioclip",
+    "answered_as": "general_open_model",
+    "answer": {
+     "key": "cabbage_cauliflower",
+     "label": "cabbage",
+     "members": [
+      {
+       "key": "cabbage",
+       "name": "कोबी"
+      },
+      {
+       "key": "cauliflower",
+       "name": "फूलकोबी"
+      }
+     ],
+     "confidence": 1.0,
+     "line": null,
+     "low_data": false,
+     "weak_on_produce": false,
+     "declared": null,
+     "name": "कोबी किंवा फूलकोबी",
+     "catalogue_labels": [
+      "cabbage",
+      "cauliflower"
+     ]
+    }
+   }
+  },
+  "farmer_view": {
+   "lang": "mr",
+   "headline": "हे असे रोप दिसते: कोबी किंवा फूलकोबी.",
+   "headline_from": "bioclip",
+   "answered_by_text": "हे उत्तर सर्वसाधारण खुल्या मॉडेलचे आहे: ते आम्ही प्रशिक्षित केलेले नाही.",
+   "lines": [
+    "भारतीय शेतांच्या फोटोंवरील आमच्या चाचणीत, फोटो तपासणीने 'कोबी' म्हटले तेव्हा ते 6 पैकी 5 वेळा बरोबर होते.",
+    "काढणी केलेल्या मालाच्या फोटोंवर तिची चाचणी झालेली नाही."
+   ],
+   "ask_which": {
+    "text": "यांपैकी कोणते आहे?",
+    "members": [
+     {
+      "key": "cabbage",
+      "name": "कोबी"
+     },
+     {
+      "key": "cauliflower",
+      "name": "फूलकोबी"
+     }
+    ]
+   },
+   "not_recognised": false,
+   "not_recognised_next": null,
+   "wilting": null,
+   "pest": null,
+   "what_it_checks": "हे फक्त रोप कोणते दिसते ते सांगते. रोग, कीड, ठिपके किंवा पानांचे कोमेजणे तपासत नाही.",
+   "uncalibrated": "या तपासण्या शेतकऱ्यांच्या स्वतःच्या फोटोंवर तपासलेल्या नाहीत: त्यांच्या उत्तरांना निदान नव्हे, फक्त एक संकेत समजा.",
+   "next_step": {
+    "text": "पिकावर ठिपके, कीड किंवा रोग? किसान कॉल सेंटरला फोन करा (मोफत): 1800-180-1551, किंवा तुमच्या कृषी विज्ञान केंद्राला किंवा तालुका कृषी अधिकाऱ्यांना विचारा.",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "ff57d3a2-3068-421e-9498-70322a10ebb1",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "crop_identification",
+     "label": "cabbage_cauliflower",
+     "confidence": 1.0,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "ashwagandha",
+      "bajra",
+      "banana",
+      "brinjal",
+      "cabbage",
+      "carrot",
+      "chilli",
+      "cotton",
+      "custard apple",
+      "garlic",
+      "gram",
+      "groundnut",
+      "jowar",
+      "lemongrass",
+      "lentil",
+      "maize",
+      "mint",
+      "moong",
+      "mustard",
+      "onion",
+      "paddy",
+      "potato",
+      "rice",
+      "safflower",
+      "sesamum",
+      "soybean",
+      "sugarcane",
+      "tomato",
+      "tur",
+      "urad",
+      "wheat",
+      "other_plant",
+      "not_a_plant"
+     ],
+     "correction_names": {
+      "ashwagandha": "अश्वगंधा",
+      "bajra": "बाजरी",
+      "banana": "केळी",
+      "brinjal": "वांगी",
+      "cabbage": "कोबी",
+      "carrot": "गाजर",
+      "chilli": "मिरची",
+      "cotton": "कापूस",
+      "custard apple": "सीताफळ",
+      "garlic": "लसूण",
+      "gram": "हरभरा",
+      "groundnut": "भुईमूग",
+      "jowar": "ज्वारी",
+      "lemongrass": "गवती चहा",
+      "lentil": "मसूर",
+      "maize": "मका",
+      "mint": "पुदिना",
+      "moong": "मूग",
+      "mustard": "मोहरी",
+      "onion": "कांदा",
+      "paddy": "भात",
+      "potato": "बटाटा",
+      "rice": "तांदूळ",
+      "safflower": "करडई",
+      "sesamum": "तीळ",
+      "soybean": "सोयाबीन",
+      "sugarcane": "ऊस",
+      "tomato": "टोमॅटो",
+      "tur": "तूर",
+      "urad": "उडीद",
+      "wheat": "गहू",
+      "other_plant": "दुसरी वनस्पती",
+      "not_a_plant": "वनस्पती नाही"
+     },
+     "record_text": "तपासणीच्या या आवृत्तीला कोणीही रेट केलेले नाही."
+    }
+   ],
+   "consent_notice": "हा फोटोही शेअर करा. तो आमच्या स्वतःच्या सर्व्हरवर राहील, वनस्पती-तपासणी तपासण्यासाठी आणि पुढची तपासणी शिकवण्यासाठी; प्रत्येक दुरुस्ती एक व्यक्ती तपासते. तुम्ही तो कधीही मागे घेऊ शकता, आणि तुमचे खाते पुसल्यावर तो पुसला जातो.",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "ff57d3a2-3068-421e-9498-70322a10ebb1",
+  "photo_first": {
+   "correct": "ask",
+   "fill": null,
+   "choices": [
+    "cabbage",
+    "cauliflower"
+   ],
+   "list_sent": true
+  }
+ }
+}

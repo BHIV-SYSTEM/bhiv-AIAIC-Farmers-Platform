@@ -1,0 +1,96 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "service_down",
+  "who": "farmer",
+  "about": "the plant service did not answer",
+  "form": {
+   "mode": "one",
+   "lang": "en"
+  },
+  "photo": {
+   "path": "plant images/3.jpeg",
+   "sha256": "aa9cb898be5535c12ae74355912a2a83c138c63d6629bc36b4722772a8fb704b",
+   "bytes": 408119,
+   "width": 1600,
+   "height": 1200
+  },
+  "photos_passed_over": [],
+  "signed_in": null,
+  "switches": {},
+  "plant_service": "stopped: the API's PLANT_API_URL answered nothing",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T13:04:50+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "en",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": null,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 1600,
+    "height": 1200,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "not_available",
+    "reason_code": "service_unreachable",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "pest": {
+    "status": "not_available",
+    "reason_code": "service_unreachable",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "wilting": {
+    "status": "not_available",
+    "reason_code": "service_unreachable",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "en",
+   "headline": "The plant check is not available right now. Please try again later.",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": false,
+   "not_recognised_next": null,
+   "wilting": null,
+   "pest": null,
+   "what_it_checks": "This names the plant, says whether its leaves look wilted, and says whether an insect is seen in the photo. It does not check for disease or spots.",
+   "uncalibrated": "These checks have not been tested on farmers' own photos: treat their answers as a hint, not a diagnosis.",
+   "next_step": {
+    "text": "Spots, pests or disease on your crop? Call the Kisan Call Centre (free): 1800-180-1551, or ask your Krishi Vigyan Kendra or taluka agriculture officer.",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "b56a2dda-927b-4895-bb9a-49e212233305",
+   "rate_within_minutes": 180,
+   "rateable": [],
+   "consent_notice": "Also share this photo. It stays on AIAIC's own server, for checking the plant check and for teaching a next one; a person checks every correction. You can take it back at any time, and it is deleted if you erase your account.",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "b56a2dda-927b-4895-bb9a-49e212233305"
+ }
+}

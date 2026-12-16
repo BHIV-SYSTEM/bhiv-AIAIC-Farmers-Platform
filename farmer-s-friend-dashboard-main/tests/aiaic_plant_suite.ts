@@ -11,8 +11,10 @@
  *   her device or the farmer app's key; B-11's one retry; the crisis first (a photo too large still asks AIAIC's crisis
  *   scan of a box that can hold her words); every failure a closed code, never AIAIC's `detail`; photo-first's fields
  *   and switch; her rating and her withdraw (her token only from her session, only to AIAIC's own address).
- * - P8-P11, HER READER (`plant-answer.ts`) on AIAIC's own answers: tests/fixtures/aiaic/plant_one_*.sample.json, each
- *   byte for byte AIAIC's (her storage suite's S45 holds each to its manifest), SYNTHETIC and never shown to a farmer.
+ * - P8-P11, HER READER (`plant-answer.ts`) on AIAIC's own answers: tests/fixtures/aiaic/plant_one_*.json, each byte for
+ *   byte AIAIC's (her storage suite's S45 holds each to its manifest): recorded live since R (16 Dec 2026, lane PL-R)
+ *   with the plant push's measured image behind AIAIC's API, but check_failed's three, which stay SYNTHETIC samples
+ *   (`.sample.json`, never shown to a farmer): a working image does not fail /check on demand.
  *   Every farmer's answer is a card in her language; what only an operator may see never reaches her card; a line not
  *   in her language turns the card into one fixed sentence; her phone keeps only the card, never `raw`.
  * - P12-P15, HER CARD (`PlantCheck.tsx`), mounted in jsdom in her language, her server functions answered by this suite
@@ -124,18 +126,32 @@ const codeOf = (rel: string) =>
 // ------------------------------------------------------------------------------------------- AIAIC's samples
 
 type Sample = {
-  _recorded: { route?: string; case?: { form?: Record<string, string> } };
+  _recorded: {
+    route?: string;
+    by?: string;
+    status?: number;
+    form?: Record<string, string>;
+    case?: { form?: Record<string, string> };
+  };
   synthetic?: boolean;
-  status: number;
+  status?: number;
   answer: Record<string, unknown>;
 };
 const SAMPLES = fs
   .readdirSync(FIXTURES)
-  .filter((n) => /^plant_one_.+\.sample\.json$/.test(n))
-  .map((n) => n.replace(/\.sample\.json$/, ""))
+  .filter((n) => /^plant_one_.+\.json$/.test(n))
+  .map((n) => n.replace(/(\.sample)?\.json$/, ""))
   .sort();
+/** An answer's file: AIAIC's live recording since R (16 Dec 2026), or the sample that stays (check_failed's). */
+const fileOf = (name: string) =>
+  fs.existsSync(path.join(FIXTURES, `${name}.json`)) ? `${name}.json` : `${name}.sample.json`;
 const sample = (name: string): Sample =>
-  JSON.parse(fs.readFileSync(path.join(FIXTURES, `${name}.sample.json`), "utf-8")) as Sample;
+  JSON.parse(fs.readFileSync(path.join(FIXTURES, fileOf(name)), "utf-8")) as Sample;
+/** The form an answer was asked with, and its status: a live recording keeps them in `_recorded`, a sample in its case. */
+const formOf = (name: string): Record<string, string> =>
+  sample(name)._recorded.form ?? sample(name)._recorded.case?.form ?? {};
+const statusOf = (name: string): number =>
+  sample(name)._recorded.status ?? sample(name).status ?? 0;
 const langOf = (name: string) => name.slice(-2) as Lang;
 /** A sample's answer, copied (a test that changes it changes only its own copy). */
 const answerOf = (name: string) =>
@@ -360,7 +376,7 @@ function suite(app: App, window: Window & typeof globalThis) {
   };
   const read = (name: string, how = { today: false, canShare: false }) =>
     reader.readPlantAnswer(
-      { status: sample(name).status, body: answerOf(name) },
+      { status: statusOf(name), body: answerOf(name) },
       langOf(name),
       "2026-12-09T00:00:00.000Z",
       how,
@@ -547,7 +563,7 @@ function suite(app: App, window: Window & typeof globalThis) {
   test("P3 the distress path outranks everything: AIAIC's crisis answer is her crisis card, whatever its status; a photo too large or unreadable still asks AIAIC's crisis scan of a box that can hold her words (no photo sent), and of a state's code alone asks nothing", async () => {
     for (const lang of LANGS) {
       const name = `plant_one_farmer_crisis_${lang}`;
-      const typed = sample(name)._recorded.case?.form?.["crop"] ?? "";
+      const typed = formOf(name)["crop"] ?? "";
       ok(typed, `${name}: the words AIAIC's sample was asked with`);
       plantAt(true);
       standin.plan.push({ status: 200, body: answerOf(name) });
@@ -1011,8 +1027,21 @@ function suite(app: App, window: Window & typeof globalThis) {
   };
 
   test("P8 every farmer's answer AIAIC's samples hold is her card in her language (69 cards, 3 crisis cards): no Latin letter on a Marathi or Hindi card, the tiles in the answer's order with each check's own state, amber or grey, and nothing an operator may see", () => {
-    assert.equal(SAMPLES.length, 81, "AIAIC's 81 samples");
-    for (const n of SAMPLES) assert.equal(sample(n).synthetic, true, `${n}: SYNTHETIC`);
+    assert.equal(SAMPLES.length, 81, "AIAIC's 81 answers");
+    // recorded live since R (16 Dec 2026), each saying so; check_failed's three stay SYNTHETIC samples
+    for (const n of SAMPLES) {
+      if (fileOf(n).endsWith(".sample.json")) {
+        assert.ok(n.startsWith("plant_one_farmer_check_failed_"), `${n}: a sample that R replaced`);
+        assert.equal(sample(n).synthetic, true, `${n}: SYNTHETIC`);
+      } else {
+        assert.equal(
+          sample(n)._recorded.by,
+          "reports/handover_tools/record_plant_answers.py --one",
+          `${n}: recorded live`,
+        );
+        assert.notEqual(sample(n).synthetic, true, `${n}: a live answer is not synthetic`);
+      }
+    }
     assert.equal(farmerCards.length, 69, "69 farmer's answers that are cards");
     for (const name of farmerCards) {
       const lang = langOf(name);
@@ -2737,7 +2766,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         const card = asCard(name);
         const pf = card.photoFirst;
         // the labels AIAIC was sent, in the reverse order, so that no label is ever filled by its place on her list
-        const listed = String(sample(name)._recorded.case?.form?.["crops_listed"] ?? "")
+        const listed = String(formOf(name)["crops_listed"] ?? "")
           .split(",")
           .reverse();
         ok(listed.includes("onion"), `${name}: her list holds onion`);

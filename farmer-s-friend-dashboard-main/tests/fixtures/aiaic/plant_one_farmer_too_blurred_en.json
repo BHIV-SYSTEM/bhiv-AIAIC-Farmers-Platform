@@ -1,0 +1,120 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "too_blurred",
+  "who": "farmer",
+  "about": "the photo is too blurred to judge (a real photo the route's own arithmetic measures as too blurred)",
+  "form": {
+   "mode": "one",
+   "lang": "en"
+  },
+  "photo": {
+   "path": "plant images/4.jpeg",
+   "sha256": "722eedfea4a968d5ee5537591602764d568415c5ea35af232770e19b52f2ccc3",
+   "bytes": 145408,
+   "width": 1600,
+   "height": 1200
+  },
+  "photos_passed_over": [],
+  "signed_in": null,
+  "switches": {},
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T13:00:25+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "en",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": null,
+   "image_quality": "too_blurred",
+   "image_resolution": {
+    "width": 1600,
+    "height": 1200,
+    "verdict": "native"
+   },
+   "is_plant_before_blur": false
+  },
+  "chains": {
+   "crop": {
+    "status": "not_recognised",
+    "reason_code": "photo_too_blurred",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "pest": {
+    "status": "not_recognised",
+    "reason_code": "photo_too_blurred",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "wilting": {
+    "status": "not_recognised",
+    "reason_code": "photo_too_blurred",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "en",
+   "headline": "This photo is too blurred to judge. Take it again, closer and steadier, in daylight.",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": true,
+   "not_recognised_next": "Choose your crop from the list.",
+   "wilting": {
+    "tone": "grey",
+    "title": "Do the leaves look wilted?",
+    "headline": "Cannot tell: the photo is blurred. Take it again in daylight, holding the phone still.",
+    "lines": [],
+    "self_check": "If your leaves do look limp, check before doing anything: dig down one hand-span beside a plant with a khurpi and press the soil in your fingers. If it is dry and crumbles, the plants may be short of water. If it is wet, more water will not help: do not add water.",
+    "how_often": null,
+    "untested": null,
+    "uncalibrated": "Not checked on farmers' own photos: treat it as a hint, not a diagnosis.",
+    "why_line": null,
+    "not_for_produce": "This check reads leaves on plants in a field. On a photo of harvested produce its answer means nothing.",
+    "people": {
+     "text": "Many plants wilting, wet soil under wilted plants, the same plants drooping again the next days, or no recovery by morning? Call the Kisan Call Centre (free): 1800-180-1551, or ask your Krishi Vigyan Kendra.",
+     "phone": "1800-180-1551"
+    }
+   },
+   "pest": {
+    "tone": "grey",
+    "title": "Is an insect seen in the photo?",
+    "headline": "Cannot tell: the photo is blurred. Take it again in daylight, holding the phone still.",
+    "answered_by_text": null,
+    "lines": [],
+    "how_often": null,
+    "uncalibrated": "Not checked on farmers' own photos: treat it as a hint, not a diagnosis."
+   },
+   "what_it_checks": "This names the plant, says whether its leaves look wilted, and says whether an insect is seen in the photo. It does not check for disease or spots.",
+   "uncalibrated": "These checks have not been tested on farmers' own photos: treat their answers as a hint, not a diagnosis.",
+   "next_step": {
+    "text": "Spots, pests or disease on your crop? Call the Kisan Call Centre (free): 1800-180-1551, or ask your Krishi Vigyan Kendra or taluka agriculture officer.",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "7835eb39-98fe-4e5b-9992-17172cd9ce6c",
+   "rate_within_minutes": 180,
+   "rateable": [],
+   "consent_notice": "Also share this photo. It stays on AIAIC's own server, for checking the plant check and for teaching a next one; a person checks every correction. You can take it back at any time, and it is deleted if you erase your account.",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "7835eb39-98fe-4e5b-9992-17172cd9ce6c"
+ }
+}

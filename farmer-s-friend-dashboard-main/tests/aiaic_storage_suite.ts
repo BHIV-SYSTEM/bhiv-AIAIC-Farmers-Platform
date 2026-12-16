@@ -1656,15 +1656,16 @@ test("S44 AIAIC's abstentions as they came: no recent price, or the newest too o
   }
 });
 
-test("S45 every sample here is the file AIAIC recorded, byte for byte, held by its own family's manifest, and says it is a sample: the storage plans by recording_manifest.sample.json, AIAIC's plant answers (lane PL-S, 6 Dec 2026) by plant_recording_manifest.sample.json, AIAIC's location answers (lane LOC-ANN, 14 Dec 2026) by location_recording_manifest.sample.json; a sample no family names fails", () => {
+test("S45 every sample here is the file AIAIC recorded, byte for byte, held by its own family's manifest, and says it is a sample: the storage plans by recording_manifest.sample.json, AIAIC's plant answers by plant_recording_manifest.json (lane PL-S's samples of 6 Dec 2026, recorded live since R, lane PL-R, 16 Dec 2026, but check_failed's three, which stay samples), AIAIC's location answers (lane LOC-ANN, 14 Dec 2026) by location_recording_manifest.sample.json; a sample no family names fails", () => {
   // each family of samples, by its files' names, and the manifest AIAIC's maker wrote for it
-  // Held here: each sample's bytes to its family's manifest, and each plant sample synthetic. Not
-  // held here: which AIAIC commit the plant manifest names (aiaic.commit), nor that AIAIC's plant
-  // samples stand on its probe's saved answers: AIAIC's maker checks both, on the laptop that holds
-  // them (make_samples.py --check --annapoorna).
+  // Held here: each sample's bytes to its family's manifest, and each plant sample synthetic; since R
+  // (16 Dec 2026) each live plant answer's bytes to the plant manifest too, and its recorder. Not held
+  // here: which AIAIC commit the plant manifest names (aiaic.commit; AIAIC's recorder wrote it, from
+  // that commit's files), nor that the samples that stay stand on AIAIC's probe's saved answers (its
+  // maker's --check, on the laptop that holds them).
   const FAMILIES: [RegExp, string][] = [
     [/^storage_plan_/, "recording_manifest.sample.json"],
-    [/^plant_one_/, "plant_recording_manifest.sample.json"],
+    [/^plant_one_/, "plant_recording_manifest.json"],
     // AIAIC's location answers, copied by its maker's --annapoorna (make_location_samples.py; AIAIC's commit in the
     // manifest's aiaic_commit, which the maker checked holds every text)
     [/^location_/, "location_recording_manifest.sample.json"],
@@ -1682,7 +1683,7 @@ test("S45 every sample here is the file AIAIC recorded, byte for byte, held by i
   const plant = samples.filter((n) => n.startsWith("plant_one_")).length;
   const location = samples.filter((n) => n.startsWith("location_")).length;
   ok(storage >= 18, `only ${storage} storage samples`);
-  ok(plant >= 81, `only ${plant} plant samples`);
+  ok(plant === 3, `the plant samples that stay are check_failed's three (en, mr, hi): ${plant}`);
   ok(location >= 27, `only ${location} location samples`);
   for (const name of samples) {
     const family = FAMILIES.find(([named]) => named.test(name));
@@ -1700,13 +1701,32 @@ test("S45 every sample here is the file AIAIC recorded, byte for byte, held by i
         `${name} says it is synthetic`,
       );
   }
+  // AIAIC's live plant answers (R, 16 Dec 2026): each held by the plant manifest, byte for byte, and its recorder's
+  const live = fs
+    .readdirSync(FIXTURES)
+    .filter((n) => /^plant_one_.+\.json$/.test(n) && !n.endsWith(".sample.json"));
+  ok(live.length === 78, `AIAIC's live plant answers: ${live.length}`);
+  for (const name of live) {
+    const row = held["plant_recording_manifest.json"]?.[name];
+    ok(row, `${name} is not named by AIAIC's plant manifest`);
+    const text = fs.readFileSync(path.join(FIXTURES, name), "utf-8").replace(/\r\n/g, "\n");
+    const sha = createHash("sha256").update(text, "utf-8").digest("hex");
+    assert.equal(sha, row.sha256, `${name} is not the file AIAIC recorded`);
+    const doc = JSON.parse(text) as { synthetic?: unknown; _recorded?: { by?: string } };
+    assert.equal(
+      doc._recorded?.by,
+      "reports/handover_tools/record_plant_answers.py --one",
+      `${name}: AIAIC's recorder`,
+    );
+    ok(doc.synthetic !== true, `${name}: a live answer is not synthetic`);
+  }
   // the plant's and the location's manifests name no file that is not here
   for (const manifest of [
-    "plant_recording_manifest.sample.json",
+    "plant_recording_manifest.json",
     "location_recording_manifest.sample.json",
   ])
     for (const name of Object.keys(held[manifest] ?? {}))
-      ok(here.includes(name), `${manifest} names ${name}, which is not here`);
+      ok(fs.existsSync(path.join(FIXTURES, name)), `${manifest} names ${name}, which is not here`);
 });
 
 test("S43 the page's first paint: its title, its four steps and the words that it is reading, never a blank", async () => {

@@ -306,7 +306,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     // the plant check's crisis card (drawn only on AIAIC's crisis answer to a photo; lane PL-ANN, 9 Dec 2026): AIAIC's
     // RECORDED crisis answer, as her reader reads it, its helplines in AIAIC's order, each named by her words
     for (const lang of LANGS) {
-      const raw = recorded(`plant_one_farmer_crisis_${lang}.sample`) as {
+      const raw = recorded(`plant_one_farmer_crisis_${lang}`) as {
         _recorded?: { route?: string };
         answer: Record<string, unknown>;
       };

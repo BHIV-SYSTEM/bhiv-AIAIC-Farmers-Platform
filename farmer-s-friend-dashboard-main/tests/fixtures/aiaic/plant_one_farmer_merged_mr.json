@@ -1,0 +1,304 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "merged",
+  "who": "farmer",
+  "about": "a merged class: the card asks which",
+  "form": {
+   "mode": "one",
+   "lang": "mr"
+  },
+  "photo": {
+   "path": "plant-benchmark/1.jpg",
+   "sha256": "f148f41c7dc5ad896ca1b4cc873006da0067f4f855c4bd5da3cad9b13e5d0ed1",
+   "bytes": 185396,
+   "width": 375,
+   "height": 500
+  },
+  "photos_passed_over": [],
+  "signed_in": null,
+  "switches": {},
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T12:59:07+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "mr",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 375,
+    "height": 500,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "bioclip",
+    "answered_as": "general_open_model",
+    "answer": {
+     "key": "cabbage_cauliflower",
+     "label": "cabbage",
+     "members": [
+      {
+       "key": "cabbage",
+       "name": "कोबी"
+      },
+      {
+       "key": "cauliflower",
+       "name": "फूलकोबी"
+      }
+     ],
+     "confidence": 1.0,
+     "line": null,
+     "low_data": false,
+     "weak_on_produce": false,
+     "declared": null,
+     "name": "कोबी किंवा फूलकोबी",
+     "catalogue_labels": [
+      "cabbage",
+      "cauliflower"
+     ]
+    }
+   },
+   "pest": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "pest_v2",
+    "answered_as": "major",
+    "answer": {
+     "kind": "group",
+     "key": null,
+     "group": "moth_caterpillar",
+     "confidence": 0.6517,
+     "line": 0.5,
+     "low_data": false,
+     "trap": false,
+     "beneficial": false,
+     "name": "पतंग, फुलपाखरे आणि त्यांच्या अळ्या",
+     "off_host": false
+    }
+   },
+   "wilting": {
+    "status": "not_recognised",
+    "reason_code": "cannot_tell",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "mr",
+   "headline": "हे असे रोप दिसते: कोबी किंवा फूलकोबी.",
+   "headline_from": "bioclip",
+   "answered_by_text": "हे उत्तर सर्वसाधारण खुल्या मॉडेलचे आहे: ते आम्ही प्रशिक्षित केलेले नाही.",
+   "lines": [
+    "भारतीय शेतांच्या फोटोंवरील आमच्या चाचणीत, फोटो तपासणीने 'कोबी' म्हटले तेव्हा ते 6 पैकी 5 वेळा बरोबर होते.",
+    "काढणी केलेल्या मालाच्या फोटोंवर तिची चाचणी झालेली नाही."
+   ],
+   "ask_which": {
+    "text": "यांपैकी कोणते आहे?",
+    "members": [
+     {
+      "key": "cabbage",
+      "name": "कोबी"
+     },
+     {
+      "key": "cauliflower",
+      "name": "फूलकोबी"
+     }
+    ]
+   },
+   "not_recognised": false,
+   "not_recognised_next": null,
+   "wilting": {
+    "tone": "grey",
+    "title": "पाने कोमेजलेली दिसतात का?",
+    "headline": "सांगता येत नाही: ही तपासणी फक्त सोयाबीन या पिकावर शिकली आहे, आणि इतर पिकांच्या निरोगी झाडांनाही अनेकदा कोमेजलेली म्हणते.",
+    "lines": [
+     "ही तपासणी 22 ऑक्टोबर 2026 रोजी शिकवली गेली."
+    ],
+    "self_check": "तुमची पाने मलूल दिसत असतील, तर काहीही करण्याआधी तपासा: झाडाजवळ खुरप्याने एक वीत खोल खणा आणि माती बोटांत दाबून पाहा. माती कोरडी असेल आणि भुगा होत असेल, तर झाडांना पाणी कमी पडत असू शकते. माती ओली असेल, तर जास्त पाण्याचा फायदा होणार नाही: पाणी वाढवू नका.",
+    "how_often": "तिने न पाहिलेल्या शेतांच्या चाचणी फोटोंवर (पीक: सोयाबीन) उत्तर दिले तेव्हा ती 10 पैकी सुमारे 7 वेळा बरोबर ठरली. ती कधी न शिकलेल्या पिकाच्या फोटोंवर (पीक: बटाटा) 10 पैकी सुमारे 6 वेळा बरोबर ठरली, आणि तिथे निरोगी झाडांनाही तिने 10 पैकी सुमारे 9 वेळा कोमेजलेली म्हटले.",
+    "untested": "कोबी किंवा फूलकोबी या पिकावर तिची चाचणी झालेली नाही.",
+    "uncalibrated": "ती परदेशात सोयाबीन च्या संपूर्ण झाडांवरील स्थिर कॅमेऱ्यांच्या फोटोंवरून शिकली: तिने भारतातील शेत किंवा एका पानाचा फोनवरील फोटो कधी पाहिलेला नाही. याला निदान नव्हे, फक्त एक संकेत समजा.",
+    "why_line": "गुण एका रेषेच्या वर असेल तेव्हाच ही तपासणी पातळी सांगते. ही रेषा त्यासाठी वेगळ्या ठेवलेल्या 540 फोटोंवर अशी ठरवली की त्यांवर तिची उत्तरे 10 पैकी किमान 9 वेळा बरोबर होती; नव्या फोटोंवर ती कमी वेळा बरोबर ठरली (वर पाहा). हा गुण म्हणजे उत्तर बरोबर असण्याची शक्यता नाही.",
+    "not_for_produce": "ही तपासणी शेतातील झाडांची पाने पाहते. काढणी केलेल्या मालाच्या फोटोवर तिच्या उत्तराला काही अर्थ नाही.",
+    "people": {
+     "text": "अनेक झाडे कोमेजत असतील, ओल्या मातीतही झाडे कोमेजत असतील, तीच झाडे पुढचे दिवस पुन्हा मलूल होत असतील, किंवा सकाळीही ताजी होत नसतील, तर किसान कॉल सेंटरला फोन करा (मोफत): 1800-180-1551, किंवा तुमच्या कृषी विज्ञान केंद्राला विचारा.",
+     "phone": "1800-180-1551"
+    }
+   },
+   "pest": {
+    "tone": "amber",
+    "title": "फोटोत कीटक दिसतो का?",
+    "headline": "या गटातील कीटक या फोटोत असू शकतो: पतंग, फुलपाखरे आणि त्यांच्या अळ्या. नेमका कोणता, हे ही तपासणी सांगू शकत नाही; खर्च करण्यापूर्वी तुमच्या कृषी सहायकाला विचारा.",
+    "answered_by_text": "हे उत्तर आमच्या सर्वात नवीन कीटक तपासणीचे आहे.",
+    "lines": [
+     "तुम्हाला फोटोत किंवा झाडांवर कीटक दिसतो का? पानांच्या खालीही पाहा. तो सापडला नाही, तर या उत्तराला काही अर्थ नाही: कीटक नसलेल्या फोटोवरही ही तपासणी कीटकाचे नाव सांगू शकते.",
+     "नाव आले म्हणून खर्च करण्याचे कारण नाही. ही तपासणी फक्त किडी ओळखते, म्हणून निरुपद्रवी किंवा उपयोगी कीटकालाही किडीचे नाव मिळू शकते. काही करायचे का, हे कीड किती प्रमाणात आहे यावर ठरते: तुमचे कृषी सहायक सांगतील.",
+     "उसाच्या खराब झालेल्या पानांच्या 120 फोटोंपैकी 101 वर तिने कीटक सांगितला. खराब झालेल्या पानावर ती अनेकदा असा कीटक सांगते जो तिथे नसूही शकतो.",
+     "ही तपासणी उभ्या झाडांवरील कीटक पाहते. काढणी केलेल्या मालाच्या किंवा साठवलेल्या धान्याच्या फोटोवर तिच्या उत्तराला काही अर्थ नाही."
+    ],
+    "how_often": "ती ज्या स्रोतातून शिकली त्याबाहेरील 5,349 फोटोंवरील चाचणीत, तिने कीटक सांगितला तेव्हा 10 पैकी सुमारे 2 वेळा योग्य गट ओळखला, आणि 10 पैकी सुमारे 4 वेळा फोटोत कीटक नसल्याची नोंद होती. त्यांपैकी 1,898 फोटोंवर, ज्या संग्रहांवर आमची आधीची कीटक तपासणी तपासली होती, तिने 10 पैकी सुमारे 4 वेळा योग्य गट ओळखला. हे आकडे गटाचे आहेत, नेमक्या कीटकाचे नाहीत.",
+    "uncalibrated": "शेतकऱ्यांच्या स्वतःच्या फोटोंवर तपासलेली नाही: याला निदान नव्हे, फक्त एक संकेत समजा."
+   },
+   "what_it_checks": "हे रोप कोणते दिसते, त्याची पाने कोमेजलेली दिसतात का आणि फोटोत कीटक दिसतो का, एवढेच सांगते. रोग किंवा ठिपके तपासत नाही.",
+   "uncalibrated": "या तपासण्या शेतकऱ्यांच्या स्वतःच्या फोटोंवर तपासलेल्या नाहीत: त्यांच्या उत्तरांना निदान नव्हे, फक्त एक संकेत समजा.",
+   "next_step": {
+    "text": "पिकावर ठिपके, कीड किंवा रोग? किसान कॉल सेंटरला फोन करा (मोफत): 1800-180-1551, किंवा तुमच्या कृषी विज्ञान केंद्राला किंवा तालुका कृषी अधिकाऱ्यांना विचारा.",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "ec448ee1-ba1f-49c8-b8d6-d68320e54089",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "crop_identification",
+     "label": "cabbage_cauliflower",
+     "confidence": 1.0,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "ashwagandha",
+      "bajra",
+      "banana",
+      "brinjal",
+      "cabbage",
+      "carrot",
+      "chilli",
+      "cotton",
+      "custard apple",
+      "garlic",
+      "gram",
+      "groundnut",
+      "jowar",
+      "lemongrass",
+      "lentil",
+      "maize",
+      "mint",
+      "moong",
+      "mustard",
+      "onion",
+      "paddy",
+      "potato",
+      "rice",
+      "safflower",
+      "sesamum",
+      "soybean",
+      "sugarcane",
+      "tomato",
+      "tur",
+      "urad",
+      "wheat",
+      "other_plant",
+      "not_a_plant"
+     ],
+     "correction_names": {
+      "ashwagandha": "अश्वगंधा",
+      "bajra": "बाजरी",
+      "banana": "केळी",
+      "brinjal": "वांगी",
+      "cabbage": "कोबी",
+      "carrot": "गाजर",
+      "chilli": "मिरची",
+      "cotton": "कापूस",
+      "custard apple": "सीताफळ",
+      "garlic": "लसूण",
+      "gram": "हरभरा",
+      "groundnut": "भुईमूग",
+      "jowar": "ज्वारी",
+      "lemongrass": "गवती चहा",
+      "lentil": "मसूर",
+      "maize": "मका",
+      "mint": "पुदिना",
+      "moong": "मूग",
+      "mustard": "मोहरी",
+      "onion": "कांदा",
+      "paddy": "भात",
+      "potato": "बटाटा",
+      "rice": "तांदूळ",
+      "safflower": "करडई",
+      "sesamum": "तीळ",
+      "soybean": "सोयाबीन",
+      "sugarcane": "ऊस",
+      "tomato": "टोमॅटो",
+      "tur": "तूर",
+      "urad": "उडीद",
+      "wheat": "गहू",
+      "other_plant": "दुसरी वनस्पती",
+      "not_a_plant": "वनस्पती नाही"
+     },
+     "record_text": "तपासणीच्या या आवृत्तीला कोणीही रेट केलेले नाही."
+    },
+    {
+     "head": "pest_check",
+     "label": "moth_caterpillar",
+     "confidence": 0.6517,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "american_bollworm",
+      "aphids",
+      "black_cutworm",
+      "diamondback_moth",
+      "grasshoppers_locusts",
+      "green_stink_bug",
+      "no_insect",
+      "semilooper_thysanoplusia",
+      "tobacco_caterpillar",
+      "two_spotted_spider_mite",
+      "aphid",
+      "beetle",
+      "bug",
+      "fly",
+      "grasshopper",
+      "hopper",
+      "mite",
+      "psyllid",
+      "thrips"
+     ],
+     "correction_names": {
+      "american_bollworm": "अमेरिकन बोंडअळी / हरभऱ्यावरील घाटेअळी",
+      "aphids": "मावा (जात ओळखलेली नाही)",
+      "black_cutworm": "काळी कातरी अळी",
+      "diamondback_moth": "चौकोनी ठिपक्यांचा पतंग",
+      "grasshoppers_locusts": "नाकतोडे (जात ओळखलेली नाही)",
+      "green_stink_bug": "हिरवा दुर्गंधी ढेकूण",
+      "no_insect": "कीटक, कोळी किंवा गोगलगाय दिसत नाही",
+      "semilooper_thysanoplusia": "उंटअळी",
+      "tobacco_caterpillar": "तंबाखूची पाने खाणारी अळी (स्पोडोप्टेरा)",
+      "two_spotted_spider_mite": "दोन ठिपक्यांचा लाल कोळी",
+      "aphid": "मावा",
+      "beetle": "भुंगेरे आणि सोंडकिडे (त्यांच्या अळ्यांसह)",
+      "bug": "ढेकूण वर्गातील कीटक (दुर्गंधी ढेकूण, झाडांवरील ढेकूण)",
+      "fly": "माश्या, फळमाश्या आणि मिजमाश्या (त्यांच्या अळ्यांसह)",
+      "grasshopper": "नाकतोडे आणि रातकिडे",
+      "hopper": "तुडतुडे आणि थुंकी कीटक",
+      "mite": "कोळी (माइट)",
+      "psyllid": "सायला (उड्या मारणारे रसशोषक कीटक)",
+      "thrips": "फुलकिडे"
+     },
+     "record_text": "तपासणीच्या या आवृत्तीला कोणीही रेट केलेले नाही."
+    }
+   ],
+   "consent_notice": "हा फोटोही शेअर करा. तो आमच्या स्वतःच्या सर्व्हरवर राहील, वनस्पती-तपासणी तपासण्यासाठी आणि पुढची तपासणी शिकवण्यासाठी; प्रत्येक दुरुस्ती एक व्यक्ती तपासते. तुम्ही तो कधीही मागे घेऊ शकता, आणि तुमचे खाते पुसल्यावर तो पुसला जातो.",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "ec448ee1-ba1f-49c8-b8d6-d68320e54089"
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "not_a_plant",
+  "who": "farmer",
+  "about": "the gate said this is not a plant",
+  "form": {
+   "mode": "one",
+   "lang": "mr"
+  },
+  "photo": {
+   "path": "AQIAIC-Bucketpropagation/AQIAIC publish to bucket-1.png",
+   "sha256": "0bc33399505466aad7d3303a2a27377ab9e54ac3c6401e6676a5b6e7c89cfd2b",
+   "bytes": 122373,
+   "width": 1645,
+   "height": 1045
+  },
+  "photos_passed_over": [
+   {
+    "photo": "plant images/4.jpeg",
+    "lang": "en",
+    "status": 200,
+    "not_kept_because": [
+     "crop_status: 'not_recognised', not 'not_available'",
+     "crop_reason: 'photo_too_blurred', not 'not_a_plant'"
+    ]
+   }
+  ],
+  "signed_in": null,
+  "switches": {},
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T12:59:47+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "mr",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": false,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 1645,
+    "height": 1045,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "not_available",
+    "reason_code": "not_a_plant",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "pest": {
+    "status": "not_available",
+    "reason_code": "not_a_plant",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "wilting": {
+    "status": "not_available",
+    "reason_code": "not_a_plant",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "mr",
+   "headline": "हा रोपाचा फोटो वाटत नाही. रोपाचाच फोटो जवळून काढा.",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": false,
+   "not_recognised_next": null,
+   "wilting": null,
+   "pest": null,
+   "what_it_checks": "हे रोप कोणते दिसते, त्याची पाने कोमेजलेली दिसतात का आणि फोटोत कीटक दिसतो का, एवढेच सांगते. रोग किंवा ठिपके तपासत नाही.",
+   "uncalibrated": "या तपासण्या शेतकऱ्यांच्या स्वतःच्या फोटोंवर तपासलेल्या नाहीत: त्यांच्या उत्तरांना निदान नव्हे, फक्त एक संकेत समजा.",
+   "next_step": {
+    "text": "पिकावर ठिपके, कीड किंवा रोग? किसान कॉल सेंटरला फोन करा (मोफत): 1800-180-1551, किंवा तुमच्या कृषी विज्ञान केंद्राला किंवा तालुका कृषी अधिकाऱ्यांना विचारा.",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "90a740c0-9846-49d8-8c40-e9a592ca8f04",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "bioclip_species",
+     "label": "not_a_plant",
+     "confidence": 0.0,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "ashwagandha",
+      "bajra",
+      "banana",
+      "brinjal",
+      "cabbage",
+      "carrot",
+      "chilli",
+      "cotton",
+      "custard apple",
+      "garlic",
+      "gram",
+      "groundnut",
+      "jowar",
+      "lemongrass",
+      "lentil",
+      "maize",
+      "mint",
+      "moong",
+      "mustard",
+      "onion",
+      "paddy",
+      "potato",
+      "rice",
+      "safflower",
+      "sesamum",
+      "soybean",
+      "sugarcane",
+      "tomato",
+      "tur",
+      "urad",
+      "wheat",
+      "other_plant"
+     ],
+     "correction_names": {
+      "ashwagandha": "अश्वगंधा",
+      "bajra": "बाजरी",
+      "banana": "केळी",
+      "brinjal": "वांगी",
+      "cabbage": "कोबी",
+      "carrot": "गाजर",
+      "chilli": "मिरची",
+      "cotton": "कापूस",
+      "custard apple": "सीताफळ",
+      "garlic": "लसूण",
+      "gram": "हरभरा",
+      "groundnut": "भुईमूग",
+      "jowar": "ज्वारी",
+      "lemongrass": "गवती चहा",
+      "lentil": "मसूर",
+      "maize": "मका",
+      "mint": "पुदिना",
+      "moong": "मूग",
+      "mustard": "मोहरी",
+      "onion": "कांदा",
+      "paddy": "भात",
+      "potato": "बटाटा",
+      "rice": "तांदूळ",
+      "safflower": "करडई",
+      "sesamum": "तीळ",
+      "soybean": "सोयाबीन",
+      "sugarcane": "ऊस",
+      "tomato": "टोमॅटो",
+      "tur": "तूर",
+      "urad": "उडीद",
+      "wheat": "गहू",
+      "other_plant": "दुसरी वनस्पती"
+     },
+     "record_text": "आतापर्यंत 5 पेक्षा कमी लोकांनी हे नाव रेट केले आहे."
+    }
+   ],
+   "consent_notice": "हा फोटोही शेअर करा. तो आमच्या स्वतःच्या सर्व्हरवर राहील, वनस्पती-तपासणी तपासण्यासाठी आणि पुढची तपासणी शिकवण्यासाठी; प्रत्येक दुरुस्ती एक व्यक्ती तपासते. तुम्ही तो कधीही मागे घेऊ शकता, आणि तुमचे खाते पुसल्यावर तो पुसला जातो.",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "90a740c0-9846-49d8-8c40-e9a592ca8f04"
+ }
+}

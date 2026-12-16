@@ -1,0 +1,190 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "told_not_recognised",
+  "who": "farmer",
+  "about": "her crop told: not recognised, her crop stays as she chose it",
+  "form": {
+   "mode": "one",
+   "lang": "en",
+   "crop": "grape"
+  },
+  "photo": {
+   "path": "plant images/2.jpeg",
+   "sha256": "13584fabef6a37471afee3548da77643e365b161cbb2c10c94547cba21fe4f4a",
+   "bytes": 67740,
+   "width": 1000,
+   "height": 666
+  },
+  "photos_passed_over": [],
+  "signed_in": null,
+  "switches": {},
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T13:00:59+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "en",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 1000,
+    "height": 666,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "not_recognised",
+    "reason_code": "no_link_recognised",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "pest": {
+    "status": "recognised",
+    "reason_code": null,
+    "answered_by": "pest_v2",
+    "answered_as": "major",
+    "answer": {
+     "kind": "pest",
+     "key": null,
+     "group": "moth_caterpillar",
+     "confidence": 0.556,
+     "line": 0.5,
+     "low_data": false,
+     "trap": false,
+     "beneficial": false,
+     "name": "moths, butterflies and their caterpillars",
+     "off_host": true
+    }
+   },
+   "wilting": {
+    "status": "not_recognised",
+    "reason_code": "cannot_tell",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "en",
+   "headline": "We could not recognise this plant from this photo.",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": true,
+   "not_recognised_next": "Your crop stays as you chose it.",
+   "wilting": {
+    "tone": "grey",
+    "title": "Do the leaves look wilted?",
+    "headline": "Cannot tell: this check learned on soybean only, and it often calls healthy plants of other crops wilted.",
+    "lines": [
+     "This check was trained on 22 October 2026."
+    ],
+    "self_check": "If your leaves do look limp, check before doing anything: dig down one hand-span beside a plant with a khurpi and press the soil in your fingers. If it is dry and crumbles, the plants may be short of water. If it is wet, more water will not help: do not add water.",
+    "how_often": "On test photos of soybean fields it had not seen, it was right about 7 times in 10 when it gave an answer. On photos of potato, a crop it never learned, it was right about 6 times in 10, and it called healthy plants wilted about 9 times in 10.",
+    "untested": "It has not been tested on grapes.",
+    "uncalibrated": "It learned abroad, from fixed cameras over whole soybean plants: it has never seen an Indian field or a phone photo of one leaf. Treat it as a hint, not a diagnosis.",
+    "why_line": "It names a level only when its score is above a line. The line was set on 540 photos kept aside for that purpose, so that its answers on them were right at least 9 times in 10; on new photos it was right less often (see above). The score is not the chance that it is right.",
+    "not_for_produce": "This check reads leaves on plants in a field. On a photo of harvested produce its answer means nothing.",
+    "people": {
+     "text": "Many plants wilting, wet soil under wilted plants, the same plants drooping again the next days, or no recovery by morning? Call the Kisan Call Centre (free): 1800-180-1551, or ask your Krishi Vigyan Kendra.",
+     "phone": "1800-180-1551"
+    }
+   },
+   "pest": {
+    "tone": "grey",
+    "title": "Is an insect seen in the photo?",
+    "headline": "An insect of this group may be in this photo: moths, butterflies and their caterpillars. This check cannot say which one; ask your agriculture assistant before spending.",
+    "answered_by_text": "Answered by our newest insect check.",
+    "lines": [
+     "Can you see an insect in your photo, or on your plants? Look under the leaves too. If you cannot find one, this answer means nothing: this check can name an insect on a photo that holds none.",
+     "A name is no reason to spend. This check knows only pests, so a harmless or helpful insect can get a pest's name, and whether a pest needs anything depends on how many there are: your agriculture assistant can tell you.",
+     "The exact insect it first thought of is not usually found on grapes, so this answer is weaker than most.",
+     "On 120 photos of damaged sugarcane leaves it said an insect on 101. On a damaged leaf it often names an insect that may not be there.",
+     "This check reads insects on growing plants. On a photo of harvested produce or stored grain its answer means nothing."
+    ],
+    "how_often": "In a test on 5,349 photos from outside the source it learned from, when it said an insect it picked the right group about 2 times in 10, and about 4 times in 10 the photo was labelled as holding no insect. On 1,898 of those photos, from the collections our earlier insect check was tested on, it picked the right group about 4 times in 10. These figures are for the group, not the exact insect.",
+    "uncalibrated": "Not checked on farmers' own photos: treat it as a hint, not a diagnosis."
+   },
+   "what_it_checks": "This names the plant, says whether its leaves look wilted, and says whether an insect is seen in the photo. It does not check for disease or spots.",
+   "uncalibrated": "These checks have not been tested on farmers' own photos: treat their answers as a hint, not a diagnosis.",
+   "next_step": {
+    "text": "Spots, pests or disease on your crop? Call the Kisan Call Centre (free): 1800-180-1551, or ask your Krishi Vigyan Kendra or taluka agriculture officer.",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "5d3773f5-710c-4f2e-8bbe-ae008753101d",
+   "rate_within_minutes": 180,
+   "rateable": [
+    {
+     "head": "pest_check",
+     "label": "moth_caterpillar",
+     "confidence": 0.556,
+     "held_back": false,
+     "record": null,
+     "corrections": [
+      "american_bollworm",
+      "aphids",
+      "black_cutworm",
+      "chilli_thrips",
+      "grasshoppers_locusts",
+      "green_stink_bug",
+      "no_insect",
+      "semilooper_thysanoplusia",
+      "tobacco_caterpillar",
+      "two_spotted_spider_mite",
+      "aphid",
+      "beetle",
+      "bug",
+      "fly",
+      "grasshopper",
+      "hopper",
+      "mite",
+      "psyllid",
+      "thrips"
+     ],
+     "correction_names": {
+      "american_bollworm": "American bollworm / gram pod borer (Helicoverpa armigera)",
+      "aphids": "aphids (species not told apart)",
+      "black_cutworm": "black cutworm (Agrotis ipsilon)",
+      "chilli_thrips": "chilli thrips (Scirtothrips dorsalis)",
+      "grasshoppers_locusts": "grasshoppers (species not told apart)",
+      "green_stink_bug": "southern green stink bug (Nezara viridula)",
+      "no_insect": "no insect, mite or snail visible",
+      "semilooper_thysanoplusia": "semilooper (Thysanoplusia orichalcea)",
+      "tobacco_caterpillar": "tobacco caterpillar (Spodoptera litura)",
+      "two_spotted_spider_mite": "two-spotted spider mite (Tetranychus urticae)",
+      "aphid": "aphids",
+      "beetle": "beetles and weevils (and their grubs)",
+      "bug": "true bugs (stink bugs, plant bugs)",
+      "fly": "flies, fruit flies and midges (and their maggots)",
+      "grasshopper": "grasshoppers and crickets",
+      "hopper": "planthoppers, leafhoppers and spittlebugs",
+      "mite": "mites",
+      "psyllid": "psyllids (jumping plant lice)",
+      "thrips": "thrips"
+     },
+     "record_text": "No ratings for this version of the check."
+    }
+   ],
+   "consent_notice": "Also share this photo. It stays on AIAIC's own server, for checking the plant check and for teaching a next one; a person checks every correction. You can take it back at any time, and it is deleted if you erase your account.",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "5d3773f5-710c-4f2e-8bbe-ae008753101d"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "photo_first_leave",
+  "who": "farmer",
+  "about": "photo-first on, checks=crop: nothing recognised, so the pickers stay as they are",
+  "form": {
+   "mode": "one",
+   "lang": "mr",
+   "checks": "crop",
+   "crops_listed": "grape,onion,tomato"
+  },
+  "photo": {
+   "path": "plant images/2.jpeg",
+   "sha256": "13584fabef6a37471afee3548da77643e365b161cbb2c10c94547cba21fe4f4a",
+   "bytes": 67740,
+   "width": 1000,
+   "height": 666
+  },
+  "photos_passed_over": [],
+  "signed_in": null,
+  "switches": {
+   "AIAIC_PLANT_PHOTO_FIRST": "1"
+  },
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T13:04:13+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "mr",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 1000,
+    "height": 666,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "not_recognised",
+    "reason_code": "no_link_recognised",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "mr",
+   "headline": "या फोटोवरून आम्हाला हे रोप ओळखता आले नाही.",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": true,
+   "not_recognised_next": "यादीतून तुमचे पीक निवडा.",
+   "wilting": null,
+   "pest": null,
+   "what_it_checks": "हे फक्त रोप कोणते दिसते ते सांगते. रोग, कीड, ठिपके किंवा पानांचे कोमेजणे तपासत नाही.",
+   "uncalibrated": "या तपासण्या शेतकऱ्यांच्या स्वतःच्या फोटोंवर तपासलेल्या नाहीत: त्यांच्या उत्तरांना निदान नव्हे, फक्त एक संकेत समजा.",
+   "next_step": {
+    "text": "पिकावर ठिपके, कीड किंवा रोग? किसान कॉल सेंटरला फोन करा (मोफत): 1800-180-1551, किंवा तुमच्या कृषी विज्ञान केंद्राला किंवा तालुका कृषी अधिकाऱ्यांना विचारा.",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "2e4eb759-e086-448a-8866-1e9b747fe0f4",
+   "rate_within_minutes": 180,
+   "rateable": [],
+   "consent_notice": "हा फोटोही शेअर करा. तो आमच्या स्वतःच्या सर्व्हरवर राहील, वनस्पती-तपासणी तपासण्यासाठी आणि पुढची तपासणी शिकवण्यासाठी; प्रत्येक दुरुस्ती एक व्यक्ती तपासते. तुम्ही तो कधीही मागे घेऊ शकता, आणि तुमचे खाते पुसल्यावर तो पुसला जातो.",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "2e4eb759-e086-448a-8866-1e9b747fe0f4",
+  "photo_first": {
+   "correct": "leave",
+   "fill": null,
+   "choices": [],
+   "list_sent": true
+  }
+ }
+}
