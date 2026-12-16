@@ -27,6 +27,10 @@
  *   to press it, only on a secure page while AIAIC's status (and its keep) is on; the point she confirmed let go at a new
  *   press, "Back to the form" and "Try again", given to the advice her form asks for the place she confirmed, starting
  *   only that advice's trips (`/result`, `/advice/<service>`), and let go when she leaves them (L7: never on her phone).
+ * - L25-L26, LANE LOC-DESIGN'S REVIEW (14 Dec 2026): every spinner, pulse and slide in her location parts waits for
+ *   `motion-safe:` (A1, A3); her account menu's place on her screen, as wide as its lines need (A4); and the same
+ *   review's parts of L7 (each step drawn anew with her kit's slide, a choice's sources joined with "; ") and of L15
+ *   (both found: the focus on the district field, now filled).
  *
  * NOTHING LEAVES THIS MACHINE: the only server any call reaches is this suite's stand-in on 127.0.0.1; every other
  * connection and `fetch` is refused and kept, and a test that met one fails (L1 meets two on purpose, and says so). No
@@ -1052,8 +1056,29 @@ function suite(app: App, window: Window & typeof globalThis) {
         await press(m.container, "loc-open");
         await until("the photo step", () => Boolean(by(m.container, "loc-photo-step")));
         assert.equal(named("getButtonCrop").length, 1, "the switch read at her press");
+        // each step drawn anew with her step kit's own motion (LOC-DESIGN's review, A1): the photo, the place, the
+        // confirm step, the crop and what was found, each a new part carrying the kit's motion-safe classes
+        const MOTION = [
+          "motion-safe:animate-in",
+          "motion-safe:fade-in",
+          "motion-safe:slide-in-from-top-2",
+          "motion-safe:duration-200",
+        ];
+        const slides = (step: string) => {
+          const el = by(m.container, "loc-view") as HTMLElement | null;
+          ok(el && el.getAttribute("data-step") === step, `the ${step} step's own part`);
+          const classes = (el?.className ?? "").split(/\s+/);
+          ok(
+            MOTION.every((c) => classes.includes(c)),
+            `the ${step} step slides in, motion-safe (${el?.className})`,
+          );
+          return el;
+        };
+        const photoPart = slides("photo");
         await choosePhoto(m.container);
         await until("the notice", () => Boolean(by(m.container, "loc-notice-use")));
+        const placePart = slides("place");
+        ok(placePart !== photoPart, "the place step drawn anew");
         ok(by(m.container, "loc-photo-taken"), "her photo is said taken");
         assert.equal(geo.asked.length, 0, "the browser not asked before her press on the notice");
         assert.equal(
@@ -1098,6 +1123,23 @@ function suite(app: App, window: Window & typeof globalThis) {
           by(m.container, "loc-attribution")?.textContent?.includes("OpenStreetMap"),
           "the attribution",
         );
+        // each choice's sources and the attribution joined with "; ", never a middle dot (LOC-DESIGN's review, A5)
+        const confirmPart = slides("confirm");
+        ok(confirmPart !== placePart, "the confirm step drawn anew");
+        ok(
+          !(confirmPart?.textContent ?? "").includes("\u00b7"),
+          "no middle dot on the confirm step",
+        );
+        ok(
+          (by(m.container, "loc-attribution")?.textContent ?? "").includes("; "),
+          "the attribution joined with a semicolon",
+        );
+        ok(
+          (confirmPart?.textContent ?? "").includes(
+            `${words("en", "aiaic.location.from.geoapify")}; ${words("en", "aiaic.location.from.aiaic_places_plain")}`,
+          ),
+          "a choice's two sources joined with a semicolon",
+        );
         const box = by(m.container, "loc-keep-box") as HTMLInputElement | null;
         ok(box && !box.checked, "the keep box, unticked");
         const notes = [...m.container.querySelectorAll('[data-testid="loc-notes"] li')].map((li) =>
@@ -1110,6 +1152,8 @@ function suite(app: App, window: Window & typeof globalThis) {
         );
         await press(m.container, "loc-confirm-use");
         await until("the crop step", () => Boolean(by(m.container, "pf-correct")));
+        const cropPart = slides("crop");
+        ok(cropPart !== confirmPart, "the crop step drawn anew");
         const check = named("checkButtonCrop")[0]?.data;
         ok(check, "her photo checked");
         assert.deepEqual(
@@ -1121,6 +1165,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         ok(String(check["image"]).startsWith("data:image/"), "her photo");
         await press(m.container, "pf-correct");
         await until("the indicator", () => Boolean(by(m.container, "loc-done")));
+        ok(slides("done") !== cropPart, "what was found drawn anew");
         assert.deepEqual(
           rowOf(m.container, "crop"),
           {
@@ -2166,6 +2211,13 @@ function suite(app: App, window: Window & typeof globalThis) {
         );
         none(by(m.container, "ask-fill-place"), "no line at the district");
         none(by(m.container, "ask-fill-crop"), "no line at the crop");
+        // the steps closed: the focus on the district field, now filled, never left on the page's body (LOC-DESIGN's
+        // review, A2)
+        const first = document.getElementById("ask-district")?.querySelector("button");
+        ok(
+          first && document.activeElement === first,
+          "both found: the focus on the district, filled",
+        );
       } finally {
         await m.unmount();
       }
@@ -3347,6 +3399,41 @@ function suite(app: App, window: Window & typeof globalThis) {
       [...walkSrc()].filter((f) => sourceOf(f).includes("forAdvice={")).sort(),
       ["routes/advice.$service.tsx", "routes/result.tsx"],
       "only an advice's pages give a trip card an advice",
+    );
+  });
+
+  // ============================================================================ L25: LOC-DESIGN's review
+
+  test("L25 her location's motion only where her phone allows it (LOC-DESIGN's review, A1 and A3): every spinner, pulse and slide in her location parts (`components/farm/location/`) waits for `motion-safe:`, so her phone's reduced-motion setting stops it", () => {
+    const parts = [...walkSrc()].filter((f) => f.startsWith("components/farm/location/"));
+    ok(parts.includes("components/farm/location/StartFromPhoto.tsx"), "her location parts read");
+    for (const f of parts) {
+      const bare = sourceOf(f).match(/(?<![\w:-])animate-(?:spin|pulse|bounce|ping|in)\b/g) ?? [];
+      assert.deepEqual(bare, [], `${f}: motion with no motion-safe:`);
+    }
+  });
+
+  test("L26 her account menu's place stays on her screen (LOC-DESIGN's review, A4): the menu as wide as her place's lines need (`w-72`, never wider than her screen less its margins) and, on a phone, placed from her header's right group (TopNav's `relative`), the chip's own box placing it only from `sm` up: a menu that wide placed from the chip ran off a 360 px screen's left edge by 24 to 45 px (the lane's layout probe, 14 Dec 2026)", () => {
+    const chip = sourceOf("components/farm/AccountChip.tsx").replace(/\r\n/g, "\n");
+    const nav = sourceOf("components/farm/TopNav.tsx").replace(/\r\n/g, "\n");
+    const box = chip.match(
+      /const name = me\.data[^\n]*\n\s*return \(\n\s*<div className="([^"]*)">/,
+    )?.[1];
+    assert.equal(box, "sm:relative", "the chip's own box places her menu only from sm up");
+    const menu =
+      chip
+        .match(/<div className="(absolute [^"]*)">\n\s*<p className="px-2 pb-2/)?.[1]
+        ?.split(/\s+/) ?? [];
+    const want = ["absolute", "right-0", "top-full", "w-72", "max-w-[calc(100vw-1.5rem)]"];
+    ok(
+      want.every((c) => menu.includes(c)),
+      `her menu's width and place (${menu.join(" ")})`,
+    );
+    const group =
+      nav.match(/<div className="([^"]*)">\n\s*<AccountChip \/>/)?.[1]?.split(/\s+/) ?? [];
+    ok(
+      group.includes("relative"),
+      `her header's right group places her menu on a phone (${group.join(" ")})`,
     );
   });
 }

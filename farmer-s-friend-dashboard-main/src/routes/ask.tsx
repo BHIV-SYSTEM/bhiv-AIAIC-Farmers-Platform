@@ -228,7 +228,9 @@ function AskForm() {
   }, []);
 
   /** "Start from a photo and my location" closed onto the form: what she confirmed, through the form's own setters; a
-   *  part not found left empty (no earlier choice comes back in its box), the focus on the first empty field. */
+   *  part not found left empty (no earlier choice comes back in its box), the focus on the first empty field; with both
+   *  found, on the district field, now filled (LOC-DESIGN's review, A2: the steps have closed, and the focus is never
+   *  left on the page's body). */
   const located = (r: Located) => {
     const p = r.place.status === "found" && r.place.state && r.place.district ? r.place : null;
     const found = r.crop.status === "found" && r.crop.label ? r.crop.label : "";
@@ -243,13 +245,12 @@ function AskForm() {
     }
     setCrop(found);
     setMissing({ place: !p, crop: !found });
-    const first = !p ? "ask-district" : !found ? "ask-crop" : null;
-    if (first)
-      window.setTimeout(() => {
-        const box = document.getElementById(first)?.querySelector<HTMLButtonElement>("button");
-        box?.focus();
-        box?.scrollIntoView?.({ block: "center" });
-      }, 0);
+    const first = p && !found ? "ask-crop" : "ask-district";
+    window.setTimeout(() => {
+      const box = document.getElementById(first)?.querySelector<HTMLButtonElement>("button");
+      box?.focus();
+      box?.scrollIntoView?.({ block: "center" });
+    }, 0);
   };
 
   const toggle = (service: Service) => {

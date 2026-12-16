@@ -104,7 +104,7 @@ export function AccountChip() {
   }
   const name = me.data.displayName || me.data.username || "";
   return (
-    <div className="relative">
+    <div className="sm:relative">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -122,7 +122,10 @@ export function AccountChip() {
       {open ? (
         <>
           <div className="fixed inset-0 z-50 bg-black/20" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full z-50 mt-1 min-w-44 rounded-2xl border-2 border-border bg-card p-2 shadow-lg">
+          {/* as wide as her place's lines need (LOC-DESIGN's review, A4), never wider than her screen less its margins;
+              on a phone placed from her header's right group (TopNav), so it stays on her screen; from sm up, from
+              this chip */}
+          <div className="absolute right-0 top-full z-50 mt-1 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border-2 border-border bg-card p-2 shadow-lg">
             <p className="px-2 pb-2 text-xs font-semibold text-muted-foreground">
               {t("aiaic.account.signed_in_as", { name })}
             </p>

@@ -446,6 +446,19 @@ export function StartFromPhoto({
             ? t("aiaic.location.confirm.title")
             : t("aiaic.location.place.title");
   const labels = check?.list.map((c) => c.crop) ?? [];
+  // THE NEXT STEP SLIDES IN (the owner's rule of 11 Nov 2026; LOC-DESIGN's review, A1): each step's part, its title and
+  // body, is drawn anew when the step changes, with her step kit's own motion (`kit/StepFlow.tsx`), so its slide answers
+  // her press once; none under her phone's reduced-motion setting (`motion-safe:`). A status within a step moves
+  // nothing: the photo with its reading line, the place with "asking" and "finding", the crop with "checking" and a
+  // crisis answer (the crisis card arrives with no motion of its own).
+  const view =
+    phase === "reading" || phase === "photo"
+      ? "photo"
+      : phase === "place" || phase === "asking" || phase === "locating"
+        ? "place"
+        : phase === "checking" || phase === "crop" || phase === "crisis"
+          ? "crop"
+          : phase;
 
   return (
     <section
@@ -453,172 +466,180 @@ export function StartFromPhoto({
       data-phase={phase}
       className="space-y-4 rounded-3xl border-2 border-primary/40 bg-card p-4 sm:p-5"
     >
-      <h2
-        ref={heading}
-        tabIndex={-1}
-        data-testid="loc-step"
-        className="flex items-center gap-2 break-words text-lg font-extrabold outline-none sm:text-xl"
+      <div
+        key={view}
+        data-testid="loc-view"
+        data-step={view}
+        className="space-y-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-200"
       >
-        <MapPin aria-hidden className="size-5 shrink-0 text-primary" />
-        <span className="min-w-0 flex-1 break-words">{stepTitle}</span>
-      </h2>
+        <h2
+          ref={heading}
+          tabIndex={-1}
+          data-testid="loc-step"
+          className="flex items-center gap-2 break-words text-lg font-extrabold outline-none sm:text-xl"
+        >
+          <MapPin aria-hidden className="size-5 shrink-0 text-primary" />
+          <span className="min-w-0 flex-1 break-words">{stepTitle}</span>
+        </h2>
 
-      {phase === "reading" ? (
-        <Working text={t("aiaic.location.photo.checking_on")} testid="loc-reading" />
-      ) : null}
+        {phase === "reading" ? (
+          <Working text={t("aiaic.location.photo.checking_on")} testid="loc-reading" />
+        ) : null}
 
-      {phase === "photo" ? (
-        <div className="space-y-3" data-testid="loc-photo-step">
-          <p className="break-words text-sm text-foreground/80 sm:text-base">
-            {t("aiaic.location.photo.lead")}
-          </p>
-          <PhotoPick testid="loc-photo" onPick={(file) => void takePhoto(file)} />
-          <button
-            type="button"
-            data-testid="loc-photo-skip"
-            onClick={() => {
-              setCrop({ status: "skipped", why: "no_photo" });
-              setPhase("place");
-            }}
-            className="min-h-12 w-full rounded-2xl border-2 border-border bg-card px-4 text-base font-bold hover:bg-muted"
-          >
-            {t("aiaic.location.photo.skip")}
-          </button>
-        </div>
-      ) : null}
-
-      {phase === "place" || phase === "asking" || phase === "locating" ? (
-        <div className="space-y-3" data-testid="loc-place">
-          {crop?.why === "off" && !photo ? (
-            <p className="break-words text-sm text-foreground/80" data-testid="loc-photo-off">
-              {t("aiaic.location.photo.off")}
+        {phase === "photo" ? (
+          <div className="space-y-3" data-testid="loc-photo-step">
+            <p className="break-words text-sm text-foreground/80 sm:text-base">
+              {t("aiaic.location.photo.lead")}
             </p>
-          ) : null}
-          {photo ? (
-            <p
-              className="break-words text-sm font-semibold text-foreground/80"
-              data-testid="loc-photo-taken"
+            <PhotoPick testid="loc-photo" onPick={(file) => void takePhoto(file)} />
+            <button
+              type="button"
+              data-testid="loc-photo-skip"
+              onClick={() => {
+                setCrop({ status: "skipped", why: "no_photo" });
+                setPhase("place");
+              }}
+              className="min-h-12 w-full rounded-2xl border-2 border-border bg-card px-4 text-base font-bold hover:bg-muted"
             >
-              {t("aiaic.location.photo.taken")}
-            </p>
-          ) : null}
-          {noticeChanged ? (
-            <p
-              role="alert"
-              className="break-words text-sm font-semibold"
-              data-testid="loc-notice-changed"
-            >
-              {t("aiaic.location.notice.changed")}
-            </p>
-          ) : null}
-          {shownNotice ? (
-            <LocationNotice
-              notice={shownNotice}
-              busy={phase !== "place"}
-              onUse={(shown) => void shareLocation(shown)}
-              onChoose={chooseMyself}
-            />
-          ) : read.failed ? (
-            <div className="space-y-2" role="alert" data-testid="loc-notice-failed">
-              <p className="break-words text-sm font-semibold">
-                {t("aiaic.location.notice.failed")}
+              {t("aiaic.location.photo.skip")}
+            </button>
+          </div>
+        ) : null}
+
+        {phase === "place" || phase === "asking" || phase === "locating" ? (
+          <div className="space-y-3" data-testid="loc-place">
+            {crop?.why === "off" && !photo ? (
+              <p className="break-words text-sm text-foreground/80" data-testid="loc-photo-off">
+                {t("aiaic.location.photo.off")}
               </p>
+            ) : null}
+            {photo ? (
+              <p
+                className="break-words text-sm font-semibold text-foreground/80"
+                data-testid="loc-photo-taken"
+              >
+                {t("aiaic.location.photo.taken")}
+              </p>
+            ) : null}
+            {noticeChanged ? (
+              <p
+                role="alert"
+                className="break-words text-sm font-semibold"
+                data-testid="loc-notice-changed"
+              >
+                {t("aiaic.location.notice.changed")}
+              </p>
+            ) : null}
+            {shownNotice ? (
+              <LocationNotice
+                notice={shownNotice}
+                busy={phase !== "place"}
+                onUse={(shown) => void shareLocation(shown)}
+                onChoose={chooseMyself}
+              />
+            ) : read.failed ? (
+              <div className="space-y-2" role="alert" data-testid="loc-notice-failed">
+                <p className="break-words text-sm font-semibold">
+                  {t("aiaic.location.notice.failed")}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => placeDone({ status: "failed", why: "unavailable" })}
+                  className="min-h-12 w-full rounded-2xl border-2 border-border bg-card px-4 text-base font-bold hover:bg-muted"
+                  data-testid="loc-go-on"
+                >
+                  {t("aiaic.location.keep.continue")}
+                </button>
+              </div>
+            ) : (
+              <Working text={t("aiaic.location.place.reading")} testid="loc-notice-reading" />
+            )}
+            {phase === "asking" ? (
+              <Working text={t("aiaic.location.place.asking")} testid="loc-asking" />
+            ) : null}
+            {phase === "locating" ? (
+              <Working text={t("aiaic.location.place.finding")} testid="loc-locating" />
+            ) : null}
+          </div>
+        ) : null}
+
+        {phase === "confirm" && answer ? (
+          <Confirm
+            key={confirmKey}
+            answer={answer.a}
+            keepLabel={
+              status.keep_enabled === true && shownNotice ? keepWords(shownNotice, signedIn) : null
+            }
+            keepError={keepError ? t(keepError) : null}
+            busy={busy}
+            onUse={(p, keep) => void confirmPlace(p, keep)}
+            onChoose={chooseMyself}
+            onGoOn={answerFails}
+          />
+        ) : null}
+
+        {phase === "checking" ? <Working text={t("plant.working")} testid="loc-checking" /> : null}
+
+        {phase === "crisis" && crisis ? (
+          <div role="alert" data-testid="loc-crisis">
+            <PlantCrisisCard crisis={crisis.crisis} />
+          </div>
+        ) : null}
+
+        {phase === "crop" && check ? (
+          <div className="space-y-3" data-testid="loc-crop">
+            <PhotoFirstAnswer
+              card={check.card}
+              listed={crop ? [] : labels}
+              nameOf={nameOf}
+              onFill={chooseCrop}
+            />
+            {!crop && check.list.length > 0 ? (
+              <AnotherCrop
+                list={check.list}
+                value={another}
+                onChange={setAnother}
+                onUse={chooseCrop}
+              />
+            ) : null}
+            {crop ? (
               <button
                 type="button"
-                onClick={() => placeDone({ status: "failed", why: "unavailable" })}
+                onClick={() => setPhase("done")}
+                data-testid="loc-crop-go-on"
                 className="min-h-12 w-full rounded-2xl border-2 border-border bg-card px-4 text-base font-bold hover:bg-muted"
-                data-testid="loc-go-on"
               >
                 {t("aiaic.location.keep.continue")}
               </button>
-            </div>
-          ) : (
-            <Working text={t("aiaic.location.place.reading")} testid="loc-notice-reading" />
-          )}
-          {phase === "asking" ? (
-            <Working text={t("aiaic.location.place.asking")} testid="loc-asking" />
-          ) : null}
-          {phase === "locating" ? (
-            <Working text={t("aiaic.location.place.finding")} testid="loc-locating" />
-          ) : null}
-        </div>
-      ) : null}
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setCrop({ status: "skipped", why: "myself" });
+                  setPhase("done");
+                }}
+                data-testid="loc-crop-myself"
+                className="min-h-12 w-full rounded-2xl border-2 border-border bg-card px-4 text-base font-bold hover:bg-muted"
+              >
+                {t("aiaic.location.choose_myself")}
+              </button>
+            )}
+          </div>
+        ) : null}
 
-      {phase === "confirm" && answer ? (
-        <Confirm
-          key={confirmKey}
-          answer={answer.a}
-          keepLabel={
-            status.keep_enabled === true && shownNotice ? keepWords(shownNotice, signedIn) : null
-          }
-          keepError={keepError ? t(keepError) : null}
-          busy={busy}
-          onUse={(p, keep) => void confirmPlace(p, keep)}
-          onChoose={chooseMyself}
-          onGoOn={answerFails}
-        />
-      ) : null}
-
-      {phase === "checking" ? <Working text={t("plant.working")} testid="loc-checking" /> : null}
-
-      {phase === "crisis" && crisis ? (
-        <div role="alert" data-testid="loc-crisis">
-          <PlantCrisisCard crisis={crisis.crisis} />
-        </div>
-      ) : null}
-
-      {phase === "crop" && check ? (
-        <div className="space-y-3" data-testid="loc-crop">
-          <PhotoFirstAnswer
-            card={check.card}
-            listed={crop ? [] : labels}
-            nameOf={nameOf}
-            onFill={chooseCrop}
+        {phase === "done" ? (
+          <Indicator
+            located={{
+              crop: crop ?? { status: "skipped", why: "no_photo" },
+              place: place ?? { status: "skipped", why: "myself" },
+            }}
+            kept={kept}
+            onFinish={finish}
+            onAgain={() => void press()}
           />
-          {!crop && check.list.length > 0 ? (
-            <AnotherCrop
-              list={check.list}
-              value={another}
-              onChange={setAnother}
-              onUse={chooseCrop}
-            />
-          ) : null}
-          {crop ? (
-            <button
-              type="button"
-              onClick={() => setPhase("done")}
-              data-testid="loc-crop-go-on"
-              className="min-h-12 w-full rounded-2xl border-2 border-border bg-card px-4 text-base font-bold hover:bg-muted"
-            >
-              {t("aiaic.location.keep.continue")}
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                setCrop({ status: "skipped", why: "myself" });
-                setPhase("done");
-              }}
-              data-testid="loc-crop-myself"
-              className="min-h-12 w-full rounded-2xl border-2 border-border bg-card px-4 text-base font-bold hover:bg-muted"
-            >
-              {t("aiaic.location.choose_myself")}
-            </button>
-          )}
-        </div>
-      ) : null}
-
-      {phase === "done" ? (
-        <Indicator
-          located={{
-            crop: crop ?? { status: "skipped", why: "no_photo" },
-            place: place ?? { status: "skipped", why: "myself" },
-          }}
-          kept={kept}
-          onFinish={finish}
-          onAgain={() => void press()}
-        />
-      ) : (
+        ) : null}
+      </div>
+      {phase !== "done" ? (
         <button
           type="button"
           onClick={cancel}
@@ -627,7 +648,7 @@ export function StartFromPhoto({
         >
           {t("aiaic.location.cancel")}
         </button>
-      )}
+      ) : null}
     </section>
   );
 }
@@ -639,7 +660,7 @@ function Working({ text, testid }: { text: string; testid: string }) {
       className="flex items-center gap-2 text-base font-semibold"
       data-testid={testid}
     >
-      <Loader2 aria-hidden className="size-5 shrink-0 animate-spin" />
+      <Loader2 aria-hidden className="size-5 shrink-0 motion-safe:animate-spin" />
       <span className="min-w-0 flex-1 break-words">{text}</span>
     </p>
   );
@@ -767,7 +788,7 @@ function Confirm({
         if (f === "carved_district") return t("aiaic.location.from.carved_district");
         return t("aiaic.location.from.nearest_district_centre");
       })
-      .join(" · ");
+      .join("; ");
   const use = () => {
     const d = districts.find((x) => x.district_key === district);
     if (!d || !state) {
@@ -912,7 +933,7 @@ function Confirm({
         >
           {attribution.map((a, i) => (
             <span key={a.text}>
-              {i > 0 ? " · " : ""}
+              {i > 0 ? "; " : ""}
               {a.url && /^https:\/\//.test(a.url) ? (
                 <a href={a.url} target="_blank" rel="noopener noreferrer" className="underline">
                   {a.text}
