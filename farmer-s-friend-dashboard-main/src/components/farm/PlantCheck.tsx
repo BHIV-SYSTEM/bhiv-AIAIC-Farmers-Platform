@@ -772,7 +772,7 @@ function RateOne({
             ) : null}
             <ChoiceStep<Verdict>
               label={t("plant.rate.ask")}
-              className="grid grid-cols-1 gap-2 min-[350px]:grid-cols-3"
+              className="grid grid-cols-1 gap-2 min-[350px]:grid-cols-2 sm:grid-cols-3"
               choices={VERDICTS.map((v) => ({
                 value: v,
                 label: t(VERDICT_WORDS[v]),

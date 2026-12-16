@@ -3208,6 +3208,61 @@ function suite(app: App, window: Window & typeof globalThis) {
     ])
       ok(item.includes(part), `her guide's item on her bound says ${part}`);
   });
+
+  test("P21 her rating's three answers at phone width (lane PL-R's walk, 16 Dec 2026: drawn three to a row from 350 px, at 360 px 'Wrong' read 'Wro / ng' and the Marathi 'बरोबर' read 'बरोब / र'): the verdicts' group is her kit's three-choice grid, one column under 350 px, two from 350 px and three only from 640 px (`sm`), as her sale's and her storage's three-choice steps are; jsdom draws no layout, so the group's classes are held here, and the walk saw the words whole", async () => {
+    await learn();
+    const GRID = ["grid", "grid-cols-1", "gap-2", "min-[350px]:grid-cols-2", "sm:grid-cols-3"];
+    const at = '[data-testid="plant-rate-step-verdict"] [data-kit="choices"]';
+    for (const lang of LANGS) {
+      const card = read(`plant_one_farmer_named_${lang}`);
+      ok(card.kind === "card" && card.rating, `${lang}: a card she may rate`);
+      if (card.kind !== "card" || !card.rating) continue;
+      window.localStorage.clear();
+      asked.length = 0;
+      answer = (fn) =>
+        fn === "analyzePlantPhoto"
+          ? card
+          : fn === "whoAmI"
+            ? {
+                signedIn: false,
+                username: null,
+                displayName: null,
+                signedOutNote: false,
+                erasedNote: false,
+              }
+            : null;
+      await inStart(async () => {
+        const page = await mount(lang, () =>
+          h(app.card.PlantCheck, { crop: "onion", state: "mh" }),
+        );
+        try {
+          await choosePhoto(page.container);
+          await until("her rating's three answers", () => !!page.container.querySelector(at));
+          const group = page.container.querySelector(at) as HTMLElement;
+          assert.deepEqual(
+            [...group.classList],
+            GRID,
+            `${lang}: the verdicts' group is her kit's three-choice grid`,
+          );
+          assert.deepEqual(
+            testids(group),
+            ["plant-rate-right", "plant-rate-wrong", "plant-rate-not_sure"],
+            `${lang}: Right, Wrong and Not sure, in that order`,
+          );
+        } finally {
+          await page.unmount();
+        }
+      });
+    }
+    for (const file of [
+      "components/farm/aiaic/AiaicSellForm.tsx",
+      "components/farm/aiaic/storage/StorageSteps.tsx",
+    ])
+      ok(
+        codeOf(file).includes(`"${GRID.join(" ")}"`),
+        `${file}: her other three-choice steps draw the same grid`,
+      );
+  });
 }
 
 // ------------------------------------------------------------------------------------------------ run
