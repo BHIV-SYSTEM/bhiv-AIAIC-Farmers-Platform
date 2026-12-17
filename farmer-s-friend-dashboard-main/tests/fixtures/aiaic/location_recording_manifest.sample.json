@@ -1,0 +1,540 @@
+{
+  "synthetic": true,
+  "aiaic_commit": "5e70dcf6",
+  "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+  "files": {
+    "location_status_on.sample.json": {
+      "route": "GET /places/locate/status",
+      "request": {
+        "method": "GET",
+        "path": "/places/locate/status"
+      },
+      "status": 200,
+      "sha256": "f5e6a8864f9d25067836bf1d48109669b40129d51f92d02c3e3719ba602242e6",
+      "bytes": 1223
+    },
+    "location_status_off.sample.json": {
+      "route": "GET /places/locate/status",
+      "request": {
+        "method": "GET",
+        "path": "/places/locate/status"
+      },
+      "status": 200,
+      "sha256": "3953f4e5aa5695d10e105a3373de1efd03ea0aa94d494b5300ec62717a5b819e",
+      "bytes": 1015
+    },
+    "location_status_keep_off.sample.json": {
+      "route": "GET /places/locate/status",
+      "request": {
+        "method": "GET",
+        "path": "/places/locate/status"
+      },
+      "status": 200,
+      "sha256": "5d7976ea57c14fdcfd0ab9d22146f0e8dfb57e5dcb0f8102dc9fda31947e23ba",
+      "bytes": 1230
+    },
+    "location_notice_en.sample.json": {
+      "route": "GET /places/locate/notice",
+      "request": {
+        "method": "GET",
+        "path": "/places/locate/notice",
+        "query": {
+          "lang": "en"
+        }
+      },
+      "status": 200,
+      "sha256": "c910565b50d221b3cac17f02926159891edacb2307b2bb400707d1a052cdd1b2",
+      "bytes": 10793
+    },
+    "location_notice_mr.sample.json": {
+      "route": "GET /places/locate/notice",
+      "request": {
+        "method": "GET",
+        "path": "/places/locate/notice",
+        "query": {
+          "lang": "mr"
+        }
+      },
+      "status": 200,
+      "sha256": "3e1061a5377f42fe237b631e3cdf74665b384e7dea818c1f8c26c04ffd5b5490",
+      "bytes": 33245
+    },
+    "location_notice_hi.sample.json": {
+      "route": "GET /places/locate/notice",
+      "request": {
+        "method": "GET",
+        "path": "/places/locate/notice",
+        "query": {
+          "lang": "hi"
+        }
+      },
+      "status": 200,
+      "sha256": "672f5b1971a823771fdcecebfad6d77a39377fa5ee40598559f3be8ce4fe640d",
+      "bytes": 32722
+    },
+    "location_locate_agree_farmer_en.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "lat": 16.13,
+          "lon": 73.68,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "en",
+          "purpose": "use_once",
+          "accuracy_m": 50,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 200,
+      "sha256": "ddb10946dea4e23984eb6fb14d2b0a5fc0e217f8c2e63f69ccf025fea2fe196c",
+      "bytes": 6332
+    },
+    "location_locate_agree_farmer_mr.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "lat": 16.13,
+          "lon": 73.68,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "mr",
+          "purpose": "use_once",
+          "accuracy_m": 50,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 200,
+      "sha256": "b22fa762af336c4a0cf77313d795a9081b56514b2b491d8179397ae7f9303706",
+      "bytes": 6856
+    },
+    "location_locate_agree_farmer_hi.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "lat": 16.13,
+          "lon": 73.68,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "hi",
+          "purpose": "use_once",
+          "accuracy_m": 50,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 200,
+      "sha256": "272e1d0eef9713e46898d4cc865aec1c42d5fcf0851359ee7a8deb7491842e8e",
+      "bytes": 6825
+    },
+    "location_locate_agree_operator_en.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "dashboard"
+        },
+        "body": {
+          "lat": 16.13,
+          "lon": 73.68,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "en",
+          "purpose": "use_once",
+          "accuracy_m": 50,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 200,
+      "sha256": "f0bf773d54f968e5f86a9b89ae87be9905ccd55d8c1d83970fcd6c03b4922d57",
+      "bytes": 6333
+    },
+    "location_locate_differ_farmer_en.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "lat": 19.076,
+          "lon": 72.878,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "en",
+          "purpose": "use_once",
+          "accuracy_m": 5,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 200,
+      "sha256": "2f517f8cb8b522bbc13a6df7d0747d0ba68ee98303d3e5e5f823fb992efac7a9",
+      "bytes": 6960
+    },
+    "location_locate_alone_farmer_en.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "lat": 20.08,
+          "lon": 74.107,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "en",
+          "purpose": "use_once",
+          "accuracy_m": 30,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 200,
+      "sha256": "a83b3dd808be2654b3d4d7313387d2552afb8a692ce6bfee28b19d1bc883ded9",
+      "bytes": 6251
+    },
+    "location_locate_coarse_farmer_en.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "lat": 16.13,
+          "lon": 73.68,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "en",
+          "purpose": "use_once",
+          "accuracy_m": 2500,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 200,
+      "sha256": "cde6693d978b46a5db7d6e8d433dfe2e4fa744557df2c6a018dccb18d4982568",
+      "bytes": 6498
+    },
+    "location_locate_mp_farmer_en.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "lat": 22.72,
+          "lon": 75.86,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "en",
+          "purpose": "use_once",
+          "accuracy_m": 5,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 200,
+      "sha256": "da9a5f6f9a2fb61e326cf6a9a7ba22ad4cbec37e1c00aed7ab16fdff2510b279",
+      "bytes": 4162
+    },
+    "location_locate_outside_farmer_en.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "lat": 28.614,
+          "lon": 77.209,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "en",
+          "purpose": "use_once",
+          "accuracy_m": 5,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 200,
+      "sha256": "101c598fa653e47fb2ccbd8aaf6f4f760cc89d2f19b5dabcfbf6fba3f7adb08e",
+      "bytes": 2702
+    },
+    "location_locate_notice_changed_farmer_en.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "lat": 20.08,
+          "lon": 74.107,
+          "notice_version": "n-000000000000",
+          "lang": "en",
+          "purpose": "use_once",
+          "accuracy_m": 12,
+          "device_id": "sample-device-locweb-only"
+        }
+      },
+      "status": 409,
+      "sha256": "cdd647f2082cfd1d7f15443305a53bdc7313c92f2b94c685e2ff72d6418abe77",
+      "bytes": 11878
+    },
+    "location_locate_device_id_needed_operator_en.sample.json": {
+      "route": "POST /places/locate",
+      "request": {
+        "method": "POST",
+        "path": "/places/locate",
+        "headers": {
+          "X-AIAIC-Channel": "dashboard"
+        },
+        "body": {
+          "lat": 20.08,
+          "lon": 74.107,
+          "notice_version": "n-995e5b592cfd",
+          "lang": "en",
+          "purpose": "use_once",
+          "accuracy_m": 12
+        }
+      },
+      "status": 422,
+      "sha256": "0a1d557d703e4055f34de4a34b8a87791015e926dd0178e84b33cdf50d50499c",
+      "bytes": 1215
+    },
+    "location_estimate_from_point_farmer_en.sample.json": {
+      "route": "POST /transport/estimate",
+      "request": {
+        "method": "POST",
+        "path": "/transport/estimate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "state": "mh",
+          "district": "Nashik",
+          "mandi": "Lasalgaon",
+          "quantity_q": 10,
+          "start": {
+            "kind": "point",
+            "lat": 20.08,
+            "lon": 74.107,
+            "notice_version": "n-995e5b592cfd",
+            "lang": "en",
+            "purpose": "use_once",
+            "accuracy_m": 12,
+            "device_id": "sample-device-locweb-only"
+          }
+        }
+      },
+      "status": 200,
+      "sha256": "bc2580dbd065cef6bbf01a72644ec4f112c535bb302482c65ced603f6e35b815",
+      "bytes": 10627
+    },
+    "location_estimate_from_point_operator_en.sample.json": {
+      "route": "POST /transport/estimate",
+      "request": {
+        "method": "POST",
+        "path": "/transport/estimate",
+        "headers": {
+          "X-AIAIC-Channel": "dashboard"
+        },
+        "body": {
+          "state": "mh",
+          "district": "Nashik",
+          "mandi": "Lasalgaon",
+          "quantity_q": 10,
+          "start": {
+            "kind": "point",
+            "lat": 20.08,
+            "lon": 74.107,
+            "notice_version": "n-995e5b592cfd",
+            "lang": "en",
+            "purpose": "use_once",
+            "accuracy_m": 12,
+            "device_id": "sample-device-locweb-only"
+          }
+        }
+      },
+      "status": 200,
+      "sha256": "333bdee7b4f4791bedd3a4ddac1dd17a8d12e0588898e42fcc95c87c5b634b27",
+      "bytes": 10628
+    },
+    "location_estimate_from_kept_farmer.sample.json": {
+      "route": "POST /transport/estimate",
+      "request": {
+        "method": "POST",
+        "path": "/transport/estimate",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "state": "mh",
+          "district": "Nashik",
+          "mandi": "Lasalgaon",
+          "quantity_q": 10,
+          "start": {
+            "kind": "kept"
+          }
+        }
+      },
+      "status": 200,
+      "sha256": "c6b5b76132502033b0ba22a0dda817a58b2b3c231ae660796246c18e7b2cb4b9",
+      "bytes": 10545
+    },
+    "location_estimate_from_kept_operator.sample.json": {
+      "route": "POST /transport/estimate",
+      "request": {
+        "method": "POST",
+        "path": "/transport/estimate",
+        "headers": {
+          "X-AIAIC-Channel": "dashboard"
+        },
+        "body": {
+          "state": "mh",
+          "district": "Nashik",
+          "mandi": "Lasalgaon",
+          "quantity_q": 10,
+          "start": {
+            "kind": "kept"
+          }
+        }
+      },
+      "status": 200,
+      "sha256": "84e1b19c8d8fed4b4c0b6c24e1b6a8c931dfa6cdbe41d1975a4f05167cd06a51",
+      "bytes": 10297
+    },
+    "location_nearby_from_point_farmer_en.sample.json": {
+      "route": "POST /transport/nearby-mandis",
+      "request": {
+        "method": "POST",
+        "path": "/transport/nearby-mandis",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        },
+        "body": {
+          "state": "mh",
+          "district": "Nashik",
+          "limit": 5,
+          "same_state": true,
+          "start": {
+            "kind": "point",
+            "lat": 20.08,
+            "lon": 74.107,
+            "notice_version": "n-995e5b592cfd",
+            "lang": "en",
+            "purpose": "use_once",
+            "accuracy_m": 12,
+            "device_id": "sample-device-locweb-only"
+          }
+        }
+      },
+      "status": 200,
+      "sha256": "088886dad8a49293cfacefeac56464e0907ae8a46d8111fdf9ba9af9d1aa5b1d",
+      "bytes": 10062
+    },
+    "location_storage_plan_from_point_operator_en.sample.json": {
+      "route": "POST /storage/plan",
+      "request": {
+        "method": "POST",
+        "path": "/storage/plan",
+        "headers": {
+          "X-AIAIC-Channel": "dashboard"
+        },
+        "body": {
+          "crop": "onion",
+          "district": "Nashik",
+          "state": "mh",
+          "quantity_q": 10,
+          "lang": "en",
+          "start": {
+            "kind": "point",
+            "lat": 20.08,
+            "lon": 74.107,
+            "notice_version": "n-995e5b592cfd",
+            "lang": "en",
+            "purpose": "use_once",
+            "accuracy_m": 12,
+            "device_id": "sample-device-locweb-only"
+          }
+        }
+      },
+      "status": 200,
+      "sha256": "5e36b223529087bb9e37f5f2811f3efb8757dd67b308babd9e2ba89e1ae85c1e",
+      "bytes": 43681
+    },
+    "location_storage_verdict_from_kept_operator.sample.json": {
+      "route": "POST /storage/verdict",
+      "request": {
+        "method": "POST",
+        "path": "/storage/verdict",
+        "headers": {
+          "X-AIAIC-Channel": "dashboard"
+        },
+        "body": {
+          "crop": "onion",
+          "district": "Nashik",
+          "state": "mh",
+          "quantity_q": 10,
+          "lang": "en",
+          "start": {
+            "kind": "kept"
+          }
+        }
+      },
+      "status": 200,
+      "sha256": "a139d48c9336a708581509fb72df899bbe5a1f9c73941dcaff8f57f6285e0c6c",
+      "bytes": 29987
+    },
+    "location_my_location_kept.sample.json": {
+      "route": "GET /farmer/me/location",
+      "request": {
+        "method": "GET",
+        "path": "/farmer/me/location",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        }
+      },
+      "status": 200,
+      "sha256": "dd97f67b027e6916ed01322e2734e96844d56f7a525678c47c890a880e15f9b5",
+      "bytes": 2364
+    },
+    "location_my_location_none.sample.json": {
+      "route": "GET /farmer/me/location",
+      "request": {
+        "method": "GET",
+        "path": "/farmer/me/location",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        }
+      },
+      "status": 200,
+      "sha256": "2411d36eb667b5b71e2862e50ca86be412b21cb449a69836ab4b05b70fc4240f",
+      "bytes": 940
+    },
+    "location_forget_my_location.sample.json": {
+      "route": "DELETE /farmer/me/location",
+      "request": {
+        "method": "DELETE",
+        "path": "/farmer/me/location",
+        "headers": {
+          "X-AIAIC-Channel": "farmer_app"
+        }
+      },
+      "status": 200,
+      "sha256": "1f14c130445326af6f6ced666addc7ab8587d68cf2ef264f0ee473e89b2a5227",
+      "bytes": 1005
+    }
+  }
+}

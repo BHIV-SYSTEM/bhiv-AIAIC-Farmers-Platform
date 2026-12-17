@@ -299,7 +299,7 @@ export function RouteMap({
     <section
       ref={frame}
       className={cn(
-        "relative isolate overflow-hidden rounded-2xl border border-border bg-muted/40",
+        "route-map relative isolate overflow-hidden rounded-2xl border border-border bg-muted/40",
         className,
       )}
       style={{ height }}

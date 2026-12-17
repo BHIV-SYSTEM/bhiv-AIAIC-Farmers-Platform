@@ -164,10 +164,13 @@ import { SaleJourney } from "../src/components/farm/aiaic/SaleJourney";
 import * as account from "../src/lib/aiaic-account.server";
 import { FALLBACK_BASE_URL } from "../src/lib/aiaic-base.server";
 import {
+  getLocateStatus,
   getNearbyMandis,
   getTransportEstimate,
   giveMyDestination,
 } from "../src/lib/aiaic-trade.functions";
+import { whoAmI } from "../src/lib/aiaic-account.functions";
+import { LOCATE_OFF } from "../src/lib/aiaic-location";
 import * as client from "../src/lib/aiaic-trade.server";
 import * as demoStore from "../src/lib/demo-store.server";
 import * as identity from "../src/lib/aiaic-identity.server";
@@ -662,6 +665,19 @@ test("A10 every transport note and refusal AIAIC sends is worded in en, mr and h
   codes.add(`aiaic.refused.${refused.detail.reason_code}`);
   for (const route of ["urban_urban", "rural_urban", "rural_rural"])
     codes.add(`aiaic.transport.route.${route}`);
+  // push 3 (lane LOC-ANN, LA-START): her trips from her location, as AIAIC's samples answer them (SYNTHETIC), each note
+  // worded; every note about "your location" also said as this phone's or her kept place's (F-04); and the card's own
+  // lines for whose start it was, a start let go, and a trip too near
+  for (const name of [
+    "location_estimate_from_point_farmer_en.sample",
+    "location_estimate_from_kept_farmer.sample",
+  ])
+    for (const n of est(name).notes) codes.add(`aiaic.transport.note.${n.code}`);
+  for (const code of ["from_your_location", "near_your_location", "near_your_location_warehouse"])
+    for (const whose of ["", ".phone", ".kept"]) codes.add(`aiaic.transport.note.${code}${whose}`);
+  for (const line of ["trip.from", "trip.fell_back", "trip.too_near", "your_location"])
+    for (const whose of ["phone", "kept"]) codes.add(`aiaic.location.${line}.${whose}`);
+  codes.add("aiaic.location.trip.change");
   for (const key of codes) {
     for (const lang of ["en", "mr", "hi"] as const)
       assert.ok(DICTS[lang][key], `${lang} has no words for ${key}`);
@@ -1393,6 +1409,44 @@ async function tripReads(): Promise<Map<unknown, TripRead>> {
   return found;
 }
 
+/** The card's start (push 3, lane LOC-ANN, LA-START): her location's status and who she is, each by its own handler
+ * and answered here as AIAIC says her location off, to a guest, so the card asks her trip from her district, as before
+ * (the location suite asks it from her point and her kept place). Neither is a trip read: `asked` does not list them. */
+let startReadsLearnt: Map<unknown, unknown> | null = null;
+async function startReads(): Promise<Map<unknown, unknown>> {
+  if (startReadsLearnt) return startReadsLearnt;
+  const found = new Map<unknown, unknown>();
+  const fns: [unknown, unknown][] = [
+    [{ ok: true, data: LOCATE_OFF }, getLocateStatus],
+    [
+      {
+        signedIn: false,
+        username: null,
+        displayName: null,
+        signedOutNote: false,
+        erasedNote: false,
+      },
+      whoAmI,
+    ],
+  ];
+  for (const [answer, fn] of fns) {
+    const reader = {
+      options: {
+        client: async (ctx: Record<string, unknown>) => {
+          found.set(ctx["extractedFn"], answer);
+          return { ...ctx, result: null };
+        },
+      },
+    };
+    await runWithStartContext({ startOptions: { functionMiddleware: [reader] } } as never, () =>
+      (fn as (opts: { data: unknown }) => Promise<unknown>)({ data: null }),
+    );
+  }
+  assert.equal(found.size, 2, "each start read is told apart by its own handler");
+  startReadsLearnt = found;
+  return found;
+}
+
 /**
  * A PART OF A PAGE DRAWN AS THE BROWSER DRAWS IT, HERE ON THE SERVER (6 Nov 2026): rendered; then each read its render
  * made (each query, enabled, with no answer yet) is asked through its OWN query function, that is through the very server
@@ -1412,12 +1466,15 @@ async function drawn(
   unanswered: string[];
 }> {
   const reads = await tripReads();
+  const starts = await startReads();
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const asked: { read: TripRead; sent: Record<string, unknown> }[] = [];
   const unanswered: string[] = [];
   const rpc = {
     options: {
       client: async (ctx: Record<string, unknown>) => {
+        if (starts.has(ctx["extractedFn"]))
+          return { ...ctx, result: starts.get(ctx["extractedFn"]) };
         const read = reads.get(ctx["extractedFn"]);
         assert.ok(read, "a server function the transport card does not call");
         const validator = ctx["inputValidator"] as (d: unknown) => Record<string, unknown>;
@@ -7497,7 +7554,7 @@ test("A65 her details on the kit are refused box by box by the press's own rule:
   }
 });
 
-test("A66 her words (29 Nov 2026, lane A2b, item 3): no note says an AIAIC or a server is not updated yet (ANN-W2); the plant banner says it is not set up on this server, in en, mr and hi, with no word for 'yet' (ANN-W3); each dated report says it is one (ANN-H1); 'push 2', a name the push being built now shares, is never named in her code (ANN-H2)", () => {
+test("A66 her words (29 Nov 2026, lane A2b, item 3): no note says an AIAIC or a server is not updated yet (ANN-W2); the plant banner says the photo check is not available here, in en, mr and hi, with no word for 'yet' (ANN-W3) and, since lane PL-ANN's fix round (9 Dec 2026, its check's PLA-07), no word of a server; each dated report says it is one (ANN-H1); 'push 2', a name the push being built now shares, is never named in her code (ANN-H2)", () => {
   const files: string[] = [];
   const walk = (dir: string): void => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true }))
@@ -7517,13 +7574,14 @@ test("A66 her words (29 Nov 2026, lane A2b, item 3): no note says an AIAIC or a 
     "no note says an AIAIC or a server is not updated yet: when absent, as before",
   );
   // ANN-W3
-  assert.equal(DICTS.en["plant.notconnected.title"], "Photo check not set up on this server");
+  assert.equal(DICTS.en["plant.notconnected.title"], "Photo check not available here");
   for (const lang of LANGS) {
     const said = `${DICTS[lang]["plant.notconnected.title"]} ${DICTS[lang]["plant.notconnected.body"]}`;
     assert.ok(
       !/\byet\b|अजून|अभी|demonstration|प्रात्यक्षिक|डेमो/.test(said),
       `${lang}: the banner: no 'yet'`,
     );
+    assert.ok(!/\bserver\b|सर्व्हर|सर्वर/i.test(said), `${lang}: the banner: no word of a server`);
   }
   // ANN-H1
   const root = path.join(APP, "..");
@@ -7752,7 +7810,7 @@ test("B21 AN-1 a form this phone would not refuse goes to AIAIC, whose crisis mi
   }
 });
 
-test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its own (AIAIC's website rule, its 4b743b02): her Selling section, as her own parser draws it, is its seven items by their leads, in order, and nothing else; officers are named only in their own item, in her sharing list's pointer to it, and as the grievance officer, each in its own words (lane A3, 3 Dec 2026)", () => {
+test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its own (AIAIC's website rule, its 4b743b02): her Selling section, as her own parser draws it, is its seven items by their leads, in order, and nothing else; officers are named only in their own item, in her sharing list's pointer to it, as the grievance officer, and in her location's item, where they never see it, each in its own words (lane A3, 3 Dec 2026; lane LOC-ANN, 14 Dec 2026)", () => {
   const page = fs
     .readFileSync(path.join(APP, "src", "content", "policies", "privacy.md"), "utf-8")
     .replace(/\r\n/g, "\n");
@@ -7792,6 +7850,9 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
   // grievance officer (a person of the operator's, named above)
   const POINTER =
     "the officers of an organisation working with AIAIC (only what is described under Selling)";
+  // her location's "Who sees it" (push 3, lane LOC-ANN; AIAIC's notice v2, part C3): officers never see her location
+  const LOCATION_NEVER =
+    "Buyers, transport and other partners, and the officers of organisations working with AIAIC never see your location";
   const said = blocks.flatMap((b) =>
     b.kind === "ul" ? b.items.map(wordsOf) : [wordsOf(b.inline)],
   );
@@ -7799,6 +7860,7 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
     if (text.startsWith("What officers see of your sales:")) continue;
     const rest = text
       .replace(POINTER, "")
+      .replace(LOCATION_NEVER, "")
       .replace(/grievance officer/g, "")
       .replace(/\{\{grievance_officer_[a-z_]+\}\}/g, "");
     assert.ok(
@@ -7810,6 +7872,11 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
     said.filter((t) => t.includes(POINTER)).length,
     1,
     "the sharing list points to the officers' item, once",
+  );
+  assert.equal(
+    said.filter((t) => t.includes(LOCATION_NEVER)).length,
+    1,
+    "her location's item says officers never see her location, once",
   );
 });
 
@@ -8009,8 +8076,12 @@ test("A77 AE4-03-V3 her privacy page names the officers of an organisation worki
   // 29 Nov 2026 (lane A2b's fix round, the check's A2b-02): her screens' line and her trip's paragraph (her phone at a
   // real trip's Pay; what the transporter sees), held by the her-trip suite's P1; 3 Dec 2026 (lane A3's fix round, the
   // check's A3C-09): her lot's own trip, her "It reached me" and the listing sentence's version, held by its P2; 4 Dec
-  // 2026 (lane A4): her contact choice after a sale (her screens' line and its paragraph), held by the contact suite's C13
-  assert.equal(PAGE_UPDATED.privacy, "4 December 2026");
+  // 2026 (lane A4): her contact choice after a sale (her screens' line and its paragraph), held by the contact suite's C13;
+  // 9 Dec 2026 (lane PL-ANN): her plant line (her rating, the photo box she ticks, taking it back), held by the plant
+  // suite's P16; 14 Dec 2026 (push 3, lane LOC-ANN): her location (AIAIC's notice v2, part C, and the legal read's RC-17
+  // and RC-18), held by the location suite's L21; 17 Dec 2026, push 3's own day (its fix round, AUD-12): a guest's
+  // searches kept nowhere, held by the location suite's L6
+  assert.equal(PAGE_UPDATED.privacy, "17 December 2026");
   // HER DEVICE LIST NAMES HER UNFINISHED WORK HER PHONE KEEPS (AUD-ANN-F1): the sale she started and did not finish, for
   // her account only and until when, and the registration's boxes, in this tab only; never her password
   const device =

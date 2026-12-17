@@ -27,7 +27,7 @@
     "label": "किती खात्री",
     "reasons": [
      "भाव 5 दिवस जुने आहेत, म्हणून विश्वास एक पायरी कमी दाखवला आहे.",
-     "साठवल्याने सरासरी थोडेच जास्त मिळेल, अजून न तपासलेल्या मर्यादेपेक्षा कमी, म्हणून विश्वास एक पायरी कमी दाखवला आहे."
+     "साठवल्याने सरासरी थोडेच जास्त मिळेल, कृषी शास्त्रज्ञांनी न तपासलेल्या मर्यादेपेक्षा कमी, म्हणून विश्वास एक पायरी कमी दाखवला आहे."
     ]
    },
    "months": 4,
@@ -93,7 +93,7 @@
    },
    "chosen_by": {
     "code": "best_gain",
-    "rule": "The warehouse the farmer named, when they named one; else, among the nearest few of each operator, the one where storing leaves the most per quintal in a typical year after storage, loss and the trip there: first among those where the engine itself said store for some length (the best such length), then among those where storing can be counted at all (the best length); two gains closer than the two trips' own ranges count as level, and the nearer of those wins, the verdict staying what it was; then one with a published rate for the crop; then the nearer (straight line), the cheaper rate, the operator and the name.",
+    "rule": "शेतकऱ्याने नाव सांगितलेले गोदाम, त्यांनी सांगितले असल्यास; नाहीतर, प्रत्येक संचालक संस्थेच्या जवळच्या काही गोदामांपैकी, सामान्य वर्षी साठवण, नासाडी आणि तेथपर्यंतच्या वाहतुकीनंतर क्विंटलमागे सर्वात जास्त शिल्लक ठेवणारे गोदाम: प्रथम ज्यांच्यासाठी इंजिनने स्वतः काही कालावधीसाठी साठवा असे सांगितले त्यांच्यापैकी (असा सर्वोत्तम कालावधी), नंतर ज्यांच्यासाठी साठवणीचा हिशोब करता येतो त्यांच्यापैकी (सर्वोत्तम कालावधी); दोन वाहतुकींच्या स्वतःच्या श्रेणींपेक्षा कमी फरक असलेले दोन फायदे बरोबरीचे मानले जातात, आणि त्यांपैकी जवळचे गोदाम निवडले जाते, निर्णय होता तसाच राहतो; नंतर पिकासाठी प्रकाशित दर असलेले गोदाम; नंतर जवळचे (सरळ रेषेत), स्वस्त दराचे, संचालक संस्था आणि नावानुसार.",
     "text": "यादीतील साठवणीचा हिशोब करता येणाऱ्या गोदामांपैकी (6), साठवण, नासाडी आणि वाहतुकीनंतर क्विंटलमागे हे सर्वात फायद्याचे"
    },
    "net_gain_per_q": {
@@ -258,7 +258,7 @@
       "low": 6.05,
       "high": 15.8
      },
-     "gst": "GST, if any, not included",
+     "gst": "जीएसटी (लागू असल्यास) समाविष्ट नाही",
      "minimum_total_rs": 50,
      "rebate_status": "unclear",
      "rebate_pct": 50.0,
@@ -299,7 +299,7 @@
       "straight_km": 7.1,
       "factor": 1.3,
       "why_not_road": "no_routing_key",
-      "source": "straight line x 1.3 between the two points: an estimate, not a road distance"
+      "source": "दोन बिंदूंमधील सरळ रेषा × 1.3: एक अंदाज, रस्त्याचे अंतर नव्हे"
      },
      "route": null,
      "route_type": {
@@ -462,7 +462,7 @@
       "straight_km": 7.3,
       "factor": 1.3,
       "why_not_road": "no_routing_key",
-      "source": "straight line x 1.3 between the two points: an estimate, not a road distance"
+      "source": "दोन बिंदूंमधील सरळ रेषा × 1.3: एक अंदाज, रस्त्याचे अंतर नव्हे"
      },
      "route": null,
      "route_type": {
@@ -553,7 +553,7 @@
     "also_here": [],
     "hired_premises_run_from_here": 0,
     "town": "Sinnar",
-    "town_shown": "Sinnar",
+    "town_shown": "सिन्नर",
     "place_shown": "सिन्नर",
     "state": "maharashtra",
     "district_key": "nashik",
@@ -606,7 +606,7 @@
       "low": 6.05,
       "high": 15.8
      },
-     "gst": "GST, if any, not included",
+     "gst": "जीएसटी (लागू असल्यास) समाविष्ट नाही",
      "minimum_total_rs": 50,
      "rebate_status": "unclear",
      "rebate_pct": 50.0,
@@ -647,7 +647,7 @@
       "straight_km": 27.8,
       "factor": 1.3,
       "why_not_road": "no_routing_key",
-      "source": "straight line x 1.3 between the two points: an estimate, not a road distance"
+      "source": "दोन बिंदूंमधील सरळ रेषा × 1.3: एक अंदाज, रस्त्याचे अंतर नव्हे"
      },
      "route": null,
      "route_type": {
@@ -798,7 +798,7 @@
       "low": 6.05,
       "high": 15.8
      },
-     "gst": "GST, if any, not included",
+     "gst": "जीएसटी (लागू असल्यास) समाविष्ट नाही",
      "minimum_total_rs": 50,
      "rebate_status": "unclear",
      "rebate_pct": 50.0,
@@ -839,7 +839,7 @@
       "straight_km": 33.0,
       "factor": 1.3,
       "why_not_road": "no_routing_key",
-      "source": "straight line x 1.3 between the two points: an estimate, not a road distance"
+      "source": "दोन बिंदूंमधील सरळ रेषा × 1.3: एक अंदाज, रस्त्याचे अंतर नव्हे"
      },
      "route": null,
      "route_type": {
@@ -1007,7 +1007,7 @@
       "straight_km": 90.4,
       "factor": 1.3,
       "why_not_road": "no_routing_key",
-      "source": "straight line x 1.3 between the two points: an estimate, not a road distance"
+      "source": "दोन बिंदूंमधील सरळ रेषा × 1.3: एक अंदाज, रस्त्याचे अंतर नव्हे"
      },
      "route": null,
      "route_type": {
@@ -1163,7 +1163,7 @@
       "straight_km": 107.8,
       "factor": 1.3,
       "why_not_road": "no_routing_key",
-      "source": "straight line x 1.3 between the two points: an estimate, not a road distance"
+      "source": "दोन बिंदूंमधील सरळ रेषा × 1.3: एक अंदाज, रस्त्याचे अंतर नव्हे"
      },
      "route": null,
      "route_type": {
@@ -1265,7 +1265,7 @@
      "no_capacity_printed": 2,
      "bonded": 1
     },
-    "not_placed": 14
+    "not_placed": 9
    }
   },
   "wdra": {
@@ -1769,5 +1769,17 @@
   "source": "एकात्मिक शीत साखळी उपलब्धता मंच: शासकीय प्रकल्प याद्या"
  },
  "pending_native_review": true,
- "lang_note": null
+ "lang_note": null,
+ "english_only": [
+  "card.warehouses.note",
+  "card.warehouses.source",
+  "card.warehouses.rate.source",
+  "card.warehouses.farmer_rate.source",
+  "card.warehouses.wdra.source",
+  "card.verdict.warehouse.farmer_rate.source",
+  "card.verdict.warehouse.wdra.source",
+  "card.wdra.source",
+  "card.wdra_others.source",
+  "wdra_list.source"
+ ]
 }

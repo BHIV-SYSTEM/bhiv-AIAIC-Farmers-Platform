@@ -1015,7 +1015,7 @@
      "no_capacity_printed": 2,
      "bonded": 1
     },
-    "not_placed": 14
+    "not_placed": 9
    }
   },
   "wdra": {
@@ -1188,5 +1188,6 @@
   "source": "Integrated Cold Chain Availability Platform: government project lists"
  },
  "pending_native_review": false,
- "lang_note": null
+ "lang_note": null,
+ "english_only": []
 }

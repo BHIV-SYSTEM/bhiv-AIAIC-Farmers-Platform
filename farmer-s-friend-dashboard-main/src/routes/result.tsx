@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Archive, ClipboardList, SearchX } from "lucide-react";
+import { ArrowLeft, Archive, ClipboardList, SearchX, Tag } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { DashboardSummary } from "@/components/farm/DashboardSummary";
@@ -15,8 +15,10 @@ import { FailureBlock, LoadingBlock, StateBlock } from "@/components/farm/StateB
 import { AnswerAtAGlance } from "@/components/farm/aiaic/AnswerAtAGlance";
 import { FarmGate } from "@/components/farm/aiaic/FarmGate";
 import { farmToSave, useAddressNames } from "@/lib/aiaic-address";
-import { priceCompareOf } from "@/lib/aiaic-analysis";
+import { estateOf, priceCompareOf } from "@/lib/aiaic-analysis";
 import { useRaiseCrisis } from "@/lib/aiaic-crisis";
+import { useMe } from "@/lib/aiaic-me";
+import { accountMark } from "@/lib/aiaic-today";
 import { StorageVerdictCard } from "@/components/farm/aiaic/StorageVerdictCard";
 import { TransportCostCard } from "@/components/farm/aiaic/TransportCostCard";
 import { farmSearchSchema, intelligenceQueryOptions, parseServices } from "@/lib/aiaic-query";
@@ -24,9 +26,16 @@ import { catalogOptions, catalogQueryOptions, subjectSupport } from "@/lib/catal
 import { getFarmerAdvice } from "@/lib/farmer-advice.functions";
 import { getPriceSeries } from "@/lib/places.functions";
 import { mandiKey } from "@/lib/aiaic-trip";
+import { adviceKey } from "@/lib/my-location";
 import { problem } from "@/lib/aiaic-trade";
 import type { ServiceResult } from "@/lib/aiaic-types";
-import { loadCachedAdvice, saveCachedAdvice, saveFarm, savePlantResult } from "@/lib/farm-storage";
+import {
+  keepSearch,
+  loadCachedAdvice,
+  saveCachedAdvice,
+  saveFarm,
+  savePlantResult,
+} from "@/lib/farm-storage";
 import { useI18n, type Lang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/result")({
@@ -64,7 +73,16 @@ function ResultAnswer() {
   const services = parseServices(search.services);
   const activeLang = (["en", "mr", "hi"].includes(lang) ? lang : "en") as Lang;
 
-  // 1. Confirmed Farmer-Facing Advice Query (/farmer/advice)
+  // 1. Confirmed Farmer-Facing Advice Query (/farmer/advice): asked only with her crop and her district, which her ask
+  // form lets her leave empty ("All crops"); `missingPart` names what the page asks her to choose instead (A-1 below)
+  const adviceAsked = Boolean(search.crop && search.region);
+  const missingPart = adviceAsked
+    ? null
+    : !search.region && !search.crop
+      ? "both"
+      : !search.crop
+        ? "crop"
+        : "place";
   const farmerAdviceQuery = useQuery({
     queryKey: ["farmer-advice", search.crop, search.region, search.state, activeLang],
     queryFn: () =>
@@ -76,7 +94,7 @@ function ResultAnswer() {
           lang: activeLang,
         },
       }),
-    enabled: Boolean(search.crop && search.region),
+    enabled: adviceAsked,
     staleTime: 60_000,
   });
 
@@ -144,6 +162,31 @@ function ResultAnswer() {
     held.land,
     held.state,
     held.services,
+  ]);
+
+  // HER SEARCH KEPT FOR "SELL MY YIELD" (push 3, lane LOC-ANN, LA-SELL): when the farm is saved, the answer she got as
+  // the lists hold it (the crop, district, taluka and state), as hers (her account's mark), with India's day: never her
+  // point, never on a crisis, never before AIAIC has said who is signed in, and never a guest's (`keepSearch` keeps none
+  // while nobody is signed in: the owner's default of 14 Dec 2026, push 3's audit, AUD-12)
+  const me = useMe();
+  const who = me.data?.signedIn ? accountMark(me.data.username) : null;
+  useEffect(() => {
+    if (!place.settled || isDistress || me.isPending || !held.crop || !held.region) return;
+    keepSearch(who, {
+      crop: held.crop,
+      region: held.region,
+      taluka: held.taluka,
+      state: estateOf(held.state),
+    });
+  }, [
+    place.settled,
+    isDistress,
+    me.isPending,
+    who,
+    held.crop,
+    held.region,
+    held.taluka,
+    held.state,
   ]);
 
   // Read last good cached answer if offline
@@ -263,11 +306,27 @@ function ResultAnswer() {
             <ClipboardList aria-hidden className="mr-1.5 size-4 sm:mr-2 sm:size-5" />
             {t("home.review")}
           </Link>
+          {/* her sale of this crop, from this answer (push 3, LA-SELL): the crop and district the lists hold, never the
+              address as typed, and never on a crisis */}
+          {held.crop && held.region && !isDistress ? (
+            <Link
+              to="/listing/new"
+              search={{ crop: held.crop, region: held.region }}
+              className="inline-flex min-h-11 items-center rounded-xl border-2 border-primary/50 px-3.5 text-sm font-bold text-primary sm:min-h-12 sm:px-4 sm:text-base"
+              data-testid="result-sell-this"
+            >
+              <Tag aria-hidden className="mr-1.5 size-4 sm:mr-2 sm:size-5" />
+              {t("aiaic.searches.sell_this")}
+            </Link>
+          ) : null}
         </div>
       </header>
 
-      {/* Primary Farmer Advice (Simple Advice First with Expandable Details) */}
-      {farmerAdviceQuery.isPending || query.isPending ? (
+      {/* Primary Farmer Advice (Simple Advice First with Expandable Details). THE ADVICE IS AWAITED ONLY WHEN IT WAS
+          ASKED FOR (lane PL-R's walk, A-1, 16 Dec 2026): with no crop or no district it is never asked, and TanStack Query 5
+          keeps a query never enabled pending, so this page stayed on "Reading today's data..." for good; now it is drawn
+          once its own reads end, and its paragraph asks her to choose what is missing */}
+      {(adviceAsked && farmerAdviceQuery.isPending) || query.isPending ? (
         <div className="mt-6">
           <LoadingBlock label={t("result.loading")} />
         </div>
@@ -279,6 +338,7 @@ function ResultAnswer() {
             everyCard={farmerAdviceQuery.data?.cards}
             subject={subject}
             askAHuman={farmerAdviceQuery.data?.ask_a_human}
+            askFor={missingPart}
             glance={
               search.crop && search.region && !isDistress ? (
                 <AnswerAtAGlance
@@ -368,6 +428,7 @@ function ResultAnswer() {
                 fromState={search.state}
                 fromDistrict={search.region}
                 fromTaluka={search.taluka}
+                forAdvice={adviceKey(search)}
                 toMandi={advisedMandi}
               />
             ) : null}

@@ -44,8 +44,15 @@ export const BUSINESS = {
  * 3 Dec 2026 (lane A3's fix round, the check's A3C-09): its Selling part says her lot's own trip (the lot, the mandi or
  * WDRA-registered warehouse, the day, her "It arrived" and a problem on the road), her "It reached me" kept as her own
  * word, never checked and moving no money, and the version of the listing sentence kept with each lot.
+ * 14 Dec 2026 (push 3, lane LOC-ANN, LA-PRIVACY; AIAIC's location notice v2, part C, word for word): its "Your location"
+ * section, Geoapify in the European Union with her rounded location, the trip map's OpenStreetMap pictures, the place
+ * kept only on this phone in its device list, OpenStreetMap in its sharing list; under "Your rights" the Board's day
+ * (the legal read's RC-17), the one month, the identifier a request names and nomination (RC-18).
+ * 17 Dec 2026, push 3's own day (its audit's fix round, AUD-12, the owner's default of 14 Dec): her searches are kept
+ * only while she is signed in, none while nobody is, so the Help tab's "Forget this phone's questions" no longer
+ * names them.
  */
-export const PAGE_UPDATED = { privacy: "4 December 2026" } as const;
+export const PAGE_UPDATED = { privacy: "17 December 2026" } as const;
 
 /** Krishi Sampada (AIAIC), where real sales and their payments are made. Its home page links all its own policies. */
 export const AIAIC_SITE_URL = "https://krishisampada.blackholeinfiverse.com/";
@@ -73,6 +80,21 @@ const FIELDS: Record<Exclude<PolicyField, "commission_sentence">, string> = {
   jurisdiction_city: BUSINESS.jurisdictionCity,
   last_updated: BUSINESS.lastUpdated,
 };
+
+/**
+ * THE SLOTS AIAIC'S LOCATION NOTICE NAMES FOR THIS APP (push 3, lane LOC-ANN; the notice's `app_fills`; the legal read's
+ * RC-12): the operator's name and address and the grievance officer's name and email as this app's own pages fill them
+ * (one place for them), and this app's privacy page as a link in her words (`privacyWords`).
+ */
+export function noticeFields(privacyWords: string): Record<string, string> {
+  return {
+    operator_name: FIELDS.operator_name,
+    registered_address: FIELDS.registered_address,
+    grievance_officer_name: FIELDS.grievance_officer_name,
+    grievance_officer_email: FIELDS.grievance_officer_email,
+    privacy_link: `[${privacyWords}](/privacy)`,
+  };
+}
 
 /**
  * A page text with its `{{field}}`s filled. `commission_sentence` is given by the page that names it (the pricing

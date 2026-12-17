@@ -126,7 +126,11 @@ async function loadApp() {
   const listen = await import("../src/lib/aiaic-listen");
   const { ProblemCard } = await import("../src/components/farm/aiaic/AiaicBits");
   const trade = await import("../src/lib/aiaic-trade");
+  const { PlantCrisisCard } = await import("../src/components/farm/PlantCheck");
+  const { readCrisis } = await import("../src/lib/plant-answer");
   return {
+    PlantCrisisCard,
+    readCrisis,
     ProblemCard,
     trade,
     React,
@@ -299,19 +303,37 @@ function suite(app: App, window: Window & typeof globalThis) {
         await hero.unmount();
       }
     }
-    // the plant check's distress card (drawn only on AIAIC's distress answer to a photo): its two calls by her words
-    const plant = sourceOf("components/farm/PlantCheck.tsx");
-    for (const [tel, key, number] of [
-      ['href="tel:18001801551"', 't("help.kcc.name")', "(1800-180-1551)"],
-      ['href="tel:14416"', 't("help.telemanas.name")', "(14416)"],
-    ] as const) {
-      const at = plant.indexOf(tel);
-      ok(at > 0, `the plant check calls ${tel}`);
-      const link = plant.slice(at, plant.indexOf("</a>", at));
-      ok(
-        link.includes(key) && link.includes(number),
-        `the plant check names ${tel} by ${key}: ${link}`,
+    // the plant check's crisis card (drawn only on AIAIC's crisis answer to a photo; lane PL-ANN, 9 Dec 2026): AIAIC's
+    // RECORDED crisis answer, as her reader reads it, its helplines in AIAIC's order, each named by her words
+    for (const lang of LANGS) {
+      const raw = recorded(`plant_one_farmer_crisis_${lang}`) as {
+        _recorded?: { route?: string };
+        answer: Record<string, unknown>;
+      };
+      assert.equal(raw._recorded?.route, "POST /aqiaic/plant/analyze", "AIAIC's recorded answer");
+      const card = await mount(lang, () =>
+        h(app.PlantCrisisCard, { crisis: app.readCrisis(raw.answer, lang) }),
       );
+      try {
+        const calls = [...card.container.querySelectorAll('a[href^="tel:"]')].map((a) => [
+          a.getAttribute("href"),
+          (a.textContent ?? "").trim(),
+        ]);
+        assert.deepEqual(
+          calls,
+          [
+            ["tel:14416", `${words(lang, "help.telemanas.name")} (14416)`],
+            ["tel:18008914416", `${words(lang, "help.telemanas.name")} (1800-891-4416)`],
+            ["tel:18001801551", `${words(lang, "help.kcc.name")} (1800-180-1551)`],
+          ],
+          `${lang}: AIAIC's three helplines in its order, by her words, the same numbers`,
+        );
+        if (lang !== "en")
+          for (const [, text] of calls)
+            ok(!LATIN.test(text ?? ""), `${lang}: no English word on a helpline: ${text}`);
+      } finally {
+        await card.unmount();
+      }
     }
     for (const file of ["components/farm/PlantCheck.tsx", "components/farm/SimpleAdviceHero.tsx"])
       ok(

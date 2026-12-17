@@ -1245,7 +1245,9 @@ test("AN12 every call her server makes to another server goes through one door, 
       "lib/aiaic-trade.server.ts": 1, // sale, payment, transport, storage, places names: 20 s
       "lib/catalog.functions.ts": 1, // the catalogue: 15 s
       "lib/places.functions.ts": 5, // districts, crops, place, price series, brief: 10-15 s
-      "lib/plant.functions.ts": 1, // the plant check: 45 s
+      // the plant check (45 s; photo-first's 20 s), a crisis scan of her boxes, her rating and withdraw (15 s), photo-first's
+      // switch (10 s): one door for all of them (lane PL-ANN, 9 Dec 2026: plant.functions.ts hands them to plant.server.ts)
+      "lib/plant.server.ts": 1,
       "lib/vaani-tts.server.ts": 1, // Vaani's speech: 15 s
     },
     "every outside call of her server, listed",
@@ -1585,7 +1587,8 @@ test("AN17 her own calls share as the rule says: her sale record read twice at o
     else process.env["AIAIC_BASE_URL"] = savedBase;
     await s.close();
   }
-  // the doors: every AIAIC read asks to share; the plant check and the speech (both writes) never do
+  // the doors: every AIAIC read asks to share; the plant door (its writes, and photo-first's switch, read alone) and the
+  // speech (a write) never do
   const asks: Record<string, string[]> = {};
   const lib = path.join(APP, "src", "lib");
   for (const f of fs.readdirSync(lib).filter((x) => /\.(server|functions)\.ts$/.test(x))) {
@@ -1622,7 +1625,7 @@ test("AN17 her own calls share as the rule says: her sale record read twice at o
     "aiaic-trade.server.ts": ['(opts.method ?? "GET") === "GET"'],
     "catalog.functions.ts": ["true"],
     "places.functions.ts": ["true", "true", "true", "true", "true"],
-    "plant.functions.ts": ["none"],
+    "plant.server.ts": ["none"],
     "vaani-tts.server.ts": ["none"],
   });
 });

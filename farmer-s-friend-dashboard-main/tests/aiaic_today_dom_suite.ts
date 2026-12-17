@@ -169,6 +169,30 @@ function marathiNames(): { crops: Record<string, string>; districts: Record<stri
   };
 }
 
+/** AIAIC's answer to a plant photo: its LIVE recording since R (16 Dec 2026, lane PL-R: recorded through a working
+ *  tree's API with the plant push's measured image behind it; before, a SYNTHETIC sample of the same name ending
+ *  `.sample.json`, which R replaced, and this reader still asked for it: TD39 failed from 77915dc until the main
+ *  session's fix of 16 Dec 2026), held to the bytes the plant manifest names and to its kind, live (TD39: photo-first,
+ *  lane PL-ANN, 9 Dec 2026). The samples that stay (check_failed's) are her plant suite's, never read here. */
+function plantSample(name: string): Record<string, unknown> {
+  const file = path.join(FIXTURES, `${name}.json`);
+  ok(fs.existsSync(file), `${name}.json is not in her fixtures`);
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(FIXTURES, "plant_recording_manifest.json"), "utf-8"),
+  ) as { files: Record<string, { sha256?: string; kind?: string }> };
+  const held = manifest.files[`${name}.json`];
+  ok(held?.sha256, `${name}.json is named by no plant manifest`);
+  assert.equal(held.kind, "live", `${name}.json is a live recording, as the plant manifest says`);
+  assert.equal(lfSha(file), held.sha256, `${name}.json is not the file the plant manifest names`);
+  const r = JSON.parse(fs.readFileSync(file, "utf-8")) as {
+    synthetic?: unknown;
+    answer: Record<string, unknown>;
+  };
+  assert.notEqual(r.synthetic, true, `${name} is a live recording, never a sample`);
+  readFrom[name] = "her fixtures (AIAIC's live recording; the plant manifest's sha256)";
+  return r.answer;
+}
+
 // ------------------------------------------------------------------------------------------------ the runner
 
 type Result = { name: string; ok: boolean; ms: number; error?: string };
@@ -267,6 +291,17 @@ async function loadApp() {
   const today = await import("../src/lib/aiaic-today");
   // whom a sale waits on, AIAIC's list as her app holds it (TD29: the adhtiya, 17 Nov 2026)
   const { WAITING_ON } = await import("../src/lib/aiaic-trade");
+  // photo-first (lane PL-ANN, 9 Dec 2026; the plan's E3): its switch and its check, answered here; her reading of AIAIC's
+  // plant answer; her built-in crop list, the ask form's own when her lists are not read (TD39)
+  const { getPhotoFirst, checkPhotoFirst } = await import("../src/lib/plant.functions");
+  // her location button's status on the ask form (push 3, lane LOC-ANN): answered as AIAIC says it off, so her form is as
+  // before here (her location suite holds the button itself); her kept place in her account's menu (none kept), and her
+  // phone's agreement ended when she signs out or erases her account (RC-08)
+  const { getLocateStatus, readMyLocation, endPlaceOnPhone } =
+    await import("../src/lib/aiaic-trade.functions");
+  const { LOCATE_OFF } = await import("../src/lib/aiaic-location");
+  const { readPlantAnswer } = await import("../src/lib/plant-answer");
+  const { CROPS } = await import("../src/lib/aiaic-labels");
   return {
     React,
     createRoot,
@@ -318,6 +353,14 @@ async function loadApp() {
     groupPaidWords,
     WAITING_ON,
     today,
+    getPhotoFirst,
+    checkPhotoFirst,
+    getLocateStatus,
+    readMyLocation,
+    endPlaceOnPhone,
+    LOCATE_OFF,
+    readPlantAnswer,
+    CROPS,
   };
 }
 type App = Awaited<ReturnType<typeof loadApp>>;
@@ -436,6 +479,16 @@ function suite(app: App, window: Window & typeof globalThis) {
     sent: [] as string[],
     // AIAIC's answer to /farmer/advice as her server reads it (TD33: a recording, through `farmerAdviceOf`); none: refused
     advice: null as unknown,
+    // how often her page asked AIAIC's /farmer/advice (TD41: never, with no crop or no district)
+    adviceAsked: 0,
+    // AIAIC's crops of a district where a case sets them (TD40); none: as AIAIC not answering
+    crops: null as unknown,
+    // photo-first (lane PL-ANN, E3): its switch, off as AIAIC's stands unless a case turns it on (TD39); how often a page
+    // asked it; her photos' checks as her phone sent them, and the answer a case plans for them
+    photoFirst: false,
+    switchAsked: 0,
+    photoAsked: [] as Record<string, unknown>[],
+    photoAnswer: null as unknown,
   };
   /** The mark of the suite's own account (`accountMark` of the username `whoAmI` answers): a sale is kept with it. */
   const HER = app.today.accountMark("practice-farmer") as string;
@@ -459,6 +512,11 @@ function suite(app: App, window: Window & typeof globalThis) {
     getNearbyMandis: app.getNearbyMandis,
     getTransportEstimate: app.getTransportEstimate,
     getStorageVerdict: app.getStorageVerdict,
+    getPhotoFirst: app.getPhotoFirst,
+    checkPhotoFirst: app.checkPhotoFirst,
+    getLocateStatus: app.getLocateStatus,
+    readMyLocation: app.readMyLocation,
+    endPlaceOnPhone: app.endPlaceOnPhone,
   };
   // the ask form's and Help's own reads (lane AD, TD31), and /result's reads but AIAIC's advice (its fix round, TD33):
   // answered as AIAIC not answering, each page's own failed read
@@ -523,7 +581,27 @@ function suite(app: App, window: Window & typeof globalThis) {
             result: (world[name === "registerFarmer" ? "register" : "signIn"] as () => unknown)(),
           };
         }
+        // her location button (lane LOC-ANN): AIAIC says it off, so it is not drawn
+        if (name === "getLocateStatus")
+          return { ...ctx, result: { ok: true, data: app.LOCATE_OFF } };
+        if (name === "readMyLocation")
+          return { ...ctx, result: { ok: true, data: { kept: null, consents: [] } } };
+        if (name === "endPlaceOnPhone") {
+          world.sent.push(name);
+          return { ...ctx, result: { ok: true, data: {} } };
+        }
+        // photo-first (lane PL-ANN, E3): its switch as the case sets it; her photo's check where a case plans its answer
+        if (name === "getPhotoFirst") {
+          world.switchAsked += 1;
+          return { ...ctx, result: { enabled: world.photoFirst } };
+        }
+        if (name === "checkPhotoFirst" && world.photoAnswer) {
+          world.photoAsked.push(ctx["data"] as Record<string, unknown>);
+          return { ...ctx, result: world.photoAnswer };
+        }
+        if (name === "getFarmerAdvice") world.adviceAsked += 1;
         if (name === "getFarmerAdvice" && world.advice) return { ...ctx, result: world.advice };
+        if (name === "getPlacesCrops" && world.crops) return { ...ctx, result: world.crops };
         if (name && (UNREACHED.has(name) || name === "getFarmerAdvice"))
           throw new TypeError("AIAIC did not answer (this suite)");
         unanswered.push(String(name ?? "a server function this suite does not know"));
@@ -3520,7 +3598,7 @@ function suite(app: App, window: Window & typeof globalThis) {
   });
 
   // ================================================================ the night fix of 17 Nov 2026 (AUD-ANN-F1)
-  test("TD28 a sale kept on a shared phone is her account's alone (the night audit's AUD-ANN-F1): kept by one account (A, with her answers), her home signed in as another (B) offers nothing, says none of A's answers and forgets it; A is offered her own; a guest is offered nothing and nothing is kept for one; a sale kept with no account's mark is offered to nobody; her username is never kept on the phone; a sign-in by another account forgets it, hers keeps it; her sign-out and her account's erasure forget it", async () => {
+  test("TD28 a sale kept on a shared phone is her account's alone (the night audit's AUD-ANN-F1): kept by one account (A, with her answers), her home signed in as another (B) offers nothing, says none of A's answers and forgets it; A is offered her own; a guest is offered nothing and nothing is kept for one; a sale kept with no account's mark is offered to nobody; her username is never kept on the phone; a sign-in by another account forgets it, hers keeps it; her sign-out and her account's erasure forget it; and (lane PL-ANN's fix round, 9 Dec 2026, its check's PLA-01) the record of a plant photo she shared stays through her sign-out, so that she can still take the photo back, and goes with her account's erasure, never another account's", async () => {
     const T = app.today;
     const now = Date.now();
     const A = "practice-farmer-a";
@@ -3639,8 +3717,30 @@ function suite(app: App, window: Window & typeof globalThis) {
       }
     }
     // her sign-out, and her account's erasure, through her account chip: forgotten
+    const shared = await import("../src/lib/farm-storage");
+    const [photoA, photoB] = ["a", "b"].map((n) => `00000000-0000-4000-8000-00000000000${n}`);
     for (const how of ["out", "erase"] as const) {
       keepA();
+      // the plant photos A and B shared on this phone, as her plant check keeps them (never the photo)
+      shared.keepSharedPhoto({ who: markA, checkId: photoA, head: "crop_identification" });
+      shared.keepSharedPhoto({ who: markB, checkId: photoB, head: "pest_check" });
+      // a place kept on this phone (a guest kept it before A signed in) and the searches A and B made here (push 3,
+      // lane LOC-ANN: RC-08, LA-SELL; a guest's search is kept nowhere since push 3's audit, AUD-12)
+      ok(
+        shared.writePhonePlace({
+          lat: 19.997,
+          lon: 73.79,
+          state: "mh",
+          district: "nashik",
+          taluka: "Niphad",
+          notice_version: "n-995e5b592cfd",
+        }),
+        "a place kept on this phone",
+      );
+      shared.keepSearch(markA, { crop: "onion", region: "nashik", state: "mh" });
+      // another account's search on this phone (a guest's is kept nowhere: the owner's default, AUD-12)
+      shared.keepSearch(markB, { crop: "grape", region: "nashik", state: "mh" });
+      shared.keepSearch(null, { crop: "tomato", region: "nashik", state: "mh" });
       const c = await mount("en", screenOf(EMPTY), { keep: true, user: A, chip: true });
       try {
         await ready(c);
@@ -3660,6 +3760,26 @@ function suite(app: App, window: Window & typeof globalThis) {
           kept(),
           null,
           how === "out" ? "signed out: forgotten" : "her account erased: forgotten",
+        );
+        assert.equal(
+          shared.readPhonePlace().place,
+          null,
+          `${how}: the place kept on this phone forgotten`,
+        );
+        ok(world.sent.includes("endPlaceOnPhone"), `${how}: its agreement ended at AIAIC`);
+        assert.deepEqual(shared.readSearches(markA), [], `${how}: A's searches forgotten`);
+        assert.equal(
+          shared.readSearches(markB).length,
+          1,
+          `${how}: another account's search stays its own`,
+        );
+        assert.equal(shared.readSearches(null).length, 0, `${how}: none kept for a guest`);
+        assert.deepEqual(
+          shared.loadSharedPhotos().map((p) => p.checkId),
+          how === "out" ? [photoB, photoA] : [photoB],
+          how === "out"
+            ? "signed out: the photo she shared stays on this phone, to be taken back"
+            : "her account erased: the photo she shared is forgotten, never B's",
         );
       } finally {
         world.sent.length = 0;
@@ -4642,6 +4762,334 @@ function suite(app: App, window: Window & typeof globalThis) {
       window.localStorage.clear();
       window.sessionStorage.clear();
     }
+  });
+
+  // ============================================================================================ TD39
+  test("TD40 /result keeps her search for Sell my yield and links her sale (push 3, lane LOC-ANN, LA-SELL): the crop and district the lists hold, as hers (signed in: her account's mark; a guest's: none kept, the owner's default of 14 Dec 2026, push 3's audit AUD-12), with India's day and never her point or a moment; 'Sell this crop' to her sale's page with that crop and district; on a crisis neither", async () => {
+    const advice = adviceOf("farmer_advice_onion_nashik_mr_named.json").read as Record<
+      string,
+      unknown
+    >;
+    // AIAIC's recorded crops of Nashik (its Marathi list: the crop keys are what /result holds)
+    const CROPS_NASHIK = (
+      JSON.parse(
+        fs.readFileSync(path.join(FIXTURES, "places_crops_nashik_mh_mr.json"), "utf-8"),
+      ) as { answer: { crops: unknown[]; first_page: unknown[] } }
+    ).answer;
+    world.crops = { ok: true, crops: CROPS_NASHIK.crops, firstPage: CROPS_NASHIK.first_page };
+    const day = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+    const at = "/result?region=Nashik&crop=onion&state=mh";
+    try {
+      for (const signedIn of [false, true]) {
+        const page = await mount("en", screenOf(EMPTY, "en"), { at, signedIn, advice });
+        try {
+          const link = await waitFor(
+            () => page.container.querySelector('[data-testid="result-sell-this"]'),
+            `${signedIn}: Sell this crop`,
+          );
+          assert.equal(hrefOf(link), "/listing/new?crop=onion&region=Nashik");
+          assert.equal(link.textContent, words("en", "aiaic.searches.sell_this"));
+          if (!signedIn) {
+            // a guest's answer keeps nothing (the owner's default of 14 Dec 2026, data minimisation; AUD-12)
+            await settle(200);
+            assert.equal(
+              window.localStorage.getItem("aiaic.searches"),
+              null,
+              "a guest: nothing kept",
+            );
+            continue;
+          }
+          const kept = await waitFor(
+            () => window.localStorage.getItem("aiaic.searches"),
+            `${signedIn}: her search kept`,
+          );
+          assert.deepEqual(
+            JSON.parse(kept),
+            [
+              {
+                who: app.today.accountMark(world.username),
+                crop: "onion",
+                region: "Nashik",
+                taluka: null,
+                state: "mh",
+                day,
+              },
+            ],
+            `${signedIn}: the crop, district, taluka and state the lists hold, as hers, with India's day only`,
+          );
+        } finally {
+          await page.unmount();
+        }
+      }
+      // AIAIC's answer said as a crisis (its `distress` set here, in memory): no link, nothing kept
+      const crisis = await mount("en", screenOf(EMPTY, "en"), {
+        at,
+        signedIn: true,
+        advice: { ...advice, distress: { reason: "planted for this case" } },
+      });
+      try {
+        // her advice read and said as a crisis: the crisis card, or the page without its money cards
+        await waitFor(
+          () =>
+            crisis.container.querySelector("[data-crisis]") ??
+            crisis.container.querySelector("#simple-advice-heading") ??
+            null,
+          "the crisis answer drawn",
+        );
+        await settle();
+        assert.equal(
+          crisis.container.querySelector('[data-testid="result-sell-this"]'),
+          null,
+          "no Sell this crop on a crisis",
+        );
+        assert.equal(
+          window.localStorage.getItem("aiaic.searches"),
+          null,
+          "nothing kept on a crisis",
+        );
+      } finally {
+        await crisis.unmount();
+      }
+    } finally {
+      world.crops = null;
+    }
+  });
+
+  test("TD39 photo-first stays behind AIAIC's switch on her real landing and ask form (lane PL-ANN, 9 Dec 2026; the plan's E3): off, as AIAIC's switch stands, neither page draws its button or says its words, though each asks the switch on her visit, and no photo is asked; on, her landing's card, after the landing's own actions, opens /ask#photo-first, where it is open just above the crop list with her two photo buttons; an address's crop is kept as today; her photo goes with the crop list's own labels and no crop told, nothing is filled before her press, and Correct fills the crop list through its own setter, the list then naming it and photo-first closed; in English, Marathi and Hindi", async () => {
+    // AIAIC's recorded fill answer in her language (live since R), DERIVED in memory: its `fill` and `choices` moved
+    // from the label AIAIC was sent ("grape") to her built-in list's label for the same crop ("Grapes"), as AIAIC answers
+    // a list that holds it
+    const answerFor = (lang: Lang) => {
+      const a = plantSample(`plant_one_farmer_photo_first_fill_${lang}`);
+      a["photo_first"] = { correct: "fill", fill: "Grapes", choices: ["Grapes"], list_sent: true };
+      return app.readPlantAnswer({ status: 200, body: a }, lang, "2026-12-09T00:00:00.000Z", {
+        today: false,
+        canShare: false,
+      });
+    };
+    const cropList = (p: Page, lang: Lang) => {
+      const label = [...p.container.querySelectorAll("p")].find(
+        (e) => e.textContent === words(lang, "ask.crop"),
+      );
+      ok(label, `${lang}: the crop list's label`);
+      const button = label.parentElement?.querySelector("button[aria-expanded]");
+      ok(button, `${lang}: the crop list's button`);
+      return { label, button };
+    };
+    /** Her finger: a photo chosen from her gallery on photo-first (a made-up one). */
+    const choosePhoto = async (p: Page) => {
+      const input = p.q('[data-testid="pf-gallery-file"]') as HTMLInputElement | null;
+      ok(input, "photo-first's gallery box");
+      const bytes = Uint8Array.from([
+        0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46, 0xff, 0xd9,
+      ]);
+      const file = new window.File([bytes], "my-field-photo.jpg", { type: "image/jpeg" });
+      Object.defineProperty(input, "files", { value: [file], configurable: true });
+      await app.runWithStartContext(
+        { startOptions: { functionMiddleware: [rpc] } } as never,
+        async () => {
+          await act(async () => {
+            input.dispatchEvent(new window.Event("change", { bubbles: true }));
+          });
+          await settle(300);
+        },
+      );
+    };
+    try {
+      for (const lang of ["en", "mr", "hi"] as const) {
+        // OFF: AIAIC's switch as it stands
+        world.photoFirst = false;
+        for (const at of ["/", "/ask", "/ask#photo-first"]) {
+          world.switchAsked = 0;
+          const p = await mount(lang, screenOf(EMPTY, lang), { at, signedIn: false });
+          try {
+            await waitFor(
+              () =>
+                p.q(at === "/" ? '[data-testid="home-today-link"]' : '[data-testid="ask-land"]'),
+              `${lang} ${at}: the page`,
+            );
+            await settle(100);
+            ok(world.switchAsked > 0, `${lang} ${at}: the switch asked on her visit`);
+            ok(
+              !p.q('[data-testid="home-photo-first"]') && !p.q('[data-testid="photo-first"]'),
+              `${lang} ${at}: the switch off, no photo button`,
+            );
+            const text = foldSpace(p.container.textContent);
+            for (const key of ["plant.pf.open", "plant.pf.lead"])
+              ok(!text.includes(words(lang, key)), `${lang} ${at}: no ${key}`);
+          } finally {
+            await p.unmount();
+          }
+        }
+        assert.equal(world.photoAsked.length, 0, `${lang}: no photo asked while off`);
+
+        // ON: her landing's card
+        world.photoFirst = true;
+        const home = await mount(lang, screenOf(EMPTY, lang), { at: "/", signedIn: false });
+        try {
+          const card = await waitFor(
+            () => home.q('[data-testid="home-photo-first"]'),
+            `${lang}: her landing's photo-first card`,
+          );
+          assert.equal(
+            card.getAttribute("href"),
+            "/ask#photo-first",
+            `${lang}: it opens her ask form on its button`,
+          );
+          const today = home.q('[data-testid="home-today-link"]');
+          ok(
+            today && today.compareDocumentPosition(card) & window.Node.DOCUMENT_POSITION_FOLLOWING,
+            `${lang}: after her landing's own actions, so her first screen is unchanged`,
+          );
+          ok(
+            foldSpace(card.textContent).includes(words(lang, "plant.pf.open")),
+            `${lang}: its words`,
+          );
+          saysNoEnglishNorGone(home.container, lang, "landing");
+        } finally {
+          await home.unmount();
+        }
+
+        // an address's crop, kept as today: the crop list says the same with the switch on, photo-first closed
+        const said: string[] = [];
+        for (const on of [false, true]) {
+          world.photoFirst = on;
+          const p = await mount(lang, screenOf(EMPTY, lang), {
+            at: "/ask?crop=Onion&state=mh",
+            signedIn: false,
+          });
+          try {
+            await waitFor(() => p.q('[data-testid="ask-land"]'), `${lang}: the ask form`);
+            await settle(100);
+            said.push(foldSpace(cropList(p, lang).button.textContent));
+            if (on)
+              assert.equal(
+                p.q('[data-testid="photo-first"]')?.getAttribute("data-step"),
+                "closed",
+                `${lang}: photo-first closed unless she came by its link`,
+              );
+          } finally {
+            await p.unmount();
+          }
+        }
+        assert.equal(said[0], "Onion", `${lang}: /ask?crop=Onion pre-fills the crop list`);
+        assert.equal(said[1], said[0], `${lang}: and still does with photo-first on`);
+
+        // her walk: by its link, a photo, Correct
+        world.photoFirst = true;
+        world.photoAnswer = answerFor(lang);
+        const ask = await mount(lang, screenOf(EMPTY, lang), {
+          at: "/ask#photo-first",
+          signedIn: false,
+        });
+        try {
+          const section = await waitFor(
+            () => ask.q('[data-testid="photo-first"]'),
+            `${lang}: photo-first on her ask form`,
+          );
+          assert.equal(
+            section.getAttribute("data-step"),
+            "photo",
+            `${lang}: open at once by its link`,
+          );
+          const { label, button } = cropList(ask, lang);
+          ok(section.nextElementSibling?.contains(label), `${lang}: just above the crop list`);
+          ok(
+            section.querySelector('[data-testid="pf-camera"]') &&
+              section.querySelector('[data-testid="pf-gallery"]'),
+            `${lang}: her two photo buttons`,
+          );
+          saysNoEnglishNorGone(ask.container, lang, "ask");
+          const before = foldSpace(button.textContent);
+          assert.equal(before, words(lang, "ask.crop.any"), `${lang}: no crop chosen yet`);
+          await choosePhoto(ask);
+          await waitFor(() => ask.q('[data-testid="pf-card"]'), `${lang}: AIAIC's answer`);
+          assert.equal(world.photoAsked.length, 1, `${lang}: her photo asked once`);
+          const data = world.photoAsked[0] ?? {};
+          assert.deepEqual(data["listed"], [...app.CROPS], `${lang}: the crop list's own labels`);
+          assert.equal(data["state"], "mh", `${lang}: her state`);
+          assert.equal(data["lang"], lang, `${lang}: her language`);
+          ok(
+            String(data["image"]).startsWith("data:image/jpeg;base64,"),
+            `${lang}: her photo, made on her phone`,
+          );
+          ok(!("crop" in data), `${lang}: no crop told`);
+          assert.equal(
+            foldSpace(cropList(ask, lang).button.textContent),
+            before,
+            `${lang}: nothing filled before her press`,
+          );
+          const correct = ask.q('[data-testid="pf-correct"]');
+          ok(correct, `${lang}: Correct`);
+          assert.equal(
+            correct.getAttribute("data-label"),
+            "Grapes",
+            `${lang}: the list's own label`,
+          );
+          await press(correct, `${lang}: Correct`);
+          assert.equal(
+            foldSpace(cropList(ask, lang).button.textContent),
+            "Grapes",
+            `${lang}: the crop list names it, filled through its own setter`,
+          );
+          assert.equal(
+            ask.q('[data-testid="photo-first"]')?.getAttribute("data-step"),
+            "closed",
+            `${lang}: photo-first closed`,
+          );
+        } finally {
+          await ask.unmount();
+          world.photoAnswer = null;
+          world.photoAsked.length = 0;
+        }
+      }
+    } finally {
+      world.photoFirst = false;
+      world.photoAnswer = null;
+      world.photoAsked.length = 0;
+    }
+  });
+
+  test("TD41 /result asked with no crop, no district or neither (her ask form lets her leave each empty; lane PL-R's walk, A-1, 16 Dec 2026: the page stayed on 'Reading today's data...' for good, as TanStack Query 5 keeps a query never enabled pending): AIAIC's /farmer/advice is never asked, the page is drawn once its own reads end, its paragraph asks her to choose what is missing (never that no advice exists 'for this crop and location'), with a helpline to call and her plant check; in English, Marathi and Hindi", async () => {
+    const cases = [
+      { at: "/result?region=Nashik&state=mh", part: "crop" },
+      { at: "/result?crop=onion&state=mh", part: "place" },
+      { at: "/result?state=mh", part: "both" },
+    ] as const;
+    for (const lang of ["en", "mr", "hi"] as const)
+      for (const one of cases) {
+        const at = `${lang} ${one.at}`;
+        world.adviceAsked = 0;
+        const page = await mount(lang, screenOf(EMPTY, lang), { at: one.at, signedIn: false });
+        try {
+          const c = page.container;
+          const verdict = await waitFor(
+            () => c.querySelector("#simple-advice-heading")?.nextElementSibling,
+            `${at}: /result's paragraph drawn, no longer reading today's data`,
+          );
+          assert.equal(
+            foldSpace(verdict.textContent),
+            fill(lang, `advice.choose.${one.part}`),
+            `${at}: the paragraph asks her to choose what is missing`,
+          );
+          const text = foldSpace(c.textContent);
+          ok(
+            !text.includes(foldSpace(fill(lang, "result.loading"))),
+            `${at}: not reading any more`,
+          );
+          ok(
+            !text.includes(foldSpace(fill(lang, "advice.empty.simple"))),
+            `${at}: never that no advice exists for this crop and location`,
+          );
+          assert.equal(world.adviceAsked, 0, `${at}: AIAIC's /farmer/advice never asked`);
+          ok(c.querySelector('a[href^="tel:"]'), `${at}: a helpline to call, on the first view`);
+          // her plant check, under More details as on every /result
+          await press(c.querySelector("#toggle-advice-details-btn"), `${at}: More details`);
+          ok(c.querySelector('[data-testid="plant-check"]'), `${at}: her plant check`);
+        } finally {
+          await page.unmount();
+        }
+      }
   });
 
   return learn;

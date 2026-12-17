@@ -19,11 +19,12 @@ import {
 import { useState } from "react";
 
 import { HelpCrisis } from "@/components/farm/aiaic/HelpCrisis";
+import { forgetPhoneCopy, MyLocation } from "@/components/farm/location/KeptPlace";
 import { accountWords, TOPICS, type Topic } from "@/lib/aiaic-account";
 import { askTeam, forgetThisPhone, getMyQueries } from "@/lib/aiaic-account.functions";
 import { useMe } from "@/lib/aiaic-me";
 import { useScanBeforeRefusing } from "@/lib/aiaic-scan";
-import { loadFarm } from "@/lib/farm-storage";
+import { forgetSearches, loadFarm } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -98,7 +99,12 @@ function HelpPage() {
     mutationFn: () => forgetFn(),
     onSuccess: async (r) => {
       setForgetAsked(false);
-      if (r.ok) await qc.invalidateQueries();
+      if (!r.ok) return;
+      // her place kept on this phone and her searches go too (push 3, lane LOC-ANN; RC-08): AIAIC has ended this phone's
+      // location agreements itself (`device_forgotten`), so no withdrawal is sent
+      forgetPhoneCopy(null);
+      forgetSearches(null);
+      await qc.invalidateQueries();
     },
   });
   // a call that never came back (no network, a server error) is said as that, never as "nothing asked" (R-14)
@@ -277,6 +283,13 @@ function HelpPage() {
           </ul>
         )}
       </section>
+      {me.data && !me.data.signedIn ? (
+        // the place this phone keeps for her, with "Forget my location" (push 3, lane LOC-ANN; RC-08): none, nothing drawn
+        <MyLocation
+          testid="help-location"
+          className="space-y-2 rounded-2xl border-2 border-border bg-muted/30 p-4"
+        />
+      ) : null}
       {me.data && !me.data.signedIn ? (
         <section
           className="space-y-2 rounded-2xl border-2 border-border bg-muted/30 p-4"

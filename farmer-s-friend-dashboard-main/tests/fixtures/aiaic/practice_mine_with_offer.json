@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_trade_answers.py",
     "route": "GET /farmer/trade",
-    "at": "2026-11-18T16:34:15+00:00",
+    "at": "2026-12-14T07:25:32+00:00",
     "status": 200,
     "replay": null,
     "signed_in": true,
@@ -21,7 +21,7 @@
     "practice": true,
     "practice_note": "This is a practice account: what it sells is kept as rehearsal data (synthetic, marked so on the operators' dashboard too). No real money moves for it: a payment link for its orders is made only with Cashfree's test keys. Nothing of it counts as a farmer's income.",
     "party": {
-      "party_id": "frm_ad7495bbeb59ed87a28a",
+      "party_id": "frm_d5f8476626fca20440d2",
       "kind": "farmer",
       "buyer_type": null,
       "tenant_id": "rec-farmer",
@@ -33,16 +33,16 @@
       "consent_withdrawn_at": null,
       "interests": {},
       "synthetic": true,
-      "trace_id": "a51dab2fdbb349e0ab9cb4eddc587207",
-      "created_at": "2026-11-18T16:34:14.576510+00:00",
+      "trace_id": "00bfb54552484f3796faf0d871fc77b3",
+      "created_at": "2026-12-14T07:25:31.931057+00:00",
       "from_the_app": true
     },
     "listings": [
       {
-        "listing_id": "lst_3292ea9ebfe5026005a2",
-        "lot_id": "lot_d12b88f24b570672451e",
+        "listing_id": "lst_688d40acbb520af57db8",
+        "lot_id": "lot_b4a479d38e231a399a90",
         "tenant_id": "rec-farmer",
-        "farmer_id": "frm_ad7495bbeb59ed87a28a",
+        "farmer_id": "frm_d5f8476626fca20440d2",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -136,15 +136,16 @@
           "middle_of_all_per_q": 3930.0
         },
         "synthetic": true,
-        "trace_id": "a51dab2fdbb349e0ab9cb4eddc587207",
-        "created_at": "2026-11-18T16:34:14.576510+00:00",
-        "updated_at": "2026-11-18T16:34:14.576510+00:00",
+        "trace_id": "00bfb54552484f3796faf0d871fc77b3",
+        "created_at": "2026-12-14T07:25:31.931057+00:00",
+        "updated_at": "2026-12-14T07:25:31.931057+00:00",
+        "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_1ab6f1a5ca077a69b5fe",
+            "offer_id": "ofr_578fcfbbe7f76c02c6e5",
             "tenant_id": "rec-farmer",
-            "listing_id": "lst_3292ea9ebfe5026005a2",
-            "buyer_id": "byr_dc238b67b5f361ff1216",
+            "listing_id": "lst_688d40acbb520af57db8",
+            "buyer_id": "byr_28ccb636d619f016bf17",
             "price_per_q": 3980.0,
             "quantity_q": 40.0,
             "delivery_terms": "The buyer collects from the farm within 3 days",
@@ -153,9 +154,9 @@
             "status": "open",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "7e124ae0094f4d03aad39c040518d19d",
-            "created_at": "2026-11-18T16:34:15.073713+00:00",
-            "updated_at": "2026-11-18T16:34:15.073713+00:00",
+            "trace_id": "a5b24a2b8cd14be4bb644197140ab1c5",
+            "created_at": "2026-12-14T07:25:32.373640+00:00",
+            "updated_at": "2026-12-14T07:25:32.373640+00:00",
             "pool_id": null,
             "expired": false,
             "can_accept": true,
@@ -247,6 +248,7 @@
         }
       }
     },
+    "trips": [],
     "x_destination": null,
     "collect_then_pay": true,
     "x_notice": {
@@ -276,9 +278,17 @@
         "प्रश्न या शिकायत: अभी तय नहीं।"
       ]
     },
+    "sell_notice": {
+      "version": "sell-2",
+      "versions": [
+        "sell-1",
+        "sell-2"
+      ],
+      "says": "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). Buyers registered with AIAIC see your lot's crop, quantity, days and district, never your phone number; AIAIC's team may also show them its taluka, its grade or your asking price, and the partners AIAIC assigns see its district and taluka. You can withdraw that at any time."
+    },
     "states_note": "Payment, VAJRA, settlement and fee are separate states. The payment moves only on Cashfree's verified word about a payment link made for the order's buyer (each order says whether one was made); VAJRA only on TANTRA's answer. AIAIC collects, then pays, on this server: the buyer pays their whole total, the payment fee with it, through a Cashfree payment link into AIAIC's account, and AIAIC sends the farmer their amount (the link's own figure) to their UPI ID or bank account through Cashfree Payouts on an operator's press, once per order and only after their produce has left them, or AIAIC's team records a bank transfer it made by hand, with its UTR. Each order's from_aiaic says its step: being prepared, not sent yet, while Cashfree holds the transfer (queued or pending); sent once the money has left AIAIC's account (Cashfree sent it to the farmer's bank) or a transfer made by hand is recorded; reached only on Cashfree's word that the farmer's bank credited it. The farmer's mobile number is kept only for an order where they asked an AIAIC person to call them, sealed, and deleted when that sale ends; only the staff the owner names see it, and each look is recorded.",
     "trace": {
-      "request_id": "80632d2477ab4ec3a35e0e6364f9a35f",
+      "request_id": "6c2713d1de2d4a69aa8160c9186cd799",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

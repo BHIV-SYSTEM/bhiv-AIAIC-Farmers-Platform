@@ -1,0 +1,45 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "status_on",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": "no key: reading (2) not asked"
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/places/locate/status"
+  },
+  "status": 200,
+  "answer": {
+    "live_location": {
+      "enabled": true,
+      "why_not": null,
+      "readings": {
+        "aiaic_places": {
+          "available": true,
+          "states": [
+            "maharashtra"
+          ]
+        },
+        "geoapify": {
+          "available": true,
+          "why_not": null
+        }
+      },
+      "decimals": 3,
+      "rounding_m": 100,
+      "coarse_m": 1000,
+      "kept_days": 365,
+      "keep_enabled": true,
+      "notice_version": "n-995e5b592cfd"
+    }
+  }
+}

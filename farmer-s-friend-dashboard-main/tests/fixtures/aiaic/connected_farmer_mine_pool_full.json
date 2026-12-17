@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_connected_trade_answers.py",
     "route": "GET /farmer/trade",
-    "at": "2026-11-18T16:33:47+00:00",
+    "at": "2026-12-14T07:25:03+00:00",
     "status": 200,
     "signed_in": true,
     "request": {
@@ -20,7 +20,7 @@
     "practice": true,
     "practice_note": "This is a practice account: what it sells is kept as rehearsal data (synthetic, marked so on the operators' dashboard too). No real money moves for it: a payment link for its orders is made only with Cashfree's test keys. Nothing of it counts as a farmer's income.",
     "party": {
-      "party_id": "frm_850b15f293c0518fe840",
+      "party_id": "frm_9e609afe28b58e77b9fc",
       "kind": "farmer",
       "buyer_type": null,
       "tenant_id": "rec-connected",
@@ -32,16 +32,16 @@
       "consent_withdrawn_at": null,
       "interests": {},
       "synthetic": true,
-      "trace_id": "2d11ff47136841bc8f85d443f8dc493f",
-      "created_at": "2026-11-18T16:33:46.622443+00:00",
+      "trace_id": "a064ce05012d4d36a718a83a6f498922",
+      "created_at": "2026-12-14T07:25:02.634153+00:00",
       "from_the_app": true
     },
     "listings": [
       {
-        "listing_id": "lst_cd7ffc7d7a456b771682",
-        "lot_id": "lot_8839bdb805092414d14e",
+        "listing_id": "lst_f1c714b497f527c308bd",
+        "lot_id": "lot_6a525521a12bad29f28c",
         "tenant_id": "rec-connected",
-        "farmer_id": "frm_850b15f293c0518fe840",
+        "farmer_id": "frm_9e609afe28b58e77b9fc",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -70,27 +70,28 @@
           "source_name": "Agmarknet"
         },
         "synthetic": true,
-        "trace_id": "2d11ff47136841bc8f85d443f8dc493f",
-        "created_at": "2026-11-18T16:33:46.622443+00:00",
-        "updated_at": "2026-11-18T16:33:46.622443+00:00",
+        "trace_id": "a064ce05012d4d36a718a83a6f498922",
+        "created_at": "2026-12-14T07:25:02.634153+00:00",
+        "updated_at": "2026-12-14T07:25:02.634153+00:00",
+        "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_9b4aa1d01fac77ed5367",
+            "offer_id": "ofr_38080cb1a24e7745d76f",
             "tenant_id": "rec-connected",
-            "listing_id": "lst_cd7ffc7d7a456b771682",
-            "buyer_id": "byr_3abefcdd0a8d330b47cd",
+            "listing_id": "lst_f1c714b497f527c308bd",
+            "buyer_id": "byr_c303ce8d076ad11faf9b",
             "price_per_q": 2450.0,
             "quantity_q": 10.0,
-            "delivery_terms": "Collection point: FPO collection centre, Nashik, on 2026-11-21; the buyer pays within 3 days of delivery, as it said",
+            "delivery_terms": "Collection point: FPO collection centre, Nashik, on 2026-12-17; the buyer pays within 3 days of delivery, as it said",
             "terms_code": "collection_point",
-            "valid_until": "2026-11-21",
+            "valid_until": "2026-12-17",
             "status": "open",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "ab877007c7ff47809afa6cda6d78be0e",
-            "created_at": "2026-11-18T16:33:47.584313+00:00",
-            "updated_at": "2026-11-18T16:33:47.584313+00:00",
-            "pool_id": "pol_e3dce06b16583dd75f5a",
+            "trace_id": "a7cd705321ba4677ba6e277a286be36d",
+            "created_at": "2026-12-14T07:25:03.444016+00:00",
+            "updated_at": "2026-12-14T07:25:03.444016+00:00",
+            "pool_id": "pol_46d203473e8aa4ae0c8a",
             "expired": false,
             "can_accept": false,
             "why_not_accept": {
@@ -115,7 +116,7 @@
               }
             },
             "pool": {
-              "pool_id": "pol_e3dce06b16583dd75f5a",
+              "pool_id": "pol_46d203473e8aa4ae0c8a",
               "crop": "onion",
               "target_q": 20.0,
               "joined_q": 12.0,
@@ -125,8 +126,8 @@
               "grade": null,
               "collection_point": "FPO collection centre",
               "district": "Nashik",
-              "collect_on": "2026-11-21",
-              "valid_until": "2026-11-21",
+              "collect_on": "2026-12-17",
+              "valid_until": "2026-12-17",
               "pay_within_days": 3,
               "status": "open",
               "simulated": true
@@ -200,6 +201,7 @@
         }
       }
     },
+    "trips": [],
     "x_destination": null,
     "collect_then_pay": true,
     "x_notice": {
@@ -229,9 +231,17 @@
         "प्रश्न या शिकायत: अभी तय नहीं।"
       ]
     },
+    "sell_notice": {
+      "version": "sell-2",
+      "versions": [
+        "sell-1",
+        "sell-2"
+      ],
+      "says": "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). Buyers registered with AIAIC see your lot's crop, quantity, days and district, never your phone number; AIAIC's team may also show them its taluka, its grade or your asking price, and the partners AIAIC assigns see its district and taluka. You can withdraw that at any time."
+    },
     "states_note": "Payment, VAJRA, settlement and fee are separate states. The payment moves only on Cashfree's verified word about a payment link made for the order's buyer (each order says whether one was made); VAJRA only on TANTRA's answer. AIAIC collects, then pays, on this server: the buyer pays their whole total, the payment fee with it, through a Cashfree payment link into AIAIC's account, and AIAIC sends the farmer their amount (the link's own figure) to their UPI ID or bank account through Cashfree Payouts on an operator's press, once per order and only after their produce has left them, or AIAIC's team records a bank transfer it made by hand, with its UTR. Each order's from_aiaic says its step: being prepared, not sent yet, while Cashfree holds the transfer (queued or pending); sent once the money has left AIAIC's account (Cashfree sent it to the farmer's bank) or a transfer made by hand is recorded; reached only on Cashfree's word that the farmer's bank credited it. The farmer's mobile number is kept only for an order where they asked an AIAIC person to call them, sealed, and deleted when that sale ends; only the staff the owner names see it, and each look is recorded.",
     "trace": {
-      "request_id": "3c39be540f3449cfb2d9237a9ac21856",
+      "request_id": "255848d1ae654d6ebff9186787c62ae9",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

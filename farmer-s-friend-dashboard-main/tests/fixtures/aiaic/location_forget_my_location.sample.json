@@ -1,0 +1,30 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "forget_my_location",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": "no key: reading (2) not asked",
+      "signed_in": "a farmer, her own account",
+      "kept_place": "her kept place and agreements as the kit writes them (Niphad, Nashik)"
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "DELETE",
+    "path": "/farmer/me/location",
+    "headers": {
+      "X-AIAIC-Channel": "farmer_app"
+    }
+  },
+  "status": 200,
+  "answer": {
+    "kept_location": null,
+    "forgotten": true
+  }
+}

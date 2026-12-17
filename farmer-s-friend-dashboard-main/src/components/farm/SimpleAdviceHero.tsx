@@ -31,6 +31,7 @@ export function SimpleAdviceHero({
   children,
   glance,
   everyCard,
+  askFor = null,
   defaultExpanded = false,
 }: {
   card?: FarmerAdviceCard | undefined;
@@ -43,6 +44,10 @@ export function SimpleAdviceHero({
   glance?: ReactNode;
   /** /result: every card AIAIC sent; the others' must-read lines are behind one counted button before the verdict. */
   everyCard?: FarmerAdviceCard[] | undefined;
+  /** /result asked with no crop, no district or neither (her ask form lets her leave each empty): AIAIC's advice needs
+   *  both, so none was asked, and the paragraph asks her to choose what is missing, never that no advice exists "for
+   *  this crop and location" (lane PL-R's walk, A-1, 16 Dec 2026). */
+  askFor?: "crop" | "place" | "both" | null;
   defaultExpanded?: boolean;
 }) {
   const { t, lang } = useI18n();
@@ -56,6 +61,7 @@ export function SimpleAdviceHero({
     lang: activeLang,
     t,
   });
+  const paragraph = askFor ? t(`advice.choose.${askFor}`) : summary.paragraph;
 
   const ServiceIcon = service ? SERVICE_ICON[service] : Sparkles;
   const kccPhone = askAHuman?.kisan_call_centre?.replace(/[^0-9]/g, "") || "18001801551";
@@ -167,7 +173,7 @@ export function SimpleAdviceHero({
             {t("detail.recommendation")}
           </h2>
           <p className="break-words text-lg font-bold leading-relaxed text-foreground sm:text-xl">
-            {summary.paragraph}
+            {paragraph}
           </p>
         </div>
 
@@ -180,7 +186,7 @@ export function SimpleAdviceHero({
 
         {/* Audio Playback Control Next to Advice */}
         <div className="mt-4 pt-4 border-t border-border">
-          <VaaniAudioPlayer text={summary.paragraph} lang={activeLang} />
+          <VaaniAudioPlayer text={paragraph} lang={activeLang} />
         </div>
 
         {/* Human Support Helplines — Always Visible Outside Collapse */}

@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_trade_answers.py",
     "route": "GET /farmer/trade",
-    "at": "2026-11-18T16:34:19+00:00",
+    "at": "2026-12-14T07:25:36+00:00",
     "status": 200,
     "replay": null,
     "signed_in": true,
@@ -21,7 +21,7 @@
     "practice": true,
     "practice_note": "This is a practice account: what it sells is kept as rehearsal data (synthetic, marked so on the operators' dashboard too). No real money moves for it: a payment link for its orders is made only with Cashfree's test keys. Nothing of it counts as a farmer's income.",
     "party": {
-      "party_id": "frm_ad7495bbeb59ed87a28a",
+      "party_id": "frm_d5f8476626fca20440d2",
       "kind": "farmer",
       "buyer_type": null,
       "tenant_id": "rec-farmer",
@@ -33,16 +33,16 @@
       "consent_withdrawn_at": null,
       "interests": {},
       "synthetic": true,
-      "trace_id": "a51dab2fdbb349e0ab9cb4eddc587207",
-      "created_at": "2026-11-18T16:34:14.576510+00:00",
+      "trace_id": "00bfb54552484f3796faf0d871fc77b3",
+      "created_at": "2026-12-14T07:25:31.931057+00:00",
       "from_the_app": true
     },
     "listings": [
       {
-        "listing_id": "lst_70ba2a4a157048258c63",
-        "lot_id": "lot_1e22afb4296479999e35",
+        "listing_id": "lst_6248c6c39e68be95a4b3",
+        "lot_id": "lot_7f17771e3f79e59dd866",
         "tenant_id": "rec-farmer",
-        "farmer_id": "frm_ad7495bbeb59ed87a28a",
+        "farmer_id": "frm_d5f8476626fca20440d2",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -136,15 +136,16 @@
           "middle_of_all_per_q": 3930.0
         },
         "synthetic": true,
-        "trace_id": "f50cf1dd8409463e922f1fb2ae3a0b0d",
-        "created_at": "2026-11-18T16:34:18.787377+00:00",
-        "updated_at": "2026-11-18T16:34:18.968702+00:00",
+        "trace_id": "0a967963f9c14bbab6cb8ef6f888a5dd",
+        "created_at": "2026-12-14T07:25:35.683256+00:00",
+        "updated_at": "2026-12-14T07:25:35.855473+00:00",
+        "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_0a78a7208fb8148a432b",
+            "offer_id": "ofr_0917619aa0b4de9024fc",
             "tenant_id": "rec-farmer",
-            "listing_id": "lst_70ba2a4a157048258c63",
-            "buyer_id": "byr_dc238b67b5f361ff1216",
+            "listing_id": "lst_6248c6c39e68be95a4b3",
+            "buyer_id": "byr_28ccb636d619f016bf17",
             "price_per_q": 3980.0,
             "quantity_q": 6.0,
             "delivery_terms": "The buyer collects from the farm within 3 days",
@@ -153,9 +154,9 @@
             "status": "accepted",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "1b5255762e874efdae8c2492d6e5fb63",
-            "created_at": "2026-11-18T16:34:18.925171+00:00",
-            "updated_at": "2026-11-18T16:34:18.968702+00:00",
+            "trace_id": "262b6ed4892d403886af97679dc2b12a",
+            "created_at": "2026-12-14T07:25:35.820125+00:00",
+            "updated_at": "2026-12-14T07:25:35.855473+00:00",
             "pool_id": null,
             "expired": false,
             "can_accept": false,
@@ -184,10 +185,10 @@
         "group_plan": null
       },
       {
-        "listing_id": "lst_0d1e98b35066bfbd0918",
-        "lot_id": "lot_0d54bee624598b0e9911",
+        "listing_id": "lst_22c5e0ff7cf0664496fc",
+        "lot_id": "lot_58289303953921cb3c98",
         "tenant_id": "rec-farmer",
-        "farmer_id": "frm_ad7495bbeb59ed87a28a",
+        "farmer_id": "frm_d5f8476626fca20440d2",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -281,15 +282,16 @@
           "middle_of_all_per_q": 3930.0
         },
         "synthetic": true,
-        "trace_id": "6c37b7e6ee0e45c9953d095c582a518a",
-        "created_at": "2026-11-18T16:34:18.286398+00:00",
-        "updated_at": "2026-11-18T16:34:18.472876+00:00",
+        "trace_id": "ece2cfa3297145c18b256ac91be489db",
+        "created_at": "2026-12-14T07:25:35.249178+00:00",
+        "updated_at": "2026-12-14T07:25:35.422159+00:00",
+        "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_57a7836c6f3e52afc349",
+            "offer_id": "ofr_ff987df712d68934094f",
             "tenant_id": "rec-farmer",
-            "listing_id": "lst_0d1e98b35066bfbd0918",
-            "buyer_id": "byr_dc238b67b5f361ff1216",
+            "listing_id": "lst_22c5e0ff7cf0664496fc",
+            "buyer_id": "byr_28ccb636d619f016bf17",
             "price_per_q": 3980.0,
             "quantity_q": 6.0,
             "delivery_terms": "The buyer collects from the farm within 3 days",
@@ -298,9 +300,9 @@
             "status": "accepted",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "331cec94619b46baae4fee07bdf12165",
-            "created_at": "2026-11-18T16:34:18.432444+00:00",
-            "updated_at": "2026-11-18T16:34:18.472876+00:00",
+            "trace_id": "e890cbecd9fc428abe434a7eed303b09",
+            "created_at": "2026-12-14T07:25:35.386748+00:00",
+            "updated_at": "2026-12-14T07:25:35.422159+00:00",
             "pool_id": null,
             "expired": false,
             "can_accept": false,
@@ -329,10 +331,10 @@
         "group_plan": null
       },
       {
-        "listing_id": "lst_cf702226bb08ed3d62d4",
-        "lot_id": "lot_647886f0db2c6753bfaa",
+        "listing_id": "lst_743d9b4d06d53f63b1dc",
+        "lot_id": "lot_0d20841a101c2f75fad2",
         "tenant_id": "rec-farmer",
-        "farmer_id": "frm_ad7495bbeb59ed87a28a",
+        "farmer_id": "frm_d5f8476626fca20440d2",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -426,15 +428,16 @@
           "middle_of_all_per_q": 3930.0
         },
         "synthetic": true,
-        "trace_id": "739fea910bfc4200bd6826237bc23083",
-        "created_at": "2026-11-18T16:34:16.533174+00:00",
-        "updated_at": "2026-11-18T16:34:16.783615+00:00",
+        "trace_id": "c9f03a68a6224c5fa12f6fc9f1fffab2",
+        "created_at": "2026-12-14T07:25:33.766549+00:00",
+        "updated_at": "2026-12-14T07:25:33.985487+00:00",
+        "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_0de15a3ca91ac5bdf04a",
+            "offer_id": "ofr_e540f0864272b6bff967",
             "tenant_id": "rec-farmer",
-            "listing_id": "lst_cf702226bb08ed3d62d4",
-            "buyer_id": "byr_dc238b67b5f361ff1216",
+            "listing_id": "lst_743d9b4d06d53f63b1dc",
+            "buyer_id": "byr_28ccb636d619f016bf17",
             "price_per_q": 3980.0,
             "quantity_q": 8.0,
             "delivery_terms": "The buyer collects from the farm within 3 days",
@@ -443,9 +446,9 @@
             "status": "accepted",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "728b1087229e44af8826a178a71b71da",
-            "created_at": "2026-11-18T16:34:16.672179+00:00",
-            "updated_at": "2026-11-18T16:34:16.783615+00:00",
+            "trace_id": "ad0d16be90f34ef09a33be6e82061326",
+            "created_at": "2026-12-14T07:25:33.899176+00:00",
+            "updated_at": "2026-12-14T07:25:33.985487+00:00",
             "pool_id": null,
             "expired": false,
             "can_accept": false,
@@ -474,10 +477,10 @@
         "group_plan": null
       },
       {
-        "listing_id": "lst_3292ea9ebfe5026005a2",
-        "lot_id": "lot_d12b88f24b570672451e",
+        "listing_id": "lst_688d40acbb520af57db8",
+        "lot_id": "lot_b4a479d38e231a399a90",
         "tenant_id": "rec-farmer",
-        "farmer_id": "frm_ad7495bbeb59ed87a28a",
+        "farmer_id": "frm_d5f8476626fca20440d2",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -571,15 +574,16 @@
           "middle_of_all_per_q": 3930.0
         },
         "synthetic": true,
-        "trace_id": "a51dab2fdbb349e0ab9cb4eddc587207",
-        "created_at": "2026-11-18T16:34:14.576510+00:00",
-        "updated_at": "2026-11-18T16:34:15.210372+00:00",
+        "trace_id": "00bfb54552484f3796faf0d871fc77b3",
+        "created_at": "2026-12-14T07:25:31.931057+00:00",
+        "updated_at": "2026-12-14T07:25:32.479884+00:00",
+        "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_1ab6f1a5ca077a69b5fe",
+            "offer_id": "ofr_578fcfbbe7f76c02c6e5",
             "tenant_id": "rec-farmer",
-            "listing_id": "lst_3292ea9ebfe5026005a2",
-            "buyer_id": "byr_dc238b67b5f361ff1216",
+            "listing_id": "lst_688d40acbb520af57db8",
+            "buyer_id": "byr_28ccb636d619f016bf17",
             "price_per_q": 3980.0,
             "quantity_q": 40.0,
             "delivery_terms": "The buyer collects from the farm within 3 days",
@@ -588,9 +592,9 @@
             "status": "accepted",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "7e124ae0094f4d03aad39c040518d19d",
-            "created_at": "2026-11-18T16:34:15.073713+00:00",
-            "updated_at": "2026-11-18T16:34:15.210372+00:00",
+            "trace_id": "a5b24a2b8cd14be4bb644197140ab1c5",
+            "created_at": "2026-12-14T07:25:32.373640+00:00",
+            "updated_at": "2026-12-14T07:25:32.479884+00:00",
             "pool_id": null,
             "expired": false,
             "can_accept": false,
@@ -621,14 +625,14 @@
     ],
     "orders": [
       {
-        "order_id": "ord_17ec4e1968a6c0442842",
-        "transaction_id": "txn_571bef2eca85d4e72d80",
+        "order_id": "ord_fe01c3221cb07fec8b52",
+        "transaction_id": "txn_541444edd738223c7067",
         "tenant_id": "rec-farmer",
-        "offer_id": "ofr_0a78a7208fb8148a432b",
-        "listing_id": "lst_70ba2a4a157048258c63",
-        "lot_id": "lot_1e22afb4296479999e35",
-        "farmer_id": "frm_ad7495bbeb59ed87a28a",
-        "buyer_id": "byr_dc238b67b5f361ff1216",
+        "offer_id": "ofr_0917619aa0b4de9024fc",
+        "listing_id": "lst_6248c6c39e68be95a4b3",
+        "lot_id": "lot_7f17771e3f79e59dd866",
+        "farmer_id": "frm_d5f8476626fca20440d2",
+        "buyer_id": "byr_28ccb636d619f016bf17",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -647,16 +651,16 @@
         "fee_state": "no_approved_fee_rule",
         "payment_route": "direct",
         "synthetic": true,
-        "trace_id": "96eea1b2ae28476c88f6b426b1129b2b",
-        "created_at": "2026-11-18T16:34:18.968702+00:00",
-        "updated_at": "2026-11-18T16:34:19.027320+00:00",
+        "trace_id": "8d8e47018f2f44f3942baaeebe675c19",
+        "created_at": "2026-12-14T07:25:35.855473+00:00",
+        "updated_at": "2026-12-14T07:25:35.899384+00:00",
         "pool_id": null,
         "buyer_name": "Recorded rehearsal wholesaler (a recording, no real business)",
         "buyer_type": "wholesaler",
         "buyer_district": "Pune",
         "lane": {
           "code": "agreed",
-          "since": "2026-11-18T16:34:18.968702+00:00",
+          "since": "2026-12-14T07:25:35.855473+00:00",
           "waiting_on": "buyer",
           "synthetic": true
         },
@@ -671,7 +675,9 @@
           "link_made": false,
           "not_onward": "AIAIC does not send the farmer this order's money: it was paid outside AIAIC, or through a link made before AIAIC collected buyers' payments.",
           "refund_owed_inr": null,
-          "refund_note": null
+          "refund_recorded": null,
+          "refund_note": null,
+          "refund_note_code": null
         },
         "money": {
           "route": "direct",
@@ -680,19 +686,19 @@
             "key": "farmer.money.direct.said_got",
             "values": {
               "amount": 23880.0,
-              "day": "2026-11-18T16:34:19.027320+00:00",
+              "day": "2026-12-14T07:25:35.899384+00:00",
               "ref": null
             }
           },
           "reports": [
             {
-              "report_id": "prp_f26e2b615cbe89df67a5",
+              "report_id": "prp_f21ebaf757f3abbd55da",
               "said_by": "operator_for_farmer",
               "what": "received",
               "amount_inr": 23880.0,
               "reference": null,
               "simulated": true,
-              "created_at": "2026-11-18T16:34:19.027320+00:00"
+              "created_at": "2026-12-14T07:25:35.899384+00:00"
             }
           ],
           "can_report": true,
@@ -736,14 +742,14 @@
         "from_aiaic": null
       },
       {
-        "order_id": "ord_40fd3e36c11be97f5d25",
-        "transaction_id": "txn_1a2c91105f802b03612c",
+        "order_id": "ord_372db5871bd968e93329",
+        "transaction_id": "txn_06b6b8a29da1f94921b4",
         "tenant_id": "rec-farmer",
-        "offer_id": "ofr_57a7836c6f3e52afc349",
-        "listing_id": "lst_0d1e98b35066bfbd0918",
-        "lot_id": "lot_0d54bee624598b0e9911",
-        "farmer_id": "frm_ad7495bbeb59ed87a28a",
-        "buyer_id": "byr_dc238b67b5f361ff1216",
+        "offer_id": "ofr_ff987df712d68934094f",
+        "listing_id": "lst_22c5e0ff7cf0664496fc",
+        "lot_id": "lot_58289303953921cb3c98",
+        "farmer_id": "frm_d5f8476626fca20440d2",
+        "buyer_id": "byr_28ccb636d619f016bf17",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -762,16 +768,16 @@
         "fee_state": "no_approved_fee_rule",
         "payment_route": "none",
         "synthetic": true,
-        "trace_id": "7167b7e522cc4a408a46242996d28095",
-        "created_at": "2026-11-18T16:34:18.472876+00:00",
-        "updated_at": "2026-11-18T16:34:18.751273+00:00",
+        "trace_id": "47344a8c7abc4ae2a002702a87ff3fc6",
+        "created_at": "2026-12-14T07:25:35.422159+00:00",
+        "updated_at": "2026-12-14T07:25:35.655464+00:00",
         "pool_id": null,
         "buyer_name": "Recorded rehearsal wholesaler (a recording, no real business)",
         "buyer_type": "wholesaler",
         "buyer_district": "Pune",
         "lane": {
           "code": "agreed",
-          "since": "2026-11-18T16:34:18.472876+00:00",
+          "since": "2026-12-14T07:25:35.422159+00:00",
           "waiting_on": "buyer",
           "synthetic": true
         },
@@ -786,7 +792,9 @@
           "link_made": true,
           "not_onward": null,
           "refund_owed_inr": null,
-          "refund_note": null
+          "refund_recorded": null,
+          "refund_note": null,
+          "refund_note_code": null
         },
         "money": {
           "route": "none",
@@ -795,19 +803,19 @@
             "key": "farmer.money.direct.said_not_yet",
             "values": {
               "amount": null,
-              "day": "2026-11-18T16:34:18.695044+00:00",
+              "day": "2026-12-14T07:25:35.595477+00:00",
               "ref": null
             }
           },
           "reports": [
             {
-              "report_id": "prp_9d17750052c120690c90",
+              "report_id": "prp_9da599961fb481a5e343",
               "said_by": "operator_for_farmer",
               "what": "not_received",
               "amount_inr": null,
               "reference": null,
               "simulated": true,
-              "created_at": "2026-11-18T16:34:18.695044+00:00"
+              "created_at": "2026-12-14T07:25:35.595477+00:00"
             }
           ],
           "can_report": false,
@@ -867,18 +875,20 @@
             "sent": false,
             "reached": false
           },
+          "smaller_send": null,
+          "reached_word": null,
           "holds": null
         }
       },
       {
-        "order_id": "ord_a74685c8a97f2cd07a5a",
-        "transaction_id": "txn_9ae9b788c68cbb2ce68d",
+        "order_id": "ord_4d04885b4a45a14385e3",
+        "transaction_id": "txn_90781b5a61f40e704811",
         "tenant_id": "rec-farmer",
-        "offer_id": "ofr_0de15a3ca91ac5bdf04a",
-        "listing_id": "lst_cf702226bb08ed3d62d4",
-        "lot_id": "lot_647886f0db2c6753bfaa",
-        "farmer_id": "frm_ad7495bbeb59ed87a28a",
-        "buyer_id": "byr_dc238b67b5f361ff1216",
+        "offer_id": "ofr_e540f0864272b6bff967",
+        "listing_id": "lst_743d9b4d06d53f63b1dc",
+        "lot_id": "lot_0d20841a101c2f75fad2",
+        "farmer_id": "frm_d5f8476626fca20440d2",
+        "buyer_id": "byr_28ccb636d619f016bf17",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -897,16 +907,16 @@
         "fee_state": "no_approved_fee_rule",
         "payment_route": "none",
         "synthetic": true,
-        "trace_id": "40bc6c1f26954e9bbc90b0937c270705",
-        "created_at": "2026-11-18T16:34:16.783615+00:00",
-        "updated_at": "2026-11-18T16:34:16.783615+00:00",
+        "trace_id": "5b2d79c405fd467ca0fac58cd0b45370",
+        "created_at": "2026-12-14T07:25:33.985487+00:00",
+        "updated_at": "2026-12-14T07:25:33.985487+00:00",
         "pool_id": null,
         "buyer_name": "Recorded rehearsal wholesaler (a recording, no real business)",
         "buyer_type": "wholesaler",
         "buyer_district": "Pune",
         "lane": {
           "code": "agreed",
-          "since": "2026-11-18T16:34:16.783615+00:00",
+          "since": "2026-12-14T07:25:33.985487+00:00",
           "waiting_on": "buyer",
           "synthetic": true
         },
@@ -921,7 +931,9 @@
           "link_made": false,
           "not_onward": null,
           "refund_owed_inr": null,
-          "refund_note": null
+          "refund_recorded": null,
+          "refund_note": null,
+          "refund_note_code": null
         },
         "money": {
           "route": "none",
@@ -952,14 +964,14 @@
           "call_code": null,
           "buyer_business_phone": null,
           "buyer_number_words": null,
-          "given_at": "2026-11-18T16:34:17.267046+00:00",
-          "last_call_at": "2026-11-18T16:34:17.661938+00:00",
-          "pickup_on": "2026-11-20",
-          "ended_at": "2026-11-18T16:34:18.069478+00:00",
+          "given_at": "2026-12-14T07:25:34.281574+00:00",
+          "last_call_at": "2026-12-14T07:25:34.663396+00:00",
+          "pickup_on": "2026-12-16",
+          "ended_at": "2026-12-14T07:25:35.054181+00:00",
           "ended_why": "she_stopped",
           "seen_by_staff": {
             "count": 1,
-            "last_at": "2026-11-18T16:34:17.581051+00:00"
+            "last_at": "2026-12-14T07:25:34.582826+00:00"
           },
           "can_choose": true,
           "why_not_choose": null,
@@ -985,18 +997,20 @@
             "sent": false,
             "reached": false
           },
+          "smaller_send": null,
+          "reached_word": null,
           "holds": null
         }
       },
       {
-        "order_id": "ord_d85bc55ad0d0805d85ab",
-        "transaction_id": "txn_c8600a6e768451084b08",
+        "order_id": "ord_88decd9781dbefbb5075",
+        "transaction_id": "txn_0ac785ec54da7b28cab6",
         "tenant_id": "rec-farmer",
-        "offer_id": "ofr_1ab6f1a5ca077a69b5fe",
-        "listing_id": "lst_3292ea9ebfe5026005a2",
-        "lot_id": "lot_d12b88f24b570672451e",
-        "farmer_id": "frm_ad7495bbeb59ed87a28a",
-        "buyer_id": "byr_dc238b67b5f361ff1216",
+        "offer_id": "ofr_578fcfbbe7f76c02c6e5",
+        "listing_id": "lst_688d40acbb520af57db8",
+        "lot_id": "lot_b4a479d38e231a399a90",
+        "farmer_id": "frm_d5f8476626fca20440d2",
+        "buyer_id": "byr_28ccb636d619f016bf17",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -1011,20 +1025,20 @@
         "vajra_state": "not_connected",
         "vajra_ref": null,
         "vajra_simulated": false,
-        "settlement_state": "not_connected",
-        "fee_state": "no_approved_fee_rule",
+        "settlement_state": "payout_not_sent",
+        "fee_state": "buyer_pays_gateway_fee",
         "payment_route": "none",
         "synthetic": true,
-        "trace_id": "ceda1ccff74044d7ab47415b2d96c8a3",
-        "created_at": "2026-11-18T16:34:15.210372+00:00",
-        "updated_at": "2026-11-18T16:34:15.685905+00:00",
+        "trace_id": "4f2013b572834a6fb294bede7c9b6a00",
+        "created_at": "2026-12-14T07:25:32.479884+00:00",
+        "updated_at": "2026-12-14T07:25:32.859429+00:00",
         "pool_id": null,
         "buyer_name": "Recorded rehearsal wholesaler (a recording, no real business)",
         "buyer_type": "wholesaler",
         "buyer_district": "Pune",
         "lane": {
           "code": "agreed",
-          "since": "2026-11-18T16:34:15.210372+00:00",
+          "since": "2026-12-14T07:25:32.479884+00:00",
           "waiting_on": "buyer",
           "synthetic": true
         },
@@ -1039,11 +1053,13 @@
           "link_made": true,
           "not_onward": null,
           "refund_owed_inr": null,
-          "refund_note": null
+          "refund_recorded": null,
+          "refund_note": null,
+          "refund_note_code": null
         },
         "money": {
           "route": "none",
-          "settlement_state": "not_connected",
+          "settlement_state": "payout_not_sent",
           "say": null,
           "reports": [],
           "can_report": false,
@@ -1103,9 +1119,11 @@
             "sent": false,
             "reached": false
           },
+          "smaller_send": null,
+          "reached_word": null,
           "holds": {
             "amount_inr": 159200.0,
-            "since": "2026-11-18T16:34:15.685905+00:00",
+            "since": "2026-12-14T07:25:32.859429+00:00",
             "waits_for": "pickup"
           }
         }
@@ -1173,6 +1191,7 @@
         }
       }
     },
+    "trips": [],
     "x_destination": null,
     "collect_then_pay": true,
     "x_notice": {
@@ -1202,9 +1221,17 @@
         "प्रश्न या शिकायत: अभी तय नहीं।"
       ]
     },
+    "sell_notice": {
+      "version": "sell-2",
+      "versions": [
+        "sell-1",
+        "sell-2"
+      ],
+      "says": "By listing, you agree that AIAIC keeps this sale's record (your district, the crop, the quantity and the price; never your phone number). Buyers registered with AIAIC see your lot's crop, quantity, days and district, never your phone number; AIAIC's team may also show them its taluka, its grade or your asking price, and the partners AIAIC assigns see its district and taluka. You can withdraw that at any time."
+    },
     "states_note": "Payment, VAJRA, settlement and fee are separate states. The payment moves only on Cashfree's verified word about a payment link made for the order's buyer (each order says whether one was made); VAJRA only on TANTRA's answer. AIAIC collects, then pays, on this server: the buyer pays their whole total, the payment fee with it, through a Cashfree payment link into AIAIC's account, and AIAIC sends the farmer their amount (the link's own figure) to their UPI ID or bank account through Cashfree Payouts on an operator's press, once per order and only after their produce has left them, or AIAIC's team records a bank transfer it made by hand, with its UTR. Each order's from_aiaic says its step: being prepared, not sent yet, while Cashfree holds the transfer (queued or pending); sent once the money has left AIAIC's account (Cashfree sent it to the farmer's bank) or a transfer made by hand is recorded; reached only on Cashfree's word that the farmer's bank credited it. The farmer's mobile number is kept only for an order where they asked an AIAIC person to call them, sealed, and deleted when that sale ends; only the staff the owner names see it, and each look is recorded.",
     "trace": {
-      "request_id": "1fc28977fe734959930807873d5fa364",
+      "request_id": "f4c42b3e93ae43b1bc4dae7e292b9592",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

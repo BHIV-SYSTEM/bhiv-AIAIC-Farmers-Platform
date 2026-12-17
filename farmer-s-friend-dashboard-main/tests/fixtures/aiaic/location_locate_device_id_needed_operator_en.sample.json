@@ -1,0 +1,38 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "locate_device_id_needed_operator_en",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": "no key: reading (2) not asked"
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/places/locate",
+    "headers": {
+      "X-AIAIC-Channel": "dashboard"
+    },
+    "body": {
+      "lat": 20.08,
+      "lon": 74.107,
+      "notice_version": "n-995e5b592cfd",
+      "lang": "en",
+      "purpose": "use_once",
+      "accuracy_m": 12
+    }
+  },
+  "status": 422,
+  "answer": {
+    "detail": {
+      "reason_code": "device_id_needed",
+      "message": "This page could not tell AIAIC who agreed, so the location was not used. You can choose the district and taluka yourself, as before."
+    }
+  }
+}

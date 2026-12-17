@@ -1,0 +1,85 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "my_location_kept",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": "no key: reading (2) not asked",
+      "signed_in": "a farmer, her own account",
+      "kept_place": "her kept place and agreements as the kit writes them (Niphad, Nashik)"
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "GET",
+    "path": "/farmer/me/location",
+    "headers": {
+      "X-AIAIC-Channel": "farmer_app"
+    }
+  },
+  "status": 200,
+  "answer": {
+    "kept_location": {
+      "state": "maharashtra",
+      "district_key": "nashik",
+      "district_names": {
+        "en": "Nashik",
+        "translated": {
+          "mr": true,
+          "hi": true
+        },
+        "mr": "नाशिक",
+        "hi": "नासिक"
+      },
+      "taluka": "Niphad",
+      "taluka_key": "niphad",
+      "taluka_names": {
+        "en": "Niphad",
+        "translated": {
+          "mr": true,
+          "hi": false
+        },
+        "mr": "निफाड",
+        "hi": "Niphad"
+      },
+      "kept_on": "2026-12-01",
+      "last_used_on": "2026-12-10",
+      "point": {
+        "lat": 20.08,
+        "lon": 74.107
+      },
+      "notice_version": "n-995e5b592cfd",
+      "read_in": "en",
+      "agreed_on": "2026-12-01",
+      "removed_after_unused_days": 365,
+      "agree_again": false
+    },
+    "consents": [
+      {
+        "purpose": "keep_account",
+        "notice_version": "n-995e5b592cfd",
+        "variant": "farmer",
+        "shown_in": "en",
+        "given_on": "2026-12-01",
+        "last_used_on": "2026-12-10",
+        "ended_on": null,
+        "ended_why": null
+      },
+      {
+        "purpose": "use_once",
+        "notice_version": "n-995e5b592cfd",
+        "variant": "farmer",
+        "shown_in": "en",
+        "given_on": "2026-12-01",
+        "last_used_on": "2026-12-01",
+        "ended_on": null,
+        "ended_why": null
+      }
+    ]
+  }
+}

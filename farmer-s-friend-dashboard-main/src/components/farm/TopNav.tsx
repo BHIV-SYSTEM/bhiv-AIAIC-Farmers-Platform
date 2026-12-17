@@ -33,8 +33,9 @@ export function TopNav() {
           </div>
         </Link>
 
-        {/* Right side: her account (push 4b), then the language */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Right side: her account (push 4b), then the language; on a phone her account menu is placed from this
+            group's right edge, so it stays on her screen (LOC-DESIGN's review, A4) */}
+        <div className="relative flex shrink-0 items-center gap-2">
           <AccountChip />
           <div className="relative shrink-0">
             <button

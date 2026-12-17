@@ -43,7 +43,7 @@ export function isTimeout(error: unknown): boolean {
 }
 
 export type OutsideInit = {
-  method?: "GET" | "POST" | "DELETE";
+  method?: "GET" | "POST" | "PUT" | "DELETE";
   headers?: Record<string, string>;
   body?: BodyInit;
   /** The call's time limit, over all of it (required: no call goes without one). */

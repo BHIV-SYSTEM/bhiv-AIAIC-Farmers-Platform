@@ -1,0 +1,120 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "too_blurred",
+  "who": "farmer",
+  "about": "the photo is too blurred to judge (a real photo the route's own arithmetic measures as too blurred)",
+  "form": {
+   "mode": "one",
+   "lang": "hi"
+  },
+  "photo": {
+   "path": "plant images/4.jpeg",
+   "sha256": "722eedfea4a968d5ee5537591602764d568415c5ea35af232770e19b52f2ccc3",
+   "bytes": 145408,
+   "width": 1600,
+   "height": 1200
+  },
+  "photos_passed_over": [],
+  "signed_in": null,
+  "switches": {},
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T13:00:26+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "hi",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": null,
+   "image_quality": "too_blurred",
+   "image_resolution": {
+    "width": 1600,
+    "height": 1200,
+    "verdict": "native"
+   },
+   "is_plant_before_blur": false
+  },
+  "chains": {
+   "crop": {
+    "status": "not_recognised",
+    "reason_code": "photo_too_blurred",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "pest": {
+    "status": "not_recognised",
+    "reason_code": "photo_too_blurred",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   },
+   "wilting": {
+    "status": "not_recognised",
+    "reason_code": "photo_too_blurred",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "hi",
+   "headline": "यह फ़ोटो इतनी धुंधली है कि कुछ कहा नहीं जा सकता। पास से, फ़ोन स्थिर रखकर, दिन के उजाले में फिर से लें।",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": true,
+   "not_recognised_next": "सूची से अपनी फसल चुनें।",
+   "wilting": {
+    "tone": "grey",
+    "title": "क्या पत्तियाँ मुरझाई हुई दिखती हैं?",
+    "headline": "नहीं बता सकते: फ़ोटो धुँधली है। दिन की रोशनी में, फ़ोन स्थिर रखकर फिर से फ़ोटो लें।",
+    "lines": [],
+    "self_check": "आपकी पत्तियाँ ढीली दिखती हों, तो कुछ भी करने से पहले जाँचें: पौधे के पास खुरपी से एक बित्ता गहरा खोदें और मिट्टी उँगलियों में दबाकर देखें। मिट्टी सूखी हो और भुरभुरा जाए, तो पौधों को पानी कम पड़ रहा हो सकता है। मिट्टी गीली हो, तो ज़्यादा पानी से फ़ायदा नहीं होगा: पानी न बढ़ाएँ।",
+    "how_often": null,
+    "untested": null,
+    "uncalibrated": "किसानों की अपनी फ़ोटो पर परखी नहीं गई: इसे निदान नहीं, केवल एक संकेत मानें।",
+    "why_line": null,
+    "not_for_produce": "यह जाँच खेत में खड़े पौधों की पत्तियाँ देखती है। कटी हुई उपज की फ़ोटो पर इसके जवाब का कोई मतलब नहीं है।",
+    "people": {
+     "text": "कई पौधे मुरझा रहे हों, गीली मिट्टी में भी पौधे मुरझाएँ, वही पौधे अगले दिनों में फिर ढीले पड़ें, या सुबह तक ताज़ा न हों, तो किसान कॉल सेंटर को फ़ोन करें (मुफ़्त): 1800-180-1551, या अपने कृषि विज्ञान केंद्र से पूछें।",
+     "phone": "1800-180-1551"
+    }
+   },
+   "pest": {
+    "tone": "grey",
+    "title": "क्या फ़ोटो में कोई कीट दिखता है?",
+    "headline": "नहीं बता सकते: फ़ोटो धुँधली है। दिन की रोशनी में, फ़ोन स्थिर रखकर फिर से फ़ोटो लें।",
+    "answered_by_text": null,
+    "lines": [],
+    "how_often": null,
+    "uncalibrated": "किसानों की अपनी फ़ोटो पर परखी नहीं गई: इसे निदान नहीं, केवल एक संकेत मानें।"
+   },
+   "what_it_checks": "यह बताता है कि पौधा कौन सा लगता है, क्या उसकी पत्तियाँ मुरझाई हुई दिखती हैं और क्या फ़ोटो में कोई कीट दिखता है। यह रोग या धब्बों की जाँच नहीं करता।",
+   "uncalibrated": "ये जाँचें किसानों की अपनी फ़ोटो पर परखी नहीं गई हैं: इनके जवाबों को निदान नहीं, केवल एक संकेत मानें।",
+   "next_step": {
+    "text": "फसल पर धब्बे, कीट या रोग? किसान कॉल सेंटर को फ़ोन करें (मुफ़्त): 1800-180-1551, या अपने कृषि विज्ञान केंद्र या तालुका कृषि अधिकारी से पूछें।",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "5ec816d6-c728-4334-a335-e64aa043dab7",
+   "rate_within_minutes": 180,
+   "rateable": [],
+   "consent_notice": "यह फ़ोटो भी साझा करें। यह हमारे अपने सर्वर पर रहेगी, पौधे की जाँच को परखने और अगली जाँच को सिखाने के लिए; हर सुधार को एक व्यक्ति जाँचता है। आप इसे कभी भी वापस ले सकते हैं, और अपना खाता मिटाने पर यह मिट जाती है।",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "5ec816d6-c728-4334-a335-e64aa043dab7"
+ }
+}

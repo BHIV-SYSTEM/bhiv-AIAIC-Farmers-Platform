@@ -1,0 +1,97 @@
+{
+  "_recorded": {
+    "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
+    "kit": "engine/tests/location_samples_kit.py",
+    "case": "locate_outside_farmer_en",
+    "made_on": "2026-12-13",
+    "how": "the real AIAIC app in process (FastAPI TestClient), no port, no live call",
+    "taken_out": "the answer's `trace` (its request id is new on every ask)",
+    "stand_ins": {
+      "database": "no row read or written: the agreement's record and the day's counts write nothing",
+      "clock": "2026-12-13",
+      "geoapify_reverse": "no key: reading (2) not asked"
+    }
+  },
+  "synthetic": true,
+  "request": {
+    "method": "POST",
+    "path": "/places/locate",
+    "headers": {
+      "X-AIAIC-Channel": "farmer_app"
+    },
+    "body": {
+      "lat": 28.614,
+      "lon": 77.209,
+      "notice_version": "n-995e5b592cfd",
+      "lang": "en",
+      "purpose": "use_once",
+      "accuracy_m": 5,
+      "device_id": "sample-device-locweb-only"
+    }
+  },
+  "status": 200,
+  "answer": {
+    "point": {
+      "lat": 28.614,
+      "lon": 77.209,
+      "decimals": 3,
+      "rounding_m": 100
+    },
+    "state": "outside",
+    "state_from": "nearest_district_centre",
+    "readings": {
+      "aiaic_places": {
+        "answered": false,
+        "why_not": "outside_both_states",
+        "nearest_talukas": []
+      },
+      "geoapify": {
+        "answered": false,
+        "why_not": "no_key",
+        "state": null,
+        "district_key": null,
+        "taluka": null,
+        "taluka_key": null,
+        "parent_named": false
+      }
+    },
+    "agree": {
+      "district": null,
+      "taluka": null
+    },
+    "choices": {
+      "districts": [],
+      "talukas": []
+    },
+    "preselected": null,
+    "notes": [
+      {
+        "code": "phone_location_now",
+        "text": "This is where your phone is now. If your farm is elsewhere, choose your farm's place."
+      },
+      {
+        "code": "confirm_before_use",
+        "text": "Nothing is used until you confirm the place."
+      },
+      {
+        "code": "geoapify_not_answered",
+        "text": "Geoapify could not be asked or did not answer, so only AIAIC's own places are used."
+      },
+      {
+        "code": "outside_both_states",
+        "text": "This location is outside Maharashtra and Madhya Pradesh, the two states AIAIC covers: choose your district and taluka yourself."
+      }
+    ],
+    "native_check": "not_needed",
+    "attribution": [
+      {
+        "text": "© OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "licence": "ODbL 1.0"
+      }
+    ],
+    "used": false,
+    "notice_version": "n-995e5b592cfd",
+    "lang": "en"
+  }
+}

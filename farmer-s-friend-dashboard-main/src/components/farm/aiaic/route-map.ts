@@ -154,6 +154,9 @@ export function routeMapOf(
   lang: string,
   fromName: string | null | undefined,
   nearby: readonly NearbyMandi[] = [],
+  /** Her trip's start said as whose location it is (push 3, LA-START: "This phone's location", "Your kept place"), in
+   *  place of her district's name, when the trip started from her location. */
+  home: string | null = null,
 ): { places: MapPlace[]; route: MapRoute; distance: MapDistance } {
   const from = est.from;
   const to = est.to;
@@ -174,7 +177,7 @@ export function routeMapOf(
       {
         lat: from.lat,
         lon: from.lon,
-        label: placeShown(from.names, lang, fromName || from.district),
+        label: home ?? placeShown(from.names, lang, fromName || from.district),
         kind: "home",
       },
       { lat: to.lat, lon: to.lon, label: placeShown(to.names, lang, to.mandi), kind: "chosen" },

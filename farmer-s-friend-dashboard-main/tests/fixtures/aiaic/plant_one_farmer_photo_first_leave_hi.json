@@ -1,0 +1,92 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plant_answers.py --one",
+  "route": "POST /aqiaic/plant/analyze",
+  "case": "photo_first_leave",
+  "who": "farmer",
+  "about": "photo-first on, checks=crop: nothing recognised, so the pickers stay as they are",
+  "form": {
+   "mode": "one",
+   "lang": "hi",
+   "checks": "crop",
+   "crops_listed": "grape,onion,tomato"
+  },
+  "photo": {
+   "path": "plant images/2.jpeg",
+   "sha256": "13584fabef6a37471afee3548da77643e365b161cbb2c10c94547cba21fe4f4a",
+   "bytes": 67740,
+   "width": 1000,
+   "height": 666
+  },
+  "photos_passed_over": [],
+  "signed_in": null,
+  "switches": {
+   "AIAIC_PLANT_PHOTO_FIRST": "1"
+  },
+  "plant_service": "aiaic-plant-candidate:r-3ec46952 (id sha256:8b16a52a2375..., the plant push's measured image: its smoke answers equal those of the image measured as M on 10 Dec 2026), as plr-plant: --memory 3g, published on 127.0.0.1:8001 only; the image's offline settings HF_HUB_OFFLINE=1 and YOLO_OFFLINE=True",
+  "api": {
+   "tree": "plant-push3-2026-12-04 at 9fe4d7deceab045fa008746850b1ed28b571d28c",
+   "database": "aiaic_plant_test"
+  },
+  "status": 200,
+  "at": "2026-12-16T13:04:17+00:00",
+  "note": "needs the plant service: recorded live from the plant push's measured image, not re-asked by any test; `trace` taken out; `check_id` is the API's own"
+ },
+ "answer": {
+  "mode": "one",
+  "audience": "farmer",
+  "lang": "hi",
+  "uncalibrated": true,
+  "how": "links",
+  "photo": {
+   "is_plant": true,
+   "image_quality": "sharp",
+   "image_resolution": {
+    "width": 1000,
+    "height": 666,
+    "verdict": "native"
+   }
+  },
+  "chains": {
+   "crop": {
+    "status": "not_recognised",
+    "reason_code": "no_link_recognised",
+    "answered_by": null,
+    "answered_as": null,
+    "answer": null
+   }
+  },
+  "farmer_view": {
+   "lang": "hi",
+   "headline": "इस फ़ोटो से हम यह पौधा पहचान नहीं सके।",
+   "headline_from": null,
+   "answered_by_text": null,
+   "lines": [],
+   "ask_which": null,
+   "not_recognised": true,
+   "not_recognised_next": "सूची से अपनी फसल चुनें।",
+   "wilting": null,
+   "pest": null,
+   "what_it_checks": "यह बताता है कि पौधा कौन सा लगता है। यह रोग, कीट, धब्बों या मुरझाई पत्तियों की जाँच नहीं करता।",
+   "uncalibrated": "ये जाँचें किसानों की अपनी फ़ोटो पर परखी नहीं गई हैं: इनके जवाबों को निदान नहीं, केवल एक संकेत मानें।",
+   "next_step": {
+    "text": "फसल पर धब्बे, कीट या रोग? किसान कॉल सेंटर को फ़ोन करें (मुफ़्त): 1800-180-1551, या अपने कृषि विज्ञान केंद्र या तालुका कृषि अधिकारी से पूछें।",
+    "phone": "1800-180-1551"
+   }
+  },
+  "feedback": {
+   "check_id": "ea838f40-a7d2-46f2-8f51-150dbd51e305",
+   "rate_within_minutes": 180,
+   "rateable": [],
+   "consent_notice": "यह फ़ोटो भी साझा करें। यह हमारे अपने सर्वर पर रहेगी, पौधे की जाँच को परखने और अगली जाँच को सिखाने के लिए; हर सुधार को एक व्यक्ति जाँचता है। आप इसे कभी भी वापस ले सकते हैं, और अपना खाता मिटाने पर यह मिट जाती है।",
+   "consent_notice_version": "n-491eb31c6928"
+  },
+  "check_id": "ea838f40-a7d2-46f2-8f51-150dbd51e305",
+  "photo_first": {
+   "correct": "leave",
+   "fill": null,
+   "choices": [],
+   "list_sent": true
+  }
+ }
+}

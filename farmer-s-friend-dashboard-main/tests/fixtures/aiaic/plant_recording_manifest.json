@@ -1,0 +1,1003 @@
+{
+ "what": "AIAIC's answers to POST /aqiaic/plant/analyze (mode=one). The live ones were recorded through a working tree's API with the plant push's measured image behind it (plan section 12, step 9, R; lane PL-R, 16 Dec 2026); the samples that stay are the maker's, made in process. Each file is byte-equal to AIAIC's aiaic-frontend/src/test/recorded_plant/<the same name> at the commit named.",
+ "by": "reports/handover_tools/record_plant_answers.py --annapoorna (AIAIC)",
+ "aiaic": {
+  "commit": "b8a68204a2f70d901bb9f169f53fd75eaa154e46",
+  "folder": "aiaic-frontend/src/test/recorded_plant"
+ },
+ "files": {
+  "plant_one_farmer_button_fill_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "checks": "crop",
+    "crops_listed": "[\"grape\", \"onion\", \"tomato\"]",
+    "from_button": "true"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "e143d8bc49ca93e036543f4837d28a30b7ad945e6771106a87663cb00897b6c5",
+   "bytes": 9336
+  },
+  "plant_one_farmer_button_fill_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "checks": "crop",
+    "crops_listed": "[\"grape\", \"onion\", \"tomato\"]",
+    "from_button": "true"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "3650cd6a2de0afa4356885181c3658e521ef6d130210086288e578d1b5313f8d",
+   "bytes": 11413
+  },
+  "plant_one_farmer_button_fill_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "checks": "crop",
+    "crops_listed": "[\"grape\", \"onion\", \"tomato\"]",
+    "from_button": "true"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "0d0d32f32d7a178e83127e5e74673b80fd5981fcdf0f5d02a6dba17dfb62f727",
+   "bytes": 11773
+  },
+  "plant_one_farmer_cannot_tell_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "692201a444b5a4219ab4cf827daf0083b238ecdd6a5326cd7e2c0c4fef085db4",
+   "bytes": 13759
+  },
+  "plant_one_farmer_cannot_tell_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "fb4ad16f69c61fb745c8fe3bf7ec70bf9b5350af7c94b260351a83db3d8f9306",
+   "bytes": 20353
+  },
+  "plant_one_farmer_cannot_tell_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "ac08b3de60f409c086e083dcbae19ecfe278cff439676c1302f465492d096320",
+   "bytes": 21164
+  },
+  "plant_one_farmer_check_failed_en.sample.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "sample: made by the maker in process; it stays because a /check that fails after round 0: a working plant image does not fail on demand, so its answer is the maker's, with P0's answers and a failed call standing in",
+   "sha256": "344ebe861cea6a04addde56ead1ab92369173db6e0561f3506779dd509d78d90",
+   "bytes": 11413
+  },
+  "plant_one_farmer_check_failed_hi.sample.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "sample: made by the maker in process; it stays because a /check that fails after round 0: a working plant image does not fail on demand, so its answer is the maker's, with P0's answers and a failed call standing in",
+   "sha256": "4984684b5a2b9e20a208a06eb8a1c3831886b4170808d4b23c44c6f897772006",
+   "bytes": 9386
+  },
+  "plant_one_farmer_check_failed_mr.sample.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "sample: made by the maker in process; it stays because a /check that fails after round 0: a working plant image does not fail on demand, so its answer is the maker's, with P0's answers and a failed call standing in",
+   "sha256": "fe8f8e17a69df9f92b0d907ca1809afa4e13f92845338998f6660aecca624856",
+   "bytes": 9518
+  },
+  "plant_one_farmer_crisis_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "crop": "I want to die"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "3c458f332718c5403194f20a5e227da9119e117f6237d861d2970daa0bd3ce1c",
+   "bytes": 2445
+  },
+  "plant_one_farmer_crisis_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "crop": "मैं ज़हर पी लूंगा"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "1d393149ca9775da297a3e39a2de5b6810ae1ea3058a136c6c21cc6f8a0a9a86",
+   "bytes": 4904
+  },
+  "plant_one_farmer_crisis_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "crop": "मी जीव देणार"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "12ca2caa48bcb64cfc3204a467272eeab7c185a4b3517c0c2313b78ad3f6ec8a",
+   "bytes": 5036
+  },
+  "plant_one_farmer_merged_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "ca155a511f094a638842eb3c1323da51fb0ef43b06402d2dfac0da0a8557003f",
+   "bytes": 15142
+  },
+  "plant_one_farmer_merged_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "be54f7e4372abb54c59437ab8ad7283b5d51e851220d7e0c96e66f892e43a32b",
+   "bytes": 17860
+  },
+  "plant_one_farmer_merged_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "900469e351a6dfda4bfbd1f868c6cf0b97d7e26910b4a5a3884e025e652775ab",
+   "bytes": 18391
+  },
+  "plant_one_farmer_named_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "99f42ce9f602e45aa5f15aa6c3fd4d37b3a9373a60f5e0d6dccf2ab80f2ad7a4",
+   "bytes": 13699
+  },
+  "plant_one_farmer_named_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "0e31aecb1c2e701209cea58faef1a5f3d9b5e38d1f7456a05c02fa7065bcfb4d",
+   "bytes": 19527
+  },
+  "plant_one_farmer_named_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "bac4914262e74e1b833c55ce7acb61cbb884baa5e123bda81099fc2aaf3df7bf",
+   "bytes": 20372
+  },
+  "plant_one_farmer_named_pest_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "353107bdea135348ce66fb48e50b2c73314785590fe4cfdf61b7414729aaf0a7",
+   "bytes": 13514
+  },
+  "plant_one_farmer_named_pest_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "ac3dcce265b2747099d54c21f6a709a7e260769f3bc9152917665493832c7333",
+   "bytes": 20106
+  },
+  "plant_one_farmer_named_pest_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "628492c58b1d04bb09ce3b75da94b998cba51b1168af5a25efdb9ba870de06db",
+   "bytes": 20853
+  },
+  "plant_one_farmer_no_insect_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "8f71ecfcf0ae27da4f7237e123f75382652682de71cb244a776850faf52d999f",
+   "bytes": 13030
+  },
+  "plant_one_farmer_no_insect_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "530293117f2f134be4a3361fb15cc17579ccc8179a813bf9e8365f882a9c2762",
+   "bytes": 18650
+  },
+  "plant_one_farmer_no_insect_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "87c9d1b28418859d81154f9359403062cb7a4b064329be3704c782091eace01b",
+   "bytes": 19576
+  },
+  "plant_one_farmer_not_a_plant_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "c9ba6dc9d486d2759ab33a2c6e33a0456381f023f520b010dacc0bd8cede0fcd",
+   "bytes": 9140
+  },
+  "plant_one_farmer_not_a_plant_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "8a87ca330601dfd7fb3907befb8cb6b270fee4fcd2ce1354dc73725b5d8e87c1",
+   "bytes": 6521
+  },
+  "plant_one_farmer_not_a_plant_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "6404e03a5cc74f10cd631e16379104651bf93fca49d78b52ccfa565b5239addc",
+   "bytes": 6577
+  },
+  "plant_one_farmer_not_recognised_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "870347c4ac9e05ea45a71566f455818a587d486a5d01fbc63f47111887a0b788",
+   "bytes": 8679
+  },
+  "plant_one_farmer_not_recognised_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "a050b69133156c38e8357b6194d181ec19e8c98cc3ecd7707308385e958c725c",
+   "bytes": 14614
+  },
+  "plant_one_farmer_not_recognised_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "380b998d486ecb3587d7558035cdf3bcd07fe5d69852fbdbb9fb046e642564a0",
+   "bytes": 15171
+  },
+  "plant_one_farmer_pest_off_host_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "a9f9efd0d821239e4fcf33b8cd11c30a61edc7ca4129a72b2019cd4e57c524fc",
+   "bytes": 8695
+  },
+  "plant_one_farmer_pest_off_host_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "5c193a81e26a41dae54e7295888d5bb7df2bf6f1bf75837de55af12af0d16ee9",
+   "bytes": 14630
+  },
+  "plant_one_farmer_pest_off_host_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "a4ab2287da33ac498905b6dff05ecd2a61b06281c4a4b5fd517963ef10661615",
+   "bytes": 15187
+  },
+  "plant_one_farmer_photo_first_ask_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "checks": "crop",
+    "crops_listed": "cabbage,cauliflower,onion"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "649e98d609161fcd39b863d48bbf5103c7703b8fa07580f8713b055fce726a48",
+   "bytes": 9686
+  },
+  "plant_one_farmer_photo_first_ask_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "checks": "crop",
+    "crops_listed": "cabbage,cauliflower,onion"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "cd815aaa3fc69a64bb5bc026b156a9fb68cd4a8f8e7920d94e40dd25defa079c",
+   "bytes": 7455
+  },
+  "plant_one_farmer_photo_first_ask_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "checks": "crop",
+    "crops_listed": "cabbage,cauliflower,onion"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "10d6f1c0b8347315cd9668b8faf6ccd09582f6e207e6cbf87b7164f4796e7c32",
+   "bytes": 7621
+  },
+  "plant_one_farmer_photo_first_fill_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "checks": "crop",
+    "crops_listed": "grape,onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "c80b3355d64612705e753b43d266e3d02ac7345dd246645504f09e88d06b4bd4",
+   "bytes": 8956
+  },
+  "plant_one_farmer_photo_first_fill_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "checks": "crop",
+    "crops_listed": "grape,onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "f080adc61236904fce698ff28f493a763ef14b6d947e1f05bbfb18172c9a8060",
+   "bytes": 10881
+  },
+  "plant_one_farmer_photo_first_fill_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "checks": "crop",
+    "crops_listed": "grape,onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "efcab74374d4c9f39e509c5a3f20f95edfd285efff9fb89acde9ae7dd1bd1670",
+   "bytes": 11176
+  },
+  "plant_one_farmer_photo_first_leave_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "checks": "crop",
+    "crops_listed": "grape,onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "0c7cae198a9b6df5abea9e211b85ae3044baed169ff821a8ad9d7c4f65d39ea4",
+   "bytes": 3159
+  },
+  "plant_one_farmer_photo_first_leave_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "checks": "crop",
+    "crops_listed": "grape,onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "078c820b0ec74dbc8b1d0383d59bc41a3b5d3dafca48c80b40627af70c2177df",
+   "bytes": 4034
+  },
+  "plant_one_farmer_photo_first_leave_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "checks": "crop",
+    "crops_listed": "grape,onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "0fbd9c3c11618c3c19c3b285a44e1dfa3dfec404809f00adf0e05ce8d30d19bf",
+   "bytes": 4180
+  },
+  "plant_one_farmer_photo_first_off_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "checks": "crop",
+    "crops_listed": "grape,onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "0299754569309cd36c694c480a3c71855c96b371a365341a79654827476bfecc",
+   "bytes": 8794
+  },
+  "plant_one_farmer_photo_first_off_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "checks": "crop",
+    "crops_listed": "grape,onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "c28e1174fee076f5d963a0b3ca2c8676ec5bbcc4b7e9843d6c48c6e4c05741b7",
+   "bytes": 10719
+  },
+  "plant_one_farmer_photo_first_off_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "checks": "crop",
+    "crops_listed": "grape,onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "2565274b619ba82c10d7a61fc7cb6caf4421e9beb5595a9c9cf6357bbd883d2c",
+   "bytes": 11014
+  },
+  "plant_one_farmer_photo_first_suggest_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "checks": "crop",
+    "crops_listed": "onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "85ba585343a40cdf1b37c81c9aae1f26029552705a9a72f52e04c9db46217514",
+   "bytes": 8931
+  },
+  "plant_one_farmer_photo_first_suggest_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "checks": "crop",
+    "crops_listed": "onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "82ff93d97d302f771fa6a9346f1515081aad523ee486e042002735b755960c16",
+   "bytes": 10856
+  },
+  "plant_one_farmer_photo_first_suggest_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "checks": "crop",
+    "crops_listed": "onion,tomato"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "8b045ac514a042e43e2c4abafdbb0df12c7d71cd88b323356204bf1f5c4fa783",
+   "bytes": 11151
+  },
+  "plant_one_farmer_service_down_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "7eff7a74b9404f36f79aaa8ab1a5770381cc622eca7ee74d3af9486000b11099",
+   "bytes": 3038
+  },
+  "plant_one_farmer_service_down_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "8fa7f164e86135ef4d6e66dce73e0df043ef278b252678c60299264406643107",
+   "bytes": 4006
+  },
+  "plant_one_farmer_service_down_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "211c07f1b2ba0484376e10b5dc3e1de7eabaec2b4234d99703576c5d312e2cf0",
+   "bytes": 4092
+  },
+  "plant_one_farmer_told_looks_like_yours_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "crop": "grape"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "e8769d5cb5877b73272e9a01c0fd6769bb378f6d97986b40a0ef3db096cb0659",
+   "bytes": 13731
+  },
+  "plant_one_farmer_told_looks_like_yours_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "crop": "grape"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "4cbe9588b7d03ff36dc048653a80a6e09bcdb9341e01ca1a7c84d848d7611c4b",
+   "bytes": 19578
+  },
+  "plant_one_farmer_told_looks_like_yours_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "crop": "grape"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "1b51875ca4b160c2b4046a66e4aa46969b1d1164868628a7bce2e8795133b26b",
+   "bytes": 20398
+  },
+  "plant_one_farmer_told_maybe_yours_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "crop": "onion"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "dc09bf7556df77973daeee8d4c9da3b4dfb235ceb7710edce39557012c30e216",
+   "bytes": 14588
+  },
+  "plant_one_farmer_told_maybe_yours_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "crop": "onion"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "7d60fa93161509208d8451cf3da51e0900184eb1b7abf46acf621791056900c0",
+   "bytes": 21737
+  },
+  "plant_one_farmer_told_maybe_yours_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "crop": "onion"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "db7bff8afc1720fc181bc55b5aeed832bcfa31c43439d7c0e0eb39c43230c0db",
+   "bytes": 22460
+  },
+  "plant_one_farmer_told_not_in_list_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "crop": "rubber"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "360cad53fca30b85c7172f469d4890ecb5ad8533ec256fc519539622594cd8a9",
+   "bytes": 8989
+  },
+  "plant_one_farmer_told_not_in_list_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "crop": "rubber"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "4f76c8a2efeda47651f52974953f18a648c90c0ecf2a6d322d81c3037cf71de4",
+   "bytes": 15066
+  },
+  "plant_one_farmer_told_not_in_list_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "crop": "rubber"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "e272e6c3521b06a3509a827365fb11cf35d947fcd54507b84816e34eba23903e",
+   "bytes": 15603
+  },
+  "plant_one_farmer_told_not_recognised_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "crop": "grape"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "a6b30e3dac62e168fc9bde5128486e48de956c6a6fb9e93e24e8030e568095c1",
+   "bytes": 8789
+  },
+  "plant_one_farmer_told_not_recognised_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "crop": "grape"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "03560345dcec2936e8b2fac05e7864a7b864541b0c74bf04f821d4d71b9a70c0",
+   "bytes": 14693
+  },
+  "plant_one_farmer_told_not_recognised_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "crop": "grape"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "160cd5b9fa283b5b391c690473e03c88deadd4ed5108665da37a301e4a826f0c",
+   "bytes": 15295
+  },
+  "plant_one_farmer_told_not_your_crop_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "crop": "grape"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "c50a47e3385601179dffe19695d5b50ab404331a1f174641ca9a813d6d93e750",
+   "bytes": 13624
+  },
+  "plant_one_farmer_told_not_your_crop_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "crop": "grape"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "f91d1f1c492fdac8aecb479b317df175cc60bb9f5e2acfb726e808ea7e9413e6",
+   "bytes": 20373
+  },
+  "plant_one_farmer_told_not_your_crop_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "crop": "grape"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "cbf6c771138736d4e4b34be58dab22f5f1743f597c8687f723f9301e4f63048b",
+   "bytes": 21276
+  },
+  "plant_one_farmer_too_blurred_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "c597d9588b754896dbe1e32def26915c7b6cf3d7d6065889a08e045acdb6cb5c",
+   "bytes": 4817
+  },
+  "plant_one_farmer_too_blurred_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "7183630b3d4629fb6efb503569e03ab4afd46096b5b0a9e79cfa5169a3c3121d",
+   "bytes": 7430
+  },
+  "plant_one_farmer_too_blurred_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "384ced25546ef5705a19046bc0127837a4e09795829eb53bf26bcd2cec1ee1de",
+   "bytes": 7498
+  },
+  "plant_one_farmer_wilting_level_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "9dc3e78afdb68a14050f764a7b362b5852c8d31433181702b4e8fb4e2f7cc1d5",
+   "bytes": 14449
+  },
+  "plant_one_farmer_wilting_level_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "b77d2f9e7d6026c8d9c4fec83785ed6fdae247c346bcdf93266c4f9fd45828d3",
+   "bytes": 22083
+  },
+  "plant_one_farmer_wilting_level_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "40a1c80e876fd1d8c0ed5bb4b96383cc2d38788e0f5e70dc3c75dd1dbc2d0911",
+   "bytes": 22776
+  },
+  "plant_one_farmer_wilting_mild_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "da56803d6b3813e4ea79ed8929ed68c48b44b844ae33cee9cbe6bc4674a0cd00",
+   "bytes": 14891
+  },
+  "plant_one_farmer_wilting_mild_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "740d878b2f5ffb0b1d4927d2c6d6dc37d1c70bc8fe3b2828a582c886e5952f5c",
+   "bytes": 23163
+  },
+  "plant_one_farmer_wilting_mild_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "57ffbcc9c1f1645dda7c2d8a5cb8287c704479d835c768327a5bf2c3e70fb7a3",
+   "bytes": 23826
+  },
+  "plant_one_operator_crop_to_confirm_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "audience": "operator"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "8c81c9fe030b0feead2f4fd1a50a72c564263d9aadd4109cc5282bd4a91b646a",
+   "bytes": 21921
+  },
+  "plant_one_operator_crop_to_confirm_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "audience": "operator"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "c0560033c2eeda033de0203d45a4462d4e06917ea6ee89298dec3ddeada6ad3e",
+   "bytes": 22509
+  },
+  "plant_one_operator_crop_to_confirm_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "audience": "operator"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "c3b17f22907d29850efc0389367c73e5c3d2f35196f44651d3b8df24c0e15816",
+   "bytes": 22603
+  },
+  "plant_one_operator_none_told_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "audience": "operator"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "7037cf9bba38c06377f7e91191e0b094a869098bb2524a5680336378b1dca3b9",
+   "bytes": 22792
+  },
+  "plant_one_operator_none_told_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "audience": "operator"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "bfa64f1f09d0d59ec94639d060b4c398e9aeae7c7e115cbf65bc75fc7db5f67a",
+   "bytes": 23387
+  },
+  "plant_one_operator_none_told_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "audience": "operator"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "40d357978e1fa1ff5a51348b414c75ef75dc51163b3105369a71e1e1ec28d752",
+   "bytes": 23481
+  },
+  "plant_one_operator_told_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "audience": "operator",
+    "crop": "onion"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "ef79e0b6a065431143a64273bf24a3e00f7c7278cb8df3b0fae7aa22b0ca1d87",
+   "bytes": 22404
+  },
+  "plant_one_operator_told_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "audience": "operator",
+    "crop": "onion"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "433ad7b9126f428f1fe43c91601b6648b2ef24cb5672b0151dace2f813f63f5b",
+   "bytes": 23062
+  },
+  "plant_one_operator_told_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "audience": "operator",
+    "crop": "onion"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "ab77cabcc4e433fac4577a922fe74c2300cf442b1858228c8af291ab99459248",
+   "bytes": 23162
+  }
+ }
+}
