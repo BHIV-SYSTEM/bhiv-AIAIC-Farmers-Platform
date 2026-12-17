@@ -2,10 +2,52 @@
  "what": "AIAIC's answers to POST /aqiaic/plant/analyze (mode=one). The live ones were recorded through a working tree's API with the plant push's measured image behind it (plan section 12, step 9, R; lane PL-R, 16 Dec 2026); the samples that stay are the maker's, made in process. Each file is byte-equal to AIAIC's aiaic-frontend/src/test/recorded_plant/<the same name> at the commit named.",
  "by": "reports/handover_tools/record_plant_answers.py --annapoorna (AIAIC)",
  "aiaic": {
-  "commit": "d319377dbabd69476bd09e45ac560b5f48b89dc2",
+  "commit": "b8a68204a2f70d901bb9f169f53fd75eaa154e46",
   "folder": "aiaic-frontend/src/test/recorded_plant"
  },
  "files": {
+  "plant_one_farmer_button_fill_en.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "en",
+    "checks": "crop",
+    "crops_listed": "[\"grape\", \"onion\", \"tomato\"]",
+    "from_button": "true"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "e143d8bc49ca93e036543f4837d28a30b7ad945e6771106a87663cb00897b6c5",
+   "bytes": 9336
+  },
+  "plant_one_farmer_button_fill_hi.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "hi",
+    "checks": "crop",
+    "crops_listed": "[\"grape\", \"onion\", \"tomato\"]",
+    "from_button": "true"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "3650cd6a2de0afa4356885181c3658e521ef6d130210086288e578d1b5313f8d",
+   "bytes": 11413
+  },
+  "plant_one_farmer_button_fill_mr.json": {
+   "route": "POST /aqiaic/plant/analyze",
+   "request": {
+    "mode": "one",
+    "lang": "mr",
+    "checks": "crop",
+    "crops_listed": "[\"grape\", \"onion\", \"tomato\"]",
+    "from_button": "true"
+   },
+   "status": 200,
+   "kind": "live",
+   "sha256": "0d0d32f32d7a178e83127e5e74673b80fd5981fcdf0f5d02a6dba17dfb62f727",
+   "bytes": 11773
+  },
   "plant_one_farmer_cannot_tell_en.json": {
    "route": "POST /aqiaic/plant/analyze",
    "request": {

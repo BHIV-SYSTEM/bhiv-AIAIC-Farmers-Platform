@@ -1701,11 +1701,12 @@ test("S45 every sample here is the file AIAIC recorded, byte for byte, held by i
         `${name} says it is synthetic`,
       );
   }
-  // AIAIC's live plant answers (R, 16 Dec 2026): each held by the plant manifest, byte for byte, and its recorder's
+  // AIAIC's live plant answers (R, 16 Dec 2026; the location button's three, AUD-13, 17 Dec 2026): each held by the
+  // plant manifest, byte for byte, and its recorder's
   const live = fs
     .readdirSync(FIXTURES)
     .filter((n) => /^plant_one_.+\.json$/.test(n) && !n.endsWith(".sample.json"));
-  ok(live.length === 78, `AIAIC's live plant answers: ${live.length}`);
+  ok(live.length === 81, `AIAIC's live plant answers: ${live.length}`);
   for (const name of live) {
     const row = held["plant_recording_manifest.json"]?.[name];
     ok(row, `${name} is not named by AIAIC's plant manifest`);

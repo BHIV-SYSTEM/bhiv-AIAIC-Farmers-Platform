@@ -1026,9 +1026,10 @@ function suite(app: App, window: Window & typeof globalThis) {
     ].filter((s) => s && s !== "en" && s !== "mr" && s !== "hi" && s !== "amber" && s !== "grey");
   };
 
-  test("P8 every farmer's answer AIAIC's samples hold is her card in her language (69 cards, 3 crisis cards): no Latin letter on a Marathi or Hindi card, the tiles in the answer's order with each check's own state, amber or grey, and nothing an operator may see", () => {
-    assert.equal(SAMPLES.length, 81, "AIAIC's 81 answers");
-    // recorded live since R (16 Dec 2026), each saying so; check_failed's three stay SYNTHETIC samples
+  test("P8 every farmer's answer AIAIC's samples hold is her card in her language (72 cards, 3 crisis cards): no Latin letter on a Marathi or Hindi card, the tiles in the answer's order with each check's own state, amber or grey, and nothing an operator may see", () => {
+    assert.equal(SAMPLES.length, 84, "AIAIC's 84 answers");
+    // recorded live since R (16 Dec 2026; the location button's three since AUD-13, 17 Dec 2026), each saying so;
+    // check_failed's three stay SYNTHETIC samples
     for (const n of SAMPLES) {
       if (fileOf(n).endsWith(".sample.json")) {
         assert.ok(n.startsWith("plant_one_farmer_check_failed_"), `${n}: a sample that R replaced`);
@@ -1042,7 +1043,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         assert.notEqual(sample(n).synthetic, true, `${n}: a live answer is not synthetic`);
       }
     }
-    assert.equal(farmerCards.length, 69, "69 farmer's answers that are cards");
+    assert.equal(farmerCards.length, 72, "72 farmer's answers that are cards");
     for (const name of farmerCards) {
       const lang = langOf(name);
       const card = asCard(name);

@@ -2809,19 +2809,30 @@ function suite(app: App, window: Window & typeof globalThis) {
 
   // ============================================================================ L22-L24: the one check's findings
 
-  /** AIAIC's produce line for the button's photo (`plant.button.produce_line`), in AIAIC's own words in each language
-   *  (its templates at 38e83920, `engine/presentation/templates/<lang>.json`). No recording carries one (AIAIC's
-   *  recorder sends no photo from the button), so the button's answer here is AIAIC's recording with this one field
-   *  added in memory, as AIAIC adds it (`plant_routes.py`, `_with_photo_first`: with every block but `leave`). */
-  const PRODUCE: Record<Lang, string> = {
-    en: "This check was measured on photos of growing plants, not of harvested produce: check that the name is right.",
-    mr: "ही तपासणी उभ्या पिकांच्या फोटोंवर मोजली आहे, काढणी केलेल्या मालाच्या फोटोंवर नाही: नाव बरोबर आहे का ते तपासा.",
-    hi: "यह जाँच खड़ी फ़सल की फ़ोटो पर मापी गई है, कटी हुई उपज की फ़ोटो पर नहीं: नाम सही है या नहीं, देख लें।",
+  /** AIAIC's produce line for the button's photo (`plant.button.produce_line`), as AIAIC answered the button in each
+   *  language: read from her copies of AIAIC's live recordings of the location button's photo
+   *  (`plant_one_farmer_button_fill_<lang>.json`: `from_button=true`, `checks=crop`, her district's crop keys; recorded
+   *  through AIAIC's API with the measured plant image; push 3's audit, AUD-13), never typed here. The other cases'
+   *  answers are AIAIC's photo-first recordings with this one field added in memory, as AIAIC adds it
+   *  (`plant_routes.py`, `_with_photo_first`: with every block but `leave`). */
+  const BUTTON_ANSWER = (lang: Lang) => `plant_one_farmer_button_fill_${lang}`;
+  const PRODUCE = (lang: Lang) => {
+    const line = rec(rec(answerOf(BUTTON_ANSWER(lang))["photo_first"])["produce_line"]);
+    assert.equal(
+      line["code"],
+      "plant.button.produce_line",
+      `${BUTTON_ANSWER(lang)}: AIAIC's produce line`,
+    );
+    ok(
+      typeof line["text"] === "string" && line["text"].length > 0,
+      `${BUTTON_ANSWER(lang)}: its words`,
+    );
+    return { code: "plant.button.produce_line", text: String(line["text"]) };
   };
   const fromButton = (body: Record<string, unknown>, lang: Lang) => {
     const pf = body["photo_first"];
     if (pf && typeof pf === "object" && rec(pf)["correct"] !== "leave")
-      rec(pf)["produce_line"] = { code: "plant.button.produce_line", text: PRODUCE[lang] };
+      rec(pf)["produce_line"] = PRODUCE(lang);
   };
 
   test("L22 AIAIC's produce line beside every crop the button names (the one check's CK-F1; AIAIC's contract 46; the owner's rule of 10 Dec 2026): on the button's answer it is drawn whenever AIAIC sends it, in AIAIC's own words in her language, in the card whose headline names the crop: with fill, with ask (none of its crops on her list), with suggest (her place not shared, so no list; her place found, the crop on none of its labels), in English, Marathi and Hindi; none with leave, for which AIAIC sends none, and none when AIAIC's answer carries none (nothing is written here)", async () => {
@@ -2835,6 +2846,14 @@ function suite(app: App, window: Window & typeof globalThis) {
       correct: string,
     ][] = [
       ["fill, her place found", "plant_one_farmer_photo_first_fill_en", "en", true, true, "fill"],
+      [
+        "fill, the button's own answer as AIAIC recorded it (nothing added here)",
+        "plant_one_farmer_button_fill_en",
+        "en",
+        true,
+        true,
+        "fill",
+      ],
       [
         "ask, none of its crops on her list",
         "plant_one_farmer_photo_first_ask_en",
@@ -2893,7 +2912,8 @@ function suite(app: App, window: Window & typeof globalThis) {
       ],
     ];
     for (const [what, crop, lang, shared, sent, correct] of cases) {
-      fresh({ lang, crop, cropEdit: sent ? fromButton : null });
+      // the button's own recording carries its line: drawn as AIAIC answered, unedited
+      fresh({ lang, crop, cropEdit: sent && !crop.includes("_button_") ? fromButton : null });
       if (!shared) geo.answer = { code: 1 };
       await inStart(async () => {
         const m = await mountButton(lang);
@@ -2918,7 +2938,7 @@ function suite(app: App, window: Window & typeof globalThis) {
           if (sent && correct !== "leave") {
             assert.equal(
               line?.textContent,
-              PRODUCE[lang],
+              PRODUCE(lang).text,
               `${what}: AIAIC's produce line, in its own words`,
             );
             if (lang !== "en") ok(!LATIN.test(line?.textContent ?? ""), `${what}: no Latin letter`);
