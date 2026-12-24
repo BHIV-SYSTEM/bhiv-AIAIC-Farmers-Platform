@@ -946,6 +946,45 @@ function suite(kit: Kit, window: Window & typeof globalThis) {
     }
   });
 
+  test("S1 her two menus are bands with plain rules, never a stack of boxed cards (the critique of D2's walk, DESIGN_PLAN_THEMES section 5): the landing's ways in and the signed-in page's tasks are each one ruled list, no row in a box of its own", () => {
+    const rowIsBand = (where: string, cls: string) => {
+      ok(!/\brounded(-[a-z0-9]+)?\b/.test(cls), `${where}: no row rounded into a card: ${cls}`);
+      ok(!/\bborder-2\b|\bborder\b(?!-)/.test(cls), `${where}: no box drawn round a row: ${cls}`);
+      ok(!/\bshadow(-[a-z0-9]+)?\b/.test(cls), `${where}: no shadow: ${cls}`);
+    };
+    const listIsRuled = (where: string, cls: string | undefined) => {
+      ok(cls, `${where}: the list is drawn`);
+      ok(
+        /\bdivide-y-2\b/.test(cls) && /\bborder-y-2\b/.test(cls),
+        `${where}: rules between and round the rows: ${cls}`,
+      );
+    };
+    const home = read("src/routes/index.tsx").replace(/\r/g, "");
+    listIsRuled("the landing", /className="([^"]*)"\s*data-testid="home-ways"/.exec(home)?.[1]);
+    const from = home.indexOf('data-testid="home-ways"');
+    const to = home.indexOf('aria-labelledby="disclaimer-heading"');
+    for (const id of [
+      "home-sell-where-link",
+      "home-storage-link",
+      "home-today-link",
+      "home-photo-first",
+    ]) {
+      const m = new RegExp(`className="([^"]*)"[\\s\\S]{0,160}?data-testid="${id}"`).exec(home);
+      ok(m, `the landing's ${id}`);
+      ok(m.index > from && m.index < to, `${id} is a row of the one list`);
+      rowIsBand(id, m[1]!);
+    }
+    const today = read("src/components/farm/aiaic/TodayHome.tsx").replace(/\r/g, "");
+    listIsRuled(
+      "her tasks",
+      /<ul\s+className="([^"]*)"\s*data-testid="today-tasks"/.exec(today)?.[1],
+    );
+    const task = /const TASK =\s*"([^"]*)"/.exec(today);
+    ok(task, "the task row's class");
+    rowIsBand("a task", task[1]!);
+    ok([...today.matchAll(/className=\{TASK\}/g)].length >= 6, "every task row is drawn with it");
+  });
+
   return () => undefined;
 }
 

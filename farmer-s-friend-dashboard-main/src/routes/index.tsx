@@ -110,90 +110,96 @@ function Home() {
         </Link>
       )}
 
-      {/* Where to sell, step by step (push 5): a saved farm opens straight on its answer */}
-      <Link
-        to="/sell-where"
-        className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 border-primary/40 bg-card px-4 py-2.5 transition-colors hover:bg-secondary sm:min-h-16 sm:rounded-3xl"
-        data-testid="home-sell-where-link"
+      {/* HER WAYS IN, one ruled band (push D2, the signboard look): a row each, plain rules between them, no box per row */}
+      <div
+        className="mt-3 divide-y-2 divide-border border-y-2 border-border"
+        data-testid="home-ways"
       >
-        <MapPin aria-hidden className="size-6 shrink-0 text-primary sm:size-7" />
-        <span className="min-w-0 flex-1">
-          <span className="block break-words text-lg font-extrabold text-foreground sm:text-xl">
-            {t("aiaic.sellwhere.title")}
-          </span>
-          <span className="block break-words text-sm text-muted-foreground sm:text-base">
-            {t("aiaic.sellwhere.home_tip")}
-          </span>
-        </span>
-        <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
-      </Link>
-
-      {/* Store or sell now, step by step: a saved farm opens straight on its answer */}
-      <Link
-        to="/storage"
-        className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 border-primary/40 bg-card px-4 py-2.5 transition-colors hover:bg-secondary sm:min-h-16 sm:rounded-3xl"
-        data-testid="home-storage-link"
-      >
-        <Warehouse aria-hidden className="size-6 shrink-0 text-primary sm:size-7" />
-        <span className="min-w-0 flex-1">
-          <span className="block break-words text-lg font-extrabold text-foreground sm:text-xl">
-            {t("aiaic.store.home")}
-          </span>
-          <span className="block break-words text-sm text-muted-foreground sm:text-base">
-            {t("aiaic.store.home_tip")}
-          </span>
-        </span>
-        <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
-      </Link>
-
-      {/* HER GUIDED HOME (Crowe EOD, 16 Nov 2026): one card to "What would you like to do today?", AFTER the landing's own
-          two actions, so the first screen she knew is unchanged ("Get my advice" stays where it was on a 360 x 640 phone);
-          everything else of this page stays as it was */}
-      <Link
-        to="/today"
-        className="mt-3 flex w-full items-center gap-3 rounded-3xl border-2 border-primary bg-card px-4 py-3 shadow-sm transition-colors hover:bg-secondary focus:outline-none focus:ring-4 focus:ring-ring"
-        style={{ minHeight: "max(72px, 4.5rem)" }}
-        data-testid="home-today-link"
-      >
-        <ListChecks aria-hidden className="size-8 shrink-0 text-primary" />
-        <span className="min-w-0 flex-1">
-          <span
-            className="block break-words font-extrabold text-foreground"
-            style={{ fontSize: "max(18px, 1.125rem)" }}
-          >
-            {t("aiaic.today.title")}
-          </span>
-          <span
-            className="block break-words text-foreground"
-            style={{ fontSize: "max(16px, 1rem)" }}
-          >
-            {t("aiaic.today.entry_tip")}
-          </span>
-        </span>
-        <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
-      </Link>
-
-      {/* PHOTO-FIRST (lane PL-ANN, 9 Dec 2026; the plan's E3): drawn only while AIAIC's switch says it is on, after the
-          landing's own actions so the first screen she knew is unchanged; it opens her ask form on its photo button */}
-      {photoFirst ? (
+        {/* Where to sell, step by step (push 5): a saved farm opens straight on its answer */}
         <Link
-          to="/ask"
-          hash="photo-first"
-          className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 border-primary/40 bg-card px-4 py-2.5 transition-colors hover:bg-secondary sm:min-h-16 sm:rounded-3xl"
-          data-testid="home-photo-first"
+          to="/sell-where"
+          className="flex min-h-14 w-full items-center gap-3 bg-card px-4 py-2.5 transition-colors hover:bg-secondary sm:min-h-16"
+          data-testid="home-sell-where-link"
         >
-          <Camera aria-hidden className="size-6 shrink-0 text-primary sm:size-7" />
+          <MapPin aria-hidden className="size-6 shrink-0 text-primary sm:size-7" />
           <span className="min-w-0 flex-1">
             <span className="block break-words text-lg font-extrabold text-foreground sm:text-xl">
-              {t("plant.pf.open")}
+              {t("aiaic.sellwhere.title")}
             </span>
             <span className="block break-words text-sm text-muted-foreground sm:text-base">
-              {t("plant.pf.lead")}
+              {t("aiaic.sellwhere.home_tip")}
             </span>
           </span>
           <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
         </Link>
-      ) : null}
+
+        {/* Store or sell now, step by step: a saved farm opens straight on its answer */}
+        <Link
+          to="/storage"
+          className="flex min-h-14 w-full items-center gap-3 bg-card px-4 py-2.5 transition-colors hover:bg-secondary sm:min-h-16"
+          data-testid="home-storage-link"
+        >
+          <Warehouse aria-hidden className="size-6 shrink-0 text-primary sm:size-7" />
+          <span className="min-w-0 flex-1">
+            <span className="block break-words text-lg font-extrabold text-foreground sm:text-xl">
+              {t("aiaic.store.home")}
+            </span>
+            <span className="block break-words text-sm text-muted-foreground sm:text-base">
+              {t("aiaic.store.home_tip")}
+            </span>
+          </span>
+          <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
+        </Link>
+
+        {/* HER GUIDED HOME (Crowe EOD, 16 Nov 2026): one card to "What would you like to do today?", AFTER the landing's own
+          two actions, so the first screen she knew is unchanged ("Get my advice" stays where it was on a 360 x 640 phone);
+          everything else of this page stays as it was */}
+        <Link
+          to="/today"
+          className="flex w-full items-center gap-3 bg-card px-4 py-3 transition-colors hover:bg-secondary focus:outline-none focus:ring-4 focus:ring-inset focus:ring-ring"
+          style={{ minHeight: "max(72px, 4.5rem)" }}
+          data-testid="home-today-link"
+        >
+          <ListChecks aria-hidden className="size-8 shrink-0 text-primary" />
+          <span className="min-w-0 flex-1">
+            <span
+              className="block break-words font-extrabold text-foreground"
+              style={{ fontSize: "max(18px, 1.125rem)" }}
+            >
+              {t("aiaic.today.title")}
+            </span>
+            <span
+              className="block break-words text-foreground"
+              style={{ fontSize: "max(16px, 1rem)" }}
+            >
+              {t("aiaic.today.entry_tip")}
+            </span>
+          </span>
+          <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
+        </Link>
+
+        {/* PHOTO-FIRST (lane PL-ANN, 9 Dec 2026; the plan's E3): drawn only while AIAIC's switch says it is on, after the
+          landing's own actions so the first screen she knew is unchanged; it opens her ask form on its photo button */}
+        {photoFirst ? (
+          <Link
+            to="/ask"
+            hash="photo-first"
+            className="flex min-h-14 w-full items-center gap-3 bg-card px-4 py-2.5 transition-colors hover:bg-secondary sm:min-h-16"
+            data-testid="home-photo-first"
+          >
+            <Camera aria-hidden className="size-6 shrink-0 text-primary sm:size-7" />
+            <span className="min-w-0 flex-1">
+              <span className="block break-words text-lg font-extrabold text-foreground sm:text-xl">
+                {t("plant.pf.open")}
+              </span>
+              <span className="block break-words text-sm text-muted-foreground sm:text-base">
+                {t("plant.pf.lead")}
+              </span>
+            </span>
+            <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
+          </Link>
+        ) : null}
+      </div>
 
       <section
         aria-labelledby="disclaimer-heading"

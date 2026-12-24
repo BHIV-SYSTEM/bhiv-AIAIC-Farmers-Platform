@@ -111,7 +111,7 @@ const QUIET = `${PRESS} border-2 border-border bg-card font-bold text-foreground
 const PERSON =
   "flex items-center gap-2 rounded-2xl border-2 border-primary/40 bg-secondary px-4 py-2 font-bold text-foreground focus:outline-none focus:ring-4 focus:ring-ring";
 const TASK =
-  "flex w-full items-center gap-3 rounded-3xl border-2 border-primary/40 bg-card px-4 py-3 text-left transition-colors hover:bg-secondary focus:outline-none focus:ring-4 focus:ring-ring";
+  "flex w-full items-center gap-3 bg-card px-4 py-3 text-left transition-colors hover:bg-secondary focus:outline-none focus:ring-4 focus:ring-inset focus:ring-ring";
 const TASK_SIZE: CSSProperties = { minHeight: "max(72px, 4.5rem)" };
 const PRESS_STYLE: CSSProperties = { ...TARGET, ...BODY };
 
@@ -963,7 +963,10 @@ export function TodayHome() {
         <h2 id="today-choose-title" className="font-extrabold text-foreground" style={H2}>
           {t("aiaic.today.choose.title")}
         </h2>
-        <ul className="mt-3 space-y-3" data-testid="today-tasks">
+        <ul
+          className="mt-3 divide-y-2 divide-border border-y-2 border-border"
+          data-testid="today-tasks"
+        >
           <li>
             <Link
               to="/listing/new"
