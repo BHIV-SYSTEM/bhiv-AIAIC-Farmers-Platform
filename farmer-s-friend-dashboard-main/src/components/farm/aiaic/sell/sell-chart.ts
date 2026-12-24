@@ -11,7 +11,8 @@ export type ChartRow = {
   roles: ChartRole[];
   price_per_q: number | null;
   within_limit: boolean;
-  /** AIAIC's straight line from her district's centre to the mandi's own town (null: AIAIC did not place the mandi). */
+  /** AIAIC's straight line from where its list starts (her taluka's main town when she gave one, else her district's
+   *  centre: the list's own sentence says which) to the mandi's own town (null: AIAIC did not place the mandi). */
   straight_km: number | null;
   /** AIAIC's distance between the two districts' centres (0: her own district): never the mandi's own. */
   district_km: number | null;
@@ -87,7 +88,7 @@ export const barPct = (price: number, top: number): number =>
 export type Distance = { key: string; km?: string };
 
 /**
- * A mandi's distance as AIAIC holds it: its own (the straight line from her district's centre) only where AIAIC placed
+ * A mandi's distance as AIAIC holds it: its own (the straight line from where the list starts) only where AIAIC placed
  * the mandi; one AIAIC placed only at its district's centre has no distance of its own (AIAIC's rule,
  * `costs/short_list.py`), so only the distance between the two districts' centres is said as that, or "in your district"
  * when it is her own: never "0 km" (the walk of 24 Dec 2026 found APMC Devala shown at 0 km).

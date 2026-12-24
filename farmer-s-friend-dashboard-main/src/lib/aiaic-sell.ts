@@ -1,3 +1,4 @@
+import { dayLabel } from "./aiaic-analysis";
 import type { AiaicProblem, AiaicResult } from "./aiaic-trade";
 
 /*
@@ -7,6 +8,11 @@ import type { AiaicProblem, AiaicResult } from "./aiaic-trade";
  * engine's break-even in plain words. Her app's server reads the answer and keeps only what the page shows
  * (`sellWhereShown`): no figure is worked out here, every sentence is AIAIC's in the language asked, the rows stay in
  * AIAIC's order, and the decision's id is carried as AIAIC sent it. No React here: the server reads it too.
+ *
+ * PUSH 5'S CHECK (24 Dec 2026): her taluka goes to AIAIC, whose list then measures from its main town and says where it
+ * measures from (`start`, P5-1); the answer's own mandi that leaves her nothing after the trip is AIAIC's first line, said on
+ * the board (`choice_keeps_nothing`, P5-2); one day is written one way, AIAIC's (`sellDay`, P5-7); and when no mandi within
+ * her limit reported, AIAIC's nearest that did are kept and one wider limit is offered (`widerLimitOf`, P5-6).
  */
 
 export type SellLang = "en" | "mr" | "hi";
@@ -75,6 +81,10 @@ export type ShortList = {
     deductions_text: string | null;
     deductions_lang: string | null;
   };
+  /** The list's day: `shown` as AIAIC's own sentences write it, so the page writes the same day the same way (P5-7). */
+  day: { iso: string | null; shown: string | null };
+  /** Where AIAIC measured the list from, in its own sentence: her taluka's main town, or her district's centre (P5-1). */
+  start: { code: string; text: string; lang: string | null; taluka: string | null } | null;
   best: string | null;
   aiaic_choice: string | null;
   rows: SellRow[];
@@ -132,6 +142,19 @@ export type SellWhere = {
   short_list: ShortList | null;
   /** Why AIAIC could not build the list (the error's kind): the answer stands without it. */
   short_list_error: string | null;
+  /** AIAIC's nearest mandis that reported beyond her limit, nearest first, when none within it did (`beyond_radius`). */
+  nearest_reported: SellNearest[];
+};
+
+/** A mandi beyond her limit that reported, as AIAIC's refusal names it: its price before her costs, its own day, and the
+ *  distance AIAIC compared with her limit (between the two districts' centres). */
+export type SellNearest = {
+  mandi: string;
+  mandi_shown: string;
+  district: string | null;
+  price_per_q: number | null;
+  day: string | null;
+  km: number | null;
 };
 
 // ------------------------------------------------------------------------------------------- reading the answer
@@ -221,6 +244,9 @@ function shortListOf(v: unknown): ShortList | null {
   const counts = rec(s["counts"]);
   const keep = rec(s["keep"]);
   const chart = rec(s["chart"]);
+  const day = rec(s["day"]);
+  const start = rec(s["start"]);
+  const startText = str(start?.["text"]);
   return {
     rule: {
       code: str(rule["code"]) ?? "",
@@ -245,6 +271,16 @@ function shortListOf(v: unknown): ShortList | null {
       deductions_text: str(keep?.["deductions_text"]),
       deductions_lang: str(keep?.["deductions_lang"]),
     },
+    day: { iso: str(day?.["iso"]), shown: str(day?.["shown"]) },
+    start:
+      start && startText
+        ? {
+            code: str(start["code"]) ?? "",
+            text: startText,
+            lang: str(start["lang"]),
+            taluka: str(rec(start["taluka"])?.["taluka"]),
+          }
+        : null,
     best: str(s["best"]),
     aiaic_choice: str(s["aiaic_choice"]),
     rows: list(s["rows"])
@@ -345,7 +381,70 @@ export function sellWhereShown(raw: unknown, lang: SellLang): SellWhere {
     summary: summaryOf(r["summary"]),
     short_list: shortListOf(r["short_list"]),
     short_list_error: str(r["short_list_error"]),
+    nearest_reported: list(r["beyond_radius"]).flatMap((v) => {
+      const n = rec(v);
+      const mandi = str(n?.["mandi"]);
+      if (!n || !mandi) return [];
+      return [
+        {
+          mandi,
+          mandi_shown: str(n["mandi_shown"]) ?? mandi,
+          district: str(n["district"]),
+          price_per_q: num(n["gross_price"]),
+          day: str(n["price_day"]),
+          km: num(n["km"]),
+        },
+      ];
+    }),
   };
+}
+
+/** What her page asks, in AIAIC's own boxes (`SellWhereIn`): her quantity, her taluka (one her district's list holds) and a
+ *  limit she widened, each only when given. The page and her app's server both write the question with this. */
+export function sellAskOf(q: {
+  crop: string;
+  district: string;
+  state: string;
+  lang: SellLang;
+  quantity_q?: number | null | undefined;
+  taluka?: string | null | undefined;
+  radius_km?: number | null | undefined;
+}) {
+  const taluka = (q.taluka ?? "").trim();
+  return {
+    crop: q.crop,
+    district: q.district,
+    state: q.state,
+    lang: q.lang,
+    ...(q.quantity_q ? { quantity_q: q.quantity_q } : {}),
+    ...(taluka ? { taluka } : {}),
+    ...(q.radius_km ? { radius_km: q.radius_km } : {}),
+  };
+}
+
+/** A day as AIAIC's own sentences write it (its `fmt_day`): ISO in English, d/m/yyyy in Marathi and Hindi. The page writes
+ *  every day this way, so the rule line's day and the frame's are one (push 5's check, P5-7). */
+export function sellDay(day: string | null | undefined, lang: string): string {
+  if (!day) return "";
+  return lang === "en" ? day.slice(0, 10) : dayLabel(day, lang);
+}
+
+/** AIAIC's own bound on her limit (`SellWhereIn.radius_km`: 10 to 1000 km). */
+export const LIMIT_KM_MAX = 1000;
+
+/**
+ * The one wider limit her page offers when no mandi within hers reported (AIAIC's `none_within_limit`, whose reason asks
+ * her to widen it): the distance of the nearest mandi that did, up to the next 50 km, so that mandi is compared; never past
+ * AIAIC's bound. null: not that refusal, no limit or no mandi named, or the nearest past the bound. A step of the page's,
+ * not a rule of the decision: AIAIC decides with whatever limit she sends, and its answer says what she keeps after the
+ * longer trip.
+ */
+export function widerLimitOf(a: SellWhere): number | null {
+  if (a.available || a.reason_code !== "none_within_limit" || a.limit_km === null) return null;
+  const km = a.nearest_reported.map((r) => r.km).filter((k): k is number => k !== null && k > 0);
+  if (!km.length) return null;
+  const wider = Math.ceil(Math.min(...km) / 50) * 50;
+  return wider > a.limit_km && wider <= LIMIT_KM_MAX ? wider : null;
 }
 
 /** The row of the mandi AIAIC's answer names (its verdict's mandi), as the list marks it. */
@@ -354,8 +453,18 @@ export const choiceRow = (a: SellWhere): SellRow | null =>
   a.short_list?.rows.find((r) => r.mandi === a.engine?.chosen) ??
   null;
 
-/** The trade-off lines about the answer's own mandi: said on the board, under the verdict, never twice. */
-export const CHOICE_LINES = ["choice_differs", "choice_not_compared"];
+/** The trade-off lines about the answer's own mandi: said on the board, under the verdict, never twice; the one that says it
+ *  leaves her nothing after the trip comes first, as AIAIC orders it (push 5's check, P5-2). */
+export const CHOICE_LINES = ["choice_keeps_nothing", "choice_differs", "choice_not_compared"];
+
+/** What she keeps at a mandi, as the page says it: AIAIC's figure when it leaves her something; "nothing" when the trip
+ *  costs as much as the price or more (never a negative amount, P5-2); null when AIAIC worked none out. */
+export const keepOf = (keep: number | null): { nothing: boolean; per_q: number | null } | null =>
+  keep === null
+    ? null
+    : keep > 0
+      ? { nothing: false, per_q: keep }
+      : { nothing: true, per_q: null };
 
 export type SellShown =
   | { show: "loading" }

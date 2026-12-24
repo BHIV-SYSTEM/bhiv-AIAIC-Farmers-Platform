@@ -1,21 +1,32 @@
 import { Link } from "@tanstack/react-router";
 import {
   AlertCircle,
+  AlertTriangle,
   ChevronDown,
   Loader2,
   MapPin,
   RefreshCw,
+  RouteIcon,
   Scale,
   Tag,
+  Undo2,
   Warehouse,
 } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { ProblemCard } from "@/components/farm/aiaic/AiaicBits";
 import { bandWord } from "@/lib/advice-text";
-import { dayLabel, summaryCasesOf } from "@/lib/aiaic-analysis";
+import { summaryCasesOf } from "@/lib/aiaic-analysis";
 import { useProblemText } from "@/lib/aiaic-hooks";
-import { CHOICE_LINES, choiceRow, type SellRow, type SellWhere } from "@/lib/aiaic-sell";
+import {
+  CHOICE_LINES,
+  choiceRow,
+  keepOf,
+  sellDay,
+  widerLimitOf,
+  type SellRow,
+  type SellWhere,
+} from "@/lib/aiaic-sell";
 import type { AiaicProblem } from "@/lib/aiaic-trade";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -42,6 +53,12 @@ import { distanceOf } from "./sell-chart";
  *
  * DISPLAY AFTER THE DECISION: every decision, sentence and figure is AIAIC's; the rows keep AIAIC's order; the decision's id
  * is carried as AIAIC sent it. This file adds only the frame's few words.
+ *
+ * PUSH 5'S CHECK (24 Dec 2026): the list says where it measures from, in AIAIC's sentence (her taluka's town or her
+ * district's centre, P5-1); a mandi that leaves her nothing after the trip says "nothing", never a negative amount, and
+ * AIAIC's line on the answer's own mandi stands first on the board in the warning band (P5-2); every day is written as
+ * AIAIC's sentences write it (P5-7); with no mandi within her limit, AIAIC's nearest that reported are listed and one
+ * button widens her limit to reach the nearest, the wider answer saying the limit she chose and the way back (P5-6).
  */
 
 const ROW_TAGS = [
@@ -61,6 +78,7 @@ const NO_TRIP_SAID = new Set(["mandi_not_placed", "too_near_to_measure"]);
 
 function RowFigures({ row }: { row: SellRow }) {
   const { t } = useI18n();
+  const keep = keepOf(row.keep_per_q);
   return (
     <dl className="grid grid-cols-3 gap-2 text-sm">
       <div>
@@ -97,8 +115,13 @@ function RowFigures({ row }: { row: SellRow }) {
         <dd
           className="text-base font-extrabold tabular-nums text-foreground"
           data-testid="sell-row-keep"
+          data-keeps={keep?.nothing ? "nothing" : undefined}
         >
-          {row.keep_per_q !== null ? wholeRupees(row.keep_per_q) : "—"}
+          {keep === null
+            ? "—"
+            : keep.per_q !== null
+              ? wholeRupees(keep.per_q)
+              : t("aiaic.sellwhere.row.keep_nothing")}
         </dd>
       </div>
     </dl>
@@ -142,6 +165,11 @@ function RowHead({ row }: { row: SellRow }) {
   );
 }
 
+/** The list's day as AIAIC's own sentences write it (its `short_list.day.shown`, else the same rule here), P5-7. */
+const listDayOf = (answer: SellWhere, lang: string): string =>
+  (answer.lang === lang ? answer.short_list?.day.shown : null) ??
+  sellDay(answer.short_list?.day.iso ?? answer.price_day, lang);
+
 /** The verdict board: AIAIC's answer first, its figures, how sure, the source, one main action. */
 function Board({
   answer,
@@ -172,7 +200,8 @@ function Board({
   const srcKey = point?.source ? `aiaic.src.${point.source.id}` : "";
   const ownName = srcKey && t(srcKey) !== srcKey ? t(srcKey) : null;
   const sourceName = ownName ?? point?.source?.name ?? null;
-  const day = answer.price_day ? dayLabel(answer.price_day, lang) : "";
+  const day = listDayOf(answer, lang);
+  const keep = chosen ? keepOf(chosen.keep_per_q) : null;
   return (
     <section
       className="space-y-3 rounded-3xl border-2 border-primary/50 bg-card p-4 shadow-sm sm:p-5"
@@ -201,9 +230,19 @@ function Board({
           {t("aiaic.sellwhere.board.price", { price: wholeRupees(chosen.price_per_q) })}
         </p>
       ) : null}
-      {chosen && chosen.keep_per_q !== null ? (
+      {keep && keep.per_q !== null ? (
         <p data-testid="sell-board-keep" className="text-lg font-bold text-foreground">
-          {t("aiaic.sellwhere.board.keep", { keep: wholeRupees(chosen.keep_per_q) })}
+          {t("aiaic.sellwhere.board.keep", { keep: wholeRupees(keep.per_q) })}
+        </p>
+      ) : keep?.nothing ? (
+        // the trip costs as much as the price or more: said as nothing left, never a negative amount (P5-2)
+        <p
+          data-testid="sell-board-keep"
+          data-keeps="nothing"
+          className="flex items-start gap-2 text-lg font-bold text-foreground"
+        >
+          <AlertTriangle aria-hidden className="mt-1 size-5 shrink-0 text-warning" />
+          <span className="min-w-0 break-words">{t("aiaic.sellwhere.board.keep_none")}</span>
         </p>
       ) : null}
       {differs.map((l) => (
@@ -288,6 +327,21 @@ function Board({
   );
 }
 
+/** What she keeps, in the whole list's line: AIAIC's figure, or nothing left after the trip (never a negative amount). */
+function KeepLine({ keepPerQ }: { keepPerQ: number | null }) {
+  const { t } = useI18n();
+  const keep = keepOf(keepPerQ);
+  if (!keep) return null;
+  return keep.per_q !== null ? (
+    <span className="tabular-nums">
+      {" "}
+      · {t("aiaic.sellwhere.row.keep")} {wholeRupees(keep.per_q)}
+    </span>
+  ) : (
+    <span data-keeps="nothing"> · {t("aiaic.sellwhere.row.keep_nothing_line")}</span>
+  );
+}
+
 /** The mandis worth her trip, the rule, and the whole list one tap away. */
 function MandiList({ answer }: { answer: SellWhere }) {
   const { t } = useI18n();
@@ -310,6 +364,18 @@ function MandiList({ answer }: { answer: SellWhere }) {
       >
         {sl.rule.text}
       </p>
+      {sl.start ? (
+        // where AIAIC measured the list from, in its own sentence: her taluka's main town or her district's centre (P5-1)
+        <p
+          data-testid="sell-start"
+          data-code={sl.start.code}
+          lang={sl.start.lang ?? undefined}
+          className="flex items-start gap-1.5 break-words text-sm text-muted-foreground"
+        >
+          <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
+          <span className="min-w-0">{sl.start.text}</span>
+        </p>
+      ) : null}
       <ul className="divide-y-2 divide-border">
         {listed.map((r) => (
           <li key={r.mandi} data-testid="sell-row" data-mandi={r.mandi} className="space-y-2 py-3">
@@ -349,12 +415,7 @@ function MandiList({ answer }: { answer: SellWhere }) {
                   <span className="font-bold tabular-nums">
                     {r.price_per_q !== null ? wholeRupees(r.price_per_q) : "—"}
                   </span>
-                  {r.keep_per_q !== null ? (
-                    <span className="tabular-nums">
-                      {" "}
-                      · {t("aiaic.sellwhere.row.keep")} {wholeRupees(r.keep_per_q)}
-                    </span>
-                  ) : null}
+                  <KeepLine keepPerQ={r.keep_per_q} />
                   {r.held_back_because ? (
                     <span
                       className="font-semibold text-muted-foreground"
@@ -466,19 +527,26 @@ function Details({ answer }: { answer: SellWhere }) {
   );
 }
 
-/** No mandi within her limit reported a price: AIAIC's reason, and the way on. */
+/**
+ * No mandi within her limit reported a price: AIAIC's reason; the nearest that did, as its refusal names them (nearest first,
+ * each with the distance it compared with her limit, its price before her costs and its own day); one button that widens
+ * her limit to reach the nearest (`widerLimitOf`), beside the storage answer, never pressed for her (P5-6).
+ */
 function NoneToCompare({
   answer,
   crop,
   region,
   state,
+  onWiden,
 }: {
   answer: SellWhere;
   crop: string;
   region: string;
   state: "mh" | "mp";
+  onWiden?: ((km: number) => void) | undefined;
 }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const wider = onWiden ? widerLimitOf(answer) : null;
   return (
     <section
       role="status"
@@ -498,6 +566,58 @@ function NoneToCompare({
           {answer.reason}
         </p>
       ) : null}
+      {answer.nearest_reported.length ? (
+        <div className="space-y-1.5" data-testid="sell-none-nearest">
+          <p className="text-base font-bold text-foreground">
+            {t("aiaic.sellwhere.none.nearest_title")}
+          </p>
+          <ol className="divide-y-2 divide-border rounded-2xl border-2 border-border bg-card">
+            {answer.nearest_reported.map((r) => (
+              <li
+                key={`${r.mandi}-${r.day ?? ""}`}
+                data-testid="sell-none-row"
+                data-mandi={r.mandi}
+                className="space-y-0.5 px-3 py-2"
+              >
+                <p className="break-words text-base font-bold text-foreground">
+                  {r.mandi_shown}
+                  {r.km !== null ? (
+                    <span className="text-sm font-semibold text-muted-foreground">
+                      {" "}
+                      · {t("aiaic.sellwhere.km.districts", { km: String(Math.round(r.km)) })}
+                    </span>
+                  ) : null}
+                </p>
+                {r.price_per_q !== null ? (
+                  <p className="text-sm tabular-nums text-foreground">
+                    {t("aiaic.sellwhere.none.price_day", {
+                      price: wholeRupees(r.price_per_q),
+                      day: sellDay(r.day, lang),
+                    })}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
+      {wider !== null && onWiden ? (
+        <div className="space-y-1">
+          <button
+            type="button"
+            onClick={() => onWiden(wider)}
+            data-testid="sell-none-wider"
+            data-km={wider}
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border-2 border-border bg-card px-4 py-2 text-center text-base font-bold text-foreground"
+          >
+            <RouteIcon aria-hidden className="size-5 shrink-0 text-primary" />
+            {t("aiaic.sellwhere.none.wider", { km: String(wider) })}
+          </button>
+          <p className="text-sm text-foreground/80" data-testid="sell-none-wider-note">
+            {t("aiaic.sellwhere.none.wider_note")}
+          </p>
+        </div>
+      ) : null}
       <Link
         to="/storage"
         search={{ state, region, crop }}
@@ -511,6 +631,30 @@ function NoneToCompare({
   );
 }
 
+/** The limit she chose with the refusal's button, said under the verdict, with the way back to the usual one (P5-6). */
+function LimitChosen({ km, usual, onBack }: { km: number; usual: number; onBack: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div
+      className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-border bg-secondary/40 px-3 py-2"
+      data-testid="sell-limit-chosen"
+    >
+      <p className="min-w-0 flex-1 break-words text-sm font-semibold text-foreground">
+        {t("aiaic.sellwhere.limit.chosen", { km: String(km), usual: String(usual) })}
+      </p>
+      <button
+        type="button"
+        onClick={onBack}
+        data-testid="sell-limit-back"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border-2 border-border bg-background px-3 text-sm font-bold text-foreground hover:bg-muted"
+      >
+        <Undo2 aria-hidden className="size-4 shrink-0" />
+        {t("aiaic.sellwhere.limit.back", { km: String(usual) })}
+      </button>
+    </div>
+  );
+}
+
 export function SellWhereAnswer({
   answer,
   cropName,
@@ -518,6 +662,8 @@ export function SellWhereAnswer({
   region,
   state,
   trip = null,
+  onWiden,
+  limitChosen = null,
 }: {
   answer: SellWhere;
   /** The crop's name in her language, from the district's list (the board says it). */
@@ -528,12 +674,23 @@ export function SellWhereAnswer({
   state: "mh" | "mp";
   /** The page's transport card (the trip to the answer's mandi on a map), drawn after the reasons. */
   trip?: ReactNode;
+  /** With no mandi within her limit: the page asks again within the wider limit she taps (no way given, no button). */
+  onWiden?: ((km: number) => void) | undefined;
+  /** The limit she chose with that button, and the usual one she can go back to. */
+  limitChosen?: { km: number; usual: number; onBack: () => void } | null;
 }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   if (!answer.available)
     return (
       <div className="space-y-4" lang={answer.lang} data-testid="sell-answer">
-        <NoneToCompare answer={answer} crop={crop} region={region} state={state} />
+        {limitChosen ? <LimitChosen {...limitChosen} /> : null}
+        <NoneToCompare
+          answer={answer}
+          crop={crop}
+          region={region}
+          state={state}
+          onWiden={onWiden}
+        />
       </div>
     );
   const sl = answer.short_list;
@@ -545,8 +702,14 @@ export function SellWhereAnswer({
       data-decision-id={answer.engine?.decision_id ?? undefined}
     >
       <Board answer={answer} cropName={cropName} crop={crop} region={region} state={state} />
+      {limitChosen ? <LimitChosen {...limitChosen} /> : null}
       {sl ? (
-        <SellDayChart chart={sl.chart} priceDay={answer.price_day} limitKm={answer.limit_km} />
+        <SellDayChart
+          chart={sl.chart}
+          priceDay={answer.price_day}
+          dayShown={listDayOf(answer, lang)}
+          limitKm={answer.limit_km}
+        />
       ) : (
         <p className="text-base text-foreground/80" data-testid="sell-no-list">
           {t("aiaic.sellwhere.no_list")}
@@ -556,7 +719,7 @@ export function SellWhereAnswer({
       <TradeOff answer={answer} />
       {trip ? (
         <div className="space-y-2">
-          {/* one page, one trip: AIAIC's list measures from her district's centre, her trip card from her own place */}
+          {/* one page, two measures said: AIAIC's list says where it measures from, her trip card measures from her place */}
           <p
             className="break-words text-sm font-semibold text-muted-foreground"
             data-testid="sell-trip-note"

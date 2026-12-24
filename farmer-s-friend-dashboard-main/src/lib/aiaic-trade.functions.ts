@@ -299,6 +299,9 @@ export const getSellWhere = createServerFn({ method: "POST" })
         state,
         lang,
         quantity_q: qty.optional(),
+        // push 5's check: her taluka (P5-1) and a limit she widened (P5-6), inside AIAIC's own bounds (SellWhereIn)
+        taluka: z.string().trim().max(80).optional(),
+        radius_km: z.number().min(10).max(1000).optional(),
       })
       .parse(d),
   )

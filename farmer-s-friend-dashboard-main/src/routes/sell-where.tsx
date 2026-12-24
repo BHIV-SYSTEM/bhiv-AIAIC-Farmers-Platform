@@ -23,7 +23,7 @@ import { TransportCostCard } from "@/components/farm/aiaic/TransportCostCard";
 import { useRaiseCrisis } from "@/lib/aiaic-crisis";
 import { addressBox, farmSearchSchema } from "@/lib/aiaic-query";
 import { useScanBeforeRefusing } from "@/lib/aiaic-scan";
-import { sellShown } from "@/lib/aiaic-sell";
+import { sellAskOf, sellShown } from "@/lib/aiaic-sell";
 import {
   choiceFrom,
   cropIn,
@@ -107,36 +107,42 @@ const sameAddress = (a: Readonly<Record<string, unknown>>, b: Readonly<Record<st
     .filter((k) => k !== "step")
     .every((k) => (a[k] ?? "") === (b[k] ?? ""));
 
-/** AIAIC's where-to-sell answer for the crop and district: her quantity when she gave one; a skipped one sends none. */
+/**
+ * AIAIC's where-to-sell answer for the crop and district: her quantity when she gave one (a skipped one sends none), her
+ * taluka when her district's list holds it (AIAIC's list then measures from its main town and says so, push 5's check P5-1),
+ * and a limit she widened from the refusal's button (P5-6). The question is written once (`sellAskOf`) and is its own key.
+ */
 function useSellWhere({
   crop,
   district,
   state,
   quantity,
+  taluka,
+  radiusKm,
   enabled,
 }: {
   crop: string;
   district: string;
   state: string;
   quantity: StoreQuantity | null;
+  taluka: string | null;
+  radiusKm: number | null;
   enabled: boolean;
 }) {
   const { lang } = useI18n();
   const sellFn = useServerFn(getSellWhere);
-  const estate = estateOf(state);
-  const quantityQ = typeof quantity === "number" ? quantity : undefined;
+  const ask = sellAskOf({
+    crop,
+    district,
+    state: estateOf(state),
+    lang,
+    quantity_q: typeof quantity === "number" ? quantity : null,
+    taluka,
+    radius_km: radiusKm,
+  });
   return useQuery({
-    queryKey: ["aiaic-sell-where", estate, district, crop, quantityQ ?? null, lang],
-    queryFn: () =>
-      sellFn({
-        data: {
-          crop,
-          district,
-          state: estate,
-          lang,
-          ...(quantityQ ? { quantity_q: quantityQ } : {}),
-        },
-      }),
+    queryKey: ["aiaic-sell-where", ask],
+    queryFn: () => sellFn({ data: ask }),
     enabled: enabled && Boolean(crop && district),
     staleTime: 10 * 60_000,
     retry: 0,
@@ -268,18 +274,27 @@ function SellWhereFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, cropStays]);
 
+  // A wider limit she chose from the refusal's one button (P5-6): kept for this place and crop only, so a new one starts at
+  // AIAIC's usual limit; `usual` is the limit AIAIC said it compared within, for the way back.
+  const [widened, setWidened] = useState<{ km: number; usual: number } | null>(null);
+  useEffect(() => setWidened(null), [state, region, crop]);
+
+  // Her taluka goes to AIAIC only as her district's list spells it, and the question waits for that list (P5-1): sent
+  // without it first, the answer would measure from the district's centre and then change under her.
+  const talukaRow = talukaRows?.find((r) => sameName(r.taluka, taluka));
   const read = useSellWhere({
     crop,
     district: region,
     state,
     quantity,
-    enabled: ready && step === "answer",
+    taluka: talukaRow?.taluka ?? null,
+    radiusKm: widened?.km ?? null,
+    enabled: ready && step === "answer" && (!taluka || !talukasRead.isPending),
   });
   const shown = sellShown(read);
   const answer = shown.show === "answer" ? shown.answer : null;
 
   const districtName = districtRows.find((d) => sameName(d.key, region))?.name || "";
-  const talukaRow = talukaRows?.find((r) => sameName(r.taluka, taluka));
   const talukaName = talukaRow ? (talukaRow.names && talukaRow.names[lang]) || taluka : "";
   const whereLine = [
     talukaName,
@@ -386,6 +401,12 @@ function SellWhereFlow() {
           crop={crop}
           region={region}
           state={state}
+          onWiden={(km) => {
+            // the way back is to the limit AIAIC first compared within, however many times she widens it
+            const usual = widened?.usual ?? answer.limit_km;
+            if (usual !== null) setWidened({ km, usual });
+          }}
+          limitChosen={widened ? { ...widened, onBack: () => setWidened(null) } : null}
           trip={
             answer.available && answer.engine?.chosen && tripQ ? (
               <TransportCostCard

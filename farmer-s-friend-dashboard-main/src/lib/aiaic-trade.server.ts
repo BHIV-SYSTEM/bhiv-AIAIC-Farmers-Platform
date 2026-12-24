@@ -21,7 +21,7 @@ import {
   resolveBaseUrl,
   signInAllowed,
 } from "./aiaic-base.server";
-import { sellWhereShown, type SellLang, type SellWhere } from "./aiaic-sell";
+import { sellAskOf, sellWhereShown, type SellLang, type SellWhere } from "./aiaic-sell";
 import {
   askerHeaders,
   deviceId,
@@ -1312,13 +1312,16 @@ export async function storagePlan(q: StorageAsk): Promise<AiaicResult<StoragePla
   );
 }
 
-/** The boxes her where-to-sell page sends (AIAIC's `SellWhereIn`): her crop and district, her quantity when she gave one. */
+/** The boxes her where-to-sell page sends (AIAIC's `SellWhereIn`): her crop and district, her quantity when she gave one,
+ *  her taluka (AIAIC's list then measures from its main town) and a limit she widened (push 5's check, P5-1 and P5-6). */
 export type SellAsk = {
   crop: string;
   district: string;
   state: string;
   lang: SellLang;
   quantity_q?: number | undefined;
+  taluka?: string | undefined;
+  radius_km?: number | undefined;
 };
 
 /**
@@ -1328,13 +1331,7 @@ export type SellAsk = {
  * and kept to what the page shows (`sellWhereShown`): the engine's working stays here.
  */
 export async function sellWhere(q: SellAsk): Promise<AiaicResult<SellWhere>> {
-  const body = {
-    crop: q.crop,
-    district: q.district,
-    state: q.state,
-    lang: q.lang,
-    ...(q.quantity_q ? { quantity_q: q.quantity_q } : {}),
-  };
+  const body = sellAskOf(q);
   const read = await keptTransport(`sell-where:${JSON.stringify(body)}`, () =>
     call<unknown>({ path: "/farmer/sell-where", method: "POST", body, as: "person", read: true }),
   );

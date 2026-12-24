@@ -1,7 +1,6 @@
 import { BarChart3, ChevronDown } from "lucide-react";
 
-import { dayLabel } from "@/lib/aiaic-analysis";
-import type { ChartRole, ShortList } from "@/lib/aiaic-sell";
+import { sellDay, type ChartRole, type ShortList } from "@/lib/aiaic-sell";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +19,8 @@ import { axisMax, barPct, chartRows, distanceOf, type ChartRow } from "./sell-ch
  * the chroma floor, as a context gray does by design). A mandi beyond her limit is drawn hollow, dashed, and said in words.
  * A nearer mandi with no price that day gets no bar: AIAIC's own sentence says why. The figures wear the ink, never a series
  * colour; identity is in the words, so no reader depends on colour. Under it: the key, and every figure as a table.
+ * Every day is written as AIAIC's own sentences write it (`sellDay`: ISO in English, d/m/yyyy in Marathi and Hindi), so the
+ * title's day is the rule line's (push 5's check, P5-7).
  */
 
 const roleKey = (role: ChartRole) => `aiaic.sellwhere.chart.role.${role}`;
@@ -27,10 +28,13 @@ const roleKey = (role: ChartRole) => `aiaic.sellwhere.chart.role.${role}`;
 export function SellDayChart({
   chart,
   priceDay,
+  dayShown = null,
   limitKm,
 }: {
   chart: ShortList["chart"];
   priceDay: string | null;
+  /** The list's day as AIAIC wrote it (`short_list.day.shown`); else written here the same way. */
+  dayShown?: string | null;
   limitKm: number | null;
 }) {
   const { t, lang } = useI18n();
@@ -43,7 +47,7 @@ export function SellDayChart({
   const srcKey = source ? `aiaic.src.${source.id}` : "";
   const ownName = srcKey && t(srcKey) !== srcKey ? t(srcKey) : null;
   const sourceName = ownName ?? source?.name ?? null;
-  const day = dayLabel(priceDay ?? rows.find((r) => r.day)?.day ?? null, lang);
+  const day = dayShown || sellDay(priceDay ?? rows.find((r) => r.day)?.day ?? null, lang);
   const beyondAny = priced.some((r) => !r.within_limit);
   // beyond her limit: said as that; else the distance AIAIC holds, said as what it is (never a district's as the mandi's)
   const said = (r: ChartRow) => {
@@ -216,7 +220,7 @@ export function SellDayChart({
                   <td className="py-1 pr-2 text-right align-top tabular-nums">
                     {r.price_per_q !== null ? wholeRupees(r.price_per_q) : "—"}
                   </td>
-                  <td className="py-1 pr-2 align-top">{dayLabel(r.day, lang)}</td>
+                  <td className="py-1 pr-2 align-top">{sellDay(r.day, lang)}</td>
                 </tr>
               ))}
             </tbody>
