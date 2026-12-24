@@ -448,6 +448,29 @@ function suite(kit: Kit, window: Window & typeof globalThis) {
     ok(px("--radius-md") <= 5 && px("--radius-sm") <= 5, "a stamp's corner");
   });
 
+  test("G4 every colour of her pages is a token of the six (and their inks, tints and families): no stock Tailwind hue class (bg-amber-100, text-sky-700 ...) left in her source, so no colour escapes the measured pairs", () => {
+    const HUES =
+      "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
+    const stock = new RegExp(
+      `(?<![\\w-])(?:bg|text|border|ring|fill|stroke|from|to|via|outline|divide|decoration)-(?:${HUES})-\\d{2,3}(?![\\w-])`,
+      "g",
+    );
+    const found: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (/\.tsx?$/.test(e.name)) {
+          const text = fs.readFileSync(p, "utf-8");
+          for (const m of text.matchAll(/"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g))
+            for (const c of m[0].matchAll(stock)) found.push(`${path.relative(SRC, p)}: ${c[0]}`);
+        }
+      }
+    };
+    walk(SRC);
+    assert.deepEqual(found, [], "stock hues, each outside the measured palette");
+  });
+
   // ================================================================================ F: the faces
 
   test("F1 the two faces are her app's own files: WOFF2 with their SIL OFL licence beside them, only the subsets her screens use, each @font-face with its unicode-range and swap, the body face preloaded, nothing from Google's servers, and no font package added", () => {
