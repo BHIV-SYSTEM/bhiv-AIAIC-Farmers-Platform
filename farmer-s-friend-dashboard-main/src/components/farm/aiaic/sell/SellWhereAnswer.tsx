@@ -59,6 +59,11 @@ import { distanceOf } from "./sell-chart";
  * AIAIC's line on the answer's own mandi stands first on the board in the warning band (P5-2); every day is written as
  * AIAIC's sentences write it (P5-7); with no mandi within her limit, AIAIC's nearest that reported are listed and one
  * button widens her limit to reach the nearest, the wider answer saying the limit she chose and the way back (P5-6).
+ *
+ * THE SIGNBOARD (push D2, 24 Dec 2026): the board's top is the turmeric sign, in soil letters: the board's title, AIAIC's
+ * verdict in the board's face, the mandi's price as the largest thing on her screen (tabular figures, its sentence whole
+ * around it) and what she keeps; how sure, the cases and the source under it on white (small words never sit on
+ * turmeric: 6.8:1); her sale of this crop the one main action (turmeric), the storage answer the second (neel).
  */
 
 const ROW_TAGS = [
@@ -202,49 +207,62 @@ function Board({
   const sourceName = ownName ?? point?.source?.name ?? null;
   const day = listDayOf(answer, lang);
   const keep = chosen ? keepOf(chosen.keep_per_q) : null;
+  // the price's sentence, whole, around its figure: the figure the largest thing on her screen, her words before and
+  // after it in her language's own order ("तिथे ₹2,150 प्रति क्विंटल, ...")
+  const [priceBefore = "", priceAfter = ""] = t("aiaic.sellwhere.board.price", {
+    price: "\u0001",
+  }).split("\u0001");
   return (
-    <section
-      className="space-y-3 rounded-3xl border-2 border-primary/50 bg-card p-4 shadow-sm sm:p-5"
-      data-testid="sell-board"
-      aria-labelledby="sell-board-title"
-    >
-      <p id="sell-board-title" className="text-sm font-bold text-muted-foreground">
-        {cropName
-          ? t("aiaic.sellwhere.board.title", { crop: cropName })
-          : t("aiaic.sellwhere.board.title_plain")}
-      </p>
-      {action ? (
-        <p
-          data-testid="sell-verdict"
-          data-code={action.code}
-          data-tone={action.tone ?? undefined}
-          lang={answer.lang}
-          className="flex items-start gap-2 break-words text-3xl font-extrabold leading-tight text-foreground"
-        >
-          <MapPin aria-hidden className="mt-1 size-7 shrink-0 text-primary" />
-          <span className="min-w-0">{action.text}</span>
+    <section className="space-y-3" data-testid="sell-board" aria-labelledby="sell-board-title">
+      <div
+        data-testid="sell-board-sign"
+        className="space-y-2 rounded-3xl border-b-[7px] border-soil bg-turmeric p-4 text-soil sm:p-5"
+      >
+        <p id="sell-board-title" className="text-base font-bold">
+          {cropName
+            ? t("aiaic.sellwhere.board.title", { crop: cropName })
+            : t("aiaic.sellwhere.board.title_plain")}
         </p>
-      ) : null}
-      {chosen && chosen.price_per_q !== null ? (
-        <p data-testid="sell-board-price" className="text-xl font-extrabold text-foreground">
-          {t("aiaic.sellwhere.board.price", { price: wholeRupees(chosen.price_per_q) })}
-        </p>
-      ) : null}
-      {keep && keep.per_q !== null ? (
-        <p data-testid="sell-board-keep" className="text-lg font-bold text-foreground">
-          {t("aiaic.sellwhere.board.keep", { keep: wholeRupees(keep.per_q) })}
-        </p>
-      ) : keep?.nothing ? (
-        // the trip costs as much as the price or more: said as nothing left, never a negative amount (P5-2)
-        <p
-          data-testid="sell-board-keep"
-          data-keeps="nothing"
-          className="flex items-start gap-2 text-lg font-bold text-foreground"
-        >
-          <AlertTriangle aria-hidden className="mt-1 size-5 shrink-0 text-warning" />
-          <span className="min-w-0 break-words">{t("aiaic.sellwhere.board.keep_none")}</span>
-        </p>
-      ) : null}
+        {action ? (
+          <p
+            data-testid="sell-verdict"
+            data-code={action.code}
+            data-tone={action.tone ?? undefined}
+            lang={answer.lang}
+            className="display-face flex items-start gap-2 break-words text-3xl font-extrabold leading-tight"
+          >
+            <MapPin aria-hidden className="mt-1 size-7 shrink-0" />
+            <span className="min-w-0">{action.text}</span>
+          </p>
+        ) : null}
+        {chosen && chosen.price_per_q !== null ? (
+          <p data-testid="sell-board-price" className="text-base font-bold">
+            {priceBefore.trim() ? <span className="block">{priceBefore}</span> : null}
+            <span
+              data-testid="sell-board-figure"
+              className="block text-[4rem] font-extrabold leading-none tabular-nums"
+            >
+              {wholeRupees(chosen.price_per_q)}
+            </span>
+            {priceAfter.trim() ? <span className="block">{priceAfter}</span> : null}
+          </p>
+        ) : null}
+        {keep && keep.per_q !== null ? (
+          <p data-testid="sell-board-keep" className="text-base font-bold">
+            {t("aiaic.sellwhere.board.keep", { keep: wholeRupees(keep.per_q) })}
+          </p>
+        ) : keep?.nothing ? (
+          // the trip costs as much as the price or more: said as nothing left, never a negative amount (P5-2)
+          <p
+            data-testid="sell-board-keep"
+            data-keeps="nothing"
+            className="flex items-start gap-2 text-base font-bold"
+          >
+            <AlertTriangle aria-hidden className="mt-1 size-5 shrink-0" />
+            <span className="min-w-0 break-words">{t("aiaic.sellwhere.board.keep_none")}</span>
+          </p>
+        ) : null}
+      </div>
       {differs.map((l) => (
         <p
           key={l.code}
@@ -309,7 +327,7 @@ function Board({
         search={{ crop, region }}
         data-testid="sell-list-crop"
         data-primary="true"
-        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-center text-lg font-extrabold text-primary-foreground shadow-md transition-colors hover:bg-primary/90"
+        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-soil bg-turmeric px-4 py-3 text-center text-lg font-extrabold text-soil transition-[filter] hover:brightness-95"
       >
         <Tag aria-hidden className="size-5 shrink-0" />
         {t("aiaic.sellwhere.board.list")}
@@ -318,9 +336,9 @@ function Board({
         to="/storage"
         search={{ state, region, crop }}
         data-testid="sell-store-instead"
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border-2 border-border bg-card px-4 text-center text-base font-bold text-foreground"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border-2 border-primary bg-card px-4 text-center text-base font-bold text-primary"
       >
-        <Warehouse aria-hidden className="size-5 shrink-0 text-primary" />
+        <Warehouse aria-hidden className="size-5 shrink-0" />
         {t("aiaic.sellwhere.board.store")}
       </Link>
     </section>

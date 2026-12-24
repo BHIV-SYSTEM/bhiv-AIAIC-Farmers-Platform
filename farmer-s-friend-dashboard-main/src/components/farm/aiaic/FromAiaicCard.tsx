@@ -217,7 +217,7 @@ export function DestinationForm({
   const kind: "upi_id" | "bank_account" =
     flow.answers["kind"] === "bank_account" ? "bank_account" : "upi_id";
   const tooLarge = (
-    <p className="text-sm font-bold text-amber-900" data-testid="aiaic-dest-upi-too-large">
+    <p className="text-sm font-bold text-warning" data-testid="aiaic-dest-upi-too-large">
       {t("aiaic.dest.upi_one_lakh")}
     </p>
   );
@@ -677,7 +677,7 @@ export function FromAiaicCard({
       ) : null}
       {sending?.test_mode ? (
         <p
-          className="mt-1 inline-block rounded-lg bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-900"
+          className="mt-1 inline-block rounded-lg bg-warning-soft px-2 py-0.5 text-xs font-extrabold text-foreground"
           data-testid="aiaic-money-test"
         >
           {t("aiaic.money.test")}

@@ -53,9 +53,7 @@ function Home() {
   return (
     <div className="mx-auto w-full max-w-xl px-3.5 pb-16 pt-5 sm:px-4 sm:pt-6">
       <header className="text-center">
-        <p className="text-sm font-bold uppercase tracking-widest text-primary sm:text-base">
-          {t("app.name")}
-        </p>
+        <p className="text-sm font-bold text-primary sm:text-base">{t("app.name")}</p>
         <h1 className="mt-2 break-words text-2xl font-extrabold leading-tight text-foreground sm:text-3xl">
           {t("app.tagline")}
         </h1>
@@ -81,7 +79,8 @@ function Home() {
             ...(saved.services ? { services: saved.services } : {}),
             ...(saved.state ? { state: saved.state } : {}),
           }}
-          className="mt-6 flex min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-primary px-4 py-3 text-center text-lg font-extrabold text-primary-foreground shadow-md transition-colors hover:bg-primary/90 sm:min-h-16 sm:rounded-3xl sm:px-6 sm:text-xl"
+          data-primary="true"
+          className="mt-6 flex min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl border-2 border-soil bg-turmeric px-4 py-3 text-center text-lg font-extrabold text-soil transition-[filter] hover:brightness-95 sm:min-h-16 sm:px-6 sm:text-xl"
         >
           <RotateCcw aria-hidden className="size-5 shrink-0 sm:size-6" />
           <span className="min-w-0 flex-1 truncate">
@@ -93,16 +92,23 @@ function Home() {
         </Link>
       ) : null}
 
-      <Link
-        to="/ask"
-        className={`flex min-h-14 w-full items-center justify-center rounded-2xl px-4 py-3 text-center text-xl font-extrabold shadow-md transition-colors sm:min-h-16 sm:rounded-3xl sm:px-6 sm:text-2xl ${
-          saved
-            ? "mt-3 border-2 border-primary bg-card text-primary hover:bg-secondary"
-            : "mt-6 bg-primary text-primary-foreground hover:bg-primary/90 sm:mt-8"
-        }`}
-      >
-        {t("home.cta")}
-      </Link>
+      {/* one main action: with a saved farm, its answer (above) is the main one, and a new farm the second (neel) */}
+      {saved ? (
+        <Link
+          to="/ask"
+          className="mt-3 flex min-h-14 w-full items-center justify-center rounded-2xl border-2 border-primary bg-card px-4 py-3 text-center text-xl font-extrabold text-primary transition-colors hover:bg-secondary sm:min-h-16 sm:px-6 sm:text-2xl"
+        >
+          {t("home.cta")}
+        </Link>
+      ) : (
+        <Link
+          to="/ask"
+          data-primary="true"
+          className="mt-6 flex min-h-14 w-full items-center justify-center rounded-2xl border-2 border-soil bg-turmeric px-4 py-3 text-center text-xl font-extrabold text-soil transition-[filter] hover:brightness-95 sm:mt-8 sm:min-h-16 sm:px-6 sm:text-2xl"
+        >
+          {t("home.cta")}
+        </Link>
+      )}
 
       {/* Where to sell, step by step (push 5): a saved farm opens straight on its answer */}
       <Link

@@ -508,7 +508,8 @@ function LocalNewListingPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-primary px-4 text-xl font-extrabold text-primary-foreground shadow-md transition-colors hover:bg-primary/90 disabled:opacity-60 sm:min-h-16 sm:rounded-3xl sm:px-6 sm:text-2xl"
+              data-primary="true"
+              className="flex min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl border-2 border-soil bg-turmeric px-4 text-xl font-extrabold text-soil transition-[filter] hover:brightness-95 disabled:opacity-60 sm:min-h-16 sm:px-6 sm:text-2xl"
             >
               {submitting ? (
                 <>

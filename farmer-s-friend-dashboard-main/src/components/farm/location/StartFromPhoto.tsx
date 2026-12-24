@@ -690,7 +690,7 @@ function AnotherCrop({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         data-testid="loc-another"
-        className="block min-h-14 w-full rounded-2xl border-2 border-border bg-card px-4 text-lg font-bold"
+        className="block min-h-14 w-full rounded-2xl border-2 border-input bg-card px-4 text-lg font-bold"
       >
         <option value="">{t("aiaic.location.check.another")}</option>
         {list.map((c) => (

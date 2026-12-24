@@ -84,7 +84,7 @@ export function PriceSeriesChart({ series }: { series: PriceSeriesResponse }) {
 
       {/* Mini Bar visualization for recent days */}
       <div className="space-y-2 pt-1">
-        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide sm:text-xs">
+        <span className="text-[11px] font-bold text-muted-foreground sm:text-xs">
           {t("chart.recentQuotes")}
         </span>
         <div className="space-y-1.5">

@@ -23,7 +23,7 @@ export function ModeChip({ kind }: { kind: "practice" | "test" | "local" }) {
         "inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold",
         kind === "local"
           ? "border-border bg-muted text-muted-foreground"
-          : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+          : "border-warning/50 bg-warning-soft text-foreground",
       )}
     >
       <Icon className="size-3" aria-hidden />

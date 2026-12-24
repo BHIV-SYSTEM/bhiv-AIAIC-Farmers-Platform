@@ -194,7 +194,7 @@ function ListingCard({ listing }: { listing: ProduceListing }) {
             </span>
             <span
               className={cn(
-                "rounded-full px-2 py-0.5 text-xs font-extrabold uppercase",
+                "rounded-full px-2 py-0.5 text-xs font-extrabold",
                 listing.status === "ACTIVE"
                   ? "bg-success-soft text-foreground border border-primary/30"
                   : listing.status === "MATCHED" || listing.status === "ORDERED"

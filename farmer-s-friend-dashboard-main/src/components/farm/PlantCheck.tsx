@@ -27,6 +27,7 @@ import {
 import { useStepFlow } from "@/components/farm/aiaic/kit/useStepFlow";
 import { useMe } from "@/lib/aiaic-me";
 import { accountMark } from "@/lib/aiaic-today";
+import { useMarkCrisisOnScreen } from "@/lib/crisis-on-screen";
 import { forgetSharedPhoto, keepSharedPhoto, loadSharedPhotos } from "@/lib/farm-storage";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { photoToSend } from "@/lib/photo-shrink";
@@ -179,12 +180,14 @@ function Said({
 export function PlantCrisisCard({ crisis }: { crisis: PlantCrisis }) {
   const { t } = useI18n();
   const lines = crisis.helplines.length ? crisis.helplines : HELPLINES;
+  // first on her screen: the page's band steps aside while this card shows (push D2)
+  useMarkCrisisOnScreen();
   return (
     <div
       role="alert"
       data-crisis=""
       data-testid="plant-crisis"
-      className="rounded-2xl border-2 border-destructive bg-danger-soft p-4 text-danger-foreground sm:p-5"
+      className="crisis-face rounded-2xl border-2 border-destructive bg-danger-soft p-4 text-danger-foreground sm:p-5"
     >
       <h3 className="flex items-center gap-2 break-words text-lg font-extrabold sm:text-xl">
         <ShieldAlert aria-hidden className="size-6 shrink-0 text-destructive" />

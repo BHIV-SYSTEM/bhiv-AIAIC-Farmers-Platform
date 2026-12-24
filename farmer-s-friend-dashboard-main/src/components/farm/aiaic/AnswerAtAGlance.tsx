@@ -68,7 +68,7 @@ export function AnswerAtAGlance({
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border-2 border-primary/40 bg-card p-3">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-primary">
             <IndianRupee className="size-4" aria-hidden="true" />
             {t("aiaic.glance.sell_at")}
           </p>
@@ -120,8 +120,8 @@ export function AnswerAtAGlance({
             <ArrowRight aria-hidden className="size-4 shrink-0" />
           </Link>
         </div>
-        <div className="rounded-xl border-2 border-violet-700/30 bg-card p-3">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-violet-800">
+        <div className="rounded-xl border-2 border-family-storage/50 bg-card p-3">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-foreground">
             <Warehouse className="size-4" aria-hidden="true" />
             {t("aiaic.glance.store_at")}
           </p>
@@ -163,7 +163,7 @@ export function AnswerAtAGlance({
               ...(state ? { state } : {}),
               ...(taluka ? { taluka } : {}),
             }}
-            className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl border-2 border-violet-700/30 px-3 text-sm font-bold text-violet-800 hover:bg-muted"
+            className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl border-2 border-family-storage/50 px-3 text-sm font-bold text-foreground hover:bg-muted"
             data-testid="glance-storage-link"
           >
             {t("aiaic.store.open")}

@@ -40,7 +40,7 @@ export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogis
         </h2>
 
         {/* Live connectivity status badge: Truthful disclosure */}
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300 w-fit">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-warning/50 bg-warning-soft px-3 py-1 text-xs font-bold text-foreground w-fit">
           <Unplug className="size-3.5 shrink-0" />
           <span>{t("transport.quote.unconnected")}</span>
         </div>
@@ -98,7 +98,7 @@ export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogis
                 <span className="text-base sm:text-lg font-black text-foreground block">
                   ₹{order.estimatedTransportCost.toLocaleString("en-IN")}
                 </span>
-                <span className="inline-block rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold text-muted-foreground uppercase">
+                <span className="inline-block rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
                   {t("financial.transport.statusEstimated")}
                 </span>
               </>

@@ -171,7 +171,7 @@ function SignInPage() {
         <label className="block space-y-1">
           <span className="text-lg font-bold text-foreground">{t("aiaic.account.username")}</span>
           <input
-            className="w-full rounded-2xl border-2 border-border bg-card px-4 py-3 text-lg font-semibold"
+            className="w-full rounded-2xl border-2 border-input bg-card px-4 py-3 text-lg font-semibold"
             autoComplete="username"
             autoCapitalize="none"
             maxLength={64}
@@ -184,7 +184,7 @@ function SignInPage() {
           <span className="text-lg font-bold text-foreground">{t("aiaic.account.password")}</span>
           <div className="flex gap-2">
             <input
-              className="w-full rounded-2xl border-2 border-border bg-card px-4 py-3 text-lg font-semibold"
+              className="w-full rounded-2xl border-2 border-input bg-card px-4 py-3 text-lg font-semibold"
               type={show ? "text" : "password"}
               autoComplete="current-password"
               maxLength={200}
@@ -218,7 +218,8 @@ function SignInPage() {
         <button
           type="submit"
           disabled={go.isPending || scan.scanning || !username.trim()}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 text-xl font-extrabold text-primary-foreground disabled:opacity-60"
+          data-primary="true"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-soil bg-turmeric px-4 py-3.5 text-xl font-extrabold text-soil disabled:opacity-60"
           data-testid="signin-submit"
         >
           <LogIn className="size-5" aria-hidden />

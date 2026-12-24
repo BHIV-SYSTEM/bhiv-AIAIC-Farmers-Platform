@@ -181,7 +181,7 @@ function LocalPaymentsPage() {
                       {order.id}
                     </span>
                     {order.isSandboxDemo && (
-                      <span className="rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 px-2 py-0.5 text-[11px] font-bold">
+                      <span className="rounded-full bg-warning-soft border border-warning/50 text-foreground px-2 py-0.5 text-[11px] font-bold">
                         {t("common.demoSandbox")}
                       </span>
                     )}
@@ -189,7 +189,7 @@ function LocalPaymentsPage() {
 
                   <span
                     className={cn(
-                      "rounded-full px-2.5 py-0.5 text-xs font-bold uppercase",
+                      "rounded-full px-2.5 py-0.5 text-xs font-bold",
                       order.status === "ACCEPTED"
                         ? "bg-success-soft text-foreground border border-primary/30"
                         : "bg-muted text-muted-foreground",

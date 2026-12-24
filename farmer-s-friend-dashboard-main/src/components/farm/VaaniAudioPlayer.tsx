@@ -486,7 +486,7 @@ export function VaaniAudioPlayer({
               {t("tts.badgeDevice")}
             </span>
           ) : knownUnavailable ? (
-            <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-400">
+            <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold text-warning">
               {lang === "mr" ? t("tts.badgeHindiOnly") : t("tts.badgeUnavailable")}
             </span>
           ) : null}

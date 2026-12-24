@@ -12,14 +12,14 @@ import { cn } from "@/lib/utils";
 // Whole class names (a name built at run time is dropped from the built stylesheet).
 const BAR: Record<PriceCompareRole, string> = {
   chosen: "bg-primary",
-  compared: "bg-slate-500",
-  other_day: "bg-amber-600",
-  beyond_reach: "bg-slate-300",
+  compared: "bg-muted-foreground",
+  other_day: "bg-chart-4",
+  beyond_reach: "bg-border",
 };
 const BADGE: Record<PriceCompareRole, string> = {
   chosen: "bg-success-soft text-foreground",
   compared: "bg-muted text-foreground/80",
-  other_day: "bg-amber-100 text-amber-900",
+  other_day: "bg-accent text-foreground",
   beyond_reach: "bg-muted text-foreground/80",
 };
 
@@ -78,7 +78,7 @@ export function PriceCompare({
               data-role={r.role}
               className={
                 r.role === "other_day"
-                  ? "rounded-lg border border-dashed border-amber-600/60 p-1.5"
+                  ? "rounded-lg border border-dashed border-chart-4/60 p-1.5"
                   : undefined
               }
             >

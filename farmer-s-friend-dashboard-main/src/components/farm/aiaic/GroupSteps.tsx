@@ -293,7 +293,7 @@ export function GroupSteps({
             <div className="min-w-0">
               <p
                 className={cn(
-                  "text-xs font-extrabold uppercase tracking-wide",
+                  "text-xs font-extrabold",
                   current.state === "stopped" ? "text-destructive" : "text-primary",
                 )}
               >

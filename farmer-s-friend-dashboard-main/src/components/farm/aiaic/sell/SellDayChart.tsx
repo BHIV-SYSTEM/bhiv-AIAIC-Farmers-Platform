@@ -13,10 +13,11 @@ import { axisMax, barPct, chartRows, distanceOf, type ChartRow } from "./sell-ch
  *
  * The form, by the dataviz method: a ranked bar list, one row per mandi, its name and its role in words above its bar, the
  * figure at the bar's end. Every bar starts at Rs 0 on one axis (an honest length), the axis's top a clean figure at or above
- * the highest price, its three ticks written under the bars. The mandi that leaves her the most wears the app's green, the
- * others the context gray (checked with the dataviz validator on the card's colour: the green #1f652f and the gray, the
- * muted ink at 75% over the card, #828a80: colour-blind dE 16.4, normal 19.7, each >= 3:1 on the card; the gray fails only
- * the chroma floor, as a context gray does by design). A mandi beyond her limit is drawn hollow, dashed, and said in words.
+ * the highest price, its three ticks written under the bars. The mandi that leaves her the most wears the app's primary
+ * colour, the others the context gray. Push 5 checked the pair with the dataviz validator on the card's colour (then the
+ * green #1f652f and the gray #828a80: colour-blind dE 16.4, normal 19.7, each >= 3:1 on the card). Push D2's signboard
+ * made the primary neel (#2D3E8C, 9.6:1 on the card) and the gray the muted ink at 75% over the card (about #77706A, about
+ * 4.9:1): each still >= 3:1, measured; the colour-blind distance of the new pair was not measured again. A mandi beyond her limit is drawn hollow, dashed, and said in words.
  * A nearer mandi with no price that day gets no bar: AIAIC's own sentence says why. The figures wear the ink, never a series
  * colour; identity is in the words, so no reader depends on colour. Under it: the key, and every figure as a table.
  * Every day is written as AIAIC's own sentences write it (`sellDay`: ISO in English, d/m/yyyy in Marathi and Hindi), so the

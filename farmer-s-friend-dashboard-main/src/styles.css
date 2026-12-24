@@ -5,27 +5,99 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
+ * HER APP'S LOOK: THE SIGNBOARD (push D2, 24 Dec 2026; the owner's choice of DESIGN_PLAN_THEMES.md, section 1).
  *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
+ * This file is her app's tokens and its Tailwind config (Tailwind 4: the @theme blocks are the config). Six colours, each
+ * with one job: black soil every text; limewash the page; turmeric the verdict board and the one main action of a
+ * screen; sugarcane "good to act"; neel her place, links and the second action; chilli "wait", warnings and the crisis
+ * call. Every token name the app had is kept (each class keeps a colour) and points into the six; the families' accents
+ * (section 4) are bands and marks only, never a word's colour. Every pair of words and ground, and of mark and ground,
+ * is measured from this file by `tests/aiaic_signboard_suite.ts` (G2): body text 7:1 or more.
  *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * Faces (SIL Open Font License, the licence beside each file in public/fonts/): Anek Devanagari for body, buttons and
+ * numbers (one variable file, weights 400 to 800, at its normal width); Tiro Devanagari Marathi for Marathi headlines and
+ * the board's words, Tiro Devanagari Hindi on Hindi screens, English headlines in Anek (Tiro is chosen for Marathi's
+ * letterforms, not for a serif mood). Only the subsets her screens use, each with its unicode-range, font-display swap;
+ * the Devanagari body file is preloaded by the root (`__root.tsx`). Her crisis card never uses them (`.crisis-face`).
  */
 
+/* ---- the faces. Order matters: of faces of one family whose ranges overlap, the last declared is tried first, so the
+   rupee sign (in both Devanagari and Latin Extended ranges) is drawn from the 3 KB Latin Extended file on an English
+   screen, never from the 252 KB Devanagari one. */
+@font-face {
+  font-family: "Anek Devanagari";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/anek-devanagari/anek-devanagari-devanagari.woff2") format("woff2");
+  unicode-range:
+    U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839,
+    U+A8E0-A8FF, U+11B00-11B0A;
+}
+@font-face {
+  font-family: "Anek Devanagari";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/anek-devanagari/anek-devanagari-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Anek Devanagari";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/anek-devanagari/anek-devanagari-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Tiro Devanagari Marathi";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/tiro-devanagari-marathi/tiro-devanagari-marathi-devanagari.woff2") format("woff2");
+  unicode-range:
+    U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839,
+    U+A8E0-A8FF, U+11B00-11B0A;
+}
+@font-face {
+  font-family: "Tiro Devanagari Hindi";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/tiro-devanagari-hindi/tiro-devanagari-hindi-devanagari.woff2") format("woff2");
+  unicode-range:
+    U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839,
+    U+A8E0-A8FF, U+11B00-11B0A;
+}
+
+/* ---- bands with plain rules, never floating cards: no shadow anywhere (every shadow class of hers draws none) */
+@theme {
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 0 #0000;
+  --shadow-2xl: 0 0 #0000;
+}
+
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  /* corners by hierarchy: a section 6 px, a control or an inner panel 8 px, a stamp 4 to 5 px */
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 6px;
+  --radius-4xl: 8px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -65,52 +137,123 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
   --color-danger-soft: var(--danger-soft);
-  --font-sans: "Mukta", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Baloo 2", "Mukta", ui-sans-serif, system-ui, sans-serif;
+  /* the six by name, for the parts that are one of them by job (the board and the main action: bg-turmeric text-soil) */
+  --color-soil: var(--soil);
+  --color-limewash: var(--limewash);
+  --color-turmeric: var(--turmeric);
+  --color-sugarcane: var(--sugarcane);
+  --color-neel: var(--neel);
+  --color-chilli: var(--chilli);
+  /* the families' accents, for a band's or a tile's edge (never a word's colour) */
+  --color-family-selling: var(--family-selling);
+  --color-family-plant: var(--family-plant);
+  --color-family-weather: var(--family-weather);
+  --color-family-water: var(--family-water);
+  --color-family-storage: var(--family-storage);
+  --color-family-money: var(--family-money);
+  --color-family-app: var(--family-app);
+  --font-sans: "Anek Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--display-face);
+  /* base size 19 px at her phone's 16 px root (Devanagari needs more size than Latin for the same legibility); the
+     steps around it keep their order */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.1875rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.2;
 }
 
 :root {
-  --radius: 1rem;
-  --background: oklch(0.985 0.012 95);
-  --foreground: oklch(0.24 0.03 140);
-  --card: oklch(1 0.004 95);
-  --card-foreground: oklch(0.24 0.03 140);
-  --popover: oklch(1 0.004 95);
-  --popover-foreground: oklch(0.24 0.03 140);
-  --primary: oklch(0.45 0.11 148);
-  --primary-foreground: oklch(0.985 0.012 95);
-  --secondary: oklch(0.93 0.03 120);
-  --secondary-foreground: oklch(0.3 0.05 148);
-  --muted: oklch(0.94 0.015 95);
-  --muted-foreground: oklch(0.48 0.02 140);
-  --accent: oklch(0.9 0.05 120);
-  --accent-foreground: oklch(0.28 0.05 148);
-  --destructive: oklch(0.5 0.19 27);
-  --destructive-foreground: oklch(0.985 0.012 95);
-  --border: oklch(0.86 0.03 120);
-  --input: oklch(0.8 0.04 120);
-  --ring: oklch(0.45 0.11 148);
-  --success: oklch(0.44 0.12 150);
-  --success-soft: oklch(0.94 0.05 150);
-  --warning: oklch(0.62 0.15 70);
-  --warning-foreground: oklch(0.36 0.1 60);
-  --warning-soft: oklch(0.95 0.06 85);
-  --danger: oklch(0.48 0.19 25);
-  --danger-soft: oklch(0.95 0.05 25);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  /* the six colours of the signboard */
+  --soil: #33291f;
+  --limewash: #f6f9f4;
+  --turmeric: #e9a800;
+  --sugarcane: #1f7a3a;
+  --neel: #2d3e8c;
+  --chilli: #b8231b;
+  /* a word in chilli's or sugarcane's meaning is written in that colour's ink: 7:1 or more on every light ground */
+  --chilli-ink: #8a1a14;
+  --sugarcane-ink: #145628;
+  /* the families' accents (DESIGN_PLAN_THEMES.md, section 4): bands and marks only. Selling's turmeric mark is edged in
+     its neel (turmeric alone is too light a mark on white). */
+  --family-selling: var(--turmeric);
+  --family-selling-edge: var(--neel);
+  --family-plant: #3e7d32;
+  --family-weather: #2f6fa3;
+  --family-water: #1b5675;
+  --family-storage: #8c6a2f;
+  --family-money: #1e6b47;
+  --family-app: var(--neel);
+  /* the display face of each language (set again below for Marathi and Hindi) */
+  --display-face: "Anek Devanagari", ui-sans-serif, system-ui, sans-serif;
+  /* the phone's own faces: her crisis card never waits on, or swaps, a web font (D1-1) */
+  --crisis-face:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+
+  --radius: 0.5rem;
+  --background: var(--limewash);
+  --foreground: var(--soil);
+  --card: #ffffff;
+  --card-foreground: var(--soil);
+  --popover: #ffffff;
+  --popover-foreground: var(--soil);
+  --primary: var(--neel);
+  --primary-foreground: #ffffff;
+  --secondary: #e8eee4;
+  --secondary-foreground: var(--soil);
+  --muted: #eef2ea;
+  --muted-foreground: #4a4038;
+  --accent: #fff3cc;
+  --accent-foreground: var(--soil);
+  --destructive: var(--chilli);
+  --destructive-foreground: #ffffff;
+  /* plain rules between bands; a field's edge darker (3:1 or more) */
+  --border: #b9c4b4;
+  --input: #6f7b69;
+  --ring: var(--neel);
+  --success: var(--sugarcane);
+  --success-soft: #e3f1e6;
+  --warning: var(--chilli);
+  --warning-foreground: var(--soil);
+  --warning-soft: #fce9e7;
+  --danger: var(--chilli);
+  --danger-foreground: var(--soil);
+  --danger-soft: #fbe4e2;
+  --chart-1: var(--sugarcane);
+  --chart-2: var(--neel);
+  --chart-3: var(--turmeric);
+  --chart-4: #8c6a2f;
+  --chart-5: #2f6fa3;
+  --sidebar: var(--limewash);
+  --sidebar-foreground: var(--soil);
+  --sidebar-primary: var(--neel);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8eee4;
+  --sidebar-accent-foreground: var(--soil);
+  --sidebar-border: #b9c4b4;
+  --sidebar-ring: var(--neel);
+}
+
+/* Marathi headlines in Marathi's own letterforms, Hindi's in Hindi's; a name in English inside either keeps Anek */
+:lang(en) {
+  --display-face: "Anek Devanagari", ui-sans-serif, system-ui, sans-serif;
+}
+:lang(mr) {
+  --display-face: "Tiro Devanagari Marathi", "Anek Devanagari", ui-sans-serif, system-ui, sans-serif;
+}
+:lang(hi) {
+  --display-face: "Tiro Devanagari Hindi", "Anek Devanagari", ui-sans-serif, system-ui, sans-serif;
 }
 
 .dark {
@@ -152,6 +295,7 @@
   --warning-foreground: oklch(0.93 0.06 85);
   --warning-soft: oklch(0.32 0.06 70);
   --danger: oklch(0.7 0.17 25);
+  --danger-foreground: oklch(0.93 0.06 85);
   --danger-soft: oklch(0.31 0.08 25);
 }
 
@@ -165,7 +309,8 @@
 
   html {
     /* Responsive font scale, never under 16 px (the night run's A6, TRACE's T1-11 and T2-ANN-04: the task's 16 px text
-       and 48 px controls; at 360 px the old floor gave 15.1 px text and 45 px controls): 16 px on phones, up to 18 px */
+       and 48 px controls; at 360 px the old floor gave 15.1 px text and 45 px controls): 16 px on phones, up to 18 px.
+       Her body text is 19 px on top of it (`--text-base`, above). */
     font-size: clamp(16px, 4.2vw, 18px);
     -webkit-text-size-adjust: 100%;
   }
@@ -174,6 +319,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-size: 1.1875rem;
+    line-height: 1.5;
     min-width: 0;
     max-width: 100%;
     margin: 0;
@@ -198,6 +345,90 @@
     outline: 3px solid var(--color-ring);
     outline-offset: 2px;
   }
+}
+
+/* Tiro has one weight: a headline in it is never drawn as a false bold of it */
+:is(h1, h2, h3, .display-face):lang(mr),
+:is(h1, h2, h3, .display-face):lang(hi) {
+  font-synthesis-weight: none;
+}
+.display-face {
+  font-family: var(--font-display);
+}
+
+/* A WORD IN A COLOUR'S MEANING IS IN ITS INK (outside every layer, so it holds whatever the class order): chilli and
+   sugarcane are marks and fills; the words that carry their meaning are written in their inks, 7:1 or more. */
+.text-destructive,
+.text-danger,
+.text-warning {
+  color: var(--chilli-ink);
+}
+.text-success {
+  color: var(--sugarcane-ink);
+}
+
+/* QUIETER WORDS ARE A QUIETER SOIL, NEVER A FADE (a fade of soil on limewash falls under 7:1 at 80 %): the faded text
+   classes her pages use are written in the muted ink, measured (G2) */
+.text-foreground\/75,
+.text-foreground\/80,
+.text-foreground\/85,
+.text-foreground\/90 {
+  color: var(--muted-foreground);
+}
+.text-primary\/80 {
+  color: var(--primary);
+}
+
+/* HER CRISIS CARD IN THE PHONE'S OWN FACE (D1-1, push D1's check): a crisis never waits on a web font, nor changes face
+   while she reads it. Outside every layer, so no class of the card's can give it another face. */
+.crisis-face,
+.crisis-face * {
+  font-family: var(--crisis-face);
+}
+
+/* EVERY PAGE SAYS WHAT IT IS FOR (`components/farm/PagePurpose.tsx`): its family's band, a rule in the family's accent,
+   the family's mark beside its name (the mark's legend) */
+[data-family] {
+  --family-accent: var(--family-app);
+  --family-edge: var(--family-app);
+}
+[data-family="selling"] {
+  --family-accent: var(--family-selling);
+  --family-edge: var(--family-selling-edge);
+}
+[data-family="plant"] {
+  --family-accent: var(--family-plant);
+  --family-edge: var(--family-plant);
+}
+[data-family="weather"] {
+  --family-accent: var(--family-weather);
+  --family-edge: var(--family-weather);
+}
+[data-family="water"] {
+  --family-accent: var(--family-water);
+  --family-edge: var(--family-water);
+}
+[data-family="storage"] {
+  --family-accent: var(--family-storage);
+  --family-edge: var(--family-storage);
+}
+[data-family="money"] {
+  --family-accent: var(--family-money);
+  --family-edge: var(--family-money);
+}
+.page-band {
+  border-top: 5px solid var(--family-accent);
+  border-bottom: 2px solid var(--color-border);
+  background-color: var(--color-card);
+}
+.page-band [data-family-mark] {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 3px;
+  background-color: var(--family-accent);
+  border: 2px solid var(--family-edge);
+  flex-shrink: 0;
 }
 
 /* HER MAP'S ZOOM BUTTONS ARE 44 PX (lane LOC-DESIGN's check, F-07, 16 Dec 2026): Leaflet draws them 30 px on a touch

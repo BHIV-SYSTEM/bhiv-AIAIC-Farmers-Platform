@@ -187,7 +187,7 @@ function HelpPage() {
         <label className="block space-y-1">
           <span className="text-base font-bold text-foreground">{t("aiaic.help.text")}</span>
           <textarea
-            className="w-full rounded-2xl border-2 border-border bg-card px-4 py-3 text-lg"
+            className="w-full rounded-2xl border-2 border-input bg-card px-4 py-3 text-lg"
             rows={4}
             maxLength={MAX_TEXT}
             value={text}
@@ -210,7 +210,8 @@ function HelpPage() {
         <button
           type="submit"
           disabled={ask.isPending || scan.scanning}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 text-xl font-extrabold text-primary-foreground disabled:opacity-60"
+          data-primary="true"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-soil bg-turmeric px-4 py-3.5 text-xl font-extrabold text-soil disabled:opacity-60"
           data-testid="help-send"
         >
           <Send className="size-5" aria-hidden />

@@ -182,7 +182,7 @@ function LocalOrderDetailPage() {
               </span>
               <span
                 className={cn(
-                  "rounded-full px-3 py-1 text-xs font-black uppercase flex items-center gap-1.5 shrink-0",
+                  "rounded-full px-3 py-1 text-xs font-black flex items-center gap-1.5 shrink-0",
                   order.status === "PENDING_ACCEPTANCE"
                     ? "bg-warning-soft text-warning-foreground border border-warning/30"
                     : order.status === "ACCEPTED"
@@ -196,7 +196,7 @@ function LocalOrderDetailPage() {
                 {t(`order.status.${order.status}`)}
               </span>
               {order.isSandboxDemo && (
-                <span className="rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 px-2.5 py-1 text-xs font-bold shrink-0">
+                <span className="rounded-full bg-warning-soft border border-warning/50 text-foreground px-2.5 py-1 text-xs font-bold shrink-0">
                   {t("common.demoSandbox")}
                 </span>
               )}
@@ -373,7 +373,7 @@ function LocalOrderDetailPage() {
                   <span className="text-xs font-semibold text-foreground">
                     2. {t("financial.estimatedTransport")}
                   </span>
-                  <span className="rounded bg-muted px-1.5 py-0.2 text-[10px] font-bold text-muted-foreground uppercase shrink-0">
+                  <span className="rounded bg-muted px-1.5 py-0.2 text-[10px] font-bold text-muted-foreground shrink-0">
                     {t("financial.transport.statusEstimated")}
                   </span>
                 </div>
@@ -420,7 +420,7 @@ function LocalOrderDetailPage() {
           {/* Desktop/Tablet Table (>= sm) */}
           <div className="hidden sm:block overflow-x-auto rounded-2xl border border-border">
             <table className="w-full text-left text-sm">
-              <thead className="bg-muted text-xs font-bold text-muted-foreground uppercase">
+              <thead className="bg-muted text-xs font-bold text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">{t("financial.item")}</th>
                   <th className="px-4 py-3 text-right">{t("financial.basis")}</th>
@@ -448,7 +448,7 @@ function LocalOrderDetailPage() {
                       <span className="font-semibold block break-words">
                         2. {t("financial.estimatedTransport")}
                       </span>
-                      <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground uppercase">
+                      <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground">
                         {t("financial.transport.statusEstimated")}
                       </span>
                     </div>
