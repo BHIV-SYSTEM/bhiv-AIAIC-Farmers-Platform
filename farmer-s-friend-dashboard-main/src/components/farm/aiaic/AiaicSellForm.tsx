@@ -1,7 +1,7 @@
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ChevronDown, ChevronRight, ChevronUp, Loader2, RefreshCw } from "lucide-react";
+import { ChevronDown, ChevronUp, Loader2, RefreshCw } from "lucide-react";
 import {
   useCallback,
   useContext,
@@ -318,7 +318,6 @@ function SellStart({
                     {placeShown(s)}
                   </span>
                 </span>
-                <ChevronRight aria-hidden className="size-5 shrink-0 text-primary" />
               </button>
             </li>
           ))}
@@ -930,7 +929,6 @@ function SellForm({
                 data-testid="sell-where-link"
               >
                 {t("aiaic.sellwhere.link")}
-                <ChevronRight aria-hidden className="size-4 shrink-0" />
               </Link>
             ) : null}
           </>,
@@ -1137,7 +1135,7 @@ function ListLine<T>({
         <button
           type="button"
           onClick={read.onRetry}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-destructive px-4 text-sm font-bold text-destructive-foreground"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-destructive px-4 text-base font-bold text-destructive-foreground"
         >
           <RefreshCw aria-hidden className="size-4" />
           {t("aiaic.retry")}
@@ -1464,7 +1462,7 @@ function PriceBody({
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-destructive px-4 text-sm font-bold text-destructive-foreground"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-destructive px-4 text-base font-bold text-destructive-foreground"
           >
             <RefreshCw aria-hidden className="size-4" />
             {t("aiaic.retry")}
@@ -1549,7 +1547,7 @@ function PriceBar({ ref_, yours }: { ref_: ReferencePrice; yours: number | null 
           />
         ) : null}
       </div>
-      <div className="flex justify-between text-[11px] font-semibold text-muted-foreground">
+      <div className="flex justify-between text-sm font-semibold text-muted-foreground">
         <span data-testid="sell-price-low">
           {t("aiaic.sell.price.low")} {rupees(low)}
         </span>
@@ -1562,7 +1560,7 @@ function PriceBar({ ref_, yours }: { ref_: ReferencePrice; yours: number | null 
           {t("aiaic.sell.price.high")} {rupees(high)}
         </span>
       </div>
-      <p className="text-[11px] text-muted-foreground" data-testid="sell-price-source">
+      <p className="text-xs text-muted-foreground" data-testid="sell-price-source">
         {/* a count of mandis AIAIC did not send is not said (never 0) */}
         {typeof ref_.mandis_reporting === "number"
           ? t("aiaic.sell.price.source", { n: ref_.mandis_reporting, source, day })

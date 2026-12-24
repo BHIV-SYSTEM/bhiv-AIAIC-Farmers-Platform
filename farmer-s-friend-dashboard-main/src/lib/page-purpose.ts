@@ -13,9 +13,21 @@
  * A LINE NEVER SAYS ITS PAGE'S OWN FIRST LINE AGAIN (push D1's check, D1-6): each says what the page is for in words its
  * own heading and lead do not (under half of its content words again).
  *
- * A TEST HOLDS IT (`tests/aiaic_signboard_suite.ts`, P1 to P3): every route of the tree once and nothing else, a family of
- * the closed list, three lines of one sentence each, no English word in Marathi or Hindi, the D10 mark, drawn once by the
- * root, `/advice/$service`'s family by its service.
+ * THE DECISION FIRST (push D2's check, D2-1 and D2-6, 25 Dec 2026): two pages place their own band (`drawnByPage`), where
+ * their own order puts it, and the root's steps aside for them: her landing draws it after its one main action, so "Get my
+ * advice" stands where it stood on a 360 x 640 phone, and where to sell draws it after its decision when it opens on her
+ * answer, the board directly under her header (DESIGN_PLAN_THEMES.md, section 1).
+ *
+ * A LINE NAMES ONLY WHAT ITS PAGE DRAWS (D2-2): the landing's names the ways in it offers (`offers`, her words' keys), each
+ * drawn whatever AIAIC's switches say; the photo check, drawn only while AIAIC's photo switch is on, is not named.
+ *
+ * ENGLISH WORDS SPELLED IN DEVANAGARI (D2-10) are listed below (`BORROWED_WORDS`) for D10's readers, each with a plain
+ * Marathi and Hindi choice, or recorded as a borrowing kept and why: the Latin-letter rule cannot see them.
+ *
+ * A TEST HOLDS IT (`tests/aiaic_signboard_suite.ts`, P1 to P4 and W1): every route of the tree once and nothing else, a
+ * family of the closed list, three lines of one sentence each, no English word in Marathi or Hindi, the D10 mark, drawn
+ * once (by the root, or by the page that places its own), `/advice/$service`'s family by its service, the landing's line
+ * against what it draws, the borrowed words listed.
  */
 
 export type Family = "selling" | "plant" | "weather" | "water" | "storage" | "money" | "app";
@@ -42,6 +54,10 @@ export type PagePurposeEntry = {
   hi: string;
   /** the Marathi and Hindi are machine drafts until D10's people read them */
   draft: "D10";
+  /** the page draws its band itself, where its own order puts it (`<PagePurpose placed />`); the root's steps aside */
+  drawnByPage?: true;
+  /** the ways in its line names, by her words' keys: each one drawn by the page whatever AIAIC's switches say */
+  offers?: string[];
 };
 
 const page = (
@@ -50,16 +66,21 @@ const page = (
   en: string,
   mr: string,
   hi: string,
-): PagePurposeEntry => ({ route, family, en, mr, hi, draft: "D10" });
+  more: Pick<PagePurposeEntry, "drawnByPage" | "offers"> = {},
+): PagePurposeEntry => ({ route, family, en, mr, hi, draft: "D10", ...more });
 
 export const PAGE_PURPOSES: PagePurposeEntry[] = [
   // ---- her advice
   page(
     "/",
     "app",
-    "Start here: name your district and crop for advice on where to sell and whether to store, or check a sick plant from a photo.",
-    "येथून सुरुवात करा: जिल्हा व पीक सांगून कुठे विकावे आणि साठवावे का याचा सल्ला घ्या, किंवा फोटोवरून आजारी झाडाची तपासणी करा.",
-    "यहाँ से शुरू करें: ज़िला व फ़सल बताकर कहाँ बेचें और रखें या नहीं इसकी सलाह लें, या फ़ोटो से बीमार पौधे की जाँच करें।",
+    "Start here: name your district and crop for advice, or go straight to where to sell, whether to store, or what to do today.",
+    "येथून सुरुवात करा: जिल्हा व पीक सांगून सल्ला घ्या, किंवा थेट कुठे विकावे, साठवावे का, किंवा आज काय करायचे ते निवडा.",
+    "यहाँ से शुरू करें: ज़िला व फ़सल बताकर सलाह लें, या सीधे चुनें कि कहाँ बेचें, रखें या नहीं, या आज क्या करना है।",
+    {
+      drawnByPage: true,
+      offers: ["home.cta", "aiaic.sellwhere.title", "aiaic.store.home", "aiaic.today.title"],
+    },
   ),
   page(
     "/today",
@@ -99,9 +120,10 @@ export const PAGE_PURPOSES: PagePurposeEntry[] = [
   page(
     "/sell-where",
     "selling",
-    "Which mandi leaves you the most today: its price, the trip's cost and what you keep, compared across the mandis near you.",
-    "आज कोणती बाजार समिती तुम्हाला सर्वात जास्त देते: भाव, फेरीचा खर्च आणि हाती राहणारे, जवळच्या बाजार समित्यांत तुलना करून.",
-    "आज कौन-सी मंडी आपको सबसे ज़्यादा देती है: भाव, फेरे का खर्च और हाथ में बचने वाला, पास की मंडियों में तुलना करके।",
+    "AIAIC's pick of mandi for today from your place, crop and amount, or why it has none, with how sure it is and where its prices come from.",
+    "तुमचे ठिकाण, पीक आणि माल यावरून आजसाठी निवडलेली बाजार समिती, किंवा ती का नाही ते, किती खात्रीने आणि भाव कुठून आले ते.",
+    "आपकी जगह, फ़सल और माल के हिसाब से आज के लिए चुनी गई मंडी, या वह क्यों नहीं है, कितने भरोसे से और भाव कहाँ से आए।",
+    { drawnByPage: true },
   ),
   page(
     "/storage",
@@ -196,9 +218,9 @@ export const PAGE_PURPOSES: PagePurposeEntry[] = [
   page(
     "/about",
     "app",
-    "Who makes the app, what it does for you, and what it is not.",
-    "ॲप कोण बनवते, ते तुमच्यासाठी काय करते, आणि ते काय नाही.",
-    "ऐप कौन बनाता है, वह आपके लिए क्या करता है, और वह क्या नहीं है।",
+    "Who runs this app and answers for it, what each part does for you, and what it never does with your crop or money.",
+    "हे ॲप कोण चालवते व त्याची जबाबदारी कोणाची, त्याचा प्रत्येक भाग तुमच्यासाठी काय करतो, आणि तुमच्या पिकाशी किंवा पैशाशी ते काय कधीच करत नाही.",
+    "यह ऐप कौन चलाता है और इसकी ज़िम्मेदारी किसकी है, इसका हर हिस्सा आपके लिए क्या करता है, और आपकी फ़सल या पैसे के साथ यह क्या कभी नहीं करता।",
   ),
   page(
     "/contact",
@@ -237,6 +259,67 @@ export const PAGE_PURPOSES: PagePurposeEntry[] = [
   ),
 ];
 
+/**
+ * THE ENGLISH WORDS THE TABLE SPELLS IN DEVANAGARI (push D2's check, D2-10), for D10's readers: each with a plain Marathi and
+ * Hindi choice (machine drafts like the lines), and, where the line keeps the borrowing for now, why (`keep`). Where her
+ * own buttons and boxes say the word (साइन इन, पासवर्ड, ऑर्डर), the line keeps her screens' word until D10 changes both.
+ * W1 holds it: every such word of a closed lexicon her lines use is listed here, and every word listed is still used.
+ */
+export const BORROWED_WORDS: {
+  en: string;
+  spelled: string[];
+  plain: { mr: string; hi: string };
+  keep?: string;
+}[] = [
+  {
+    en: "app",
+    spelled: ["ॲप", "ऐप"],
+    plain: { mr: "उपयोजन", hi: "अनुप्रयोग" },
+    keep: "the word phones and their stores use; the plain words are formal and seldom heard",
+  },
+  {
+    en: "team",
+    spelled: ["टीम"],
+    plain: { mr: "चमू", hi: "दल" },
+    keep: "her screens' word (टीम, in 204 lines of her words) until D10 changes them all",
+  },
+  {
+    en: "sign in",
+    spelled: ["साइन"],
+    plain: { mr: "खात्यात प्रवेश", hi: "खाते में प्रवेश" },
+    keep: "her sign-in button's word (साइन इन, in 48 lines of her words) until D10 changes them all",
+  },
+  {
+    en: "password",
+    spelled: ["पासवर्ड"],
+    plain: { mr: "परवलीचा शब्द", hi: "गुप्त शब्द" },
+    keep: "her sign-in box's word until D10 changes both",
+  },
+  {
+    en: "order",
+    spelled: ["ऑर्डर"],
+    plain: { mr: "मागणी", hi: "माँग" },
+    keep: "her Orders tab's word (ऑर्डर्स, ऑर्डर) until D10 changes both",
+  },
+  {
+    en: "phone",
+    spelled: ["फोन", "फ़ोन"],
+    plain: { mr: "दूरध्वनी", hi: "दूरभाष" },
+    keep: "an everyday word; the plain words are formal",
+  },
+  {
+    en: "bank",
+    spelled: ["बँक", "बैंक"],
+    plain: { mr: "अधिकोष", hi: "अधिकोष" },
+    keep: "an everyday word with no plain one in use",
+  },
+  {
+    en: "guarantee",
+    spelled: ["गारंटी"],
+    plain: { mr: "हमी", hi: "पक्का वादा" },
+  },
+];
+
 /** `/advice/$service`'s family by its service (her five services, `aiaic-types.ts`). */
 const SERVICE_FAMILY: Record<string, Family> = {
   market: "selling",
@@ -254,7 +337,14 @@ export function purposeOf(
   routeId: string | undefined,
   lang: string,
   params: Record<string, string> = {},
-): { family: Family; familyName: string; line: string; lang: Lang; draft: "D10" } | null {
+): {
+  family: Family;
+  familyName: string;
+  line: string;
+  lang: Lang;
+  draft: "D10";
+  drawnByPage: boolean;
+} | null {
   const entry = routeId ? BY_ROUTE.get(routeId) : undefined;
   if (!entry) return null;
   const l: Lang = lang === "mr" || lang === "hi" ? lang : "en";
@@ -262,5 +352,12 @@ export function purposeOf(
     entry.family === "by_service"
       ? (SERVICE_FAMILY[params["service"] ?? ""] ?? "app")
       : entry.family;
-  return { family, familyName: FAMILIES[family][l], line: entry[l], lang: l, draft: entry.draft };
+  return {
+    family,
+    familyName: FAMILIES[family][l],
+    line: entry[l],
+    lang: l,
+    draft: entry.draft,
+    drawnByPage: entry.drawnByPage === true,
+  };
 }

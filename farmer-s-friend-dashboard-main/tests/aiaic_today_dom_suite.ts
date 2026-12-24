@@ -3442,9 +3442,10 @@ function suite(app: App, window: Window & typeof globalThis) {
         Math.min(Math.max(floor, (vw * width) / 100), top) >= 16,
         `at ${width} px the root is at least 16 px`,
       );
-    // NOT HERE: the bottom menu's five words stay at 11 px. Raised to 16 px they broke inside words at 320 and 360 px
-    // ("Advisor|y", "Paymen|ts"; Marathi cut at two lines): a menu layout or shorter words is a design decision, recorded
-    // as open in the night run's REGRESSION_EVIDENCE, never forced here.
+    // NOT HERE: the bottom menu's five words. Raised to 16 px they broke inside words at 320 and 360 px ("Advisor|y",
+    // "Paymen|ts"; Marathi cut at two lines); since push D2's check (D2-3) they are 14 px, her floor, the menu up to 99 px
+    // tall in Marathi at 360 px and the page's room under it 7 rem (`__root.tsx`), measured in a browser by
+    // `verify_first_screen_on_a_phone.ts`.
   });
 
   // ================================================================ the night fix of 17 Nov 2026 (AUD-ANN-F2)

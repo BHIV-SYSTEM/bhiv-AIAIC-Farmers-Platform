@@ -360,7 +360,7 @@ function LocalOrderDetailPage() {
                   ₹{order.grossAmount.toLocaleString("en-IN")}
                 </span>
               </div>
-              <span className="text-[11px] text-muted-foreground block mt-0.5">
+              <span className="text-sm text-muted-foreground block mt-0.5">
                 {t("financial.basis")}: {order.quantityQuintals} Q × ₹{order.offeredPricePerQuintal}
                 /Q
               </span>
@@ -373,7 +373,7 @@ function LocalOrderDetailPage() {
                   <span className="text-xs font-semibold text-foreground">
                     2. {t("financial.estimatedTransport")}
                   </span>
-                  <span className="rounded bg-muted px-1.5 py-0.2 text-[10px] font-bold text-muted-foreground shrink-0">
+                  <span className="rounded bg-muted px-1.5 py-0.2 text-xs font-bold text-muted-foreground shrink-0">
                     {t("financial.transport.statusEstimated")}
                   </span>
                 </div>
@@ -381,7 +381,7 @@ function LocalOrderDetailPage() {
                   - ₹{order.estimatedTransportCost.toLocaleString("en-IN")}
                 </span>
               </div>
-              <span className="text-[11px] text-muted-foreground block">
+              <span className="text-xs text-muted-foreground block">
                 {t("financial.transport.payerUnconfirmed")}
               </span>
             </div>
@@ -396,7 +396,7 @@ function LocalOrderDetailPage() {
                   - ₹{order.estimatedPlatformFee.toLocaleString("en-IN")}
                 </span>
               </div>
-              <span className="text-[11px] text-muted-foreground block mt-0.5">
+              <span className="text-xs text-muted-foreground block mt-0.5">
                 {t("financial.mandiCessNote")}
               </span>
             </div>
@@ -411,7 +411,7 @@ function LocalOrderDetailPage() {
                   ₹{order.estimatedNetPayout.toLocaleString("en-IN")}
                 </span>
               </div>
-              <span className="text-[11px] font-semibold text-muted-foreground block mt-0.5">
+              <span className="text-sm font-semibold text-muted-foreground block mt-0.5">
                 {t("financial.payableToFarmer")}
               </span>
             </div>
@@ -448,7 +448,7 @@ function LocalOrderDetailPage() {
                       <span className="font-semibold block break-words">
                         2. {t("financial.estimatedTransport")}
                       </span>
-                      <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground">
+                      <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-bold text-muted-foreground">
                         {t("financial.transport.statusEstimated")}
                       </span>
                     </div>
@@ -662,7 +662,7 @@ function LocalOrderDetailPage() {
                 type="button"
                 disabled={declineMutation.isPending}
                 onClick={() => declineMutation.mutate()}
-                className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-destructive px-4 font-bold text-destructive-foreground hover:opacity-90 disabled:opacity-60"
+                className="flex min-h-12 flex-1 items-center justify-center rounded-xl bg-destructive px-4 text-base font-bold text-destructive-foreground hover:opacity-90 disabled:opacity-60"
               >
                 {declineMutation.isPending
                   ? t("order.decline.declining")

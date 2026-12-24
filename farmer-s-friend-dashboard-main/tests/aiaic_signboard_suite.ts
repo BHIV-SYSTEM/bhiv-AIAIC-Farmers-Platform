@@ -16,6 +16,11 @@
  *   its line in en, mr and hi (mr and hi machine drafts for D10, no English word), drawn once at the top of the page.
  * - H, B, M, N: the header says her app's whole name; the price board is the turmeric sign with the price the largest
  *   thing; every main action turmeric; the bottom menu's words whole.
+ * - D2's check (25 Dec 2026), each finding held: P2 and B2 the decision first (her landing's band after its one main
+ *   action, where to sell's board first when it opens on her answer), P3 every route read against its own first words,
+ *   P4 her landing's line names only what it draws, Y1 no word under 14 px, C1 every label on a fill large, A1 no arrow
+ *   after a press's words, W1 the English words spelled in Devanagari listed for D10. The first screens themselves, at a
+ *   phone's own sizes, are measured in a browser by `tests/verify_first_screen_on_a_phone.ts`.
  *
  * WHAT IS READ: her own style sheet, route tree, root and components as written, and AIAIC's recorded answers
  * (tests/fixtures/aiaic, never written by hand). NOTHING LEAVES THIS MACHINE: every connection and `fetch` is refused and
@@ -244,8 +249,145 @@ const contentWords = (s: string) =>
   new Set(
     (s.toLowerCase().match(/[a-z]+/g) ?? [])
       .filter((w) => !STOP.has(w))
-      .map((w) => w.replace(/(ing|es|s)$/, "")),
+      .map((w) => w.replace(/(ing|es|s)$/, ""))
+      // the "s" of "AIAIC's" or "day's" folds to nothing: no word
+      .filter(Boolean),
   );
+
+// ------------------------------------------------------------- her source as written (D2's check, 25 Dec 2026)
+
+/** Her source files under src, her kit's own parts (`components/ui`) included unless `kit` is false. */
+function sourceFiles(kit = true): string[] {
+  const out: string[] = [];
+  const walk = (dir: string) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.tsx?$/.test(e.name)) out.push(p);
+    }
+  };
+  walk(SRC);
+  const ui = `${path.sep}components${path.sep}ui${path.sep}`;
+  return kit ? out : out.filter((p) => !p.includes(ui));
+}
+const isKitPart = (file: string) => file.includes(`${path.sep}components${path.sep}ui${path.sep}`);
+const textOf = (file: string) => fs.readFileSync(file, "utf-8").replace(/\r/g, "");
+/** Her source as it is drawn: its comments (block, JSX and whole-line ones) blanked, each line kept, so a word a
+ *  comment says is never counted as drawn and `where` still names the line. A comment opens after a line's start, a
+ *  space or `{ ( ; , =`; a path's `/*` in a string (`accept="image/*"`) opens none. */
+const codeOf = (text: string) =>
+  text
+    .replace(
+      /(^|[\s{(;,=])\/\*[\s\S]*?\*\//gm,
+      (c, pre: string) => pre + c.slice(pre.length).replace(/[^\n]/g, " "),
+    )
+    .replace(/^[ \t]*\/\/.*$/gm, (c) => c.replace(/./g, " "));
+/** A place in her source: its file under src and its line. */
+const where = (file: string, text: string, at: number) =>
+  `${path.relative(SRC, file).replaceAll("\\", "/")}:${text.slice(0, at).split("\n").length}`;
+
+/** Each route of her route tree (by its id) and its file under src/routes, as the router's generator wrote them. */
+function routeFiles(): Map<string, string> {
+  const tree = read("src/routeTree.gen.ts").replace(/\r/g, "");
+  const files = new Map(
+    [...tree.matchAll(/import \{ Route as (\w+)RouteImport \} from '\.\/routes\/([^']+)'/g)].map(
+      (m) => [m[1]!, m[2]!],
+    ),
+  );
+  const block = /export interface FileRoutesById \{([\s\S]*?)\n\}/.exec(tree)?.[1] ?? "";
+  return new Map(
+    [...block.matchAll(/^\s*'([^']+)': typeof (\w+)Route\b/gm)].map((m) => [
+      m[1]!,
+      `src/routes/${files.get(m[2]!) ?? "?"}.tsx`,
+    ]),
+  );
+}
+
+/** Where the JSX tag opened at `open` ends (its ">", the quotes and braces of its attributes passed over), and whether it
+ *  closes itself. */
+function tagEnd(text: string, open: number): { end: number; self: boolean } {
+  let depth = 0;
+  let quote = "";
+  for (let i = open + 1; i < text.length; i++) {
+    const c = text[i]!;
+    if (quote) {
+      if (c === quote) quote = "";
+      continue;
+    }
+    if (c === '"' || c === "'" || c === "`") quote = c;
+    else if (c === "{") depth++;
+    else if (c === "}") depth--;
+    else if (c === ">" && depth === 0) return { end: i, self: text[i - 1] === "/" };
+  }
+  return { end: text.length, self: true };
+}
+/** The source of the JSX element whose opening tag holds `at`, from its "<" to its matching close. */
+function elementAt(text: string, at: number): { whole: string; openEnd: number } {
+  const open = text.lastIndexOf("<", at);
+  const tag = /^<([A-Za-z][\w.]*)/.exec(text.slice(open, open + 80))?.[1];
+  if (!tag) return { whole: "", openEnd: 0 };
+  const first = tagEnd(text, open);
+  if (first.self) return { whole: text.slice(open, first.end + 1), openEnd: first.end + 1 - open };
+  const name = tag.replace(".", "\\.");
+  const re = new RegExp(`<${name}(?=[\\s>/])|</${name}\\s*>`, "g");
+  re.lastIndex = first.end + 1;
+  let level = 1;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    if (m[0].startsWith("</")) {
+      if (--level === 0)
+        return {
+          whole: text.slice(open, m.index + m[0].length),
+          openEnd: first.end + 1 - open,
+        };
+    } else {
+      const inner = tagEnd(text, m.index);
+      if (!inner.self) level++;
+      re.lastIndex = inner.end + 1;
+    }
+  }
+  return { whole: text.slice(open), openEnd: first.end + 1 - open };
+}
+/** Every `className=` of a stretch of source, each with its classes (all the string literals of its expression). */
+function classLists(text: string): { at: number; classes: string[] }[] {
+  const out: { at: number; classes: string[] }[] = [];
+  for (const m of text.matchAll(/className=/g)) {
+    const start = m.index! + m[0].length;
+    let expr = "";
+    if (text[start] === '"') expr = text.slice(start, text.indexOf('"', start + 1) + 1);
+    else if (text[start] === "{") {
+      let depth = 0;
+      let quote = "";
+      for (let i = start; i < text.length; i++) {
+        const c = text[i]!;
+        if (quote) {
+          if (c === quote) quote = "";
+          continue;
+        }
+        if (c === '"' || c === "'" || c === "`") quote = c;
+        else if (c === "{") depth++;
+        else if (c === "}" && --depth === 0) {
+          expr = text.slice(start, i + 1);
+          break;
+        }
+      }
+    }
+    const classes = [...expr.matchAll(/"([^"\n]*)"|`([^`]*)`/g)]
+      .flatMap((l) => (l[1] ?? l[2] ?? "").split(/\s+/))
+      .filter((c) => c && !c.includes("${"));
+    out.push({ at: m.index!, classes });
+  }
+  return out;
+}
+
+/** Her charts that draw their own words in the chart's units (an SVG viewBox: they scale with the chart's width, about 11 to
+ *  13 px on a 360 px phone), each named with where the same figures stand in her body size (D2's check, D2-3: a chart's
+ *  axis ticks may be named; an open item for D10's walk). A new chart that draws words fails until named here or raised. */
+const CHART_UNITS: Record<string, string> = {
+  "components/farm/aiaic/PriceBrief.tsx":
+    "its axis labels only (the highest and lowest price, the first and last day); the chart is an image named by its sentence",
+  "components/farm/aiaic/storage/StoragePriceChart.tsx":
+    "its axis labels, month names and the figures it marks; its table holds every figure in her body size",
+};
 
 function suite(kit: Kit, window: Window & typeof globalThis) {
   const { React, DICTS } = kit;
@@ -634,56 +776,57 @@ function suite(kit: Kit, window: Window & typeof globalThis) {
     }
   });
 
-  test("X2 her crisis comes first: while a crisis card is on her screen the page's band steps aside (the card is the first thing of the page), and comes back when the card goes", async () => {
+  test("X2 her crisis comes first: while a crisis card is on her screen the page's band steps aside (the card is the first thing of the page), and comes back when the card goes; the root's band and a page's own band alike", async () => {
     const { PagePurpose } = await import("../src/components/farm/PagePurpose");
     const { CrisisOnScreenScope } = await import("../src/lib/crisis-on-screen");
     const { CrisisCard } = await import("../src/components/farm/aiaic/CrisisFirst");
     const { problem } = await import("../src/lib/aiaic-trade");
-    let show: (v: boolean) => void = () => undefined;
-    function Page() {
-      const [crisis, setCrisis] = React.useState(false);
-      show = setCrisis;
-      return h(
-        "main",
-        null,
-        h(PagePurpose),
-        crisis
-          ? h(CrisisCard, { problem: problem("crisis", { crisis: null }) })
-          : h("p", { "data-page": "" }, "the page"),
-      );
-    }
-    const page = await mountRouted(
-      "mr",
-      () => h(CrisisOnScreenScope, null, h(Page)),
-      "/sell-where",
-      ["/sell-where"],
-    );
-    try {
-      const main = page.container.querySelector("main");
-      ok(main, "the page");
-      ok(
-        main.firstElementChild?.getAttribute("data-testid") === "page-purpose",
-        "the band first, with no crisis",
-      );
-      await act(async () => show(true));
-      await settle();
-      ok(
-        main.firstElementChild?.hasAttribute("data-crisis"),
-        `the crisis card first: ${main.innerHTML.slice(0, 160)}`,
-      );
-      assert.equal(
-        main.querySelectorAll('[data-testid="page-purpose"]').length,
-        0,
-        "no band while the card shows",
-      );
-      await act(async () => show(false));
-      await settle();
-      ok(
-        main.firstElementChild?.getAttribute("data-testid") === "page-purpose",
-        "the band back once the card goes",
-      );
-    } finally {
-      await page.unmount();
+    // the root draws /storage's band; where to sell draws its own (D2's check, D2-1)
+    for (const [at, placed] of [
+      ["/storage", false],
+      ["/sell-where", true],
+    ] as const) {
+      let show: (v: boolean) => void = () => undefined;
+      const Page = () => {
+        const [crisis, setCrisis] = React.useState(false);
+        show = setCrisis;
+        return h(
+          "main",
+          null,
+          h(PagePurpose, placed ? { placed: true } : {}),
+          crisis
+            ? h(CrisisCard, { problem: problem("crisis", { crisis: null }) })
+            : h("p", { "data-page": "" }, "the page"),
+        );
+      };
+      const page = await mountRouted("mr", () => h(CrisisOnScreenScope, null, h(Page)), at, [at]);
+      try {
+        const main = page.container.querySelector("main");
+        ok(main, `${at}: the page`);
+        ok(
+          main.firstElementChild?.getAttribute("data-testid") === "page-purpose",
+          `${at}: the band first, with no crisis`,
+        );
+        await act(async () => show(true));
+        await settle();
+        ok(
+          main.firstElementChild?.hasAttribute("data-crisis"),
+          `${at}: the crisis card first: ${main.innerHTML.slice(0, 160)}`,
+        );
+        assert.equal(
+          main.querySelectorAll('[data-testid="page-purpose"]').length,
+          0,
+          `${at}: no band while the card shows`,
+        );
+        await act(async () => show(false));
+        await settle();
+        ok(
+          main.firstElementChild?.getAttribute("data-testid") === "page-purpose",
+          `${at}: the band back once the card goes`,
+        );
+      } finally {
+        await page.unmount();
+      }
     }
   });
 
@@ -727,7 +870,7 @@ function suite(kit: Kit, window: Window & typeof globalThis) {
     }
   });
 
-  test("P2 her root draws the line once, at the top of the page (inside her main region, before the page), in her language with its family's band and name beside its mark; /advice/$service's family is its service's", async () => {
+  test("P2 her root draws the line once, at the top of the page (inside her main region, before the page), in her language with its family's band and name beside its mark; a page that places its own band (her landing after its one main action, where to sell after its decision: D2's check, D2-1 and D2-6) draws it once in its own file and the root's steps aside; /advice/$service's family is its service's", async () => {
     const rootFile = read("src/routes/__root.tsx").replace(/\r/g, "");
     const main = /<main[^>]*>([\s\S]*?)<\/main>/.exec(rootFile)?.[1] ?? "";
     ok(
@@ -738,8 +881,27 @@ function suite(kit: Kit, window: Window & typeof globalThis) {
     ok(/<CrisisOnScreenScope>/.test(rootFile), "her root knows when a crisis card shows");
     const { PAGE_PURPOSES, FAMILIES, purposeOf } = await import("../src/lib/page-purpose");
     const { PagePurpose } = await import("../src/components/farm/PagePurpose");
+    // the pages that place their own band, each drawing it once in its own file
+    const placing = PAGE_PURPOSES.filter((p) => (p as { drawnByPage?: boolean }).drawnByPage)
+      .map((p) => p.route)
+      .sort();
+    assert.deepEqual(
+      placing,
+      ["/", "/sell-where"],
+      "her landing and where to sell place their own band",
+    );
+    const files = routeFiles();
+    for (const route of placing) {
+      const source = codeOf(read(files.get(route) ?? "?").replace(/\r/g, ""));
+      assert.equal(
+        [...source.matchAll(/<PagePurpose placed \/>/g)].length,
+        1,
+        `${route}: its page draws its band once`,
+      );
+    }
     for (const lang of LANGS)
       for (const [at, paths, family] of [
+        ["/", ["/"], "app"],
         ["/sell-where", ["/sell-where"], "selling"],
         ["/storage", ["/storage"], "storage"],
         ["/payments", ["/payments"], "money"],
@@ -750,7 +912,24 @@ function suite(kit: Kit, window: Window & typeof globalThis) {
         ["/advice/storage", ["/advice/$service"], "storage"],
         ["/about", ["/about"], "app"],
       ] as const) {
-        const page = await mountRouted(lang, () => h(PagePurpose), at, [...paths]);
+        const byPage = placing.includes(paths[0]);
+        // the root's band: drawn, or stepped aside for the page's own
+        const root = await mountRouted(lang, () => h(PagePurpose), at, [...paths]);
+        try {
+          assert.equal(
+            root.container.querySelectorAll('[data-testid="page-purpose"]').length,
+            byPage ? 0 : 1,
+            `${lang} ${at}: the root's band ${byPage ? "steps aside for the page's own" : "drawn"}`,
+          );
+        } finally {
+          await root.unmount();
+        }
+        const page = await mountRouted(
+          lang,
+          () => h(PagePurpose, byPage ? { placed: true } : {}),
+          at,
+          [...paths],
+        );
         try {
           const band = page.container.querySelectorAll('[data-testid="page-purpose"]');
           assert.equal(band.length, 1, `${lang} ${at}: one band`);
@@ -777,33 +956,100 @@ function suite(kit: Kit, window: Window & typeof globalThis) {
     );
   });
 
-  test("P3 each line says what its page is for in words its page's own first line does not: under half of the line's content words again (D1-6), read against each page's own heading and lead", async () => {
+  test("P3 each line says what its page is for in words its page's own first line does not: under a third of the line's content words again (D1-6; D2's check, D2-7, read where to sell's band against its lead at 0.42 as the same thing said), read against every route's own heading and lead, named here; a route with none named fails", async () => {
     const { PAGE_PURPOSES } = await import("../src/lib/page-purpose");
+    // each route's own first words: a key of her words, every key under a prefix (a heading by its kind), a markdown page's
+    // heading and first paragraph, or words its file writes outside her words; a heading that is her own data (her crop's
+    // name, her question's topic) has nothing fixed to say again
     const own: Record<string, string[]> = {
-      "/": ["home.lead", "app.tagline"],
-      "/ask": ["ask.title", "ask.subtitle"],
-      "/result": ["result.title"],
-      "/payments": ["payments.title", "payments.subtitle"],
-      "/listing/new": ["listing.create.title", "listing.create.subtitle"],
-      "/help/": ["aiaic.help.title", "aiaic.help.intro"],
-      "/storage": ["aiaic.store.title"],
-      "/sell-where": ["aiaic.sellwhere.title", "aiaic.sellwhere.board.title_plain"],
-      "/review": ["review.title"],
-      "/orders/": ["order.list.title", "order.list.subtitle"],
-      "/listings": ["listing.manage.subtitle"],
+      "/": ["app.tagline", "home.lead", "home.what"],
       "/today": ["aiaic.today.title"],
+      "/ask": ["ask.title", "ask.subtitle"],
+      "/result": ["result.title", "result.for"],
+      "/advice/$service": ["prefix:service."],
+      "/review": ["review.title", "review.lead"],
+      "/sell-where": [
+        "aiaic.sellwhere.title",
+        "aiaic.sellwhere.purpose",
+        "aiaic.sellwhere.board.title_plain",
+      ],
+      "/storage": ["aiaic.store.title"],
+      "/listings": ["nav.listings", "listing.manage.subtitle"],
+      "/listing/new": ["listing.create.title", "listing.create.subtitle"],
+      "/listing/$listingId": ["prefix:listing.status."],
+      "/orders/": ["nav.orders", "order.list.subtitle"],
+      "/orders/$orderId": ["text:Procurement Contract", "text:Listing Reference"],
+      "/sharing": ["aiaic.share.title", "aiaic.share.sign_in"],
+      "/payments": ["payments.title", "payments.subtitle"],
+      "/help/": ["aiaic.help.title", "aiaic.help.intro"],
+      "/help/$queryId": ["prefix:aiaic.help.topic.", "prefix:aiaic.help.status."],
+      "/signin": ["aiaic.account.title_signin", "aiaic.account.intro_signin"],
+      "/register": ["aiaic.account.title_register", "aiaic.account.intro_register"],
+      "/about": ["md:about.md"],
+      "/contact": ["md:contact.md"],
+      "/pricing": ["md:pricing.md"],
+      "/privacy": ["md:privacy.md"],
+      "/refund-policy": ["md:refund.md"],
+      "/terms": ["md:terms.md"],
+    };
+    const ids = routeIds().filter((id) => id !== "__root__");
+    assert.deepEqual(
+      ids.filter((id) => !own[id]?.length),
+      [],
+      "every route names its own heading and lead",
+    );
+    const files = routeFiles();
+    const pages = sourceFiles()
+      .filter((f) => !/[\\/]lib[\\/]i18n/.test(f))
+      .map(textOf)
+      .join("\n");
+    const firstWords = (route: string, src: string): string[] => {
+      if (src.startsWith("md:")) {
+        const md = read(`src/content/policies/${src.slice(3)}`).replace(/\r/g, "");
+        const head = /^# (.+)$/m.exec(md)?.[1] ?? "";
+        const para =
+          md
+            .split(/\n\n+/)
+            .map((p) => p.trim())
+            .find((p) => p && !p.startsWith("#") && !p.startsWith("_")) ?? "";
+        ok(head && para, `${route}: ${src} has its heading and first paragraph`);
+        ok(
+          read(files.get(route) ?? "?").includes(`policies/${src.slice(3)}?raw`),
+          `${route}: drawn from ${src}`,
+        );
+        return [head, para];
+      }
+      if (src.startsWith("prefix:")) {
+        const keys = Object.keys(DICTS.en).filter((k) => k.startsWith(src.slice(7)));
+        ok(keys.length, `${route}: words under ${src}`);
+        ok(pages.includes("`" + src.slice(7) + "${"), `${route}: ${src} drawn by its kind`);
+        return keys.map((k) => DICTS.en[k]!);
+      }
+      if (src.startsWith("text:")) {
+        ok(
+          read(files.get(route) ?? "?").includes(src.slice(5)),
+          `${route}: its file writes ${src}`,
+        );
+        return [src.slice(5)];
+      }
+      ok(DICTS.en[src], `${route}: ${src} is one of her words`);
+      ok(pages.includes(`"${src}"`), `${route}: ${src} is drawn by a page`);
+      return [DICTS.en[src]!];
     };
     const again: string[] = [];
-    for (const [route, keys] of Object.entries(own)) {
+    for (const [route, sources] of Object.entries(own)) {
       const p = PAGE_PURPOSES.find((e) => e.route === route);
       ok(p, `${route}: its line`);
       const mine = contentWords(p.en);
-      for (const key of keys) {
-        const theirs = contentWords(words("en", key));
-        const shared = [...mine].filter((w) => theirs.has(w)).length;
-        if (shared / mine.size >= 0.5)
-          again.push(`${route}: "${p.en}" says ${shared} of ${mine.size} of ${key} again`);
-      }
+      for (const src of sources)
+        for (const said of firstWords(route, src)) {
+          const theirs = contentWords(said);
+          const shared = [...mine].filter((w) => theirs.has(w));
+          if (shared.length * 3 >= mine.size)
+            again.push(
+              `${route}: "${p.en}" says ${shared.length} of ${mine.size} of ${src} again (${shared.join(", ")})`,
+            );
+        }
     }
     assert.deepEqual(again, [], "no line says its page's own first line again");
   });
@@ -1006,6 +1252,322 @@ function suite(kit: Kit, window: Window & typeof globalThis) {
     ok(task, "the task row's class");
     rowIsBand("a task", task[1]!);
     ok([...today.matchAll(/className=\{TASK\}/g)].length >= 6, "every task row is drawn with it");
+  });
+
+  // ============================================================ D2's check (25 Dec 2026): what it found, each held
+
+  test("P4 her landing's line names only what her landing draws (D2's check, D2-2): each way in it names (`offers`) is drawn as a press of the landing, with AIAIC's photo switch on and with it off, and it names no photo check, a way drawn only while the switch is on", async () => {
+    const { PAGE_PURPOSES } = await import("../src/lib/page-purpose");
+    const entry = PAGE_PURPOSES.find((p) => p.route === "/") as
+      ((typeof PAGE_PURPOSES)[number] & { offers?: string[] }) | undefined;
+    ok(entry, "the landing's line");
+    const offers = entry.offers ?? [];
+    ok(offers.length > 0, "the line names the ways in it offers (`offers`)");
+    // the photo check's own words in each language (plant.pf.open): never in the line
+    const PHOTO: Record<Lang, RegExp> = { en: /photo/i, mr: /फोटो|फ़ोटो/, hi: /फ़ोटो|फोटो/ };
+    for (const lang of LANGS)
+      ok(!PHOTO[lang].test(entry[lang]), `${lang}: the line names no photo check: ${entry[lang]}`);
+    const { Route } = await import("../src/routes/index");
+    const Home = (Route as unknown as { options: { component: () => ReactElement } }).options
+      .component;
+    for (const on of [false, true])
+      for (const lang of LANGS) {
+        // AIAIC's answer to the photo switch, as her server reads it, already in the page's cache (nothing is asked)
+        const client = new kit.query.QueryClient({
+          defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+        });
+        client.setQueryData(["plant-photo-first"], { enabled: on });
+        const page = await mountRouted(
+          lang,
+          () => h(kit.query.QueryClientProvider, { client, children: h(Home) }),
+          "/",
+          ["/", "/ask", "/sell-where", "/storage", "/today", "/result"],
+        );
+        try {
+          const at = `${lang}, the switch ${on ? "on" : "off"}`;
+          ok(
+            Boolean(page.container.querySelector('[data-testid="home-photo-first"]')) === on,
+            `${at}: the photo check drawn only while the switch is on`,
+          );
+          const presses = [...page.container.querySelectorAll("a, button")].map((e) =>
+            (e.textContent ?? "").replace(/\s+/g, " "),
+          );
+          for (const key of offers)
+            ok(
+              presses.some((p) => p.includes(words(lang, key))),
+              `${at}: "${words(lang, key)}" (${key}) is a press of the landing`,
+            );
+        } finally {
+          await page.unmount();
+        }
+      }
+  });
+
+  test("B2 where to sell opened on her answer draws its decision first, under her header (D2's check, D2-1): the board, then the page's band, its title and lead, her steps and the reasons; opened on a step, or once she has opened one, her steps first and the decision under them; the answer's two parts hold the board and the reasons apart, the whole answer as before", async () => {
+    const { sellAnswerFirst, sellWhereShown } = (await import("../src/lib/aiaic-sell")) as {
+      sellAnswerFirst?: (open: string | null, moved: boolean) => boolean;
+      sellWhereShown: (a: unknown, lang: string) => unknown;
+    };
+    ok(typeof sellAnswerFirst === "function", "the page's rule, written once (`sellAnswerFirst`)");
+    assert.equal(
+      sellAnswerFirst("answer", false),
+      true,
+      "opened on her answer: the decision first",
+    );
+    assert.equal(sellAnswerFirst("answer", true), false, "she has opened a step: her steps first");
+    for (const open of [null, "where", "crop", "quantity"])
+      assert.equal(sellAnswerFirst(open, false), false, `${open}: her steps first`);
+    const answerMod = (await import("../src/components/farm/aiaic/sell/SellWhereAnswer")) as Record<
+      string,
+      unknown
+    >;
+    const Order = answerMod["SellWhereOrder"] as
+      ((p: Record<string, unknown>) => ReactElement) | undefined;
+    ok(Order, "the page's order, drawn in one place (`SellWhereOrder`)");
+    const part = (name: string) => h("i", { "data-part": name });
+    for (const answerFirst of [true, false]) {
+      const html = serverPage(
+        h(Order, {
+          answerFirst,
+          band: part("band"),
+          head: part("head"),
+          steps: part("steps"),
+          decision: part("decision"),
+          reasons: part("reasons"),
+        }),
+        "en",
+      );
+      assert.deepEqual(
+        [...html.matchAll(/data-part="(\w+)"/g)].map((m) => m[1]),
+        answerFirst
+          ? ["decision", "band", "head", "steps", "reasons"]
+          : ["band", "head", "steps", "decision", "reasons"],
+        `${answerFirst ? "opened on her answer" : "her steps"}: the order`,
+      );
+      // the band runs the page's whole width, as the root draws it: never inside the page's column
+      const column = /<div class="mx-auto[^"]*"[^>]*>([\s\S]*?)<\/div>/g;
+      for (const m of html.matchAll(column))
+        ok(!m[1]!.includes('data-part="band"'), "the band outside the page's column");
+    }
+    // the page draws through it, its band its own, the rule its own
+    const route = read("src/routes/sell-where.tsx").replace(/\r/g, "");
+    ok(/<SellWhereOrder\b/.test(route), "the page draws in that order");
+    ok(/answerFirst=\{sellAnswerFirst\(step, moved\)\}/.test(route), "by the rule");
+    ok(
+      /if \(step !== null && step !== "answer"\) setMoved\(true\)/.test(route),
+      "a step she opens ends the answer's first place",
+    );
+    ok(/band=\{<PagePurpose placed \/>\}/.test(route), "its band its own");
+    // the answer in two parts: the board alone, the reasons alone; the whole as before
+    const { SellWhereAnswer } = answerMod as {
+      SellWhereAnswer: (p: Record<string, unknown>) => ReactElement;
+    };
+    const rec = JSON.parse(
+      fs.readFileSync(path.join(FIXTURES, "sell_where_her_onion_nashik_en.json"), "utf-8"),
+    ) as { _recorded: { request: Record<string, unknown> }; answer: Record<string, unknown> };
+    const props = {
+      answer: sellWhereShown(rec.answer, "en"),
+      crop: String(rec._recorded.request["crop"]),
+      region: String(rec._recorded.request["district"]),
+      state: "mh",
+    };
+    const has = (html: string, id: string) => html.includes(`data-testid="${id}"`);
+    const decision = serverPage(h(SellWhereAnswer, { ...props, part: "decision" }), "en");
+    ok(has(decision, "sell-board") && has(decision, "sell-answer"), "the decision: the board");
+    ok(!has(decision, "sell-list") && !has(decision, "sell-details"), "the decision: no reasons");
+    const reasons = serverPage(h(SellWhereAnswer, { ...props, part: "reasons" }), "en");
+    ok(!has(reasons, "sell-board") && has(reasons, "sell-list"), "the reasons: no board");
+    ok(has(reasons, "sell-details") && has(reasons, "sell-answer-reasons"), "the reasons whole");
+    const whole = serverPage(h(SellWhereAnswer, props), "en");
+    ok(
+      whole.indexOf('data-testid="sell-board"') < whole.indexOf('data-testid="sell-list"') &&
+        has(whole, "sell-details"),
+      "the whole answer as before",
+    );
+  });
+
+  test("Y1 no word of hers under 14 px (D2's check, D2-3): no Tailwind size under 14 px (`text-[Npx]`, `text-[Nrem]`, `text-[Nem]`) and no inline font size under 14 px anywhere in src, her kit's parts included; her error words 16 px or more; a chart that draws its own words only where named, with where its figures stand in her body size", () => {
+    const small: string[] = [];
+    const charts: string[] = [];
+    const px = (n: string, unit: string) => Number(n) * (unit === "px" ? 1 : 16);
+    for (const file of sourceFiles()) {
+      const text = textOf(file);
+      for (const m of text.matchAll(/\btext-\[(\d*\.?\d+)(px|rem|em)\]/g))
+        if (px(m[1]!, m[2]!) < 14) small.push(`${where(file, text, m.index!)}: ${m[0]}`);
+      for (const m of text.matchAll(/fontSize:\s*["']([^"']+)["']/g))
+        for (const v of m[1]!.matchAll(/(\d*\.?\d+)(px|rem|em)/g))
+          if (px(v[1]!, v[2]!) < 14) small.push(`${where(file, text, m.index!)}: ${m[0]}`);
+      // a chart draws its own words in JSX: an SVG `<text>` or a `fontSize=` on one, never in a comment
+      if (file.endsWith(".tsx") && /<text\b|\bfontSize=/.test(codeOf(text)))
+        charts.push(path.relative(SRC, file).replaceAll("\\", "/"));
+    }
+    assert.deepEqual(small, [], "no word under 14 px");
+    assert.deepEqual(
+      charts.sort(),
+      Object.keys(CHART_UNITS).sort(),
+      "every chart that draws its own words is named (or its words raised)",
+    );
+    // her error words: 16 px or more (a status chip, `rounded-full`, and an icon's colour, `size-`, are not words of an error)
+    const errors: string[] = [];
+    for (const file of sourceFiles()) {
+      const text = textOf(file);
+      for (const { at, classes } of classLists(text)) {
+        if (!classes.some((c) => c === "text-destructive" || c === "text-danger-foreground"))
+          continue;
+        if (classes.includes("rounded-full") || classes.some((c) => /^size-/.test(c))) continue;
+        if (classes.includes("text-xs"))
+          errors.push(`${where(file, text, at)}: ${classes.join(" ")}`);
+      }
+    }
+    assert.deepEqual(errors, [], "her error words 16 px or more");
+  });
+
+  test("C1 every label on a fill under 7:1 is large text, 19 px bold or more, said in its own classes, with nothing smaller or faded inside it (D2's check, D2-8): white on chilli (6.37:1), soil on turmeric (6.81:1), limewash on sugarcane (5.06:1); the board's sign, whose words each carry their own size, the one panel named", () => {
+    const has = (classes: string[], re: RegExp) => classes.some((c) => re.test(c));
+    const FILLS: { fill: RegExp; label: RegExp; on: string }[] = [
+      {
+        fill: /^bg-(?:destructive|chilli|danger|warning)$/,
+        label: /^text-(?:destructive-foreground|white)$/,
+        on: "chilli",
+      },
+      { fill: /^bg-turmeric$/, label: /^text-soil$/, on: "turmeric" },
+      {
+        fill: /^bg-(?:sugarcane|success)$/,
+        label: /^text-(?:white|limewash|primary-foreground|success-foreground)$/,
+        on: "sugarcane",
+      },
+    ];
+    const PX: Record<string, number> = {
+      "text-xs": 14,
+      "text-sm": 16,
+      "text-base": 19,
+      "text-lg": 21,
+      "text-xl": 24,
+    };
+    /** The size its classes give a phone (her 16 px root), or null when they give none. */
+    const sizeOf = (classes: string[]): number | null => {
+      const base = classes.filter((c) => !c.includes(":"));
+      for (const c of base) {
+        if (c in PX) return PX[c]!;
+        if (/^text-[2-9]xl$/.test(c)) return 28;
+        const a = /^text-\[(\d*\.?\d+)(px|rem)\]$/.exec(c);
+        if (a) return Number(a[1]) * (a[2] === "px" ? 1 : 16);
+      }
+      return null;
+    };
+    const large = (classes: string[]) => {
+      const size = sizeOf(classes);
+      const bold = classes.some((c) => /^font-(?:bold|extrabold|black)$/.test(c));
+      return size !== null && (size >= 24 || (size >= 19 && bold));
+    };
+    const PANELS = ['data-testid="sell-board-sign"'];
+    const short: string[] = [];
+    let labels = 0;
+    for (const file of sourceFiles(false)) {
+      const text = textOf(file);
+      for (const { at, classes } of classLists(text)) {
+        const pair = FILLS.find((f) => has(classes, f.fill) && has(classes, f.label));
+        if (!pair) continue;
+        labels++;
+        const el = elementAt(text, at);
+        const opening = el.whole.slice(0, el.openEnd);
+        const panel = PANELS.some((p) => opening.includes(p));
+        const here = `${where(file, text, at)} (on ${pair.on})`;
+        if (!panel && !large(classes))
+          short.push(`${here}: ${sizeOf(classes) ?? "no size"} px: ${classes.join(" ")}`);
+        // a size set inline would rule over the classes: none on a label on a fill
+        const style = /style=\{(\w+)\}/.exec(opening)?.[1];
+        if (/style=\{\{[^}]*fontSize/.test(opening)) short.push(`${here}: a font size set inline`);
+        if (style) {
+          const decl = new RegExp(`const ${style}\\b[^=]*=\\s*\\{([^}]*)\\}`).exec(text)?.[1] ?? "";
+          const spreads = [...decl.matchAll(/\.\.\.(\w+)/g)].map((s) => s[1]!);
+          const all = [
+            decl,
+            ...spreads.map(
+              (s) => new RegExp(`const ${s}\\b[^=]*=\\s*\\{([^}]*)\\}`).exec(text)?.[1] ?? "",
+            ),
+          ].join(" ");
+          if (/fontSize/.test(all)) short.push(`${here}: a font size set inline (${style})`);
+        }
+        // nothing smaller, and nothing faded, inside it (a word on its own ground, `bg-`, stands on that ground)
+        for (const inner of classLists(el.whole.slice(el.openEnd))) {
+          if (inner.classes.some((c) => /^bg-/.test(c))) continue;
+          const size = sizeOf(inner.classes);
+          if (size !== null && !large(inner.classes))
+            short.push(`${here}: a ${size} px word inside: ${inner.classes.join(" ")}`);
+          if (inner.classes.some((c) => /^opacity-\d+$/.test(c) && c !== "opacity-100"))
+            short.push(`${here}: a faded word inside: ${inner.classes.join(" ")}`);
+        }
+      }
+    }
+    ok(labels >= 20, `her labels on a fill, found (${labels})`);
+    assert.deepEqual(short, [], "every label on a fill under 7:1 is large");
+  });
+
+  test("A1 no arrow after a button's or a link's words (D2's check, D2-9; DESIGN_PLAN_THEMES section 5: arrows on buttons, none, buttons say what happens; the portal's rule, its look's T3): no right-pointing arrow or chevron drawn in her pages, a back arrow kept, an arrow between flow steps only when named so; her kit's parts that draw one are drawn by no page of hers", () => {
+    const RIGHT =
+      /<(ArrowRight|ArrowUpRight|MoveRight|ArrowRightCircle|CircleArrowRight|ArrowBigRight|ChevronRight|ChevronsRight)\b/g;
+    const found: string[] = [];
+    const kitParts = new Set<string>();
+    for (const file of sourceFiles()) {
+      const text = textOf(file);
+      for (const m of text.matchAll(RIGHT)) {
+        // the portal's one exception: a named arrow between a flow's steps, drawn only before the last
+        const before = text.slice(Math.max(0, m.index! - 80), m.index);
+        if (/\{\s*\w+\s*<\s*[\w.]+\.length\s*-\s*1\s*&&\s*\(?\s*$/.test(before)) continue;
+        if (isKitPart(file)) kitParts.add(path.basename(file).replace(/\.tsx?$/, ""));
+        else found.push(`${where(file, text, m.index!)}: ${m[0]}`);
+      }
+    }
+    assert.deepEqual(found, [], "no arrow after a button's or a link's words");
+    const drawn: string[] = [];
+    for (const file of sourceFiles(false))
+      for (const k of kitParts)
+        if (textOf(file).includes(`@/components/ui/${k}"`))
+          drawn.push(`${path.relative(SRC, file)} draws ui/${k}`);
+    assert.deepEqual(drawn, [], "her kit's arrow-drawing parts are drawn by no page");
+  });
+
+  test("W1 the English words her Marathi and Hindi lines spell in Devanagari (the Latin-letter rule, P1, cannot see them) are each listed for D10's readers with a plain Marathi and Hindi choice, or recorded as a borrowing kept and why (D2's check, D2-10); every listed word still used", async () => {
+    const mod = (await import("../src/lib/page-purpose")) as Record<string, unknown>;
+    const { PAGE_PURPOSES, FAMILIES } = mod as {
+      PAGE_PURPOSES: { route: string; mr: string; hi: string }[];
+      FAMILIES: Record<string, Record<Lang, string>>;
+    };
+    const listed = mod["BORROWED_WORDS"] as
+      | { en: string; spelled: string[]; plain: { mr: string; hi: string }; keep?: string }[]
+      | undefined;
+    ok(Array.isArray(listed) && listed.length, "the list (`BORROWED_WORDS`)");
+    for (const b of listed) {
+      ok(b.en && b.spelled.length, `${b.en}: its English and its spellings`);
+      ok(
+        b.plain.mr && b.plain.hi && DEVANAGARI.test(b.plain.mr) && DEVANAGARI.test(b.plain.hi),
+        `${b.en}: a plain Marathi and Hindi choice`,
+      );
+      ok(!LATIN.test(b.plain.mr) && !LATIN.test(b.plain.hi), `${b.en}: no English in the choices`);
+    }
+    // English words spelled in Devanagari that her lines may use (a closed lexicon: a word outside it is D10's readers'
+    // to find, every line read by them)
+    const LEXICON =
+      "ॲप ऐप टीम साइन पासवर्ड ऑर्डर फोन फ़ोन बँक बैंक गारंटी फोटो फ़ोटो लिंक पेज मोबाईल मोबाइल स्क्रीन बटण बटन ऑफर ऑफर्स लिस्टिंग पेमेंट अकाउंट डेटा डाटा ॲडमिन एडमिन लॉगिन लॉग पोर्टल टॅब टैब सर्व्हर सर्वर ब्राउझर ब्राउज़र स्विच लॉट टेनंट टेनेंट".split(
+        " ",
+      );
+    const texts = [
+      ...PAGE_PURPOSES.flatMap((p) => [p.mr, p.hi]),
+      ...Object.values(FAMILIES).flatMap((f) => [f.mr, f.hi]),
+    ];
+    const wordsOf = (s: string) => s.split(/[\s,.:;।()]+/).filter(Boolean);
+    const used = new Set(texts.flatMap(wordsOf));
+    const spelled = new Set(listed.flatMap((b) => b.spelled));
+    const unlisted = LEXICON.filter(
+      (w) => !spelled.has(w) && texts.some((t) => wordsOf(t).some((x) => x.startsWith(w))),
+    );
+    assert.deepEqual(unlisted, [], "every borrowed word her lines use is listed");
+    for (const b of listed)
+      ok(
+        b.spelled.some((s) => [...used].some((x) => x.startsWith(s))),
+        `${b.en}: still used in her lines`,
+      );
   });
 
   return () => undefined;

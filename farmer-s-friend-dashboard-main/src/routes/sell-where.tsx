@@ -11,6 +11,7 @@ import {
   SellEmpty,
   SellFailed,
   SellWhereAnswer,
+  SellWhereOrder,
 } from "@/components/farm/aiaic/sell/SellWhereAnswer";
 import {
   CropStep,
@@ -20,10 +21,11 @@ import {
   type ListRead,
 } from "@/components/farm/aiaic/storage/StorageSteps";
 import { TransportCostCard } from "@/components/farm/aiaic/TransportCostCard";
+import { PagePurpose } from "@/components/farm/PagePurpose";
 import { useRaiseCrisis } from "@/lib/aiaic-crisis";
 import { addressBox, farmSearchSchema } from "@/lib/aiaic-query";
 import { useScanBeforeRefusing } from "@/lib/aiaic-scan";
-import { sellAskOf, sellShown } from "@/lib/aiaic-sell";
+import { sellAnswerFirst, sellAskOf, sellShown } from "@/lib/aiaic-sell";
 import {
   choiceFrom,
   cropIn,
@@ -55,6 +57,10 @@ import { getPlacesCrops, getPlacesDistricts } from "@/lib/places.functions";
  *
  * THE ANSWER IS AIAIC'S (`SellWhereAnswer`): no number is computed here. Reading, a failure and an empty answer are each said
  * in words. Her trip to the answer's mandi is drawn on a map by the transport card she knows, under the reasons.
+ *
+ * THE DECISION FIRST (push D2's check, D2-1, 25 Dec 2026): opened on her answer, the board stands directly under her header
+ * and the page's band (drawn by this page, `<PagePurpose placed />`), its title, her steps and the reasons follow it; opened
+ * on a step, or once she opens one, her steps come first (`sellAnswerFirst`, the order `SellWhereOrder`).
  */
 
 const sellSearchSchema = farmSearchSchema.extend({ step: addressBox });
@@ -81,19 +87,10 @@ export const Route = createFileRoute("/sell-where")({
 });
 
 function SellWherePage() {
-  const { t } = useI18n();
   const search = Route.useSearch();
   return (
     <FarmGate search={search}>
-      <div className="mx-auto w-full max-w-3xl px-3.5 pb-20 pt-5 sm:px-4 sm:pt-6">
-        <h1 className="break-words text-2xl font-extrabold text-foreground sm:text-3xl">
-          {t("aiaic.sellwhere.title")}
-        </h1>
-        <p className="mt-1 break-words text-base text-foreground/80" data-testid="sell-purpose">
-          {t("aiaic.sellwhere.purpose")}
-        </p>
-        <SellWhereFlow />
-      </div>
+      <SellWhereFlow />
     </FarmGate>
   );
 }
@@ -248,6 +245,11 @@ function SellWhereFlow() {
     answers: { where: region || null, crop: crop || null, quantity, answer: null },
   });
   const step = flow.open;
+  // a step she opens, other than the answer, ends the answer's first place for this visit (D2-1)
+  const [moved, setMoved] = useState(false);
+  useEffect(() => {
+    if (step !== null && step !== "answer") setMoved(true);
+  }, [step]);
   const row = (id: string) => {
     const p = flow.stepProps(id);
     return {
@@ -349,79 +351,116 @@ function SellWhereFlow() {
   const tripQ =
     typeof quantity === "number" ? quantity : (answer?.short_list?.keep.quantity_q ?? null);
 
+  const answerProps = {
+    cropName: cropName || undefined,
+    crop,
+    region,
+    state,
+  };
   return (
-    <div className="mt-4 space-y-4">
-      <Flow
-        flow={flow}
-        label={t("aiaic.sellwhere.steps")}
-        testid="sell-flow"
-        listTestid="sell-steps"
-      >
-        <StepRow {...row("where")} title={t("aiaic.store.step.where")} summary={whereLine}>
-          <PlaceStep
-            choice={choice}
-            districts={districts}
-            districtName={districtName}
-            onState={chooseState}
-            onDistrict={chooseDistrict}
-            onTaluka={(next) => setChoice((c) => ({ ...c, taluka: next }))}
-            onNext={() => void flow.finish()}
-          />
-        </StepRow>
-        <StepRow {...row("crop")} title={t("aiaic.store.step.crop")} summary={cropName}>
-          <CropStep crops={crops} firstPage={firstPage} chosen={crop} onChoose={chooseCrop} />
-        </StepRow>
-        <StepRow {...row("quantity")} title={t("aiaic.store.step.how_much")} summary={quantityLine}>
-          <QuantityStep value={quantity} onChoose={chooseQuantity} onWords={readWords} />
-        </StepRow>
-        <StepRow {...row("answer")} title={t("aiaic.store.step.answer")} onChange={null} />
-      </Flow>
-      {step === null ? (
-        <p
-          role="status"
-          className="text-base font-semibold text-muted-foreground"
-          data-testid="sell-settling"
-        >
-          {t("aiaic.store.step.settling")}
-        </p>
-      ) : null}
-      {step === "answer" && shown.show === "loading" ? (
-        <Loading label={t("aiaic.sellwhere.loading")} />
-      ) : null}
-      {step === "answer" && shown.show === "failed" ? (
-        <SellFailed problem={shown.problem} busy={read.isFetching} onRetry={retry} />
-      ) : null}
-      {step === "answer" && shown.show === "empty" ? (
-        <SellEmpty busy={read.isFetching} onRetry={retry} />
-      ) : null}
-      {step === "answer" && answer ? (
-        <SellWhereAnswer
-          answer={answer}
-          cropName={cropName || undefined}
-          crop={crop}
-          region={region}
-          state={state}
-          onWiden={(km) => {
-            // the way back is to the limit AIAIC first compared within, however many times she widens it
-            const usual = widened?.usual ?? answer.limit_km;
-            if (usual !== null) setWidened({ km, usual });
-          }}
-          limitChosen={widened ? { ...widened, onBack: () => setWidened(null) } : null}
-          trip={
-            answer.available && answer.engine?.chosen && tripQ ? (
-              <TransportCostCard
-                crop={crop}
-                cropLabel={cropName || crop}
-                quantityQ={tripQ}
-                fromState={state}
-                fromDistrict={region}
-                fromTaluka={taluka || undefined}
-                toMandi={answer.engine.chosen}
+    <SellWhereOrder
+      answerFirst={sellAnswerFirst(step, moved)}
+      band={<PagePurpose placed />}
+      head={
+        <>
+          <h1 className="break-words text-2xl font-extrabold text-foreground sm:text-3xl">
+            {t("aiaic.sellwhere.title")}
+          </h1>
+          <p className="mt-1 break-words text-base text-foreground/80" data-testid="sell-purpose">
+            {t("aiaic.sellwhere.purpose")}
+          </p>
+        </>
+      }
+      steps={
+        <>
+          <Flow
+            flow={flow}
+            label={t("aiaic.sellwhere.steps")}
+            testid="sell-flow"
+            listTestid="sell-steps"
+          >
+            <StepRow {...row("where")} title={t("aiaic.store.step.where")} summary={whereLine}>
+              <PlaceStep
+                choice={choice}
+                districts={districts}
+                districtName={districtName}
+                onState={chooseState}
+                onDistrict={chooseDistrict}
+                onTaluka={(next) => setChoice((c) => ({ ...c, taluka: next }))}
+                onNext={() => void flow.finish()}
               />
-            ) : null
-          }
-        />
-      ) : null}
-    </div>
+            </StepRow>
+            <StepRow {...row("crop")} title={t("aiaic.store.step.crop")} summary={cropName}>
+              <CropStep crops={crops} firstPage={firstPage} chosen={crop} onChoose={chooseCrop} />
+            </StepRow>
+            <StepRow
+              {...row("quantity")}
+              title={t("aiaic.store.step.how_much")}
+              summary={quantityLine}
+            >
+              <QuantityStep value={quantity} onChoose={chooseQuantity} onWords={readWords} />
+            </StepRow>
+            <StepRow {...row("answer")} title={t("aiaic.store.step.answer")} onChange={null} />
+          </Flow>
+          {step === null ? (
+            <p
+              role="status"
+              className="text-base font-semibold text-muted-foreground"
+              data-testid="sell-settling"
+            >
+              {t("aiaic.store.step.settling")}
+            </p>
+          ) : null}
+        </>
+      }
+      decision={
+        <>
+          {step === "answer" && shown.show === "loading" ? (
+            <Loading label={t("aiaic.sellwhere.loading")} />
+          ) : null}
+          {step === "answer" && shown.show === "failed" ? (
+            <SellFailed problem={shown.problem} busy={read.isFetching} onRetry={retry} />
+          ) : null}
+          {step === "answer" && shown.show === "empty" ? (
+            <SellEmpty busy={read.isFetching} onRetry={retry} />
+          ) : null}
+          {step === "answer" && answer ? (
+            <SellWhereAnswer
+              answer={answer}
+              {...answerProps}
+              part="decision"
+              onWiden={(km) => {
+                // the way back is to the limit AIAIC first compared within, however many times she widens it
+                const usual = widened?.usual ?? answer.limit_km;
+                if (usual !== null) setWidened({ km, usual });
+              }}
+              limitChosen={widened ? { ...widened, onBack: () => setWidened(null) } : null}
+            />
+          ) : null}
+        </>
+      }
+      reasons={
+        step === "answer" && answer ? (
+          <SellWhereAnswer
+            answer={answer}
+            {...answerProps}
+            part="reasons"
+            trip={
+              answer.available && answer.engine?.chosen && tripQ ? (
+                <TransportCostCard
+                  crop={crop}
+                  cropLabel={cropName || crop}
+                  quantityQ={tripQ}
+                  fromState={state}
+                  fromDistrict={region}
+                  fromTaluka={taluka || undefined}
+                  toMandi={answer.engine.chosen}
+                />
+              ) : null
+            }
+          />
+        ) : null
+      }
+    />
   );
 }

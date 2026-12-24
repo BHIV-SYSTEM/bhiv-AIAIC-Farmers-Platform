@@ -5,7 +5,6 @@ import {
   AlertCircle,
   Building2,
   Calendar,
-  ChevronRight,
   ClipboardList,
   Database,
   Filter,
@@ -144,7 +143,7 @@ function LocalListingsPage() {
             <button
               type="button"
               onClick={() => query.refetch()}
-              className="mt-4 rounded-xl bg-destructive px-4 py-2 text-sm font-bold text-destructive-foreground hover:opacity-90"
+              className="mt-4 rounded-xl bg-destructive px-4 py-2 text-base font-bold text-destructive-foreground hover:opacity-90"
             >
               {t("result.retry")}
             </button>
@@ -227,7 +226,7 @@ function ListingCard({ listing }: { listing: ProduceListing }) {
         </div>
 
         <div className="flex flex-col sm:items-end">
-          <span className="text-[11px] font-semibold text-muted-foreground sm:text-xs">
+          <span className="text-sm font-semibold text-muted-foreground">
             {t("financial.grossValue")}
           </span>
           <span className="text-xl font-black text-foreground sm:text-2xl">
@@ -287,7 +286,6 @@ function ListingCard({ listing }: { listing: ProduceListing }) {
           className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-primary/40 bg-card px-4 text-sm font-bold text-primary sm:min-h-12 sm:w-auto sm:text-base"
         >
           <span>{t("aiaic.lots.details")}</span>
-          <ChevronRight className="size-4" />
         </Link>
 
         <button
@@ -296,7 +294,6 @@ function ListingCard({ listing }: { listing: ProduceListing }) {
           className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground shadow-sm hover:bg-primary/90 sm:min-h-12 sm:w-auto sm:text-base"
         >
           <span>{t("listing.viewMatches")}</span>
-          <ChevronRight className="size-4" />
         </button>
       </div>
     </div>

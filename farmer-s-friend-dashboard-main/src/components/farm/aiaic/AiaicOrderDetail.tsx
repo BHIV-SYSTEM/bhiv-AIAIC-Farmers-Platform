@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   Banknote,
   CheckCircle2,
-  ChevronRight,
   Hourglass,
   Landmark,
   Loader2,
@@ -293,11 +292,11 @@ function OfferDetail({ view, data }: { view: OfferView; data: MineForScreen }) {
         </p>
         <div className="mt-3 grid grid-cols-2 gap-2.5">
           <div className="rounded-2xl bg-primary/10 p-3">
-            <p className="text-[11px] font-bold text-muted-foreground">{t("aiaic.sell.total")}</p>
+            <p className="text-sm font-bold text-muted-foreground">{t("aiaic.sell.total")}</p>
             <p className="text-2xl font-black text-primary">{rupees(amount)}</p>
           </div>
           <div className="rounded-2xl bg-secondary p-3">
-            <p className="text-[11px] font-bold text-muted-foreground">
+            <p className="text-sm font-bold text-muted-foreground">
               {t("aiaic.offer.your_price", { price: rupees(view.listing.ask_price_per_q) })}
             </p>
             <p className="text-lg font-black text-foreground">

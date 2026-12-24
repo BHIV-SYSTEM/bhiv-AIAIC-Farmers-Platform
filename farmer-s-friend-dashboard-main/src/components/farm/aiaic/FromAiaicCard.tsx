@@ -134,7 +134,7 @@ function RemoveDestination({ provider }: { provider: string | null | undefined }
               type="button"
               disabled={busy}
               onClick={() => void remove()}
-              className="flex min-h-11 items-center gap-2 rounded-xl bg-destructive px-3 text-sm font-bold text-destructive-foreground disabled:opacity-50"
+              className="flex min-h-11 items-center gap-2 rounded-xl bg-destructive px-3 text-base font-bold text-destructive-foreground disabled:opacity-50"
             >
               {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
               {t("aiaic.dest.remove_yes")}

@@ -149,8 +149,11 @@ function RootComponent() {
             <HeldPointScope />
             <TopNav />
             <AccountNotices />
-            <main className="flex-1 pb-20 sm:pb-24">
-              {/* every page says what it is for, once, at its top (push D2: `lib/page-purpose.ts`) */}
+            {/* Room under the page for the bottom menu: its words at 14 px (push D2's check, D2-3) make it up to
+                99 px tall in Marathi at 360 px, so a page's last line stays above it (7 rem, 112 px). */}
+            <main className="flex-1 pb-28 sm:pb-24">
+              {/* every page says what it is for, once, at its top (push D2: `lib/page-purpose.ts`); the landing and
+                  Where to sell draw theirs under their first answer instead (`drawnByPage`, D2's check) */}
               <PagePurpose />
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
               <Outlet />

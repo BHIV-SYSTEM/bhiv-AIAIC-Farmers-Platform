@@ -10,8 +10,13 @@ import { purposeOf } from "@/lib/page-purpose";
  * page's purpose in her language (`lib/page-purpose.ts`; the Marathi and Hindi machine drafts for D10). The band is her
  * page's family's: its rule and mark in the family's accent (`styles.css`, `[data-family]`), its words in soil. It steps
  * aside while a crisis card is on her screen, so the card is first.
+ *
+ * THE DECISION FIRST (push D2's check, D2-1 and D2-6, 25 Dec 2026): a page whose table entry says it places its own band
+ * (`drawnByPage`: her landing, after its one main action; where to sell, after its decision when it opens on her answer)
+ * draws `<PagePurpose placed />` itself, once, and the root's band (`<PagePurpose />`) steps aside for it. Read from the
+ * table, never from the page's state, so the server's first paint and her phone's agree: one band, in one place.
  */
-export function PagePurpose() {
+export function PagePurpose({ placed = false }: { placed?: boolean }) {
   const { lang } = useI18n();
   const routeId = useRouterState({ select: (s) => s.matches[s.matches.length - 1]?.routeId });
   const service = useRouterState({
@@ -20,7 +25,7 @@ export function PagePurpose() {
   });
   const crisis = useCrisisOnScreen();
   const p = purposeOf(routeId, lang, service ? { service } : {});
-  if (!p || crisis) return null;
+  if (!p || crisis || p.drawnByPage !== placed) return null;
   return (
     <div data-testid="page-purpose" data-family={p.family} className="page-band">
       <div className="mx-auto w-full max-w-3xl space-y-0.5 px-4 py-2.5">

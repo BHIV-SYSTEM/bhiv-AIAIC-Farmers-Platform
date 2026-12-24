@@ -348,7 +348,7 @@ export function RouteMap({
       <MapCredit
         provider={maker}
         testid={`${testid}-credit`}
-        className="absolute bottom-0 right-0 z-[1000] max-w-full rounded-tl-md bg-card/90 px-1.5 py-0.5 text-[11px] text-foreground"
+        className="absolute bottom-0 right-0 z-[1000] max-w-full rounded-tl-md bg-card/90 px-1.5 py-0.5 text-xs text-foreground"
       />
     </section>
   );

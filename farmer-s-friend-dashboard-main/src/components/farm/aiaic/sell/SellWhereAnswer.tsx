@@ -682,6 +682,7 @@ export function SellWhereAnswer({
   trip = null,
   onWiden,
   limitChosen = null,
+  part = "whole",
 }: {
   answer: SellWhere;
   /** The crop's name in her language, from the district's list (the board says it). */
@@ -696,10 +697,16 @@ export function SellWhereAnswer({
   onWiden?: ((km: number) => void) | undefined;
   /** The limit she chose with that button, and the usual one she can go back to. */
   limitChosen?: { km: number; usual: number; onBack: () => void } | null;
+  /**
+   * The whole answer, or one of its two parts (push D2's check, D2-1): the decision (the board, and the limit she chose)
+   * and the reasons (the day's chart, the mandis, the trade-off, her trip, the details), so the page can draw its
+   * decision first and its reasons after her steps. The two parts together are the whole, in its order.
+   */
+  part?: "whole" | "decision" | "reasons";
 }) {
   const { t, lang } = useI18n();
   if (!answer.available)
-    return (
+    return part === "reasons" ? null : (
       <div className="space-y-4" lang={answer.lang} data-testid="sell-answer">
         {limitChosen ? <LimitChosen {...limitChosen} /> : null}
         <NoneToCompare
@@ -712,15 +719,14 @@ export function SellWhereAnswer({
       </div>
     );
   const sl = answer.short_list;
-  return (
-    <div
-      className="space-y-4"
-      lang={answer.lang}
-      data-testid="sell-answer"
-      data-decision-id={answer.engine?.decision_id ?? undefined}
-    >
+  const decision = (
+    <>
       <Board answer={answer} cropName={cropName} crop={crop} region={region} state={state} />
       {limitChosen ? <LimitChosen {...limitChosen} /> : null}
+    </>
+  );
+  const reasons = (
+    <>
       {sl ? (
         <SellDayChart
           chart={sl.chart}
@@ -748,7 +754,79 @@ export function SellWhereAnswer({
         </div>
       ) : null}
       <Details answer={answer} />
+    </>
+  );
+  if (part === "reasons")
+    return (
+      <div className="space-y-4" lang={answer.lang} data-testid="sell-answer-reasons">
+        {reasons}
+      </div>
+    );
+  return (
+    <div
+      className="space-y-4"
+      lang={answer.lang}
+      data-testid="sell-answer"
+      data-decision-id={answer.engine?.decision_id ?? undefined}
+    >
+      {decision}
+      {part === "whole" ? reasons : null}
     </div>
+  );
+}
+
+/**
+ * THE PAGE'S ORDER (push D2's check, D2-1, 25 Dec 2026; DESIGN_PLAN_THEMES.md, section 1: the board directly under her
+ * header). Opened on her answer (her place and crop known: a returning farmer, or a link that names them), the decision is
+ * first, under her header, and the page's band, its title and lead, her steps and the reasons follow it; opened on a step,
+ * or once she has opened one, her steps come first and the decision under them, where she works. The band runs the page's
+ * whole width, as her root draws it on other pages; `sellAnswerFirst` (lib/aiaic-sell.ts) is the rule.
+ */
+export function SellWhereOrder({
+  answerFirst,
+  band,
+  head,
+  steps,
+  decision,
+  reasons,
+}: {
+  answerFirst: boolean;
+  band: ReactNode;
+  head: ReactNode;
+  steps: ReactNode;
+  decision: ReactNode;
+  reasons: ReactNode;
+}) {
+  if (answerFirst)
+    return (
+      <>
+        <div className="mx-auto w-full max-w-3xl px-3.5 pt-4 sm:px-4 sm:pt-6">
+          <div className="space-y-4" data-testid="sell-decision-first">
+            {decision}
+          </div>
+        </div>
+        <div className="mt-6">{band}</div>
+        <div className="mx-auto w-full max-w-3xl px-3.5 pb-20 pt-5 sm:px-4 sm:pt-6">
+          {head}
+          <div className="mt-4 space-y-4">
+            {steps}
+            {reasons}
+          </div>
+        </div>
+      </>
+    );
+  return (
+    <>
+      {band}
+      <div className="mx-auto w-full max-w-3xl px-3.5 pb-20 pt-5 sm:px-4 sm:pt-6">
+        {head}
+        <div className="mt-4 space-y-4">
+          {steps}
+          {decision}
+          {reasons}
+        </div>
+      </div>
+    </>
   );
 }
 

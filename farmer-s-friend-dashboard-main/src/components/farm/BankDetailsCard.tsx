@@ -97,7 +97,7 @@ export function BankDetailsCard({ isSandboxDemo = false, className = "" }: BankD
         <AlertCircle className="size-4 shrink-0 mt-0.5 text-warning-foreground" />
         <div>
           <p className="font-bold">{t("bank.prototype.notice")}</p>
-          <p className="mt-1 text-[11px] opacity-90">
+          <p className="mt-1 text-xs opacity-90">
             {isSandboxDemo
               ? "All demonstration orders use mock escrow. Real bank information is never required for testing."
               : "When the banking gateway is deployed by the backend team, real-time penny-drop verification will be enabled."}
@@ -180,7 +180,7 @@ export function BankDetailsCard({ isSandboxDemo = false, className = "" }: BankD
               )}
             />
             {accountNumber.length > 0 && !isAccountLengthValid && (
-              <span className="text-[11px] text-destructive mt-1 block">
+              <span className="mt-1 block text-sm font-semibold text-destructive">
                 {t("bank.err.invalidAccount")}
               </span>
             )}
@@ -208,7 +208,7 @@ export function BankDetailsCard({ isSandboxDemo = false, className = "" }: BankD
               )}
             />
             {confirmAccount.length > 0 && !isAccountMatch && (
-              <span className="text-[11px] text-destructive mt-1 block">
+              <span className="mt-1 block text-sm font-semibold text-destructive">
                 {t("bank.err.mismatch")}
               </span>
             )}
@@ -233,7 +233,7 @@ export function BankDetailsCard({ isSandboxDemo = false, className = "" }: BankD
             )}
           />
           {ifscCode.length > 0 && !isIfscValid && (
-            <span className="text-[11px] text-destructive mt-1 block">
+            <span className="mt-1 block text-sm font-semibold text-destructive">
               {t("bank.err.invalidIfsc")}
             </span>
           )}
@@ -250,23 +250,17 @@ export function BankDetailsCard({ isSandboxDemo = false, className = "" }: BankD
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1">
             <div className="rounded-xl bg-card border border-border p-2">
-              <span className="text-muted-foreground block text-[10px]">
-                {t("bank.field.holder")}
-              </span>
+              <span className="block text-xs text-muted-foreground">{t("bank.field.holder")}</span>
               <span className="font-bold text-foreground truncate block">{holderName}</span>
             </div>
             <div className="rounded-xl bg-card border border-border p-2">
-              <span className="text-muted-foreground block text-[10px]">
-                {t("bank.field.masked")}
-              </span>
+              <span className="block text-xs text-muted-foreground">{t("bank.field.masked")}</span>
               <span className="font-mono font-bold text-foreground block">
                 {getMaskedAccount(accountNumber)}
               </span>
             </div>
             <div className="rounded-xl bg-card border border-border p-2">
-              <span className="text-muted-foreground block text-[10px]">
-                {t("bank.field.ifsc")}
-              </span>
+              <span className="block text-xs text-muted-foreground">{t("bank.field.ifsc")}</span>
               <span className="font-mono font-bold text-foreground block">{ifscCode}</span>
             </div>
           </div>

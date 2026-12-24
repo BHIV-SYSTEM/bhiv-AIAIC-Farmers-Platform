@@ -178,7 +178,7 @@ function LocalOrdersPage() {
             <button
               type="button"
               onClick={() => query.refetch()}
-              className="mt-4 rounded-xl bg-destructive px-4 py-2 text-sm font-bold text-destructive-foreground hover:opacity-90"
+              className="mt-4 rounded-xl bg-destructive px-4 py-2 text-base font-bold text-destructive-foreground hover:opacity-90"
             >
               {t("result.retry")}
             </button>
@@ -237,7 +237,7 @@ function OrderCard({ order }: { order: ProduceOrder }) {
               {t(`order.status.${order.status}`)}
             </span>
             {order.isSandboxDemo && (
-              <span className="rounded-full bg-warning-soft border border-warning/50 text-foreground px-2 py-0.5 text-[11px] font-bold shrink-0">
+              <span className="rounded-full bg-warning-soft border border-warning/50 text-foreground px-2 py-0.5 text-xs font-bold shrink-0">
                 {t("common.demoSandbox")}
               </span>
             )}
@@ -288,7 +288,7 @@ function OrderCard({ order }: { order: ProduceOrder }) {
           <Truck className="size-3.5 mt-0.5 shrink-0 text-muted-foreground" />
           <div className="min-w-0">
             <span>2. Transport: - ₹{order.estimatedTransportCost.toLocaleString("en-IN")}</span>
-            <span className="text-[10px] text-muted-foreground block">
+            <span className="text-xs text-muted-foreground block">
               ({t("financial.transport.statusEstimated")})
             </span>
           </div>

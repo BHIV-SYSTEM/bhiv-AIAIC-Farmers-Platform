@@ -1,15 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import {
-  AlertCircle,
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Info,
-  Loader2,
-  Sparkles,
-  Tag,
-} from "lucide-react";
+import { AlertCircle, ArrowLeft, CheckCircle2, Info, Loader2, Sparkles, Tag } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
@@ -236,7 +227,6 @@ function LocalNewListingPage() {
               className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground hover:bg-primary/90 sm:min-h-14 sm:rounded-2xl sm:px-5 sm:text-lg"
             >
               <span>{t("listing.viewMatches")}</span>
-              <ChevronRight className="size-4 sm:size-5" />
             </button>
             <button
               type="button"

@@ -135,9 +135,7 @@ export function PaymentStatusStepper({ order, className = "" }: PaymentStatusSte
             >
               <div>
                 <div className="flex items-center justify-between gap-1.5">
-                  <span className="text-[11px] font-bold text-muted-foreground">
-                    Step {idx + 1}
-                  </span>
+                  <span className="text-xs font-bold text-muted-foreground">Step {idx + 1}</span>
                   {step.isCompleted ? (
                     <CheckCircle2 className="size-4 text-primary shrink-0" />
                   ) : step.isActive ? (
@@ -173,7 +171,7 @@ export function PaymentStatusStepper({ order, className = "" }: PaymentStatusSte
                 </p>
               </div>
 
-              <p className="mt-2 text-[11px] text-muted-foreground leading-tight border-t border-border/40 pt-2">
+              <p className="mt-2 text-xs text-muted-foreground leading-tight border-t border-border/40 pt-2">
                 {step.detail}
               </p>
             </div>

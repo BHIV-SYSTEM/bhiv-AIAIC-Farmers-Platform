@@ -483,3 +483,13 @@ export function sellShown(read: {
   const holds = a.available ? Boolean(a.summary?.action || a.short_list) : Boolean(a.reason);
   return holds ? { show: "answer", answer: a } : { show: "empty" };
 }
+
+/**
+ * WHERE TO SELL OPENS ON HER ANSWER, ITS DECISION FIRST (push D2's check, D2-1, 25 Dec 2026): when the page opened on its
+ * answer step (her place and crop known: a returning farmer, or a link that names them) and she has opened no other step
+ * since (`moved`), its board stands directly under her header, and the page's band, title, steps and reasons follow it.
+ * Once she opens a step, her steps come first again, where she works, for the rest of the visit: the page never moves its
+ * parts under her finger twice.
+ */
+export const sellAnswerFirst = (open: string | null, moved: boolean): boolean =>
+  open === "answer" && !moved;

@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   Banknote,
   CheckCheck,
-  ChevronRight,
   Clock,
   ClipboardList,
   Handshake,
@@ -83,7 +82,9 @@ import { cn } from "@/lib/utils";
  *
  * THE TASK'S FLOORS, IN CSS PIXELS WHATEVER THE ROOT SIZE: the app's root font is 15.1 px on a 360 px phone
  * (`styles.css`: `clamp(15px, 4.2vw, 18px)`), so `min-h-12` is 45 px there. Every control THIS PAGE draws is at least 48 px
- * tall and every word at least 16 px (`TARGET`, `BODY`), written as styles, so a test can read them on each element. The
+ * tall and every word at least 16 px (`TARGET`, `BODY`), written as styles, so a test can read them on each element; the
+ * one press on chilli (Try again) says its 19 px bold in its classes (`text-base`), as her look reads a label on a fill
+ * there (push D2's check, D2-8: white on chilli is 6.37:1, so its words are large text). The
  * app's shell around it (the top bar, the bottom bar, the footer) is not this page's: it keeps the root's sizes (the
  * audit's D1, the design owner's).
  *
@@ -249,14 +250,9 @@ function feeLine(
   return `${t(key, { pct: fee.pct ?? "—" })}: ${rupees(fee.amount)}`;
 }
 
-/** A press's words, then its arrow: an icon and words, never an icon alone. */
+/** A press's words, whole: no arrow after them (push D2's check, D2-9: the words say what happens). */
 function Go({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <span className="min-w-0 break-words">{children}</span>
-      <ChevronRight aria-hidden className="size-5 shrink-0" />
-    </>
-  );
+  return <span className="min-w-0 break-words">{children}</span>;
 }
 
 // ------------------------------------------------------------------------------------------------ her items
@@ -645,7 +641,6 @@ function TaskInner({
           </span>
         ) : null}
       </span>
-      <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
     </>
   );
 }
@@ -902,9 +897,9 @@ export function TodayHome() {
                       onClick={() => void mine.refetch()}
                       className={cn(
                         PRESS,
-                        "bg-destructive font-extrabold text-destructive-foreground",
+                        "bg-destructive text-base font-extrabold text-destructive-foreground",
                       )}
-                      style={PRESS_STYLE}
+                      style={TARGET}
                     >
                       <RefreshCw aria-hidden className="size-5 shrink-0" />
                       {t("aiaic.retry")}

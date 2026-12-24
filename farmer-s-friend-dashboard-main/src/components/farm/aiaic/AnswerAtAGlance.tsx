@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, IndianRupee, MapPin, Sprout, Truck, Warehouse } from "lucide-react";
+import { IndianRupee, MapPin, Sprout, Truck, Warehouse } from "lucide-react";
 
 import type { PriceCompare } from "@/lib/aiaic-analysis";
 import { away, useStorageVerdict } from "@/lib/aiaic-storage";
@@ -117,7 +117,6 @@ export function AnswerAtAGlance({
             data-testid="glance-sell-where-link"
           >
             {t("aiaic.sellwhere.link")}
-            <ArrowRight aria-hidden className="size-4 shrink-0" />
           </Link>
         </div>
         <div className="rounded-xl border-2 border-family-storage/50 bg-card p-3">
@@ -167,7 +166,6 @@ export function AnswerAtAGlance({
             data-testid="glance-storage-link"
           >
             {t("aiaic.store.open")}
-            <ArrowRight aria-hidden className="size-4 shrink-0" />
           </Link>
         </div>
       </div>

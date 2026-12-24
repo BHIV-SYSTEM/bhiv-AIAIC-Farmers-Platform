@@ -22,7 +22,6 @@ import { adviceKey } from "@/lib/my-location";
 import {
   AlertTriangle,
   ArrowLeft,
-  ArrowRight,
   Clock,
   FileWarning,
   Info,
@@ -401,7 +400,6 @@ export function ItemDetail({
           >
             <Warehouse aria-hidden className="size-5 shrink-0" />
             <span className="min-w-0 break-words">{t("aiaic.store.open")}</span>
-            <ArrowRight aria-hidden className="size-5 shrink-0" />
           </Link>
         ) : null}
 
