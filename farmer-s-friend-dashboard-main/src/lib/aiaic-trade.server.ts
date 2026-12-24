@@ -21,6 +21,7 @@ import {
   resolveBaseUrl,
   signInAllowed,
 } from "./aiaic-base.server";
+import { sellWhereShown, type SellLang, type SellWhere } from "./aiaic-sell";
 import {
   askerHeaders,
   deviceId,
@@ -1309,6 +1310,35 @@ export async function storagePlan(q: StorageAsk): Promise<AiaicResult<StoragePla
   return keptTransport(`storage-plan:${JSON.stringify(query)}`, () =>
     call<StoragePlan>({ path: "/storage/plan", query, as: "person" }),
   );
+}
+
+/** The boxes her where-to-sell page sends (AIAIC's `SellWhereIn`): her crop and district, her quantity when she gave one. */
+export type SellAsk = {
+  crop: string;
+  district: string;
+  state: string;
+  lang: SellLang;
+  quantity_q?: number | undefined;
+};
+
+/**
+ * POST /farmer/sell-where: where to sell, with AIAIC's short list (push 5, contract section 48). A read: it changes nothing of
+ * hers (AIAIC records its decision, as for every answer), sent with only its declared boxes and with who asked, kept for a
+ * while like the storage plan (the same question on the same day's prices is the same answer, and is not recorded twice),
+ * and kept to what the page shows (`sellWhereShown`): the engine's working stays here.
+ */
+export async function sellWhere(q: SellAsk): Promise<AiaicResult<SellWhere>> {
+  const body = {
+    crop: q.crop,
+    district: q.district,
+    state: q.state,
+    lang: q.lang,
+    ...(q.quantity_q ? { quantity_q: q.quantity_q } : {}),
+  };
+  const read = await keptTransport(`sell-where:${JSON.stringify(body)}`, () =>
+    call<unknown>({ path: "/farmer/sell-where", method: "POST", body, as: "person", read: true }),
+  );
+  return read.ok ? { ok: true, data: sellWhereShown(read.data, q.lang) } : read;
 }
 
 const NEARBY_KEYS = [
