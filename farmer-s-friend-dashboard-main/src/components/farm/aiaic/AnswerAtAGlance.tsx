@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  *   - STORE AT: the warehouse the storage verdict names (name, operator), its farmer rate a month, how far, and the
  *     verdict's word.
  * A part AIAIC has not answered is said so, never guessed; nothing at all when neither part has an answer. The storage tile
- * leads to the storage page, with this crop and district (31 Oct 2026).
+ * leads to the storage page, with this crop and district (31 Oct 2026); the Sell at tile to where to sell (push 5, 24 Dec 2026).
  */
 export function AnswerAtAGlance({
   crop,
@@ -105,6 +105,20 @@ export function AnswerAtAGlance({
           ) : (
             <p className="mt-1 text-sm text-muted-foreground">{t("aiaic.glance.no_sell")}</p>
           )}
+          <Link
+            to="/sell-where"
+            search={{
+              region: district,
+              crop,
+              ...(state ? { state } : {}),
+              ...(taluka ? { taluka } : {}),
+            }}
+            className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl border-2 border-primary/40 px-3 text-sm font-bold text-primary hover:bg-muted"
+            data-testid="glance-sell-where-link"
+          >
+            {t("aiaic.sellwhere.link")}
+            <ArrowRight aria-hidden className="size-4 shrink-0" />
+          </Link>
         </div>
         <div className="rounded-xl border-2 border-violet-700/30 bg-card p-3">
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-violet-800">

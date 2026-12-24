@@ -4,6 +4,7 @@ import {
   Camera,
   ChevronRight,
   ListChecks,
+  MapPin,
   RotateCcw,
   Warehouse,
 } from "lucide-react";
@@ -101,6 +102,24 @@ function Home() {
         }`}
       >
         {t("home.cta")}
+      </Link>
+
+      {/* Where to sell, step by step (push 5): a saved farm opens straight on its answer */}
+      <Link
+        to="/sell-where"
+        className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 border-primary/40 bg-card px-4 py-2.5 transition-colors hover:bg-secondary sm:min-h-16 sm:rounded-3xl"
+        data-testid="home-sell-where-link"
+      >
+        <MapPin aria-hidden className="size-6 shrink-0 text-primary sm:size-7" />
+        <span className="min-w-0 flex-1">
+          <span className="block break-words text-lg font-extrabold text-foreground sm:text-xl">
+            {t("aiaic.sellwhere.title")}
+          </span>
+          <span className="block break-words text-sm text-muted-foreground sm:text-base">
+            {t("aiaic.sellwhere.home_tip")}
+          </span>
+        </span>
+        <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
       </Link>
 
       {/* Store or sell now, step by step: a saved farm opens straight on its answer */}
