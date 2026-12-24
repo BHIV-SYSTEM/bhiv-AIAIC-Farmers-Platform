@@ -747,6 +747,147 @@ test("SW15 the ways to the page: her home, the answer at a glance's Sell at, and
     ok(DICTS[lang]["aiaic.sellwhere.link"], `${lang}: its words`);
 });
 
+// ------------------------------------------------------------------------- E. what the walk of 24 Dec found
+
+/** A word of the page, its {slots} filled. */
+const wordsOf = (lang: "en" | "mr" | "hi", key: string, slots: Record<string, string> = {}) => {
+  const words = DICTS[lang][key];
+  ok(words, `${lang}: words for ${key}`);
+  return Object.entries(slots).reduce((s, [k, v]) => s.replaceAll(`{${k}}`, v), words);
+};
+/** A row's head, as read: its tags, its name and its distance, up to its first figure (the price). */
+const headOf = (row: string) => {
+  const text = plain(row);
+  const at = text.indexOf("₹");
+  return at >= 0 ? text.slice(0, at) : text;
+};
+
+test("SW16 a mandi's distance is its own only where AIAIC placed the mandi; one placed only at its district's centre is never '0 km'; a trip AIAIC could not estimate says AIAIC's reason; a trip's range reads as the trip card's", async () => {
+  for (const name of ["onion_nashik_en", "onion_nashik_mr", "onion_nashik_hi"] as const) {
+    const { html, raw, lang } = await answerPage(name);
+    const rows: Raw[] = raw["short_list"]["rows"];
+    const listed = allOf(partOf(html, "sell-list", "sell-all"), "sell-row");
+    const rowOf = (mandi: string) => listed.find((x) => x.includes(`data-mandi="${esc(mandi)}"`));
+    // AIAIC's own case: a mandi standing in at its district's centre, in her district, its trip not estimated
+    const stand = rows.find((r) => r["listed"] && r["located_by"] === "district_centre");
+    ok(stand, `${name}: the recording holds a mandi placed only at its district's centre`);
+    assert.equal(stand["straight_km"], null, name);
+    assert.equal(stand["district_km"], 0, name);
+    assert.equal(stand["trip_not_estimated"], "mandi_not_placed", name);
+    const at = rowOf(stand["mandi"]) ?? "";
+    ok(
+      !headOf(at).includes(wordsOf(lang, "aiaic.sellwhere.chart.km", { km: "0" })),
+      `${name}: ${stand["mandi"]} is never 0 km`,
+    );
+    ok(
+      headOf(at).includes(wordsOf(lang, "aiaic.sellwhere.km.own_district")),
+      `${name}: ${stand["mandi"]} in her district, said`,
+    );
+    ok(
+      plain(partOf(at, "sell-row-no-trip")).includes(
+        wordsOf(lang, "aiaic.sellwhere.row.no_trip.mandi_not_placed"),
+      ),
+      `${name}: why no trip, AIAIC's reason`,
+    );
+    // a mandi AIAIC placed: its own distance, as AIAIC measured it
+    const placed = rows.find((r) => r["listed"] && r["straight_km"] !== null);
+    ok(
+      headOf(rowOf(placed["mandi"]) ?? "").includes(
+        wordsOf(lang, "aiaic.sellwhere.chart.km", {
+          km: String(Math.round(placed["straight_km"])),
+        }),
+      ),
+      `${name}: ${placed["mandi"]} its own distance`,
+    );
+    // the whole list: a mandi of another district with no place of its own says the distance between district centres
+    const far = rows.find((r) => r["straight_km"] === null && (r["district_km"] ?? 0) > 0);
+    ok(far, `${name}: the recording holds one`);
+    const farRow =
+      allOf(partOf(html, "sell-all"), "sell-all-row").find((x) =>
+        x.includes(`data-mandi="${esc(far["mandi"])}"`),
+      ) ?? "";
+    const km = String(Math.round(far["district_km"]));
+    ok(
+      headOf(farRow).includes(wordsOf(lang, "aiaic.sellwhere.km.districts", { km })),
+      `${name}: ${far["mandi"]} between district centres, said`,
+    );
+    // a trip's range: as the trip card writes one (`TripWaysTiles`), so one page reads one way
+    const trip = rows.find((r) => r["listed"] && r["trip_per_q"]);
+    ok(
+      plain(partOf(rowOf(trip["mandi"]) ?? "", "sell-row-trip")).includes(
+        `${rupees(trip["trip_per_q"]["low"])} – ${rupees(trip["trip_per_q"]["high"])}`,
+      ),
+      `${name}: ${trip["mandi"]} its trip as a range`,
+    );
+  }
+  // her nearest, too near to measure (AIAIC's own case): said in AIAIC's reason
+  const ahil = await answerPage("onion_ahilyanagar_en");
+  const near = ahil.raw["short_list"]["rows"].find((r: Raw) => r["is_nearest"]);
+  const nearRow =
+    allOf(ahil.html, "sell-row").find((x) => x.includes(`data-mandi="${esc(near["mandi"])}"`)) ??
+    "";
+  ok(
+    plain(partOf(nearRow, "sell-row-no-trip")).includes(
+      wordsOf("en", "aiaic.sellwhere.row.no_trip.too_near_to_measure"),
+    ),
+    "too near to measure, said",
+  );
+  // the chart keeps the same rule: the same real point with its own distance taken away (a variation made here, said so)
+  const { SellDayChart } = await import("../src/components/farm/aiaic/sell/SellDayChart");
+  const { answer } = await shown("onion_nashik_en");
+  const chart = answer.short_list?.chart;
+  ok(chart, "the chart");
+  const nearby = chart.nearby[0];
+  ok(nearby && nearby.straight_km !== null && nearby.district_km === 0, "a nearby point placed");
+  const unplaced = { ...chart, nearby: [{ ...nearby, straight_km: null }] };
+  const drawn = page(
+    createElement(SellDayChart, { chart: unplaced, priceDay: "2026-09-24", limitKm: 150 }),
+  );
+  const point =
+    allOf(drawn, "sell-chart-point").find((x) => x.includes(`data-mandi="${esc(nearby.mandi)}"`)) ??
+    "";
+  ok(!plain(point).includes(wordsOf("en", "aiaic.sellwhere.chart.km", { km: "0" })), "never 0 km");
+  ok(
+    plain(point).includes(wordsOf("en", "aiaic.sellwhere.km.own_district")),
+    "in her district, said",
+  );
+});
+
+test("SW17 the board names the crop as her app does, '{crop}: ...', so no word of Marathi or Hindi must agree with the crop's gender", async () => {
+  for (const lang of ["en", "mr", "hi"] as const) {
+    const words = DICTS[lang]["aiaic.sellwhere.board.title"] ?? "";
+    ok(words.startsWith("{crop}: "), `${lang}: "${words}"`);
+  }
+  for (const name of ["onion_nashik_mr", "soybean_betul_hi"] as const) {
+    const { html, lang } = await answerPage(name, { cropName: "CROP" });
+    ok(
+      plain(partOf(html, "sell-board", "sell-verdict")).includes(
+        wordsOf(lang, "aiaic.sellwhere.board.title", { crop: "CROP" }),
+      ),
+      `${name}: the board's title`,
+    );
+  }
+});
+
+test("SW18 the trip card under the answer is said to measure from her own place, while AIAIC's list measures from her district's centre; no card, no line", async () => {
+  for (const name of ["onion_nashik_en", "onion_nashik_mr", "onion_nashik_hi"] as const) {
+    const card = createElement("div", { "data-testid": "trip-card-stand-in" });
+    const { html, lang } = await answerPage(name, { trip: card });
+    assert.equal(count(html, "sell-trip-note"), 1, `${name}: one line`);
+    ok(
+      plain(partOf(html, "sell-trip-note")).includes(wordsOf(lang, "aiaic.sellwhere.trip_note")),
+      `${name}: its words`,
+    );
+    ok(
+      html.indexOf('data-testid="sell-trip-note"') <
+        html.indexOf('data-testid="trip-card-stand-in"'),
+      `${name}: above the card`,
+    );
+    const bare = await answerPage(name);
+    assert.equal(count(bare.html, "sell-trip-note"), 0, `${name}: no card, no line`);
+  }
+});
+
 // ------------------------------------------------------------------------------------------------ run
 
 async function main() {

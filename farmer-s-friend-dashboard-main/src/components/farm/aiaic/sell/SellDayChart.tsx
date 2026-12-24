@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { wholeRupees } from "../storage/storage-chart";
-import { axisMax, barPct, chartRows, type ChartRow } from "./sell-chart";
+import { axisMax, barPct, chartRows, distanceOf, type ChartRow } from "./sell-chart";
 
 /*
  * THE DAY'S PRICES, ONE CHART (push 5, 24 Dec 2026; AIAIC's `short_list.chart`: the highest price of the day, her nearby
@@ -45,12 +45,12 @@ export function SellDayChart({
   const sourceName = ownName ?? source?.name ?? null;
   const day = dayLabel(priceDay ?? rows.find((r) => r.day)?.day ?? null, lang);
   const beyondAny = priced.some((r) => !r.within_limit);
-  const said = (r: ChartRow) =>
-    !r.within_limit
-      ? t("aiaic.sellwhere.chart.beyond", { km: String(limitKm ?? "") })
-      : r.km !== null
-        ? t("aiaic.sellwhere.chart.km", { km: String(Math.round(r.km)) })
-        : "";
+  // beyond her limit: said as that; else the distance AIAIC holds, said as what it is (never a district's as the mandi's)
+  const said = (r: ChartRow) => {
+    if (!r.within_limit) return t("aiaic.sellwhere.chart.beyond", { km: String(limitKm ?? "") });
+    const d = distanceOf(r);
+    return d ? t(d.key, d.km ? { km: d.km } : {}) : "";
+  };
   return (
     <section
       className="space-y-3 rounded-3xl border-2 border-border bg-card p-4 sm:p-5"

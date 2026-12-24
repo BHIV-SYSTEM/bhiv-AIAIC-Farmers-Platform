@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 
 import { wholeRupees } from "../storage/storage-chart";
 import { SellDayChart } from "./SellDayChart";
+import { distanceOf } from "./sell-chart";
 
 /*
  * THE ANSWER TO "WHERE SHOULD I SELL?" (push 5, 24 Dec 2026; the farmers' new direction, the signboard: the decision board
@@ -36,7 +37,8 @@ import { SellDayChart } from "./SellDayChart";
  *   3. The mandis worth her trip: AIAIC's rule in one dated line, each listed mandi with its price, AIAIC's trip estimate and
  *      what she keeps; "see all" one tap away, AIAIC's own count in its own sentence, every mandi with why it is held back.
  *   4. Is the longer trip worth it: AIAIC's trade-off and the engine's break-even, its sentences in order.
- *   5. The trip on a map (the page's transport card, passed in), then one Details with AIAIC's reasons, sources and limits.
+ *   5. The trip on a map (the page's transport card, passed in, under one line on where each trip is measured from), then
+ *      one Details with AIAIC's reasons, sources and limits.
  *
  * DISPLAY AFTER THE DECISION: every decision, sentence and figure is AIAIC's; the rows keep AIAIC's order; the decision's id
  * is carried as AIAIC sent it. This file adds only the frame's few words.
@@ -48,8 +50,14 @@ const ROW_TAGS = [
   ["is_nearest", "aiaic.sellwhere.row.tag.nearest"],
 ] as const;
 
-/** A row's distance as AIAIC measured it: from the mandi's own town where it holds one, else between district centres. */
-const kmOf = (r: SellRow) => r.straight_km ?? r.district_km;
+/** A trip's range, written as her trip card writes one (`TripWaysTiles`): one figure when both ends are the same. */
+const rangeOf = (low: number, high: number) =>
+  wholeRupees(low) === wholeRupees(high)
+    ? wholeRupees(low)
+    : `${wholeRupees(low)} – ${wholeRupees(high)}`;
+
+/** AIAIC's reason for a trip it could not estimate, in the page's words where it has them. */
+const NO_TRIP_SAID = new Set(["mandi_not_placed", "too_near_to_measure"]);
 
 function RowFigures({ row }: { row: SellRow }) {
   const { t } = useI18n();
@@ -68,20 +76,19 @@ function RowFigures({ row }: { row: SellRow }) {
         <dt className="font-semibold text-muted-foreground">{t("aiaic.sellwhere.row.trip")}</dt>
         {row.trip_per_q ? (
           <dd
-            className="text-base font-bold tabular-nums text-foreground"
+            className="text-sm font-bold tabular-nums text-foreground"
             data-testid="sell-row-trip"
           >
-            {t("aiaic.sellwhere.row.range", {
-              low: wholeRupees(row.trip_per_q.low),
-              high: wholeRupees(row.trip_per_q.high),
-            })}
+            {rangeOf(row.trip_per_q.low, row.trip_per_q.high)}
           </dd>
         ) : (
           <dd
             className="text-sm font-semibold text-muted-foreground"
             data-testid="sell-row-no-trip"
           >
-            {t("aiaic.sellwhere.row.no_trip")}
+            {row.trip_not_estimated && NO_TRIP_SAID.has(row.trip_not_estimated)
+              ? t(`aiaic.sellwhere.row.no_trip.${row.trip_not_estimated}`)
+              : t("aiaic.sellwhere.row.no_trip")}
           </dd>
         )}
       </div>
@@ -100,7 +107,7 @@ function RowFigures({ row }: { row: SellRow }) {
 
 function RowHead({ row }: { row: SellRow }) {
   const { t } = useI18n();
-  const km = kmOf(row);
+  const distance = distanceOf(row);
   const tags = ROW_TAGS.filter(([k]) => row[k]);
   return (
     <div className="space-y-1">
@@ -124,10 +131,10 @@ function RowHead({ row }: { row: SellRow }) {
       ) : null}
       <p className="break-words text-base font-extrabold text-foreground">
         {row.mandi_shown}
-        {km !== null ? (
+        {distance ? (
           <span className="text-sm font-semibold text-muted-foreground">
             {" "}
-            · {t("aiaic.sellwhere.chart.km", { km: String(Math.round(km)) })}
+            · {t(distance.key, distance.km ? { km: distance.km } : {})}
           </span>
         ) : null}
       </p>
@@ -547,7 +554,18 @@ export function SellWhereAnswer({
       )}
       <MandiList answer={answer} />
       <TradeOff answer={answer} />
-      {trip}
+      {trip ? (
+        <div className="space-y-2">
+          {/* one page, one trip: AIAIC's list measures from her district's centre, her trip card from her own place */}
+          <p
+            className="break-words text-sm font-semibold text-muted-foreground"
+            data-testid="sell-trip-note"
+          >
+            {t("aiaic.sellwhere.trip_note")}
+          </p>
+          {trip}
+        </div>
+      ) : null}
       <Details answer={answer} />
     </div>
   );

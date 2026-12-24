@@ -972,7 +972,7 @@ export const AIAIC_EN: Dict = {
   "aiaic.sellwhere.empty": "AIAIC sent nothing to show for this crop and district.",
   "aiaic.sellwhere.no_list":
     "AIAIC could not make the list of mandis this time; its answer above stands.",
-  "aiaic.sellwhere.board.title": "Where to sell your {crop} today",
+  "aiaic.sellwhere.board.title": "{crop}: where to sell today",
   "aiaic.sellwhere.board.title_plain": "Where to sell today",
   "aiaic.sellwhere.board.price": "{price} a quintal there, before your costs",
   "aiaic.sellwhere.board.keep": "About {keep} a quintal left after the trip, by our estimate",
@@ -997,8 +997,11 @@ export const AIAIC_EN: Dict = {
   "aiaic.sellwhere.row.price": "Price",
   "aiaic.sellwhere.row.trip": "Trip",
   "aiaic.sellwhere.row.keep": "You keep",
-  "aiaic.sellwhere.row.range": "{low} to {high}",
   "aiaic.sellwhere.row.no_trip": "Not estimated",
+  "aiaic.sellwhere.row.no_trip.mandi_not_placed": "Its place is not known",
+  "aiaic.sellwhere.row.no_trip.too_near_to_measure": "Too near to measure",
+  "aiaic.sellwhere.km.districts": "{km} km between district centres",
+  "aiaic.sellwhere.km.own_district": "in your district",
   "aiaic.sellwhere.row.tag.nearest": "Your nearest",
   "aiaic.sellwhere.row.tag.choice": "AIAIC's answer",
   "aiaic.sellwhere.row.tag.best": "Leaves you the most",
@@ -1007,6 +1010,8 @@ export const AIAIC_EN: Dict = {
   "aiaic.sellwhere.held.other_day": "No price that day",
   "aiaic.sellwhere.held.other_variety": "Another variety that day",
   "aiaic.sellwhere.trade.title": "Is the longer trip worth it?",
+  "aiaic.sellwhere.trip_note":
+    "The list above measures every trip from your district's centre; this card measures from the taluka or the place you give.",
   "aiaic.sellwhere.details": "Details: AIAIC's reasons, sources and limits",
   "aiaic.sellwhere.none.title": "No mandi to compare within your limit",
   // THE STEP KIT'S OWN WORDS (R2-3 lane A, 12 Nov 2026; DESIGN_UPDATE C.11): `kit/StepFlow.tsx`. The hidden ones
@@ -2887,7 +2892,7 @@ export const AIAIC_MR: Dict = {
   "aiaic.sellwhere.empty": "या पिकासाठी आणि जिल्ह्यासाठी AIAIC ने दाखवण्यासारखे काही पाठवले नाही.",
   "aiaic.sellwhere.no_list":
     "या वेळी AIAIC बाजार समित्यांची यादी बनवू शकले नाही; वरचे उत्तर कायम आहे.",
-  "aiaic.sellwhere.board.title": "तुमचे {crop} आज कुठे विकावे",
+  "aiaic.sellwhere.board.title": "{crop}: आज कुठे विकावे",
   "aiaic.sellwhere.board.title_plain": "आज कुठे विकावे",
   "aiaic.sellwhere.board.price": "तिथे {price} प्रति क्विंटल, तुमच्या खर्चापूर्वी",
   "aiaic.sellwhere.board.keep":
@@ -2913,8 +2918,11 @@ export const AIAIC_MR: Dict = {
   "aiaic.sellwhere.row.price": "भाव",
   "aiaic.sellwhere.row.trip": "फेरी",
   "aiaic.sellwhere.row.keep": "हाती राहतात",
-  "aiaic.sellwhere.row.range": "{low} ते {high}",
   "aiaic.sellwhere.row.no_trip": "अंदाज नाही",
+  "aiaic.sellwhere.row.no_trip.mandi_not_placed": "ठिकाण माहीत नाही",
+  "aiaic.sellwhere.row.no_trip.too_near_to_measure": "मोजण्याइतके दूर नाही",
+  "aiaic.sellwhere.km.districts": "जिल्हा केंद्रांमध्ये {km} किमी",
+  "aiaic.sellwhere.km.own_district": "तुमच्या जिल्ह्यात",
   "aiaic.sellwhere.row.tag.nearest": "सर्वात जवळची",
   "aiaic.sellwhere.row.tag.choice": "AIAIC चे उत्तर",
   "aiaic.sellwhere.row.tag.best": "हाती सर्वाधिक",
@@ -2923,6 +2931,8 @@ export const AIAIC_MR: Dict = {
   "aiaic.sellwhere.held.other_day": "त्या दिवशी भाव नाही",
   "aiaic.sellwhere.held.other_variety": "त्या दिवशी दुसरे वाण",
   "aiaic.sellwhere.trade.title": "लांबची फेरी फायद्याची आहे का?",
+  "aiaic.sellwhere.trip_note":
+    "वरची यादी प्रत्येक फेरी तुमच्या जिल्ह्याच्या केंद्रापासून मोजते; हे कार्ड तुम्ही दिलेल्या तालुक्यापासून किंवा ठिकाणापासून मोजते.",
   "aiaic.sellwhere.details": "तपशील: AIAIC ची कारणे, स्रोत आणि मर्यादा",
   "aiaic.sellwhere.none.title": "तुमच्या मर्यादेत तुलना करण्यासाठी बाजार समिती नाही",
   // THE STEP KIT'S OWN WORDS (R2-3 lane A): DRAFTS for a native reader, the hidden ones (Error:, done, now, not yet)
@@ -4790,7 +4800,7 @@ export const AIAIC_HI: Dict = {
   "aiaic.sellwhere.failed": "कहाँ बेचें का जवाब नहीं मिल सका।",
   "aiaic.sellwhere.empty": "इस फ़सल और ज़िले के लिए AIAIC ने दिखाने लायक कुछ नहीं भेजा।",
   "aiaic.sellwhere.no_list": "इस बार AIAIC मंडियों की सूची नहीं बना सका; ऊपर का जवाब कायम है।",
-  "aiaic.sellwhere.board.title": "आज अपनी {crop} कहाँ बेचें",
+  "aiaic.sellwhere.board.title": "{crop}: आज कहाँ बेचें",
   "aiaic.sellwhere.board.title_plain": "आज कहाँ बेचें",
   "aiaic.sellwhere.board.price": "वहाँ {price} प्रति क्विंटल, आपके खर्च से पहले",
   "aiaic.sellwhere.board.keep":
@@ -4816,8 +4826,11 @@ export const AIAIC_HI: Dict = {
   "aiaic.sellwhere.row.price": "भाव",
   "aiaic.sellwhere.row.trip": "फेरा",
   "aiaic.sellwhere.row.keep": "हाथ में बचते",
-  "aiaic.sellwhere.row.range": "{low} से {high}",
   "aiaic.sellwhere.row.no_trip": "अनुमान नहीं",
+  "aiaic.sellwhere.row.no_trip.mandi_not_placed": "जगह पता नहीं",
+  "aiaic.sellwhere.row.no_trip.too_near_to_measure": "नापने के लिए बहुत पास",
+  "aiaic.sellwhere.km.districts": "ज़िला केंद्रों के बीच {km} किमी",
+  "aiaic.sellwhere.km.own_district": "आपके ज़िले में",
   "aiaic.sellwhere.row.tag.nearest": "सबसे नज़दीकी",
   "aiaic.sellwhere.row.tag.choice": "AIAIC का जवाब",
   "aiaic.sellwhere.row.tag.best": "हाथ में सबसे ज़्यादा",
@@ -4826,6 +4839,8 @@ export const AIAIC_HI: Dict = {
   "aiaic.sellwhere.held.other_day": "उस दिन भाव नहीं",
   "aiaic.sellwhere.held.other_variety": "उस दिन दूसरी किस्म",
   "aiaic.sellwhere.trade.title": "क्या लंबा फेरा फ़ायदेमंद है?",
+  "aiaic.sellwhere.trip_note":
+    "ऊपर की सूची हर फेरा आपके ज़िले के केंद्र से नापती है; यह कार्ड आपके दिए तालुके या जगह से नापता है।",
   "aiaic.sellwhere.details": "विवरण: AIAIC के कारण, स्रोत और सीमाएँ",
   "aiaic.sellwhere.none.title": "आपकी सीमा में तुलना के लिए कोई मंडी नहीं",
   // THE STEP KIT'S OWN WORDS (R2-3 lane A): DRAFTS for a native reader, the hidden ones (Error:, done, now, not yet)

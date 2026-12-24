@@ -11,8 +11,10 @@ export type ChartRow = {
   roles: ChartRole[];
   price_per_q: number | null;
   within_limit: boolean;
-  /** The distance AIAIC measured: from each mandi's own town where it holds one, else between district centres. */
-  km: number | null;
+  /** AIAIC's straight line from her district's centre to the mandi's own town (null: AIAIC did not place the mandi). */
+  straight_km: number | null;
+  /** AIAIC's distance between the two districts' centres (0: her own district): never the mandi's own. */
+  district_km: number | null;
   missing: SellPoint["missing"];
   text: string | null;
   lang: string | null;
@@ -47,7 +49,8 @@ export function chartRows(chart: ShortList["chart"]): ChartRow[] {
       roles: [p.role],
       price_per_q: p.price_per_q,
       within_limit: p.within_limit,
-      km: p.straight_km ?? p.district_km,
+      straight_km: p.straight_km,
+      district_km: p.district_km,
       missing: p.missing,
       text: p.text,
       lang: p.lang,
@@ -79,3 +82,25 @@ export function axisMax(highest: number): number {
 /** A bar's length, in per cent of the axis (two decimals). */
 export const barPct = (price: number, top: number): number =>
   Number(((price / top) * 100).toFixed(2));
+
+/** A mandi's distance as words to say: a key of the page's words and its figure. */
+export type Distance = { key: string; km?: string };
+
+/**
+ * A mandi's distance as AIAIC holds it: its own (the straight line from her district's centre) only where AIAIC placed
+ * the mandi; one AIAIC placed only at its district's centre has no distance of its own (AIAIC's rule,
+ * `costs/short_list.py`), so only the distance between the two districts' centres is said as that, or "in your district"
+ * when it is her own: never "0 km" (the walk of 24 Dec 2026 found APMC Devala shown at 0 km).
+ */
+export function distanceOf(p: {
+  straight_km: number | null;
+  district_km: number | null;
+}): Distance | null {
+  if (p.straight_km !== null)
+    return { key: "aiaic.sellwhere.chart.km", km: String(Math.round(p.straight_km)) };
+  if (p.district_km === null) return null;
+  const km = Math.round(p.district_km);
+  return km > 0
+    ? { key: "aiaic.sellwhere.km.districts", km: String(km) }
+    : { key: "aiaic.sellwhere.km.own_district" };
+}
