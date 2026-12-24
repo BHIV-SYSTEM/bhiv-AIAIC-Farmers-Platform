@@ -1,0 +1,4 @@
+# AIAIC stores every file byte for byte (its .gitattributes: `* -text`). Most of its recordings hold LF, which this
+# checkout's core.autocrlf stores as LF too. This one holds CRLF in AIAIC's blob: kept byte for byte here, so the copy
+# is AIAIC's file by blob id on every machine (copied_from_aiaic.json; tests/aiaic_copies_suite.ts).
+places_districts_mh_en.json -text
