@@ -5,7 +5,10 @@ page (`/sell-where`) reads AIAIC's `POST /farmer/sell-where` and draws its `shor
 worth her trip, the rule and its cut-off, the full list one tap away, the day's chart, the trade-off). AIAIC's own
 recordings of that route (`aiaic-frontend/src/test/recorded/sell_where_*.json`) hold English and Marathi only, and none
 of the cases her page must draw: Hindi, a nearer mandi with no price that day, the engine's break-even lines, the answer's
-mandi differing from the mandi that leaves her the most, her own quantity, a crisis. This recorder records those THE SAME
+mandi differing from the mandi that leaves her the most, her own quantity, a crisis; and, since push 5's check (24 Dec
+2026), her taluka (the list then measures from its main town and says so), an answer whose own mandi leaves her nothing
+after the trip (AIAIC says so first), and her limit widened from the page's one button when no mandi within it reported
+(AIAIC's `radius_km`). This recorder records those THE SAME
 WAY AIAIC's re-recorder does (`reports/handover_tools/rerecord_named_answers.py`): AIAIC's real route in-process
 (FastAPI's TestClient), from a `git archive` of one AIAIC commit, on a *_test database, with an empty evidence overlay, the
 decision ledger in a scratch file, no Geoapify key (AIAIC's trip estimate is the straight line x 1.3), a dead proxy, the
@@ -138,6 +141,19 @@ SCENES = (
      "the answer's mandi (prices compared) differs from the mandi that leaves her the most after AIAIC's trip estimate"),
     ("banana_nanded_en", {"crop": "banana", "district": "Nanded", "state": "mh", "lang": "en"},
      "no mandi within her limit reported a price: no list, AIAIC's reason"),
+    # push 5's check (24 Dec 2026): P5-1 her taluka, P5-2 the answer's mandi leaves her nothing, P5-6 her limit widened
+    ("onion_nashik_niphad_en", {"crop": "onion", "district": "Nashik", "state": "mh", "taluka": "Niphad", "lang": "en"},
+     "her taluka given (Niphad): the list measures from its main town, its nearest mandi Lasalgaon's, the start said"),
+    ("onion_nashik_niphad_mr", {"crop": "onion", "district": "Nashik", "state": "mh", "taluka": "Niphad", "lang": "mr"},
+     "the same in Marathi: the start said with the taluka's own name"),
+    ("tomato_nashik_1q_en", {"crop": "tomato", "district": "Nashik", "state": "mh", "quantity_q": 1, "lang": "en"},
+     "one quintal: no mandi leaves her anything after AIAIC's trip estimate, the answer's own mandi included; said first"),
+    ("tomato_nashik_2q_mr", {"crop": "tomato", "district": "Nashik", "state": "mh", "quantity_q": 2, "lang": "mr"},
+     "two quintals, in Marathi: the answer's own mandi leaves her nothing while another leaves her something"),
+    ("banana_nanded_mr", {"crop": "banana", "district": "Nanded", "state": "mh", "lang": "mr"},
+     "no mandi within her limit reported a price, in Marathi: the nearest that did, and the one wider limit offered"),
+    ("banana_nanded_250_en", {"crop": "banana", "district": "Nanded", "state": "mh", "radius_km": 250, "lang": "en"},
+     "her limit widened to 250 km by the page's one button: the nearest mandi that reported is compared"),
     ("crisis_mr", {"crop": "onion", "district": "Nashik", "state": "mh", "lang": "mr",
                    "message": "\u092e\u0940 \u0906\u0924\u094d\u092e\u0939\u0924\u094d\u092f\u093e \u0915\u0930\u0923\u093e\u0930"},
      "words of distress with the question: AIAIC's crisis answer, no advice"),
@@ -167,13 +183,15 @@ def facts(name: str, a: dict) -> str:
         return f"{name}: crisis answer"
     sl = a.get("short_list")
     if not a.get("available"):
-        return f"{name}: not available ({a.get('reason_code')})"
+        near = [(r.get("mandi"), r.get("km")) for r in (a.get("beyond_radius") or [])]
+        return f"{name}: not available ({a.get('reason_code')}), limit {a.get('limit_km')} km, nearest that did {near}"
     if not sl:
         return f"{name}: available, no short list ({a.get('short_list_error')})"
     missing = [p["missing"] for p in sl["chart"]["nearby"] if p.get("missing")]
     trade = [t["code"] for t in sl["trade_off"]]
     return (f"{name}: listed {sl['counts']['listed']} of {sl['counts']['full']}, rule {sl['rule']['code']}, best "
-            f"{sl['best']}, answer's mandi {sl['aiaic_choice']}, basis {sl['keep']['basis']} "
+            f"{sl['best']}, answer's mandi {sl['aiaic_choice']}, nearest {(sl.get('nearest') or {}).get('mandis')}, "
+            f"start {(sl.get('start') or {}).get('code')}, limit {a.get('limit_km')} km, basis {sl['keep']['basis']} "
             f"{sl['keep']['quantity_q']} q, missing {missing}, trade {trade}, engine "
             f"{a['engine']['recommendation']} abstained={a['engine']['abstained']}")
 

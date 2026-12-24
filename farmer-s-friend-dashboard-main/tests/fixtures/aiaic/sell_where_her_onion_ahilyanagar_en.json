@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sell_where_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/sell-where",
-    "at": "2026-12-24T06:34:28+00:00",
+    "at": "2026-12-24T09:46:05+00:00",
     "status": 200,
     "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
     "request": {
@@ -845,7 +845,7 @@
           "tier": "primary_official",
           "observed_at": "2026-09-24T00:00:00",
           "freshness": "fresh",
-          "observed_age_days": 91.27,
+          "observed_age_days": 91.41,
           "real_world_freshness": "stale",
           "freshness_basis": "decision_clock",
           "license": "GODL-India",
@@ -1666,7 +1666,7 @@
               "priority": false,
               "data": {
                 "observed_on": "2026-09-24",
-                "age_days": 91.27,
+                "age_days": 91.41,
                 "freshness": "stale"
               }
             }
@@ -1940,7 +1940,17 @@
         "setting": "AIAIC_SELL_CUT_OFF_PCT",
         "best_per_q": 3570.0,
         "line_per_q": 3391.5,
-        "text": "Shown, from the prices of 2026-09-24: your nearest mandi, the mandi the answer names, and every mandi where you keep within 5% of the most you can keep (₹3,392/q or more).",
+        "text": "Shown, from the prices of 2026-09-24: the nearest mandi, the mandi the answer names, and every mandi where you keep within 5% of the most you can keep (₹3,392/q or more).",
+        "lang": "en"
+      },
+      "day": {
+        "iso": "2026-09-24",
+        "shown": "2026-09-24"
+      },
+      "start": {
+        "code": "district_centre",
+        "taluka": null,
+        "text": "Distances, which mandi is the nearest, and any trip we estimate are measured from your district's centre, not from your farm.",
         "lang": "en"
       },
       "held_back": {
@@ -1967,7 +1977,7 @@
         "distance": "straight_line_x_1.3",
         "counted": "middle_of_range",
         "deductions_per_q": null,
-        "text": "What you keep is the price less our estimate of the trip for 10 quintals (you gave no quantity) from your district's centre (a straight line × 1.3, not the road), at the middle of its range.",
+        "text": "What you keep is the price less our estimate of the trip for 10 quintals (you gave no quantity; a straight line × 1.3, not the road), at the middle of its range.",
         "lang": "en",
         "deductions_text": "Your agent's deductions were not entered, so what you keep may be less than shown.",
         "deductions_lang": "en"
@@ -2903,7 +2913,7 @@
       "trade_off": [
         {
           "code": "best_vs_nearest_no_trip",
-          "text": "APMC Pimpalgaon Baswant pays ₹1,650/q more than APMC Ahilyanagar, your nearest mandi: set that against the extra cost of the longer trip.",
+          "text": "APMC Pimpalgaon Baswant pays ₹1,650/q more than APMC Ahilyanagar, the nearest mandi: set that against the extra cost of the longer trip.",
           "lang": "en",
           "figures": {
             "best": "APMC Pimpalgaon Baswant",

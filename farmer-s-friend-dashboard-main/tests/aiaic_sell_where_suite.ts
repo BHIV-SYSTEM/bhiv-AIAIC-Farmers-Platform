@@ -39,7 +39,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(here, "fixtures", "aiaic");
 const APP = path.join(here, "..");
 /** The AIAIC commit the recordings are of (its manifest names it; SW13 holds both). */
-const AIAIC_COMMIT = "24e7754c611ff366433c9d0707b5aaa2dec3878d";
+const AIAIC_COMMIT = "4e6ed4223ab3b94c28e057fae6ce7da0dbb50329";
 
 const ok: (value: unknown, message?: string) => asserts value = (value, message) => {
   assert.equal(Boolean(value), true, message ?? "expected a true value");
@@ -189,7 +189,30 @@ const AVAILABLE = [
   "soybean_betul_hi",
   "onion_sambhajinagar_en",
 ] as const;
-const MR_HI = AVAILABLE.filter((n) => /_(mr|hi)$/.test(n));
+/** Push 5's check (24 Dec 2026): her taluka (P5-1), an answer whose own mandi leaves her nothing (P5-2), her limit widened
+ *  from the page's one button (P5-6). */
+const FIXED = [
+  "onion_nashik_niphad_en",
+  "onion_nashik_niphad_mr",
+  "tomato_nashik_1q_en",
+  "tomato_nashik_2q_mr",
+  "banana_nanded_250_en",
+] as const;
+const ALL_AVAILABLE = [...AVAILABLE, ...FIXED] as const;
+const MR_HI = ALL_AVAILABLE.filter((n) => /_(mr|hi)$/.test(n));
+
+/** The page's own words: every text of the page with AIAIC's own sentences and names taken out. A bare ISO day stays: AIAIC
+ *  sends it as data (`price_day`), so printed alone it is the frame's writing of a day, not AIAIC's sentence. */
+function frameWords(html: string, answer: unknown): string {
+  const held = [...stringsOf(answer)]
+    .filter((s) => s.length > 1 && !/^\d{4}-\d{2}-\d{2}$/.test(s))
+    .sort((a, b) => b.length - a.length);
+  return textsOf(html)
+    .map((text) =>
+      held.reduce((rest, s) => (rest.includes(s) ? rest.replaceAll(s, " ") : rest), text),
+    )
+    .join(" | ");
+}
 
 // ------------------------------------------------------------------- A. the list: worth her trip, the rest one tap away
 
@@ -467,8 +490,8 @@ test("SW6 each listed mandi shows its price, AIAIC's trip estimate and what she 
 });
 
 test("SW7 the trade-off and the break-even lines are AIAIC's, in order, each in its language; the line on the answer's own mandi stands on the board, not twice", async () => {
-  const CHOICE = ["choice_differs", "choice_not_compared"];
-  for (const name of AVAILABLE) {
+  const CHOICE = ["choice_keeps_nothing", "choice_differs", "choice_not_compared"];
+  for (const name of ALL_AVAILABLE) {
     const { html, raw } = await answerPage(name);
     const lines = raw["short_list"]["trade_off"] as Raw[];
     const below = lines.filter((l) => !CHOICE.includes(l["code"]));
@@ -497,6 +520,28 @@ test("SW8 no English in Marathi and Hindi: the page's own words are hers in each
   for (const name of MR_HI) {
     const { html, answer } = await answerPage(name);
     assert.deepEqual(frameLatin(html, answer), [], `${name}: the frame's Latin`);
+  }
+  // push 5's check: the refusal with the nearest that reported and its one button, and the line of a limit she chose
+  const refusal = await shown("banana_nanded_mr");
+  const { SellWhereAnswer } = await ui();
+  const none = page(
+    createElement(SellWhereAnswer, {
+      answer: refusal.answer,
+      crop: "banana",
+      region: "Nanded",
+      state: "mh",
+      onWiden: () => undefined,
+    } as never),
+    "mr",
+  );
+  ok(none.includes('data-testid="sell-none-wider"'), "banana_nanded_mr: its button drawn");
+  assert.deepEqual(frameLatin(none, refusal.answer), [], "banana_nanded_mr: the frame's Latin");
+  for (const name of ["tomato_nashik_2q_mr", "soybean_betul_hi"] as const) {
+    const { html, answer } = await answerPage(name, {
+      limitChosen: { km: 250, usual: 150, onBack: () => undefined },
+    });
+    ok(html.includes('data-testid="sell-limit-chosen"'), `${name}: the limit she chose, drawn`);
+    assert.deepEqual(frameLatin(html, answer), [], `${name}: the frame's Latin, with her limit`);
   }
   const keys = Object.keys(DICTS.en).filter((k) => k.startsWith("aiaic.sellwhere."));
   ok(keys.length >= 30, `the page's words: ${keys.length}`);
@@ -605,6 +650,23 @@ test("SW11 the door: POST /farmer/sell-where with only its declared boxes, the a
     assert.deepEqual(data["short_list"]["rule"]["text"], nashik["short_list"]["rule"]["text"]);
     assert.equal(data["short_list"]["rows"].length, nashik["short_list"]["rows"].length);
     assert.equal(data["engine"]["decision_id"], nashik["engine"]["decision_id"]);
+    // push 5's check: her taluka (P5-1) and a limit she widened (P5-6) go as AIAIC's own boxes, only when given
+    const wider = { ...q, taluka: "Niphad", radius_km: 250 };
+    const w = await sellWhere(wider);
+    ok(w["ok"], JSON.stringify(w).slice(0, 200));
+    assert.equal(asked.length, 2, "a new question, asked");
+    assert.deepEqual(
+      JSON.parse(String(asked[1]?.init?.body)),
+      wider,
+      "her taluka and her limit, sent",
+    );
+    const blank = await sellWhere({ ...q, quantity_q: 24, taluka: "" });
+    ok(blank["ok"], "asked");
+    assert.deepEqual(
+      JSON.parse(String(asked[2]?.init?.body)),
+      { ...q, quantity_q: 24 },
+      "a blank taluka: none sent",
+    );
     reply = crisis;
     const c = await sellWhere({ ...q, quantity_q: 26 });
     ok(
@@ -631,23 +693,34 @@ test("SW12 the server function's own validator lets through only the declared bo
       lang: "mr",
       quantity_q: 25,
       message: "x",
+      mandi_transport_per_q: { "APMC Nasik": 10 },
+      taluka: "  Niphad ",
       radius_km: 900,
     },
     "validator",
   )) as Raw;
+  // push 5's check: her taluka (P5-1) and her limit (P5-6), inside AIAIC's own bounds (SellWhereIn: 80 letters, 10-1000 km)
   assert.deepEqual(good, {
     crop: "onion",
     district: "Nashik",
     state: "mh",
     lang: "mr",
     quantity_q: 25,
+    taluka: "Niphad",
+    radius_km: 900,
   });
+  const at = { crop: "onion", district: "Nashik", state: "mh", lang: "en" };
   for (const bad of [
     { crop: "", district: "Nashik", state: "mh", lang: "en" },
     { crop: "onion", district: "Nashik", state: "ka", lang: "en" },
     { crop: "onion", district: "Nashik", state: "mh", lang: "ta" },
     { crop: "onion", district: "Nashik", state: "mh", lang: "en", quantity_q: 0 },
     { crop: "onion", district: "Nashik", state: "mh", lang: "en", quantity_q: 100_001 },
+    { ...at, radius_km: 9 },
+    { ...at, radius_km: 1001 },
+    { ...at, radius_km: "250" },
+    { ...at, taluka: "N".repeat(81) },
+    { ...at, taluka: 7 },
   ])
     await assert.rejects(() => inProcess(getSellWhere, bad, "validator"), JSON.stringify(bad));
 });
@@ -869,8 +942,26 @@ test("SW17 the board names the crop as her app does, '{crop}: ...', so no word o
   }
 });
 
-test("SW18 the trip card under the answer is said to measure from her own place, while AIAIC's list measures from her district's centre; no card, no line", async () => {
-  for (const name of ["onion_nashik_en", "onion_nashik_mr", "onion_nashik_hi"] as const) {
+test("SW18 the trip card under the answer is said to measure from her own place, the list saying for itself where it measures from (her taluka's town or her district's centre); no card, no line", async () => {
+  // push 5's check (P5-1): the list now starts at her taluka when she gives one, so the line no longer says it is the district's
+  const OLD: Record<"en" | "mr" | "hi", string> = {
+    en: "district's centre",
+    mr: "जिल्ह्याच्या केंद्रापासून",
+    hi: "ज़िले के केंद्र से",
+  };
+  for (const lang of ["en", "mr", "hi"] as const) {
+    const note = wordsOf(lang, "aiaic.sellwhere.trip_note");
+    ok(
+      !note.includes(OLD[lang]),
+      `${lang}: the line still says the list starts at the district's centre`,
+    );
+  }
+  for (const name of [
+    "onion_nashik_en",
+    "onion_nashik_mr",
+    "onion_nashik_hi",
+    "onion_nashik_niphad_en",
+  ] as const) {
     const card = createElement("div", { "data-testid": "trip-card-stand-in" });
     const { html, lang } = await answerPage(name, { trip: card });
     assert.equal(count(html, "sell-trip-note"), 1, `${name}: one line`);
@@ -886,6 +977,340 @@ test("SW18 the trip card under the answer is said to measure from her own place,
     const bare = await answerPage(name);
     assert.equal(count(bare.html, "sell-trip-note"), 0, `${name}: no card, no line`);
   }
+});
+
+// ------------------------------------------------------------------------- F. what push 5's check found (24 Dec)
+
+type SellLib = {
+  sellAskOf: (q: Raw) => Raw;
+  sellDay: (day: string | null | undefined, lang: string) => string;
+  widerLimitOf: (a: unknown) => number | null;
+  sellWhereShown: (raw: unknown, lang: "en" | "mr" | "hi") => Raw;
+  CHOICE_LINES: string[];
+};
+const sellLib = async () => (await lib()) as unknown as SellLib;
+
+test("SW19 her taluka moves where the list measures from (P5-1): her page sends the taluka her district's list holds, AIAIC's list measures from its main town, and the list says where it measures from in AIAIC's own sentence; no word calls a mandi hers", async () => {
+  const { sellAskOf } = await sellLib();
+  ok(typeof sellAskOf === "function", "the page's one way of writing its question");
+  const base = { crop: "onion", district: "Nashik", state: "mh", lang: "en" };
+  assert.deepEqual(
+    sellAskOf({ ...base, taluka: "Niphad" }),
+    { ...base, taluka: "Niphad" },
+    "her taluka, sent",
+  );
+  assert.deepEqual(sellAskOf({ ...base, taluka: "  " }), base, "a blank taluka: none");
+  assert.deepEqual(
+    sellAskOf({ ...base, taluka: null, quantity_q: null, radius_km: null }),
+    base,
+    "nothing she did not give",
+  );
+  // the page sends the taluka as its district's list spells it, and asks only once that list has been read
+  const route = sourceOf("src/routes/sell-where.tsx");
+  ok(route.includes("taluka: talukaRow?.taluka"), "the list's own taluka");
+  ok(/!taluka \|\| !talukasRead\.isPending/.test(route), "asked once her taluka is settled");
+  // AIAIC's answer from Niphad: measured from its main town, so the nearest is Lasalgaon's yards, not Nasik's
+  const niphad = recording("onion_nashik_niphad_en");
+  assert.equal(niphad._recorded.request["taluka"], "Niphad", "the recording's own request");
+  const sl = niphad.answer["short_list"];
+  assert.equal(sl["start"]["code"], "taluka_town");
+  assert.deepEqual(sl["nearest"]["mandis"], [
+    "APMC Lasalgaon",
+    "Lasalgaon(Niphad)",
+    "Lasalgaon(Vinchur)",
+  ]);
+  assert.deepEqual(
+    recording("onion_nashik_en").answer["short_list"]["nearest"]["mandis"],
+    ["APMC Nasik"],
+    "from the district's centre: Nasik",
+  );
+  // every list says where it measures from: once, AIAIC's words in its language, under the rule, above the mandis
+  for (const name of ALL_AVAILABLE) {
+    const { html, raw } = await answerPage(name);
+    const start = raw["short_list"]["start"];
+    ok(start && start["text"], `${name}: AIAIC's sentence`);
+    assert.equal(count(html, "sell-start"), 1, `${name}: said once`);
+    const line = partOf(html, "sell-start");
+    ok(
+      plain(line.slice(0, line.indexOf("</p>"))).includes(start["text"]),
+      `${name}: AIAIC's words`,
+    );
+    ok(line.includes(`lang="${start["lang"]}"`), `${name}: its language`);
+    ok(line.includes(`data-code="${start["code"]}"`), `${name}: its code`);
+    const at = html.indexOf('data-testid="sell-start"');
+    ok(
+      html.indexOf('data-testid="sell-rule"') < at && at < html.indexOf('data-testid="sell-row"'),
+      `${name}: under the rule, above the mandis`,
+    );
+  }
+  ok(
+    plain(partOf((await answerPage("onion_nashik_niphad_mr")).html, "sell-start")).includes(
+      "निफाड",
+    ),
+    "her taluka by its Marathi name",
+  );
+  // no word of the page calls a mandi hers: the list measures from a town or a district's centre, never her farm
+  const HERS: Record<"en" | "mr" | "hi", RegExp> = {
+    en: /\byour nearest\b|\bnear(?:er)? (?:to )?you\b/i,
+    mr: /तुमची सर्वात जवळची|तुमच्या सर्वात जवळच्या|तुमच्या जवळ/,
+    hi: /आपकी सबसे नज़दीकी|आपके सबसे नज़दीकी|आपके पास/,
+  };
+  for (const lang of ["en", "mr", "hi"] as const)
+    for (const k of Object.keys(DICTS.en).filter((x) => x.startsWith("aiaic.sellwhere.")))
+      ok(!HERS[lang].test(DICTS[lang][k] ?? ""), `${lang}: ${k} calls a mandi hers`);
+  for (const name of ALL_AVAILABLE) {
+    const { html, answer, lang } = await answerPage(name);
+    const words = frameWords(html, answer);
+    ok(
+      !HERS[lang].test(words),
+      `${name}: the page calls a mandi hers: ${words.match(HERS[lang])?.[0]}`,
+    );
+  }
+});
+
+test("SW20 an answer whose own mandi leaves her nothing after the trip (P5-2): AIAIC says so first, on the board, in the warning band; the board, the rows and the whole list say 'nothing', and no page shows a negative amount", async () => {
+  const { CHOICE_LINES } = await sellLib();
+  ok(CHOICE_LINES.includes("choice_keeps_nothing"), "a line of the board");
+  for (const name of ["tomato_nashik_1q_en", "tomato_nashik_2q_mr"] as const) {
+    const { html, raw, lang } = await answerPage(name);
+    const sl = raw["short_list"];
+    const chosen = sl["rows"].find((r: Raw) => r["is_aiaic_choice"]);
+    ok(chosen && chosen["keep_per_q"] < 0, `${name}: the recording's own case`);
+    const line = sl["trade_off"][0];
+    assert.equal(line["code"], "choice_keeps_nothing", `${name}: AIAIC says it first`);
+    const board = partOf(html, "sell-board", "sell-chart");
+    const keep = partOf(board, "sell-board-keep");
+    ok(keep.includes('data-keeps="nothing"'), `${name}: the board's keep, marked`);
+    ok(
+      plain(keep.slice(0, keep.indexOf("</p>"))).includes(
+        wordsOf(lang, "aiaic.sellwhere.board.keep_none"),
+      ),
+      `${name}: nothing left, said`,
+    );
+    const differs = allOf(board, "sell-board-differs");
+    ok(
+      differs[0]?.includes('data-code="choice_keeps_nothing"'),
+      `${name}: AIAIC's line first on the board`,
+    );
+    ok(plain(differs[0] ?? "").includes(line["text"]), `${name}: in AIAIC's words`);
+    const tag = /<p[^>]*data-testid="sell-board-differs"[^>]*>/.exec(board)?.[0] ?? "";
+    ok(/role="note"/.test(tag) && /border-warning/.test(tag), `${name}: in the warning band`);
+    assert.equal(plain(html).split(line["text"]).length - 1, 1, `${name}: said once`);
+    // a mandi that leaves her nothing says so, in the list and in the whole list
+    const listed = allOf(partOf(html, "sell-list", "sell-all"), "sell-row");
+    for (const r of sl["rows"].filter(
+      (x: Raw) => x["listed"] && x["keep_per_q"] !== null && x["keep_per_q"] <= 0,
+    )) {
+      const at = listed.find((x) => x.includes(`data-mandi="${esc(r["mandi"])}"`)) ?? "";
+      ok(
+        plain(partOf(at, "sell-row-keep")).includes(
+          wordsOf(lang, "aiaic.sellwhere.row.keep_nothing"),
+        ),
+        `${name}: ${r["mandi"]}, nothing`,
+      );
+    }
+    const all = allOf(partOf(html, "sell-all"), "sell-all-row");
+    for (const r of sl["rows"].filter(
+      (x: Raw) => x["keep_per_q"] !== null && x["keep_per_q"] <= 0,
+    )) {
+      const at = all.find((x) => x.includes(`data-mandi="${esc(r["mandi"])}"`)) ?? "";
+      ok(
+        plain(at).includes(wordsOf(lang, "aiaic.sellwhere.row.keep_nothing_line")),
+        `${name}: ${r["mandi"]}, nothing, in the whole list`,
+      );
+    }
+  }
+  // no answer's page shows a negative amount, anywhere: the page's whole rupees write one as "₹-4,658", AIAIC's `fmt_inr` as
+  // "-₹4,658", the sign against the rupee either way (AIAIC's "₹4,300 − ₹2,650 = ₹1,650" is a difference, spaced, not one)
+  const NEGATIVE = /₹[-−]\d|[-−]₹\d/;
+  for (const name of ALL_AVAILABLE) {
+    const text = plain((await answerPage(name)).html);
+    ok(
+      !NEGATIVE.test(text),
+      `${name}: a negative amount: ${text.match(/.{0,40}(?:₹[-−]|[-−]₹).{0,20}/)?.[0]}`,
+    );
+  }
+});
+
+test("SW21 one day written one way (P5-7): the board's source, the chart's title and its table write the list's day as AIAIC's own sentences do (ISO in English, d/m/yyyy in Marathi and Hindi), so it reads the same as the rule line", async () => {
+  const { sellDay } = await sellLib();
+  ok(typeof sellDay === "function", "the page's one way of writing a day");
+  assert.equal(sellDay("2026-09-24", "en"), "2026-09-24");
+  assert.equal(sellDay("2026-09-24", "mr"), "24/9/2026");
+  assert.equal(sellDay("2026-09-04", "hi"), "4/9/2026");
+  assert.equal(sellDay(null, "en"), "");
+  const MONTHS = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+  for (const name of ALL_AVAILABLE) {
+    const { html, raw, lang, answer } = await answerPage(name);
+    const sl = raw["short_list"];
+    const day = sl["day"];
+    assert.equal(day["iso"], raw["price_day"], `${name}: the list's day is the answer's`);
+    assert.equal(sellDay(day["iso"], lang), day["shown"], `${name}: as AIAIC writes it`);
+    ok(String(sl["rule"]["text"]).includes(day["shown"]), `${name}: the rule line's day`);
+    ok(
+      plain(partOf(html, "sell-board-source")).includes(`, ${day["shown"]}`),
+      `${name}: the board's source`,
+    );
+    ok(
+      plain(partOf(html, "sell-chart-title")).includes(day["shown"]),
+      `${name}: the chart's title`,
+    );
+    // never the same day in the frame's other form beside it
+    const [y, m, d] = String(day["iso"]).split("-").map(Number);
+    const other = lang === "en" ? `${d} ${MONTHS[(m ?? 1) - 1]} ${y}` : String(day["iso"]);
+    ok(!frameWords(html, answer).includes(other), `${name}: ${other} written too`);
+    // the table: each point's day as AIAIC writes it
+    const table = plain(partOf(html, "sell-chart-table"));
+    const points = [
+      sl["chart"]["highest"],
+      ...sl["chart"]["nearby"],
+      sl["chart"]["best"],
+      sl["chart"]["lowest"],
+    ];
+    for (const p of points.filter((x: Raw | null) => x && x["day"]))
+      ok(table.includes(sellDay(p["day"], lang)), `${name}: ${p["mandi"]}, its day`);
+  }
+});
+
+test("SW22 no mandi within her limit (P5-6): the nearest that did are listed as AIAIC's refusal names them (nearest first, each with its distance, price and day), one button widens her limit to reach the nearest, inside AIAIC's bound, and the wider answer says the limit she chose and the way back", async () => {
+  const { widerLimitOf, sellWhereShown, sellDay, sellAskOf } = await sellLib();
+  ok(typeof widerLimitOf === "function", "the one wider limit");
+  const { SellWhereAnswer } = await ui();
+  for (const name of ["banana_nanded_en", "banana_nanded_mr"] as const) {
+    const s = await shown(name);
+    const near = s.raw["beyond_radius"] as Raw[];
+    ok(
+      near.length > 0 && s.raw["reason_code"] === "none_within_limit",
+      `${name}: the recording's own case`,
+    );
+    const html = page(
+      createElement(SellWhereAnswer, {
+        answer: s.answer,
+        crop: "banana",
+        region: "Nanded",
+        state: "mh",
+        onWiden: () => undefined,
+      } as never),
+      s.lang,
+    );
+    const none = partOf(html, "sell-none");
+    const rows = allOf(none, "sell-none-row");
+    assert.equal(rows.length, near.length, `${name}: every one AIAIC named`);
+    near.forEach((r, i) => {
+      const row = rows[i] ?? "";
+      ok(
+        row.includes(`data-mandi="${esc(r["mandi"])}"`),
+        `${name}: ${r["mandi"]}, in AIAIC's order`,
+      );
+      ok(plain(row).includes(r["mandi_shown"]), `${name}: ${r["mandi"]}, named`);
+      ok(
+        plain(row).includes(
+          wordsOf(s.lang, "aiaic.sellwhere.km.districts", { km: String(Math.round(r["km"])) }),
+        ),
+        `${name}: ${r["mandi"]}, its distance between district centres`,
+      );
+      ok(plain(row).includes(rupees(r["gross_price"])), `${name}: ${r["mandi"]}, its price`);
+      ok(
+        plain(row).includes(sellDay(r["price_day"], s.lang)),
+        `${name}: ${r["mandi"]}, its day as AIAIC writes it`,
+      );
+    });
+    ok(
+      none.indexOf('data-testid="sell-none-reason"') <
+        none.indexOf('data-testid="sell-none-nearest"'),
+      `${name}: AIAIC's reason first`,
+    );
+    // one button: the nearest's distance (226.3 km) up to the next 50 km, inside AIAIC's 1000 km bound
+    assert.equal(widerLimitOf(s.answer), 250, name);
+    assert.equal(count(none, "sell-none-wider"), 1, `${name}: one button`);
+    const button = /<button[^>]*data-testid="sell-none-wider"[^>]*>([\s\S]*?)<\/button>/.exec(none);
+    ok(button && /data-km="250"/.test(button[0]), `${name}: 250 km`);
+    ok(
+      plain(button?.[1] ?? "").includes(
+        wordsOf(s.lang, "aiaic.sellwhere.none.wider", { km: "250" }),
+      ),
+      `${name}: its words`,
+    );
+    ok(
+      plain(none).includes(wordsOf(s.lang, "aiaic.sellwhere.none.wider_note")),
+      `${name}: a longer trip costs more, said`,
+    );
+    const bare = page(
+      createElement(SellWhereAnswer, {
+        answer: s.answer,
+        crop: "banana",
+        region: "Nanded",
+        state: "mh",
+      }),
+      s.lang,
+    );
+    assert.equal(count(bare, "sell-none-wider"), 0, `${name}: no way to widen given, no button`);
+    ok(bare.includes('data-testid="sell-none-nearest"'), `${name}: the nearest still listed`);
+  }
+  // no button where it cannot be followed (variations of the real refusal, made here and said so)
+  const refusal = recording("banana_nanded_en").answer;
+  const past = { ...refusal, beyond_radius: [{ ...refusal["beyond_radius"][0], km: 1000.4 }] };
+  assert.equal(widerLimitOf(sellWhereShown(past, "en")), null, "past AIAIC's bound: none");
+  assert.equal(
+    widerLimitOf(sellWhereShown({ ...refusal, beyond_radius: [] }, "en")),
+    null,
+    "none named: none",
+  );
+  assert.equal(widerLimitOf((await shown("onion_nashik_en")).answer), null, "an answer: none");
+  // her page sends the wider limit, and AIAIC compares within it
+  assert.deepEqual(
+    sellAskOf({ crop: "banana", district: "Nanded", state: "mh", lang: "en", radius_km: 250 }),
+    { crop: "banana", district: "Nanded", state: "mh", lang: "en", radius_km: 250 },
+  );
+  const wide = await answerPage("banana_nanded_250_en", {
+    limitChosen: { km: 250, usual: 150, onBack: () => undefined },
+  });
+  assert.equal(wide.request["radius_km"], 250, "the recording's own request");
+  assert.equal(wide.raw["limit_km"], 250, "AIAIC compared within it");
+  ok(wide.raw["available"], "and answered");
+  const chosen = partOf(wide.html, "sell-limit-chosen");
+  ok(
+    plain(chosen).includes(
+      wordsOf("en", "aiaic.sellwhere.limit.chosen", { km: "250", usual: "150" }),
+    ),
+    "the limit she chose, said",
+  );
+  ok(
+    plain(partOf(chosen, "sell-limit-back")).includes(
+      wordsOf("en", "aiaic.sellwhere.limit.back", { km: "150" }),
+    ),
+    "and the way back",
+  );
+  ok(
+    wide.html.indexOf('data-testid="sell-board"') <
+      wide.html.indexOf('data-testid="sell-limit-chosen"'),
+    "under the verdict",
+  );
+  assert.equal(
+    count((await answerPage("banana_nanded_250_en")).html, "sell-limit-chosen"),
+    0,
+    "none chosen: no line",
+  );
+  // the page holds the limit she chose for this place and crop only, and sends it
+  const route = sourceOf("src/routes/sell-where.tsx");
+  ok(
+    /setWidened\(null\)[\s\S]{0,80}\[state, region, crop\]/.test(route),
+    "a new place or crop starts at the usual limit",
+  );
+  ok(route.includes("radiusKm: widened?.km"), "the page sends it");
 });
 
 // ------------------------------------------------------------------------------------------------ run
