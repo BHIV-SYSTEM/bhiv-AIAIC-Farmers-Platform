@@ -426,6 +426,20 @@ function suite(kit: Kit, window: Window & typeof globalThis) {
     const theme = blockOf(sheet, "@theme");
     for (const s of ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"])
       assert.equal(theme.get(`--shadow-${s}`), "0 0 #0000", `shadow-${s} draws no shadow`);
+    // the bare `shadow` class is Tailwind's own fixed soft shadow (no token of the config): none in her source
+    const bare: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const f = path.join(dir, e.name);
+        if (e.isDirectory()) walk(f);
+        else if (/\.tsx?$/.test(e.name))
+          for (const m of fs.readFileSync(f, "utf-8").matchAll(/"([^"\n]*)"/g))
+            if (m[1]!.split(" ").some((c) => /^(?:[a-z0-9\-[\]=._:]+:)?shadow$/.test(c)))
+              bare.push(`${path.relative(SRC, f)}: ${m[1]}`);
+      }
+    };
+    walk(SRC);
+    assert.deepEqual(bare, [], "no bare shadow class");
     const inline = blockOf(sheet, "@theme inline");
     const px = (n: string) => Number(/^(\d+)px$/.exec(inline.get(n) ?? "")?.[1] ?? NaN);
     assert.equal(px("--radius-3xl"), 6, "a section's corner");

@@ -80,7 +80,7 @@ function LocalListingsPage() {
 
         <Link
           to="/listing/new"
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground shadow hover:bg-primary/90 sm:w-auto sm:min-h-14 sm:rounded-2xl sm:px-5 sm:text-lg"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground hover:bg-primary/90 sm:w-auto sm:min-h-14 sm:rounded-2xl sm:px-5 sm:text-lg"
         >
           <PlusCircle className="size-5 shrink-0" />
           <span>{t("listing.action.listProduce")}</span>
@@ -160,7 +160,7 @@ function LocalListingsPage() {
             </p>
             <Link
               to="/listing/new"
-              className="mt-6 flex min-h-14 items-center gap-2 rounded-2xl bg-primary px-6 text-lg font-bold text-primary-foreground shadow hover:bg-primary/90"
+              className="mt-6 flex min-h-14 items-center gap-2 rounded-2xl bg-primary px-6 text-lg font-bold text-primary-foreground hover:bg-primary/90"
             >
               <PlusCircle className="size-5" />
               <span>{t("listing.create.title")}</span>

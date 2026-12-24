@@ -207,7 +207,7 @@ export function PlantCrisisCard({ crisis }: { crisis: PlantCrisis }) {
             <a
               key={h.phone}
               href={`tel:${digits}`}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-destructive px-3 text-center text-base font-bold text-destructive-foreground shadow hover:opacity-90"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-destructive px-3 text-center text-base font-bold text-destructive-foreground hover:opacity-90"
             >
               <PhoneCall aria-hidden className="size-4 shrink-0" />
               <span className="break-words">

@@ -161,7 +161,7 @@ function LocalPaymentsPage() {
             <p className="text-sm text-muted-foreground max-w-md mx-auto">{t("payments.empty")}</p>
             <Link
               to="/listing/new"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow hover:bg-primary/90"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
             >
               <span>{t("listing.action.listProduce")}</span>
               <ArrowRight className="size-4" />

@@ -233,7 +233,7 @@ function LocalNewListingPage() {
             <button
               type="button"
               onClick={() => navigate({ to: "/orders" })}
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground shadow hover:bg-primary/90 sm:min-h-14 sm:rounded-2xl sm:px-5 sm:text-lg"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground hover:bg-primary/90 sm:min-h-14 sm:rounded-2xl sm:px-5 sm:text-lg"
             >
               <span>{t("listing.viewMatches")}</span>
               <ChevronRight className="size-4 sm:size-5" />

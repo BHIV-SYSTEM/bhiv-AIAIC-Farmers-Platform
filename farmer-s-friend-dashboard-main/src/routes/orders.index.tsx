@@ -190,7 +190,7 @@ function LocalOrdersPage() {
             <p className="mt-2 max-w-md text-base text-muted-foreground">{t("order.empty.body")}</p>
             <Link
               to="/listing/new"
-              className="mt-6 flex min-h-14 items-center gap-2 rounded-2xl bg-primary px-6 text-lg font-bold text-primary-foreground shadow hover:bg-primary/90"
+              className="mt-6 flex min-h-14 items-center gap-2 rounded-2xl bg-primary px-6 text-lg font-bold text-primary-foreground hover:bg-primary/90"
             >
               <span>{t("listing.action.listProduce")}</span>
             </Link>
