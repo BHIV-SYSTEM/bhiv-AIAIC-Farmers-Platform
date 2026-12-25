@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sell_where_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/sell-where",
-    "at": "2026-12-24T09:46:08+00:00",
+    "at": "2026-12-25T11:21:11+00:00",
     "status": 200,
     "evidence": "sha256c:3c78153864161ff081b7a189cf20f7bc(3798)",
     "request": {
@@ -1040,7 +1040,7 @@
           "tier": "primary_official",
           "observed_at": "2026-09-24T00:00:00",
           "freshness": "fresh",
-          "observed_age_days": 91.41,
+          "observed_age_days": 92.47,
           "real_world_freshness": "stale",
           "freshness_basis": "decision_clock",
           "license": "GODL-India",
@@ -1220,7 +1220,7 @@
       "calibrated": false,
       "uncalibrated_warning": "Engine runs on UNCALIBRATED illustrative defaults — this is a demonstration of operation on real evidence, NOT farmer-ready advice. Thresholds must be calibrated on real data and reviewed by an agronomist + agricultural economist before any farmer is advised.",
       "engine_version": "0.1.0",
-      "intelligence_version": "1.4.0",
+      "intelligence_version": "1.5.0",
       "module": "which_mandi_channel",
       "decision_id": "dec_7b5d7dca9f2e7d9b6ca5d90326cf59b9",
       "generated_at": null,
@@ -1418,7 +1418,7 @@
               "priority": false,
               "data": {
                 "observed_on": "2026-09-24",
-                "age_days": 91.41,
+                "age_days": 92.47,
                 "freshness": "stale"
               }
             }
@@ -3193,6 +3193,393 @@
           }
         }
       ]
+    },
+    "price_context": {
+      "crop": "soybean",
+      "her_district": "Betul",
+      "district_key": "betul",
+      "window": {
+        "days": 30,
+        "from": "2026-08-26",
+        "to": "2026-09-24",
+        "default": 30,
+        "setting": "AIAIC_SELL_AVERAGES_DAYS"
+      },
+      "min_days": {
+        "value": 3,
+        "default": 3,
+        "setting": "AIAIC_SELL_AVERAGES_MIN_DAYS"
+      },
+      "today": {
+        "basis": "answer_mandi",
+        "mandi": "Sirali APMC",
+        "mandi_shown": "Sirali मंडी",
+        "price_per_q": 8001.0,
+        "day": "2026-09-24",
+        "district": "Harda",
+        "in_her_district": false,
+        "text": "इस उत्तर का भाव: Sirali मंडी में 24/9/2026 को प्रति क्विंटल ₹8,001। वह मंडी आपके ज़िले में नहीं है।",
+        "lang": "hi"
+      },
+      "district": {
+        "scope": "district",
+        "place_shown": "बैतूल",
+        "reports": 6,
+        "days": 5,
+        "mandis": 2,
+        "first_day": "2026-09-07",
+        "last_day": "2026-09-23",
+        "average_per_q": 5364.67,
+        "high": {
+          "price_per_q": 5601.0,
+          "mandi": "Betul APMC",
+          "district": "Betul",
+          "mandi_shown": "बैतूल मंडी",
+          "day": "2026-09-16"
+        },
+        "low": {
+          "price_per_q": 5000.0,
+          "mandi": "Betul APMC",
+          "district": "Betul",
+          "mandi_shown": "बैतूल मंडी",
+          "day": "2026-09-23"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 2636,
+          "text": "₹8,001 का भाव इस औसत से प्रति क्विंटल ₹2,636 ज़्यादा है।"
+        },
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "live pull"
+          ]
+        },
+        "counts_text": "6 भाव से गिना गया: 2 मंडियाँ, भाव वाले 5 दिन।",
+        "available": true,
+        "reason_code": null,
+        "text": "आपका ज़िला, बैतूल, 24/9/2026 तक के 30 दिन में: औसत प्रति क्विंटल ₹5,365; सबसे ऊँचा ₹5,601, बैतूल मंडी में 16/9/2026 को; सबसे कम ₹5,000, बैतूल मंडी में 23/9/2026 को।",
+        "lang": "hi"
+      },
+      "state": {
+        "scope": "state",
+        "place_shown": "मध्य प्रदेश",
+        "reports": 475,
+        "days": 6,
+        "mandis": 117,
+        "first_day": "2026-09-07",
+        "last_day": "2026-09-24",
+        "average_per_q": 5426.49,
+        "high": {
+          "price_per_q": 8001.0,
+          "mandi": "Sirali APMC",
+          "district": "Harda",
+          "mandi_shown": "Sirali मंडी",
+          "day": "2026-09-24"
+        },
+        "low": {
+          "price_per_q": 3000.0,
+          "mandi": "Ashoknagar APMC",
+          "district": "Ashoknagar",
+          "mandi_shown": "अशोकनगर मंडी",
+          "day": "2026-09-24"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 2575,
+          "text": "₹8,001 का भाव इस औसत से प्रति क्विंटल ₹2,575 ज़्यादा है।"
+        },
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "live pull"
+          ]
+        },
+        "counts_text": "475 भाव से गिना गया: 117 मंडियाँ, भाव वाले 6 दिन।",
+        "available": true,
+        "reason_code": null,
+        "text": "आपका राज्य, मध्य प्रदेश, 24/9/2026 तक के 30 दिन में: औसत प्रति क्विंटल ₹5,426; सबसे ऊँचा ₹8,001, Sirali मंडी में 24/9/2026 को; सबसे कम ₹3,000, अशोकनगर मंडी में 24/9/2026 को।",
+        "lang": "hi"
+      },
+      "title": "यह भाव औसत के साथ",
+      "purpose": "यह भाव ऊँचा है या कम? यहाँ इसे आपके ज़िले और आपके राज्य के 24/9/2026 तक के 30 दिन के भावों के साथ रखा गया है।",
+      "method": {
+        "text": "ये कैसे गिने गए: हर मंडी का हर दिन एक भाव (उसके उचित औसत गुणवत्ता वाले भावों का बीच का भाव, वे न हों तो उसके सभी भावों का; सभी किस्में एक साथ), 24/9/2026 तक के 30 दिन के उपयोग लायक प्रकाशित भावों से। औसत इन भावों का सीधा औसत है; सबसे ऊँचा और सबसे कम असली भाव हैं, हर एक के साथ उसकी मंडी और दिन। ये पिछले भाव हैं, पूर्वानुमान नहीं।",
+        "lang": "hi"
+      },
+      "history": {
+        "now": null,
+        "months": [
+          {
+            "month": 1,
+            "name": "जनवरी",
+            "short": "जन",
+            "usual_rs": 5040.0,
+            "low_rs": 4500.0,
+            "high_rs": 5400.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 2,
+            "name": "फ़रवरी",
+            "short": "फर",
+            "usual_rs": 4976.88,
+            "low_rs": 4337.5,
+            "high_rs": 5356.69,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 3,
+            "name": "मार्च",
+            "short": "मार्च",
+            "usual_rs": 4825.0,
+            "low_rs": 4055.0,
+            "high_rs": 5375.75,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 4,
+            "name": "अप्रैल",
+            "short": "अप्रै",
+            "usual_rs": 5018.0,
+            "low_rs": 4388.75,
+            "high_rs": 5378.12,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 5,
+            "name": "मई",
+            "short": "मई",
+            "usual_rs": 4950.0,
+            "low_rs": 4350.0,
+            "high_rs": 6700.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 6,
+            "name": "जून",
+            "short": "जून",
+            "usual_rs": 4870.0,
+            "low_rs": 4299.0,
+            "high_rs": 6300.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 7,
+            "name": "जुलाई",
+            "short": "जुल",
+            "usual_rs": 4748.75,
+            "low_rs": 4256.62,
+            "high_rs": 6109.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 8,
+            "name": "अगस्त",
+            "short": "अग",
+            "usual_rs": 4755.5,
+            "low_rs": 4400.0,
+            "high_rs": 6006.25,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 9,
+            "name": "सितंबर",
+            "short": "सित",
+            "usual_rs": 4765.0,
+            "low_rs": 4392.5,
+            "high_rs": 5231.25,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 10,
+            "name": "अक्टूबर",
+            "short": "अक्टू",
+            "usual_rs": 4500.0,
+            "low_rs": 4300.0,
+            "high_rs": 4782.5,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 11,
+            "name": "नवंबर",
+            "short": "नव",
+            "usual_rs": 4877.5,
+            "low_rs": 4150.25,
+            "high_rs": 5300.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 12,
+            "name": "दिसंबर",
+            "short": "दिस",
+            "usual_rs": 4757.0,
+            "low_rs": 4200.5,
+            "high_rs": 5290.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          }
+        ],
+        "years": [
+          {
+            "year": 2017,
+            "partial": false,
+            "average_rs": 2703.33,
+            "high_rs": 2877.5,
+            "high_month": 9,
+            "low_rs": 2400.0,
+            "low_month": 11,
+            "n_months": 12,
+            "n_days": 260
+          },
+          {
+            "year": 2018,
+            "partial": false,
+            "average_rs": 3212.6,
+            "high_rs": 3460.0,
+            "high_month": 3,
+            "low_rs": 2962.5,
+            "low_month": 1,
+            "n_months": 12,
+            "n_days": 233
+          },
+          {
+            "year": 2019,
+            "partial": false,
+            "average_rs": 3565.96,
+            "high_rs": 3900.0,
+            "high_month": 12,
+            "low_rs": 3367.0,
+            "low_month": 1,
+            "n_months": 12,
+            "n_days": 265
+          },
+          {
+            "year": 2020,
+            "partial": false,
+            "average_rs": 3681.39,
+            "high_rs": 4175.0,
+            "high_month": 12,
+            "low_rs": 3275.0,
+            "low_month": 7,
+            "n_months": 11,
+            "n_days": 180
+          },
+          {
+            "year": 2021,
+            "partial": false,
+            "average_rs": 6224.17,
+            "high_rs": 8575.0,
+            "high_month": 8,
+            "low_rs": 4300.0,
+            "low_month": 1,
+            "n_months": 12,
+            "n_days": 230
+          },
+          {
+            "year": 2022,
+            "partial": false,
+            "average_rs": 5998.75,
+            "high_rs": 7200.0,
+            "high_month": 3,
+            "low_rs": 4800.0,
+            "low_month": 10,
+            "n_months": 12,
+            "n_days": 263
+          },
+          {
+            "year": 2023,
+            "partial": false,
+            "average_rs": 4879.79,
+            "high_rs": 5280.0,
+            "high_month": 1,
+            "low_rs": 4500.0,
+            "low_month": 10,
+            "n_months": 12,
+            "n_days": 208
+          },
+          {
+            "year": 2024,
+            "partial": false,
+            "average_rs": 4310.58,
+            "high_rs": 4550.0,
+            "high_month": 1,
+            "low_rs": 4015.0,
+            "low_month": 12,
+            "n_months": 12,
+            "n_days": 261
+          },
+          {
+            "year": 2025,
+            "partial": false,
+            "average_rs": 4168.27,
+            "high_rs": 4561.0,
+            "high_month": 8,
+            "low_rs": 3880.0,
+            "low_month": 3,
+            "n_months": 12,
+            "n_days": 262
+          },
+          {
+            "year": 2026,
+            "partial": true,
+            "average_rs": 5799.62,
+            "high_rs": 6900.5,
+            "high_month": 5,
+            "low_rs": 4961.44,
+            "low_month": 1,
+            "n_months": 8,
+            "n_days": 169
+          }
+        ],
+        "best_month": {
+          "month": 1,
+          "name": "जनवरी",
+          "usual_rs": 5040.0,
+          "text": "आमतौर पर जनवरी में सबसे ऊँचा: लगभग ₹5,040 प्रति क्विंटल"
+        },
+        "lowest_month": {
+          "month": 10,
+          "name": "अक्टूबर",
+          "usual_rs": 4500.0,
+          "text": "आमतौर पर अक्टूबर में सबसे नीचा: लगभग ₹4,500 प्रति क्विंटल"
+        },
+        "held": true,
+        "headline": null,
+        "note": "यह इतिहास है, पूर्वानुमान नहीं: पिछले वर्षों में इस ज़िले की मंडियों के भाव, प्रकाशित रुपयों में, महँगाई के हिसाब से समायोजित नहीं।",
+        "sources": [
+          {
+            "what": "months",
+            "text": "महीने के अनुसार: ज़िले के दैनिक भावों का सामान्य भाव और बीच का आधा हिस्सा, 2021-2025, 2022-2026 (Agmarknet)"
+          },
+          {
+            "what": "years",
+            "text": "वर्ष के अनुसार: वर्ष का औसत, सबसे ऊँचा महीना और सबसे नीचा महीना (Agmarknet)"
+          }
+        ]
+      },
+      "lang": "hi"
     }
   }
 }

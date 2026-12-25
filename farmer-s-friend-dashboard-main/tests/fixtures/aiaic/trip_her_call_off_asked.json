@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/trade/trips/{trip_id}/call-off",
-    "at": "2026-12-14T07:14:35+00:00",
+    "at": "2026-12-25T11:49:28+00:00",
     "status": 202,
     "request": {
       "body": {
@@ -10,17 +10,17 @@
       }
     },
     "scene": {
-      "trip_id": "trp_c85b18beff44f6fdf0c4",
-      "order_id": "ord_cfc1a78743c35a45bd1e",
+      "trip_id": "trp_c0c639e55d7230729a5d",
+      "order_id": "ord_2cb9e647ad6556c19d48",
       "what": "her call-off after the transporter's yes"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
   },
   "answer": {
-    "trip_id": "trp_c85b18beff44f6fdf0c4",
+    "trip_id": "trp_c0c639e55d7230729a5d",
     "asked_of_the_team": true,
     "trace": {
-      "request_id": "4e5d085b06c54cb3a65eeb7bfc50554c",
+      "request_id": "8ab5df1912a04a12ad1625268471b1ab",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

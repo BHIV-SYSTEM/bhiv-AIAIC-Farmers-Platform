@@ -1,0 +1,2719 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sell_where_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/sell-where",
+    "at": "2026-12-25T11:21:14+00:00",
+    "status": 200,
+    "evidence": "sha256c:3c78153864161ff081b7a189cf20f7bc(3798)",
+    "request": {
+      "crop": "onion",
+      "district": "Bhopal",
+      "state": "mp",
+      "lang": "hi"
+    },
+    "scene": "Madhya Pradesh in Hindi: her district's prices one mandi's, her state's many mandis'",
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in sell_where_recording_manifest.json, on a *_test database (AIAIC's schema and the committed price slice), the price clock at the slice's day, no road key (AIAIC's trip estimate: the straight line x 1.3), no account; the answer as the route served it, without its trace. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "state": "madhya pradesh",
+    "available": true,
+    "before_your_costs": true,
+    "before_transport": true,
+    "before_deductions": true,
+    "costs_given": {
+      "transport": "none",
+      "fees": false,
+      "fee_lines": [],
+      "unmatched_mandi_figures": []
+    },
+    "price_day": "2026-09-24",
+    "limit_km": 150,
+    "options": [
+      {
+        "mandi": "Sehore APMC",
+        "district": "Sehore",
+        "gross_price": 4040.0,
+        "km": 34.1,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 4040.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "सीहोर मंडी"
+      },
+      {
+        "mandi": "Pipariya(F&V) APMC",
+        "district": "Narmadapuram",
+        "gross_price": 3800.0,
+        "km": 64.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3800.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "पिपरिया मंडी (फल-सब्ज़ी)"
+      },
+      {
+        "mandi": "Ashta APMC",
+        "district": "Sehore",
+        "gross_price": 3700.0,
+        "km": 34.1,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3700.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Ashta मंडी"
+      },
+      {
+        "mandi": "Bhopal APMC",
+        "district": "Bhopal",
+        "gross_price": 3500.0,
+        "km": 0.0,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3500.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": true,
+        "mandi_shown": "भोपाल मंडी"
+      },
+      {
+        "mandi": "Akodiya APMC",
+        "district": "Shajapur",
+        "gross_price": 3420.0,
+        "km": 117.9,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3420.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Akodiya मंडी"
+      },
+      {
+        "mandi": "Shajapur APMC",
+        "district": "Shajapur",
+        "gross_price": 3363.0,
+        "km": 117.9,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3363.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "शाजापुर मंडी"
+      },
+      {
+        "mandi": "Itarsi(F&V) APMC",
+        "district": "Narmadapuram",
+        "gross_price": 3300.0,
+        "km": 64.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3300.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "इटारसी मंडी (फल-सब्ज़ी)"
+      },
+      {
+        "mandi": "Kalapipal APMC",
+        "district": "Shajapur",
+        "gross_price": 2500.0,
+        "km": 117.9,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 2500.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Kalapipal मंडी"
+      },
+      {
+        "mandi": "Sagar(F&V) APMC",
+        "district": "Sagar",
+        "gross_price": 2400.0,
+        "km": 149.6,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 2400.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "सागर मंडी (फल-सब्ज़ी)"
+      },
+      {
+        "mandi": "Narmadapuram (F&V) APMC",
+        "district": "Narmadapuram",
+        "gross_price": 2370.0,
+        "km": 64.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 2370.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "नर्मदापुरम मंडी (फल-सब्ज़ी)"
+      },
+      {
+        "mandi": "Narsinghgarh APMC",
+        "district": "Rajgarh",
+        "gross_price": 2000.0,
+        "km": 108.5,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 2000.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "नरसिंहगढ़ मंडी"
+      }
+    ],
+    "beyond_radius": [
+      {
+        "mandi": "Neemuch(F&V) APMC",
+        "district": "Neemuch",
+        "gross_price": 6400.0,
+        "km": 291.6,
+        "price_day": "2026-09-24",
+        "best_price_in_state": true,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "नीमच मंडी (फल-सब्ज़ी)"
+      },
+      {
+        "mandi": "Sitamau APMC",
+        "district": "Mandsaur",
+        "gross_price": 4010.0,
+        "km": 255.1,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Sitamau मंडी"
+      },
+      {
+        "mandi": "Mandsaur APMC",
+        "district": "Mandsaur",
+        "gross_price": 3681.0,
+        "km": 255.1,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "मंदसौर मंडी"
+      },
+      {
+        "mandi": "Badnagar APMC",
+        "district": "Ujjain",
+        "gross_price": 3611.0,
+        "km": 166.6,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Badnagar मंडी"
+      },
+      {
+        "mandi": "Sailana APMC",
+        "district": "Ratlam",
+        "gross_price": 3300.0,
+        "km": 242.8,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Sailana मंडी"
+      },
+      {
+        "mandi": "Ratlam APMC",
+        "district": "Ratlam",
+        "gross_price": 3280.0,
+        "km": 242.8,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "रतलाम मंडी"
+      },
+      {
+        "mandi": "Soyatkalan APMC",
+        "district": "Agar Malwa",
+        "gross_price": 3200.0,
+        "km": 151.1,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Soyatkalan मंडी"
+      },
+      {
+        "mandi": "Jaora APMC",
+        "district": "Ratlam",
+        "gross_price": 3000.0,
+        "km": 242.8,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "जावरा मंडी"
+      },
+      {
+        "mandi": "Sanawad(F&V) APMC",
+        "district": "Khargone",
+        "gross_price": 3000.0,
+        "km": 244.5,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "सनावद मंडी (फल-सब्ज़ी)"
+      },
+      {
+        "mandi": "Gautampura APMC",
+        "district": "Indore",
+        "gross_price": 1500.0,
+        "km": 170.1,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Gautampura मंडी"
+      },
+      {
+        "mandi": "Porsa APMC",
+        "district": "Morena",
+        "gross_price": 1000.0,
+        "km": 365.3,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "पोरसा मंडी"
+      },
+      {
+        "mandi": "Shivpuri APMC",
+        "district": "Shivpuri",
+        "gross_price": 800.0,
+        "km": 241.8,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "शिवपुरी मंडी"
+      }
+    ],
+    "also_in_window": [
+      {
+        "mandi": "Ichhawar APMC",
+        "district": "Sehore",
+        "gross_price": 3370.0,
+        "km": 34.1,
+        "price_day": "2026-09-23",
+        "is_local": false,
+        "compared": false,
+        "variety": "Onion",
+        "grade": "FAQ",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "इछावर मंडी"
+      },
+      {
+        "mandi": "Shajapur(F&V) APMC",
+        "district": "Shajapur",
+        "gross_price": 2400.0,
+        "km": 117.9,
+        "price_day": "2026-09-23",
+        "is_local": false,
+        "compared": false,
+        "variety": "Onion",
+        "grade": "Grade A",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "शाजापुर मंडी (फल-सब्ज़ी)"
+      },
+      {
+        "mandi": "Rehli(F&V) APMC",
+        "district": "Sagar",
+        "gross_price": 3000.0,
+        "km": 149.6,
+        "price_day": "2026-09-25",
+        "is_local": false,
+        "compared": false,
+        "variety": "Onion",
+        "grade": "Grade C",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Rehli मंडी (फल-सब्ज़ी)"
+      }
+    ],
+    "also_in_window_other_products": [
+      {
+        "mandi": "Harda(F&V) APMC",
+        "district": "Harda",
+        "price_day": "2026-09-25",
+        "km": 106.9,
+        "product_words": "Medium, Medium",
+        "mandi_shown": "हरदा मंडी (फल-सब्ज़ी)"
+      },
+      {
+        "mandi": "Khurai(F&V) APMC",
+        "district": "Sagar",
+        "price_day": "2026-09-25",
+        "km": 149.6,
+        "product_words": "1st Sort, Local",
+        "mandi_shown": "खुरई मंडी (फल-सब्ज़ी)"
+      }
+    ],
+    "approximate_centres": {},
+    "approximate_centre_names": [],
+    "breakeven": [
+      {
+        "mandi": "Sehore APMC",
+        "price_advantage_per_q": 540.0,
+        "km": 34.1,
+        "break_even_rs_per_q_per_km": 15.822,
+        "text": "सीहोर मंडी आपके अपने ज़िले की सबसे अच्छी मंडी से ₹540/क्विंटल ज़्यादा देती है। वहाँ जाना तभी फ़ायदेमंद है जब एक क्विंटल वहाँ ले जाने का अतिरिक्त खर्च ₹540 से कम हो, यानी 34 किमी (सीधी रेखा) पर लगभग ₹15.82 प्रति क्विंटल प्रति किमी से कम।",
+        "lang": "hi"
+      },
+      {
+        "mandi": "Pipariya(F&V) APMC",
+        "price_advantage_per_q": 300.0,
+        "km": 64.7,
+        "break_even_rs_per_q_per_km": 4.64,
+        "text": "पिपरिया मंडी (फल-सब्ज़ी) आपके अपने ज़िले की सबसे अच्छी मंडी से ₹300/क्विंटल ज़्यादा देती है। वहाँ जाना तभी फ़ायदेमंद है जब एक क्विंटल वहाँ ले जाने का अतिरिक्त खर्च ₹300 से कम हो, यानी 65 किमी (सीधी रेखा) पर लगभग ₹4.64 प्रति क्विंटल प्रति किमी से कम।",
+        "lang": "hi"
+      },
+      {
+        "mandi": "Ashta APMC",
+        "price_advantage_per_q": 200.0,
+        "km": 34.1,
+        "break_even_rs_per_q_per_km": 5.86,
+        "text": "Ashta मंडी आपके अपने ज़िले की सबसे अच्छी मंडी से ₹200/क्विंटल ज़्यादा देती है। वहाँ जाना तभी फ़ायदेमंद है जब एक क्विंटल वहाँ ले जाने का अतिरिक्त खर्च ₹200 से कम हो, यानी 34 किमी (सीधी रेखा) पर लगभग ₹5.86 प्रति क्विंटल प्रति किमी से कम।",
+        "lang": "hi"
+      }
+    ],
+    "breakeven_baseline": {
+      "code": "own_district",
+      "mandi": "Bhopal APMC",
+      "km": 0.0,
+      "price": 3500.0,
+      "text": "best mandi in your own district"
+    },
+    "engine": {
+      "decision_id": "dec_3d2880c3ab37956dbbef8a74750a4689",
+      "request_id": null,
+      "module": "which_mandi_channel",
+      "schema_version": "1.0",
+      "engine_version": "0.1.0",
+      "as_of": "2026-09-24T12:00:00",
+      "abstained": false,
+      "abstain_reason": null,
+      "recommendation": "SELL_AT_MANDI",
+      "recommendation_label": "Sell at Sehore APMC",
+      "recommendation_detail": {
+        "chosen": "Sehore APMC",
+        "chosen_net": 4040.0,
+        "mandis": [
+          {
+            "name": "Sehore APMC",
+            "net": 4040.0
+          },
+          {
+            "name": "Pipariya(F&V) APMC",
+            "net": 3800.0
+          },
+          {
+            "name": "Ashta APMC",
+            "net": 3700.0
+          },
+          {
+            "name": "Bhopal APMC",
+            "net": 3500.0
+          },
+          {
+            "name": "Akodiya APMC",
+            "net": 3420.0
+          },
+          {
+            "name": "Shajapur APMC",
+            "net": 3363.0
+          },
+          {
+            "name": "Itarsi(F&V) APMC",
+            "net": 3300.0
+          },
+          {
+            "name": "Kalapipal APMC",
+            "net": 2500.0
+          },
+          {
+            "name": "Sagar(F&V) APMC",
+            "net": 2400.0
+          },
+          {
+            "name": "Narmadapuram (F&V) APMC",
+            "net": 2370.0
+          },
+          {
+            "name": "Narsinghgarh APMC",
+            "net": 2000.0
+          }
+        ],
+        "mandi_spread": 2040.0,
+        "alternatives": []
+      },
+      "confidence_band": "high",
+      "confidence_score": 0.9,
+      "best_case": {
+        "label": "best",
+        "value": 4100.6,
+        "unit": "INR_per_quintal",
+        "narrative": "Up to about ₹4101/quintal net (based on today's quoted prices (a same-day comparison))."
+      },
+      "average_case": {
+        "label": "average",
+        "value": 4040.0,
+        "unit": "INR_per_quintal",
+        "narrative": "About ₹4040/quintal net via Sehore APMC."
+      },
+      "worst_case": {
+        "label": "worst",
+        "value": 3979.4,
+        "unit": "INR_per_quintal",
+        "narrative": "About ₹3979/quintal net on a weaker day."
+      },
+      "reasoning_trace": [
+        {
+          "step": 0,
+          "name": "step0:precheck",
+          "rule_id": "S0",
+          "detail": "fairness inputs validated at the contract boundary; scanning for distress.",
+          "data": null
+        },
+        {
+          "step": 1,
+          "name": "step1:normalize",
+          "rule_id": "S1",
+          "detail": "signals assessed for freshness/source/confidence; conflicts detected: none",
+          "data": {
+            "recency": {
+              "market": "fresh"
+            },
+            "conflicts": []
+          }
+        },
+        {
+          "step": 2,
+          "name": "step2:sufficiency",
+          "rule_id": "S2",
+          "detail": "required signals present and usable.",
+          "data": null
+        },
+        {
+          "step": 3,
+          "name": "decision:mandi_net",
+          "rule_id": "B1",
+          "detail": "net realisable by mandi: Sehore APMC=₹4040, Pipariya(F&V) APMC=₹3800, Ashta APMC=₹3700, Bhopal APMC=₹3500, Akodiya APMC=₹3420, Shajapur APMC=₹3363, Itarsi(F&V) APMC=₹3300, Kalapipal APMC=₹2500, Sagar(F&V) APMC=₹2400, Narmadapuram (F&V) APMC=₹2370, Narsinghgarh APMC=₹2000",
+          "data": {
+            "best_mandi": "Sehore APMC",
+            "best_net": 4040.0,
+            "spread": 2040.0
+          }
+        },
+        {
+          "step": 4,
+          "name": "decision:rule",
+          "rule_id": "B2",
+          "detail": "highest net option = Sehore APMC at ₹4040/q (material-gain threshold ₹121).",
+          "data": {
+            "chosen": "Sehore APMC",
+            "chosen_net": 4040.0,
+            "alternatives": []
+          }
+        },
+        {
+          "step": 5,
+          "name": "step4:confidence",
+          "rule_id": "S4",
+          "detail": "data_quality=0.90 (weakest required & mean present), spread_factor=1.00, spread_frac=0.03, conflicts=0 -> score=0.90 -> high",
+          "data": {
+            "band": "high",
+            "score": 0.9
+          }
+        },
+        {
+          "step": 6,
+          "name": "guardrail:fairness",
+          "rule_id": "fairness",
+          "detail": "protected attributes absent; only feasibility attributes considered.",
+          "data": {
+            "feasibility": []
+          }
+        },
+        {
+          "step": 7,
+          "name": "step7:band_policy",
+          "rule_id": "S7",
+          "detail": "high band -> recommendation delivered with all three cases.",
+          "data": null
+        },
+        {
+          "step": 8,
+          "name": "step8:validation_gate",
+          "rule_id": "S8",
+          "detail": "validation gate passed.",
+          "data": null
+        }
+      ],
+      "guardrails_triggered": [],
+      "sources": [
+        {
+          "signal": "market",
+          "name": "Agmarknet",
+          "tier": "primary_official",
+          "observed_at": "2026-09-24T00:00:00",
+          "age_days": 0.5,
+          "freshness": "fresh",
+          "synthetic": false
+        }
+      ],
+      "recency": {
+        "market": "fresh"
+      },
+      "warnings": [
+        "Engine is using ILLUSTRATIVE, UNCALIBRATED default thresholds ('DEFAULT_ILLUSTRATIVE_UNCALIBRATED'). Outputs are for development/simulation only and must NOT be shown to a farmer until thresholds are calibrated and reviewed."
+      ],
+      "fairness": {
+        "prohibited_features_present": false,
+        "attributes_used_for_quality": [],
+        "feasibility_attributes_considered": [],
+        "note": "Protected attributes are rejected at the contract boundary; land size / indebtedness affect feasibility only, never reasoning quality."
+      },
+      "synthetic_inputs": false,
+      "human_explanation": "Of the options today, Sehore APMC pays the most net of transport and fees — about ₹4040/quintal. The spread between the best and worst mandi is about ₹2040/quintal, so where you sell matters."
+    },
+    "intelligence": {
+      "recommendation": "SELL_AT_MANDI",
+      "confidence": "high",
+      "sources_used": [
+        {
+          "source_id": "agmarknet_daily_prices",
+          "source_name": "Agmarknet — Current Daily Price of Various Commodities from Various Markets (Mandi)",
+          "signal": "market",
+          "tier": "primary_official",
+          "observed_at": "2026-09-24T00:00:00",
+          "freshness": "fresh",
+          "observed_age_days": 92.47,
+          "real_world_freshness": "stale",
+          "freshness_basis": "decision_clock",
+          "license": "GODL-India",
+          "attribution": "Source: Directorate of Marketing & Inspection (Agmarknet), Ministry of Agriculture & Farmers Welfare, Government of India, via data.gov.in (Government Open Data License – India).",
+          "source_url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+          "synthetic": false
+        }
+      ],
+      "last_refresh": null,
+      "explainability": [
+        "Of the options today, Sehore APMC pays the most net of transport and fees — about ₹4040/quintal. The spread between the best and worst mandi is about ₹2040/quintal, so where you sell matters.",
+        "Read that literally: Agmarknet publishes no transport or mandi-fee figures, so both were entered as ZERO for every mandi. This is a comparison of REAL GROSS prices — 'net' equals gross here — and a nearer mandi paying slightly less could still leave you with more once travel is paid.",
+        "\"Today\" above means the day these prices were OBSERVED, which is 2026-09-24 — not the day you are reading this. Mandi prices move; treat this as the last reading we hold, and check the current rate before you act on it.",
+        "0. step0:precheck: fairness inputs validated at the contract boundary; scanning for distress.",
+        "1. step1:normalize: signals assessed for freshness/source/confidence; conflicts detected: none",
+        "2. step2:sufficiency: required signals present and usable.",
+        "3. decision:mandi_net: net realisable by mandi: Sehore APMC=₹4040, Pipariya(F&V) APMC=₹3800, Ashta APMC=₹3700, Bhopal APMC=₹3500, Akodiya APMC=₹3420, Shajapur APMC=₹3363, Itarsi(F&V) APMC=₹3300, Kalapipal APMC=₹2500, Sagar(F&V) APMC=₹2400, Narmadapuram (F&V) APMC=₹2370, Narsinghgarh APMC=₹2000",
+        "4. decision:rule: highest net option = Sehore APMC at ₹4040/q (material-gain threshold ₹121).",
+        "5. step4:confidence: data_quality=0.90 (weakest required & mean present), spread_factor=1.00, spread_frac=0.03, conflicts=0 -> score=0.90 -> high",
+        "6. guardrail:fairness: protected attributes absent; only feasibility attributes considered.",
+        "7. step7:band_policy: high band -> recommendation delivered with all three cases.",
+        "8. step8:validation_gate: validation gate passed.",
+        "Best case: Up to about ₹4101/quintal net (based on today's quoted prices (a same-day comparison)).",
+        "Average case: About ₹4040/quintal net via Sehore APMC.",
+        "Worst case: About ₹3979/quintal net on a weaker day.",
+        "BEFORE YOUR COSTS: these are the prices the mandis reported, with nothing taken off for getting your crop there or for what your agent deducts. Enter your vehicle rate and deductions to see what you would keep."
+      ],
+      "known_unknowns": [
+        "Engine runs on UNCALIBRATED illustrative defaults — this is a demonstration of operation on real evidence, NOT farmer-ready advice. Thresholds must be calibrated on real data and reviewed by an agronomist + agricultural economist before any farmer is advised.",
+        "Engine is using ILLUSTRATIVE, UNCALIBRATED default thresholds ('DEFAULT_ILLUSTRATIVE_UNCALIBRATED'). Outputs are for development/simulation only and must NOT be shown to a farmer until thresholds are calibrated and reviewed.",
+        "Distances are straight lines between district centres; the road is longer, and a mandi in your own district shows 0 km, so your trip to it is only counted if you give a figure for that mandi.",
+        "Priced on 2026-09-24, not 2026-09-25: 2026-09-25 has reported only 1 mandi for this crop so far, which is too few to compare. 2026-09-24 is the most recent day that can. Compared on Onion (faq, other), the variety most mandis reported that day; 3 mandis that reported only another variety or grade are listed apart, not compared. Counted among the mandis within 150 km of Bhopal. Priced on 2026-09-24: the newest day held for the state is 2026-09-25.",
+        "12 more mandis reported onion beyond 150 km or where we hold no district location; they are listed apart, not hidden.",
+        "ONE DAY'S PRICES ARE COMPARED (2026-09-24): 3 mandis within 150 km reported the same variety and grade of onion on another of the last 7 days and not on that day: Ichhawar APMC ₹3,370/q on 2026-09-23; Shajapur(F&V) APMC ₹2,400/q on 2026-09-23; Rehli(F&V) APMC ₹3,000/q on 2026-09-25. Listed apart, not compared: ask that mandi for its current rate.",
+        "OTHER VARIETIES OR GRADES ON OTHER DAYS: 2 mandis within 150 km reported only another variety or grade of onion on other days of the last 7: Harda(F&V) APMC (Medium, Medium, 2026-09-25); Khurai(F&V) APMC (1st Sort, Local, 2026-09-25). Not compared with this answer."
+      ],
+      "supporting_evidence": {
+        "decision_id": "dec_3d2880c3ab37956dbbef8a74750a4689",
+        "confidence_score": 0.9,
+        "guardrails_triggered": [],
+        "recency": {
+          "market": "fresh"
+        },
+        "source_id": "agmarknet_daily_prices",
+        "signal_kind": "market",
+        "source_name": "Agmarknet — Current Daily Price of Various Commodities from Various Markets (Mandi)",
+        "license": "GODL-India",
+        "attribution": "Source: Directorate of Marketing & Inspection (Agmarknet), Ministry of Agriculture & Farmers Welfare, Government of India, via data.gov.in (Government Open Data License – India).",
+        "source_url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "access_method": "data.gov.in REST API (api-key), resource 9ef84268-d588-465a-a308-a864a43d0070",
+        "record_ids": [
+          "agmarknet_madhya-pradesh_shajapur_akodiya-apmc_onion_onion_faq_24-09-2_44ca5959",
+          "agmarknet_madhya-pradesh_narmadapuram_narmadapuram-f-v-apmc_onion_onio_bcc5fabe",
+          "agmarknet_madhya-pradesh_narmadapuram_itarsi-f-v-apmc_onion_onion_faq__6a1fd04c",
+          "agmarknet_madhya-pradesh_sagar_sagar-f-v-apmc_onion_onion_local_24-09-_652f6005",
+          "agmarknet_madhya-pradesh_sehore_ashta-apmc_onion_onion_faq_24-09-2026_325e550d",
+          "agmarknet_madhya-pradesh_sehore_sehore-apmc_onion_onion_non-faq_24-09-_5e87be88",
+          "agmarknet_madhya-pradesh_shajapur_shajapur-apmc_onion_medium_faq_24-09_24fa174a",
+          "agmarknet_madhya-pradesh_shajapur_kalapipal-apmc_onion_onion_faq_24-09_802a1f8e",
+          "agmarknet_madhya-pradesh_bhopal_bhopal-apmc_onion_onion_faq_24-09-2026_907aecfb",
+          "agmarknet_madhya-pradesh_sehore_sehore-apmc_onion_onion_faq_24-09-2026_905b0f5e",
+          "agmarknet_madhya-pradesh_narmadapuram_pipariya-f-v-apmc_onion_onion_lo_af0789f8",
+          "agmarknet_madhya-pradesh_shajapur_akodiya-apmc_onion_big_faq_24-09-202_f7477281",
+          "agmarknet_madhya-pradesh_rajgarh_narsinghgarh-apmc_onion_onion_faq_24-_1aca60cf",
+          "agmarknet_madhya-pradesh_shajapur_shajapur-apmc_onion_onion_faq_24-09-_a7f30b77"
+        ],
+        "record_count": 14,
+        "observation_dates": [
+          "2026-09-24"
+        ],
+        "derived": false,
+        "mandi_count": 11,
+        "best_gross": 4040.0,
+        "worst_gross": 2000.0,
+        "costs_given": {
+          "transport": "none",
+          "fees": false,
+          "fee_lines": [],
+          "unmatched_mandi_figures": []
+        },
+        "options": [
+          {
+            "mandi": "Sehore APMC",
+            "district": "Sehore",
+            "gross_price": 4040.0,
+            "km": 34.1,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 4040.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Pipariya(F&V) APMC",
+            "district": "Narmadapuram",
+            "gross_price": 3800.0,
+            "km": 64.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3800.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Ashta APMC",
+            "district": "Sehore",
+            "gross_price": 3700.0,
+            "km": 34.1,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3700.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Bhopal APMC",
+            "district": "Bhopal",
+            "gross_price": 3500.0,
+            "km": 0.0,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3500.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": true
+          },
+          {
+            "mandi": "Akodiya APMC",
+            "district": "Shajapur",
+            "gross_price": 3420.0,
+            "km": 117.9,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3420.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Shajapur APMC",
+            "district": "Shajapur",
+            "gross_price": 3363.0,
+            "km": 117.9,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3363.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Itarsi(F&V) APMC",
+            "district": "Narmadapuram",
+            "gross_price": 3300.0,
+            "km": 64.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3300.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Kalapipal APMC",
+            "district": "Shajapur",
+            "gross_price": 2500.0,
+            "km": 117.9,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 2500.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Sagar(F&V) APMC",
+            "district": "Sagar",
+            "gross_price": 2400.0,
+            "km": 149.6,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 2400.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Narmadapuram (F&V) APMC",
+            "district": "Narmadapuram",
+            "gross_price": 2370.0,
+            "km": 64.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 2370.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Narsinghgarh APMC",
+            "district": "Rajgarh",
+            "gross_price": 2000.0,
+            "km": 108.5,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 2000.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          }
+        ],
+        "breakeven": [
+          {
+            "mandi": "Sehore APMC",
+            "price_advantage_per_q": 540.0,
+            "km": 34.1,
+            "break_even_rs_per_q_per_km": 15.822,
+            "text": "Sehore APMC pays ₹540/q more than the best mandi in your own district. Worth the trip only if taking a quintal there costs you less than ₹540 more, about ₹15.82 per quintal per km over 34 km (straight line)."
+          },
+          {
+            "mandi": "Pipariya(F&V) APMC",
+            "price_advantage_per_q": 300.0,
+            "km": 64.7,
+            "break_even_rs_per_q_per_km": 4.64,
+            "text": "Pipariya(F&V) APMC pays ₹300/q more than the best mandi in your own district. Worth the trip only if taking a quintal there costs you less than ₹300 more, about ₹4.64 per quintal per km over 65 km (straight line)."
+          },
+          {
+            "mandi": "Ashta APMC",
+            "price_advantage_per_q": 200.0,
+            "km": 34.1,
+            "break_even_rs_per_q_per_km": 5.86,
+            "text": "Ashta APMC pays ₹200/q more than the best mandi in your own district. Worth the trip only if taking a quintal there costs you less than ₹200 more, about ₹5.86 per quintal per km over 34 km (straight line)."
+          }
+        ],
+        "breakeven_baseline": {
+          "code": "own_district",
+          "mandi": "Bhopal APMC",
+          "km": 0.0,
+          "price": 3500.0,
+          "text": "best mandi in your own district"
+        },
+        "also_in_window": [
+          {
+            "mandi": "Ichhawar APMC",
+            "district": "Sehore",
+            "gross_price": 3370.0,
+            "km": 34.1,
+            "price_day": "2026-09-23",
+            "is_local": false,
+            "compared": false,
+            "variety": "Onion",
+            "grade": "FAQ",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": null
+          },
+          {
+            "mandi": "Shajapur(F&V) APMC",
+            "district": "Shajapur",
+            "gross_price": 2400.0,
+            "km": 117.9,
+            "price_day": "2026-09-23",
+            "is_local": false,
+            "compared": false,
+            "variety": "Onion",
+            "grade": "Grade A",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": null
+          },
+          {
+            "mandi": "Rehli(F&V) APMC",
+            "district": "Sagar",
+            "gross_price": 3000.0,
+            "km": 149.6,
+            "price_day": "2026-09-25",
+            "is_local": false,
+            "compared": false,
+            "variety": "Onion",
+            "grade": "Grade C",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": null
+          }
+        ],
+        "limit_km": 150
+      },
+      "service": "market",
+      "subject": {
+        "crop": "onion",
+        "region": "Bhopal"
+      },
+      "recommendation_detail": "Sell at Sehore APMC",
+      "abstained": false,
+      "best_case": {
+        "label": "best",
+        "value": 4100.6,
+        "unit": "INR_per_quintal",
+        "narrative": "Up to about ₹4101/quintal net (based on today's quoted prices (a same-day comparison))."
+      },
+      "average_case": {
+        "label": "average",
+        "value": 4040.0,
+        "unit": "INR_per_quintal",
+        "narrative": "About ₹4040/quintal net via Sehore APMC."
+      },
+      "worst_case": {
+        "label": "worst",
+        "value": 3979.4,
+        "unit": "INR_per_quintal",
+        "narrative": "About ₹3979/quintal net on a weaker day."
+      },
+      "calibrated": false,
+      "uncalibrated_warning": "Engine runs on UNCALIBRATED illustrative defaults — this is a demonstration of operation on real evidence, NOT farmer-ready advice. Thresholds must be calibrated on real data and reviewed by an agronomist + agricultural economist before any farmer is advised.",
+      "engine_version": "0.1.0",
+      "intelligence_version": "1.5.0",
+      "module": "which_mandi_channel",
+      "decision_id": "dec_3d2880c3ab37956dbbef8a74750a4689",
+      "generated_at": null,
+      "read_these_first": []
+    },
+    "product": {
+      "variety": "Onion",
+      "grades": [
+        "faq",
+        "other"
+      ],
+      "chosen": "most_reported",
+      "varieties_reported": [
+        "Bellary",
+        "Big",
+        "Local",
+        "Medium",
+        "Nasik",
+        "Onion",
+        "Onion-Organic",
+        "Other",
+        "Red"
+      ]
+    },
+    "other_products": [
+      {
+        "mandi": "Akodiya(F&V) APMC",
+        "district": "Shajapur",
+        "variety": "Big",
+        "grade": "Grade B",
+        "modal_price": 3200.0
+      },
+      {
+        "mandi": "Dewas(F&V) APMC",
+        "district": "Dewas",
+        "variety": "Other",
+        "grade": "FAQ",
+        "modal_price": 1000.0
+      },
+      {
+        "mandi": "Shujalpur APMC",
+        "district": "Shajapur",
+        "variety": "Red",
+        "grade": "FAQ",
+        "modal_price": 2500.0
+      }
+    ],
+    "assumptions": {
+      "distance": "Distances are straight lines between district centres; the road is longer, and a mandi in your own district shows 0 km, so your trip to it is only counted if you give a figure for that mandi.",
+      "market_fee": "In Madhya Pradesh the mandi fee is charged to the trader, not deducted from you. Enter only what your agent deducts from you (hamali, weighing, commission if any)."
+    },
+    "summary": {
+      "summary_version": "1",
+      "service": "market",
+      "action": {
+        "code": "SELL_AT_MANDI",
+        "text": "सीहोर मंडी में बेचें",
+        "tone": "act"
+      },
+      "subject": {
+        "crop": "प्याज",
+        "place": "भोपाल",
+        "crop_key": "onion",
+        "region_key": "Bhopal",
+        "names_translated": true
+      },
+      "confidence": {
+        "engine_band": "high",
+        "shown_band": "medium",
+        "shown_text": "कुछ हद तक पक्का",
+        "cap_reasons": [
+          "भाव 5 दिन पुराने हैं, इसलिए भरोसा एक स्तर कम दिखाया गया है।"
+        ]
+      },
+      "key_numbers": [
+        {
+          "key": "best_gross",
+          "label": "सबसे ऊँचा भाव",
+          "value": 4040.0,
+          "text": "₹4,040",
+          "unit": "INR/q"
+        },
+        {
+          "key": "worst_gross",
+          "label": "सबसे कम भाव",
+          "value": 2000.0,
+          "text": "₹2,000",
+          "unit": "INR/q"
+        },
+        {
+          "key": "mandi_count",
+          "label": "भाव दर्ज करने वाली मंडियाँ",
+          "value": 11.0,
+          "text": "11",
+          "unit": null
+        }
+      ],
+      "key_findings": [
+        "24/9/2026 को मंडियों के भाव में ₹2,040/क्विंटल का अंतर था।"
+      ],
+      "one_line_reason": "सबसे ऊँचा दर्ज भाव ₹4,040/क्विंटल, सीहोर मंडी में, 24/9/2026 को (भाव दर्ज करने वाली मंडियाँ: 11)। भाव 5 दिन पुराने हैं।",
+      "na_reason": null,
+      "sections": [
+        {
+          "id": "summary",
+          "title": "सारांश",
+          "items": [
+            {
+              "kind": "text",
+              "text": "आपके खर्च से पहले: ये मंडियों के बताए भाव हैं; फसल वहाँ ले जाने का खर्च या आपका आढ़तिया जो काटता है, वह इनमें से घटाया नहीं गया है। आपके हाथ में कितना बचेगा यह देखने के लिए वाहन का दर और कटौती भरें।",
+              "lang": "hi",
+              "priority": true,
+              "data": {}
+            },
+            {
+              "kind": "text",
+              "text": "सबसे ऊँचा दर्ज भाव ₹4,040/क्विंटल, सीहोर मंडी में, 24/9/2026 को (भाव दर्ज करने वाली मंडियाँ: 11)।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "text",
+              "text": "24/9/2026 को मंडियों के भाव में ₹2,040/क्विंटल का अंतर था।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "case_band",
+              "text": "इस फसल का कोई भाव-दायरा हमारे पास नहीं है: सबसे अच्छी और सबसे खराब स्थिति एक ही आंकड़े के दोनों ओर तय प्रतिशत पर रखी गई है, इसलिए हम नहीं कह सकते कि भाव कितना गिर सकता है।",
+              "lang": "hi",
+              "priority": false,
+              "data": {
+                "fixed_band": "plus_minus_1_5_pct",
+                "value": 4040.0,
+                "unit": "INR_per_quintal"
+              }
+            }
+          ]
+        },
+        {
+          "id": "actions",
+          "title": "क्या करें",
+          "items": [
+            {
+              "kind": "action",
+              "text": "यह करें: सीहोर मंडी में बेचें।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "यात्रा से पहले मंडी का आज का भाव जाँच लें।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "पक्का नहीं? किसान कॉल सेंटर को 1800-180-1551 पर (मुफ़्त) फ़ोन करें।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            }
+          ]
+        },
+        {
+          "id": "calculations",
+          "title": "हिसाब",
+          "items": [
+            {
+              "kind": "calc",
+              "text": "मंडियों के बीच भाव का अंतर: ₹4,040 − ₹2,000 = ₹2,040",
+              "lang": "hi",
+              "priority": false,
+              "data": {
+                "label": "मंडियों के बीच भाव का अंतर",
+                "expression": "₹4,040 − ₹2,000",
+                "value": "₹2,040"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sources",
+          "title": "स्रोत",
+          "items": [
+            {
+              "kind": "source",
+              "text": "Agmarknet — Current Daily Price of Various Commodities from Various Markets (Mandi) (2026-09-24)",
+              "lang": "en",
+              "priority": false,
+              "data": {
+                "observed_on": "2026-09-24",
+                "age_days": 92.47,
+                "freshness": "stale"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reasoning",
+          "title": "कारण",
+          "items": [
+            {
+              "kind": "step",
+              "text": "इसे शब्दशः पढ़ें: Agmarknet ढुलाई या मंडी शुल्क के आँकड़े प्रकाशित नहीं करता, इसलिए हर मंडी के लिए दोनों शून्य भरे गए। यह असली कुल भावों की तुलना है — यहाँ 'शुद्ध' भाव कुल भाव के बराबर है — और सफ़र का खर्च चुकाने के बाद थोड़ा कम देने वाली नज़दीकी मंडी से भी आपके हाथ में ज़्यादा बच सकता है।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "अभी के विकल्पों में, ढुलाई और शुल्क घटाकर सीहोर मंडी सबसे ज़्यादा देती है — लगभग ₹4040/क्विंटल। सबसे अच्छी और सबसे खराब मंडी के बीच लगभग ₹2040/क्विंटल का अंतर है, इसलिए आप कहाँ बेचते हैं, इससे फ़र्क पड़ता है।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "ऊपर \"अभी\" का मतलब वह दिन है जिस दिन ये भाव दर्ज हुए, यानी 24/9/2026 — वह दिन नहीं जिस दिन आप इसे पढ़ रहे हैं। मंडी के भाव बदलते रहते हैं; इसे हमारे पास का आख़िरी दर्ज भाव मानें, और इस पर कदम उठाने से पहले ताज़ा भाव जाँच लें।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "सबसे अच्छी स्थिति: हाथ में लगभग ₹4101/क्विंटल तक (अभी के बताए गए भावों के आधार पर (एक ही दिन की तुलना))।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "सबसे संभावित: सीहोर मंडी के ज़रिए हाथ में लगभग ₹4040/क्विंटल।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "सबसे खराब स्थिति: कमज़ोर दिन पर हाथ में लगभग ₹3979/क्विंटल।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "आपके खर्च से पहले: ये मंडियों के बताए भाव हैं; फसल वहाँ ले जाने का खर्च या आपका आढ़तिया जो काटता है, वह इनमें से घटाया नहीं गया है। आपके हाथ में कितना बचेगा यह देखने के लिए वाहन का दर और कटौती भरें।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "title": "विवरण",
+          "items": [
+            {
+              "kind": "kv",
+              "text": "सबसे ऊँचा भाव: ₹4,040",
+              "lang": "hi",
+              "priority": false,
+              "data": {
+                "key": "best_gross",
+                "label": "सबसे ऊँचा भाव",
+                "value": 4040.0,
+                "text": "₹4,040",
+                "unit": "INR/q"
+              }
+            },
+            {
+              "kind": "kv",
+              "text": "सबसे कम भाव: ₹2,000",
+              "lang": "hi",
+              "priority": false,
+              "data": {
+                "key": "worst_gross",
+                "label": "सबसे कम भाव",
+                "value": 2000.0,
+                "text": "₹2,000",
+                "unit": "INR/q"
+              }
+            },
+            {
+              "kind": "kv",
+              "text": "भाव दर्ज करने वाली मंडियाँ: 11",
+              "lang": "hi",
+              "priority": false,
+              "data": {
+                "key": "mandi_count",
+                "label": "भाव दर्ज करने वाली मंडियाँ",
+                "value": 11.0,
+                "text": "11",
+                "unit": null
+              }
+            },
+            {
+              "kind": "text",
+              "text": "अभी तक कृषि वैज्ञानिकों द्वारा जाँचा नहीं गया: इसे मार्गदर्शन मानें, गारंटी नहीं।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            }
+          ]
+        },
+        {
+          "id": "caveats",
+          "title": "कदम उठाने से पहले पढ़ें",
+          "items": [
+            {
+              "kind": "caveat",
+              "text": "भाव 5 दिन पुराने हैं, इसलिए भरोसा एक स्तर कम दिखाया गया है।",
+              "lang": "hi",
+              "priority": true,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "इसे अभी कृषि वैज्ञानिकों ने जाँचा नहीं है। इसे आदेश नहीं, बातचीत के लिए सुझाव मानें।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "दूरियाँ ज़िला केंद्रों के बीच सीधी रेखा में हैं; सड़क की दूरी अधिक होती है, और आपके अपने ज़िले की मंडी 0 किमी दिखाती है, इसलिए वहाँ तक का आपका सफ़र खर्च तभी गिना जाता है जब आप उस मंडी के लिए आँकड़ा दें।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "भाव 24/9/2026 का लिया गया, 25/9/2026 का नहीं: 25/9/2026 को इस फ़सल के लिए अब तक केवल 1 मंडी ने भाव दिया है, जो तुलना के लिए बहुत कम है। 24/9/2026 सबसे हाल का वह दिन है जिस पर तुलना हो सकती है। तुलना Onion (faq, other) पर की गई, वह किस्म जिसका भाव उस दिन सबसे ज़्यादा मंडियों ने दिया; जिन 3 मंडियों ने केवल कोई दूसरी किस्म या ग्रेड बताई, वे अलग सूची में हैं, तुलना में नहीं। गिनती भोपाल से 150 किमी के भीतर की मंडियों में की गई। भाव 24/9/2026 का: राज्य का सबसे नया दिन 25/9/2026 है।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "12 और मंडियों ने प्याज का भाव दिया, जो 150 किमी से आगे हैं या जिनके ज़िले का स्थान हमारे पास नहीं है; ये अलग सूची में दिखाई गई हैं, छिपाई नहीं गईं।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "एक ही दिन (24/9/2026) के भावों की तुलना: 150 किमी के भीतर 3 मंडियों ने प्याज की इसी किस्म और ग्रेड का भाव पिछले 7 दिनों में किसी दूसरे दिन दिया, उस दिन नहीं: इछावर मंडी ₹3,370/क्विंटल, 23/9/2026 को; शाजापुर मंडी (फल-सब्ज़ी) ₹2,400/क्विंटल, 23/9/2026 को; Rehli मंडी (फल-सब्ज़ी) ₹3,000/क्विंटल, 25/9/2026 को। ये अलग सूची में हैं, तुलना में नहीं: उन मंडियों से अभी का भाव पूछें।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "दूसरे दिनों पर दूसरी किस्में या ग्रेड: 150 किमी के भीतर 2 मंडियों ने पिछले 7 दिनों में दूसरे दिनों पर प्याज की केवल कोई दूसरी किस्म या ग्रेड बताई: हरदा मंडी (फल-सब्ज़ी) (Medium, Medium, 25/9/2026); खुरई मंडी (फल-सब्ज़ी) (1st Sort, Local, 25/9/2026)। इस उत्तर से इनकी तुलना नहीं की गई।",
+              "lang": "hi",
+              "priority": false,
+              "data": {}
+            }
+          ]
+        }
+      ],
+      "showcase_eligible": false,
+      "showcase_block_reason": "costs_not_given",
+      "decision_id": "dec_3d2880c3ab37956dbbef8a74750a4689",
+      "translation": {
+        "lang": "hi",
+        "templated": true,
+        "fell_back_to_english": [],
+        "machine_translated_sections": [],
+        "english_only_sections": [
+          "sources"
+        ],
+        "pending_native_review": true
+      },
+      "price_compare": {
+        "unit": "INR_per_quintal",
+        "unit_text": "/क्विंटल",
+        "basis": "gross",
+        "headline": "सीहोर मंडी में 24/9/2026 को ₹4,040/क्विंटल: 150 किमी के भीतर तुलना की गई 11 मंडियों में सबसे ऊँचा। भाव 5 दिन पुराने हैं।",
+        "compare": "पिपरिया मंडी (फल-सब्ज़ी) से ₹240/क्विंटल ज़्यादा, जो उसके बाद सबसे ऊँचा है।",
+        "note": "मंडियों के बताए भाव, आपकी ढुलाई और शुल्क से पहले।",
+        "rows": [
+          {
+            "mandi": "Sehore APMC",
+            "mandi_shown": "सीहोर मंडी",
+            "place": "सीहोर",
+            "price": 4040.0,
+            "km": 34.1,
+            "km_text": "34 किमी",
+            "day": "2026-09-24",
+            "role": "chosen",
+            "own_district": false,
+            "badge": ""
+          },
+          {
+            "mandi": "Pipariya(F&V) APMC",
+            "mandi_shown": "पिपरिया मंडी (फल-सब्ज़ी)",
+            "place": "नर्मदापुरम",
+            "price": 3800.0,
+            "km": 64.7,
+            "km_text": "65 किमी",
+            "day": "2026-09-24",
+            "role": "compared",
+            "own_district": false,
+            "badge": ""
+          },
+          {
+            "mandi": "Ashta APMC",
+            "mandi_shown": "Ashta मंडी",
+            "place": "सीहोर",
+            "price": 3700.0,
+            "km": 34.1,
+            "km_text": "34 किमी",
+            "day": "2026-09-24",
+            "role": "compared",
+            "own_district": false,
+            "badge": ""
+          },
+          {
+            "mandi": "Bhopal APMC",
+            "mandi_shown": "भोपाल मंडी",
+            "place": "भोपाल",
+            "price": 3500.0,
+            "km": 0.0,
+            "km_text": "0 किमी",
+            "day": "2026-09-24",
+            "role": "compared",
+            "own_district": true,
+            "badge": "आपका ज़िला"
+          },
+          {
+            "mandi": "Ichhawar APMC",
+            "mandi_shown": "इछावर मंडी",
+            "place": "सीहोर",
+            "price": 3370.0,
+            "km": 34.1,
+            "km_text": "34 किमी",
+            "day": "2026-09-23",
+            "role": "other_day",
+            "own_district": false,
+            "badge": "दूसरे दिन का, तुलना में नहीं"
+          },
+          {
+            "mandi": "Rehli(F&V) APMC",
+            "mandi_shown": "Rehli मंडी (फल-सब्ज़ी)",
+            "place": "सागर",
+            "price": 3000.0,
+            "km": 149.6,
+            "km_text": "150 किमी",
+            "day": "2026-09-25",
+            "role": "other_day",
+            "own_district": false,
+            "badge": "दूसरे दिन का, तुलना में नहीं"
+          }
+        ],
+        "mandi_count": 11,
+        "radius_km": 150.0
+      }
+    },
+    "short_list": {
+      "rule": {
+        "code": "keep",
+        "compares": "keep",
+        "cut_off_pct": 5.0,
+        "default_pct": 5.0,
+        "setting": "AIAIC_SELL_CUT_OFF_PCT",
+        "best_per_q": 3841.5,
+        "line_per_q": 3649.42,
+        "text": "24/9/2026 के भावों से दिखाई गई मंडियाँ: सबसे नज़दीकी मंडी, उत्तर वाली मंडी, और वे सभी मंडियाँ जहाँ आपके हाथ में बचने वाली रकम सबसे ज़्यादा रकम के 5% के भीतर है (₹3,649/क्विंटल या ज़्यादा)।",
+        "lang": "hi"
+      },
+      "day": {
+        "iso": "2026-09-24",
+        "shown": "24/9/2026"
+      },
+      "start": {
+        "code": "district_centre",
+        "taluka": null,
+        "text": "दूरियाँ, सबसे नज़दीकी मंडी और फेरे का हमारा हर अनुमान आपके खेत से नहीं, आपके ज़िले के केंद्र से मापे गए हैं।",
+        "lang": "hi"
+      },
+      "held_back": {
+        "n": 26,
+        "text": "26 और मंडियाँ अलग रखी गई हैं, छिपाई नहीं गईं: सभी 28 देखें।",
+        "lang": "hi"
+      },
+      "counts": {
+        "listed": 2,
+        "held_back": 26,
+        "full": 28,
+        "below_cut_off": 9,
+        "beyond_limit": 12,
+        "other_day": 3,
+        "other_variety": 2
+      },
+      "keep": {
+        "basis": "aiaic_estimate",
+        "quantity_q": 10.0,
+        "quantity_given": false,
+        "setting": "AIAIC_SELL_TRIP_QUINTALS",
+        "default_q": 10.0,
+        "trip_from": "district_centre",
+        "distance": "straight_line_x_1.3",
+        "counted": "middle_of_range",
+        "deductions_per_q": null,
+        "text": "हाथ में बचने वाली रकम यानी भाव घटा 10 क्विंटल के फेरे के खर्च का हमारा अनुमान (आपने मात्रा नहीं बताई; सीधी रेखा × 1.3, सड़क की दूरी नहीं), अनुमान के बीच के आँकड़े पर।",
+        "lang": "hi",
+        "deductions_text": "आपके आढ़तिये की कटौती नहीं भरी गई, इसलिए हाथ में बचने वाली रकम दिखाई गई से कम हो सकती है।",
+        "deductions_lang": "hi"
+      },
+      "nearest": {
+        "mandis": [
+          "Bhopal APMC"
+        ],
+        "measured": "mandi_town"
+      },
+      "best": "Sehore APMC",
+      "aiaic_choice": "Sehore APMC",
+      "rows": [
+        {
+          "mandi": "Sehore APMC",
+          "mandi_shown": "सीहोर मंडी",
+          "district": "Sehore",
+          "group": "within_limit",
+          "price_per_q": 4040.0,
+          "price_day": "2026-09-24",
+          "district_km": 34.1,
+          "straight_km": 34.1,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 181,
+            "high": 216,
+            "used": 198.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3841.5,
+          "listed": true,
+          "listed_because": [
+            "within_cut_off",
+            "aiaic_choice"
+          ],
+          "held_back_because": null,
+          "is_nearest": false,
+          "is_best": true,
+          "is_aiaic_choice": true
+        },
+        {
+          "mandi": "Bhopal APMC",
+          "mandi_shown": "भोपाल मंडी",
+          "district": "Bhopal",
+          "group": "within_limit",
+          "price_per_q": 3500.0,
+          "price_day": "2026-09-24",
+          "district_km": 0.0,
+          "straight_km": 1.1,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 85,
+            "high": 120,
+            "used": 102.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3397.5,
+          "listed": true,
+          "listed_because": [
+            "nearest"
+          ],
+          "held_back_because": null,
+          "is_nearest": true,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Ashta APMC",
+          "mandi_shown": "Ashta मंडी",
+          "district": "Sehore",
+          "group": "within_limit",
+          "price_per_q": 3700.0,
+          "price_day": "2026-09-24",
+          "district_km": 34.1,
+          "straight_km": 75.5,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 402,
+            "high": 477,
+            "used": 439.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3260.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Pipariya(F&V) APMC",
+          "mandi_shown": "पिपरिया मंडी (फल-सब्ज़ी)",
+          "district": "Narmadapuram",
+          "group": "within_limit",
+          "price_per_q": 3800.0,
+          "price_day": "2026-09-24",
+          "district_km": 64.7,
+          "straight_km": 111.2,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 493,
+            "high": 586,
+            "used": 539.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3260.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Shajapur APMC",
+          "mandi_shown": "शाजापुर मंडी",
+          "district": "Shajapur",
+          "group": "within_limit",
+          "price_per_q": 3363.0,
+          "price_day": "2026-09-24",
+          "district_km": 117.9,
+          "straight_km": 84.0,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 372,
+            "high": 483,
+            "used": 427.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 2935.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Itarsi(F&V) APMC",
+          "mandi_shown": "इटारसी मंडी (फल-सब्ज़ी)",
+          "district": "Narmadapuram",
+          "group": "within_limit",
+          "price_per_q": 3300.0,
+          "price_day": "2026-09-24",
+          "district_km": 64.7,
+          "straight_km": 80.4,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 357,
+            "high": 424,
+            "used": 390.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 2909.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Akodiya APMC",
+          "mandi_shown": "Akodiya मंडी",
+          "district": "Shajapur",
+          "group": "within_limit",
+          "price_per_q": 3420.0,
+          "price_day": "2026-09-24",
+          "district_km": 117.9,
+          "straight_km": 110.0,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 488,
+            "high": 632,
+            "used": 560.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 2860.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Kalapipal APMC",
+          "mandi_shown": "Kalapipal मंडी",
+          "district": "Shajapur",
+          "group": "within_limit",
+          "price_per_q": 2500.0,
+          "price_day": "2026-09-24",
+          "district_km": 117.9,
+          "straight_km": 94.5,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 457,
+            "high": 543,
+            "used": 500.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 2000.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Narmadapuram (F&V) APMC",
+          "mandi_shown": "नर्मदापुरम मंडी (फल-सब्ज़ी)",
+          "district": "Narmadapuram",
+          "group": "within_limit",
+          "price_per_q": 2370.0,
+          "price_day": "2026-09-24",
+          "district_km": 64.7,
+          "straight_km": 64.4,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 343,
+            "high": 407,
+            "used": 375.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 1995.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Sagar(F&V) APMC",
+          "mandi_shown": "सागर मंडी (फल-सब्ज़ी)",
+          "district": "Sagar",
+          "group": "within_limit",
+          "price_per_q": 2400.0,
+          "price_day": "2026-09-24",
+          "district_km": 149.6,
+          "straight_km": 150.6,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 668,
+            "high": 793,
+            "used": 730.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 1669.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Narsinghgarh APMC",
+          "mandi_shown": "नरसिंहगढ़ मंडी",
+          "district": "Rajgarh",
+          "group": "within_limit",
+          "price_per_q": 2000.0,
+          "price_day": "2026-09-24",
+          "district_km": 108.5,
+          "straight_km": 59.9,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 318,
+            "high": 378,
+            "used": 348.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 1652.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Soyatkalan APMC",
+          "mandi_shown": "Soyatkalan मंडी",
+          "district": "Agar Malwa",
+          "group": "beyond_limit",
+          "price_per_q": 3200.0,
+          "price_day": "2026-09-24",
+          "district_km": 151.1,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Badnagar APMC",
+          "mandi_shown": "Badnagar मंडी",
+          "district": "Ujjain",
+          "group": "beyond_limit",
+          "price_per_q": 3611.0,
+          "price_day": "2026-09-24",
+          "district_km": 166.6,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Gautampura APMC",
+          "mandi_shown": "Gautampura मंडी",
+          "district": "Indore",
+          "group": "beyond_limit",
+          "price_per_q": 1500.0,
+          "price_day": "2026-09-24",
+          "district_km": 170.1,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Shivpuri APMC",
+          "mandi_shown": "शिवपुरी मंडी",
+          "district": "Shivpuri",
+          "group": "beyond_limit",
+          "price_per_q": 800.0,
+          "price_day": "2026-09-24",
+          "district_km": 241.8,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Jaora APMC",
+          "mandi_shown": "जावरा मंडी",
+          "district": "Ratlam",
+          "group": "beyond_limit",
+          "price_per_q": 3000.0,
+          "price_day": "2026-09-24",
+          "district_km": 242.8,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Ratlam APMC",
+          "mandi_shown": "रतलाम मंडी",
+          "district": "Ratlam",
+          "group": "beyond_limit",
+          "price_per_q": 3280.0,
+          "price_day": "2026-09-24",
+          "district_km": 242.8,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Sailana APMC",
+          "mandi_shown": "Sailana मंडी",
+          "district": "Ratlam",
+          "group": "beyond_limit",
+          "price_per_q": 3300.0,
+          "price_day": "2026-09-24",
+          "district_km": 242.8,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Sanawad(F&V) APMC",
+          "mandi_shown": "सनावद मंडी (फल-सब्ज़ी)",
+          "district": "Khargone",
+          "group": "beyond_limit",
+          "price_per_q": 3000.0,
+          "price_day": "2026-09-24",
+          "district_km": 244.5,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Mandsaur APMC",
+          "mandi_shown": "मंदसौर मंडी",
+          "district": "Mandsaur",
+          "group": "beyond_limit",
+          "price_per_q": 3681.0,
+          "price_day": "2026-09-24",
+          "district_km": 255.1,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Sitamau APMC",
+          "mandi_shown": "Sitamau मंडी",
+          "district": "Mandsaur",
+          "group": "beyond_limit",
+          "price_per_q": 4010.0,
+          "price_day": "2026-09-24",
+          "district_km": 255.1,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Neemuch(F&V) APMC",
+          "mandi_shown": "नीमच मंडी (फल-सब्ज़ी)",
+          "district": "Neemuch",
+          "group": "beyond_limit",
+          "price_per_q": 6400.0,
+          "price_day": "2026-09-24",
+          "district_km": 291.6,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Porsa APMC",
+          "mandi_shown": "पोरसा मंडी",
+          "district": "Morena",
+          "group": "beyond_limit",
+          "price_per_q": 1000.0,
+          "price_day": "2026-09-24",
+          "district_km": 365.3,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Ichhawar APMC",
+          "mandi_shown": "इछावर मंडी",
+          "district": "Sehore",
+          "group": "other_day",
+          "price_per_q": 3370.0,
+          "price_day": "2026-09-23",
+          "district_km": 34.1,
+          "straight_km": 47.8,
+          "located_by": "mandi_town",
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "other_day",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Shajapur(F&V) APMC",
+          "mandi_shown": "शाजापुर मंडी (फल-सब्ज़ी)",
+          "district": "Shajapur",
+          "group": "other_day",
+          "price_per_q": 2400.0,
+          "price_day": "2026-09-23",
+          "district_km": 117.9,
+          "straight_km": 84.0,
+          "located_by": "mandi_town",
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "other_day",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Rehli(F&V) APMC",
+          "mandi_shown": "Rehli मंडी (फल-सब्ज़ी)",
+          "district": "Sagar",
+          "group": "other_day",
+          "price_per_q": 3000.0,
+          "price_day": "2026-09-25",
+          "district_km": 149.6,
+          "straight_km": 173.6,
+          "located_by": "mandi_town",
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "other_day",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Harda(F&V) APMC",
+          "mandi_shown": "हरदा मंडी (फल-सब्ज़ी)",
+          "district": "Harda",
+          "group": "other_variety",
+          "price_per_q": null,
+          "price_day": "2026-09-25",
+          "district_km": 106.9,
+          "straight_km": 117.1,
+          "located_by": "mandi_town",
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "other_variety",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Khurai(F&V) APMC",
+          "mandi_shown": "खुरई मंडी (फल-सब्ज़ी)",
+          "district": "Sagar",
+          "group": "other_variety",
+          "price_per_q": null,
+          "price_day": "2026-09-25",
+          "district_km": 149.6,
+          "straight_km": 127.6,
+          "located_by": "mandi_town",
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "other_variety",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        }
+      ],
+      "chart": {
+        "highest": {
+          "role": "highest",
+          "mandi": "Neemuch(F&V) APMC",
+          "mandi_shown": "नीमच मंडी (फल-सब्ज़ी)",
+          "district": "Neemuch",
+          "price_per_q": 6400.0,
+          "day": "2026-09-24",
+          "source": {
+            "id": "agmarknet_daily_prices",
+            "name": "Agmarknet",
+            "tier": "primary_official",
+            "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+          },
+          "within_limit": false,
+          "straight_km": null,
+          "district_km": 291.6,
+          "missing": null,
+          "last_day": null,
+          "text": null,
+          "lang": null
+        },
+        "nearby": [
+          {
+            "role": "nearby",
+            "mandi": "Bhopal APMC",
+            "mandi_shown": "भोपाल मंडी",
+            "district": "Bhopal",
+            "price_per_q": 3500.0,
+            "day": "2026-09-24",
+            "source": {
+              "id": "agmarknet_daily_prices",
+              "name": "Agmarknet",
+              "tier": "primary_official",
+              "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+            },
+            "within_limit": true,
+            "straight_km": 1.1,
+            "district_km": 0.0,
+            "missing": null,
+            "last_day": null,
+            "text": null,
+            "lang": null
+          }
+        ],
+        "best": {
+          "role": "best",
+          "mandi": "Sehore APMC",
+          "mandi_shown": "सीहोर मंडी",
+          "district": "Sehore",
+          "price_per_q": 4040.0,
+          "day": "2026-09-24",
+          "source": {
+            "id": "agmarknet_daily_prices",
+            "name": "Agmarknet",
+            "tier": "primary_official",
+            "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+          },
+          "within_limit": true,
+          "straight_km": 34.1,
+          "district_km": 34.1,
+          "missing": null,
+          "last_day": null,
+          "text": null,
+          "lang": null,
+          "keep_per_q": 3841.5
+        },
+        "lowest": {
+          "role": "lowest",
+          "mandi": "Shivpuri APMC",
+          "mandi_shown": "शिवपुरी मंडी",
+          "district": "Shivpuri",
+          "price_per_q": 800.0,
+          "day": "2026-09-24",
+          "source": {
+            "id": "agmarknet_daily_prices",
+            "name": "Agmarknet",
+            "tier": "primary_official",
+            "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+          },
+          "within_limit": false,
+          "straight_km": null,
+          "district_km": 241.8,
+          "missing": null,
+          "last_day": null,
+          "text": null,
+          "lang": null
+        }
+      },
+      "trade_off": [
+        {
+          "code": "best_vs_nearest",
+          "text": "सीहोर मंडी सबसे नज़दीकी मंडी (भोपाल मंडी) से दूर है: लंबा फेरा फ़ायदेमंद होने के लिए उसे कम से कम ₹96/क्विंटल ज़्यादा देने चाहिए, हमारे अनुमान से। वह ₹540/क्विंटल ज़्यादा देती है, इसलिए वहाँ आपके हाथ में लगभग ₹444/क्विंटल ज़्यादा बचते हैं।",
+          "lang": "hi",
+          "figures": {
+            "best": "Sehore APMC",
+            "nearest": "Bhopal APMC",
+            "price_gap_per_q": 540.0,
+            "trip_gap_per_q": 96.0,
+            "keep_gap_per_q": 444.0,
+            "basis": "estimate"
+          }
+        },
+        {
+          "code": "margin",
+          "text": "सीहोर मंडी तक के फेरे का खर्च हमारे अनुमान से ₹444/क्विंटल तक ज़्यादा हो, तब भी वहाँ आपके हाथ में सबसे ज़्यादा बचता है; उससे आगे भोपाल मंडी आपके हाथ में ज़्यादा छोड़ती है।",
+          "lang": "hi",
+          "figures": {
+            "best": "Sehore APMC",
+            "runner_up": "Bhopal APMC",
+            "gap_per_q": 444.0,
+            "basis": "estimate"
+          }
+        },
+        {
+          "code": "break_even",
+          "text": "सीहोर मंडी आपके ज़िले की सबसे अच्छी मंडी (भोपाल मंडी) से ₹540/क्विंटल ज़्यादा देती है: वहाँ जाना तभी फ़ायदेमंद है जब एक क्विंटल वहाँ ले जाने का अतिरिक्त खर्च ₹540 से कम हो, यानी ज़िला केंद्रों के बीच 34 किमी पर लगभग ₹15.82 प्रति क्विंटल प्रति किमी से कम।",
+          "lang": "hi",
+          "figures": {
+            "mandi": "Sehore APMC",
+            "baseline_code": "own_district",
+            "baseline_mandi": "Bhopal APMC",
+            "price_advantage_per_q": 540.0,
+            "break_even_rs_per_q_per_km": 15.822,
+            "km": 34.1
+          }
+        }
+      ]
+    },
+    "price_context": {
+      "crop": "onion",
+      "her_district": "Bhopal",
+      "district_key": "bhopal",
+      "window": {
+        "days": 30,
+        "from": "2026-08-26",
+        "to": "2026-09-24",
+        "default": 30,
+        "setting": "AIAIC_SELL_AVERAGES_DAYS"
+      },
+      "min_days": {
+        "value": 3,
+        "default": 3,
+        "setting": "AIAIC_SELL_AVERAGES_MIN_DAYS"
+      },
+      "today": {
+        "basis": "answer_mandi",
+        "mandi": "Sehore APMC",
+        "mandi_shown": "सीहोर मंडी",
+        "price_per_q": 4040.0,
+        "day": "2026-09-24",
+        "district": "Sehore",
+        "in_her_district": false,
+        "text": "इस उत्तर का भाव: सीहोर मंडी में 24/9/2026 को प्रति क्विंटल ₹4,040। वह मंडी आपके ज़िले में नहीं है।",
+        "lang": "hi"
+      },
+      "district": {
+        "scope": "district",
+        "place_shown": "भोपाल",
+        "reports": 7,
+        "days": 7,
+        "mandis": 1,
+        "first_day": "2026-09-07",
+        "last_day": "2026-09-24",
+        "average_per_q": 3164.29,
+        "high": {
+          "price_per_q": 3700.0,
+          "mandi": "Bhopal APMC",
+          "district": "Bhopal",
+          "mandi_shown": "भोपाल मंडी",
+          "day": "2026-09-07"
+        },
+        "low": {
+          "price_per_q": 2500.0,
+          "mandi": "Bhopal APMC",
+          "district": "Bhopal",
+          "mandi_shown": "भोपाल मंडी",
+          "day": "2026-09-23"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 876,
+          "text": "₹4,040 का भाव इस औसत से प्रति क्विंटल ₹876 ज़्यादा है।"
+        },
+        "one_mandi": true,
+        "one_mandi_text": "ये सभी भाव एक ही मंडी के हैं, भोपाल मंडी: ये उसके भाव हैं, पूरे ज़िले के नहीं।",
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "live pull"
+          ]
+        },
+        "counts_text": "7 भाव से गिना गया: 1 मंडी, भाव वाले 7 दिन।",
+        "available": true,
+        "reason_code": null,
+        "text": "आपका ज़िला, भोपाल, 24/9/2026 तक के 30 दिन में: औसत प्रति क्विंटल ₹3,164; सबसे ऊँचा ₹3,700, भोपाल मंडी में 7/9/2026 को; सबसे कम ₹2,500, भोपाल मंडी में 23/9/2026 को।",
+        "lang": "hi"
+      },
+      "state": {
+        "scope": "state",
+        "place_shown": "मध्य प्रदेश",
+        "reports": 206,
+        "days": 8,
+        "mandis": 61,
+        "first_day": "2026-09-07",
+        "last_day": "2026-09-24",
+        "average_per_q": 3093.61,
+        "high": {
+          "price_per_q": 7800.0,
+          "mandi": "Sailana(F&V) APMC",
+          "district": "Ratlam",
+          "mandi_shown": "Sailana मंडी (फल-सब्ज़ी)",
+          "day": "2026-09-16"
+        },
+        "low": {
+          "price_per_q": 800.0,
+          "mandi": "Shivpuri APMC",
+          "district": "Shivpuri",
+          "mandi_shown": "शिवपुरी मंडी",
+          "day": "2026-09-24"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 946,
+          "text": "₹4,040 का भाव इस औसत से प्रति क्विंटल ₹946 ज़्यादा है।"
+        },
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "live pull"
+          ]
+        },
+        "counts_text": "206 भाव से गिना गया: 61 मंडियाँ, भाव वाले 8 दिन।",
+        "available": true,
+        "reason_code": null,
+        "text": "आपका राज्य, मध्य प्रदेश, 24/9/2026 तक के 30 दिन में: औसत प्रति क्विंटल ₹3,094; सबसे ऊँचा ₹7,800, Sailana मंडी (फल-सब्ज़ी) में 16/9/2026 को; सबसे कम ₹800, शिवपुरी मंडी में 24/9/2026 को।",
+        "lang": "hi"
+      },
+      "title": "यह भाव औसत के साथ",
+      "purpose": "यह भाव ऊँचा है या कम? यहाँ इसे आपके ज़िले और आपके राज्य के 24/9/2026 तक के 30 दिन के भावों के साथ रखा गया है।",
+      "method": {
+        "text": "ये कैसे गिने गए: हर मंडी का हर दिन एक भाव (उसके उचित औसत गुणवत्ता वाले भावों का बीच का भाव, वे न हों तो उसके सभी भावों का; सभी किस्में एक साथ), 24/9/2026 तक के 30 दिन के उपयोग लायक प्रकाशित भावों से। औसत इन भावों का सीधा औसत है; सबसे ऊँचा और सबसे कम असली भाव हैं, हर एक के साथ उसकी मंडी और दिन। ये पिछले भाव हैं, पूर्वानुमान नहीं।",
+        "lang": "hi"
+      },
+      "history": {
+        "now": null,
+        "months": [
+          {
+            "month": 1,
+            "name": "जनवरी",
+            "short": "जन",
+            "usual_rs": 800.0,
+            "low_rs": 600.0,
+            "high_rs": 1000.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 2,
+            "name": "फ़रवरी",
+            "short": "फर",
+            "usual_rs": 800.0,
+            "low_rs": 700.0,
+            "high_rs": 1000.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 3,
+            "name": "मार्च",
+            "short": "मार्च",
+            "usual_rs": 800.0,
+            "low_rs": 700.0,
+            "high_rs": 1072.5,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 4,
+            "name": "अप्रैल",
+            "short": "अप्रै",
+            "usual_rs": 825.0,
+            "low_rs": 700.0,
+            "high_rs": 1000.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 5,
+            "name": "मई",
+            "short": "मई",
+            "usual_rs": 800.0,
+            "low_rs": 700.0,
+            "high_rs": 970.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 6,
+            "name": "जून",
+            "short": "जून",
+            "usual_rs": 1000.0,
+            "low_rs": 700.0,
+            "high_rs": 1412.5,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 7,
+            "name": "जुलाई",
+            "short": "जुल",
+            "usual_rs": 1000.0,
+            "low_rs": 800.0,
+            "high_rs": 1962.5,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 8,
+            "name": "अगस्त",
+            "short": "अग",
+            "usual_rs": 1000.0,
+            "low_rs": 800.0,
+            "high_rs": 1612.5,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 9,
+            "name": "सितंबर",
+            "short": "सित",
+            "usual_rs": 850.0,
+            "low_rs": 800.0,
+            "high_rs": 1000.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 10,
+            "name": "अक्टूबर",
+            "short": "अक्टू",
+            "usual_rs": 1300.0,
+            "low_rs": 800.0,
+            "high_rs": 1600.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 11,
+            "name": "नवंबर",
+            "short": "नव",
+            "usual_rs": 800.0,
+            "low_rs": 700.0,
+            "high_rs": 1800.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 12,
+            "name": "दिसंबर",
+            "short": "दिस",
+            "usual_rs": 800.0,
+            "low_rs": 600.0,
+            "high_rs": 1000.0,
+            "n_years": 4,
+            "years": "2021-2025"
+          }
+        ],
+        "years": [
+          {
+            "year": 2017,
+            "partial": false,
+            "average_rs": 915.83,
+            "high_rs": 2500.0,
+            "high_month": 11,
+            "low_rs": 320.0,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 273
+          },
+          {
+            "year": 2018,
+            "partial": false,
+            "average_rs": 946.88,
+            "high_rs": 2500.0,
+            "high_month": 1,
+            "low_rs": 600.0,
+            "low_month": 4,
+            "n_months": 12,
+            "n_days": 288
+          },
+          {
+            "year": 2019,
+            "partial": false,
+            "average_rs": 1120.91,
+            "high_rs": 3000.0,
+            "high_month": 11,
+            "low_rs": 400.0,
+            "low_month": 3,
+            "n_months": 11,
+            "n_days": 292
+          },
+          {
+            "year": 2020,
+            "partial": false,
+            "average_rs": 1647.0,
+            "high_rs": 3550.0,
+            "high_month": 1,
+            "low_rs": 600.0,
+            "low_month": 6,
+            "n_months": 10,
+            "n_days": 225
+          },
+          {
+            "year": 2021,
+            "partial": false,
+            "average_rs": 1285.0,
+            "high_rs": 1800.0,
+            "high_month": 2,
+            "low_rs": 700.0,
+            "low_month": 12,
+            "n_months": 10,
+            "n_days": 261
+          },
+          {
+            "year": 2022,
+            "partial": false,
+            "average_rs": 741.67,
+            "high_rs": 800.0,
+            "high_month": 3,
+            "low_rs": 500.0,
+            "low_month": 12,
+            "n_months": 12,
+            "n_days": 351
+          },
+          {
+            "year": 2023,
+            "partial": false,
+            "average_rs": 1016.67,
+            "high_rs": 2000.0,
+            "high_month": 11,
+            "low_rs": 700.0,
+            "low_month": 3,
+            "n_months": 12,
+            "n_days": 332
+          },
+          {
+            "year": 2024,
+            "partial": false,
+            "average_rs": 2140.5,
+            "high_rs": 3520.0,
+            "high_month": 9,
+            "low_rs": 1050.0,
+            "low_month": 2,
+            "n_months": 10,
+            "n_days": 187
+          },
+          {
+            "year": 2025,
+            "partial": false,
+            "average_rs": 1087.71,
+            "high_rs": 2300.0,
+            "high_month": 2,
+            "low_rs": 500.0,
+            "low_month": 11,
+            "n_months": 12,
+            "n_days": 274
+          },
+          {
+            "year": 2026,
+            "partial": true,
+            "average_rs": 1310.42,
+            "high_rs": 2225.0,
+            "high_month": 8,
+            "low_rs": 800.0,
+            "low_month": 1,
+            "n_months": 6,
+            "n_days": 128
+          }
+        ],
+        "best_month": {
+          "month": 10,
+          "name": "अक्टूबर",
+          "usual_rs": 1300.0,
+          "text": "आमतौर पर अक्टूबर में सबसे ऊँचा: लगभग ₹1,300 प्रति क्विंटल"
+        },
+        "lowest_month": {
+          "month": 1,
+          "name": "जनवरी",
+          "usual_rs": 800.0,
+          "text": "आमतौर पर जनवरी में सबसे नीचा: लगभग ₹800 प्रति क्विंटल"
+        },
+        "held": true,
+        "headline": null,
+        "note": "यह इतिहास है, पूर्वानुमान नहीं: पिछले वर्षों में इस ज़िले की मंडियों के भाव, प्रकाशित रुपयों में, महँगाई के हिसाब से समायोजित नहीं।",
+        "sources": [
+          {
+            "what": "months",
+            "text": "महीने के अनुसार: ज़िले के दैनिक भावों का सामान्य भाव और बीच का आधा हिस्सा, 2021-2025, 2022-2026 (Agmarknet)"
+          },
+          {
+            "what": "years",
+            "text": "वर्ष के अनुसार: वर्ष का औसत, सबसे ऊँचा महीना और सबसे नीचा महीना (Agmarknet)"
+          }
+        ]
+      },
+      "lang": "hi"
+    }
+  }
+}

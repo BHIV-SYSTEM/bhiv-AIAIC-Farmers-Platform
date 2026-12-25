@@ -8,7 +8,10 @@ of the cases her page must draw: Hindi, a nearer mandi with no price that day, t
 mandi differing from the mandi that leaves her the most, her own quantity, a crisis; and, since push 5's check (24 Dec
 2026), her taluka (the list then measures from its main town and says so), an answer whose own mandi leaves her nothing
 after the trip (AIAIC says so first), and her limit widened from the page's one button when no mandi within it reported
-(AIAIC's `radius_km`). This recorder records those THE SAME
+(AIAIC's `radius_km`); and, since push 6 (25 Dec 2026), the day's price set beside her district's and her state's
+averages (AIAIC's `price_context`, item 2): a district whose prices are one mandi's (Akola; Bhopal in Hindi), and one
+whose own mandis gave no price in the window (Palghar, in Marathi: the district's figures withheld and said). This
+recorder records those THE SAME
 WAY AIAIC's re-recorder does (`reports/handover_tools/rerecord_named_answers.py`): AIAIC's real route in-process
 (FastAPI's TestClient), from a `git archive` of one AIAIC commit, on a *_test database, with an empty evidence overlay, the
 decision ledger in a scratch file, no Geoapify key (AIAIC's trip estimate is the straight line x 1.3), a dead proxy, the
@@ -154,6 +157,13 @@ SCENES = (
      "no mandi within her limit reported a price, in Marathi: the nearest that did, and the one wider limit offered"),
     ("banana_nanded_250_en", {"crop": "banana", "district": "Nanded", "state": "mh", "radius_km": 250, "lang": "en"},
      "her limit widened to 250 km by the page's one button: the nearest mandi that reported is compared"),
+    # push 6 (25 Dec 2026), item 2: the day's price beside her district's and her state's averages (`price_context`)
+    ("onion_akola_en", {"crop": "onion", "district": "Akola", "state": "mh", "lang": "en"},
+     "her district's prices are one mandi's: the district's average, high and low said to be that mandi's"),
+    ("onion_bhopal_hi", {"crop": "onion", "district": "Bhopal", "state": "mp", "lang": "hi"},
+     "Madhya Pradesh in Hindi: her district's prices one mandi's, her state's many mandis'"),
+    ("onion_palghar_mr", {"crop": "onion", "district": "Palghar", "state": "mh", "lang": "mr"},
+     "no price from her district's own mandis in the window: the district's figures withheld and said, no months held"),
     ("crisis_mr", {"crop": "onion", "district": "Nashik", "state": "mh", "lang": "mr",
                    "message": "\u092e\u0940 \u0906\u0924\u094d\u092e\u0939\u0924\u094d\u092f\u093e \u0915\u0930\u0923\u093e\u0930"},
      "words of distress with the question: AIAIC's crisis answer, no advice"),
@@ -189,7 +199,11 @@ def facts(name: str, a: dict) -> str:
         return f"{name}: available, no short list ({a.get('short_list_error')})"
     missing = [p["missing"] for p in sl["chart"]["nearby"] if p.get("missing")]
     trade = [t["code"] for t in sl["trade_off"]]
-    return (f"{name}: listed {sl['counts']['listed']} of {sl['counts']['full']}, rule {sl['rule']['code']}, best "
+    pc = a.get("price_context")
+    pools = ("none: " + str(a.get("price_context_error")) if not isinstance(pc, dict) else " ".join(
+        f"{s} {pc[s]['available']}/{pc[s].get('reason_code')}/{pc[s]['mandis']} mandis" for s in ("district", "state"))
+        + f" history {bool((pc.get('history') or {}).get('held'))}")
+    return (f"{name}: prices beside {pools}; listed {sl['counts']['listed']} of {sl['counts']['full']}, rule {sl['rule']['code']}, best "
             f"{sl['best']}, answer's mandi {sl['aiaic_choice']}, nearest {(sl.get('nearest') or {}).get('mandis')}, "
             f"start {(sl.get('start') or {}).get('code')}, limit {a.get('limit_km')} km, basis {sl['keep']['basis']} "
             f"{sl['keep']['quantity_q']} q, missing {missing}, trade {trade}, engine "

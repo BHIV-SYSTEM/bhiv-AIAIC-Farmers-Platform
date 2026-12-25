@@ -88,7 +88,14 @@
      "source": "WDRA registered warehouses export, Maharashtra and Madhya Pradesh files dated 27 Aug 2026",
      "text": "Registered with WDRA, valid until 2027-05-29"
     },
-    "under_half_full": null
+    "under_half_full": null,
+    "storage_type": "dry",
+    "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "On MSWC's own pages, read on 2026-10-24"
+    }
    },
    "chosen_by": {
     "code": "best_gain",
@@ -277,6 +284,13 @@
     "under_half_full": null,
     "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
     "source_date": "2026-04-01",
+    "storage_type": "dry",
+    "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+    "record": {
+     "from": "tariff",
+     "date": "2026-04-01",
+     "text": "Listed in CWC's tariff, in force from 2026-04-01"
+    },
     "storing": {
      "code": "unsure",
      "reason_code": "no_published_rate",
@@ -392,6 +406,13 @@
     "under_half_full": null,
     "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
     "source_date": "2026-04-01",
+    "storage_type": "dry",
+    "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+    "record": {
+     "from": "tariff",
+     "date": "2026-04-01",
+     "text": "Listed in CWC's tariff, in force from 2026-04-01"
+    },
     "storing": {
      "code": "unsure",
      "reason_code": "no_published_rate",
@@ -576,6 +597,13 @@
     "under_half_full": null,
     "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
     "source_date": "2026-10-24",
+    "storage_type": "dry",
+    "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "On MSWC's own pages, read on 2026-10-24"
+    },
     "storing": {
      "code": "sell_now",
      "reason_code": "storing_unlikely_to_pay",
@@ -770,6 +798,13 @@
     },
     "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
     "source_date": "2026-10-24",
+    "storage_type": "dry",
+    "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "On MSWC's own pages, read on 2026-10-24"
+    },
     "storing": {
      "code": "sell_now",
      "reason_code": "storing_unlikely_to_pay",
@@ -959,6 +994,13 @@
     "under_half_full": null,
     "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
     "source_date": "2026-10-24",
+    "storage_type": "dry",
+    "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "On MSWC's own pages, read on 2026-10-24"
+    },
     "storing": {
      "code": "sell_now",
      "reason_code": "storing_unlikely_to_pay",
@@ -1074,6 +1116,13 @@
     "under_half_full": null,
     "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
     "source_date": "2026-04-01",
+    "storage_type": "dry",
+    "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+    "record": {
+     "from": "tariff",
+     "date": "2026-04-01",
+     "text": "Listed in CWC's tariff, in force from 2026-04-01"
+    },
     "storing": {
      "code": "unsure",
      "reason_code": "no_published_rate",
@@ -1136,8 +1185,16 @@
    ],
    "file_date": "2026-08-27",
    "source": "WDRA registered warehouses export ('registered-wh-public', Maharashtra file dated 27 Aug 2026; https://wdra.gov.in/web/wdra/registered-warehouses)",
+   "storage_type": "not_said",
+   "storage_type_text": "Dry or cold: the list does not say",
+   "record": {
+    "from": "wdra",
+    "date": "2026-08-27",
+    "text": "On the warehouse regulator's list as on 2026-08-27"
+   },
    "text": "Also registered with WDRA in Sangli: 5 warehouses run by organisations (Aditya Warehousing Corporation, BRL Foods Private Limited, Shri Raghunath Laxminarayan Agrotech Pvt. Ltd. …)"
   },
+  "chawl_note": null,
   "price": {
    "rs_per_q": 16500.0,
    "day": "2026-09-24",
@@ -1593,7 +1650,14 @@
   "listed": 25,
   "as_on": "2026-10-21",
   "source": "Warehousing Development and Regulatory Authority (WDRA), Government of India",
-  "url": "https://wdra.gov.in/web/wdra/registered-warehouses"
+  "url": "https://wdra.gov.in/web/wdra/registered-warehouses",
+  "storage_type": "not_said",
+  "storage_type_text": "Dry or cold: the list does not say",
+  "record": {
+   "from": "wdra",
+   "date": "2026-10-21",
+   "text": "On the warehouse regulator's list as on 2026-10-21"
+  }
  },
  "wastage": {
   "kind": "dry",
@@ -1618,6 +1682,14 @@
     "year_text": "Sanctioned 2014-15",
     "status": "completed",
     "km": 0.0,
+    "storage_type": "cold",
+    "storage_type_text": "Cold storage",
+    "record": {
+     "from": "icap",
+     "date": "2026-08-27",
+     "year_sanctioned": "2014-15",
+     "text": "A project on the government's cold-chain list, sanctioned 2014-15; the list read on 2026-08-27"
+    },
     "where_text": "In this district"
    }
   ],
@@ -1627,6 +1699,7 @@
   "caveat": "This is part of a government subsidy list, not all of it: the files AIAIC holds run from 2006-07 to 2014-15, and the full list holds more. They do not show that a store still runs or takes other farmers' produce.",
   "source": "Integrated Cold Chain Availability Platform: government project lists"
  },
+ "start_month": null,
  "pending_native_review": false,
  "lang_note": null,
  "english_only": []

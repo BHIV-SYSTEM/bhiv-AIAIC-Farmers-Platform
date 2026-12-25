@@ -1,0 +1,261 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_push6_answers.py (Annapoorna's repository)",
+    "route": "GET /places/income-risks",
+    "at": "2026-12-25T11:29:37+00:00",
+    "status": 200,
+    "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+    "request": {
+      "crop": "wheat",
+      "district": "Parbhani",
+      "state": "mh",
+      "lang": "en"
+    },
+    "scene": "no recent price for its position; its sowing season held",
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in push6_recording_manifest.json, on a *_test database (AIAIC's schema and the committed price slice), the price clock at the slice's day, no road key, no account; the answer as the route served it, without its trace. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "state": "maharashtra",
+    "district": "Parbhani",
+    "crop": "wheat",
+    "crop_name": "Wheat",
+    "district_key": "parbhani",
+    "as_of": "2026-09-29",
+    "title": "Risks to your income from wheat in Parbhani",
+    "purpose": "What AIAIC holds about the risks to your income from this crop here, in one place: its price, the weather, water and loss in storage, each with its source and date; then what AIAIC does not hold.",
+    "groups": [
+      {
+        "key": "price",
+        "title": "Price",
+        "items": [
+          {
+            "key": "price_position",
+            "held": false,
+            "reason_code": "no_recent_price",
+            "sentence": "No price for Wheat from this district's mandis in the last 7 days; the newest held is from 2026-09-21."
+          },
+          {
+            "key": "msp",
+            "held": true,
+            "tone": "info",
+            "grain": "country",
+            "as_of": "2026-27",
+            "source": "CACP (Ministry of Agriculture)",
+            "sentence": "MSP for Wheat, 2026-27: ₹2,585/q.",
+            "figures": {
+              "msp": 2585.0,
+              "marketing_year": "2026-27",
+              "variety": ""
+            },
+            "grain_text": "all India"
+          },
+          {
+            "key": "bad_years",
+            "held": true,
+            "tone": "info",
+            "grain": "district",
+            "as_of": "2006-2024",
+            "source": "Agmarknet daily prices, 2006 to 2024; years of a price crash or spike found by AIAIC",
+            "sentence": "No price crash or spike at this district's mandis in the 19 years judged (2006–2024).",
+            "figures": {
+              "years_judged": 19,
+              "first_year": 2006,
+              "last_year": 2024,
+              "crash": [],
+              "spike": []
+            },
+            "grain_text": "this district"
+          }
+        ]
+      },
+      {
+        "key": "weather",
+        "title": "Weather",
+        "items": [
+          {
+            "key": "rain_forecast",
+            "held": true,
+            "tone": "caution",
+            "grain": "district",
+            "as_of": "2026-09-24",
+            "source": "Open-Meteo (interim, not IMD)",
+            "sentence": "Open-Meteo's rain forecast for Parbhani, issued on 2026-09-24, for 2026-09-24 to 2026-10-09: 2.6 mm, against 96.7 mm on the same days in past years (below normal). A forecast, not a measurement, from an interim source (not IMD).",
+            "figures": {
+              "issued": "2026-09-24",
+              "period": [
+                "2026-09-24",
+                "2026-10-09"
+              ],
+              "forecast_total_mm": 2.6,
+              "hist_mean_mm": 96.7,
+              "outlook": "below_normal"
+            },
+            "grain_text": "this district"
+          },
+          {
+            "key": "season",
+            "held": true,
+            "tone": "info",
+            "grain": "district",
+            "as_of": "2024-25",
+            "source": "DES district crop statistics 2024-25",
+            "sentence": "Grown here in the rabi season (DES 2024-25: 0.31 lakh ha). No rabi sowing calendar is held.",
+            "figures": {
+              "basis": "district",
+              "area_lakh_ha": 0.31
+            },
+            "grain_text": "this district"
+          }
+        ]
+      },
+      {
+        "key": "water",
+        "title": "Water",
+        "items": [
+          {
+            "key": "groundwater",
+            "held": true,
+            "tone": "info",
+            "grain": "district",
+            "as_of": "2025-03-31",
+            "source": "CGWB, Dynamic Ground Water Resources assessment (2025)",
+            "sentence": "Groundwater in Parbhani is safe: 46.42% of each year's recharge is drawn, by CGWB's assessment of 2025.",
+            "figures": {
+              "category": "safe",
+              "stage_of_extraction_pct": 46.42,
+              "assessment_year": "2025",
+              "source_id": "cgwb_groundwater"
+            },
+            "grain_text": "this district"
+          },
+          {
+            "key": "water_need",
+            "held": true,
+            "tone": "info",
+            "grain": "crop",
+            "as_of": null,
+            "source": "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (450-650 mm a season)",
+            "sentence": "Water need of Wheat: moderate. The district's groundwater, in the water answer, is the same for every crop here.",
+            "figures": {
+              "band": "moderate",
+              "basis": "T5 450-650"
+            },
+            "grain_text": "the crop",
+            "date_text": "Not dated: a property of the crop, from the table named."
+          }
+        ]
+      },
+      {
+        "key": "storage_loss",
+        "title": "Loss in storage",
+        "items": [
+          {
+            "key": "storage_loss",
+            "held": false,
+            "reason_code": "no_published_figure",
+            "sentence": "No published figure for how much wheat loses in storage is held. The storage answer assumes about 1% a month: an assumption, not a measurement. Moisture, pests and handling decide your own.",
+            "figures": {
+              "kind": "dry",
+              "assumed_pct_month": 1.0
+            }
+          },
+          {
+            "key": "storing",
+            "held": true,
+            "tone": "info",
+            "grain": "state",
+            "as_of": "2001-2026",
+            "source": "Agmarknet (past years' prices, the whole state)",
+            "sentence": "Holding from September in past years (2001-2026, the whole state): gained when held 2, 3 and 4 months; past years disagreed when held 1 month.",
+            "figures": {
+              "start_month": 9,
+              "horizons": [
+                {
+                  "horizon_months": 1,
+                  "uplift_pct_p25": -1.02,
+                  "uplift_pct_p50": -0.1,
+                  "uplift_pct_p75": 1.48,
+                  "n_years": 25,
+                  "verdict": "mixed"
+                },
+                {
+                  "horizon_months": 2,
+                  "uplift_pct_p25": 1.48,
+                  "uplift_pct_p50": 2.48,
+                  "uplift_pct_p75": 6.53,
+                  "n_years": 25,
+                  "verdict": "consistently_gained"
+                },
+                {
+                  "horizon_months": 3,
+                  "uplift_pct_p25": 2.54,
+                  "uplift_pct_p50": 4.35,
+                  "uplift_pct_p75": 7.33,
+                  "n_years": 24,
+                  "verdict": "consistently_gained"
+                },
+                {
+                  "horizon_months": 4,
+                  "uplift_pct_p25": 4.24,
+                  "uplift_pct_p50": 6.13,
+                  "uplift_pct_p75": 7.7,
+                  "n_years": 24,
+                  "verdict": "consistently_gained"
+                }
+              ]
+            },
+            "grain_text": "the whole state"
+          }
+        ]
+      }
+    ],
+    "not_held_title": "What AIAIC does not hold",
+    "not_held": [
+      {
+        "key": "crop_stage",
+        "sentence": "When you sowed and what stage your crop is at: AIAIC does not hold them, so it cannot say what the rain forecast or the water figures mean for your field."
+      },
+      {
+        "key": "yield_and_field",
+        "sentence": "Your yield, and any damage to your field: AIAIC holds no record or forecast of them."
+      },
+      {
+        "key": "pests_and_disease",
+        "sentence": "Pest or disease outbreaks in your district: AIAIC holds no record of them."
+      },
+      {
+        "key": "input_prices",
+        "sentence": "The prices of seed, fertiliser and pesticide: AIAIC holds none."
+      },
+      {
+        "key": "her_costs_and_loans",
+        "sentence": "Your own costs and loans: not held here. The storage plan weighs when your loan falls due only when you tell it."
+      },
+      {
+        "key": "official_warnings",
+        "sentence": "Official weather warnings (IMD) for your district: AIAIC holds none."
+      },
+      {
+        "key": "crop_insurance",
+        "sentence": "Whether your crop is insured under PMFBY, and for how much: AIAIC holds no record of it."
+      }
+    ],
+    "held": 7,
+    "of": 9,
+    "note": "These are what the records show, each with its source and date. None of it is a forecast of your season or advice; where AIAIC holds nothing, it says so.",
+    "sources": [
+      "Agmarknet (past years' prices, the whole state)",
+      "Agmarknet daily prices, 2006 to 2024; years of a price crash or spike found by AIAIC",
+      "CACP (Ministry of Agriculture)",
+      "CGWB, Dynamic Ground Water Resources assessment (2025)",
+      "DES district crop statistics 2024-25",
+      "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (450-650 mm a season)",
+      "Open-Meteo (interim, not IMD)"
+    ],
+    "lang": "en",
+    "decides": false,
+    "uncalibrated": true,
+    "pending_native_review": false,
+    "english_only": []
+  }
+}

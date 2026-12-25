@@ -1,0 +1,373 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/rerecord_named_answers.py (the app in-process over the working tree, fastapi TestClient)",
+  "route": "GET /view/brief",
+  "at": "2026-12-25T05:10:32+00:00",
+  "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+  "request": {
+   "state": "mh",
+   "lang": "en",
+   "district": "Nashik",
+   "crop": "onion"
+  },
+  "note": "A real answer of the real route on the committed evidence. Never edited by hand."
+ },
+ "answer": {
+  "state": "maharashtra",
+  "district": "Nashik",
+  "district_key": "nashik",
+  "crop": "onion",
+  "crop_name": "Onion",
+  "lang": "en",
+  "lang_note": null,
+  "uncalibrated": "Not yet checked by farm scientists: use as guidance, not a guarantee.",
+  "do": [
+   {
+    "text": "Sell now, unless you can store (we did not ask)",
+    "tone": "act",
+    "band": "medium",
+    "band_text": "Medium confidence",
+    "services": [
+     "storage"
+    ],
+    "decision_id": "dec_45b026fad53f524863cf4d32a80bd256",
+    "decision_ids": [
+     "dec_45b026fad53f524863cf4d32a80bd256"
+    ],
+    "source": "Agmarknet — Current Daily Price of Various Commodities from Various Markets (Mandi) (2026-09-24)",
+    "observed_on": "2026-09-24",
+    "must_read": [
+     {
+      "text": "The prices are 5 days old, so confidence is shown one step lower.",
+      "lang": "en"
+     },
+     {
+      "text": "YOU WERE NOT ASKED WHETHER YOU CAN STORE. This answer assumes you cannot, and that assumption is the whole reason it says sell now — while our own records show active registered warehouses in Nashik. If you can reach a warehouse, cold store, an FPO's storage or your own safe dry space, this answer may not be yours: ask again with that in mind, and get a storage quote first.",
+      "lang": "en"
+     },
+     {
+      "text": "A TYPICAL YEAR IS NOT THE ONLY YEAR. Holding Onion from September for 3 months (about +10.8% in a typical year, but -26.8% or worse in one year out of four). The typical figure does not tell you that, and the money at risk in a bad year is a quarter of the outcomes, not a rare accident. Decide on what you could afford to lose, not on the middle.",
+      "lang": "en"
+     },
+     {
+      "text": "IF YOU CAN STORE, THIS IS NOT YOUR ANSWER. Holding 2 months from this month changed the price by about +33.0% in a typical year, and Nashik has active registered warehouses. That figure is the change in MANDI PRICE and this crop also loses weight and quality while stored, which it does not deduct. Get a storage-cost quote before deciding; the recommendation above assumes you have no storage because you were not asked.",
+      "lang": "en"
+     },
+     {
+      "text": "STORAGE LOSES PART OF THE CROP: the ICAR onion and garlic institute says 30 to 40% of stored onion gets lost; up to 42% over four months in a thatched store and up to 46% in a ventilated one (about 55 to 59% in its 120-day trial of ventilated and bulk storage); 5% in a cold store at 0 °C, though 27% of those onions sprouted within 15 days of coming out; and 7.14% in the institute's own store kept at about 27 °C. These are the institute's statements and trials, not losses measured on farms in Nashik.",
+      "lang": "en"
+     },
+     {
+      "text": "THE BEST AND WORST CASES ON THIS CARD ARE NOT AN ESTIMATE OF RISK. For selling now, the engine sets them at 2% either side of the price you can get now, whatever range this crop's past prices had. They are arithmetic, not an assessment of how badly this could go — do not read the 'worst case' as the worst that can happen. Judge what you can afford on the price you can get and your own costs.",
+      "lang": "en"
+     }
+    ]
+   },
+   {
+    "text": "Groundwater here is not over-used (district average)",
+    "tone": "act",
+    "band": "medium",
+    "band_text": "Medium confidence",
+    "services": [
+     "water",
+     "crop"
+    ],
+    "decision_id": "dec_5bc8e48f68d2003479622c4da3f11542",
+    "decision_ids": [
+     "dec_5bc8e48f68d2003479622c4da3f11542",
+     "dec_5bc8e48f68d2003479622c4da3f11542"
+    ],
+    "source": "Central Ground Water Board — Dynamic Ground Water Resources / assessment categories (2025-03-31)",
+    "observed_on": "2025-03-31",
+    "must_read": [
+     {
+      "text": "BUT THE DISTRICT FIGURE HIDES YOUR TALUKA. Nashik is assessed 'safe' as a whole, and that is an average. Inside it, GSDA's 2023 taluka assessment rates these talukas worse: Deola (critical), Niphad (critical), Sinnar (critical), Baglansatana (semi-critical), Chandwad (semi-critical), Yeola (semi-critical). If you farm in one of them, the district answer above does not describe your water - ask again with your taluka name and read that answer instead.",
+      "lang": "en"
+     },
+     {
+      "text": "RESERVOIRS LOCATED IN NASHIK (Central Water Commission weekly bulletin of 2026-08-20, the newest AIAIC holds): Girna 99% full (same week last year 70%, ten-year normal 58%); Upper Vaitarna 91% full (same week last year 94%, ten-year normal 90%); Darna 94% full (same week last year 93%, ten-year normal 91%). A reservoir waters its own command area, which may not include your fields.",
+      "lang": "en"
+     },
+     {
+      "text": "Latest official assessment, dated 2025-03-31; the next is expected around 2027-01-31. Confidence is shown one step lower because of its age.",
+      "lang": "en"
+     },
+     {
+      "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (634 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+      "lang": "en"
+     },
+     {
+      "text": "THE DISTRICT FIGURE CAN HIDE YOUR TALUKA. CGWB's 2025 assessment of Nashik: 15 talukas - 9 safe; critical: Niphad, Sinnar; semi-critical: Chandwad, Yeola, Deola, Baglansatana. If you farm in one of these talukas, its water is more stressed than the district figure says.",
+      "lang": "en"
+     }
+    ]
+   }
+  ],
+  "do_left_out": 0,
+  "do_left_out_note": null,
+  "showcase": {
+   "confident": 3,
+   "need_more": 1,
+   "why_not_shown": {
+    "costs_not_given": 1
+   }
+  },
+  "verdicts": [
+   {
+    "service": "market",
+    "service_name": "Market",
+    "decision_id": "dec_12a6eda65041ba84df2a3958934b7e90",
+    "action": {
+     "code": "SELL_AT_MANDI",
+     "text": "Sell at APMC Pimpalgaon Baswant",
+     "tone": "act"
+    },
+    "band": "medium",
+    "band_text": "Medium confidence",
+    "reason": "Highest reported price ₹4,300/q at APMC Pimpalgaon Baswant on 2026-09-24 (mandis reporting: 20). Prices are 5 days old.",
+    "abstained": false,
+    "source": "Agmarknet — Current Daily Price of Various Commodities from Various Markets (Mandi) (2026-09-24)",
+    "observed_on": "2026-09-24",
+    "showcase_eligible": false,
+    "showcase_block_reason": "costs_not_given",
+    "held_back_text": "Prices before your transport and deductions; add yours to see what you keep.",
+    "must_read": [
+     {
+      "text": "BEFORE YOUR COSTS: these are the prices the mandis reported, with nothing taken off for getting your crop there or for what your agent deducts. Enter your vehicle rate and deductions to see what you would keep.",
+      "lang": "en"
+     },
+     {
+      "text": "FOR INFORMATION: the highest price reported anywhere in the state was APMC Ramtek (Nagpur district) at Rs 4,500/quintal, before transport. It is not the answer for Nashik: the answer above compares the mandis near you.",
+      "lang": "en"
+     },
+     {
+      "text": "The prices are 5 days old, so confidence is shown one step lower.",
+      "lang": "en"
+     },
+     {
+      "text": "PRICES DIFFER ACROSS MANDIS: gross prices range from Rs 2650 to Rs 4300/quintal across 20 mandis within 150 km of Nashik on 2026-09-24, a 62% difference. The same crop varies about 150% between lots WITHIN a single mandi that day (Agmarknet's own min and max), so much of the gap between mandis may be the same grading, not a better market. Transport is not modelled, so none of this is take-home until you price the journey.",
+      "lang": "en"
+     },
+     {
+      "text": "THE BEST AND WORST CASES ON THIS CARD ARE NOT AN ESTIMATE OF RISK. We hold no past price range for this crop, so the engine set them at 1.5% either side of the same figure. They are arithmetic, not an assessment of how badly this could go — do not read the 'worst case' as the worst that can happen. Judge what you can afford on the price you can get and your own costs.",
+      "lang": "en"
+     }
+    ]
+   },
+   {
+    "service": "storage",
+    "service_name": "Storage",
+    "decision_id": "dec_45b026fad53f524863cf4d32a80bd256",
+    "action": {
+     "code": "SELL_NOW",
+     "text": "Sell now, unless you can store (we did not ask)",
+     "tone": "act"
+    },
+    "band": "medium",
+    "band_text": "Medium confidence",
+    "reason": "Latest price ₹3,930/q at APMC Chandwad (Nashik district), observed 2026-09-24. Prices are 5 days old.",
+    "abstained": false,
+    "source": "Agmarknet — Current Daily Price of Various Commodities from Various Markets (Mandi) (2026-09-24)",
+    "observed_on": "2026-09-24",
+    "showcase_eligible": true,
+    "showcase_block_reason": null,
+    "held_back_text": null,
+    "must_read": [
+     {
+      "text": "The prices are 5 days old, so confidence is shown one step lower.",
+      "lang": "en"
+     },
+     {
+      "text": "YOU WERE NOT ASKED WHETHER YOU CAN STORE. This answer assumes you cannot, and that assumption is the whole reason it says sell now — while our own records show active registered warehouses in Nashik. If you can reach a warehouse, cold store, an FPO's storage or your own safe dry space, this answer may not be yours: ask again with that in mind, and get a storage quote first.",
+      "lang": "en"
+     },
+     {
+      "text": "A TYPICAL YEAR IS NOT THE ONLY YEAR. Holding Onion from September for 3 months (about +10.8% in a typical year, but -26.8% or worse in one year out of four). The typical figure does not tell you that, and the money at risk in a bad year is a quarter of the outcomes, not a rare accident. Decide on what you could afford to lose, not on the middle.",
+      "lang": "en"
+     },
+     {
+      "text": "IF YOU CAN STORE, THIS IS NOT YOUR ANSWER. Holding 2 months from this month changed the price by about +33.0% in a typical year, and Nashik has active registered warehouses. That figure is the change in MANDI PRICE and this crop also loses weight and quality while stored, which it does not deduct. Get a storage-cost quote before deciding; the recommendation above assumes you have no storage because you were not asked.",
+      "lang": "en"
+     },
+     {
+      "text": "STORAGE LOSES PART OF THE CROP: the ICAR onion and garlic institute says 30 to 40% of stored onion gets lost; up to 42% over four months in a thatched store and up to 46% in a ventilated one (about 55 to 59% in its 120-day trial of ventilated and bulk storage); 5% in a cold store at 0 °C, though 27% of those onions sprouted within 15 days of coming out; and 7.14% in the institute's own store kept at about 27 °C. These are the institute's statements and trials, not losses measured on farms in Nashik.",
+      "lang": "en"
+     },
+     {
+      "text": "THE BEST AND WORST CASES ON THIS CARD ARE NOT AN ESTIMATE OF RISK. For selling now, the engine sets them at 2% either side of the price you can get now, whatever range this crop's past prices had. They are arithmetic, not an assessment of how badly this could go — do not read the 'worst case' as the worst that can happen. Judge what you can afford on the price you can get and your own costs.",
+      "lang": "en"
+     }
+    ]
+   },
+   {
+    "service": "water",
+    "service_name": "Water",
+    "decision_id": "dec_5bc8e48f68d2003479622c4da3f11542",
+    "action": {
+     "code": "CROP_FITS_WATER",
+     "text": "Groundwater here is not over-used (district average)",
+     "tone": "act"
+    },
+    "band": "medium",
+    "band_text": "Medium confidence",
+    "reason": "Nashik as a whole is safe (assessed 2025), but that is an average. Talukas whose groundwater is not safe: critical (Niphad, Sinnar); semi-critical (Baglan Satana, Chandwad, Deola, Yeola). Ask again with your taluka.",
+    "abstained": false,
+    "source": "Central Ground Water Board — Dynamic Ground Water Resources / assessment categories (2025-03-31)",
+    "observed_on": "2025-03-31",
+    "showcase_eligible": true,
+    "showcase_block_reason": null,
+    "held_back_text": null,
+    "must_read": [
+     {
+      "text": "BUT THE DISTRICT FIGURE HIDES YOUR TALUKA. Nashik is assessed 'safe' as a whole, and that is an average. Inside it, GSDA's 2023 taluka assessment rates these talukas worse: Deola (critical), Niphad (critical), Sinnar (critical), Baglansatana (semi-critical), Chandwad (semi-critical), Yeola (semi-critical). If you farm in one of them, the district answer above does not describe your water - ask again with your taluka name and read that answer instead.",
+      "lang": "en"
+     },
+     {
+      "text": "RESERVOIRS LOCATED IN NASHIK (Central Water Commission weekly bulletin of 2026-08-20, the newest AIAIC holds): Girna 99% full (same week last year 70%, ten-year normal 58%); Upper Vaitarna 91% full (same week last year 94%, ten-year normal 90%); Darna 94% full (same week last year 93%, ten-year normal 91%). A reservoir waters its own command area, which may not include your fields.",
+      "lang": "en"
+     },
+     {
+      "text": "Latest official assessment, dated 2025-03-31; the next is expected around 2027-01-31. Confidence is shown one step lower because of its age.",
+      "lang": "en"
+     },
+     {
+      "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (634 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+      "lang": "en"
+     }
+    ]
+   },
+   {
+    "service": "crop",
+    "service_name": "Crop",
+    "decision_id": "dec_5bc8e48f68d2003479622c4da3f11542",
+    "action": {
+     "code": "CROP_FITS_WATER",
+     "text": "Groundwater here is not over-used (district average)",
+     "tone": "act"
+    },
+    "band": "medium",
+    "band_text": "Medium confidence",
+    "reason": "Nashik as a whole is safe (assessed 2025), but that is an average. Talukas whose groundwater is not safe: critical (Niphad, Sinnar); semi-critical (Baglan Satana, Chandwad, Deola, Yeola). Ask again with your taluka.",
+    "abstained": false,
+    "source": "Central Ground Water Board — Dynamic Ground Water Resources / assessment categories (2025-03-31)",
+    "observed_on": "2025-03-31",
+    "showcase_eligible": true,
+    "showcase_block_reason": null,
+    "held_back_text": null,
+    "must_read": [
+     {
+      "text": "THE DISTRICT FIGURE CAN HIDE YOUR TALUKA. CGWB's 2025 assessment of Nashik: 15 talukas - 9 safe; critical: Niphad, Sinnar; semi-critical: Chandwad, Yeola, Deola, Baglansatana. If you farm in one of these talukas, its water is more stressed than the district figure says.",
+      "lang": "en"
+     },
+     {
+      "text": "RESERVOIRS LOCATED IN NASHIK (Central Water Commission weekly bulletin of 2026-08-20, the newest AIAIC holds): Girna 99% full (same week last year 70%, ten-year normal 58%); Upper Vaitarna 91% full (same week last year 94%, ten-year normal 90%); Darna 94% full (same week last year 93%, ten-year normal 91%). A reservoir waters its own command area, which may not include your fields.",
+      "lang": "en"
+     },
+     {
+      "text": "Latest official assessment, dated 2025-03-31; the next is expected around 2027-01-31. Confidence is shown one step lower because of its age.",
+      "lang": "en"
+     },
+     {
+      "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (634 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+      "lang": "en"
+     }
+    ]
+   }
+  ],
+  "not_answered": [
+   {
+    "service": "weather",
+    "sentence": "Weather: Our weather advice covers only the monsoon (kharif) sowing window, for: bajra, cotton, groundnut, jowar, maize, moong, paddy, rice, soybean, tur, urad. Onion is not one of them."
+   }
+  ],
+  "price": {
+   "available": true,
+   "day": "2026-09-24",
+   "age_days": 5,
+   "price": 3940.0,
+   "unit": "INR_per_quintal",
+   "reading": "The district's price on 2026-09-24, ₹3,940/q, is above the usual range for September in 2021-2025 (₹1,100 to ₹2,175/q).",
+   "band_note": "These days' prices are of the plain grades only; the usual range for September was built from FAQ and the plain grades.",
+   "left_out_note": null,
+   "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)"
+  },
+  "crop_indications": [
+   {
+    "key": "price_position",
+    "held": true,
+    "tone": "info",
+    "grain": "district",
+    "as_of": "2026-09-24",
+    "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+    "sentence": "Onion at this district's mandis on 2026-09-24: ₹3,940/q, above the usual range for September (2021-2025: ₹1,100 to ₹2,175/q). These days' prices are of the plain grades only; the usual range was built from FAQ and the plain grades.",
+    "figures": {
+     "price": 3940.0,
+     "day": "2026-09-24",
+     "mandis": 16,
+     "grades": [
+      "other"
+     ],
+     "where": "above",
+     "p25": 1100.0,
+     "p75": 2175.0,
+     "years": "2021-2025",
+     "band_grades": [
+      "faq",
+      "other"
+     ]
+    },
+    "grain_text": "this district"
+   },
+   {
+    "key": "storing",
+    "held": true,
+    "tone": "info",
+    "grain": "state",
+    "as_of": "2001-2026",
+    "source": "Agmarknet (past years' prices, the whole state)",
+    "sentence": "Holding from September in past years (2001-2026, the whole state): past years disagreed when held 1, 2, 3 and 4 months.",
+    "figures": {
+     "start_month": 9,
+     "horizons": [
+      {
+       "horizon_months": 1,
+       "uplift_pct_p25": -1.09,
+       "uplift_pct_p50": 13.61,
+       "uplift_pct_p75": 42.17,
+       "n_years": 25,
+       "verdict": "mixed"
+      },
+      {
+       "horizon_months": 2,
+       "uplift_pct_p25": -3.31,
+       "uplift_pct_p50": 32.95,
+       "uplift_pct_p75": 56.31,
+       "n_years": 25,
+       "verdict": "mixed"
+      },
+      {
+       "horizon_months": 3,
+       "uplift_pct_p25": -26.77,
+       "uplift_pct_p50": 10.81,
+       "uplift_pct_p75": 66.61,
+       "n_years": 24,
+       "verdict": "mixed"
+      },
+      {
+       "horizon_months": 4,
+       "uplift_pct_p25": -48.62,
+       "uplift_pct_p50": -10.54,
+       "uplift_pct_p75": 57.51,
+       "n_years": 24,
+       "verdict": "mixed"
+      }
+     ]
+    },
+    "grain_text": "the whole state"
+   }
+  ],
+  "as_of": "2026-09-29",
+  "note": "This brief holds only what AIAIC already answers for this district and crop, each with its source and date. The lines to act on are the engine's own verdicts that may lead (confident, actionable, on real data), never new advice, and each comes with the lines to read before acting. Every other answer is listed with the reason it does not lead.",
+  "pending_native_review": false
+ }
+}

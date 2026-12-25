@@ -1,0 +1,277 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/rerecord_named_answers.py (the app in-process over the working tree, fastapi TestClient)",
+  "route": "GET /places/income-risks",
+  "at": "2026-12-25T05:15:38+00:00",
+  "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+  "request": {
+   "state": "mh",
+   "lang": "hi",
+   "district": "Nashik",
+   "crop": "onion"
+  },
+  "note": "A real answer of the real route on the committed evidence. Never edited by hand."
+ },
+ "answer": {
+  "state": "maharashtra",
+  "district": "नासिक",
+  "crop": "onion",
+  "crop_name": "प्याज",
+  "district_key": "nashik",
+  "as_of": "2026-09-29",
+  "title": "नासिक में प्याज से आपकी आय के जोखिम",
+  "purpose": "इस फ़सल से यहाँ आपकी आय के जोखिमों के बारे में AIAIC के पास जो है, वह एक जगह: भाव, मौसम, पानी और भंडारण में नुकसान, हर एक अपने स्रोत और तारीख़ के साथ; फिर वह जो AIAIC के पास नहीं है।",
+  "groups": [
+   {
+    "key": "price",
+    "title": "भाव",
+    "items": [
+     {
+      "key": "price_position",
+      "held": true,
+      "tone": "info",
+      "grain": "district",
+      "as_of": "2026-09-24",
+      "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+      "sentence": "इस ज़िले की मंडियों में 24/9/2026 को प्याज: ₹3,940/क्विंटल, सितंबर की सामान्य सीमा (2021-2025: ₹1,100 से ₹2,175/क्विंटल) से ऊपर। इन दिनों के भाव केवल सामान्य ग्रेड के हैं; सामान्य सीमा FAQ और सामान्य ग्रेड से बनी है।",
+      "figures": {
+       "price": 3940.0,
+       "day": "2026-09-24",
+       "mandis": 16,
+       "grades": [
+        "other"
+       ],
+       "where": "above",
+       "p25": 1100.0,
+       "p75": 2175.0,
+       "years": "2021-2025",
+       "band_grades": [
+        "faq",
+        "other"
+       ]
+      },
+      "grain_text": "यह ज़िला"
+     },
+     {
+      "key": "msp",
+      "held": false,
+      "reason_code": "no_msp",
+      "sentence": "प्याज का कोई MSP हमारे पास नहीं है (23 फ़सलों के MSP हमारे पास हैं)।"
+     },
+     {
+      "key": "bad_years",
+      "held": true,
+      "tone": "caution",
+      "grain": "district",
+      "as_of": "2004-2024",
+      "source": "Agmarknet दैनिक भाव, 2004 से 2024; भाव गिरने या उछलने के वर्ष AIAIC ने खोजे",
+      "sentence": "इस ज़िले की मंडियों में: 2006, 2008, 2012, 2016 में भाव गिरा; 2013, 2015, 2024 में भाव उछला (21 वर्ष परखे गए: 2004–2024)।",
+      "figures": {
+       "years_judged": 21,
+       "first_year": 2004,
+       "last_year": 2024,
+       "crash": [
+        2006,
+        2008,
+        2012,
+        2016
+       ],
+       "spike": [
+        2013,
+        2015,
+        2024
+       ]
+      },
+      "grain_text": "यह ज़िला"
+     }
+    ]
+   },
+   {
+    "key": "weather",
+    "title": "मौसम",
+    "items": [
+     {
+      "key": "rain_forecast",
+      "held": true,
+      "tone": "caution",
+      "grain": "district",
+      "as_of": "2026-09-24",
+      "source": "Open-Meteo (अंतरिम स्रोत, IMD नहीं)",
+      "sentence": "नासिक के लिए Open-Meteo का बारिश का पूर्वानुमान, 24/9/2026 को जारी, 24/9/2026 से 9/10/2026 के लिए: 3.8 मिमी, पिछले वर्षों में इन्हीं दिनों 106.3 मिमी (सामान्य से कम)। यह पूर्वानुमान है, माप नहीं, एक अंतरिम स्रोत से (IMD नहीं)।",
+      "figures": {
+       "issued": "2026-09-24",
+       "period": [
+        "2026-09-24",
+        "2026-10-09"
+       ],
+       "forecast_total_mm": 3.8,
+       "hist_mean_mm": 106.3,
+       "outlook": "below_normal"
+      },
+      "grain_text": "यह ज़िला"
+     },
+     {
+      "key": "season",
+      "held": false,
+      "reason_code": "no_calendar",
+      "sentence": "प्याज के लिए बुवाई का कोई कैलेंडर हमारे पास नहीं है।"
+     }
+    ]
+   },
+   {
+    "key": "water",
+    "title": "पानी",
+    "items": [
+     {
+      "key": "groundwater",
+      "held": true,
+      "tone": "info",
+      "grain": "district",
+      "as_of": "2025-03-31",
+      "source": "CGWB, गतिशील भूजल संसाधन आकलन (2025)",
+      "sentence": "नासिक में भूजल सुरक्षित है: हर साल के पुनर्भरण का 57.59% निकाला जाता है, CGWB के 2025 के आकलन के अनुसार।",
+      "figures": {
+       "category": "safe",
+       "stage_of_extraction_pct": 57.59,
+       "assessment_year": "2025",
+       "source_id": "cgwb_groundwater"
+      },
+      "grain_text": "यह ज़िला"
+     },
+     {
+      "key": "water_need",
+      "held": true,
+      "tone": "info",
+      "grain": "crop",
+      "as_of": null,
+      "source": "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (एक मौसम में 350-550 मिमी)",
+      "sentence": "प्याज की पानी की ज़रूरत: मध्यम। ज़िले का भूजल, जो पानी वाले उत्तर में है, यहाँ हर फ़सल के लिए एक जैसा है।",
+      "figures": {
+       "band": "moderate",
+       "basis": "T5 350-550"
+      },
+      "grain_text": "फ़सल",
+      "date_text": "कोई तारीख़ नहीं: यह फ़सल का गुण है, बताई गई तालिका से।"
+     }
+    ]
+   },
+   {
+    "key": "storage_loss",
+    "title": "भंडारण में नुकसान",
+    "items": [
+     {
+      "key": "storage_loss",
+      "held": true,
+      "tone": "caution",
+      "grain": "crop",
+      "as_of": null,
+      "source": "ICAR, from the ICAR-Directorate of Onion and Garlic Research, Pune: Onion Cold Storage - Potential to Stabilize Price Fluctuation",
+      "sentence": "भंडारण में फ़सल का कुछ हिस्सा बर्बाद हो जाता है: भारतीय कृषि अनुसंधान परिषद (ICAR) के प्याज़ और लहसुन अनुसंधान निदेशालय के अनुसार भंडारित प्याज़ का 30 से 40% बर्बाद हो जाता है; चार महीनों में छप्पर वाले भंडार में 42% तक और हवादार भंडार में 46% तक (हवादार और ढेर वाले भंडारण के 120 दिन के प्रयोग में लगभग 55 से 59%); 0 °C वाले ठंडे भंडार में 5%, लेकिन बाहर निकालने के 15 दिनों में उनमें से 27% प्याज़ में अंकुर निकल आए; और लगभग 27 °C पर रखे संस्थान के अपने भंडार में 7.14%। ये संस्थान के कथन और प्रयोग हैं, नासिक के खेतों पर मापा गया नुकसान नहीं।",
+      "figures": {
+       "kind": "with_loss",
+       "url": "https://icar.org.in/en/node/4701",
+       "read_on": "2026-10-21"
+      },
+      "grain_text": "फ़सल",
+      "date_text": "संस्थान के पेज पर कोई तारीख़ नहीं है; AIAIC ने इसे 21/10/2026 को पढ़ा।"
+     },
+     {
+      "key": "storing",
+      "held": true,
+      "tone": "info",
+      "grain": "state",
+      "as_of": "2001-2026",
+      "source": "Agmarknet (पूरे राज्य के पिछले वर्षों के भाव)",
+      "sentence": "पिछले वर्षों में सितंबर से रखने पर (2001-2026, पूरा राज्य): 1, 2, 3 और 4 महीने रखने पर पिछले वर्ष एकमत नहीं थे।",
+      "figures": {
+       "start_month": 9,
+       "horizons": [
+        {
+         "horizon_months": 1,
+         "uplift_pct_p25": -1.09,
+         "uplift_pct_p50": 13.61,
+         "uplift_pct_p75": 42.17,
+         "n_years": 25,
+         "verdict": "mixed"
+        },
+        {
+         "horizon_months": 2,
+         "uplift_pct_p25": -3.31,
+         "uplift_pct_p50": 32.95,
+         "uplift_pct_p75": 56.31,
+         "n_years": 25,
+         "verdict": "mixed"
+        },
+        {
+         "horizon_months": 3,
+         "uplift_pct_p25": -26.77,
+         "uplift_pct_p50": 10.81,
+         "uplift_pct_p75": 66.61,
+         "n_years": 24,
+         "verdict": "mixed"
+        },
+        {
+         "horizon_months": 4,
+         "uplift_pct_p25": -48.62,
+         "uplift_pct_p50": -10.54,
+         "uplift_pct_p75": 57.51,
+         "n_years": 24,
+         "verdict": "mixed"
+        }
+       ]
+      },
+      "grain_text": "पूरा राज्य"
+     }
+    ]
+   }
+  ],
+  "not_held_title": "AIAIC के पास क्या नहीं है",
+  "not_held": [
+   {
+    "key": "crop_stage",
+    "sentence": "आपने बुवाई कब की और आपकी फ़सल किस अवस्था में है: यह AIAIC के पास नहीं है, इसलिए बारिश का पूर्वानुमान या पानी के आँकड़े आपके खेत के लिए क्या मायने रखते हैं, यह वह नहीं बता सकता।"
+   },
+   {
+    "key": "yield_and_field",
+    "sentence": "आपकी उपज, और आपके खेत का कोई भी नुकसान: इनका कोई रिकॉर्ड या पूर्वानुमान AIAIC के पास नहीं है।"
+   },
+   {
+    "key": "pests_and_disease",
+    "sentence": "आपके ज़िले में कीट या रोग का प्रकोप: इसका कोई रिकॉर्ड AIAIC के पास नहीं है।"
+   },
+   {
+    "key": "input_prices",
+    "sentence": "बीज, खाद और कीटनाशक के दाम: इनमें से कुछ भी AIAIC के पास नहीं है।"
+   },
+   {
+    "key": "her_costs_and_loans",
+    "sentence": "आपकी अपनी लागत और कर्ज़: यहाँ नहीं हैं। आपका कर्ज़ कब चुकाना है, यह आप बताएँ तभी भंडारण योजना इसे ध्यान में रखती है।"
+   },
+   {
+    "key": "official_warnings",
+    "sentence": "आपके ज़िले के लिए आधिकारिक मौसम चेतावनियाँ (IMD): इनमें से कुछ भी AIAIC के पास नहीं है।"
+   },
+   {
+    "key": "crop_insurance",
+    "sentence": "आपकी फ़सल PMFBY के तहत बीमित है या नहीं, और कितने की: इसका कोई रिकॉर्ड AIAIC के पास नहीं है।"
+   }
+  ],
+  "held": 7,
+  "of": 9,
+  "note": "ये वही है जो रिकॉर्ड दिखाते हैं, हर एक अपने स्रोत और तारीख़ के साथ। इसमें से कुछ भी आपके फ़सल-मौसम का पूर्वानुमान या सलाह नहीं है; जहाँ AIAIC के पास कुछ नहीं है, वहाँ यही कहा गया है।",
+  "sources": [
+   "Agmarknet (पूरे राज्य के पिछले वर्षों के भाव)",
+   "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+   "Agmarknet दैनिक भाव, 2004 से 2024; भाव गिरने या उछलने के वर्ष AIAIC ने खोजे",
+   "CGWB, गतिशील भूजल संसाधन आकलन (2025)",
+   "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (एक मौसम में 350-550 मिमी)",
+   "ICAR, from the ICAR-Directorate of Onion and Garlic Research, Pune: Onion Cold Storage - Potential to Stabilize Price Fluctuation",
+   "Open-Meteo (अंतरिम स्रोत, IMD नहीं)"
+  ],
+  "lang": "hi",
+  "decides": false,
+  "uncalibrated": true,
+  "pending_native_review": true,
+  "english_only": []
+ }
+}

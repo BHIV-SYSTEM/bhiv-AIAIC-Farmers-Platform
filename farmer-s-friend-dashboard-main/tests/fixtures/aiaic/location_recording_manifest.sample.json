@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "aiaic_commit": "5e70dcf6",
+  "aiaic_commit": "1e32882e87110f4dd1b86b6974d67d208b9ddf7d",
   "maker": "reports/location_2026-12-09/fixtures/make_location_samples.py (the main checkout)",
   "files": {
     "location_status_on.sample.json": {
@@ -471,8 +471,8 @@
         }
       },
       "status": 200,
-      "sha256": "5e36b223529087bb9e37f5f2811f3efb8757dd67b308babd9e2ba89e1ae85c1e",
-      "bytes": 43681
+      "sha256": "cc759999eef2932405e6d8bdb7762cdd373f3be9a6bc5f2fb3708251707c8b1a",
+      "bytes": 46984
     },
     "location_storage_verdict_from_kept_operator.sample.json": {
       "route": "POST /storage/verdict",
@@ -494,8 +494,8 @@
         }
       },
       "status": 200,
-      "sha256": "a139d48c9336a708581509fb72df899bbe5a1f9c73941dcaff8f57f6285e0c6c",
-      "bytes": 29987
+      "sha256": "ab025f8b2e35492e358144a09dfe15a900036e23a04ef95fe44fbf9997b45a89",
+      "bytes": 32228
     },
     "location_my_location_kept.sample.json": {
       "route": "GET /farmer/me/location",

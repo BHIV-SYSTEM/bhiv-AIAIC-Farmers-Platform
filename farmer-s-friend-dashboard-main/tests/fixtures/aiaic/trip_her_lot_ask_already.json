@@ -2,21 +2,21 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/trade/trips",
-    "at": "2026-12-14T07:14:35+00:00",
+    "at": "2026-12-25T11:49:29+00:00",
     "status": 200,
     "request": {
       "body": {
-        "listing_id": "lst_b4d121e669a95c4be09a",
+        "listing_id": "lst_cb291141935d55af9909",
         "to": {
           "kind": "mandi",
           "name": "Lasalgaon"
         },
-        "wanted_on": "2026-12-17"
+        "wanted_on": "2026-12-28"
       }
     },
     "scene": {
-      "trip_id": "trp_44e3bb9e34a5495de63c",
-      "listing_id": "lst_b4d121e669a95c4be09a",
+      "trip_id": "trp_d1d6fb9da09054ef36d5",
+      "listing_id": "lst_cb291141935d55af9909",
       "what": "her lot's ask again: the trip she asked"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
@@ -24,10 +24,10 @@
   "answer": {
     "already_asked": true,
     "trip": {
-      "trip_id": "trp_44e3bb9e34a5495de63c",
+      "trip_id": "trp_d1d6fb9da09054ef36d5",
       "for": "lot",
       "order_id": null,
-      "listing_id": "lst_b4d121e669a95c4be09a",
+      "listing_id": "lst_cb291141935d55af9909",
       "crop": "onion",
       "quantity_q": 12.0,
       "from": {
@@ -59,10 +59,10 @@
           "hi": "नासिक"
         }
       },
-      "wanted_on": "2026-12-17",
+      "wanted_on": "2026-12-28",
       "stage": {
         "code": "requested",
-        "since": "2026-12-14T07:14:35.559095+00:00",
+        "since": "2026-12-25T11:49:29.084178+00:00",
         "waiting_on": "team",
         "sign": "clipboard"
       },
@@ -87,7 +87,7 @@
         "method": "estimate",
         "measured": true,
         "rate_cards": 2,
-        "as_of": "2026-12-14",
+        "as_of": "2026-12-25",
         "note": null,
         "information_only": true,
         "said": {
@@ -114,7 +114,7 @@
       "transporter": null,
       "arranged": null,
       "synthetic": true,
-      "created_at": "2026-12-14T07:14:35.559095+00:00",
+      "created_at": "2026-12-25T11:49:29.084178+00:00",
       "notes": [
         {
           "code": "trip_price_confirmed_before_pay",
@@ -151,7 +151,7 @@
       }
     },
     "trace": {
-      "request_id": "f5071d36a6094e81be860d3ed2446f46",
+      "request_id": "5ef270d8c8b242b3981aa150735511ee",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

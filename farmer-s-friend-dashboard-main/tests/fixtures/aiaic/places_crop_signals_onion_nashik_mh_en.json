@@ -1,0 +1,221 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/rerecord_named_answers.py (the app in-process over the working tree, fastapi TestClient)",
+  "route": "GET /places/crop-signals",
+  "at": "2026-12-25T05:13:19+00:00",
+  "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+  "request": {
+   "state": "mh",
+   "lang": "en",
+   "district": "Nashik",
+   "crop": "onion"
+  },
+  "note": "A real answer of the real route on the committed evidence. Never edited by hand."
+ },
+ "answer": {
+  "state": "maharashtra",
+  "district": "Nashik",
+  "district_key": "nashik",
+  "lang": "en",
+  "crop": "onion",
+  "crop_name": "Onion",
+  "as_of": "2026-09-29",
+  "items": [
+   {
+    "key": "price_position",
+    "held": true,
+    "tone": "info",
+    "grain": "district",
+    "as_of": "2026-09-24",
+    "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+    "sentence": "Onion at this district's mandis on 2026-09-24: ₹3,940/q, above the usual range for September (2021-2025: ₹1,100 to ₹2,175/q). These days' prices are of the plain grades only; the usual range was built from FAQ and the plain grades.",
+    "figures": {
+     "price": 3940.0,
+     "day": "2026-09-24",
+     "mandis": 16,
+     "grades": [
+      "other"
+     ],
+     "where": "above",
+     "p25": 1100.0,
+     "p75": 2175.0,
+     "years": "2021-2025",
+     "band_grades": [
+      "faq",
+      "other"
+     ]
+    },
+    "grain_text": "this district"
+   },
+   {
+    "key": "msp",
+    "held": false,
+    "reason_code": "no_msp",
+    "sentence": "No MSP is held for Onion (MSPs are held for 23 crops)."
+   },
+   {
+    "key": "storing",
+    "held": true,
+    "tone": "info",
+    "grain": "state",
+    "as_of": "2001-2026",
+    "source": "Agmarknet (past years' prices, the whole state)",
+    "sentence": "Holding from September in past years (2001-2026, the whole state): past years disagreed when held 1, 2, 3 and 4 months.",
+    "figures": {
+     "start_month": 9,
+     "horizons": [
+      {
+       "horizon_months": 1,
+       "uplift_pct_p25": -1.09,
+       "uplift_pct_p50": 13.61,
+       "uplift_pct_p75": 42.17,
+       "n_years": 25,
+       "verdict": "mixed"
+      },
+      {
+       "horizon_months": 2,
+       "uplift_pct_p25": -3.31,
+       "uplift_pct_p50": 32.95,
+       "uplift_pct_p75": 56.31,
+       "n_years": 25,
+       "verdict": "mixed"
+      },
+      {
+       "horizon_months": 3,
+       "uplift_pct_p25": -26.77,
+       "uplift_pct_p50": 10.81,
+       "uplift_pct_p75": 66.61,
+       "n_years": 24,
+       "verdict": "mixed"
+      },
+      {
+       "horizon_months": 4,
+       "uplift_pct_p25": -48.62,
+       "uplift_pct_p50": -10.54,
+       "uplift_pct_p75": 57.51,
+       "n_years": 24,
+       "verdict": "mixed"
+      }
+     ]
+    },
+    "grain_text": "the whole state"
+   },
+   {
+    "key": "bad_years",
+    "held": true,
+    "tone": "caution",
+    "grain": "district",
+    "as_of": "2004-2024",
+    "source": "Agmarknet daily prices, 2004 to 2024; years of a price crash or spike found by AIAIC",
+    "sentence": "At this district's mandis: a price crash in 2006, 2008, 2012, 2016; a price spike in 2013, 2015, 2024 (21 years judged: 2004–2024).",
+    "figures": {
+     "years_judged": 21,
+     "first_year": 2004,
+     "last_year": 2024,
+     "crash": [
+      2006,
+      2008,
+      2012,
+      2016
+     ],
+     "spike": [
+      2013,
+      2015,
+      2024
+     ]
+    },
+    "grain_text": "this district"
+   },
+   {
+    "key": "water_need",
+    "held": true,
+    "tone": "info",
+    "grain": "crop",
+    "as_of": null,
+    "source": "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (350-550 mm a season)",
+    "sentence": "Water need of Onion: moderate. The district's groundwater, in the water answer, is the same for every crop here.",
+    "figures": {
+     "band": "moderate",
+     "basis": "T5 350-550"
+    },
+    "grain_text": "the crop"
+   },
+   {
+    "key": "season",
+    "held": false,
+    "reason_code": "no_calendar",
+    "sentence": "No sowing calendar is held for Onion."
+   },
+   {
+    "key": "area_yield",
+    "held": true,
+    "tone": "info",
+    "grain": "district",
+    "as_of": "2016-17",
+    "source": "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+    "sentence": "In this district in 2016-17 (HSAG): Onion on 139.14 thousand ha, 2,365.33 thousand tonnes produced. These are the latest district figures held; no figure for this season is held.",
+    "figures": {
+     "basis": "hsag",
+     "table": "7.5.26",
+     "source_crop": "Onion",
+     "all_citrus": false,
+     "year": "2016-17",
+     "years": {
+      "2015-16": {
+       "area_kha": 142.63,
+       "production_kt": 2424.63
+      },
+      "2016-17": {
+       "area_kha": 139.14,
+       "production_kt": 2365.33
+      }
+     }
+    },
+    "grain_text": "this district"
+   },
+   {
+    "key": "trade",
+    "held": true,
+    "tone": "info",
+    "grain": "district",
+    "as_of": "2023-24 to 2025-26",
+    "source": "Agmarknet price history, crop years 2023-24 to 2025-26",
+    "sentence": "Traded at up to 26 of this district's mandis in a crop year (932 market days over the crop years 2023-24 to 2025-26).",
+    "figures": {
+     "most_mandis_in_a_crop_year": 26,
+     "market_days": 932,
+     "label": "onion",
+     "label_rule": "own"
+    },
+    "grain_text": "this district"
+   },
+   {
+    "key": "water_plan",
+    "held": false,
+    "reason_code": "not_listed",
+    "sentence": "The state water plan's sheet for this district's sub-basin does not list Onion among its main crops."
+   }
+  ],
+  "key_indications": [
+   "price_position",
+   "storing"
+  ],
+  "held": 6,
+  "not_held": [
+   "msp",
+   "season",
+   "water_plan"
+  ],
+  "note": "What we hold about this crop here, beside the district's shared conditions. Each line says whose figure it is, its source and its date. None of it is advice.",
+  "uncalibrated": true,
+  "pending_native_review": false,
+  "sources": [
+   "Agmarknet (past years' prices, the whole state)",
+   "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+   "Agmarknet daily prices, 2004 to 2024; years of a price crash or spike found by AIAIC",
+   "Agmarknet price history, crop years 2023-24 to 2025-26",
+   "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (350-550 mm a season)",
+   "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)"
+  ]
+ }
+}

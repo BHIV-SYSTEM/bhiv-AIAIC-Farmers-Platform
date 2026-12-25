@@ -1,0 +1,174 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_push6_answers.py (Annapoorna's repository)",
+    "route": "GET /view/brief",
+    "at": "2026-12-25T11:29:51+00:00",
+    "status": 200,
+    "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+    "request": {
+      "crop": "sugarcane",
+      "district": "Pune",
+      "state": "mh",
+      "lang": "en"
+    },
+    "scene": "no line to act on: every answer said with the reason it does not lead",
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in push6_recording_manifest.json, on a *_test database (AIAIC's schema and the committed price slice), the price clock at the slice's day, no road key, no account; the answer as the route served it, without its trace. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "state": "maharashtra",
+    "district": "Pune",
+    "district_key": "pune",
+    "crop": "sugarcane",
+    "crop_name": "Sugarcane",
+    "lang": "en",
+    "lang_note": null,
+    "uncalibrated": "Not yet checked by farm scientists: use as guidance, not a guarantee.",
+    "do": [],
+    "do_left_out": 0,
+    "do_left_out_note": null,
+    "showcase": {
+      "confident": 0,
+      "need_more": 2,
+      "why_not_shown": {
+        "low_confidence": 2
+      }
+    },
+    "verdicts": [
+      {
+        "service": "water",
+        "service_name": "Water",
+        "decision_id": "dec_237707ec581a0ebbc3d1c66a9dbcd723",
+        "action": {
+          "code": "CROP_FITS_WATER",
+          "text": "Groundwater here is not over-used (district average)",
+          "tone": "act"
+        },
+        "band": "low",
+        "band_text": "Low confidence",
+        "reason": "Pune as a whole is safe (assessed 2025), but that is an average. Talukas whose groundwater is not safe: critical (Shirur); semi-critical (Ambegaon, Daund, Junnar, Khed). Ask again with your taluka.",
+        "abstained": false,
+        "source": "Central Ground Water Board — Dynamic Ground Water Resources / assessment categories (2025-03-31)",
+        "observed_on": "2025-03-31",
+        "showcase_eligible": false,
+        "showcase_block_reason": "low_confidence",
+        "held_back_text": "Confidence too low to lead with.",
+        "must_read": [
+          {
+            "text": "BUT THE DISTRICT FIGURE HIDES YOUR TALUKA. Pune is assessed 'safe' as a whole, and that is an average. Inside it, GSDA's 2023 taluka assessment rates these talukas worse: Shirur (critical), Ambegaon (semi-critical), Baramati (semi-critical), Daund (semi-critical), Indapur (semi-critical), Junnar (semi-critical), Khed (semi-critical), Purandhar (semi-critical). If you farm in one of them, the district answer above does not describe your water - ask again with your taluka name and read that answer instead.",
+            "lang": "en"
+          },
+          {
+            "text": "RESERVOIRS LOCATED IN PUNE (Central Water Commission weekly bulletin of 2026-08-20, the newest AIAIC holds): Bhatghar 99% full (same week last year 99%, ten-year normal 96%); Mulshi 99% full (same week last year 95%, ten-year normal 91%); Dimbhe 95% full (same week last year 98%, ten-year normal 87%); Thokarwadi 100% full (same week last year 100%, ten-year normal 82%); Nira Deoghar 100% full (same week last year 97%, ten-year normal 89%); Panshet (Tanajisagar) 100% full (same week last year 94%, ten-year normal 99%); Manikdoh 81% full (same week last year 50%, ten-year normal 57%); Veer (on the border with Satara) 100% full (same week last year 97%, ten-year normal 93%); Bhama Askhed 98% full (same week last year 98%, ten-year normal 86%); Chaskaman 100% full (same week last year 99%, ten-year normal 95%); Khadakwasla 100% full (same week last year 96%, ten-year normal 88%). A reservoir waters its own command area, which may not include your fields.",
+            "lang": "en"
+          },
+          {
+            "text": "Latest official assessment, dated 2025-03-31; the next is expected around 2027-01-31. Confidence is shown one step lower because of its age.",
+            "lang": "en"
+          },
+          {
+            "text": "This crop needs a lot of water and the assessment is a district average, so confidence is shown as low.",
+            "lang": "en"
+          },
+          {
+            "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (634 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+            "lang": "en"
+          }
+        ]
+      },
+      {
+        "service": "crop",
+        "service_name": "Crop",
+        "decision_id": "dec_237707ec581a0ebbc3d1c66a9dbcd723",
+        "action": {
+          "code": "CROP_FITS_WATER",
+          "text": "Groundwater here is not over-used (district average)",
+          "tone": "act"
+        },
+        "band": "low",
+        "band_text": "Low confidence",
+        "reason": "Pune as a whole is safe (assessed 2025), but that is an average. Talukas whose groundwater is not safe: critical (Shirur); semi-critical (Ambegaon, Daund, Junnar, Khed). Ask again with your taluka.",
+        "abstained": false,
+        "source": "Central Ground Water Board — Dynamic Ground Water Resources / assessment categories (2025-03-31)",
+        "observed_on": "2025-03-31",
+        "showcase_eligible": false,
+        "showcase_block_reason": "low_confidence",
+        "held_back_text": "Confidence too low to lead with.",
+        "must_read": [
+          {
+            "text": "THE DISTRICT FIGURE CAN HIDE YOUR TALUKA. CGWB's 2025 assessment of Pune: 14 talukas - 9 safe; critical: Shirur; semi-critical: Ambegaon, Junnar, Daund, Khed. If you farm in one of these talukas, its water is more stressed than the district figure says.",
+            "lang": "en"
+          },
+          {
+            "text": "RESERVOIRS LOCATED IN PUNE (Central Water Commission weekly bulletin of 2026-08-20, the newest AIAIC holds): Bhatghar 99% full (same week last year 99%, ten-year normal 96%); Mulshi 99% full (same week last year 95%, ten-year normal 91%); Dimbhe 95% full (same week last year 98%, ten-year normal 87%); Thokarwadi 100% full (same week last year 100%, ten-year normal 82%); Nira Deoghar 100% full (same week last year 97%, ten-year normal 89%); Panshet (Tanajisagar) 100% full (same week last year 94%, ten-year normal 99%); Manikdoh 81% full (same week last year 50%, ten-year normal 57%); Veer (on the border with Satara) 100% full (same week last year 97%, ten-year normal 93%); Bhama Askhed 98% full (same week last year 98%, ten-year normal 86%); Chaskaman 100% full (same week last year 99%, ten-year normal 95%); Khadakwasla 100% full (same week last year 96%, ten-year normal 88%). A reservoir waters its own command area, which may not include your fields.",
+            "lang": "en"
+          },
+          {
+            "text": "Latest official assessment, dated 2025-03-31; the next is expected around 2027-01-31. Confidence is shown one step lower because of its age.",
+            "lang": "en"
+          },
+          {
+            "text": "This crop needs a lot of water and the assessment is a district average, so confidence is shown as low.",
+            "lang": "en"
+          },
+          {
+            "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (634 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+            "lang": "en"
+          }
+        ]
+      }
+    ],
+    "not_answered": [
+      {
+        "service": "market",
+        "sentence": "Market: no answer for this crop here."
+      },
+      {
+        "service": "storage",
+        "sentence": "Storage: no answer for this crop here."
+      },
+      {
+        "service": "weather",
+        "sentence": "Weather: Our weather advice covers only the monsoon (kharif) sowing window, for: bajra, cotton, groundnut, jowar, maize, moong, paddy, rice, soybean, tur, urad. Sugarcane is not one of them."
+      }
+    ],
+    "price": {
+      "available": false,
+      "reason_code": "no_prices",
+      "reason": "No price from this district's mandis in the 30 days to 2026-09-29."
+    },
+    "crop_indications": [
+      {
+        "key": "msp",
+        "held": true,
+        "tone": "info",
+        "grain": "country",
+        "as_of": "2025-26",
+        "source": "CACP (Ministry of Agriculture)",
+        "sentence": "MSP for Sugarcane, 2025-26: ₹355/q.",
+        "figures": {
+          "msp": 355.0,
+          "marketing_year": "2025-26",
+          "variety": ""
+        },
+        "grain_text": "all India"
+      },
+      {
+        "key": "water_need",
+        "held": true,
+        "tone": "caution",
+        "grain": "crop",
+        "as_of": null,
+        "source": "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (1500-2500 mm a season)",
+        "sentence": "Water need of Sugarcane: high. The district's groundwater, in the water answer, is the same for every crop here.",
+        "figures": {
+          "band": "high",
+          "basis": "T5 1500-2500"
+        },
+        "grain_text": "the crop"
+      }
+    ],
+    "as_of": "2026-09-29",
+    "note": "This brief holds only what AIAIC already answers for this district and crop, each with its source and date. The lines to act on are the engine's own verdicts that may lead (confident, actionable, on real data), never new advice, and each comes with the lines to read before acting. Every other answer is listed with the reason it does not lead.",
+    "pending_native_review": false
+  }
+}

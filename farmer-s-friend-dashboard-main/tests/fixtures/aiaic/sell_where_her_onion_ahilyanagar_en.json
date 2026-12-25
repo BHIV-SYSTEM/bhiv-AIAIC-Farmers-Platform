@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sell_where_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/sell-where",
-    "at": "2026-12-24T09:46:05+00:00",
+    "at": "2026-12-25T11:21:09+00:00",
     "status": 200,
     "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
     "request": {
@@ -845,7 +845,7 @@
           "tier": "primary_official",
           "observed_at": "2026-09-24T00:00:00",
           "freshness": "fresh",
-          "observed_age_days": 91.41,
+          "observed_age_days": 92.47,
           "real_world_freshness": "stale",
           "freshness_basis": "decision_clock",
           "license": "GODL-India",
@@ -1414,7 +1414,7 @@
       "calibrated": false,
       "uncalibrated_warning": "Engine runs on UNCALIBRATED illustrative defaults — this is a demonstration of operation on real evidence, NOT farmer-ready advice. Thresholds must be calibrated on real data and reviewed by an agronomist + agricultural economist before any farmer is advised.",
       "engine_version": "0.1.0",
-      "intelligence_version": "1.4.0",
+      "intelligence_version": "1.5.0",
       "module": "which_mandi_channel",
       "decision_id": "dec_d1a673e9b2e9ee7449a1af2f2feacc17",
       "generated_at": null,
@@ -1666,7 +1666,7 @@
               "priority": false,
               "data": {
                 "observed_on": "2026-09-24",
-                "age_days": 91.41,
+                "age_days": 92.47,
                 "freshness": "stale"
               }
             }
@@ -2998,6 +2998,395 @@
           }
         }
       ]
+    },
+    "price_context": {
+      "crop": "onion",
+      "her_district": "Ahilyanagar",
+      "district_key": "ahmednagar",
+      "window": {
+        "days": 30,
+        "from": "2026-08-26",
+        "to": "2026-09-24",
+        "default": 30,
+        "setting": "AIAIC_SELL_AVERAGES_DAYS"
+      },
+      "min_days": {
+        "value": 3,
+        "default": 3,
+        "setting": "AIAIC_SELL_AVERAGES_MIN_DAYS"
+      },
+      "today": {
+        "basis": "answer_mandi",
+        "mandi": "APMC Pimpalgaon Baswant",
+        "mandi_shown": "APMC Pimpalgaon Baswant",
+        "price_per_q": 4300.0,
+        "day": "2026-09-24",
+        "district": "Nashik",
+        "in_her_district": false,
+        "text": "The price this answer names: ₹4,300 a quintal at APMC Pimpalgaon Baswant, on 2026-09-24. That mandi is not in your district.",
+        "lang": "en"
+      },
+      "district": {
+        "scope": "district",
+        "place_shown": "Ahilyanagar",
+        "reports": 32,
+        "days": 6,
+        "mandis": 12,
+        "first_day": "2026-09-05",
+        "last_day": "2026-09-24",
+        "average_per_q": 3306.88,
+        "high": {
+          "price_per_q": 4300.0,
+          "mandi": "APMC Parner",
+          "district": "Ahilyanagar",
+          "mandi_shown": "APMC Parner",
+          "day": "2026-09-16"
+        },
+        "low": {
+          "price_per_q": 2250.0,
+          "mandi": "APMC Jamkhed",
+          "district": "Ahilyanagar",
+          "mandi_shown": "APMC Jamkhed",
+          "day": "2026-09-05"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 993,
+          "text": "₹4,300 is ₹993 a quintal above this average."
+        },
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "committed evidence",
+            "live pull"
+          ]
+        },
+        "counts_text": "Counted from 32 prices: 12 mandis, 6 days with a price.",
+        "available": true,
+        "reason_code": null,
+        "text": "Your district, Ahilyanagar, in the 30 days to 2026-09-24: on average ₹3,307 a quintal; the highest ₹4,300, at APMC Parner on 2026-09-16; the lowest ₹2,250, at APMC Jamkhed on 2026-09-05.",
+        "lang": "en"
+      },
+      "state": {
+        "scope": "state",
+        "place_shown": "Maharashtra",
+        "reports": 255,
+        "days": 8,
+        "mandis": 72,
+        "first_day": "2026-09-05",
+        "last_day": "2026-09-24",
+        "average_per_q": 3820.8,
+        "high": {
+          "price_per_q": 5700.0,
+          "mandi": "Chandrapur(Ganjwad)",
+          "district": "Chandrapur",
+          "mandi_shown": "Chandrapur(Ganjwad)",
+          "day": "2026-09-24"
+        },
+        "low": {
+          "price_per_q": 1700.0,
+          "mandi": "Pune(Khadiki)",
+          "district": "Pune",
+          "mandi_shown": "Pune(Khadiki)",
+          "day": "2026-09-23"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 479,
+          "text": "₹4,300 is ₹479 a quintal above this average."
+        },
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "committed evidence",
+            "live pull"
+          ]
+        },
+        "counts_text": "Counted from 255 prices: 72 mandis, 8 days with a price.",
+        "available": true,
+        "reason_code": null,
+        "text": "Your state, Maharashtra, in the 30 days to 2026-09-24: on average ₹3,821 a quintal; the highest ₹5,700, at Chandrapur(Ganjwad) on 2026-09-24; the lowest ₹1,700, at Pune(Khadiki) on 2026-09-23.",
+        "lang": "en"
+      },
+      "title": "This price beside the averages",
+      "purpose": "Is this price high or low? Here it is set beside the prices of your district and of your state in the 30 days to 2026-09-24.",
+      "method": {
+        "text": "How these are counted: one price per mandi per day (the middle of its fair average quality quotes where it has any, else of all its quotes, every variety together), from the usable published prices of the 30 days to 2026-09-24. The average is the plain mean of those prices; the highest and the lowest are real prices, each with its mandi and its day. Past prices, not a forecast.",
+        "lang": "en"
+      },
+      "history": {
+        "now": null,
+        "months": [
+          {
+            "month": 1,
+            "name": "January",
+            "short": "Jan",
+            "usual_rs": 1400.0,
+            "low_rs": 1175.0,
+            "high_rs": 1875.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 2,
+            "name": "February",
+            "short": "Feb",
+            "usual_rs": 1070.25,
+            "low_rs": 900.0,
+            "high_rs": 1950.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 3,
+            "name": "March",
+            "short": "Mar",
+            "usual_rs": 943.75,
+            "low_rs": 800.0,
+            "high_rs": 1250.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 4,
+            "name": "April",
+            "short": "Apr",
+            "usual_rs": 800.0,
+            "low_rs": 712.5,
+            "high_rs": 950.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 5,
+            "name": "May",
+            "short": "May",
+            "usual_rs": 800.0,
+            "low_rs": 700.0,
+            "high_rs": 1000.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 6,
+            "name": "June",
+            "short": "Jun",
+            "usual_rs": 1200.0,
+            "low_rs": 950.0,
+            "high_rs": 1493.75,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 7,
+            "name": "July",
+            "short": "Jul",
+            "usual_rs": 1250.0,
+            "low_rs": 1137.5,
+            "high_rs": 1850.5,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 8,
+            "name": "August",
+            "short": "Aug",
+            "usual_rs": 1400.0,
+            "low_rs": 1143.75,
+            "high_rs": 1800.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 9,
+            "name": "September",
+            "short": "Sep",
+            "usual_rs": 1400.0,
+            "low_rs": 1015.62,
+            "high_rs": 1893.75,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 10,
+            "name": "October",
+            "short": "Oct",
+            "usual_rs": 2225.0,
+            "low_rs": 1500.0,
+            "high_rs": 3000.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 11,
+            "name": "November",
+            "short": "Nov",
+            "usual_rs": 2087.5,
+            "low_rs": 1350.62,
+            "high_rs": 3131.25,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 12,
+            "name": "December",
+            "short": "Dec",
+            "usual_rs": 1700.0,
+            "low_rs": 1300.0,
+            "high_rs": 1975.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          }
+        ],
+        "years": [
+          {
+            "year": 2017,
+            "partial": false,
+            "average_rs": 1196.54,
+            "high_rs": 2729.5,
+            "high_month": 11,
+            "low_rs": 425.0,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 348
+          },
+          {
+            "year": 2018,
+            "partial": false,
+            "average_rs": 990.33,
+            "high_rs": 2500.0,
+            "high_month": 1,
+            "low_rs": 600.0,
+            "low_month": 4,
+            "n_months": 12,
+            "n_days": 357
+          },
+          {
+            "year": 2019,
+            "partial": false,
+            "average_rs": 1825.19,
+            "high_rs": 5750.0,
+            "high_month": 12,
+            "low_rs": 412.75,
+            "low_month": 2,
+            "n_months": 12,
+            "n_days": 359
+          },
+          {
+            "year": 2020,
+            "partial": false,
+            "average_rs": 1713.6,
+            "high_rs": 3550.0,
+            "high_month": 11,
+            "low_rs": 500.0,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 317
+          },
+          {
+            "year": 2021,
+            "partial": false,
+            "average_rs": 1688.71,
+            "high_rs": 2912.75,
+            "high_month": 2,
+            "low_rs": 812.5,
+            "low_month": 4,
+            "n_months": 12,
+            "n_days": 337
+          },
+          {
+            "year": 2022,
+            "partial": false,
+            "average_rs": 1288.85,
+            "high_rs": 2000.0,
+            "high_month": 2,
+            "low_rs": 768.75,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 356
+          },
+          {
+            "year": 2023,
+            "partial": false,
+            "average_rs": 1370.62,
+            "high_rs": 3062.5,
+            "high_month": 11,
+            "low_rs": 600.0,
+            "low_month": 4,
+            "n_months": 12,
+            "n_days": 351
+          },
+          {
+            "year": 2024,
+            "partial": false,
+            "average_rs": 2164.89,
+            "high_rs": 3600.0,
+            "high_month": 9,
+            "low_rs": 1090.5,
+            "low_month": 2,
+            "n_months": 12,
+            "n_days": 356
+          },
+          {
+            "year": 2025,
+            "partial": false,
+            "average_rs": 1249.06,
+            "high_rs": 2000.0,
+            "high_month": 1,
+            "low_rs": 825.0,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 358
+          },
+          {
+            "year": 2026,
+            "partial": true,
+            "average_rs": 1243.91,
+            "high_rs": 2375.0,
+            "high_month": 8,
+            "low_rs": 787.75,
+            "low_month": 4,
+            "n_months": 8,
+            "n_days": 238
+          }
+        ],
+        "best_month": {
+          "month": 10,
+          "name": "October",
+          "usual_rs": 2225.0,
+          "text": "Usually highest in October: about ₹2,225 a quintal"
+        },
+        "lowest_month": {
+          "month": 4,
+          "name": "April",
+          "usual_rs": 800.0,
+          "text": "Usually lowest in April: about ₹800 a quintal"
+        },
+        "held": true,
+        "headline": null,
+        "note": "History, not a forecast: this district's mandis in past years, in rupees as published, not adjusted for inflation.",
+        "sources": [
+          {
+            "what": "months",
+            "text": "Month by month: the usual price and the middle half of the district's daily prices, 2021-2025, 2022-2026 (Agmarknet)"
+          },
+          {
+            "what": "years",
+            "text": "Year by year: the year's average, its highest month and its lowest (Agmarknet)"
+          }
+        ]
+      },
+      "lang": "en"
     }
   }
 }

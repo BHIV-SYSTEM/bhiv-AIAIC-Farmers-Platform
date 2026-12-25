@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sell_where_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/sell-where",
-    "at": "2026-12-24T09:46:05+00:00",
+    "at": "2026-12-25T11:21:09+00:00",
     "status": 200,
     "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
     "request": {
@@ -729,7 +729,7 @@
           "tier": "primary_official",
           "observed_at": "2026-09-24T00:00:00",
           "freshness": "fresh",
-          "observed_age_days": 91.41,
+          "observed_age_days": 92.47,
           "real_world_freshness": "stale",
           "freshness_basis": "decision_clock",
           "license": "GODL-India",
@@ -1184,7 +1184,7 @@
       "calibrated": false,
       "uncalibrated_warning": "Engine runs on UNCALIBRATED illustrative defaults — this is a demonstration of operation on real evidence, NOT farmer-ready advice. Thresholds must be calibrated on real data and reviewed by an agronomist + agricultural economist before any farmer is advised.",
       "engine_version": "0.1.0",
-      "intelligence_version": "1.4.0",
+      "intelligence_version": "1.5.0",
       "module": "which_mandi_channel",
       "decision_id": "dec_cf02644b7dc2405e69b1a11a0bf87947",
       "generated_at": null,
@@ -1373,7 +1373,7 @@
               "priority": false,
               "data": {
                 "observed_on": "2026-09-24",
-                "age_days": 91.41,
+                "age_days": 92.47,
                 "freshness": "stale"
               }
             }
@@ -2554,6 +2554,394 @@
           }
         }
       ]
+    },
+    "price_context": {
+      "crop": "onion",
+      "her_district": "Dhule",
+      "district_key": "dhule",
+      "window": {
+        "days": 30,
+        "from": "2026-08-26",
+        "to": "2026-09-24",
+        "default": 30,
+        "setting": "AIAIC_SELL_AVERAGES_DAYS"
+      },
+      "min_days": {
+        "value": 3,
+        "default": 3,
+        "setting": "AIAIC_SELL_AVERAGES_MIN_DAYS"
+      },
+      "today": {
+        "basis": "answer_mandi",
+        "mandi": "APMC Pimpalgaon Baswant",
+        "mandi_shown": "Pimpalgaon Baswant बाजार समिती",
+        "price_per_q": 4300.0,
+        "day": "2026-09-24",
+        "district": "Nashik",
+        "in_her_district": false,
+        "text": "या उत्तरातील भाव: Pimpalgaon Baswant बाजार समिती येथे 24/9/2026 रोजी प्रति क्विंटल ₹4,300. ती बाजार समिती तुमच्या जिल्ह्यात नाही.",
+        "lang": "mr"
+      },
+      "district": {
+        "scope": "district",
+        "place_shown": "धुळे",
+        "reports": 8,
+        "days": 4,
+        "mandis": 3,
+        "first_day": "2026-09-16",
+        "last_day": "2026-09-23",
+        "average_per_q": 3643.75,
+        "high": {
+          "price_per_q": 4000.0,
+          "mandi": "APMC Sakri",
+          "district": "Dhule",
+          "mandi_shown": "साक्री बाजार समिती",
+          "day": "2026-09-23"
+        },
+        "low": {
+          "price_per_q": 3350.0,
+          "mandi": "APMC Dhule",
+          "district": "Dhule",
+          "mandi_shown": "धुळे बाजार समिती",
+          "day": "2026-09-23"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 656,
+          "text": "₹4,300 हा भाव या सरासरीपेक्षा प्रति क्विंटल ₹656 जास्त आहे."
+        },
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "live pull"
+          ]
+        },
+        "counts_text": "8 भाव वरून मोजले: 3 बाजार समित्या, भाव असलेले 4 दिवस.",
+        "available": true,
+        "reason_code": null,
+        "text": "तुमचा जिल्हा, धुळे, 24/9/2026 पर्यंतच्या 30 दिवस मध्ये: सरासरी प्रति क्विंटल ₹3,644; सर्वाधिक ₹4,000, साक्री बाजार समिती येथे 23/9/2026 रोजी; सर्वात कमी ₹3,350, धुळे बाजार समिती येथे 23/9/2026 रोजी.",
+        "lang": "mr"
+      },
+      "state": {
+        "scope": "state",
+        "place_shown": "महाराष्ट्र",
+        "reports": 255,
+        "days": 8,
+        "mandis": 72,
+        "first_day": "2026-09-05",
+        "last_day": "2026-09-24",
+        "average_per_q": 3820.8,
+        "high": {
+          "price_per_q": 5700.0,
+          "mandi": "Chandrapur(Ganjwad)",
+          "district": "Chandrapur",
+          "mandi_shown": "चंद्रपूर (Ganjwad) बाजार समिती",
+          "day": "2026-09-24"
+        },
+        "low": {
+          "price_per_q": 1700.0,
+          "mandi": "Pune(Khadiki)",
+          "district": "Pune",
+          "mandi_shown": "पुणे (Khadiki) बाजार समिती",
+          "day": "2026-09-23"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 479,
+          "text": "₹4,300 हा भाव या सरासरीपेक्षा प्रति क्विंटल ₹479 जास्त आहे."
+        },
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "committed evidence",
+            "live pull"
+          ]
+        },
+        "counts_text": "255 भाव वरून मोजले: 72 बाजार समित्या, भाव असलेले 8 दिवस.",
+        "available": true,
+        "reason_code": null,
+        "text": "तुमचे राज्य, महाराष्ट्र, 24/9/2026 पर्यंतच्या 30 दिवस मध्ये: सरासरी प्रति क्विंटल ₹3,821; सर्वाधिक ₹5,700, चंद्रपूर (Ganjwad) बाजार समिती येथे 24/9/2026 रोजी; सर्वात कमी ₹1,700, पुणे (Khadiki) बाजार समिती येथे 23/9/2026 रोजी.",
+        "lang": "mr"
+      },
+      "title": "हा भाव सरासरीच्या शेजारी",
+      "purpose": "हा भाव जास्त आहे की कमी? येथे तो तुमच्या जिल्ह्याच्या आणि तुमच्या राज्याच्या 24/9/2026 पर्यंतच्या 30 दिवस मधील भावांशेजारी ठेवला आहे.",
+      "method": {
+        "text": "हे कसे मोजले: प्रत्येक बाजार समितीचा दिवसाचा एक भाव (तिच्या सरासरी चांगल्या प्रतीच्या भावांचा मधला भाव, ते नसल्यास तिच्या सर्व भावांचा; सर्व वाण एकत्र), 24/9/2026 पर्यंतच्या 30 दिवस मधील वापरण्याजोग्या प्रसिद्ध भावांतून. सरासरी म्हणजे या भावांची साधी सरासरी; सर्वाधिक आणि सर्वात कमी हे खरे भाव आहेत, प्रत्येकासोबत त्याची बाजार समिती आणि दिवस. हे मागील भाव आहेत, अंदाज नाही.",
+        "lang": "mr"
+      },
+      "history": {
+        "now": null,
+        "months": [
+          {
+            "month": 1,
+            "name": "जानेवारी",
+            "short": "जाने",
+            "usual_rs": 1400.0,
+            "low_rs": 1100.0,
+            "high_rs": 1613.12,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 2,
+            "name": "फेब्रुवारी",
+            "short": "फेब्रु",
+            "usual_rs": 1152.5,
+            "low_rs": 968.75,
+            "high_rs": 2100.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 3,
+            "name": "मार्च",
+            "short": "मार्च",
+            "usual_rs": 1000.0,
+            "low_rs": 742.5,
+            "high_rs": 1400.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 4,
+            "name": "एप्रिल",
+            "short": "एप्रि",
+            "usual_rs": 880.0,
+            "low_rs": 700.0,
+            "high_rs": 1112.5,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 5,
+            "name": "मे",
+            "short": "मे",
+            "usual_rs": 800.0,
+            "low_rs": 587.5,
+            "high_rs": 1075.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 6,
+            "name": "जून",
+            "short": "जून",
+            "usual_rs": 1000.0,
+            "low_rs": 700.0,
+            "high_rs": 1400.0,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 7,
+            "name": "जुलै",
+            "short": "जुलै",
+            "usual_rs": 1050.0,
+            "low_rs": 941.63,
+            "high_rs": 1937.5,
+            "n_years": 5,
+            "years": "2022-2026"
+          },
+          {
+            "month": 8,
+            "name": "ऑगस्ट",
+            "short": "ऑग",
+            "usual_rs": 1400.0,
+            "low_rs": 1025.0,
+            "high_rs": 1800.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 9,
+            "name": "सप्टेंबर",
+            "short": "सप्टें",
+            "usual_rs": 1300.0,
+            "low_rs": 913.75,
+            "high_rs": 1900.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 10,
+            "name": "ऑक्टोबर",
+            "short": "ऑक्टो",
+            "usual_rs": 2000.0,
+            "low_rs": 1337.5,
+            "high_rs": 3500.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 11,
+            "name": "नोव्हेंबर",
+            "short": "नोव्हें",
+            "usual_rs": 1970.0,
+            "low_rs": 1331.25,
+            "high_rs": 3375.0,
+            "n_years": 5,
+            "years": "2021-2025"
+          },
+          {
+            "month": 12,
+            "name": "डिसेंबर",
+            "short": "डिसें",
+            "usual_rs": 1520.0,
+            "low_rs": 1243.75,
+            "high_rs": 2043.75,
+            "n_years": 5,
+            "years": "2021-2025"
+          }
+        ],
+        "years": [
+          {
+            "year": 2017,
+            "partial": false,
+            "average_rs": 1112.1,
+            "high_rs": 2575.0,
+            "high_month": 12,
+            "low_rs": 300.0,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 274
+          },
+          {
+            "year": 2018,
+            "partial": false,
+            "average_rs": 973.02,
+            "high_rs": 2550.0,
+            "high_month": 1,
+            "low_rs": 500.0,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 279
+          },
+          {
+            "year": 2019,
+            "partial": false,
+            "average_rs": 1844.0,
+            "high_rs": 6000.0,
+            "high_month": 12,
+            "low_rs": 400.0,
+            "low_month": 2,
+            "n_months": 12,
+            "n_days": 281
+          },
+          {
+            "year": 2020,
+            "partial": false,
+            "average_rs": 1794.9,
+            "high_rs": 3600.0,
+            "high_month": 11,
+            "low_rs": 475.0,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 205
+          },
+          {
+            "year": 2021,
+            "partial": false,
+            "average_rs": 1602.92,
+            "high_rs": 3375.0,
+            "high_month": 2,
+            "low_rs": 700.0,
+            "low_month": 4,
+            "n_months": 12,
+            "n_days": 175
+          },
+          {
+            "year": 2022,
+            "partial": false,
+            "average_rs": 1122.08,
+            "high_rs": 2200.0,
+            "high_month": 2,
+            "low_rs": 477.5,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 205
+          },
+          {
+            "year": 2023,
+            "partial": false,
+            "average_rs": 1330.99,
+            "high_rs": 3275.0,
+            "high_month": 11,
+            "low_rs": 515.5,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 263
+          },
+          {
+            "year": 2024,
+            "partial": false,
+            "average_rs": 2399.48,
+            "high_rs": 4150.0,
+            "high_month": 11,
+            "low_rs": 1150.0,
+            "low_month": 2,
+            "n_months": 12,
+            "n_days": 266
+          },
+          {
+            "year": 2025,
+            "partial": false,
+            "average_rs": 1258.96,
+            "high_rs": 2112.5,
+            "high_month": 2,
+            "low_rs": 825.0,
+            "low_month": 5,
+            "n_months": 12,
+            "n_days": 253
+          },
+          {
+            "year": 2026,
+            "partial": true,
+            "average_rs": 1240.97,
+            "high_rs": 2235.23,
+            "high_month": 8,
+            "low_rs": 800.0,
+            "low_month": 5,
+            "n_months": 8,
+            "n_days": 173
+          }
+        ],
+        "best_month": {
+          "month": 10,
+          "name": "ऑक्टोबर",
+          "usual_rs": 2000.0,
+          "text": "साधारणपणे ऑक्टोबर मध्ये सर्वाधिक: क्विंटलमागे सुमारे ₹2,000"
+        },
+        "lowest_month": {
+          "month": 5,
+          "name": "मे",
+          "usual_rs": 800.0,
+          "text": "साधारणपणे मे मध्ये सर्वात कमी: क्विंटलमागे सुमारे ₹800"
+        },
+        "held": true,
+        "headline": null,
+        "note": "हा इतिहास आहे, अंदाज नाही: मागील वर्षांतील या जिल्ह्याच्या बाजार समित्यांचे भाव, प्रकाशित रुपयांत, महागाईनुसार समायोजित नाहीत.",
+        "sources": [
+          {
+            "what": "months",
+            "text": "महिन्यानुसार: जिल्ह्याच्या दैनंदिन भावांचा नेहमीचा भाव आणि मधला अर्धा भाग, 2021-2025, 2022-2026 (Agmarknet)"
+          },
+          {
+            "what": "years",
+            "text": "वर्षानुसार: वर्षाची सरासरी, सर्वाधिक महिना आणि सर्वात कमी महिना (Agmarknet)"
+          }
+        ]
+      },
+      "lang": "mr"
     }
   }
 }

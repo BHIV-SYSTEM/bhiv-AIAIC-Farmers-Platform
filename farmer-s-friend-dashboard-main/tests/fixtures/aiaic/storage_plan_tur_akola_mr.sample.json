@@ -88,7 +88,14 @@
      "source": "WDRA registered warehouses export, Maharashtra and Madhya Pradesh files dated 27 Aug 2026",
      "text": "डब्ल्यूडीआरए-नोंदणीकृत, 12/6/2027 पर्यंत वैध"
     },
-    "under_half_full": null
+    "under_half_full": null,
+    "storage_type": "dry",
+    "storage_type_text": "कोरडी साठवण: सर्वसाधारण गोदाम, थंड केलेले नाही",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "महाराष्ट्र राज्य वखार महामंडळ च्या स्वतःच्या पानांवर, 24/10/2026 रोजी वाचले"
+    }
    },
    "chosen_by": {
     "code": "best_gain",
@@ -330,6 +337,13 @@
     "under_half_full": null,
     "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
     "source_date": "2026-04-01",
+    "storage_type": "dry",
+    "storage_type_text": "कोरडी साठवण: सर्वसाधारण गोदाम, थंड केलेले नाही",
+    "record": {
+     "from": "tariff",
+     "date": "2026-04-01",
+     "text": "केंद्रीय वखार महामंडळ च्या दरपत्रकात नोंद, 1/4/2026 पासून लागू"
+    },
     "storing": {
      "code": "sell_now",
      "reason_code": "storing_unlikely_to_pay",
@@ -522,6 +536,13 @@
     "under_half_full": null,
     "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
     "source_date": "2026-10-24",
+    "storage_type": "dry",
+    "storage_type_text": "कोरडी साठवण: सर्वसाधारण गोदाम, थंड केलेले नाही",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "महाराष्ट्र राज्य वखार महामंडळ च्या स्वतःच्या पानांवर, 24/10/2026 रोजी वाचले"
+    },
     "storing": {
      "code": "sell_now",
      "reason_code": "storing_unlikely_to_pay",
@@ -715,6 +736,13 @@
     "under_half_full": null,
     "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
     "source_date": "2026-10-24",
+    "storage_type": "dry",
+    "storage_type_text": "कोरडी साठवण: सर्वसाधारण गोदाम, थंड केलेले नाही",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "महाराष्ट्र राज्य वखार महामंडळ च्या स्वतःच्या पानांवर, 24/10/2026 रोजी वाचले"
+    },
     "storing": {
      "code": "sell_now",
      "reason_code": "storing_unlikely_to_pay",
@@ -907,6 +935,13 @@
     "under_half_full": null,
     "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
     "source_date": "2026-10-24",
+    "storage_type": "dry",
+    "storage_type_text": "कोरडी साठवण: सर्वसाधारण गोदाम, थंड केलेले नाही",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "महाराष्ट्र राज्य वखार महामंडळ च्या स्वतःच्या पानांवर, 24/10/2026 रोजी वाचले"
+    },
     "storing": {
      "code": "sell_now",
      "reason_code": "storing_unlikely_to_pay",
@@ -1063,6 +1098,13 @@
     "under_half_full": null,
     "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
     "source_date": "2026-04-01",
+    "storage_type": "dry",
+    "storage_type_text": "कोरडी साठवण: सर्वसाधारण गोदाम, थंड केलेले नाही",
+    "record": {
+     "from": "tariff",
+     "date": "2026-04-01",
+     "text": "केंद्रीय वखार महामंडळ च्या दरपत्रकात नोंद, 1/4/2026 पासून लागू"
+    },
     "storing": {
      "code": "sell_now",
      "reason_code": "storing_unlikely_to_pay",
@@ -1226,6 +1268,13 @@
     "under_half_full": null,
     "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
     "source_date": "2026-04-01",
+    "storage_type": "dry",
+    "storage_type_text": "कोरडी साठवण: सर्वसाधारण गोदाम, थंड केलेले नाही",
+    "record": {
+     "from": "tariff",
+     "date": "2026-04-01",
+     "text": "केंद्रीय वखार महामंडळ च्या दरपत्रकात नोंद, 1/4/2026 पासून लागू"
+    },
     "storing": {
      "code": "sell_now",
      "reason_code": "storing_unlikely_to_pay",
@@ -1296,8 +1345,16 @@
    ],
    "file_date": "2026-08-27",
    "source": "WDRA registered warehouses export ('registered-wh-public', Maharashtra file dated 27 Aug 2026; https://wdra.gov.in/web/wdra/registered-warehouses)",
+   "storage_type": "not_said",
+   "storage_type_text": "कोरडे की शीतगृह: यादीत हे सांगितलेले नाही",
+   "record": {
+    "from": "wdra",
+    "date": "2026-08-27",
+    "text": "वखार विकास व नियामक प्राधिकरणाच्या 27/8/2026 रोजीच्या यादीत"
+   },
    "text": "अकोला मध्ये डब्ल्यूडीआरए-नोंदणीकृत आणखी 10 गोदामे, संस्थांची (National Collateral Management Services Limited, MARUTI NANDAN WAREHOUSE CORPORATION, Basant Agro Tech (I) Limited …)"
   },
+  "chawl_note": null,
   "price": {
    "rs_per_q": 9335.0,
    "day": "2026-09-24",
@@ -1724,7 +1781,14 @@
   "listed": 26,
   "as_on": "2026-10-21",
   "source": "Warehousing Development and Regulatory Authority (WDRA), Government of India",
-  "url": "https://wdra.gov.in/web/wdra/registered-warehouses"
+  "url": "https://wdra.gov.in/web/wdra/registered-warehouses",
+  "storage_type": "not_said",
+  "storage_type_text": "कोरडे की शीतगृह: यादीत हे सांगितलेले नाही",
+  "record": {
+   "from": "wdra",
+   "date": "2026-10-21",
+   "text": "वखार विकास व नियामक प्राधिकरणाच्या 21/10/2026 रोजीच्या यादीत"
+  }
  },
  "wastage": {
   "kind": "dry",
@@ -1746,6 +1810,7 @@
   "caveat": "ही शासकीय अनुदान यादीचा एक भाग आहे, पूर्ण यादी नव्हे: आमच्याकडील फायली 2006-07 ते 2014-15 या काळातील आहेत, आणि पूर्ण यादीत आणखी प्रकल्प आहेत. शीतगृह अजून चालू आहे किंवा इतर शेतकऱ्यांचा माल घेते, हे यातून कळत नाही.",
   "source": "एकात्मिक शीत साखळी उपलब्धता मंच: शासकीय प्रकल्प याद्या"
  },
+ "start_month": null,
  "pending_native_review": true,
  "lang_note": null,
  "english_only": [

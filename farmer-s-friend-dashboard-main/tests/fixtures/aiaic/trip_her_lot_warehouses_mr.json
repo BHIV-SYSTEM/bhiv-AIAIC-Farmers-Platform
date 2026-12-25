@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "GET /places/wdra-warehouses",
-    "at": "2026-12-14T07:14:38+00:00",
+    "at": "2026-12-25T11:49:31+00:00",
     "status": 200,
     "request": {
       "params": {
@@ -12,7 +12,7 @@
       }
     },
     "scene": {
-      "listing_id": "lst_67b4e6c752ffe6db06e2",
+      "listing_id": "lst_7d9780c5694587e55155",
       "what": "the WDRA warehouses of her lot's district, her ask's second list (mr)"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
@@ -21,7 +21,7 @@
     "state": "maharashtra",
     "state_shown": "महाराष्ट्र",
     "lang": "mr",
-    "today": "2026-12-14",
+    "today": "2026-12-25",
     "title": "वखार विकास व नियामक प्राधिकरणाकडे नोंदणीकृत गोदामे",
     "source": "Warehousing Development and Regulatory Authority (WDRA), Government of India",
     "source_url": "https://wdra.gov.in/web/wdra/registered-warehouses",
@@ -31,9 +31,11 @@
       "गोदामात जागा आहे, किंवा ते शेतकऱ्याचे पीक आता घेते, याची तपासणी.",
       "चालू माहिती: प्रत्येक राज्याची यादी तिच्या तारखेप्रमाणे आहे, आणि त्या तारखेनंतर नोंदणी संपुष्टात येऊ शकते."
     ],
+    "storage_type": "not_said",
+    "storage_type_text": "कोरडे की शीतगृह: यादीत हे सांगितलेले नाही",
     "pending_native_review": true,
     "held": true,
-    "age_days": 54,
+    "age_days": 65,
     "as_on_is": "printed",
     "caveat": "प्राधिकरणाची 21/10/2026 ची यादी. नोंदणीवरून गोदामात जागा आहे किंवा ते तुमचे पीक घेईल, हे कळत नाही.",
     "unplaced": 0,
@@ -495,7 +497,7 @@
       "warehouses.status"
     ],
     "trace": {
-      "request_id": "1e540367eee5482ea05cf60aa7e8993b",
+      "request_id": "f060e286ec54450d95125b6161f811ed",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

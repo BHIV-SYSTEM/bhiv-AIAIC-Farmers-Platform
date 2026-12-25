@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sell_where_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/sell-where",
-    "at": "2026-12-24T09:46:11+00:00",
+    "at": "2026-12-25T11:21:13+00:00",
     "status": 200,
     "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
     "request": {
@@ -224,7 +224,7 @@
           "tier": "primary_official",
           "observed_at": "2026-09-23T00:00:00",
           "freshness": "fresh",
-          "observed_age_days": 92.41,
+          "observed_age_days": 93.47,
           "real_world_freshness": "stale",
           "freshness_basis": "decision_clock",
           "license": "GODL-India",
@@ -345,7 +345,7 @@
       "calibrated": false,
       "uncalibrated_warning": "Engine runs on UNCALIBRATED illustrative defaults — this is a demonstration of operation on real evidence, NOT farmer-ready advice. Thresholds must be calibrated on real data and reviewed by an agronomist + agricultural economist before any farmer is advised.",
       "engine_version": "0.1.0",
-      "intelligence_version": "1.4.0",
+      "intelligence_version": "1.5.0",
       "module": "which_mandi_channel",
       "decision_id": "dec_05940c9a924282d714e8bec4e0acd0f7",
       "generated_at": null,
@@ -490,7 +490,7 @@
               "priority": false,
               "data": {
                 "observed_on": "2026-09-23",
-                "age_days": 92.41,
+                "age_days": 93.47,
                 "freshness": "stale"
               }
             }
@@ -874,6 +874,125 @@
           }
         }
       ]
+    },
+    "price_context": {
+      "crop": "banana",
+      "her_district": "Nanded",
+      "district_key": "nanded",
+      "window": {
+        "days": 30,
+        "from": "2026-08-25",
+        "to": "2026-09-23",
+        "default": 30,
+        "setting": "AIAIC_SELL_AVERAGES_DAYS"
+      },
+      "min_days": {
+        "value": 3,
+        "default": 3,
+        "setting": "AIAIC_SELL_AVERAGES_MIN_DAYS"
+      },
+      "today": {
+        "basis": "answer_mandi",
+        "mandi": "Chandrapur(Ganjwad)",
+        "mandi_shown": "Chandrapur(Ganjwad)",
+        "price_per_q": 2250.0,
+        "day": "2026-09-23",
+        "district": "Chandrapur",
+        "in_her_district": false,
+        "text": "The price this answer names: ₹2,250 a quintal at Chandrapur(Ganjwad), on 2026-09-23. That mandi is not in your district.",
+        "lang": "en"
+      },
+      "district": {
+        "scope": "district",
+        "place_shown": "Nanded",
+        "reports": 0,
+        "days": 0,
+        "mandis": 0,
+        "first_day": null,
+        "last_day": null,
+        "average_per_q": null,
+        "high": null,
+        "low": null,
+        "against": null,
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": []
+        },
+        "counts_text": "Counted from 0 prices: 0 mandis, 0 days with a price.",
+        "available": false,
+        "reason_code": "no_prices",
+        "text": "Your district, Nanded: no price in the 30 days to 2026-09-23, so no average is given.",
+        "lang": "en"
+      },
+      "state": {
+        "scope": "state",
+        "place_shown": "Maharashtra",
+        "reports": 30,
+        "days": 7,
+        "mandis": 9,
+        "first_day": "2026-09-05",
+        "last_day": "2026-09-23",
+        "average_per_q": 2244.67,
+        "high": {
+          "price_per_q": 4000.0,
+          "mandi": "Pune(Moshi)",
+          "district": "Pune",
+          "mandi_shown": "Pune(Moshi)",
+          "day": "2026-09-21"
+        },
+        "low": {
+          "price_per_q": 750.0,
+          "mandi": "APMC Anajngaon",
+          "district": "Amarawati",
+          "mandi_shown": "APMC Anajngaon",
+          "day": "2026-09-21"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 5,
+          "text": "₹2,250 is ₹5 a quintal above this average."
+        },
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "committed evidence",
+            "live pull"
+          ]
+        },
+        "counts_text": "Counted from 30 prices: 9 mandis, 7 days with a price.",
+        "available": true,
+        "reason_code": null,
+        "text": "Your state, Maharashtra, in the 30 days to 2026-09-23: on average ₹2,245 a quintal; the highest ₹4,000, at Pune(Moshi) on 2026-09-21; the lowest ₹750, at APMC Anajngaon on 2026-09-21.",
+        "lang": "en"
+      },
+      "title": "This price beside the averages",
+      "purpose": "Is this price high or low? Here it is set beside the prices of your district and of your state in the 30 days to 2026-09-23.",
+      "method": {
+        "text": "How these are counted: one price per mandi per day (the middle of its fair average quality quotes where it has any, else of all its quotes, every variety together), from the usable published prices of the 30 days to 2026-09-23. The average is the plain mean of those prices; the highest and the lowest are real prices, each with its mandi and its day. Past prices, not a forecast.",
+        "lang": "en"
+      },
+      "history": {
+        "now": null,
+        "months": [],
+        "years": [],
+        "best_month": null,
+        "lowest_month": null,
+        "held": false,
+        "headline": "We hold no past prices for this crop in this district.",
+        "note": null,
+        "sources": []
+      },
+      "lang": "en"
     }
   }
 }

@@ -4283,16 +4283,18 @@ function suite(app: App, window: Window & typeof globalThis) {
   // ============================================================================================ TD33 (lane AD's fix round)
 
   test("TD33 /result holds the must-read lines of EVERY card AIAIC sent (lane AD's fix round, 24 Nov 2026: AD-01 and AD-02; before it, only the first card's were drawn there, and the others' nowhere, even opened): /result mounted as she opens it, AIAIC's recorded answers read through her own server's reading, AIAIC's other reads not answering; the first card's must-read lines whole, each in its own box, before the verdict and outside any fold; before the verdict too, ONE amber button that counts every must-read line of the other cards (the owner's D-138), closed until pressed, and pressed, each of those lines whole in its own box under her name for its service, in AIAIC's order, still before the verdict; under the verdict the first card's face (how sure in AIAIC's word, the source with its day); More details closed; in English, Marathi and Hindi", async () => {
+    // AIAIC's push 6 (item 5, 25 Dec 2026): the store call is priced at a mandi of her own district, so its line that
+    // the price was another district's ("the price is not Nashik's", "... not Indore's") is no longer sent: 9 -> 8, 10 -> 9
     const asked = [
       {
         name: "farmer_advice_onion_nashik_mr_named.json",
         at: "/result?region=Nashik&crop=onion&state=mh",
-        lines: 9,
+        lines: 8,
       },
       {
         name: "farmer_advice_soybean_indore_hi_named.json",
         at: "/result?region=Indore&crop=soybean&state=mp",
-        lines: 10,
+        lines: 9,
       },
     ];
     const PIN = {

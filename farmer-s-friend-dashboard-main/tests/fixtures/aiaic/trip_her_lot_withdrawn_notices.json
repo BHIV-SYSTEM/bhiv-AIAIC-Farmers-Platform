@@ -2,14 +2,14 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "GET /notifications",
-    "at": "2026-12-14T07:14:37+00:00",
+    "at": "2026-12-25T11:49:31+00:00",
     "status": 200,
     "request": {
       "params": {}
     },
     "scene": {
-      "trip_id": "trp_0bf741ac6fdca3175519",
-      "listing_id": "lst_bf5cfad6dd16c0debbb1",
+      "trip_id": "trp_6d0835ef9b988542c7bd",
+      "listing_id": "lst_abec4a8eb8121626fd44",
       "what": "her notices after her lot was withdrawn with its trip"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
@@ -18,22 +18,22 @@
     "unread": 5,
     "notifications": [
       {
-        "notification_id": 38,
+        "notification_id": 1391,
         "rule_id": null,
         "kind": "trade_trip",
         "body": {
           "crop": "onion",
           "stage": "called_off",
-          "trip_id": "trp_0bf741ac6fdca3175519",
+          "trip_id": "trp_6d0835ef9b988542c7bd",
           "order_id": null,
-          "farmer_id": "frm_10bf28871a7eba7d9c14",
+          "farmer_id": "frm_fda358591e5ae9c3c782",
           "synthetic": true,
-          "wanted_on": "2026-12-19",
+          "wanted_on": "2026-12-30",
           "quantity_q": 5.0,
           "reason_code": "listing_withdrawn",
           "refund_owed": false
         },
-        "created_at": "2026-12-14T07:14:37.812553+00:00",
+        "created_at": "2026-12-25T11:49:31.590950+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -44,20 +44,20 @@
         ]
       },
       {
-        "notification_id": 28,
+        "notification_id": 1381,
         "rule_id": null,
         "kind": "trade_trip",
         "body": {
           "crop": "onion",
           "stage": "assigned",
-          "trip_id": "trp_c85b18beff44f6fdf0c4",
-          "order_id": "ord_cfc1a78743c35a45bd1e",
-          "farmer_id": "frm_10bf28871a7eba7d9c14",
+          "trip_id": "trp_c0c639e55d7230729a5d",
+          "order_id": "ord_2cb9e647ad6556c19d48",
+          "farmer_id": "frm_fda358591e5ae9c3c782",
           "synthetic": true,
-          "wanted_on": "2026-12-17",
+          "wanted_on": "2026-12-28",
           "quantity_q": 20.0
         },
-        "created_at": "2026-12-14T07:14:35.225994+00:00",
+        "created_at": "2026-12-25T11:49:28.691444+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -68,20 +68,20 @@
         ]
       },
       {
-        "notification_id": 25,
+        "notification_id": 1378,
         "rule_id": null,
         "kind": "trade_trip",
         "body": {
           "crop": "onion",
           "stage": "confirmed",
-          "trip_id": "trp_c85b18beff44f6fdf0c4",
-          "order_id": "ord_cfc1a78743c35a45bd1e",
-          "farmer_id": "frm_10bf28871a7eba7d9c14",
+          "trip_id": "trp_c0c639e55d7230729a5d",
+          "order_id": "ord_2cb9e647ad6556c19d48",
+          "farmer_id": "frm_fda358591e5ae9c3c782",
           "synthetic": true,
-          "wanted_on": "2026-12-17",
+          "wanted_on": "2026-12-28",
           "quantity_q": 20.0
         },
-        "created_at": "2026-12-14T07:14:35.089799+00:00",
+        "created_at": "2026-12-25T11:49:28.566428+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -92,21 +92,21 @@
         ]
       },
       {
-        "notification_id": 23,
+        "notification_id": 1376,
         "rule_id": null,
         "kind": "trade_offer",
         "body": {
           "crop": "onion",
-          "offer_id": "ofr_76548aeec7b0e9a251ae",
-          "farmer_id": "frm_10bf28871a7eba7d9c14",
+          "offer_id": "ofr_1a042c8ac45b12d10bc8",
+          "farmer_id": "frm_fda358591e5ae9c3c782",
           "buyer_type": "wholesaler",
-          "listing_id": "lst_fd238b389e3d7a106577",
+          "listing_id": "lst_54e3520831d75993f45e",
           "quantity_q": 20.0,
           "price_per_q": 2400.0,
           "valid_until": null,
           "buyer_district": "Pune"
         },
-        "created_at": "2026-12-14T07:14:34.896444+00:00",
+        "created_at": "2026-12-25T11:49:28.383555+00:00",
         "read_at": null,
         "deliveries": [
           {
@@ -117,21 +117,21 @@
         ]
       },
       {
-        "notification_id": 21,
+        "notification_id": 1374,
         "rule_id": null,
         "kind": "trade_offer",
         "body": {
           "crop": "onion",
-          "offer_id": "ofr_4c1bf530b534af5472dd",
-          "farmer_id": "frm_10bf28871a7eba7d9c14",
+          "offer_id": "ofr_33d064730ea2b09826c2",
+          "farmer_id": "frm_fda358591e5ae9c3c782",
           "buyer_type": "wholesaler",
-          "listing_id": "lst_364a92a476228dee5be2",
+          "listing_id": "lst_3787cc5cdd545ca821a4",
           "quantity_q": 20.0,
           "price_per_q": 2400.0,
           "valid_until": null,
           "buyer_district": "Pune"
         },
-        "created_at": "2026-12-14T07:14:34.558488+00:00",
+        "created_at": "2026-12-25T11:49:27.927940+00:00",
         "read_at": null,
         "deliveries": [
           {

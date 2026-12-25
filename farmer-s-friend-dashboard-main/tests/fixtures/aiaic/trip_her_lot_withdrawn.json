@@ -2,23 +2,23 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "POST /farmer/trade/listings/{listing_id}/withdraw",
-    "at": "2026-12-14T07:14:37+00:00",
+    "at": "2026-12-25T11:49:31+00:00",
     "status": 200,
     "request": {
       "body": {}
     },
     "scene": {
-      "trip_id": "trp_0bf741ac6fdca3175519",
-      "listing_id": "lst_bf5cfad6dd16c0debbb1",
+      "trip_id": "trp_6d0835ef9b988542c7bd",
+      "listing_id": "lst_abec4a8eb8121626fd44",
       "what": "her lot withdrawn: its trip called off with it"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand."
   },
   "answer": {
-    "listing_id": "lst_bf5cfad6dd16c0debbb1",
-    "lot_id": "lot_87b0abe7351046d06e6e",
+    "listing_id": "lst_abec4a8eb8121626fd44",
+    "lot_id": "lot_60b5f1d5cd213cec50f5",
     "tenant_id": "rec-her-trip",
-    "farmer_id": "frm_10bf28871a7eba7d9c14",
+    "farmer_id": "frm_fda358591e5ae9c3c782",
     "crop": "onion",
     "variety": null,
     "grade": null,
@@ -112,18 +112,18 @@
       "middle_of_all_per_q": 3930.0
     },
     "synthetic": true,
-    "trace_id": "8489302b524d4db9920454fbc951b0fa",
-    "created_at": "2026-12-14T07:14:37.543622+00:00",
-    "updated_at": "2026-12-14T07:14:37.791308+00:00",
+    "trace_id": "f7046df43fb34925805563030e8739bb",
+    "created_at": "2026-12-25T11:49:31.295928+00:00",
+    "updated_at": "2026-12-25T11:49:31.560623+00:00",
     "sell_notice_version": null,
     "offers_withdrawn": [],
     "trip_called_off": {
-      "trip_id": "trp_0bf741ac6fdca3175519",
+      "trip_id": "trp_6d0835ef9b988542c7bd",
       "refund_owed": false,
       "link_to_cancel": null
     },
     "trace": {
-      "request_id": "eb524cbb9f0f4f6bbefcf94f672ade8c",
+      "request_id": "5b6af344801143adbf12bf7196f470bb",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

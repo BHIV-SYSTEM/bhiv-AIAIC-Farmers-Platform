@@ -88,7 +88,14 @@
      "source": "WDRA registered warehouses export, Maharashtra and Madhya Pradesh files dated 27 Aug 2026",
      "text": "डब्ल्यूडीआरए-पंजीकृत, 7/8/2027 तक वैध"
     },
-    "under_half_full": null
+    "under_half_full": null,
+    "storage_type": "dry",
+    "storage_type_text": "सूखा भंडारण: सामान्य गोदाम, ठंडा नहीं किया जाता",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "महाराष्ट्र राज्य वखार महामंडळ के अपने पन्नों पर, 24/10/2026 को पढ़ा गया"
+    }
    },
    "chosen_by": {
     "code": "nearest",
@@ -287,6 +294,13 @@
     "under_half_full": null,
     "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
     "source_date": "2026-10-24",
+    "storage_type": "dry",
+    "storage_type_text": "सूखा भंडारण: सामान्य गोदाम, ठंडा नहीं किया जाता",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "महाराष्ट्र राज्य वखार महामंडळ के अपने पन्नों पर, 24/10/2026 को पढ़ा गया"
+    },
     "storing": {
      "code": "unsure",
      "reason_code": "no_prices",
@@ -393,6 +407,13 @@
     "under_half_full": null,
     "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
     "source_date": "2026-04-01",
+    "storage_type": "dry",
+    "storage_type_text": "सूखा भंडारण: सामान्य गोदाम, ठंडा नहीं किया जाता",
+    "record": {
+     "from": "tariff",
+     "date": "2026-04-01",
+     "text": "केंद्रीय भंडारण निगम की दर-सूची में दर्ज, 1/4/2026 से लागू"
+    },
     "storing": {
      "code": "unsure",
      "reason_code": "no_prices",
@@ -575,6 +596,13 @@
     "under_half_full": null,
     "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
     "source_date": "2026-10-24",
+    "storage_type": "dry",
+    "storage_type_text": "सूखा भंडारण: सामान्य गोदाम, ठंडा नहीं किया जाता",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "महाराष्ट्र राज्य वखार महामंडळ के अपने पन्नों पर, 24/10/2026 को पढ़ा गया"
+    },
     "storing": {
      "code": "unsure",
      "reason_code": "no_prices",
@@ -762,6 +790,13 @@
     },
     "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
     "source_date": "2026-10-24",
+    "storage_type": "dry",
+    "storage_type_text": "सूखा भंडारण: सामान्य गोदाम, ठंडा नहीं किया जाता",
+    "record": {
+     "from": "rows",
+     "date": "2026-10-24",
+     "text": "महाराष्ट्र राज्य वखार महामंडळ के अपने पन्नों पर, 24/10/2026 को पढ़ा गया"
+    },
     "storing": {
      "code": "unsure",
      "reason_code": "no_prices",
@@ -868,6 +903,13 @@
     "under_half_full": null,
     "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
     "source_date": "2026-04-01",
+    "storage_type": "dry",
+    "storage_type_text": "सूखा भंडारण: सामान्य गोदाम, ठंडा नहीं किया जाता",
+    "record": {
+     "from": "tariff",
+     "date": "2026-04-01",
+     "text": "केंद्रीय भंडारण निगम की दर-सूची में दर्ज, 1/4/2026 से लागू"
+    },
     "storing": {
      "code": "unsure",
      "reason_code": "no_prices",
@@ -981,6 +1023,13 @@
     "under_half_full": null,
     "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
     "source_date": "2026-04-01",
+    "storage_type": "dry",
+    "storage_type_text": "सूखा भंडारण: सामान्य गोदाम, ठंडा नहीं किया जाता",
+    "record": {
+     "from": "tariff",
+     "date": "2026-04-01",
+     "text": "केंद्रीय भंडारण निगम की दर-सूची में दर्ज, 1/4/2026 से लागू"
+    },
     "storing": {
      "code": "unsure",
      "reason_code": "no_prices",
@@ -1039,8 +1088,16 @@
    ],
    "file_date": "2026-08-27",
    "source": "WDRA registered warehouses export ('registered-wh-public', Maharashtra file dated 27 Aug 2026; https://wdra.gov.in/web/wdra/registered-warehouses)",
+   "storage_type": "not_said",
+   "storage_type_text": "सूखा या शीत भंडार: सूची में यह नहीं बताया गया",
+   "record": {
+    "from": "wdra",
+    "date": "2026-08-27",
+    "text": "भंडारण विकास एवं विनियामक प्राधिकरण की 27/8/2026 की सूची में"
+   },
    "text": "नासिक में डब्ल्यूडीआरए-पंजीकृत और 1 गोदाम, एक संस्था का (B T KADLAG CONSTRUCTION PVT LTD)"
   },
+  "chawl_note": null,
   "price": null,
   "past_years": null,
   "first_year": null,
@@ -1142,7 +1199,14 @@
   "listed": 15,
   "as_on": "2026-10-21",
   "source": "Warehousing Development and Regulatory Authority (WDRA), Government of India",
-  "url": "https://wdra.gov.in/web/wdra/registered-warehouses"
+  "url": "https://wdra.gov.in/web/wdra/registered-warehouses",
+  "storage_type": "not_said",
+  "storage_type_text": "सूखा या शीत भंडार: सूची में यह नहीं बताया गया",
+  "record": {
+   "from": "wdra",
+   "date": "2026-10-21",
+   "text": "भंडारण विकास एवं विनियामक प्राधिकरण की 21/10/2026 की सूची में"
+  }
  },
  "wastage": {
   "kind": "dry",
@@ -1167,6 +1231,14 @@
     "year_text": "2010-11 में स्वीकृत",
     "status": "completed",
     "km": 0.0,
+    "storage_type": "cold",
+    "storage_type_text": "शीत भंडार",
+    "record": {
+     "from": "icap",
+     "date": "2026-08-27",
+     "year_sanctioned": "2010-11",
+     "text": "सरकारी शीत शृंखला सूची की परियोजना, 2010-11 में स्वीकृत; सूची 27/8/2026 को पढ़ी गई"
+    },
     "where_text": "इसी ज़िले में"
    },
    {
@@ -1178,6 +1250,14 @@
     "year_text": "2010-11 में स्वीकृत",
     "status": "completed",
     "km": 0.0,
+    "storage_type": "cold",
+    "storage_type_text": "शीत भंडार",
+    "record": {
+     "from": "icap",
+     "date": "2026-08-27",
+     "year_sanctioned": "2010-11",
+     "text": "सरकारी शीत शृंखला सूची की परियोजना, 2010-11 में स्वीकृत; सूची 27/8/2026 को पढ़ी गई"
+    },
     "where_text": "इसी ज़िले में"
    }
   ],
@@ -1187,6 +1267,7 @@
   "caveat": "यह सरकारी अनुदान सूची का एक हिस्सा है, पूरी सूची नहीं: हमारे पास की फ़ाइलें 2006-07 से 2014-15 तक की हैं, और पूरी सूची में और भी परियोजनाएँ हैं। इनसे यह पता नहीं चलता कि शीतगृह अभी चल रहा है या दूसरे किसानों की उपज लेता है।",
   "source": "एकीकृत शीत शृंखला उपलब्धता मंच: सरकारी परियोजना सूचियाँ"
  },
+ "start_month": null,
  "pending_native_review": true,
  "lang_note": null,
  "english_only": [
