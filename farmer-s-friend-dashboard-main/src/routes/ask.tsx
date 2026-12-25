@@ -519,8 +519,7 @@ function AskForm() {
           <button
             type="button"
             onClick={() => void submit()}
-            data-primary="true"
-            className="flex min-h-14 w-full items-center justify-center rounded-2xl border-2 border-soil bg-turmeric px-6 text-xl font-extrabold text-soil transition-[filter] hover:brightness-95 sm:min-h-16 sm:text-2xl"
+            className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-primary px-6 text-xl font-extrabold text-primary-foreground shadow-md transition-colors hover:bg-primary/90 sm:min-h-16 sm:rounded-3xl sm:text-2xl"
           >
             {t("ask.submit")}
           </button>

@@ -81,7 +81,7 @@ export function SaleStepper({ order, compact = false }: { order: AiaicOrder; com
               {compact ? null : (
                 <span
                   className={cn(
-                    "mt-1 text-xs font-bold leading-tight",
+                    "mt-1 text-[10px] font-bold leading-tight sm:text-xs",
                     s.state === "todo" ? "text-muted-foreground" : "text-foreground",
                   )}
                 >

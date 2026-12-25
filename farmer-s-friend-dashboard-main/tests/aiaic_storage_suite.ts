@@ -96,7 +96,6 @@ import type { CropItem, DistrictItem } from "../src/lib/places.functions";
 import { Route as SaleRoute } from "../src/routes/listing.new";
 import { Route as OrdersRoute } from "../src/routes/orders.index";
 import { Route as StorageRoute } from "../src/routes/storage";
-import { Route as SellWhereRoute } from "../src/routes/sell-where";
 import { ItemDetail } from "../src/routes/advice.$service";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -1613,11 +1612,7 @@ test("S41 the home page, the storage advice page, the route tree and the bottom 
 /** The real route's first paint, at an address, as this app's server writes it: no saved farm is read until the browser. */
 async function firstPaint(
   address: string,
-  route:
-    | typeof StorageRoute
-    | typeof SaleRoute
-    | typeof OrdersRoute
-    | typeof SellWhereRoute = StorageRoute,
+  route: typeof StorageRoute | typeof SaleRoute | typeof OrdersRoute = StorageRoute,
   path = "/storage",
 ): Promise<string> {
   const root = createRootRoute({
@@ -1762,7 +1757,6 @@ test("S60 every page that takes an address reads it whole at one gate, every key
     "orders.index.tsx",
     "result.tsx",
     "review.tsx",
-    "sell-where.tsx",
     "storage.tsx",
   ]);
   for (const f of taking) {
@@ -1781,12 +1775,6 @@ test("S60 every page that takes an address reads it whole at one gate, every key
   for (const key of ADDRESS_KEYS) {
     const html = await firstPaint(`/storage?${key}=${encodeURIComponent(WORDS)}`);
     ok(!html.includes(WORDS), `/storage?${key}= is not printed on the first paint`);
-  }
-  // nor the where-to-sell page's (push 5), whatever its box, its own step box too
-  for (const key of [...ADDRESS_KEYS, "step"]) {
-    const address = `/sell-where?${key}=${encodeURIComponent(WORDS)}`;
-    const html = await firstPaint(address, SellWhereRoute, "/sell-where");
-    ok(!html.includes(WORDS), `${address} is not printed on the first paint`);
   }
   // nor does the sale page's or the orders page's, on any key of their own: words, or a number the router reads as one
   const reading = esc(DICTS.en["result.loading"] ?? "?");
@@ -1892,12 +1880,7 @@ test("S62 no page prints or keeps an address's words: the list, the subject line
     }
   };
   walk(path.join(APP, "src"));
-  assert.deepEqual(saves, {
-    "routes/ask.tsx": 1,
-    "routes/result.tsx": 1,
-    "routes/sell-where.tsx": 1,
-    "routes/storage.tsx": 1,
-  });
+  assert.deepEqual(saves, { "routes/ask.tsx": 1, "routes/result.tsx": 1, "routes/storage.tsx": 1 });
   ok(ask.includes("forgetFarmValues(["), "words left on a phone by an older page go");
   const storage = sourceOf("src/routes/storage.tsx");
   ok(
@@ -1905,12 +1888,6 @@ test("S62 no page prints or keeps an address's words: the list, the subject line
     "the storage page saves only what the lists hold",
   );
   ok(!storage.includes("displayName("), "and prints no raw key");
-  const sellWhere = sourceOf("src/routes/sell-where.tsx");
-  ok(
-    sellWhere.includes("if (ready && held) saveFarm"),
-    "the where-to-sell page saves only what the lists hold",
-  );
-  ok(!sellWhere.includes("displayName("), "and prints no raw key");
   ok(!sourceOf("src/routes/review.tsx").includes("{search.crop ||"), "the review packet");
 });
 

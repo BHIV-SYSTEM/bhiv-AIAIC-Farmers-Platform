@@ -162,7 +162,7 @@ export function AccountChip() {
                     type="button"
                     onClick={() => erase.mutate()}
                     disabled={erase.isPending}
-                    className="min-h-11 rounded-xl bg-destructive px-3 py-2 text-base font-extrabold text-destructive-foreground disabled:opacity-60"
+                    className="min-h-11 rounded-xl bg-destructive px-3 py-2 text-sm font-extrabold text-destructive-foreground disabled:opacity-60"
                     data-testid="account-erase-yes"
                   >
                     {erase.isPending ? t("aiaic.account.busy") : t("aiaic.account.erase_yes")}

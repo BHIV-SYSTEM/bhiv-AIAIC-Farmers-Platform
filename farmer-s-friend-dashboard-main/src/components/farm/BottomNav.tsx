@@ -19,7 +19,6 @@ export function BottomNav() {
     currentPath.startsWith("/result") ||
     currentPath.startsWith("/advice") ||
     currentPath.startsWith("/storage") ||
-    currentPath.startsWith("/sell-where") ||
     currentPath.startsWith("/review");
 
   const isListingsActive = currentPath.startsWith("/listing");
@@ -44,7 +43,7 @@ export function BottomNav() {
           )}
         >
           <Leaf className={cn("size-5 shrink-0", isAdvisoryActive && "stroke-[2.5]")} />
-          <span className="mt-0.5 max-w-full px-0.5 text-center text-xs font-semibold leading-tight">
+          <span className="mt-0.5 text-[11px] leading-tight truncate max-w-full px-0.5">
             {t("nav.advice") || t("nav.advisory") || "Advisory"}
           </span>
         </Link>
@@ -60,7 +59,7 @@ export function BottomNav() {
           )}
         >
           <ClipboardList className={cn("size-5 shrink-0", isListingsActive && "stroke-[2.5]")} />
-          <span className="mt-0.5 max-w-full px-0.5 text-center text-xs font-semibold leading-tight">
+          <span className="mt-0.5 text-[11px] leading-tight truncate max-w-full px-0.5">
             {t("nav.listings") || "My Listings"}
           </span>
         </Link>
@@ -76,7 +75,7 @@ export function BottomNav() {
           )}
         >
           <ShoppingBag className={cn("size-5 shrink-0", isOrdersActive && "stroke-[2.5]")} />
-          <span className="mt-0.5 max-w-full px-0.5 text-center text-xs font-semibold leading-tight">
+          <span className="mt-0.5 text-[11px] leading-tight truncate max-w-full px-0.5">
             {t("nav.orders") || "Orders"}
           </span>
         </Link>
@@ -92,7 +91,7 @@ export function BottomNav() {
           )}
         >
           <Wallet className={cn("size-5 shrink-0", isPaymentsActive && "stroke-[2.5]")} />
-          <span className="mt-0.5 max-w-full px-0.5 text-center text-xs font-semibold leading-tight">
+          <span className="mt-0.5 text-[11px] leading-tight truncate max-w-full px-0.5">
             {t("nav.payments") || "Payments"}
           </span>
         </Link>
@@ -109,7 +108,7 @@ export function BottomNav() {
           data-testid="nav-help"
         >
           <LifeBuoy className={cn("size-5 shrink-0", isHelpActive && "stroke-[2.5]")} />
-          <span className="mt-0.5 max-w-full px-0.5 text-center text-xs font-semibold leading-tight">
+          <span className="mt-0.5 text-[11px] leading-tight truncate max-w-full px-0.5">
             {t("nav.help")}
           </span>
         </Link>

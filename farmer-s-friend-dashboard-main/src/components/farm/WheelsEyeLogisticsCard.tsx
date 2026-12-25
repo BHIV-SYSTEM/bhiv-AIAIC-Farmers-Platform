@@ -40,7 +40,7 @@ export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogis
         </h2>
 
         {/* Live connectivity status badge: Truthful disclosure */}
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-warning/50 bg-warning-soft px-3 py-1 text-xs font-bold text-foreground w-fit">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300 w-fit">
           <Unplug className="size-3.5 shrink-0" />
           <span>{t("transport.quote.unconnected")}</span>
         </div>
@@ -60,7 +60,7 @@ export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogis
       {/* Route & Locations */}
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         <div className="rounded-2xl border border-border bg-card p-3 min-w-0">
-          <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1">
+          <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
             <MapPin className="size-3 text-primary" />
             <span>{t("transport.pickup")}</span>
           </span>
@@ -70,7 +70,7 @@ export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogis
         </div>
 
         <div className="rounded-2xl border border-border bg-card p-3 min-w-0">
-          <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1">
+          <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
             <Navigation className="size-3 text-primary" />
             <span>{t("transport.destination")}</span>
           </span>
@@ -87,7 +87,7 @@ export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogis
             <span className="text-xs font-bold text-foreground block">
               {t("financial.estimatedTransport")}
             </span>
-            <span className="text-sm text-muted-foreground block mt-0.5">
+            <span className="text-[11px] text-muted-foreground block mt-0.5">
               Basis: ₹50 / quintal regional benchmark tariff ({order.quantityQuintals} Quintals)
             </span>
           </div>
@@ -98,7 +98,7 @@ export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogis
                 <span className="text-base sm:text-lg font-black text-foreground block">
                   ₹{order.estimatedTransportCost.toLocaleString("en-IN")}
                 </span>
-                <span className="inline-block rounded-full bg-muted px-2 py-0.5 text-xs font-bold text-muted-foreground">
+                <span className="inline-block rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold text-muted-foreground uppercase">
                   {t("financial.transport.statusEstimated")}
                 </span>
               </>
@@ -112,7 +112,7 @@ export function WheelsEyeLogisticsCard({ order, className = "" }: WheelsEyeLogis
 
         {/* Payer responsibility honest status */}
         <div className="pt-2 border-t border-border/60">
-          <span className="text-xs font-bold text-foreground block">
+          <span className="text-[11px] font-bold text-foreground block">
             {t("transport.payerLabel")}:
           </span>
           <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">

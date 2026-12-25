@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Banknote,
   CheckCheck,
+  ChevronRight,
   Clock,
   ClipboardList,
   Handshake,
@@ -82,9 +83,7 @@ import { cn } from "@/lib/utils";
  *
  * THE TASK'S FLOORS, IN CSS PIXELS WHATEVER THE ROOT SIZE: the app's root font is 15.1 px on a 360 px phone
  * (`styles.css`: `clamp(15px, 4.2vw, 18px)`), so `min-h-12` is 45 px there. Every control THIS PAGE draws is at least 48 px
- * tall and every word at least 16 px (`TARGET`, `BODY`), written as styles, so a test can read them on each element; the
- * one press on chilli (Try again) says its 19 px bold in its classes (`text-base`), as her look reads a label on a fill
- * there (push D2's check, D2-8: white on chilli is 6.37:1, so its words are large text). The
+ * tall and every word at least 16 px (`TARGET`, `BODY`), written as styles, so a test can read them on each element. The
  * app's shell around it (the top bar, the bottom bar, the footer) is not this page's: it keeps the root's sizes (the
  * audit's D1, the design owner's).
  *
@@ -112,7 +111,7 @@ const QUIET = `${PRESS} border-2 border-border bg-card font-bold text-foreground
 const PERSON =
   "flex items-center gap-2 rounded-2xl border-2 border-primary/40 bg-secondary px-4 py-2 font-bold text-foreground focus:outline-none focus:ring-4 focus:ring-ring";
 const TASK =
-  "flex w-full items-center gap-3 bg-card px-4 py-3 text-left transition-colors hover:bg-secondary focus:outline-none focus:ring-4 focus:ring-inset focus:ring-ring";
+  "flex w-full items-center gap-3 rounded-3xl border-2 border-primary/40 bg-card px-4 py-3 text-left transition-colors hover:bg-secondary focus:outline-none focus:ring-4 focus:ring-ring";
 const TASK_SIZE: CSSProperties = { minHeight: "max(72px, 4.5rem)" };
 const PRESS_STYLE: CSSProperties = { ...TARGET, ...BODY };
 
@@ -250,9 +249,14 @@ function feeLine(
   return `${t(key, { pct: fee.pct ?? "—" })}: ${rupees(fee.amount)}`;
 }
 
-/** A press's words, whole: no arrow after them (push D2's check, D2-9: the words say what happens). */
+/** A press's words, then its arrow: an icon and words, never an icon alone. */
 function Go({ children }: { children: ReactNode }) {
-  return <span className="min-w-0 break-words">{children}</span>;
+  return (
+    <>
+      <span className="min-w-0 break-words">{children}</span>
+      <ChevronRight aria-hidden className="size-5 shrink-0" />
+    </>
+  );
 }
 
 // ------------------------------------------------------------------------------------------------ her items
@@ -641,6 +645,7 @@ function TaskInner({
           </span>
         ) : null}
       </span>
+      <ChevronRight aria-hidden className="size-6 shrink-0 text-primary" />
     </>
   );
 }
@@ -897,9 +902,9 @@ export function TodayHome() {
                       onClick={() => void mine.refetch()}
                       className={cn(
                         PRESS,
-                        "bg-destructive text-base font-extrabold text-destructive-foreground",
+                        "bg-destructive font-extrabold text-destructive-foreground",
                       )}
-                      style={TARGET}
+                      style={PRESS_STYLE}
                     >
                       <RefreshCw aria-hidden className="size-5 shrink-0" />
                       {t("aiaic.retry")}
@@ -958,10 +963,7 @@ export function TodayHome() {
         <h2 id="today-choose-title" className="font-extrabold text-foreground" style={H2}>
           {t("aiaic.today.choose.title")}
         </h2>
-        <ul
-          className="mt-3 divide-y-2 divide-border border-y-2 border-border"
-          data-testid="today-tasks"
-        >
+        <ul className="mt-3 space-y-3" data-testid="today-tasks">
           <li>
             <Link
               to="/listing/new"

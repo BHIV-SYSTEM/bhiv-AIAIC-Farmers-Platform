@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Hourglass, Landmark } from "lucide-react";
+import { ChevronRight, Hourglass, Landmark } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { pageRef } from "@/lib/aiaic-contact";
@@ -75,6 +75,7 @@ export function GroupOfferSteps({
           data-testid="aiaic-gs-see-sale"
         >
           {t("aiaic.offer.became_sale")}
+          <ChevronRight className="size-5" aria-hidden />
         </Link>
       ) : answering ? (
         <GroupAnswer

@@ -115,7 +115,7 @@ export function PriceBrief({
         {band ? (
           <li className="flex items-center gap-1.5">
             <span
-              className="inline-block h-3 w-5 rounded-sm border border-dashed border-chart-5 bg-chart-5/15"
+              className="inline-block h-3 w-5 rounded-sm border border-dashed border-sky-700 bg-sky-700/15"
               aria-hidden
             />
             {t("aiaic.price.key_band", { years: band.years })}
@@ -176,7 +176,7 @@ export function LineBandChart({
           width={W - PAD.l - PAD.r}
           y={g.y(band.p75)}
           height={Math.max(1, g.y(band.p25) - g.y(band.p75))}
-          className="fill-chart-5/15 stroke-chart-5"
+          className="fill-sky-700/15 stroke-sky-700"
           strokeWidth="1"
           strokeDasharray="4 3"
         />
@@ -186,7 +186,7 @@ export function LineBandChart({
         x2={PAD.l}
         y1={PAD.t}
         y2={H - PAD.b}
-        className="stroke-muted-foreground"
+        className="stroke-slate-500"
         strokeWidth="1"
       />
       <line
@@ -194,7 +194,7 @@ export function LineBandChart({
         x2={W - PAD.r}
         y1={H - PAD.b}
         y2={H - PAD.b}
-        className="stroke-muted-foreground"
+        className="stroke-slate-500"
         strokeWidth="1"
       />
       {g.runs.map((run, i) =>

@@ -35,7 +35,7 @@ export function PriceSeriesChart({ series }: { series: PriceSeriesResponse }) {
         </div>
 
         {series.newest_day ? (
-          <span className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground sm:text-xs">
             <Calendar className="size-3.5 shrink-0" />
             <span>{t("chart.latest", { day: series.newest_day })}</span>
           </span>
@@ -56,7 +56,7 @@ export function PriceSeriesChart({ series }: { series: PriceSeriesResponse }) {
       {band ? (
         <div className="grid grid-cols-3 gap-1 rounded-xl bg-secondary/50 p-2 text-center text-xs sm:gap-2 sm:rounded-2xl sm:p-3">
           <div className="min-w-0 px-0.5">
-            <span className="block break-words text-xs text-muted-foreground">
+            <span className="text-[10px] text-muted-foreground block truncate sm:text-xs">
               {t("chart.p25")}
             </span>
             <span className="text-sm font-extrabold text-foreground sm:text-base">
@@ -64,7 +64,7 @@ export function PriceSeriesChart({ series }: { series: PriceSeriesResponse }) {
             </span>
           </div>
           <div className="border-x border-border min-w-0 px-0.5">
-            <span className="block break-words text-xs text-muted-foreground">
+            <span className="text-[10px] text-muted-foreground block truncate sm:text-xs">
               {t("chart.p50")}
             </span>
             <span className="text-sm font-black text-primary sm:text-base">
@@ -72,7 +72,7 @@ export function PriceSeriesChart({ series }: { series: PriceSeriesResponse }) {
             </span>
           </div>
           <div className="min-w-0 px-0.5">
-            <span className="block break-words text-xs text-muted-foreground">
+            <span className="text-[10px] text-muted-foreground block truncate sm:text-xs">
               {t("chart.p75")}
             </span>
             <span className="text-sm font-extrabold text-foreground sm:text-base">
@@ -84,7 +84,9 @@ export function PriceSeriesChart({ series }: { series: PriceSeriesResponse }) {
 
       {/* Mini Bar visualization for recent days */}
       <div className="space-y-2 pt-1">
-        <span className="text-xs font-bold text-muted-foreground">{t("chart.recentQuotes")}</span>
+        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wide sm:text-xs">
+          {t("chart.recentQuotes")}
+        </span>
         <div className="space-y-1.5">
           {recentPoints.map((pt) => {
             const heightPct = Math.min(
@@ -96,7 +98,7 @@ export function PriceSeriesChart({ series }: { series: PriceSeriesResponse }) {
 
             return (
               <div key={pt.day} className="flex items-center gap-2 text-xs sm:gap-3">
-                <span className="w-12 shrink-0 text-xs tabular-nums text-muted-foreground sm:w-16">
+                <span className="w-12 font-mono text-[11px] text-muted-foreground shrink-0 sm:w-16 sm:text-xs">
                   {pt.day.slice(5)}
                 </span>
                 <div className="flex-1 h-4 bg-muted rounded-md overflow-hidden relative sm:h-5">
@@ -107,7 +109,7 @@ export function PriceSeriesChart({ series }: { series: PriceSeriesResponse }) {
                     }`}
                   />
                 </div>
-                <span className="w-20 shrink-0 text-right text-sm font-bold tabular-nums text-foreground">
+                <span className="w-14 text-right font-mono text-[11px] font-bold text-foreground shrink-0 sm:w-16 sm:text-xs">
                   ₹{pt.median.toLocaleString("en-IN")}
                 </span>
               </div>
@@ -117,7 +119,7 @@ export function PriceSeriesChart({ series }: { series: PriceSeriesResponse }) {
       </div>
 
       {/* Mandi & Grade footnote */}
-      <div className="text-xs text-muted-foreground pt-1 flex items-start gap-1.5">
+      <div className="text-[11px] text-muted-foreground pt-1 flex items-start gap-1.5">
         <Info className="size-3.5 shrink-0 mt-0.5" />
         <span className="break-words">{series.band_note || t("chart.footnote")}</span>
       </div>

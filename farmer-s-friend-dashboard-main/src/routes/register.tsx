@@ -382,8 +382,7 @@ function RegisterPage() {
         <button
           type="submit"
           disabled={go.isPending || scan.scanning}
-          data-primary="true"
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-soil bg-turmeric px-4 py-3.5 text-xl font-extrabold text-soil disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3.5 text-xl font-extrabold text-primary-foreground disabled:opacity-60"
           data-testid="register-submit"
         >
           <UserPlus className="size-5" aria-hidden />
