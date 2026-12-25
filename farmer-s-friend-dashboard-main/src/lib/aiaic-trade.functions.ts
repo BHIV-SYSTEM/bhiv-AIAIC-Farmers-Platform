@@ -21,6 +21,7 @@ import {
 } from "./aiaic-trade";
 import type { LocateStatus, MyLocation } from "./aiaic-location";
 import type { SellWhere } from "./aiaic-sell";
+import type { IncomeRisks, TodayBrief } from "./aiaic-brief";
 import {
   REPORT_REASONS,
   type ContactChosen,
@@ -282,7 +283,10 @@ export const getStorageVerdict = createServerFn({ method: "POST" })
 
 /** AIAIC's storage plan (GET /storage/plan): the storage page's whole answer, in one call. */
 export const getStoragePlan = createServerFn({ method: "GET" })
-  .validator((d: unknown) => storageAsk.parse(d))
+  // her storing start month (push 6, item 6): the plan only, a calendar month (AIAIC refuses any other with a 422)
+  .validator((d: unknown) =>
+    storageAsk.extend({ start_month: z.number().int().min(1).max(12).optional() }).parse(d),
+  )
   .handler(async ({ data }): Promise<AiaicResult<StoragePlan>> => {
     const { storagePlan } = await import("./aiaic-trade.server");
     return storagePlan(data);
@@ -436,6 +440,27 @@ export const getLotWarehouses = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<AiaicResult<LotWarehouses>> => {
     const { lotWarehouses } = await import("./aiaic-trade.server");
     return lotWarehouses(data);
+  });
+
+/** Her crop in her district, as her pages ask AIAIC's place answers (push 6): the names her lists hold. */
+const placeCrop = z
+  .object({ state, district, crop: z.string().trim().min(1).max(64), lang })
+  .strict();
+
+/** The risks to her income from her crop in her district (push 6, item 7: `GET /places/income-risks`). No sign-in. */
+export const getIncomeRisks = createServerFn({ method: "GET" })
+  .validator((d: unknown) => placeCrop.parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<IncomeRisks>> => {
+    const { incomeRisks } = await import("./aiaic-trade.server");
+    return incomeRisks(data);
+  });
+
+/** Her day at a glance for her district and crop (push 6, item 9: `GET /view/brief`). No sign-in. */
+export const getTodayBrief = createServerFn({ method: "GET" })
+  .validator((d: unknown) => placeCrop.parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<TodayBrief>> => {
+    const { todayBrief } = await import("./aiaic-trade.server");
+    return todayBrief(data);
   });
 
 // ------------------------------------------------------------------------- 28 Oct 2026: talukas, her offer, her money

@@ -2472,8 +2472,10 @@ function suite(app: App, window: Window & typeof globalThis) {
             district_shown: w["district_shown"],
           })),
           caveat: held["caveat"],
+          // push 6, item 8: AIAIC's list says its export does not say dry or cold, in her language
+          kind_text: held["storage_type_text"],
         },
-        `${lang}: each warehouse's id, name and district in her language, and AIAIC's caveat; nothing else`,
+        `${lang}: each warehouse's id, name and district in her language, AIAIC's caveat and its "dry or cold: not said"; nothing else`,
       );
     }
     // DERIVED in memory (said): a row with no id, an id that is not WDRA's digits, or no name is not offered

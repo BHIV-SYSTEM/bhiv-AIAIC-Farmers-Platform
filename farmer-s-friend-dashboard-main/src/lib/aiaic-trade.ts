@@ -1292,6 +1292,9 @@ export type LotWarehouses = {
   held: boolean;
   warehouses: { id: string; name: string; district_shown: string | null }[];
   caveat: string | null;
+  /** Push 6, item 8: WDRA's export has no column for dry or cold, and AIAIC says so in her language (its
+   *  `storage_type_text`, the list's `storage_type` being `not_said`); null when AIAIC's answer says nothing of it. */
+  kind_text: string | null;
 };
 
 /** The vehicle's name in her language (AIAIC's own names; English when a name is missing). */
@@ -1481,7 +1484,15 @@ export type StorageWarehouse = {
   storing?: { word: string | null; net_gain_per_q?: { text: string | null } | null } | null;
   /** Where AIAIC places it (the point it holds for the warehouse), for the card's map; absent: not on the map. */
   point?: { lat: number | null; lon: number | null } | null;
+  /** Dry or cold, as AIAIC says it (push 6, item 8: `dry`, `cold` or `not_said`), with its sentence. */
+  storage_type?: string | null;
+  storage_type_text?: string | null;
+  /** Where AIAIC's record of it comes from, and its day, in AIAIC's sentence (a row with no day says it carries none). */
+  record?: StorageRecord | null;
 };
+
+/** What a warehouse's or a cold store's record is and when it was read (push 6, item 8; contract section 49.3). */
+export type StorageRecord = { from: string | null; date: string | null; text: string | null };
 
 /** AIAIC's storage verdict card: store or sell now, and the nearest public warehouses by name (section 21). */
 /** How sure AIAIC is of a verdict: its band, the farmer's word for it and a sentence for each reason, in the language asked. */
@@ -1516,8 +1527,16 @@ export type StorageVerdict = {
   };
   warehouses: StorageWarehouse[];
   operators_not_listed: { operator: string; text: string | null }[];
-  wdra_others: { text: string | null } | null;
-  sources: { text: string | null }[];
+  wdra_others: {
+    text: string | null;
+    /** WDRA's list does not say dry or cold: said (push 6, item 8) */
+    storage_type_text?: string | null;
+    record?: StorageRecord | null;
+  } | null;
+  /** An onion card says, in one line, that an onion chawl is a farm's own store and is never listed here. */
+  chawl_note?: string | null;
+  /** `what` names a source's subject (`price`: the price the verdict used, and how it was found: item 5). */
+  sources: { text: string | null; what?: string | null; date?: string | null }[];
   attribution: { text: string; url?: string }[];
 };
 
@@ -1592,6 +1611,10 @@ export type StorageColdStore = {
   year_sanctioned: string | null;
   year_text: string | null;
   where_text: string | null;
+  /** `cold`, said (push 6, item 8), and its record: the government's cold-chain list and the day it was read. */
+  storage_type?: string | null;
+  storage_type_text?: string | null;
+  record?: StorageRecord | null;
 };
 
 /** The cold stores near the district. `rate_text` says AIAIC holds no rate for these stores: it must be shown. */
@@ -1630,7 +1653,40 @@ export type StoragePlan = {
   loan?: StorageLoanAsk | null;
   wastage: StorageWastage | null;
   cold_storages: StorageColdStores | null;
+  /** Her storing start month, when she gave one (push 6, item 6): that month's usual price or why not, and the record. */
+  start_month?: StorageStartMonth | null;
   pending_native_review: boolean;
+};
+
+/** One length of storing from her start month in past years (statewide): AIAIC's sentence, in her language. */
+export type StorageStartHorizon = {
+  months: number;
+  verdict: string | null;
+  text: string;
+};
+
+/**
+ * AIAIC's answer to her storing start month (`start_month` on GET /storage/plan; contract section 49.5): that month's usual
+ * price in her district (`price.text`) or why it cannot be priced (`why_not`), what storing from that month did in past
+ * years (`record`) or why there is no such record (`record_why_not`), and its note (past years, not a forecast; the answer
+ * above does not change). Every sentence is AIAIC's.
+ */
+export type StorageStartMonth = {
+  month: number;
+  name: string;
+  price: { text: string | null } | null;
+  why_not: { code: string; text: string | null } | null;
+  record: {
+    text: string | null;
+    source: string | null;
+    first_year: number | null;
+    last_year: number | null;
+    horizons: StorageStartHorizon[];
+  } | null;
+  record_why_not: { code: string; text: string | null } | null;
+  note: string | null;
+  lang: string | null;
+  text: string | null;
 };
 
 // ------------------------------------------------------------------------------- 28 Oct 2026: AIAIC's new answers

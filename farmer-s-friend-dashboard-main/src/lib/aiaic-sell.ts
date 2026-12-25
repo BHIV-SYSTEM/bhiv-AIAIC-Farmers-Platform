@@ -1,5 +1,5 @@
 import { dayLabel } from "./aiaic-analysis";
-import type { AiaicProblem, AiaicResult } from "./aiaic-trade";
+import type { AiaicProblem, AiaicResult, StoragePrices } from "./aiaic-trade";
 
 /*
  * WHERE TO SELL, AS HER PAGE SHOWS IT (push 5, 24 Dec 2026; AIAIC's POST /farmer/sell-where and its `short_list`, AIAIC's
@@ -13,6 +13,12 @@ import type { AiaicProblem, AiaicResult } from "./aiaic-trade";
  * measures from (`start`, P5-1); the answer's own mandi that leaves her nothing after the trip is AIAIC's first line, said on
  * the board (`choice_keeps_nothing`, P5-2); one day is written one way, AIAIC's (`sellDay`, P5-7); and when no mandi within
  * her limit reported, AIAIC's nearest that did are kept and one wider limit is offered (`widerLimitOf`, P5-6).
+ *
+ * PUSH 6 (25 Dec 2026, item 2; AIAIC's contract section 49.2): AIAIC sets the price its answer names beside her district's
+ * and her state's average, highest and lowest of a window of days (`price_context`), each with its reports, days, mandis
+ * and source, and the district's months and years (`history`, the storage page's shape). Read after the decision and kept
+ * as AIAIC sent it (`priceContextOf`): a block AIAIC could not build is `null` with its reason's code, a pool with too few
+ * days or no price says so in AIAIC's sentence, and no average, high or low is ever worked out here.
  */
 
 export type SellLang = "en" | "mr" | "hi";
@@ -144,6 +150,61 @@ export type SellWhere = {
   short_list_error: string | null;
   /** AIAIC's nearest mandis that reported beyond her limit, nearest first, when none within it did (`beyond_radius`). */
   nearest_reported: SellNearest[];
+  /** The price this answer names beside her district's and her state's averages (push 6, item 2), or null. */
+  price_context: SellPriceContext | null;
+  /** Why AIAIC could not set the price beside the averages (the error's kind): the answer stands without it. */
+  price_context_error: string | null;
+};
+
+/** One end of a pool: a real price, its mandi and its day, as AIAIC names them. */
+export type SellPoolEnd = {
+  price_per_q: number;
+  mandi_shown: string;
+  district: string | null;
+  day: string;
+};
+
+/** Her district's or her state's prices of the window, as AIAIC counted them. `available` false: no average, high or low,
+ *  and `text` says why (too few days, or no price); `one_mandi`: the pool is one mandi's prices, said in `one_mandi_text`. */
+export type SellPool = {
+  scope: "district" | "state";
+  place_shown: string | null;
+  available: boolean;
+  reason_code: string | null;
+  reports: number | null;
+  days: number | null;
+  mandis: number | null;
+  first_day: string | null;
+  last_day: string | null;
+  average_per_q: number | null;
+  high: SellPoolEnd | null;
+  low: SellPoolEnd | null;
+  against: { code: "above" | "below" | "same"; gap_per_q: number | null; text: string } | null;
+  one_mandi: boolean;
+  one_mandi_text: string | null;
+  counts_text: string | null;
+  source: { dataset: string; publisher: string | null; licence: string | null } | null;
+  text: string | null;
+  lang: string | null;
+};
+
+export type SellPriceContext = {
+  title: string | null;
+  purpose: string | null;
+  window: { days: number | null; from: string | null; to: string | null };
+  today: {
+    basis: string | null;
+    mandi_shown: string | null;
+    price_per_q: number | null;
+    day: string | null;
+    in_her_district: boolean;
+    text: string | null;
+  } | null;
+  district: SellPool | null;
+  state: SellPool | null;
+  method: string | null;
+  history: StoragePrices | null;
+  lang: string | null;
 };
 
 /** A mandi beyond her limit that reported, as AIAIC's refusal names it: its price before her costs, its own day, and the
@@ -381,6 +442,8 @@ export function sellWhereShown(raw: unknown, lang: SellLang): SellWhere {
     summary: summaryOf(r["summary"]),
     short_list: shortListOf(r["short_list"]),
     short_list_error: str(r["short_list_error"]),
+    price_context: priceContextOf(r["price_context"]),
+    price_context_error: str(r["price_context_error"]),
     nearest_reported: list(r["beyond_radius"]).flatMap((v) => {
       const n = rec(v);
       const mandi = str(n?.["mandi"]);
@@ -396,6 +459,95 @@ export function sellWhereShown(raw: unknown, lang: SellLang): SellWhere {
         },
       ];
     }),
+  };
+}
+
+function poolEndOf(v: unknown): SellPoolEnd | null {
+  const e = rec(v);
+  const price = num(e?.["price_per_q"]);
+  const day = str(e?.["day"]);
+  const mandi = str(e?.["mandi_shown"]) ?? str(e?.["mandi"]);
+  return e && price !== null && day && mandi
+    ? { price_per_q: price, mandi_shown: mandi, district: str(e["district"]), day }
+    : null;
+}
+
+function poolOf(v: unknown, scope: "district" | "state"): SellPool | null {
+  const b = rec(v);
+  if (!b) return null;
+  const against = rec(b["against"]);
+  const code = against?.["code"];
+  const source = rec(b["source"]);
+  const available = b["available"] === true;
+  return {
+    scope,
+    place_shown: str(b["place_shown"]),
+    available,
+    reason_code: str(b["reason_code"]),
+    reports: num(b["reports"]),
+    days: num(b["days"]),
+    mandis: num(b["mandis"]),
+    first_day: str(b["first_day"]),
+    last_day: str(b["last_day"]),
+    // a pool AIAIC withheld shows no figure, whatever the block holds
+    average_per_q: available ? num(b["average_per_q"]) : null,
+    high: available ? poolEndOf(b["high"]) : null,
+    low: available ? poolEndOf(b["low"]) : null,
+    against:
+      available &&
+      against &&
+      (code === "above" || code === "below" || code === "same") &&
+      str(against["text"])
+        ? { code, gap_per_q: num(against["gap_per_q"]), text: str(against["text"]) ?? "" }
+        : null,
+    one_mandi: b["one_mandi"] === true,
+    one_mandi_text: str(b["one_mandi_text"]),
+    counts_text: str(b["counts_text"]),
+    source: str(source?.["dataset"])
+      ? {
+          dataset: str(source?.["dataset"]) ?? "",
+          publisher: str(source?.["publisher"]),
+          licence: str(source?.["licence"]),
+        }
+      : null,
+    text: str(b["text"]),
+    lang: str(b["lang"]),
+  };
+}
+
+/** The months and years AIAIC sends with the averages, in the storage page's shape; null when it sends none. */
+function historyOf(v: unknown): StoragePrices | null {
+  const h = rec(v);
+  if (!h || !Array.isArray(h["months"]) || !Array.isArray(h["years"])) return null;
+  return h as unknown as StoragePrices;
+}
+
+/** AIAIC's `price_context`, kept to what her page shows, or null when the answer holds none. */
+export function priceContextOf(v: unknown): SellPriceContext | null {
+  const c = rec(v);
+  if (!c) return null;
+  const today = rec(c["today"]);
+  const win = rec(c["window"]);
+  const method = rec(c["method"]);
+  return {
+    title: str(c["title"]),
+    purpose: str(c["purpose"]),
+    window: { days: num(win?.["days"]), from: str(win?.["from"]), to: str(win?.["to"]) },
+    today: today
+      ? {
+          basis: str(today["basis"]),
+          mandi_shown: str(today["mandi_shown"]) ?? str(today["mandi"]),
+          price_per_q: num(today["price_per_q"]),
+          day: str(today["day"]),
+          in_her_district: today["in_her_district"] === true,
+          text: str(today["text"]),
+        }
+      : null,
+    district: poolOf(c["district"], "district"),
+    state: poolOf(c["state"], "state"),
+    method: str(method?.["text"]),
+    history: historyOf(c["history"]),
+    lang: str(c["lang"]),
   };
 }
 
