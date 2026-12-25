@@ -2,8 +2,11 @@ import {
   BadgeCheck,
   ChevronDown,
   ChevronUp,
+  CircleHelp,
+  FileText,
   IndianRupee,
   MapPin,
+  Snowflake,
   Truck,
   Warehouse,
 } from "lucide-react";
@@ -45,6 +48,48 @@ const TONE = {
  */
 const toneOf = (tone: string | undefined) =>
   tone === "good" || tone === "warn" ? TONE[tone] : TONE.neutral;
+
+/**
+ * DRY OR COLD, AND WHERE ITS RECORD COMES FROM (push 6, item 8; AIAIC's contract section 49.3): a warehouse says whether it
+ * is a dry store (a godown) or a cold store, or that its list does not say, in AIAIC's words beside its mark; and its
+ * record (CWC's tariff and the day it took effect, MSWC's own pages and the day they were read, WDRA's list and its day).
+ * Drawn as the card's other facts are (a small mark beside the words), the mark in her storage page's green.
+ */
+const KIND_MARK = { dry: Warehouse, cold: Snowflake } as const;
+
+export function KindAndRecord({
+  type,
+  typeText,
+  recordText,
+  testid = "storage-kind",
+}: {
+  type?: string | null | undefined;
+  typeText?: string | null | undefined;
+  recordText?: string | null | undefined;
+  testid?: string;
+}) {
+  if (!typeText && !recordText) return null;
+  const Mark = type === "dry" || type === "cold" ? KIND_MARK[type] : CircleHelp;
+  return (
+    <div className="space-y-1" data-testid={testid} data-kind={type ?? undefined}>
+      {typeText ? (
+        <p className="flex items-start gap-2 text-base font-semibold text-foreground">
+          <Mark className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <span className="min-w-0 break-words">{typeText}</span>
+        </p>
+      ) : null}
+      {recordText ? (
+        <p
+          className="flex items-start gap-2 text-sm text-foreground"
+          data-testid={`${testid}-record`}
+        >
+          <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span className="min-w-0 break-words">{recordText}</span>
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
 function Marks({ w }: { w: StorageWarehouse }) {
   const wdra = w.wdra?.registered ? w.wdra.text : null;
@@ -203,8 +248,19 @@ export function StorageCardBody({
               </b>
             </p>
           ) : null}
+          <KindAndRecord
+            type={w.storage_type}
+            typeText={w.storage_type_text}
+            recordText={w.record?.text}
+            testid="storage-chosen-kind"
+          />
           <Marks w={w} />
         </div>
+      ) : null}
+      {card.chawl_note ? (
+        <p className="break-words text-base text-foreground" data-testid="storage-chawl-note">
+          {card.chawl_note}
+        </p>
       ) : null}
       {/* THE WAREHOUSES ON A MAP (push 4, the owner: "can we add map there as well with the locations of those"): the
           one the verdict names in orange, the others violet; each where AIAIC places it */}
@@ -263,6 +319,12 @@ export function StorageCardBody({
                     </p>
                   ) : null}
                   {x.trip?.per_quintal_text ? <p>{x.trip.per_quintal_text}</p> : null}
+                  <KindAndRecord
+                    type={x.storage_type}
+                    typeText={x.storage_type_text}
+                    recordText={x.record?.text}
+                    testid="storage-row-kind"
+                  />
                   {x.storing?.word ? (
                     <p>
                       {x.storing.word}
@@ -279,7 +341,17 @@ export function StorageCardBody({
             </ul>
           ) : null}
           {card.operators_not_listed.map((o) => (o.text ? <p key={o.operator}>{o.text}</p> : null))}
-          {card.wdra_others?.text ? <p>{card.wdra_others.text}</p> : null}
+          {card.wdra_others?.text ? (
+            <div className="space-y-1" data-testid="storage-wdra-others">
+              <p>{card.wdra_others.text}</p>
+              <KindAndRecord
+                type="not_said"
+                typeText={card.wdra_others.storage_type_text}
+                recordText={card.wdra_others.record?.text}
+                testid="storage-wdra-kind"
+              />
+            </div>
+          ) : null}
           {v.chosen_by?.text ? <p>{v.chosen_by.text}</p> : null}
           {assumed.length ? (
             <ul className="list-disc space-y-0.5 pl-4">

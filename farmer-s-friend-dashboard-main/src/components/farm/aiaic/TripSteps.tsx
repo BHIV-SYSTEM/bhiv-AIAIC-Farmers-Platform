@@ -1477,6 +1477,15 @@ function LotTripAsk({
                 {wdra.caveat}
               </p>
             ) : null}
+            {/* push 6, item 8: WDRA's list does not say dry or cold, and AIAIC says so in her language */}
+            {wdra?.kind_text ? (
+              <p
+                className="text-sm font-semibold text-foreground"
+                data-testid="aiaic-lot-trip-ask-wdra-kind"
+              >
+                {wdra.kind_text}
+              </p>
+            ) : null}
             <ChoiceStep<string>
               label={t("aiaic.trip.lot.place_warehouses")}
               testid="aiaic-lot-trip-ask-warehouse-list"
@@ -1591,6 +1600,11 @@ function LotTripAsk({
           {house && wdra?.caveat ? (
             <p className="text-sm text-foreground" data-testid="aiaic-lot-trip-ask-check-caveat">
               {wdra.caveat}
+            </p>
+          ) : null}
+          {house && wdra?.kind_text ? (
+            <p className="text-sm text-foreground" data-testid="aiaic-lot-trip-ask-check-kind">
+              {wdra.kind_text}
             </p>
           ) : null}
           <p className="text-sm text-foreground">{t("aiaic.trip.ask.said")}</p>

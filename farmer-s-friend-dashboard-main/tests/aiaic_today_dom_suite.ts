@@ -274,7 +274,7 @@ async function loadApp() {
   const { getPriceSeries } = await import("../src/lib/places.functions");
   const { getIntelligence } = await import("../src/lib/aiaic.functions");
   const { scanFirst } = await import("../src/lib/aiaic-account.functions");
-  const { getNearbyMandis, getTransportEstimate, getStorageVerdict } =
+  const { getNearbyMandis, getTransportEstimate, getStorageVerdict, getTodayBrief } =
     await import("../src/lib/aiaic-trade.functions");
   const { getMyTrade } = await import("../src/lib/aiaic-trade.functions");
   const { mineForBrowser } = await import("../src/lib/aiaic-trade.server");
@@ -341,6 +341,7 @@ async function loadApp() {
     getNearbyMandis,
     getTransportEstimate,
     getStorageVerdict,
+    getTodayBrief,
     getMyTrade,
     mineForBrowser,
     problem,
@@ -512,6 +513,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     getNearbyMandis: app.getNearbyMandis,
     getTransportEstimate: app.getTransportEstimate,
     getStorageVerdict: app.getStorageVerdict,
+    getTodayBrief: app.getTodayBrief,
     getPhotoFirst: app.getPhotoFirst,
     checkPhotoFirst: app.checkPhotoFirst,
     getLocateStatus: app.getLocateStatus,
@@ -519,8 +521,10 @@ function suite(app: App, window: Window & typeof globalThis) {
     endPlaceOnPhone: app.endPlaceOnPhone,
   };
   // the ask form's and Help's own reads (lane AD, TD31), and /result's reads but AIAIC's advice (its fix round, TD33):
-  // answered as AIAIC not answering, each page's own failed read
+  // answered as AIAIC not answering, each page's own failed read; her day at a glance on her Today page (push 6, item 9:
+  // its answers are drawn from AIAIC's recordings by the push 6 suite, PS12-PS15), here its own failed read
   const UNREACHED = new Set([
+    "getTodayBrief",
     "getCatalog",
     "getPlacesCrops",
     "getTripTalukas",
@@ -1800,8 +1804,9 @@ function suite(app: App, window: Window & typeof globalThis) {
       await ready(p);
       const today = p.q('[data-testid="today"]') as Element;
       const presses = [...today.querySelectorAll("a, button, summary")];
-      // one sale (its money's control and its page), the six tasks, the three ways to a person
-      assert.equal(presses.length, 11, "her page's presses");
+      // one sale (its money's control and its page), the six tasks, the three ways to a person, and her day at a
+      // glance's one press to choose her crop and district (push 6, item 9: no farm is kept here)
+      assert.equal(presses.length, 12, "her page's presses");
       for (const el of presses) {
         const min = (el as HTMLElement).style.minHeight;
         ok(

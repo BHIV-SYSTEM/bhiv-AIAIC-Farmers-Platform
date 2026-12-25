@@ -7,6 +7,7 @@ import { ConfidenceMeter } from "@/components/farm/ConfidenceMeter";
 import { EvidenceCard } from "@/components/farm/EvidenceCard";
 import { PriceSeriesChart } from "@/components/farm/PriceSeriesChart";
 import { CropSignals } from "@/components/farm/aiaic/CropSignals";
+import { WeatherCropStrip } from "@/components/farm/aiaic/WeatherCropStrip";
 import { PriceBrief } from "@/components/farm/aiaic/PriceBrief";
 import { PriceCompare } from "@/components/farm/aiaic/PriceCompare";
 import { FarmGate } from "@/components/farm/aiaic/FarmGate";
@@ -190,6 +191,12 @@ function AdviceAnswer() {
         <span className="break-words">{t(`service.${service}`)}</span>
       </h1>
 
+      {/* HER CROP AND THE WEATHER, AT THE TOP OF HER WEATHER PAGE (push 6, item 9): her crop's own sowing window first, then
+          its water need, beside the district's weather below (the same for every crop there); never on a crisis */}
+      {service === "weather" && search.crop && search.region && !distress ? (
+        <WeatherCropStrip district={search.region} crop={search.crop} state={search.state} />
+      ) : null}
+
       <div className="mt-6">
         {query.isPending ? (
           <LoadingBlock label={t("result.loading")} />
@@ -361,8 +368,9 @@ export function ItemDetail({
           <PriceBrief series={priceSeries} crop={cropShown} />
         ) : null}
 
-        {/* What AIAIC holds about her crop here, this answer's own facts first (AIAIC's FOR_SERVICE) */}
-        {farm.crop && farm.region && !distress ? (
+        {/* What AIAIC holds about her crop here, this answer's own facts first (AIAIC's FOR_SERVICE); the weather page's
+            stand at its top instead (push 6, item 9), drawn once */}
+        {farm.crop && farm.region && !distress && service !== "weather" ? (
           <CropSignals
             district={farm.region}
             crop={farm.crop}

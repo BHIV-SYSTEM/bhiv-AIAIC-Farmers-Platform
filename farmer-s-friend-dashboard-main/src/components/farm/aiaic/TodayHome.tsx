@@ -31,6 +31,7 @@ import {
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 import { Loading } from "@/components/farm/aiaic/AiaicBits";
+import { TodayBrief } from "@/components/farm/aiaic/today/TodayBrief";
 import { useRaiseCrisis } from "@/lib/aiaic-crisis";
 import { useMine, useProblemText } from "@/lib/aiaic-hooks";
 import { useMe } from "@/lib/aiaic-me";
@@ -74,7 +75,8 @@ import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /**
- * HER GUIDED HOME, `/today` (the Crowe Group EOD task, 16 Nov 2026, work package 1).
+ * HER GUIDED HOME, `/today` (the Crowe Group EOD task, 16 Nov 2026, work package 1; her day at a glance since push 6,
+ * item 9, `TodayBrief`: AIAIC's brief for the district and crop her phone keeps, after her records and before her tasks).
  *
  * "What would you like to do today?": her sales and lots as AIAIC holds them now (`aiaic-today.ts`: the order, the
  * buyer's payment, the delivery and her money as four separate states, then her next step and whom the sale waits on),
@@ -957,6 +959,10 @@ export function TodayHome() {
           )}
         </section>
       )}
+
+      {/* her day at a glance for the district and crop her phone keeps (push 6, item 9): AIAIC's brief, after her own
+          records and before her tasks; with no farm kept, what to do and one press to the start */}
+      <TodayBrief farm={saved} />
 
       {/* her routine tasks, ranked: each opens the existing flow */}
       <section aria-labelledby="today-choose-title" className="mt-7">

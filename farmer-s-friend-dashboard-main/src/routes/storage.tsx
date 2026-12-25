@@ -119,6 +119,8 @@ function StorageFlow() {
   const [ready, setReady] = useState(false);
   // What the farmer said of a loan, on the answer's own question: for this answer only, so never saved and never in the address.
   const [loanDueInDays, setLoanDueInDays] = useState<number | null>(null);
+  // The month the farmer would start storing, on the answer's own question (push 6, item 6): for this answer only, as the loan.
+  const [startMonth, setStartMonth] = useState<number | null>(null);
 
   // Words typed where a number was asked: AIAIC reads them for distress, and its crisis card takes the whole page (`CrisisFirst`).
   const scan = useScanBeforeRefusing();
@@ -249,6 +251,7 @@ function StorageFlow() {
     quantity,
     taluka,
     loanDueInDays,
+    startMonth,
     enabled: ready && step === "answer",
   });
   const shown = planShown(plan);
@@ -373,7 +376,13 @@ function StorageFlow() {
         <PlanEmpty busy={plan.isFetching} onRetry={retry} advice={advice} />
       ) : null}
       {step === "answer" && answer ? (
-        <StorageAnswer plan={answer} onLoan={setLoanDueInDays} />
+        <StorageAnswer
+          plan={answer}
+          onLoan={setLoanDueInDays}
+          startMonth={startMonth}
+          onStartMonth={setStartMonth}
+          reading={plan.isFetching && plan.isPlaceholderData}
+        />
       ) : null}
     </div>
   );

@@ -33,6 +33,7 @@ import { cn } from "@/lib/utils";
 
 import { wholeRupees } from "../storage/storage-chart";
 import { SellDayChart } from "./SellDayChart";
+import { SellPriceContext } from "./SellPriceContext";
 import { distanceOf } from "./sell-chart";
 
 /*
@@ -717,6 +718,8 @@ export function SellWhereAnswer({
       )}
       <MandiList answer={answer} />
       <TradeOff answer={answer} />
+      {/* push 6, item 2: is this price high or low, after the decision and its reasons (push 5's chart and trade-off kept) */}
+      <SellPriceContext context={answer.price_context} error={answer.price_context_error} />
       {trip ? (
         <div className="space-y-2">
           {/* one page, two measures said: AIAIC's list says where it measures from, her trip card measures from her place */}

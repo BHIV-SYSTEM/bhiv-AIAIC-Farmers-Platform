@@ -10,6 +10,7 @@ import type { AiaicProblem, StoragePlan } from "@/lib/aiaic-trade";
 import { useI18n } from "@/lib/i18n";
 
 import { ColdStoresPanel } from "./ColdStoresPanel";
+import { StartMonthPanel } from "./StartMonthPanel";
 import { StoragePriceChart } from "./StoragePriceChart";
 import { KeyTiles, LoanAsk, VerdictLine } from "./StorageTiles";
 import { WastagePanel } from "./WastagePanel";
@@ -23,14 +24,25 @@ import { WastagePanel } from "./WastagePanel";
 export function StorageAnswer({
   plan,
   onLoan,
+  startMonth = null,
+  onStartMonth,
+  reading = false,
 }: {
   plan: StoragePlan;
   /** Asks the plan again with what the farmer said of a loan; a page with no such question passes nothing. */
   onLoan?: (dueInDays: number | null) => void;
+  /** The month the farmer would start storing, as tapped (push 6, item 6), and the press that asks the plan with it. */
+  startMonth?: number | null;
+  onStartMonth?: (month: number | null) => void;
+  /** The plan is being asked again (another start month): the answer stays on screen meanwhile. */
+  reading?: boolean;
 }) {
   const { t } = useI18n();
   const [head, ...tiles] = plan.indicators;
   const card = plan.card;
+  // THE PRICE THE DECISION USED, AND HOW IT WAS FOUND (push 6, item 5): AIAIC's own sentence (the district's middle price
+  // across the mandis that reported, or the one it used), in plain view under the tiles, never only in the details
+  const priceBasis = card?.sources.find((s) => s.what === "price")?.text ?? null;
   const chosen = card?.verdict.warehouse ?? null;
   const distance = plan.indicators.find((x) => x.key === "distance")?.value;
   const places = card ? warehousePlaces(card) : [];
@@ -44,6 +56,14 @@ export function StorageAnswer({
       {head ? <VerdictLine head={head} card={card} /> : null}
       {plan.loan && onLoan ? <LoanAsk loan={plan.loan} onChoose={onLoan} /> : null}
       <KeyTiles tiles={tiles} />
+      {priceBasis ? (
+        <p
+          className="break-words border-l-4 border-primary/60 pl-3 text-base text-foreground"
+          data-testid="store-price-basis"
+        >
+          {priceBasis}
+        </p>
+      ) : null}
       {plan.lang_note ? (
         <p className="text-sm text-muted-foreground" data-testid="store-lang-note">
           {plan.lang_note}
@@ -55,6 +75,14 @@ export function StorageAnswer({
         </p>
       ) : null}
       <StoragePriceChart prices={plan.prices} />
+      {onStartMonth ? (
+        <StartMonthPanel
+          chosen={startMonth}
+          answer={plan.start_month ?? null}
+          reading={reading}
+          onChoose={onStartMonth}
+        />
+      ) : null}
       {card ? (
         <section
           className="space-y-2 rounded-3xl border-2 border-border bg-card p-4 sm:p-5"
