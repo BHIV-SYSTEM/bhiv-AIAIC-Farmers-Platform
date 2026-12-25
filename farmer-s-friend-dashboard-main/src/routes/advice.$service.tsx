@@ -22,7 +22,6 @@ import { adviceKey } from "@/lib/my-location";
 import {
   AlertTriangle,
   ArrowLeft,
-  ArrowRight,
   Clock,
   FileWarning,
   Info,
@@ -308,10 +307,7 @@ export function ItemDetail({
       >
         {/* Full Recommendation Detail */}
         <section aria-labelledby="rec-heading">
-          <h2
-            id="rec-heading"
-            className="text-lg font-bold uppercase tracking-wide text-muted-foreground"
-          >
+          <h2 id="rec-heading" className="text-lg font-bold text-muted-foreground">
             {abstained ? t("abstain.title") : t("detail.recommendation")}
           </h2>
           <div className="mt-2 rounded-3xl border-2 border-primary bg-card p-5">
@@ -404,7 +400,6 @@ export function ItemDetail({
           >
             <Warehouse aria-hidden className="size-5 shrink-0" />
             <span className="min-w-0 break-words">{t("aiaic.store.open")}</span>
-            <ArrowRight aria-hidden className="size-5 shrink-0" />
           </Link>
         ) : null}
 
@@ -421,10 +416,7 @@ export function ItemDetail({
 
         {/* Plain-language one-liner + listen / share */}
         <section aria-labelledby="summary-heading">
-          <h2
-            id="summary-heading"
-            className="text-lg font-bold uppercase tracking-wide text-muted-foreground"
-          >
+          <h2 id="summary-heading" className="text-lg font-bold text-muted-foreground">
             {t("detail.summary")}
           </h2>
           <p className="mt-2 rounded-2xl border-2 border-border bg-card p-4 text-lg leading-relaxed text-foreground">
@@ -437,10 +429,7 @@ export function ItemDetail({
 
         {/* 2. Why */}
         <section aria-labelledby="why-heading">
-          <h2
-            id="why-heading"
-            className="text-lg font-bold uppercase tracking-wide text-muted-foreground"
-          >
+          <h2 id="why-heading" className="text-lg font-bold text-muted-foreground">
             {t("detail.why")}
           </h2>
           {simple.length ? (
@@ -489,10 +478,7 @@ export function ItemDetail({
 
         {/* 3. Evidence */}
         <section aria-labelledby="evidence-heading">
-          <h2
-            id="evidence-heading"
-            className="text-lg font-bold uppercase tracking-wide text-muted-foreground"
-          >
+          <h2 id="evidence-heading" className="text-lg font-bold text-muted-foreground">
             {t("detail.evidence")}
           </h2>
           {sources.length ? (
@@ -520,19 +506,14 @@ export function ItemDetail({
 
         {/* 4. Confidence + limits */}
         <section aria-labelledby="conf-heading">
-          <h2
-            id="conf-heading"
-            className="text-lg font-bold uppercase tracking-wide text-muted-foreground"
-          >
+          <h2 id="conf-heading" className="text-lg font-bold text-muted-foreground">
             {t("detail.confidence")}
           </h2>
           <div className="mt-2 rounded-3xl border-2 border-border bg-card p-5">
             <ConfidenceMeter level={band.level} word={band.word} showBody />
           </div>
 
-          <h3 className="mt-5 text-lg font-bold uppercase tracking-wide text-muted-foreground">
-            {t("detail.limits")}
-          </h3>
+          <h3 className="mt-5 text-lg font-bold text-muted-foreground">{t("detail.limits")}</h3>
           {limits.length ? (
             <ul className="mt-2 space-y-2">
               {limits.map((line, i) => (
@@ -552,10 +533,7 @@ export function ItemDetail({
 
         {/* 5. Next action & Farm-to-Retail CTA */}
         <section aria-labelledby="next-heading">
-          <h2
-            id="next-heading"
-            className="text-lg font-bold uppercase tracking-wide text-muted-foreground"
-          >
+          <h2 id="next-heading" className="text-lg font-bold text-muted-foreground">
             {t("detail.next")}
           </h2>
           <div className="mt-2 rounded-3xl border-2 border-primary bg-success-soft p-5">

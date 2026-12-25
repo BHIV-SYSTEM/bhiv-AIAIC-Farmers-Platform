@@ -468,7 +468,8 @@ export function ContinueButton({
       type="button"
       onClick={onClick}
       aria-disabled={busy ? "true" : undefined}
-      className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-lg font-extrabold text-primary-foreground shadow-md hover:bg-primary/90"
+      data-primary="true"
+      className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-soil bg-turmeric px-5 text-lg font-extrabold text-soil transition-[filter] hover:brightness-95"
       data-testid={testid}
     >
       {busy ? <Loader2 aria-hidden className="size-5 animate-spin" /> : null}
@@ -882,7 +883,8 @@ export function CheckStep({
         onClick={press}
         aria-disabled={held || pending ? "true" : undefined}
         aria-describedby={held ? `${rid}-held` : undefined}
-        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-lg font-extrabold text-primary-foreground shadow-md hover:bg-primary/90"
+        data-primary="true"
+        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-soil bg-turmeric px-5 text-lg font-extrabold text-soil transition-[filter] hover:brightness-95"
         data-testid={`${testid}-press`}
       >
         {pending

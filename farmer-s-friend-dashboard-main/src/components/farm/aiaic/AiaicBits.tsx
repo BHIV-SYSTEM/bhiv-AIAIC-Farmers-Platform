@@ -20,10 +20,10 @@ export function ModeChip({ kind }: { kind: "practice" | "test" | "local" }) {
     <span
       title={kind === "practice" ? t("aiaic.practice.tip") : undefined}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold",
+        "inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-bold",
         kind === "local"
           ? "border-border bg-muted text-muted-foreground"
-          : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+          : "border-warning/50 bg-warning-soft text-foreground",
       )}
     >
       <Icon className="size-3" aria-hidden />
@@ -116,7 +116,7 @@ export function ProblemCard({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-destructive px-4 text-sm font-bold text-destructive-foreground"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-destructive px-4 text-base font-bold text-destructive-foreground"
         >
           <RefreshCw className="size-4" aria-hidden />
           {t("aiaic.retry")}

@@ -736,12 +736,12 @@ function suite(app: App, window: Window & typeof globalThis) {
    * which would hide her form and Save as well.
    */
   const CARD_SHAPE_HELPLINE =
-    '<a class="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-destructive px-3 text-center text-sm font-bold text-destructive-foreground" href>' +
+    '<a class="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-destructive px-3 text-center text-base font-bold text-destructive-foreground" href>' +
     '<svg aria-hidden="true" class="lucide lucide-phone-call size-4 shrink-0" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">' +
     '<span class="break-words"></span>' +
     "</a>";
   const cardShape = (helplines: number) =>
-    '<div class="rounded-3xl border-2 border-destructive bg-danger-soft p-4 text-foreground shadow-md sm:p-5" data-crisis="" role="alert">' +
+    '<div class="crisis-face rounded-3xl border-2 border-destructive bg-danger-soft p-4 text-foreground sm:p-5" data-crisis="" role="alert">' +
     '<h2 class="text-lg font-extrabold sm:text-xl"></h2>' +
     '<p class="mt-1 text-sm font-semibold"></p>' +
     '<div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">' +

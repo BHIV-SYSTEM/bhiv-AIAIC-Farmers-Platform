@@ -10,7 +10,7 @@ import { OSM_COPYRIGHT_URL, ROUTE_CREDITS } from "./route-map";
  */
 export function MapCredit({
   provider = null,
-  className = "text-[11px] text-muted-foreground",
+  className = "text-xs text-muted-foreground",
   testid = "map-credit",
 }: {
   provider?: string | null | undefined;

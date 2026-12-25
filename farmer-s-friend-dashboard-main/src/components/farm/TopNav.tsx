@@ -10,6 +10,9 @@ import { AccountChip } from "./AccountChip";
 export function TopNav() {
   const { t, lang, setLang } = useI18n();
   const [showLangMenu, setShowLangMenu] = useState(false);
+  // her app's whole name, never cut (push 5's walk saw "AIAIC शे…" at 360 px): on a phone its first word stands on a line
+  // of its own and the rest under it, so it is whole in any face, the phone's own included (push D2)
+  const [first, ...rest] = t("app.name").split(" ");
 
   return (
     <header className="sticky top-0 z-40 w-full border-b-2 border-border bg-background/95 backdrop-blur">
@@ -24,10 +27,21 @@ export function TopNav() {
             <Sprout className="size-5 sm:size-6" />
           </div>
           <div className="min-w-0">
-            <span className="block truncate text-lg font-extrabold leading-tight tracking-tight text-foreground sm:text-xl">
-              {t("app.name")}
+            <span className="block text-base font-extrabold leading-tight text-foreground sm:text-xl">
+              <span data-testid="brand-first" className="block sm:inline">
+                {first}
+              </span>
+              {rest.length ? (
+                <>
+                  {" "}
+                  <span>{rest.join(" ")}</span>
+                </>
+              ) : null}
             </span>
-            <span className="block text-[11px] font-semibold text-muted-foreground sm:text-xs">
+            <span
+              data-testid="brand-sub"
+              className="hidden text-xs font-semibold text-muted-foreground sm:block"
+            >
               {t("nav.farmToRetail")}
             </span>
           </div>

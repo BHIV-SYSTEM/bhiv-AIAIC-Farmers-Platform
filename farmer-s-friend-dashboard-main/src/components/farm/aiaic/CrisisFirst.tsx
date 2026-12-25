@@ -2,6 +2,7 @@ import { PhoneCall } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import { RaiseCrisis } from "@/lib/aiaic-crisis";
+import { useMarkCrisisOnScreen } from "@/lib/crisis-on-screen";
 import type { AiaicProblem } from "@/lib/aiaic-trade";
 import { useI18n } from "@/lib/i18n";
 
@@ -9,11 +10,13 @@ import { useI18n } from "@/lib/i18n";
 export function CrisisCard({ problem }: { problem: AiaicProblem }) {
   const { t } = useI18n();
   const lines = problem.crisis?.helplines ?? [];
+  // first on her screen: the page's band steps aside while this card shows (push D2)
+  useMarkCrisisOnScreen();
   return (
     <div
       role="alert"
       data-crisis=""
-      className="rounded-3xl border-2 border-destructive bg-danger-soft p-4 text-foreground shadow-md sm:p-5"
+      className="crisis-face rounded-3xl border-2 border-destructive bg-danger-soft p-4 text-foreground sm:p-5"
     >
       <h2 className="text-lg font-extrabold sm:text-xl">{t("aiaic.crisis.title")}</h2>
       <p className="mt-1 text-sm font-semibold">{t("aiaic.crisis.lead")}</p>
@@ -28,7 +31,7 @@ export function CrisisCard({ problem }: { problem: AiaicProblem }) {
           <a
             key={h.phone}
             href={`tel:${h.phone.replace(/[^0-9+]/g, "")}`}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-destructive px-3 text-center text-sm font-bold text-destructive-foreground"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-destructive px-3 text-center text-base font-bold text-destructive-foreground"
           >
             <PhoneCall className="size-4 shrink-0" aria-hidden />
             <span className="break-words">

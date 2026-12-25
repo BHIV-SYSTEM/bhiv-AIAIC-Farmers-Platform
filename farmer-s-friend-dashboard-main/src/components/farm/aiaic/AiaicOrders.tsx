@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Ban, ChevronRight, RefreshCw, ShoppingBag, Wallet } from "lucide-react";
+import { Ban, RefreshCw, ShoppingBag, Wallet } from "lucide-react";
 
 import { useMine, useMyNotices } from "@/lib/aiaic-hooks";
 import {
@@ -150,7 +150,7 @@ export function OfferRow({
           <div className="flex flex-wrap items-center gap-1.5">
             <span
               className={cn(
-                "rounded-full px-2 py-0.5 text-[11px] font-extrabold",
+                "rounded-full px-2 py-0.5 text-xs font-extrabold",
                 view.chip === "open"
                   ? "bg-warning-soft text-warning-foreground"
                   : "bg-muted text-muted-foreground",
@@ -159,7 +159,7 @@ export function OfferRow({
               {t(`aiaic.offer.chip.${view.chip}`)}
             </span>
             {o.pool_id ? (
-              <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-extrabold text-primary-foreground">
+              <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-extrabold text-primary-foreground">
                 {t("aiaic.group.chip")}
               </span>
             ) : null}
@@ -185,12 +185,7 @@ export function OfferRow({
             {t("aiaic.lots.price", { price: rupees(o.price_per_q) })}
           </p>
           {diff !== null ? (
-            <p
-              className={cn(
-                "text-[11px] font-bold",
-                diff >= 0 ? "text-primary" : "text-destructive",
-              )}
-            >
+            <p className={cn("text-sm font-bold", diff >= 0 ? "text-primary" : "text-destructive")}>
               {t("aiaic.offer.your_price", { price: rupees(ask) })} ({diff >= 0 ? "+" : ""}
               {diff}%)
             </p>
@@ -210,7 +205,6 @@ export function OfferRow({
       ) : null}
       <p className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary">
         {t("aiaic.offer.see")}
-        <ChevronRight className="size-4" aria-hidden />
       </p>
     </Link>
   );
@@ -228,7 +222,7 @@ export function SaleRow({ order, data }: { order: AiaicOrder; data: MineForScree
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             {order.order_state === "cancelled" ? (
-              <span className="rounded-full bg-danger-soft px-2 py-0.5 text-[11px] font-extrabold text-destructive">
+              <span className="rounded-full bg-danger-soft px-2 py-0.5 text-xs font-extrabold text-destructive">
                 {t("aiaic.sale.cancelled")}
               </span>
             ) : null}

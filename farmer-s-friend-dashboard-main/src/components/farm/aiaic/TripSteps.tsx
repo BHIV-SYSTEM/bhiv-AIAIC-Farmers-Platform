@@ -356,7 +356,7 @@ export function TripCard({ trip, names }: { trip: HerTrip; names: Record<string,
           {shownNotes.map((n) => (
             <li
               key={n.code}
-              className="rounded-xl border-2 border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm font-bold text-foreground"
+              className="rounded-xl border-2 border-warning/50 bg-warning-soft px-3 py-2 text-sm font-bold text-foreground"
               data-note={n.code}
             >
               {wordsOr(
@@ -420,7 +420,7 @@ function PayAtCashfree({ link, testid }: { link: TripLink; testid: string }) {
       </a>
       {link.test_mode ? (
         <p
-          className="inline-block rounded-lg bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-900"
+          className="inline-block rounded-lg bg-warning-soft px-2 py-0.5 text-xs font-extrabold text-foreground"
           data-testid={`${testid}-test`}
         >
           {t("aiaic.money.test")}

@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { Loading } from "@/components/farm/aiaic/AiaicBits";
@@ -317,7 +316,6 @@ function StorageFlow() {
       data-testid="store-advice-link"
     >
       {t("aiaic.store.advice_link")}
-      <ArrowRight aria-hidden className="size-5" />
     </Link>
   );
   const retry = () => void plan.refetch();

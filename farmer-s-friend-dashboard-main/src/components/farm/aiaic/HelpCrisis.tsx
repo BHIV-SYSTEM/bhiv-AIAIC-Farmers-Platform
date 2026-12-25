@@ -12,7 +12,7 @@ import { useI18n } from "@/lib/i18n";
 export function HelpCrisis({ crisis, onBack }: { crisis: Crisis | null; onBack: () => void }) {
   const { t } = useI18n();
   return (
-    <div className="mx-auto w-full max-w-md space-y-4 px-4 pb-24 pt-6">
+    <div className="crisis-face mx-auto w-full max-w-md space-y-4 px-4 pb-24 pt-6">
       <CrisisCard problem={problem("crisis", { crisis })} />
       <p
         className="rounded-2xl border-2 border-border bg-card p-4 text-base font-semibold text-foreground"

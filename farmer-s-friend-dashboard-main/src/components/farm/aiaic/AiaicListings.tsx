@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ChevronRight, ClipboardList, MapPin, PlusCircle, RefreshCw } from "lucide-react";
+import { ClipboardList, MapPin, PlusCircle, RefreshCw } from "lucide-react";
 import { useState } from "react";
 
 import { usePress } from "@/lib/aiaic-crisis";
@@ -192,7 +192,6 @@ export function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
         className="mt-3 inline-flex min-h-11 items-center gap-1 rounded-xl border-2 border-primary/40 bg-card px-3 text-sm font-bold text-primary"
       >
         {t("aiaic.lots.details")}
-        <ChevronRight className="size-4" aria-hidden />
       </Link>
 
       {problem ? (
@@ -225,7 +224,7 @@ export function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
                 disabled={busy}
                 onClick={() => void stop()}
                 data-testid="aiaic-lots-stop-yes"
-                className="min-h-11 flex-1 rounded-xl bg-destructive px-3 text-sm font-bold text-destructive-foreground disabled:opacity-60"
+                className="min-h-11 flex-1 rounded-xl bg-destructive px-3 text-base font-bold text-destructive-foreground disabled:opacity-60"
               >
                 {t("aiaic.lots.stop.yes")}
               </button>

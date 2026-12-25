@@ -1,15 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import {
-  AlertCircle,
-  ArrowLeft,
-  CheckCircle2,
-  ChevronRight,
-  Info,
-  Loader2,
-  Sparkles,
-  Tag,
-} from "lucide-react";
+import { AlertCircle, ArrowLeft, CheckCircle2, Info, Loader2, Sparkles, Tag } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
@@ -233,10 +224,9 @@ function LocalNewListingPage() {
             <button
               type="button"
               onClick={() => navigate({ to: "/orders" })}
-              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground shadow hover:bg-primary/90 sm:min-h-14 sm:rounded-2xl sm:px-5 sm:text-lg"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground hover:bg-primary/90 sm:min-h-14 sm:rounded-2xl sm:px-5 sm:text-lg"
             >
               <span>{t("listing.viewMatches")}</span>
-              <ChevronRight className="size-4 sm:size-5" />
             </button>
             <button
               type="button"
@@ -508,7 +498,8 @@ function LocalNewListingPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-primary px-4 text-xl font-extrabold text-primary-foreground shadow-md transition-colors hover:bg-primary/90 disabled:opacity-60 sm:min-h-16 sm:rounded-3xl sm:px-6 sm:text-2xl"
+              data-primary="true"
+              className="flex min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl border-2 border-soil bg-turmeric px-4 text-xl font-extrabold text-soil transition-[filter] hover:brightness-95 disabled:opacity-60 sm:min-h-16 sm:px-6 sm:text-2xl"
             >
               {submitting ? (
                 <>

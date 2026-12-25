@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
   AlertTriangle,
-  ArrowRight,
   Banknote,
   CheckCircle2,
   Clock,
@@ -97,7 +96,7 @@ function LocalPaymentsPage() {
             <span className="text-2xl sm:text-3xl font-black text-primary block">
               ₹{totalEstimatedNet.toLocaleString("en-IN")}
             </span>
-            <span className="text-[11px] font-semibold text-muted-foreground block mt-0.5">
+            <span className="text-xs font-semibold text-muted-foreground block mt-0.5">
               Across {orders.length} produce order(s)
             </span>
           </div>
@@ -112,7 +111,7 @@ function LocalPaymentsPage() {
             <span className="text-xl sm:text-2xl font-black text-foreground block">
               ₹{totalGross.toLocaleString("en-IN")}
             </span>
-            <span className="text-[11px] font-semibold text-muted-foreground block mt-0.5">
+            <span className="text-xs font-semibold text-muted-foreground block mt-0.5">
               Before logistics & statutory fees
             </span>
           </div>
@@ -127,7 +126,7 @@ function LocalPaymentsPage() {
             <span className="text-xl sm:text-2xl font-black text-foreground block">
               - ₹{totalTransport.toLocaleString("en-IN")}
             </span>
-            <span className="text-[11px] font-semibold text-muted-foreground block mt-0.5">
+            <span className="text-xs font-semibold text-muted-foreground block mt-0.5">
               Estimated regional freight tariff
             </span>
           </div>
@@ -161,10 +160,9 @@ function LocalPaymentsPage() {
             <p className="text-sm text-muted-foreground max-w-md mx-auto">{t("payments.empty")}</p>
             <Link
               to="/listing/new"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow hover:bg-primary/90"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
             >
               <span>{t("listing.action.listProduce")}</span>
-              <ArrowRight className="size-4" />
             </Link>
           </div>
         ) : (
@@ -181,7 +179,7 @@ function LocalPaymentsPage() {
                       {order.id}
                     </span>
                     {order.isSandboxDemo && (
-                      <span className="rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 px-2 py-0.5 text-[11px] font-bold">
+                      <span className="rounded-full bg-warning-soft border border-warning/50 text-foreground px-2 py-0.5 text-xs font-bold">
                         {t("common.demoSandbox")}
                       </span>
                     )}
@@ -189,7 +187,7 @@ function LocalPaymentsPage() {
 
                   <span
                     className={cn(
-                      "rounded-full px-2.5 py-0.5 text-xs font-bold uppercase",
+                      "rounded-full px-2.5 py-0.5 text-xs font-bold",
                       order.status === "ACCEPTED"
                         ? "bg-success-soft text-foreground border border-primary/30"
                         : "bg-muted text-muted-foreground",
@@ -224,7 +222,7 @@ function LocalPaymentsPage() {
                 {/* Financial Itemization Breakdown (In Required Order) */}
                 <div className="rounded-2xl bg-secondary/30 p-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                   <div>
-                    <span className="text-[10px] text-muted-foreground block">
+                    <span className="text-sm text-muted-foreground block">
                       1. {t("financial.grossValue")}
                     </span>
                     <span className="font-bold text-foreground">
@@ -233,7 +231,7 @@ function LocalPaymentsPage() {
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-muted-foreground block">
+                    <span className="text-sm text-muted-foreground block">
                       2. {t("financial.estimatedTransport")}
                     </span>
                     <span className="font-bold text-foreground">
@@ -242,7 +240,7 @@ function LocalPaymentsPage() {
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-muted-foreground block">
+                    <span className="text-sm text-muted-foreground block">
                       3. {t("financial.mandiCess")}
                     </span>
                     <span className="font-bold text-foreground">
@@ -251,7 +249,7 @@ function LocalPaymentsPage() {
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-primary font-bold block">
+                    <span className="text-sm text-primary font-bold block">
                       4. {t("financial.estimatedAmountReceived")}
                     </span>
                     <span className="font-extrabold text-primary">

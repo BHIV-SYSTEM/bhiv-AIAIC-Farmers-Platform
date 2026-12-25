@@ -1,0 +1,795 @@
+{
+  "what": "Annapoorna's copies of AIAIC's recorded samples: each file named under `files` is AIAIC's file at the commit below, byte for byte as git stores it (the git blob id), under the name Annapoorna's tests read it by. Checked again and copied again for push D2. Held by tests/aiaic_copies_suite.ts; never edited by hand; never shown to a farmer.",
+  "aiaic": {
+    "branch": "push5-where-to-sell-2026-12-17",
+    "commit": "29fe8741e7e270218b63047ae40800ca7e4dcd2c",
+    "committed": "2026-12-24T16:38:51+04:00",
+    "subject": "Push 5's follow-up (the gate): its two new engine test files join CRITICAL_TESTS.txt"
+  },
+  "checked": {
+    "at": "2026-12-24T20:12:21+05:30",
+    "by": "push D2, Annapoorna's builder",
+    "how": "AIAIC's blob ids from `git ls-tree -r` of the commit, Annapoorna's from `git ls-files -s`; a file whose blob differed was written again from AIAIC's blob (`git cat-file`): as CRLF in a Windows working tree where AIAIC's blob holds LF (core.autocrlf stores it as LF again), byte for byte where AIAIC's blob holds CRLF (this folder's .gitattributes keeps that file's bytes); then each blob id read again.",
+    "found": {
+      "equal_already": 153,
+      "copied_again": 6
+    }
+  },
+  "copied_again": {
+    "catalog_mh_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_catalog/catalog_mh_mr.json",
+      "was_blob": "bbd3a3d92ba97feac41102d6d71747bbcde7859e",
+      "now_blob": "b6fa0e7c0c76be9294489bfd76fdeac97df31596",
+      "leaves_moved": 14,
+      "where": [
+        "_recorded.at",
+        "_recorded.evidence",
+        "answer.crop_names.<crop> (12)"
+      ]
+    },
+    "farmer_advice_onion_nashik_mr_named.json": {
+      "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_onion_nashik_mh_mr.json",
+      "was_blob": "da8b0d36c23e514f3606fb7f71f47accf63eb17d",
+      "now_blob": "a2ba255f50109e74633480e4eee5b847f8b23128",
+      "leaves_moved": 37,
+      "where": [
+        "_recorded.at",
+        "_recorded.by",
+        "answer.cards[].answer",
+        "answer.cards[].answer_headline",
+        "answer.cards[].checked_note (4)",
+        "answer.cards[].data_date_note (2)",
+        "answer.cards[].read_these_first[]",
+        "answer.cards[].summary.one_line_reason (2)",
+        "answer.cards[].summary.sections[].items[].data.age_days (4)",
+        "answer.cards[].summary.sections[].items[].text (9)",
+        "answer.cards[].what_we_do_not_know[]",
+        "answer.cards[].why[] (4)",
+        "answer.cards[].why_lead[]",
+        "answer.cards[].why_rest[] (3)",
+        "answer.important",
+        "answer.labels.gap_answer.rabi_not_yet"
+      ]
+    },
+    "farmer_advice_soybean_indore_hi_named.json": {
+      "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_soybean_indore_mp_hi.json",
+      "was_blob": "ee77cae4e292d5232c2828de4bfcb1e45cb680ad",
+      "now_blob": "60d633248e6fcff084072d77f6ae0ca0979d7457",
+      "leaves_moved": 39,
+      "where": [
+        "_recorded.at",
+        "_recorded.by",
+        "answer.cards[].checked_note (5)",
+        "answer.cards[].data_date_note (2)",
+        "answer.cards[].read_these_first[] (2)",
+        "answer.cards[].summary.sections[].items[].data.age_days (5)",
+        "answer.cards[].summary.sections[].items[].lang",
+        "answer.cards[].summary.sections[].items[].text (8)",
+        "answer.cards[].summary.translation.english_only_sections[]",
+        "answer.cards[].what_we_do_not_know[] (3)",
+        "answer.cards[].why[] (4)",
+        "answer.cards[].why_lead[] (3)",
+        "answer.cards[].why_rest[]",
+        "answer.important",
+        "answer.labels.gap_answer.rabi_not_yet"
+      ]
+    },
+    "places_districts_mh_en.json": {
+      "from": "aiaic-frontend/src/test/recorded/places_districts_mh_en.json",
+      "was_blob": "1593fb67e1cf53bc112c545623cbcd52242766a6",
+      "now_blob": "2c3461acc56d46d030e7f58eca47ef2f852ef1f7",
+      "leaves_moved": 2,
+      "where": [
+        "_recorded.at",
+        "_recorded.evidence"
+      ]
+    },
+    "recording_manifest.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/recording_manifest.sample.json",
+      "was_blob": "aa3da41e1202f821cfb9b032a6c6eadfeb7c841d",
+      "now_blob": "e14b503eab4e49fd190a89e75efbb300752ecd24",
+      "leaves_moved": 90,
+      "where": [
+        "database",
+        "files.<file>.evidence (41)",
+        "files.<file>.price_clock (3)",
+        "files.<file>.sha256 (3)",
+        "files.<file>.today (41)",
+        "tree.commit"
+      ]
+    },
+    "safety_check_crisis.json": {
+      "from": "aiaic-frontend/src/test/recorded_ops/safety_check_crisis.json",
+      "was_blob": "17c4bc477b9ad719c9d36cccd2c06b13a50ecb64",
+      "now_blob": "c3c700a10fb7f3facbe108b8212aff502846eb13",
+      "leaves_moved": 1,
+      "where": [
+        "_recorded.at"
+      ]
+    }
+  },
+  "files": {
+    "catalog_mh_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_catalog/catalog_mh_mr.json",
+      "blob": "b6fa0e7c0c76be9294489bfd76fdeac97df31596"
+    },
+    "farmer_advice_onion_nashik_mr_named.json": {
+      "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_onion_nashik_mh_mr.json",
+      "blob": "a2ba255f50109e74633480e4eee5b847f8b23128"
+    },
+    "farmer_advice_soybean_indore_hi_named.json": {
+      "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_soybean_indore_mp_hi.json",
+      "blob": "60d633248e6fcff084072d77f6ae0ca0979d7457"
+    },
+    "location_estimate_from_kept_farmer.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_estimate_from_kept_farmer.sample.json",
+      "blob": "48f873c6c7af1617fc47803f0b6d740f9feeb436"
+    },
+    "location_estimate_from_kept_operator.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_estimate_from_kept_operator.sample.json",
+      "blob": "cfef8e911ceb084e8735a0620966327b057b4efc"
+    },
+    "location_estimate_from_point_farmer_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_estimate_from_point_farmer_en.sample.json",
+      "blob": "bd276ee86d8f03454d77d4801fa9ed0338b68e16"
+    },
+    "location_estimate_from_point_operator_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_estimate_from_point_operator_en.sample.json",
+      "blob": "5037dc57d20a7fc3b45b53fe7fbc3884579f36d6"
+    },
+    "location_forget_my_location.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_forget_my_location.sample.json",
+      "blob": "4da0f427cc4eec8195de28664868ccd07a5a870f"
+    },
+    "location_locate_agree_farmer_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_agree_farmer_en.sample.json",
+      "blob": "256e5cbb922bb76a72ab5cc1e82fa9544257d817"
+    },
+    "location_locate_agree_farmer_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_agree_farmer_hi.sample.json",
+      "blob": "bcd99579f03259c34ef3ac5bfe44e8a040368a84"
+    },
+    "location_locate_agree_farmer_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_agree_farmer_mr.sample.json",
+      "blob": "a6ac69b07c6c038b7576b59aa5d843190de4d732"
+    },
+    "location_locate_agree_operator_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_agree_operator_en.sample.json",
+      "blob": "9fece1f77546cf61bd836f5b0d38f287420da496"
+    },
+    "location_locate_alone_farmer_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_alone_farmer_en.sample.json",
+      "blob": "3811945289ce03f5b44eb467275f01931b7a6db9"
+    },
+    "location_locate_coarse_farmer_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_coarse_farmer_en.sample.json",
+      "blob": "f91c3bd0ee1341f0a46e85118011afb8cf00af16"
+    },
+    "location_locate_device_id_needed_operator_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_device_id_needed_operator_en.sample.json",
+      "blob": "07786f344502365d555ddf6054c0bce397f0eb59"
+    },
+    "location_locate_differ_farmer_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_differ_farmer_en.sample.json",
+      "blob": "56d58b20d9123fd16c9e1d957e6ff38fd6442a6b"
+    },
+    "location_locate_mp_farmer_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_mp_farmer_en.sample.json",
+      "blob": "44b6f78ce49c325446711b99f84c05b7901cde33"
+    },
+    "location_locate_notice_changed_farmer_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_notice_changed_farmer_en.sample.json",
+      "blob": "017eb19136617a50f5128228ebdef6a50887bc82"
+    },
+    "location_locate_outside_farmer_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_locate_outside_farmer_en.sample.json",
+      "blob": "a1e8364cf44e4acfc2b5a138a0a439dcfe67ce45"
+    },
+    "location_my_location_kept.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_my_location_kept.sample.json",
+      "blob": "368904ebf06904cd9d5914117406baf33cce88f9"
+    },
+    "location_my_location_none.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_my_location_none.sample.json",
+      "blob": "b0c6d6e22bdd91fbf898aa4adf4ca45f9d028afb"
+    },
+    "location_nearby_from_point_farmer_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_nearby_from_point_farmer_en.sample.json",
+      "blob": "2b8b03a1bfae547de860b81b243acb8822b5a8e6"
+    },
+    "location_notice_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_notice_en.sample.json",
+      "blob": "2b02da9db3ca0dc64eb728c80bcafd180464eeae"
+    },
+    "location_notice_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_notice_hi.sample.json",
+      "blob": "1c950744586c7c0c4fd58626ba3a1ce73a811fa8"
+    },
+    "location_notice_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_notice_mr.sample.json",
+      "blob": "a734332af20f0b459e492afa0a64e584db3d99b1"
+    },
+    "location_status_keep_off.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_status_keep_off.sample.json",
+      "blob": "484f39fbc2de9b1cc38a296934160f8632f188e7"
+    },
+    "location_status_off.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_status_off.sample.json",
+      "blob": "24800d2acbeb3f934aed6c14a8fccc6551e4a382"
+    },
+    "location_status_on.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_status_on.sample.json",
+      "blob": "3679e0a031222a525dcac6d3f0929baea4edd620"
+    },
+    "location_storage_plan_from_point_operator_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_storage_plan_from_point_operator_en.sample.json",
+      "blob": "119a38663bcc7abe1164c36bbf5730bfd60a6892"
+    },
+    "location_storage_verdict_from_kept_operator.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_location/location_storage_verdict_from_kept_operator.sample.json",
+      "blob": "5f2c995ee50f9f2d76e18711af483871e654a4f8"
+    },
+    "places_crops_nashik_mh_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_platform/places_crops_nashik_mh_mr.json",
+      "blob": "e5d5bf6f2bed1e4bd059f5cbf6a491f70fc05bd7"
+    },
+    "places_districts_mh_en.json": {
+      "from": "aiaic-frontend/src/test/recorded/places_districts_mh_en.json",
+      "blob": "2c3461acc56d46d030e7f58eca47ef2f852ef1f7",
+      "bytes_kept": "AIAIC's blob holds CRLF; this folder's .gitattributes keeps the file's bytes"
+    },
+    "places_districts_mp_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_district/places_districts_mp_en.sample.json",
+      "blob": "182cfe883575e86e2a15dd076286ff05083753b1"
+    },
+    "places_districts_mp_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_district/places_districts_mp_hi.sample.json",
+      "blob": "8b44139e9d148bcac9b2c9e273350974ae2c9000"
+    },
+    "places_districts_mp_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_district/places_districts_mp_mr.sample.json",
+      "blob": "8563c3febf2caae01bc25e638fb86f0ac56883b6"
+    },
+    "plant_one_farmer_button_fill_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_button_fill_en.json",
+      "blob": "bc06f1335c76e9b63b949cb8cfe79d77c53330ac"
+    },
+    "plant_one_farmer_button_fill_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_button_fill_hi.json",
+      "blob": "44a5e65d54f37dbf8083232a94fa5b5cc1a3ccd4"
+    },
+    "plant_one_farmer_button_fill_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_button_fill_mr.json",
+      "blob": "8a488eda9a1cf855316e5c5cc11ee70e1f9fafb6"
+    },
+    "plant_one_farmer_cannot_tell_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_cannot_tell_en.json",
+      "blob": "efa5740b00c8613906ca010732bf68f789b778f2"
+    },
+    "plant_one_farmer_cannot_tell_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_cannot_tell_hi.json",
+      "blob": "18a3ada094debed0242c9b569e0cefd861db5a1a"
+    },
+    "plant_one_farmer_cannot_tell_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_cannot_tell_mr.json",
+      "blob": "0911fbce946c2d1e6942ae98a1f6975dfeb7d4f3"
+    },
+    "plant_one_farmer_check_failed_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_check_failed_en.sample.json",
+      "blob": "894d6acfbba96ba7e6c239959aa124d41b7e2206"
+    },
+    "plant_one_farmer_check_failed_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_check_failed_hi.sample.json",
+      "blob": "fae852418b05de4fadce867e4db598c55f1072c1"
+    },
+    "plant_one_farmer_check_failed_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_check_failed_mr.sample.json",
+      "blob": "ef81ba77edc0bfb9a5000452ee254a2556daa147"
+    },
+    "plant_one_farmer_crisis_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_crisis_en.json",
+      "blob": "af3ee906c584f21eefb5fe6cdaa5321a752240a3"
+    },
+    "plant_one_farmer_crisis_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_crisis_hi.json",
+      "blob": "309ed4381ea2172432f98df0dc5b50c0886e920c"
+    },
+    "plant_one_farmer_crisis_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_crisis_mr.json",
+      "blob": "9c99269398b81dc41cc233d21dbc4d8365db5bc3"
+    },
+    "plant_one_farmer_merged_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_merged_en.json",
+      "blob": "811adf5bb31cfebbcf25619301018dde6eccb464"
+    },
+    "plant_one_farmer_merged_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_merged_hi.json",
+      "blob": "53a474764cf18f02d53df9f36006380775666aaf"
+    },
+    "plant_one_farmer_merged_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_merged_mr.json",
+      "blob": "f4d53d455f4fc4f21026f84131beeae3c728b76f"
+    },
+    "plant_one_farmer_named_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_named_en.json",
+      "blob": "05571fd3f40ba7b0ef815133d232af078b2b403b"
+    },
+    "plant_one_farmer_named_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_named_hi.json",
+      "blob": "99583ae7f61c0ca14eb74c5d7c3e9e61852191ab"
+    },
+    "plant_one_farmer_named_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_named_mr.json",
+      "blob": "39e1127aeac50862dc4b0b2b5c61c16bccdef5f6"
+    },
+    "plant_one_farmer_named_pest_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_named_pest_en.json",
+      "blob": "9b9e245b30a8b4dc38917484df96b7093ba11bf6"
+    },
+    "plant_one_farmer_named_pest_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_named_pest_hi.json",
+      "blob": "f1c64e452746d61e478e861c34df33dfa1696305"
+    },
+    "plant_one_farmer_named_pest_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_named_pest_mr.json",
+      "blob": "4ae17e2e1c49cb27f13fe3efcf2765314cd13a9c"
+    },
+    "plant_one_farmer_no_insect_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_no_insect_en.json",
+      "blob": "06476725035da6f4e7e84b507fe30e2caa5bf192"
+    },
+    "plant_one_farmer_no_insect_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_no_insect_hi.json",
+      "blob": "4e41bceb81ce89a17e8a09451f789325c4929764"
+    },
+    "plant_one_farmer_no_insect_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_no_insect_mr.json",
+      "blob": "3e582ebfbe299411f602ace7bf1430737f599ac5"
+    },
+    "plant_one_farmer_not_a_plant_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_not_a_plant_en.json",
+      "blob": "1ea215f308250049119143bcde50e65bbc7b4add"
+    },
+    "plant_one_farmer_not_a_plant_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_not_a_plant_hi.json",
+      "blob": "aa2cd7db6565af7d14a3499940a935836981573d"
+    },
+    "plant_one_farmer_not_a_plant_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_not_a_plant_mr.json",
+      "blob": "f05c1d21e3bc05e021b4d263432fa3a3a6cdad66"
+    },
+    "plant_one_farmer_not_recognised_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_not_recognised_en.json",
+      "blob": "48b3dad8ec5425286322e949ed51d51d19a89045"
+    },
+    "plant_one_farmer_not_recognised_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_not_recognised_hi.json",
+      "blob": "b66ca283e38ea71d2b01234205eda714daefb650"
+    },
+    "plant_one_farmer_not_recognised_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_not_recognised_mr.json",
+      "blob": "e9fa851d51aaf46887a9f8e64148ad99215ab0ec"
+    },
+    "plant_one_farmer_pest_off_host_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_pest_off_host_en.json",
+      "blob": "67597d803619542640ff4aa58c99761459383512"
+    },
+    "plant_one_farmer_pest_off_host_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_pest_off_host_hi.json",
+      "blob": "7b3a90079533ea7559742337a0798cdcf80aff5d"
+    },
+    "plant_one_farmer_pest_off_host_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_pest_off_host_mr.json",
+      "blob": "a316fd2cde3f67f4cf456b447e2d1138ec3e7f14"
+    },
+    "plant_one_farmer_photo_first_ask_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_ask_en.json",
+      "blob": "f8e9c5d937523beaf95665ef043a0c400f7946b8"
+    },
+    "plant_one_farmer_photo_first_ask_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_ask_hi.json",
+      "blob": "d6d16106cb6f9d2bbe1350c375f86ba239c5143f"
+    },
+    "plant_one_farmer_photo_first_ask_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_ask_mr.json",
+      "blob": "fb40513e2e8404b68a420a12f82e5cb79f36ded7"
+    },
+    "plant_one_farmer_photo_first_fill_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_fill_en.json",
+      "blob": "9cb9d6953ed662d6650412e2c79d356bc416031e"
+    },
+    "plant_one_farmer_photo_first_fill_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_fill_hi.json",
+      "blob": "f5e7f377fb7f8e6ce7eb9391fe119db0079c54a7"
+    },
+    "plant_one_farmer_photo_first_fill_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_fill_mr.json",
+      "blob": "a371fb6d90ef14ac1053437b3aba3d84f2c82511"
+    },
+    "plant_one_farmer_photo_first_leave_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_leave_en.json",
+      "blob": "e864ac898011b428adf7a60a0974cbfe6a00b98a"
+    },
+    "plant_one_farmer_photo_first_leave_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_leave_hi.json",
+      "blob": "f5e7c3f8fd52a165db4297d0621e39bfb05a3cdc"
+    },
+    "plant_one_farmer_photo_first_leave_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_leave_mr.json",
+      "blob": "3208ed2e9fda62e15ce7b924f2ecbc7ba2b82706"
+    },
+    "plant_one_farmer_photo_first_off_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_off_en.json",
+      "blob": "e43172fa9368b87eb07da43a83af91a3e32b19f2"
+    },
+    "plant_one_farmer_photo_first_off_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_off_hi.json",
+      "blob": "33686a82644fea1e2fd824ac7b7d1483ceef39e3"
+    },
+    "plant_one_farmer_photo_first_off_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_off_mr.json",
+      "blob": "0dff92aefd96b0c5cb679d7d07276a474f7762a3"
+    },
+    "plant_one_farmer_photo_first_suggest_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_suggest_en.json",
+      "blob": "db666be0252c75880eb82024625e94c594b567dc"
+    },
+    "plant_one_farmer_photo_first_suggest_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_suggest_hi.json",
+      "blob": "89fe061f36227ba9381229609600a67a248e6a40"
+    },
+    "plant_one_farmer_photo_first_suggest_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_photo_first_suggest_mr.json",
+      "blob": "66cd3205b303de43523795371120fb63a1923ea5"
+    },
+    "plant_one_farmer_service_down_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_service_down_en.json",
+      "blob": "24dc5f134b2e8b8e65cbb42275acad343638626e"
+    },
+    "plant_one_farmer_service_down_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_service_down_hi.json",
+      "blob": "47d2951a7d3ed3a952011b1bbc12f207a2ca4522"
+    },
+    "plant_one_farmer_service_down_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_service_down_mr.json",
+      "blob": "37f3f2467c49e1946f7a350ef08850d5a938717c"
+    },
+    "plant_one_farmer_told_looks_like_yours_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_looks_like_yours_en.json",
+      "blob": "4f03278e1bfd492bac1c84b2b8fbbe94c6864586"
+    },
+    "plant_one_farmer_told_looks_like_yours_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_looks_like_yours_hi.json",
+      "blob": "218024cdc203d40b89a6d433d7fff4e4c4ba512b"
+    },
+    "plant_one_farmer_told_looks_like_yours_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_looks_like_yours_mr.json",
+      "blob": "748cc5d335aa3d979db434c109ef69cc2318931a"
+    },
+    "plant_one_farmer_told_maybe_yours_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_maybe_yours_en.json",
+      "blob": "ea58543e3f33b8166f9ce7a9625951df3c38f2a2"
+    },
+    "plant_one_farmer_told_maybe_yours_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_maybe_yours_hi.json",
+      "blob": "e8739cd47a7e87815544a08fa4c9ddaa54c04963"
+    },
+    "plant_one_farmer_told_maybe_yours_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_maybe_yours_mr.json",
+      "blob": "a4f1c7d8509194c67c13e11a3fbe7725e4d8faa4"
+    },
+    "plant_one_farmer_told_not_in_list_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_not_in_list_en.json",
+      "blob": "07c4330c5169e31f70dbca8e9ff16fba44cc5a31"
+    },
+    "plant_one_farmer_told_not_in_list_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_not_in_list_hi.json",
+      "blob": "2ee07d11793c08f906142b86105412bd24076308"
+    },
+    "plant_one_farmer_told_not_in_list_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_not_in_list_mr.json",
+      "blob": "ff105e9506266a1a73026bb26b9649b98e4c1d8f"
+    },
+    "plant_one_farmer_told_not_recognised_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_not_recognised_en.json",
+      "blob": "9b7c67395becdf9749cbe5cf9a0b66e2f4e09d82"
+    },
+    "plant_one_farmer_told_not_recognised_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_not_recognised_hi.json",
+      "blob": "6c64763918fd2387165d3e73f8f25bd3c20b9bf2"
+    },
+    "plant_one_farmer_told_not_recognised_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_not_recognised_mr.json",
+      "blob": "5a8cb257dd939affead5092a924f6ca0085dd227"
+    },
+    "plant_one_farmer_told_not_your_crop_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_not_your_crop_en.json",
+      "blob": "bc0fbb6bdc0e1c24b916c7196565243a752ec5cc"
+    },
+    "plant_one_farmer_told_not_your_crop_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_not_your_crop_hi.json",
+      "blob": "94edc32a8247985444f0cfc059a9ccd54c26ae39"
+    },
+    "plant_one_farmer_told_not_your_crop_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_told_not_your_crop_mr.json",
+      "blob": "7610d1881bf2caacc00c3674a3d3ec175fdb5157"
+    },
+    "plant_one_farmer_too_blurred_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_too_blurred_en.json",
+      "blob": "751ce02f934baf9899bf95e7cbb87e9abe6bf41b"
+    },
+    "plant_one_farmer_too_blurred_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_too_blurred_hi.json",
+      "blob": "23d58d174ce9eec2501bf94bc0af6f72190eb471"
+    },
+    "plant_one_farmer_too_blurred_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_too_blurred_mr.json",
+      "blob": "5608a377aa5d0290e03649dba4a19ed923d14ecc"
+    },
+    "plant_one_farmer_wilting_level_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_wilting_level_en.json",
+      "blob": "0108cb0d94629bfe6de6d02b35ac48fe167cf373"
+    },
+    "plant_one_farmer_wilting_level_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_wilting_level_hi.json",
+      "blob": "af8072e45c2a80be7694ae5376d7882d8358e9ff"
+    },
+    "plant_one_farmer_wilting_level_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_wilting_level_mr.json",
+      "blob": "653d4ea9a2d44230001ae19e37df78044dc70439"
+    },
+    "plant_one_farmer_wilting_mild_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_wilting_mild_en.json",
+      "blob": "b150c7d37ad023f986c0c2e59a981f48519c13a2"
+    },
+    "plant_one_farmer_wilting_mild_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_wilting_mild_hi.json",
+      "blob": "13638abd5a30d7b616e8c3c279d5f03b5ec9876a"
+    },
+    "plant_one_farmer_wilting_mild_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_wilting_mild_mr.json",
+      "blob": "d0f82ab12bc082a7a225fe453c8789e21a5003f2"
+    },
+    "plant_one_operator_crop_to_confirm_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_operator_crop_to_confirm_en.json",
+      "blob": "472dcd8efd101ec4706e9561ea4ae67c6545f412"
+    },
+    "plant_one_operator_crop_to_confirm_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_operator_crop_to_confirm_hi.json",
+      "blob": "4e0ffc1883f1aa9270b324b24d102a20d210ee26"
+    },
+    "plant_one_operator_crop_to_confirm_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_operator_crop_to_confirm_mr.json",
+      "blob": "8276d2cb2b106bd32da500abc6a151818fc1e3db"
+    },
+    "plant_one_operator_none_told_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_operator_none_told_en.json",
+      "blob": "e9ece7a0143504ad06f9d24dbdcf4f6fc4872a76"
+    },
+    "plant_one_operator_none_told_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_operator_none_told_hi.json",
+      "blob": "ceaf611dc06f5b5379f5d2f2b597883bbc8772eb"
+    },
+    "plant_one_operator_none_told_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_operator_none_told_mr.json",
+      "blob": "711d4a7a2c71a746661e0a8bf6ca703555a6f93c"
+    },
+    "plant_one_operator_told_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_operator_told_en.json",
+      "blob": "2cc3ad2d35805e38357ab179be7b9054c867b5e0"
+    },
+    "plant_one_operator_told_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_operator_told_hi.json",
+      "blob": "3f09af2573910c8ddb26949c834e1f7390d97732"
+    },
+    "plant_one_operator_told_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_plant/plant_one_operator_told_mr.json",
+      "blob": "10df897b6d30b49cc9d08298cfd5c5614d522649"
+    },
+    "recording_manifest.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/recording_manifest.sample.json",
+      "blob": "e14b503eab4e49fd190a89e75efbb300752ecd24"
+    },
+    "safety_check_crisis.json": {
+      "from": "aiaic-frontend/src/test/recorded_ops/safety_check_crisis.json",
+      "blob": "c3c700a10fb7f3facbe108b8212aff502846eb13"
+    },
+    "storage_plan_cotton_dhar_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_en.sample.json",
+      "blob": "2f7f3b37cad828bedb4a79ad6c8143a2a2ac2525"
+    },
+    "storage_plan_cotton_dhar_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_hi.sample.json",
+      "blob": "aea1499128b220b48c4613e666d1791d2ccaadc4"
+    },
+    "storage_plan_cotton_dhar_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_mr.sample.json",
+      "blob": "31aa7879fcca743ee42174e8a9ee71ac5b13ea0b"
+    },
+    "storage_plan_groundnut_datia_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_en.sample.json",
+      "blob": "af4bafba8215ec0f5806d8f16b3c6e7500ca136f"
+    },
+    "storage_plan_groundnut_datia_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_hi.sample.json",
+      "blob": "723af5ed132cb2d748c4ff75de22e67ed6cad432"
+    },
+    "storage_plan_groundnut_datia_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_mr.sample.json",
+      "blob": "a4e9eea7964ee4c55984c410355ec250ba09d7cd"
+    },
+    "storage_plan_lentil_nashik_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_lentil_nashik_en.sample.json",
+      "blob": "4212ba25b0c525e5619473ff413172a8c654c740"
+    },
+    "storage_plan_lentil_nashik_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_lentil_nashik_hi.sample.json",
+      "blob": "3fc2c7a68aac46617ba77454b114e91369483cbd"
+    },
+    "storage_plan_lentil_nashik_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_lentil_nashik_mr.sample.json",
+      "blob": "668417c6baf359002d464c3774d2ce7d64e6066b"
+    },
+    "storage_plan_mataki_sangli_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_en.sample.json",
+      "blob": "a02d1eeb5a5c6a42ad0fadf1eadf09e9c3469de4"
+    },
+    "storage_plan_mataki_sangli_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_hi.sample.json",
+      "blob": "b2e576b9d297495babf3ac4d9aa320b3f6b5035f"
+    },
+    "storage_plan_mataki_sangli_loan_30_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_en.sample.json",
+      "blob": "2aaa6814e53d66a917d3d4d558f4231cfbc5034e"
+    },
+    "storage_plan_mataki_sangli_loan_30_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_hi.sample.json",
+      "blob": "917cf2ff6a7b2efe40665f405b2b290e964bc684"
+    },
+    "storage_plan_mataki_sangli_loan_30_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_mr.sample.json",
+      "blob": "8f5ea15f089afcffe5469b1c0478e7e2f5ba694c"
+    },
+    "storage_plan_mataki_sangli_loan_60_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_en.sample.json",
+      "blob": "d023312ab70897444d4378b841d6c53548176a4a"
+    },
+    "storage_plan_mataki_sangli_loan_60_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_hi.sample.json",
+      "blob": "907ae05185d225ee50f37d1ba2cd0bb16b42f269"
+    },
+    "storage_plan_mataki_sangli_loan_60_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_mr.sample.json",
+      "blob": "b0e783cb806ec464290327697b5c72bd1e38b20a"
+    },
+    "storage_plan_mataki_sangli_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_mr.sample.json",
+      "blob": "bbb19cea8471e2e5073db927c90769d7adb917b9"
+    },
+    "storage_plan_onion_nashik_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_en.sample.json",
+      "blob": "84d8dc6ac4156b68a36889d0ef7d853f253044a4",
+      "also_at": [
+        "aiaic-frontend/src/test/recorded_district/storage_plan_onion_nashik_en.sample.json"
+      ]
+    },
+    "storage_plan_onion_nashik_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_hi.sample.json",
+      "blob": "2f8303a74cd8e9e42f1977150cbf418533d00ec5",
+      "also_at": [
+        "aiaic-frontend/src/test/recorded_district/storage_plan_onion_nashik_hi.sample.json"
+      ]
+    },
+    "storage_plan_onion_nashik_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_mr.sample.json",
+      "blob": "8333f1cbde542dab75e086523980acf0ccc15ecf",
+      "also_at": [
+        "aiaic-frontend/src/test/recorded_district/storage_plan_onion_nashik_mr.sample.json"
+      ]
+    },
+    "storage_plan_soybean_nashik_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_en.sample.json",
+      "blob": "36035ae1866214570833a3a0ac665d980adb2187",
+      "also_at": [
+        "aiaic-frontend/src/test/recorded_district/storage_plan_soybean_nashik_en.sample.json"
+      ]
+    },
+    "storage_plan_soybean_nashik_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_hi.sample.json",
+      "blob": "1ae3b8a14c6020215382319dc5234cdf842eeab8",
+      "also_at": [
+        "aiaic-frontend/src/test/recorded_district/storage_plan_soybean_nashik_hi.sample.json"
+      ]
+    },
+    "storage_plan_soybean_nashik_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_mr.sample.json",
+      "blob": "366b9d42c5a18887823c7a0381cbcd454ced3057",
+      "also_at": [
+        "aiaic-frontend/src/test/recorded_district/storage_plan_soybean_nashik_mr.sample.json"
+      ]
+    },
+    "storage_plan_tomato_nashik_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_en.sample.json",
+      "blob": "ea627fdd03c1732c1483d223a6fa4acb67d9083c"
+    },
+    "storage_plan_tomato_nashik_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_hi.sample.json",
+      "blob": "074a5950c28f3c4297a414ce952cde11cbc4aaf1"
+    },
+    "storage_plan_tomato_nashik_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_mr.sample.json",
+      "blob": "1b5b871e128b65e10b1f057327bb6294d153eb90"
+    },
+    "storage_plan_tur_akola_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_en.sample.json",
+      "blob": "acaafc8adc5c23e051fb51883a6c62e3fd2869a9"
+    },
+    "storage_plan_tur_akola_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_hi.sample.json",
+      "blob": "a665f7e3ad57d862a8154315ed60d09000d402a3"
+    },
+    "storage_plan_tur_akola_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_mr.sample.json",
+      "blob": "40867d0193f0290e292e8d271d55eed17087f4b0"
+    },
+    "storage_plan_wheat_nashik_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_en.sample.json",
+      "blob": "61166b61f6dac77afbfea2472e3d03600e9dcd91"
+    },
+    "storage_plan_wheat_nashik_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_hi.sample.json",
+      "blob": "db4de61ecf2480a54a660c3da6105d3271e275f0"
+    },
+    "storage_plan_wheat_nashik_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_mr.sample.json",
+      "blob": "ea2c9a07c613c26cf63d3b723521b06b38e67c30"
+    },
+    "storage_plan_wheat_nashik_prices_too_old_en.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_prices_too_old_en.sample.json",
+      "blob": "97312288c672dbb112d10f5a8883ee373dcea4b5"
+    },
+    "storage_plan_wheat_nashik_prices_too_old_hi.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_prices_too_old_hi.sample.json",
+      "blob": "1551040e017a7390bb3d71153a512e3b3e82e50b"
+    },
+    "storage_plan_wheat_nashik_prices_too_old_mr.sample.json": {
+      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_prices_too_old_mr.sample.json",
+      "blob": "24590fce8db4fd10d61a069b01cf4b6534148123"
+    },
+    "transport_nearby_nashik_named.json": {
+      "from": "aiaic-frontend/src/test/recorded_transport/transport_nearby_nashik.json",
+      "blob": "566c77383183dbc20000ff666babe32d6f598229"
+    },
+    "transport_nearby_satna.json": {
+      "from": "aiaic-frontend/src/test/recorded_transport/transport_nearby_satna.json",
+      "blob": "cc8d6750ab6c33d2fb6774cccea4911ef8a281cc"
+    }
+  },
+  "not_copies": {
+    "why": "Her own recordings: AIAIC's real routes asked for her scenes by a recorder (hers under tests/tools/, or AIAIC's own recorders run on a git archive of the commit their manifest names) on a *_test database, each file's sha256 in its manifest. They are not files of AIAIC's tree, so they are not copied from it: when a route's answer changes they are asked again by their own recorder. Push D2 changes no AIAIC route.",
+    "manifests": {
+      "trade_recording_manifest.json": "AIAIC 38e83920 (14 Dec 2026), by AIAIC's five recorders. AIAIC's own recordings of the same 34 scenes: 31 the same blob at 38e83920 and at 29fe8741; 3 (role_sharing_ended, role_sharing_given, role_sharing_mine) recorded again by AIAIC on 23 Dec 2026, only the run's own values moved (the moment, the day, the synthetic world's tag, the practice farmer's number, the tenant and request ids, since and ended_at)",
+      "trip_recording_manifest.json": "AIAIC 38e83920 (14 Dec 2026), by tests/tools/record_her_trip_answers.py",
+      "contact_recording_manifest.json": "AIAIC e716bbbc (3 Dec 2026), by tests/tools/record_her_sale_answers.py --family contact",
+      "sale_recording_manifest.json": "AIAIC 44ca2501 (3 Dec 2026), by tests/tools/record_her_sale_answers.py",
+      "sell_where_recording_manifest.json": "AIAIC 4e6ed422 (24 Dec 2026), by tests/tools/record_her_sell_where_answers.py; between it and 29fe8741 the engine's only change of words is the threshold register's line on the short list (engine/thresholds/register.py), which the team's thresholds page serves, not POST /farmer/sell-where",
+      "transport_recording_manifest.json": "its `files` and `kept_from_an_earlier_server` (AIAIC 4ed3229f, 6 Nov 2026, and 38e83920); its `copied_from_aiaics_tree` (the three Madhya Pradesh district lists) are copies, named under `files` here"
+    },
+    "derived": {
+      "derived_mine_report_without_amount.json": "derived from payout_mine_dlite_direct.json, as trade_recording_manifest.json says",
+      "officers_fixed_rule.json": "one entry of AIAIC's GET /trade/settings answer, copied word for word, as the file says"
+    },
+    "records": [
+      ".gitattributes",
+      "copied_from_aiaic.json",
+      "contact_recording_manifest.json",
+      "location_recording_manifest.sample.json",
+      "plant_recording_manifest.json",
+      "sale_recording_manifest.json",
+      "sell_where_recording_manifest.json",
+      "trade_recording_manifest.json",
+      "transport_recording_manifest.json",
+      "trip_recording_manifest.json"
+    ]
+  }
+}

@@ -293,7 +293,7 @@ export function GroupSteps({
             <div className="min-w-0">
               <p
                 className={cn(
-                  "text-xs font-extrabold uppercase tracking-wide",
+                  "text-sm font-extrabold",
                   current.state === "stopped" ? "text-destructive" : "text-primary",
                 )}
               >
@@ -362,7 +362,7 @@ export function GroupSteps({
                 </span>
                 <span
                   className={cn(
-                    "rounded-full px-2 py-0.5 text-[11px] font-extrabold",
+                    "rounded-full px-2 py-0.5 text-xs font-extrabold",
                     s.state === "done" && "bg-primary/15 text-primary",
                     s.state === "now" && "bg-primary text-primary-foreground",
                     s.state === "todo" && "bg-muted text-muted-foreground",
@@ -435,7 +435,7 @@ export function GroupStepsLine({
             <StateMark step={s} size="sm" />
             <span
               className={cn(
-                "mt-1 text-[11px] font-bold leading-tight",
+                "mt-1 text-xs font-bold leading-tight",
                 s.key === view.current ? "text-primary" : "text-muted-foreground",
               )}
             >
