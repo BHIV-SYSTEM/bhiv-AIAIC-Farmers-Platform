@@ -19,6 +19,7 @@ export function BottomNav() {
     currentPath.startsWith("/result") ||
     currentPath.startsWith("/advice") ||
     currentPath.startsWith("/storage") ||
+    currentPath.startsWith("/sell-where") ||
     currentPath.startsWith("/review");
 
   const isListingsActive = currentPath.startsWith("/listing");

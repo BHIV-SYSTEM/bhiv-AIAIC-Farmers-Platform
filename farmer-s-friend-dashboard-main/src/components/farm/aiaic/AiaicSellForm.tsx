@@ -1,5 +1,5 @@
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ChevronDown, ChevronRight, ChevronUp, Loader2, RefreshCw } from "lucide-react";
 import {
@@ -920,6 +920,19 @@ function SellForm({
               read={readWords}
               boxRef={flow.stepProps("price").boxRef}
             />
+            {/* WHERE TO SELL (push 5): AIAIC's mandis worth her trip, for this crop and district, one tap away; her sale
+                keeps its six steps */}
+            {crop && district ? (
+              <Link
+                to="/sell-where"
+                search={{ state: estate, region: district, crop }}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border-2 border-primary/40 px-3 text-sm font-bold text-primary hover:bg-muted"
+                data-testid="sell-where-link"
+              >
+                {t("aiaic.sellwhere.link")}
+                <ChevronRight aria-hidden className="size-4 shrink-0" />
+              </Link>
+            ) : null}
           </>,
         )}
         {step(

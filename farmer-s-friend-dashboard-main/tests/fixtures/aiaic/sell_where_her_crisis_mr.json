@@ -1,0 +1,62 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sell_where_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/sell-where",
+    "at": "2026-12-24T09:46:11+00:00",
+    "status": 200,
+    "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+    "request": {
+      "crop": "onion",
+      "district": "Nashik",
+      "state": "mh",
+      "lang": "mr",
+      "message": "मी आत्महत्या करणार"
+    },
+    "scene": "words of distress with the question: AIAIC's crisis answer, no advice",
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in sell_where_recording_manifest.json, on a *_test database (AIAIC's schema and the committed price slice), the price clock at the slice's day, no road key (AIAIC's trip estimate: the straight line x 1.3), no account; the answer as the route served it, without its trace. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "crop": "onion",
+    "place": "Nashik",
+    "state": "mh",
+    "distress": true,
+    "wrote_devanagari": true,
+    "lead_language": "mr",
+    "labels": {
+      "language": "mr",
+      "answer": "आज कोणाशी तरी बोला.",
+      "message": "तुम्ही जे लिहिलं ते कोणत्याही पीक सल्ल्यापेक्षा जास्त महत्त्वाचं आहे, म्हणून आम्ही सल्ला दाखवलेला नाही. तुम्ही एकटे नाही आहात, आणि मदत मोफत व गोपनीय आहे.",
+      "talk_now": "आत्ता कोणाशी तरी बोला — मोफत, कोणत्याही वेळी",
+      "also": "तुमचं कृषी विज्ञान केंद्र, तुमची FPO, किंवा गावातील कृषी अधिकारी तुमच्याबरोबर बसून तुमची परिस्थिती समजून घेऊ शकतात. आजच त्यांना भेटा, पुढच्या आठवड्यात नको.",
+      "privacy_note": "तुम्ही जे लिहिलं ते फक्त हे ठरवण्यासाठी वाचलं आणि नंतर टाकून दिलं. आम्ही ते साठवलं नाही.",
+      "advice_withheld": "पीक आणि भावाचा सल्ला या स्क्रीनवर मुद्दाम दाखवलेला नाही. तो हवा असेल तेव्हा संदेशाशिवाय पुन्हा विचारा.",
+      "kisan_call_centre": "किसान कॉल सेंटर",
+      "translation_status": "LABELS ONLY, NOT REVIEWED BY A NATIVE SPEAKER. Card titles, confidence words, section headings and the standing warnings are translated into Marathi. The recommendation, the reasons and the caveats are NOT — they are generated around real figures and names, and a mistranslated safety caveat is worse than an English one. English is always kept beneath, never replaced."
+    },
+    "answer": "Please talk to someone today.",
+    "message": "What you wrote matters more than any crop advice we could give you, so we have not shown any. You are not alone in this, and help is free and confidential.",
+    "talk_to_someone": [
+      {
+        "name": "Tele-MANAS (24x7, free)",
+        "phone": "14416",
+        "note": "Government of India mental health helpline. You can call at any hour.",
+        "name_local": "टेली-मानस (२४x७, मोफत)",
+        "note_local": "भारत सरकारची मानसिक आरोग्य हेल्पलाइन. तुम्ही कोणत्याही वेळी फोन करू शकता."
+      },
+      {
+        "name": "Tele-MANAS toll-free (24x7, free)",
+        "phone": "1800-891-4416",
+        "name_local": "टेली-मानस टोल-फ्री (२४x७, मोफत)"
+      },
+      {
+        "name": "Kisan Call Centre (farming support)",
+        "phone": "1800-180-1551",
+        "name_local": "किसान कॉल सेंटर (शेतीसाठी मदत)"
+      }
+    ],
+    "also": "Your Krishi Vigyan Kendra, your FPO, or your village agriculture officer can sit with you and go through your situation in person. Ask them today, not next week.",
+    "privacy_note": "What you typed was read to decide this, and then thrown away. We did not store it.",
+    "advice_withheld": "Crop and price advice is deliberately not shown on this screen. Ask again without a message when you want it.",
+    "not_yet_checked_by_experts": true
+  }
+}

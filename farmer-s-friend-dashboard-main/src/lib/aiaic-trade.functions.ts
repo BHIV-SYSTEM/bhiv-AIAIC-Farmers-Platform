@@ -20,6 +20,7 @@ import {
   type TransportEstimate,
 } from "./aiaic-trade";
 import type { LocateStatus, MyLocation } from "./aiaic-location";
+import type { SellWhere } from "./aiaic-sell";
 import {
   REPORT_REASONS,
   type ContactChosen,
@@ -285,6 +286,28 @@ export const getStoragePlan = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<AiaicResult<StoragePlan>> => {
     const { storagePlan } = await import("./aiaic-trade.server");
     return storagePlan(data);
+  });
+
+/** AIAIC's where-to-sell answer (POST /farmer/sell-where, push 5): her crop and district, her quantity when given; the
+ *  answer kept to what the page shows. Only these boxes pass: no free words, no distance of the page's own. */
+export const getSellWhere = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        crop: z.string().trim().min(1).max(80),
+        district,
+        state,
+        lang,
+        quantity_q: qty.optional(),
+        // push 5's check: her taluka (P5-1) and a limit she widened (P5-6), inside AIAIC's own bounds (SellWhereIn)
+        taluka: z.string().trim().max(80).optional(),
+        radius_km: z.number().min(10).max(1000).optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<SellWhere>> => {
+    const { sellWhere } = await import("./aiaic-trade.server");
+    return sellWhere(data);
   });
 
 /** The mandis near her (`/transport/nearby-mandis`): a POST since push 3 (lane LOC-ANN, RC-07), her start only in its
