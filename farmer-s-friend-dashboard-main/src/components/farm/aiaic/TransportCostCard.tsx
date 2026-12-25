@@ -396,7 +396,7 @@ export function TransportCostCard({
                       "rounded-full border px-2 py-0.5 text-xs",
                       est.distance.method === "road"
                         ? "border-primary/40 bg-success-soft text-foreground"
-                        : "border-warning/50 bg-warning-soft text-foreground",
+                        : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300",
                     )}
                   >
                     {t(
@@ -561,7 +561,7 @@ function VehicleCard({ est, lang }: { est: TransportEstimate; lang: string }) {
       <div className="flex items-center gap-3">
         <TruckGlyph />
         <div className="min-w-0">
-          <p className="break-words text-sm font-black tracking-tight text-foreground sm:text-base">
+          <p className="break-words text-sm font-black uppercase tracking-tight text-foreground sm:text-base">
             {vehicleName(est, lang)}
           </p>
           <p className="text-xs font-semibold text-muted-foreground">

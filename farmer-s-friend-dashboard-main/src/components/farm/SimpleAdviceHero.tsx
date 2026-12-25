@@ -125,7 +125,7 @@ export function SimpleAdviceHero({
                       data-must-read={group.service}
                     >
                       {isService(group.service) ? (
-                        <h2 className="text-sm font-bold text-muted-foreground">
+                        <h2 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
                           {t(`service.${group.service}`)}
                         </h2>
                       ) : null}
@@ -152,7 +152,7 @@ export function SimpleAdviceHero({
               <ServiceIcon className="size-5 sm:size-6" />
             </div>
             <div>
-              <span className="text-xs font-bold text-primary">
+              <span className="text-xs font-bold uppercase tracking-wide text-primary">
                 {service ? t(`service.${service}`) : t("app.name")}
               </span>
               {subject ? (
@@ -249,7 +249,7 @@ function MustRead({ label, text }: { label: string; text: string }) {
       <div className="flex items-start gap-3">
         <AlertTriangle className="size-6 shrink-0 mt-0.5" />
         <div>
-          <span className="font-extrabold text-xs block">{label}</span>
+          <span className="font-extrabold text-xs block uppercase tracking-wider">{label}</span>
           <p className="mt-1 text-base font-bold leading-relaxed">{text}</p>
         </div>
       </div>

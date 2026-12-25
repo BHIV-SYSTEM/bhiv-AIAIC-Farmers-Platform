@@ -19,8 +19,6 @@ import { BottomNav } from "../components/farm/BottomNav";
 import { FooterNote } from "../components/farm/FooterNote";
 import { SweepPhonePlace } from "../components/farm/location/KeptPlace";
 import { HeldPointScope } from "../components/farm/location/HeldPointScope";
-import { PagePurpose } from "../components/farm/PagePurpose";
-import { CrisisOnScreenScope } from "../lib/crisis-on-screen";
 
 function NotFoundComponent() {
   return (
@@ -100,14 +98,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico?v=aiaic", type: "image/x-icon" },
       { rel: "icon", href: "/favicon.png?v=aiaic", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=aiaic" },
-      // her body face, self-hosted (push D2, the signboard: `styles.css`'s @font-face): its Devanagari file is fetched
-      // before the sheet asks for it, as her screens are Marathi and Hindi first; nothing is asked of another host
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "preload",
-        href: "/fonts/anek-devanagari/anek-devanagari-devanagari.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap",
       },
     ],
   }),
@@ -137,31 +132,23 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
-        {/* a crisis card on her screen is first: the page's band steps aside while one shows (push D2) */}
-        <CrisisOnScreenScope>
-          <div className="flex min-h-screen flex-col bg-background text-foreground">
-            {/* after a deploy, an old server function: "The app was updated." (lane AN, item 3) */}
-            <AppUpdatedNotice />
-            {/* her place kept on this phone, gone once unused past AIAIC's days (push 3, lane LOC-ANN; RC-08, F-08) */}
-            <SweepPhonePlace />
-            {/* the point she confirmed (not kept) only on the advice it was found for, let go as she leaves it
+        <div className="flex min-h-screen flex-col bg-background text-foreground">
+          {/* after a deploy, an old server function: "The app was updated." (lane AN, item 3) */}
+          <AppUpdatedNotice />
+          {/* her place kept on this phone, gone once unused past AIAIC's days (push 3, lane LOC-ANN; RC-08, F-08) */}
+          <SweepPhonePlace />
+          {/* the point she confirmed (not kept) only on the advice it was found for, let go as she leaves it
               (push 3, lane LOC-ANN; the one check's CK-F2) */}
-            <HeldPointScope />
-            <TopNav />
-            <AccountNotices />
-            {/* Room under the page for the bottom menu: its words at 14 px (push D2's check, D2-3) make it up to
-                99 px tall in Marathi at 360 px, so a page's last line stays above it (7 rem, 112 px). */}
-            <main className="flex-1 pb-28 sm:pb-24">
-              {/* every page says what it is for, once, at its top (push D2: `lib/page-purpose.ts`); the landing and
-                  Where to sell draw theirs under their first answer instead (`drawnByPage`, D2's check) */}
-              <PagePurpose />
-              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-              <Outlet />
-            </main>
-            <FooterNote />
-            <BottomNav />
-          </div>
-        </CrisisOnScreenScope>
+          <HeldPointScope />
+          <TopNav />
+          <AccountNotices />
+          <main className="flex-1 pb-20 sm:pb-24">
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </main>
+          <FooterNote />
+          <BottomNav />
+        </div>
       </I18nProvider>
     </QueryClientProvider>
   );

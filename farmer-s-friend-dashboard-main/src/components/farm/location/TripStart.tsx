@@ -226,7 +226,7 @@ export function KeepAgain({
   };
   return (
     <div
-      className="space-y-2 rounded-2xl border-2 border-warning/50 bg-warning-soft p-3"
+      className="space-y-2 rounded-2xl border-2 border-amber-500/40 bg-amber-500/5 p-3"
       data-testid="trip-keep-again"
     >
       <p role="status" className="text-sm font-semibold text-foreground">

@@ -1,4 +1,4 @@
-import { Check, Loader2, RefreshCw } from "lucide-react";
+import { ArrowRight, Check, Loader2, RefreshCw } from "lucide-react";
 import { useContext, useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 
 import { TalukaSelect } from "@/components/farm/aiaic/TalukaSelect";
@@ -107,6 +107,7 @@ function NextButton({ onClick, testid }: { onClick: () => void; testid: string }
       className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-lg font-extrabold text-primary-foreground shadow-md hover:bg-primary/90"
     >
       {t("aiaic.store.step.next")}
+      <ArrowRight aria-hidden className="size-5" />
     </button>
   );
 }
@@ -148,7 +149,7 @@ function ListState<T>({
         <button
           type="button"
           onClick={read.onRetry}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-destructive px-4 text-base font-bold text-destructive-foreground"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-destructive px-4 text-sm font-bold text-destructive-foreground"
         >
           <RefreshCw aria-hidden className="size-4" />
           {t("aiaic.retry")}

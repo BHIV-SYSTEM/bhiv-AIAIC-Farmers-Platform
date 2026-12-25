@@ -35,7 +35,7 @@ import { ConfidenceLine, WholeFigures } from "./storage/StorageTiles";
  */
 const TONE = {
   good: "border-primary bg-primary/10 text-primary",
-  warn: "border-warning/60 bg-warning-soft text-foreground",
+  warn: "border-amber-500/60 bg-amber-50 text-amber-900",
   neutral: "border-border bg-muted text-foreground",
 } as const;
 
@@ -59,7 +59,7 @@ function Marks({ w }: { w: StorageWarehouse }) {
         </span>
       ) : null}
       {half ? (
-        <span className="inline-flex items-center gap-1 rounded-full border border-family-storage/50 bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">
+        <span className="inline-flex items-center gap-1 rounded-full border border-sky-600/40 bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-900">
           <Warehouse className="size-3.5" aria-hidden="true" />
           {half}
         </span>
@@ -116,7 +116,9 @@ export function StorageCardBody({
       lang={card.lang}
       aria-label={t("aiaic.storage.title")}
     >
-      <p className="text-xs font-bold text-muted-foreground">{t("aiaic.storage.title")}</p>
+      <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+        {t("aiaic.storage.title")}
+      </p>
       <div className="flex flex-wrap items-center gap-2">
         <span
           className={cn(
@@ -140,7 +142,7 @@ export function StorageCardBody({
           {keyAssumed.map((a) => (
             <li
               key={a.code}
-              className="rounded-full border border-warning/50 bg-warning-soft px-2 py-0.5 text-xs font-semibold text-foreground"
+              className="rounded-full border border-amber-500/50 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900"
             >
               {a.text}
             </li>
@@ -215,7 +217,7 @@ export function StorageCardBody({
         />
       ) : null}
       {v.uncalibrated ? (
-        <p className="text-xs font-semibold text-warning">{v.uncalibrated}</p>
+        <p className="text-xs font-semibold text-amber-800">{v.uncalibrated}</p>
       ) : null}
       {unfolded ? null : (
         <button

@@ -104,7 +104,7 @@ export function PaymentStatusStepper({ order, className = "" }: PaymentStatusSte
 
         {/* Demo / Sandbox Tag */}
         {order.isSandboxDemo && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/50 bg-warning-soft px-3 py-1 text-xs font-bold text-foreground w-fit">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-700 dark:text-amber-300 w-fit">
             <AlertTriangle className="size-3.5 shrink-0" />
             <span>{t("common.demoSandbox")}</span>
           </span>
@@ -135,7 +135,9 @@ export function PaymentStatusStepper({ order, className = "" }: PaymentStatusSte
             >
               <div>
                 <div className="flex items-center justify-between gap-1.5">
-                  <span className="text-xs font-bold text-muted-foreground">Step {idx + 1}</span>
+                  <span className="text-[11px] font-bold text-muted-foreground uppercase">
+                    Step {idx + 1}
+                  </span>
                   {step.isCompleted ? (
                     <CheckCircle2 className="size-4 text-primary shrink-0" />
                   ) : step.isActive ? (
@@ -171,7 +173,7 @@ export function PaymentStatusStepper({ order, className = "" }: PaymentStatusSte
                 </p>
               </div>
 
-              <p className="mt-2 text-xs text-muted-foreground leading-tight border-t border-border/40 pt-2">
+              <p className="mt-2 text-[11px] text-muted-foreground leading-tight border-t border-border/40 pt-2">
                 {step.detail}
               </p>
             </div>

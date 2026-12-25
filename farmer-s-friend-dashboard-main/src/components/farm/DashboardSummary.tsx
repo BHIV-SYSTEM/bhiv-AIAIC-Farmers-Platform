@@ -98,7 +98,7 @@ export function DashboardSummary({
     >
       <div className="flex items-center gap-2.5 sm:gap-3">
         <LayoutDashboard aria-hidden className="size-6 text-primary sm:size-7" strokeWidth={2.25} />
-        <h2 className="text-sm font-bold text-muted-foreground sm:text-lg">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-muted-foreground sm:text-lg">
           {t("dashboard.title")}
         </h2>
       </div>

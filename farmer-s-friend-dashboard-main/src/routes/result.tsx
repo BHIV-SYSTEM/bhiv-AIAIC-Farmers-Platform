@@ -357,7 +357,9 @@ function ResultAnswer() {
             {/* Confirmed Important Guidance Note */}
             {farmerAdviceQuery.data?.important ? (
               <div className="rounded-2xl border-2 border-warning/50 bg-warning-soft p-4 text-xs font-semibold text-warning-foreground leading-relaxed">
-                <span className="font-bold block mb-0.5">{t("result.important")}</span>
+                <span className="font-bold uppercase tracking-wider block mb-0.5">
+                  {t("result.important")}
+                </span>
                 {farmerAdviceQuery.data.important}
               </div>
             ) : null}
@@ -472,7 +474,7 @@ function ResultAnswer() {
                   if (!result.ok) {
                     return (
                       <section key={result.service} aria-label={t(`service.${result.service}`)}>
-                        <h2 className="mb-2 text-lg font-bold text-muted-foreground">
+                        <h2 className="mb-2 text-lg font-bold uppercase tracking-wide text-muted-foreground">
                           {t(`service.${result.service}`)}
                         </h2>
                         <FailureBlock reason={result.reason} action={retryButton} />
@@ -493,7 +495,7 @@ function ResultAnswer() {
                     );
                     return (
                       <section key={result.service} aria-label={t(`service.${result.service}`)}>
-                        <h2 className="mb-2 text-lg font-bold text-muted-foreground">
+                        <h2 className="mb-2 text-lg font-bold uppercase tracking-wide text-muted-foreground">
                           {t(`service.${result.service}`)}
                         </h2>
                         <StateBlock

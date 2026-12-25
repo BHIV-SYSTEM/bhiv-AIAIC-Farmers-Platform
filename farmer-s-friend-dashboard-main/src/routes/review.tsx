@@ -152,7 +152,7 @@ function ReviewPacket() {
                 key={result.service}
                 className="rounded-3xl border-2 border-border bg-card p-4 min-w-0"
               >
-                <h2 className="text-base sm:text-lg font-bold text-muted-foreground break-words">
+                <h2 className="text-base sm:text-lg font-bold uppercase tracking-wide text-muted-foreground break-words">
                   {t("review.service")}: {t(`service.${result.service}`)} ({result.service})
                 </h2>
                 <p className="mt-1 text-sm sm:text-base text-muted-foreground break-words">
@@ -170,7 +170,7 @@ function ReviewPacket() {
       </div>
 
       <section className="mt-8">
-        <h2 className="text-base sm:text-lg font-bold text-muted-foreground">
+        <h2 className="text-base sm:text-lg font-bold uppercase tracking-wide text-muted-foreground">
           {t("review.plant")}
         </h2>
         {plant ? (
@@ -183,7 +183,9 @@ function ReviewPacket() {
       </section>
 
       <section className="mt-8">
-        <h2 className="text-lg font-bold text-muted-foreground">{t("review.feedback.shared")}</h2>
+        <h2 className="text-lg font-bold uppercase tracking-wide text-muted-foreground">
+          {t("review.feedback.shared")}
+        </h2>
         {feedback.length ? (
           <ul className="mt-2 space-y-2">
             {feedback.map((entry) => (

@@ -143,7 +143,7 @@ function QueryPage() {
                 {t("aiaic.help.write_again")}
               </span>
               <textarea
-                className="w-full rounded-2xl border-2 border-input bg-card px-4 py-3 text-lg"
+                className="w-full rounded-2xl border-2 border-border bg-card px-4 py-3 text-lg"
                 rows={3}
                 maxLength={2000}
                 value={text}
@@ -162,8 +162,7 @@ function QueryPage() {
             <button
               type="submit"
               disabled={write.isPending || !text.trim()}
-              data-primary="true"
-              className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-soil bg-turmeric px-4 py-3 text-lg font-extrabold text-soil disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-lg font-extrabold text-primary-foreground disabled:opacity-60"
             >
               <Send className="size-5" aria-hidden />
               {write.isPending ? t("aiaic.account.busy") : t("aiaic.help.send")}

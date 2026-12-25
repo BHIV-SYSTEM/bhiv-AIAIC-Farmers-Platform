@@ -5,6 +5,7 @@ import {
   AlertCircle,
   Building2,
   Calendar,
+  ChevronRight,
   ClipboardList,
   Database,
   Filter,
@@ -79,7 +80,7 @@ function LocalListingsPage() {
 
         <Link
           to="/listing/new"
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground hover:bg-primary/90 sm:w-auto sm:min-h-14 sm:rounded-2xl sm:px-5 sm:text-lg"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground shadow hover:bg-primary/90 sm:w-auto sm:min-h-14 sm:rounded-2xl sm:px-5 sm:text-lg"
         >
           <PlusCircle className="size-5 shrink-0" />
           <span>{t("listing.action.listProduce")}</span>
@@ -143,7 +144,7 @@ function LocalListingsPage() {
             <button
               type="button"
               onClick={() => query.refetch()}
-              className="mt-4 rounded-xl bg-destructive px-4 py-2 text-base font-bold text-destructive-foreground hover:opacity-90"
+              className="mt-4 rounded-xl bg-destructive px-4 py-2 text-sm font-bold text-destructive-foreground hover:opacity-90"
             >
               {t("result.retry")}
             </button>
@@ -159,7 +160,7 @@ function LocalListingsPage() {
             </p>
             <Link
               to="/listing/new"
-              className="mt-6 flex min-h-14 items-center gap-2 rounded-2xl bg-primary px-6 text-lg font-bold text-primary-foreground hover:bg-primary/90"
+              className="mt-6 flex min-h-14 items-center gap-2 rounded-2xl bg-primary px-6 text-lg font-bold text-primary-foreground shadow hover:bg-primary/90"
             >
               <PlusCircle className="size-5" />
               <span>{t("listing.create.title")}</span>
@@ -193,7 +194,7 @@ function ListingCard({ listing }: { listing: ProduceListing }) {
             </span>
             <span
               className={cn(
-                "rounded-full px-2 py-0.5 text-xs font-extrabold",
+                "rounded-full px-2 py-0.5 text-xs font-extrabold uppercase",
                 listing.status === "ACTIVE"
                   ? "bg-success-soft text-foreground border border-primary/30"
                   : listing.status === "MATCHED" || listing.status === "ORDERED"
@@ -226,7 +227,7 @@ function ListingCard({ listing }: { listing: ProduceListing }) {
         </div>
 
         <div className="flex flex-col sm:items-end">
-          <span className="text-sm font-semibold text-muted-foreground">
+          <span className="text-[11px] font-semibold text-muted-foreground sm:text-xs">
             {t("financial.grossValue")}
           </span>
           <span className="text-xl font-black text-foreground sm:text-2xl">
@@ -286,6 +287,7 @@ function ListingCard({ listing }: { listing: ProduceListing }) {
           className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-primary/40 bg-card px-4 text-sm font-bold text-primary sm:min-h-12 sm:w-auto sm:text-base"
         >
           <span>{t("aiaic.lots.details")}</span>
+          <ChevronRight className="size-4" />
         </Link>
 
         <button
@@ -294,6 +296,7 @@ function ListingCard({ listing }: { listing: ProduceListing }) {
           className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground shadow-sm hover:bg-primary/90 sm:min-h-12 sm:w-auto sm:text-base"
         >
           <span>{t("listing.viewMatches")}</span>
+          <ChevronRight className="size-4" />
         </button>
       </div>
     </div>
