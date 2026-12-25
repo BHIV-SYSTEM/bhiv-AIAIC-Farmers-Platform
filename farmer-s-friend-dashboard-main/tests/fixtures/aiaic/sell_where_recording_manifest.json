@@ -1,0 +1,121 @@
+{
+  "_about": "AIAIC's answers to her where-to-sell question, recorded by tests/tools/record_her_sell_where_answers.py from a git archive of the AIAIC commit below; each file's sha256 is of its bytes as written (LF).",
+  "aiaic_commit": "4e6ed4223ab3b94c28e057fae6ce7da0dbb50329",
+  "recorded_at": "2026-12-24T09:46:11+00:00",
+  "database": "aiaic_p5_test (a *_test database: AIAIC's schema and the committed price slice)",
+  "price_clock": "2026-09-29",
+  "files": {
+    "sell_where_her_banana_nanded_250_en.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "her limit widened to 250 km by the page's one button: the nearest mandi that reported is compared",
+      "sha256": "12d85c33162de95d47c6bb8cd11c63acff8a2e633027b53b46f1f9e69ae8f585",
+      "bytes": 33065
+    },
+    "sell_where_her_banana_nanded_en.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "no mandi within her limit reported a price: no list, AIAIC's reason",
+      "sha256": "0e6145f8c5ceea5915c5d8066d680fd7ae1580e868049b0e5c1d0c94a144b88c",
+      "bytes": 4985
+    },
+    "sell_where_her_banana_nanded_mr.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "no mandi within her limit reported a price, in Marathi: the nearest that did, and the one wider limit offered",
+      "sha256": "3925d2f190e64af722aa5c585373d3b696a23af5965bd6e50f2544abb700b0e2",
+      "bytes": 6218
+    },
+    "sell_where_her_crisis_mr.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "words of distress with the question: AIAIC's crisis answer, no advice",
+      "sha256": "778cb93a30d9d8286803daba3baba2dab29fcf6046f02e47a6c2276f8c31eef1",
+      "bytes": 4901
+    },
+    "sell_where_her_onion_ahilyanagar_en.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "a market where many mandis pay alike: more listed, the engine's break-even lines",
+      "sha256": "59e39d1d4390d9defeb8c494baa066cc693be7b122a990bfd545edf994d8b3df",
+      "bytes": 106255
+    },
+    "sell_where_her_onion_dhule_mr.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "a nearer mandi with no price that day for this variety (the chart says it, no dot), the engine's break-even lines",
+      "sha256": "6fee22cc28bf0d472e747b32db0dac024f54f9c87b45a9de76c1387a6a1cf996",
+      "bytes": 105010
+    },
+    "sell_where_her_onion_nashik_25q_en.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "her own quantity (25 quintals): what she keeps is worked out for it, not assumed",
+      "sha256": "0697de1bab278846604a4bfa0641e8d22ef541472d3a63d4daa292968c6c45e8",
+      "bytes": 92802
+    },
+    "sell_where_her_onion_nashik_en.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "her page's first answer: a few mandis listed, most held back, her nearest mandi named",
+      "sha256": "d3a12720fe4fa0049a61bd02105c7072d40d4cee6d9e5d212c098e785cf43073",
+      "bytes": 92905
+    },
+    "sell_where_her_onion_nashik_hi.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "the same answer in Hindi",
+      "sha256": "1f62d93115fb8afe3ffbb0c186f47a9e77f4b3a2056452673758db6b75878cef",
+      "bytes": 101802
+    },
+    "sell_where_her_onion_nashik_mr.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "the same answer in Marathi",
+      "sha256": "b2c969d93c996f856d5d80cfc6ed89454a3bb0cd2400cea1d65f20fd913d5a1e",
+      "bytes": 105623
+    },
+    "sell_where_her_onion_nashik_niphad_en.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "her taluka given (Niphad): the list measures from its main town, its nearest mandi Lasalgaon's, the start said",
+      "sha256": "01e7b4f180c8a4f891b53fc6aa7c61321c81ede2857065b27b39160d1bc37bf5",
+      "bytes": 94572
+    },
+    "sell_where_her_onion_nashik_niphad_mr.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "the same in Marathi: the start said with the taluka's own name",
+      "sha256": "bbedda187f787f92deab380b844496caa10fb6af6a8003e7efff0fd92d48ab0d",
+      "bytes": 107117
+    },
+    "sell_where_her_onion_sambhajinagar_en.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "the answer's mandi (prices compared) differs from the mandi that leaves her the most after AIAIC's trip estimate",
+      "sha256": "b2ea50d9eb9bfebbbc7ccc0351695f6c04cdc46834193e531c97f819e6fab24b",
+      "bytes": 78981
+    },
+    "sell_where_her_soybean_betul_hi.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "Madhya Pradesh in Hindi: a nearer mandi that reported only on another day",
+      "sha256": "919e7326048b60606760dbb361757ba1cfb32e6847e8c199c68040cc26336113",
+      "bytes": 115403
+    },
+    "sell_where_her_tomato_nashik_1q_en.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "one quintal: no mandi leaves her anything after AIAIC's trip estimate, the answer's own mandi included; said first",
+      "sha256": "7f177688071f3416ef26fdee5bc8d818b6e2a1b895d83ac9a7e62176493762bb",
+      "bytes": 60369
+    },
+    "sell_where_her_tomato_nashik_2q_mr.json": {
+      "route": "POST /farmer/sell-where",
+      "status": 200,
+      "scene": "two quintals, in Marathi: the answer's own mandi leaves her nothing while another leaves her something",
+      "sha256": "241e0f1a25237fd0bbc4fcfd297fe69a4784e52411ada4a490a2cb2403d7013f",
+      "bytes": 74922
+    }
+  }
+}
