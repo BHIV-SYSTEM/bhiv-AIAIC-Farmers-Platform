@@ -202,12 +202,14 @@ function SignalLine({ item }: { item: SignalItem }) {
           : "border-border bg-muted/40 text-foreground",
       )}
     >
+      {/* a caution says "Careful" in words beside its mark, never the mark alone (push 6's walk, its critique C1: only the
+          word is carried; the box, the mark and the line of whose, source and date stay as this page drew them) */}
       {caution ? (
         <>
           <span aria-hidden className="mr-1 font-extrabold">
             !
           </span>
-          <span className="sr-only">{t("aiaic.signals.caution")} </span>
+          <span className="mr-1 font-extrabold">{t("aiaic.fact.careful")}</span>
         </>
       ) : null}
       <span>{item.sentence}</span>

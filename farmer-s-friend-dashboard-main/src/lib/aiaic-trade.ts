@@ -1491,8 +1491,14 @@ export type StorageWarehouse = {
   record?: StorageRecord | null;
 };
 
-/** What a warehouse's or a cold store's record is and when it was read (push 6, item 8; contract section 49.3). */
-export type StorageRecord = { from: string | null; date: string | null; text: string | null };
+/** What a warehouse's or a cold store's record is and when it was read (push 6, item 8; contract section 49.3). A cold
+ *  store's record also names the year the project was sanctioned (`year_sanctioned`), which its sentence says. */
+export type StorageRecord = {
+  from: string | null;
+  date: string | null;
+  text: string | null;
+  year_sanctioned?: string | null;
+};
 
 /** AIAIC's storage verdict card: store or sell now, and the nearest public warehouses by name (section 21). */
 /** How sure AIAIC is of a verdict: its band, the farmer's word for it and a sentence for each reason, in the language asked. */

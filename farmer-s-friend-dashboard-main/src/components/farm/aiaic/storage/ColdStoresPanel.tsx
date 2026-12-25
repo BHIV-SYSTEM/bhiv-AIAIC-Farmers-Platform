@@ -12,7 +12,8 @@ import { KindAndRecord } from "../StorageVerdictCard";
  * source stay beside the list. Every sentence is AIAIC's; a name stays as its owner wrote it.
  *
  * Push 6, item 8: each row says it is a cold store, in AIAIC's words beside the mark, and its record (the government's
- * cold-chain list and the day it was read). Its size, where it is and its year stay on one line as before.
+ * cold-chain list and the day it was read). Its size, where it is and its year stay on one line as before; its year only
+ * where the record line does not already say it (push 6's walk, its critique C3: AIAIC writes both from one field).
  */
 export function ColdStoresPanel({ cold }: { cold: StorageColdStores | null | undefined }) {
   const { t } = useI18n();
@@ -48,9 +49,22 @@ export function ColdStoresPanel({ cold }: { cold: StorageColdStores | null | und
                 typeText={r.storage_type_text}
                 recordText={r.record?.text}
                 testid="store-cold-kind"
+                className="text-sm text-foreground"
               />
               <p className="text-sm text-foreground/80">
-                {[r.capacity_text, r.where_text, r.year_text].filter(Boolean).join(" · ")}
+                {[
+                  r.capacity_text,
+                  r.where_text,
+                  // the year said once: AIAIC's record line above names the year the project was sanctioned when its
+                  // record holds that same year, so the year stands here only where no such record line is drawn
+                  r.record?.text &&
+                  r.record.year_sanctioned &&
+                  r.record.year_sanctioned === r.year_sanctioned
+                    ? null
+                    : r.year_text,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </p>
             </li>
           ))}

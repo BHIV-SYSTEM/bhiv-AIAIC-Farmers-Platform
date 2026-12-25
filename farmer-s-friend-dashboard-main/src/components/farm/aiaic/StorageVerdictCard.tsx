@@ -53,7 +53,10 @@ const toneOf = (tone: string | undefined) =>
  * DRY OR COLD, AND WHERE ITS RECORD COMES FROM (push 6, item 8; AIAIC's contract section 49.3): a warehouse says whether it
  * is a dry store (a godown) or a cold store, or that its list does not say, in AIAIC's words beside its mark; and its
  * record (CWC's tariff and the day it took effect, MSWC's own pages and the day they were read, WDRA's list and its day).
- * Drawn as the card's other facts are (a small mark beside the words), the mark in her storage page's green.
+ * Drawn as the card's other facts are (a small mark beside the words), the mark in her storage page's green, AT THE SIZE
+ * OF THE FACTS BESIDE IT (push 6's walk, its critique C2): drawn larger, the same sentence in every row of the list was
+ * each row's loudest line, louder than the warehouse's own name and price. So the lines take their size and colour from
+ * where they stand (`className`: the chosen warehouse's facts, a cold store's; a listed row's are its own small facts).
  */
 const KIND_MARK = { dry: Warehouse, cold: Snowflake } as const;
 
@@ -62,27 +65,27 @@ export function KindAndRecord({
   typeText,
   recordText,
   testid = "storage-kind",
+  className = "",
 }: {
   type?: string | null | undefined;
   typeText?: string | null | undefined;
   recordText?: string | null | undefined;
   testid?: string;
+  /** the size and colour of the facts beside it, where its place does not already give them */
+  className?: string;
 }) {
   if (!typeText && !recordText) return null;
   const Mark = type === "dry" || type === "cold" ? KIND_MARK[type] : CircleHelp;
   return (
-    <div className="space-y-1" data-testid={testid} data-kind={type ?? undefined}>
+    <div className={cn("space-y-1", className)} data-testid={testid} data-kind={type ?? undefined}>
       {typeText ? (
-        <p className="flex items-start gap-2 text-base font-semibold text-foreground">
-          <Mark className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+        <p className="flex items-start gap-2 font-semibold">
+          <Mark className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           <span className="min-w-0 break-words">{typeText}</span>
         </p>
       ) : null}
       {recordText ? (
-        <p
-          className="flex items-start gap-2 text-sm text-foreground"
-          data-testid={`${testid}-record`}
-        >
+        <p className="flex items-start gap-2" data-testid={`${testid}-record`}>
           <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <span className="min-w-0 break-words">{recordText}</span>
         </p>
@@ -253,6 +256,7 @@ export function StorageCardBody({
             typeText={w.storage_type_text}
             recordText={w.record?.text}
             testid="storage-chosen-kind"
+            className="text-sm text-foreground"
           />
           <Marks w={w} />
         </div>

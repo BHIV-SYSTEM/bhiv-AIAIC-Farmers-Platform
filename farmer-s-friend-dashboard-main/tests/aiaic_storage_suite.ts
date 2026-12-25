@@ -542,7 +542,13 @@ test("S14 cold stores: headline, rows, how many not named, the rate that does no
   assert.equal([...html.matchAll(/data-testid="store-cold-row"/g)].length, cold.near.length);
   for (const r of cold.near) {
     ok(html.includes(esc(r.name)), r.name);
-    for (const part of [r.capacity_text, r.where_text, r.year_text])
+    // the year said once (push 6's walk, its critique C3; the push 6 suite's PS22): by AIAIC's record line where that
+    // record names the same sanction year, else by the year line
+    const yearSaid =
+      r.record?.text && r.record.year_sanctioned && r.record.year_sanctioned === r.year_sanctioned
+        ? r.record.text
+        : r.year_text;
+    for (const part of [r.capacity_text, r.where_text, yearSaid])
       ok(html.includes(esc(part ?? "?")), `${part}`);
   }
   const order = [cold.not_named_text, cold.rate_text, cold.caveat, cold.source].map((s) =>

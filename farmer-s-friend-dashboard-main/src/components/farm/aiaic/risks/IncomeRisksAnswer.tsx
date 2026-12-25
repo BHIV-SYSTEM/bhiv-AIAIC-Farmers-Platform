@@ -23,6 +23,12 @@ import { useI18n } from "@/lib/i18n";
  * IN HER EARLIER LOOK (push 6 rebuilt on her live app, 26 Dec 2026, the owner: "keep the old look"): "not checked" in her
  * caution box, as her answers say it; each group a card of its own with its mark in her green, as her storage answer's
  * cards are; each fact a line of the card (`FactLine`); what AIAIC does not hold, a card too.
+ *
+ * THE CROP'S STAGE, SAID BEFORE ANY RISK (push 6's walk, its critique C5; the agronomy review's B6-9): AIAIC holds neither
+ * the farmer's sowing date nor the crop's stage, and says so first in its list of what it does not hold, so that the rain
+ * and water lines are never read as a judgement on the farmer's field. Drawn with that list, at the foot of the page, the
+ * line came after the very lines it qualifies; it now stands under how many facts are held, before the groups, and the
+ * list below says the rest. Its words are AIAIC's (its code `crop_stage`); nothing is added or left out.
  */
 
 const GROUP_MARK: Record<string, LucideIcon> = {
@@ -34,6 +40,8 @@ const GROUP_MARK: Record<string, LucideIcon> = {
 
 export function IncomeRisksAnswer({ risks }: { risks: IncomeRisks }) {
   const { t } = useI18n();
+  const stage = risks.not_held.find((n) => n.key === "crop_stage") ?? null;
+  const notHeld = risks.not_held.filter((n) => n !== stage);
   return (
     <div className="space-y-5" lang={risks.lang} data-testid="risks-answer">
       <div className="space-y-2">
@@ -60,6 +68,15 @@ export function IncomeRisksAnswer({ risks }: { risks: IncomeRisks }) {
         {risks.held !== null && risks.of !== null ? (
           <p className="text-base font-bold text-foreground" data-testid="risks-held">
             {t("aiaic.risks.held", { held: risks.held, of: risks.of })}
+          </p>
+        ) : null}
+        {stage ? (
+          <p
+            className="break-words border-l-4 border-primary/60 py-1 pl-3 text-base font-semibold text-foreground"
+            data-testid="risks-crop-stage"
+            data-key={stage.key}
+          >
+            {stage.sentence}
           </p>
         ) : null}
       </div>
@@ -90,7 +107,7 @@ export function IncomeRisksAnswer({ risks }: { risks: IncomeRisks }) {
         );
       })}
 
-      {risks.not_held.length ? (
+      {notHeld.length ? (
         <section
           aria-labelledby="risks-not-held-title"
           className="space-y-2 rounded-3xl border-2 border-border bg-card p-4 sm:p-5"
@@ -103,7 +120,7 @@ export function IncomeRisksAnswer({ risks }: { risks: IncomeRisks }) {
             {risks.not_held_title ?? t("aiaic.risks.not_held")}
           </h3>
           <ul className="space-y-2">
-            {risks.not_held.map((n) => (
+            {notHeld.map((n) => (
               <li
                 key={n.key}
                 className="break-words border-l-4 border-border py-1 pl-3 text-base text-foreground"
