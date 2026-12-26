@@ -5099,6 +5099,52 @@ function suite(app: App, window: Window & typeof globalThis) {
       }
   });
 
+  // ============================================================================================ TD42
+
+  test("TD42 her tasks and a person stay where they were: her day at a glance (push 6, item 9) is drawn after them, the page's last section, signed in with a farm kept and as a guest with none (push 6's check, P6LB-5: drawn between her records and her tasks, its 3,500 px put 'Choose what to do' four phone screens down)", async () => {
+    for (const [what, signedIn, trade] of [
+      ["signed in, a farm kept", true, JOURNEY],
+      ["a guest, no farm kept", false, EMPTY],
+    ] as const) {
+      window.localStorage.clear();
+      if (signedIn)
+        window.localStorage.setItem(
+          "aiaic.farm",
+          JSON.stringify({ region: "Nashik", crop: "onion", state: "mh" }),
+        );
+      const p = await mount("en", screenOf(trade), { signedIn, keep: true });
+      try {
+        await ready(p);
+        await waitFor(() => p.q('[data-testid="today-brief"]'), `${what}: her day at a glance`);
+        const today = p.q('[data-testid="today"]') as Element;
+        const order = [
+          ...today.querySelectorAll(
+            '[data-testid="today-mine"], [data-testid="today-guest"], [data-testid="today-tasks"], [data-testid="today-person"], [data-testid="today-brief"]',
+          ),
+        ].map((e) => e.getAttribute("data-testid"));
+        assert.deepEqual(
+          order,
+          [signedIn ? "today-mine" : "today-guest", "today-tasks", "today-person", "today-brief"],
+          `${what}: her records, her tasks, a person, then her day at a glance`,
+        );
+        const last = today.lastElementChild;
+        assert.equal(
+          last?.getAttribute("data-testid"),
+          "today-brief",
+          `${what}: the page's last section`,
+        );
+        const choose = today.querySelector("#today-choose-title");
+        ok(choose, `${what}: "Choose what to do"`);
+        ok(
+          (choose!.compareDocumentPosition(last!) & 4) /* DOCUMENT_POSITION_FOLLOWING */ !== 0,
+          `${what}: "Choose what to do" comes before her day at a glance`,
+        );
+      } finally {
+        await p.unmount();
+      }
+    }
+  });
+
   return learn;
 }
 

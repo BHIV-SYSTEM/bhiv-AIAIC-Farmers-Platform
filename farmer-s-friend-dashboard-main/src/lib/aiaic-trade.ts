@@ -1684,10 +1684,20 @@ export type StorageStartMonth = {
   why_not: { code: string; text: string | null } | null;
   record: {
     text: string | null;
+    /** the table's own title, as AIAIC names it (English in every language: named in AIAIC's `english_only`) */
     source: string | null;
+    /** the same source in her language, saying whose the years are (push 6's check, P6LB-7) */
+    source_text?: string | null;
+    /** whose the record is: `state` (the whole state's years), and those words in her language */
+    grain?: string | null;
+    grain_text?: string | null;
     first_year: number | null;
     last_year: number | null;
     horizons: StorageStartHorizon[];
+    /** beside the figures (P6LB-1): they are the mandi price's change only, nothing taken off */
+    price_only?: { text: string | null } | null;
+    /** a crop that shrinks: what it loses in store, by the published figure or that none is held; null for a dry crop */
+    loss?: { kind: string; value: string | null; text: string | null } | null;
   } | null;
   record_why_not: { code: string; text: string | null } | null;
   note: string | null;

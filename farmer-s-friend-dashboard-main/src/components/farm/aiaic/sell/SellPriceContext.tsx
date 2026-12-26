@@ -21,6 +21,22 @@ import { wholeRupees } from "../storage/storage-chart";
  * storage page's own chart card, stand right after it, as they stand on the storage page.
  */
 
+/**
+ * A POOL'S SOURCE IN HER WORDS (push 6's check, P6LB-4, 26 Dec 2026): AIAIC sends each pool's dataset as its own English
+ * description (`places/price_ranges.py` SOURCE), not a publisher's title, so on her Marathi and Hindi screens it read in
+ * English. Said from her word table where it holds the dataset (the dashboard's own rule, its `SOURCE_WORDS`), as her
+ * selling board says the same source; a dataset her table does not hold is said as AIAIC sent it.
+ */
+const POOL_SOURCE_WORDS: Record<string, string> = {
+  'Agmarknet daily mandi prices (data.gov.in "Variety-wise Daily Market Prices" archives)':
+    "aiaic.src.agmarknet_daily_prices",
+};
+
+function poolSource(t: (key: string) => string, dataset: string): string {
+  const key = POOL_SOURCE_WORDS[dataset];
+  return key ? t(key) : dataset;
+}
+
 function Pool({ pool, lang }: { pool: SellPool | null; lang: string }) {
   const { t } = useI18n();
   if (!pool) return null;
@@ -115,7 +131,7 @@ function Pool({ pool, lang }: { pool: SellPool | null; lang: string }) {
       ) : null}
       {pool.source ? (
         <p className="break-words text-sm text-muted-foreground" data-testid="sell-averages-source">
-          {t("aiaic.sellwhere.averages.source", { source: pool.source.dataset })}
+          {t("aiaic.sellwhere.averages.source", { source: poolSource(t, pool.source.dataset) })}
         </p>
       ) : null}
     </div>

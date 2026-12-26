@@ -76,7 +76,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * HER GUIDED HOME, `/today` (the Crowe Group EOD task, 16 Nov 2026, work package 1; her day at a glance since push 6,
- * item 9, `TodayBrief`: AIAIC's brief for the district and crop her phone keeps, after her records and before her tasks).
+ * item 9, `TodayBrief`: AIAIC's brief for the district and crop her phone keeps, the page's last section, after her tasks
+ * and a person: push 6's check, P6LB-5, 26 Dec 2026, so every part of the page she knew stays where it was).
  *
  * "What would you like to do today?": her sales and lots as AIAIC holds them now (`aiaic-today.ts`: the order, the
  * buyer's payment, the delivery and her money as four separate states, then her next step and whom the sale waits on),
@@ -960,10 +961,6 @@ export function TodayHome() {
         </section>
       )}
 
-      {/* her day at a glance for the district and crop her phone keeps (push 6, item 9): AIAIC's brief, after her own
-          records and before her tasks; with no farm kept, what to do and one press to the start */}
-      <TodayBrief farm={saved} />
-
       {/* her routine tasks, ranked: each opens the existing flow */}
       <section aria-labelledby="today-choose-title" className="mt-7">
         <h2 id="today-choose-title" className="font-extrabold text-foreground" style={H2}>
@@ -1106,6 +1103,12 @@ export function TodayHome() {
           </a>
         </div>
       </section>
+
+      {/* her day at a glance for the district and crop her phone keeps (push 6, item 9): AIAIC's brief, the page's last
+          section, after her tasks and a person (push 6's check, P6LB-5: drawn between her records and her tasks, its 3,500
+          px put "Choose what to do" about four phone screens down); with no farm kept, what to do and one press to the
+          start */}
+      <TodayBrief farm={saved} />
     </div>
   );
 }

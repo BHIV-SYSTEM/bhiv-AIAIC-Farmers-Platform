@@ -35,6 +35,12 @@
  *   - PS20 (C1): only the word is carried: a caution in her crop card says "Careful" beside its mark; the band, no-box
  *     and no-dot assertions held D2's look and are left out; whose figure, its source and its day are still each said;
  *   - PS21 (C2): the kind no louder than the facts is kept; C4's no-middle-dot assertions held D2's look: left out.
+ *
+ * PUSH 6'S CHECK, FIX ROUND 1 (26 Dec 2026; check_P6LB.md): her recordings asked again of AIAIC 13a0b3fb, whose storing
+ * month says what its figures are and whose risks answer says first that a district's water figure hides talukas that are
+ * not safe (AIAIC_COMMIT, PS19); PS4's source line, PS7's source and PS14's place on her Today page moved with the fixes
+ * (each said where it stands); PS24 (P6LB-1, P6LB-7), PS26 (P6LB-4) and PS27 (P6LB-5) new, and after PS15, in jsdom of
+ * their own, PS25 (P6LB-2). Each new rule fails on the code before it.
  */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -164,12 +170,20 @@ const says = (html: string, sentence: string | null | undefined, what: string) =
 };
 
 /** The real route's first paint, at an address, as this app's server writes it (the storage suite's way). */
-async function firstPaint(route: unknown, routePath: string, address: string): Promise<string> {
+async function firstPaint(
+  route: unknown,
+  routePath: string,
+  address: string,
+  { lang = "en" }: { lang?: Lang } = {},
+): Promise<string> {
   const root = createRootRoute({
     component: () =>
       createElement(QueryClientProvider, {
         client: new QueryClient(),
-        children: createElement(I18nProvider, { children: createElement(Outlet) }),
+        children: createElement(I18nProvider, {
+          initialLang: lang,
+          children: createElement(Outlet),
+        }),
       }),
   });
   const leaf = (route as { update: (o: unknown) => unknown }).update({
@@ -400,6 +414,10 @@ const AVERAGES = [
   "banana_nanded_250_en",
 ] as const;
 
+/** AIAIC's own English description of the price pools' dataset (`places/price_ranges.py` SOURCE), as its answers send it. */
+const AGMARKNET_DATASET =
+  'Agmarknet daily mandi prices (data.gov.in "Variety-wise Daily Market Prices" archives)';
+
 test("PS4 beside the day's price, her district's and her state's prices of the same days, as AIAIC counted them: each pool's period, average, highest and lowest (each at its mandi, on its day), where the day's price sits, its prices, mandis and days, its source; a pool AIAIC withheld said in AIAIC's words with no figure; the months and years from AIAIC's history (en, mr, hi)", async () => {
   const { sellWhereShown, sellDay } = await sellLib();
   const { SellPriceContext } = await averagesUi();
@@ -465,9 +483,14 @@ test("PS4 beside the day's price, her district's and her state's prices of the s
         assert.equal(count(part, "sell-averages-average"), 0, `${name}: no figure`);
       }
       if (pool["counts_text"]) says(part, pool["counts_text"], `${name}: ${scope}'s counts`);
+      // its source in her words where her word table holds AIAIC's dataset (push 6's check, P6LB-4: PS26), else as sent
       if (pool["source"])
         ok(
-          plain(partOf(part, "sell-averages-source")).includes(pool["source"]["dataset"]),
+          plain(partOf(part, "sell-averages-source")).includes(
+            pool["source"]["dataset"] === AGMARKNET_DATASET
+              ? (DICTS[lang]["aiaic.src.agmarknet_daily_prices"] ?? "?")
+              : pool["source"]["dataset"],
+          ),
           `${name}: ${scope}'s source`,
         );
     }
@@ -589,7 +612,11 @@ test("PS7 her storing month: twelve months to tap in her language, the one tappe
       says(rec, sm["record"]["text"], `${name}: the record`);
       for (const h of sm["record"]["horizons"] as Raw[])
         says(rec, h["text"], `${name}: after ${h["months"]} months`);
-      ok(plain(rec).includes(sm["record"]["source"]), `${name}: the record's source`);
+      // its source as AIAIC says it in her language, whose the years are (push 6's check, P6LB-7: PS24), else its title
+      ok(
+        plain(rec).includes(sm["record"]["source_text"] || sm["record"]["source"]),
+        `${name}: the record's source`,
+      );
     } else
       says(
         partOf(panel, "store-start-month-no-record"),
@@ -994,7 +1021,7 @@ test("PS13 her brief, drawn: AIAIC's 'not checked' line before any line, tile or
   }
 });
 
-test("PS14 the brief's door: GET /view/brief with only her state, district, crop and language, a crisis taking the page; her Today page draws it after her sale records and before her tasks, and with no farm kept says what to do with one press", async () => {
+test("PS14 the brief's door: GET /view/brief with only her state, district, crop and language, a crisis taking the page; her Today page draws it after her sale records, her tasks and a person (push 6's check, P6LB-5), and with no farm kept says what to do with one press", async () => {
   const good = recording("view_brief_onion_nashik_mh_en").answer;
   const crisis = recording("income_risks_her_crisis_mr").answer;
   await withAiaic(
@@ -1032,7 +1059,10 @@ test("PS14 the brief's door: GET /view/brief with only her state, district, crop
   const brief = home.indexOf("<TodayBrief farm={saved} />");
   ok(brief > 0, "her Today page draws it");
   ok(home.indexOf('data-testid="today-items"') < brief, "after her sale records");
-  ok(brief < home.indexOf('data-testid="today-tasks"'), "before her tasks");
+  // PUSH 6'S CHECK, P6LB-5: drawn before her tasks, its 3,500 px put "Choose what to do" four phone screens down; now the
+  // page's last section, every part she knew where it was (the first paint's order: PS27)
+  ok(home.indexOf('data-testid="today-tasks"') < brief, "after her tasks");
+  ok(home.indexOf('data-testid="today-person"') < brief, "after a person");
 });
 
 // ============================================================================== item 9: her weather page
@@ -1366,6 +1396,150 @@ test("PS23 the risks answer says first, before any risk, that AIAIC holds neithe
   ok(read === RISKS.length, `the answers read: ${read}`);
 });
 
+// ====================================================== push 6's check, fix round 1 (26 Dec 2026; check_P6LB.md)
+
+test("PS24 her storing month's record says, right under its lengths, that they are changes in the mandi price only (storage charges, weight and quality loss and the wait not taken off) and, for a crop that shrinks, what it loses by the published figure; its sentence and its source say the years are the whole state's (push 6's check, P6LB-1 and P6LB-7; en, mr, hi)", async () => {
+  const { StorageAnswer } = await storageUi();
+  let records = 0;
+  let shrinks = 0;
+  for (const [name, month] of MONTHS) {
+    const plan = recording(`storage_month_her_${name}`).answer;
+    const rec = (plan["start_month"] as Raw)["record"] as Raw | null;
+    if (!rec) continue; // a crop not offered for storing has no record, and says why (PS7)
+    records += 1;
+    const lang = plan["lang"] as Lang;
+    ok(rec["price_only"]?.["text"], `${name}: AIAIC says what the figures are`);
+    ok(rec["grain"] === "state" && rec["grain_text"], `${name}: AIAIC says whose the years are`);
+    ok(String(rec["text"]).includes(rec["grain_text"]), `${name}: in the record's own sentence`);
+    const html = page(
+      createElement(StorageAnswer, {
+        plan,
+        startMonth: month,
+        onStartMonth: () => undefined,
+      } as never),
+      lang,
+    );
+    const record = partOf(
+      partOf(html, "store-start-month", "store-public"),
+      "store-start-month-record",
+    );
+    const note = partOf(record, "store-start-month-price-only", "store-start-month-source");
+    says(note, rec["price_only"]["text"], `${name}: the mandi price only, nothing taken off`);
+    ok(
+      record.lastIndexOf('data-testid="store-start-month-horizon"') <
+        at(record, "store-start-month-price-only"),
+      `${name}: right under the lengths`,
+    );
+    ok(
+      /<div role="note"[^>]*data-testid="store-start-month-price-only"/.test(record),
+      `${name}: in the caution note her answers draw notes in`,
+    );
+    if (rec["loss"]) {
+      shrinks += 1;
+      says(partOf(note, "store-start-month-loss"), rec["loss"]["text"], `${name}: what it loses`);
+      if (rec["loss"]["value"])
+        ok(plain(note).includes(rec["loss"]["value"]), `${name}: the published figure`);
+    } else
+      assert.equal(count(note, "store-start-month-loss"), 0, `${name}: a dry crop, no shrink line`);
+    says(record, rec["text"], `${name}: the record, whose years it names`);
+    ok(
+      plain(partOf(record, "store-start-month-source")).includes(rec["source_text"]),
+      `${name}: its source in her words, whose`,
+    );
+    if (lang !== "en")
+      for (const text of [
+        rec["price_only"]["text"],
+        rec["loss"]?.["text"] ?? "",
+        rec["grain_text"],
+      ])
+        ok(!/[A-Za-z]/.test(text), `${name}: in her script: ${String(text).slice(0, 60)}`);
+  }
+  ok(
+    records >= 5 && shrinks >= 3,
+    `onion in en, mr and hi says what it loses (${records}, ${shrinks})`,
+  );
+});
+
+test("PS26 each price pool says its source in her words where her word table holds AIAIC's dataset, as her selling board says it; a dataset her table does not hold is said as AIAIC sent it (push 6's check, P6LB-4; en, mr, hi)", async () => {
+  const { sellWhereShown } = await sellLib();
+  const { SellPriceContext } = await averagesUi();
+  /** A pool's source line, as text: its own paragraph inside the pool's box. */
+  const sourceLine = (html: string, scope: "district" | "state") => {
+    const box = partOf(
+      html,
+      `sell-averages-${scope}`,
+      scope === "district" ? "sell-averages-state" : "sell-averages-method",
+    );
+    const from = box.indexOf('data-testid="sell-averages-source"');
+    if (from < 0) return null;
+    const rest = box.slice(from).replace(/^[^>]*>/, "");
+    return plain(rest.slice(0, rest.indexOf("</p>"))).trim();
+  };
+  const seen = new Set<string>();
+  for (const name of AVERAGES) {
+    const rec = recording(`sell_where_her_${name}`);
+    const lang = rec._recorded?.request["lang"] as Lang;
+    const shown = sellWhereShown(rec.answer, lang);
+    if (!shown.price_context) continue;
+    const html = page(
+      createElement(SellPriceContext, { context: shown.price_context, error: null }),
+      lang,
+    );
+    const words = DICTS[lang]["aiaic.src.agmarknet_daily_prices"] ?? "?";
+    for (const scope of ["district", "state"] as const) {
+      const pool = (rec.answer["price_context"] as Raw)[scope] as Raw;
+      if (!pool["source"]) continue;
+      assert.equal(pool["source"]["dataset"], AGMARKNET_DATASET, `${name}: AIAIC's dataset line`);
+      const source = sourceLine(html, scope) ?? "";
+      ok(
+        source.includes(words),
+        `${name}: ${scope}'s source in her words (${source.slice(0, 80)})`,
+      );
+      ok(!source.includes("data.gov.in"), `${name}: ${scope}: not AIAIC's English description`);
+      if (lang !== "en")
+        ok(!/[A-Za-z]/.test(source), `${name}: ${scope}: in her script (${source})`);
+      seen.add(lang);
+    }
+  }
+  assert.deepEqual([...seen].sort(), ["en", "hi", "mr"], "read in each language");
+  // a dataset her word table does not hold: said as AIAIC sent it, never left out
+  const shown = sellWhereShown(recording("sell_where_her_onion_nashik_en").answer, "en");
+  const pc = shown.price_context!;
+  const other = "A dataset her word table does not hold";
+  const context = {
+    ...pc,
+    district: { ...pc.district!, source: { ...pc.district!.source!, dataset: other } },
+  };
+  const html = page(createElement(SellPriceContext, { context, error: null }), "en");
+  ok((sourceLine(html, "district") ?? "").includes(other), "said as sent");
+});
+
+test("PS27 her Today page's first paint draws her tasks and a person before her day at a glance, so 'Choose what to do' is where it was and the brief follows as the page's last section (push 6's check, P6LB-5; en, mr, hi)", async () => {
+  const { Route } = await import("../src/routes/today");
+  for (const lang of LANGS) {
+    const html = await firstPaint(Route, "/today", "/today", { lang });
+    const choose = html.indexOf('id="today-choose-title"');
+    const tasks = at(html, "today-tasks");
+    const person = at(html, "today-person");
+    const brief = at(html, "today-brief");
+    ok(choose >= 0 && tasks > choose && person > tasks, `${lang}: her tasks, then a person`);
+    ok(
+      brief > person,
+      `${lang}: her day at a glance after them (${choose}, ${tasks}, ${person}, ${brief})`,
+    );
+    says(
+      html.slice(choose, tasks),
+      DICTS[lang]["aiaic.today.choose.title"],
+      `${lang}: "Choose what to do" in her words`,
+    );
+    assert.equal(
+      html.indexOf('data-testid="today-brief"', brief + 1),
+      -1,
+      `${lang}: her day at a glance drawn once`,
+    );
+  }
+});
+
 // ============================================================ the one press read in a browser's way (last)
 
 test("PS15 the lines to read before acting open on one press and close on the next (the button says how many, then Hide); on her Today page's brief as AIAIC answered it, every press at least 48 px with words and every word at least 16 px, before and after a press (en, mr, hi)", async () => {
@@ -1504,12 +1678,170 @@ test("PS15 the lines to read before acting open on one press and close on the ne
   }
 });
 
+test("PS25 the risks page, answered, says what it is for once: AIAIC's title, which names her crop and district, is its one heading and AIAIC's line its one line; the page's own title and line stand only while no answer is drawn (a crop her district's list does not hold, AIAIC not answering; the first paint: PS11) (push 6's check, P6LB-2; en, mr, hi)", async () => {
+  const g = globalThis as unknown as Record<string, any>;
+  if (typeof g["document"] === "undefined") {
+    // run alone (AIAIC_TEST_ONLY=PS25): jsdom's window as this process's globals, as PS15 makes them; after PS15, its own
+    const { JSDOM } = (await import("jsdom")) as unknown as {
+      JSDOM: new (html: string, o: Record<string, unknown>) => { window: Record<string, any> };
+    };
+    const dom = new JSDOM("<!doctype html><html><body></body></html>", {
+      url: "http://localhost/",
+    });
+    for (const k of Object.getOwnPropertyNames(dom.window)) {
+      if (k in g) continue;
+      try {
+        Object.defineProperty(g, k, { value: dom.window[k], configurable: true, writable: true });
+      } catch {
+        /* a name the global keeps */
+      }
+    }
+    for (const k of ["window", "document", "navigator", "localStorage", "sessionStorage"])
+      Object.defineProperty(g, k, {
+        value: k === "window" ? dom.window : dom.window[k],
+        configurable: true,
+        writable: true,
+      });
+  }
+  g["IS_REACT_ACT_ENVIRONMENT"] = true;
+  try {
+    const React = await import("react");
+    const { createRoot } = await import("react-dom/client");
+    const { risksOf } = await briefLib();
+    const { problem } = await import("../src/lib/aiaic-trade");
+    const { Route } = await import("../src/routes/risks");
+    /** The real /risks route, mounted with the farm her phone keeps and AIAIC's answer already read for it. */
+    const mountRisks = async (lang: Lang, read: unknown) => {
+      g["localStorage"].clear();
+      g["localStorage"].setItem(
+        "aiaic.farm",
+        JSON.stringify({ region: "Nashik", crop: "onion", state: "mh" }),
+      );
+      const queries = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+      queries.setQueryData(["aiaic-income-risks", "mh", lang, "nashik", "onion"], read);
+      const root = createRootRoute({
+        component: () =>
+          createElement(QueryClientProvider, {
+            client: queries,
+            children: createElement(I18nProvider, {
+              initialLang: lang,
+              children: createElement(Outlet),
+            }),
+          }),
+      });
+      const leaf = (Route as unknown as { update: (o: unknown) => unknown }).update({
+        id: "/risks",
+        path: "/risks",
+        getParentRoute: () => root,
+      } as never);
+      const inMemory = createRouter({
+        routeTree: root.addChildren([leaf as never]),
+        history: createMemoryHistory({ initialEntries: ["/risks"] }),
+      });
+      const box = g["document"].createElement("div");
+      g["document"].body.appendChild(box);
+      const r = createRoot(box);
+      await React.act(async () => {
+        await inMemory.load();
+        r.render(createElement(RouterProvider, { router: inMemory as never }));
+      });
+      // the farm her phone keeps is read once the page is on screen (its own effect): let it settle
+      await React.act(async () => {
+        await new Promise((done) => setTimeout(done, 0));
+      });
+      return {
+        box,
+        unmount: async () => {
+          await React.act(async () => r.unmount());
+          box.remove();
+        },
+      };
+    };
+    const ANSWERED = [
+      "places_income_risks_onion_nashik_mh_en",
+      "places_income_risks_onion_nashik_mh_mr",
+      "places_income_risks_onion_nashik_mh_hi",
+    ];
+    for (const name of ANSWERED) {
+      const raw = recording(name).answer;
+      const lang = raw["lang"] as Lang;
+      const p = await mountRisks(lang, { ok: true, data: risksOf(raw) });
+      try {
+        ok(p.box.querySelector('[data-testid="risks-answer"]'), `${name}: AIAIC's answer drawn`);
+        const h1 = [...p.box.querySelectorAll("h1")] as any[];
+        assert.equal(h1.length, 1, `${name}: one heading`);
+        assert.equal(
+          String(h1[0].textContent).trim(),
+          raw["title"],
+          `${name}: AIAIC's, naming crop and district`,
+        );
+        assert.equal(
+          count(p.box.innerHTML, "risks-intro"),
+          0,
+          `${name}: the page's own line not drawn too`,
+        );
+        const purposes = [...p.box.querySelectorAll('[data-testid="risks-purpose"]')] as any[];
+        assert.equal(purposes.length, 1, `${name}: one line of what it is for`);
+        assert.equal(
+          String(purposes[0].textContent).trim(),
+          raw["purpose"],
+          `${name}: AIAIC's line`,
+        );
+        ok(
+          !String(p.box.textContent).includes(DICTS[lang]["aiaic.risks.purpose"] ?? "?"),
+          `${name}: the page's own line of the same meaning is not beside it`,
+        );
+      } finally {
+        await p.unmount();
+      }
+    }
+    // no answer drawn: the page's own title and line, once, above what stands in the answer's place
+    for (const lang of LANGS)
+      for (const [what, read, id] of [
+        [
+          "a crop her district's list does not hold",
+          { ok: false, problem: problem("crop_not_offered_here") },
+          "risks-not-offered",
+        ],
+        ["AIAIC not answering", { ok: false, problem: problem("aiaic_unavailable") }, null],
+      ] as const) {
+        const p = await mountRisks(lang, read);
+        try {
+          const h1 = [...p.box.querySelectorAll("h1")] as any[];
+          assert.equal(h1.length, 1, `${lang}, ${what}: one heading`);
+          assert.equal(
+            String(h1[0].textContent).trim(),
+            DICTS[lang]["aiaic.risks.title"],
+            `${lang}, ${what}: the page's own`,
+          );
+          assert.equal(
+            count(p.box.innerHTML, "risks-intro"),
+            1,
+            `${lang}, ${what}: the page's own line`,
+          );
+          assert.equal(
+            count(p.box.innerHTML, "risks-answer"),
+            0,
+            `${lang}, ${what}: no answer drawn`,
+          );
+          if (id) ok(p.box.querySelector(`[data-testid="${id}"]`), `${lang}, ${what}: said`);
+        } finally {
+          await p.unmount();
+        }
+      }
+  } finally {
+    g["IS_REACT_ACT_ENVIRONMENT"] = false;
+  }
+});
+
 // ------------------------------------------------------------------------------------------------ run
 
 async function main() {
   const started = Date.now();
-  // PS15 mounts jsdom: it runs last, whatever the order above
-  tests.sort((a, b) => Number(a.name.startsWith("PS15 ")) - Number(b.name.startsWith("PS15 ")));
+  // PS15 mounts jsdom: it runs last, whatever the order above, and PS25 (push 6's check) after it, in its globals
+  const lastOf = (name: string) =>
+    name.startsWith("PS15 ") ? 1 : name.startsWith("PS25 ") ? 2 : 0;
+  tests.sort((a, b) => lastOf(a.name) - lastOf(b.name));
   for (const t of tests) {
     const t0 = Date.now();
     try {

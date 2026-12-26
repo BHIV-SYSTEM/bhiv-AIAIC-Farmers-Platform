@@ -29,6 +29,10 @@ import { useI18n } from "@/lib/i18n";
  * and water lines are never read as a judgement on the farmer's field. Drawn with that list, at the foot of the page, the
  * line came after the very lines it qualifies; it now stands under how many facts are held, before the groups, and the
  * list below says the rest. Its words are AIAIC's (its code `crop_stage`); nothing is added or left out.
+ *
+ * THE PAGE'S ONE HEADING AND ONE LINE (push 6's check, P6LB-2, 26 Dec 2026): drawn, this answer is the page (`/risks` draws
+ * its own title and line only while no answer is drawn), so AIAIC's title, which names her crop and district, is the
+ * page's heading, written as the page's own title is, and AIAIC's line of what this is for is its one line under it.
  */
 
 const GROUP_MARK: Record<string, LucideIcon> = {
@@ -45,17 +49,15 @@ export function IncomeRisksAnswer({ risks }: { risks: IncomeRisks }) {
   return (
     <div className="space-y-5" lang={risks.lang} data-testid="risks-answer">
       <div className="space-y-2">
-        <h2
-          className="break-words text-xl font-extrabold text-foreground"
+        <h1
+          className="break-words text-2xl font-extrabold text-foreground sm:text-3xl"
           data-testid="risks-title"
         >
           {risks.title}
-        </h2>
-        {risks.purpose ? (
-          <p className="break-words text-base text-foreground" data-testid="risks-purpose">
-            {risks.purpose}
-          </p>
-        ) : null}
+        </h1>
+        <p className="break-words text-base text-foreground/80" data-testid="risks-purpose">
+          {risks.purpose ?? t("aiaic.risks.purpose")}
+        </p>
         {risks.uncalibrated ? (
           <p
             className="flex items-start gap-2 rounded-2xl border-2 border-warning/70 bg-warning-soft px-3 py-2 text-base font-semibold text-foreground"

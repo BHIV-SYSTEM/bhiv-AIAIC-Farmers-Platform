@@ -14,6 +14,13 @@ import { cn } from "@/lib/utils";
  * IN THE APP'S EARLIER LOOK (push 6 rebuilt on the live app, 26 Dec 2026, the owner: "keep the old look"): a card of the
  * storage answer, as its cold stores and wastage are; the months are drawn as the loan question's choices (the same kind of
  * press: a tap that asks the plan again), the one tapped in the green wash; AIAIC's answer under the answer's rule line.
+ *
+ * WHAT THE FIGURES ARE, RIGHT UNDER THEM (push 6's check, P6LB-1 and P6LB-7, 26 Dec 2026): "+48% in a middle year (+87% in
+ * a better one)" for onion from March, read alone, invites holding the crop, while 30 to 40% of stored onion is lost. AIAIC's
+ * record now says that these are changes in the mandi price only (storage charges, weight and quality loss and the wait
+ * for the money not taken off) and, for a crop that shrinks, what it loses; both are drawn right under the lengths, in the
+ * caution note the selling answer draws its notes in. The record's sentence and its source say the years are the whole
+ * state's (AIAIC's `source_text`, in the page's language; the table's own title only where AIAIC sends no such words).
  */
 
 /** A month's name in the page's language (the phone's own calendar names: no word of the page's). */
@@ -123,12 +130,28 @@ export function StartMonthPanel({
                   ))}
                 </ul>
               ) : null}
-              {record.source ? (
+              {record.price_only?.text || record.loss?.text ? (
+                <div
+                  role="note"
+                  className="space-y-1.5 break-words rounded-2xl border-2 border-warning/70 bg-warning-soft px-3 py-2 text-base font-semibold text-foreground"
+                  data-testid="store-start-month-price-only"
+                >
+                  {record.price_only?.text ? <p>{record.price_only.text}</p> : null}
+                  {record.loss?.text ? (
+                    <p data-testid="store-start-month-loss" data-kind={record.loss.kind}>
+                      {record.loss.text}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+              {record.source_text || record.source ? (
                 <p
                   className="break-words text-sm text-muted-foreground"
                   data-testid="store-start-month-source"
                 >
-                  {t("aiaic.store.start_month.source", { source: record.source })}
+                  {t("aiaic.store.start_month.source", {
+                    source: record.source_text || record.source || "",
+                  })}
                 </p>
               ) : null}
             </div>
