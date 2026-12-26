@@ -2,7 +2,7 @@
  "_recorded": {
   "by": "reports/handover_tools/rerecord_named_answers.py (the app in-process over the working tree, fastapi TestClient)",
   "route": "GET /places/income-risks",
-  "at": "2026-12-25T05:14:57+00:00",
+  "at": "2026-12-26T00:45:46+00:00",
   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
   "request": {
    "state": "mh",
@@ -125,16 +125,44 @@
      {
       "key": "groundwater",
       "held": true,
-      "tone": "info",
+      "tone": "caution",
       "grain": "district",
       "as_of": "2025-03-31",
       "source": "CGWB, Dynamic Ground Water Resources assessment (2025)",
-      "sentence": "Groundwater in Nashik is safe: 57.59% of each year's recharge is drawn, by CGWB's assessment of 2025.",
+      "sentence": "The groundwater figure for Nashik is an average, and it hides talukas that are not safe: critical (Niphad, Sinnar); semi-critical (Baglan Satana, Chandwad, Deola, Yeola). As a whole, groundwater in Nashik is safe: 57.59% of each year's recharge is drawn, by CGWB's assessment of 2025. If you farm in one of those talukas, its groundwater is worse than the district's figure says.",
       "figures": {
        "category": "safe",
        "stage_of_extraction_pct": 57.59,
        "assessment_year": "2025",
-       "source_id": "cgwb_groundwater"
+       "source_id": "cgwb_groundwater",
+       "hidden_units": [
+        {
+         "unit": "Niphad",
+         "category": "critical"
+        },
+        {
+         "unit": "Sinnar",
+         "category": "critical"
+        },
+        {
+         "unit": "Baglan Satana",
+         "category": "semi_critical"
+        },
+        {
+         "unit": "Chandwad",
+         "category": "semi_critical"
+        },
+        {
+         "unit": "Deola",
+         "category": "semi_critical"
+        },
+        {
+         "unit": "Yeola",
+         "category": "semi_critical"
+        }
+       ],
+       "unit_kind": "taluka",
+       "units_assessment_year": "2025"
       },
       "grain_text": "this district"
      },

@@ -2,18 +2,65 @@
   "what": "Annapoorna's copies of AIAIC's recorded samples: each file named under `files` is AIAIC's file at the commit below, byte for byte as git stores it (the git blob id), under the name Annapoorna's tests read it by. Checked again and copied again for push 6 (after push D2), 12 new copies added. Held by tests/aiaic_copies_suite.ts; never edited by hand; never shown to a farmer.",
   "aiaic": {
     "branch": "push6-in-earlier-look-2026-12-26",
-    "commit": "b42ed5e3f20504ba60760878897096205d4441cd",
-    "committed": "2026-12-26T00:51:06+04:00",
-    "subject": "Push 6, item 6's words: her storing start month never calls a price today's, and its Marathi joins the month"
+    "commit": "13a0b3fba510d67b2879f137d04acda83591211f",
+    "committed": "2026-12-26T05:40:18+04:00",
+    "subject": "Push 6's check, fix round 1: her storing month says its figures are the mandi price only and the whole state's, and the risks answer says first that Nashik's water figure hides critical talukas"
   },
   "checked": {
-    "at": "2026-12-26T03:25:23+05:30",
-    "by": "push 6: AIAIC's builder (builder 1) copied 41 again from AIAIC 1e32882e (2026-12-25T11:16:19+05:30, the copies named under copied_again); Annapoorna's builder (builder 2) then read every copy again at AIAIC's head then (ade4ddc4), found all 159 equal, and copied 12 new (copied_new) for her start's crops, the risks answer, the Today brief and the crop strip on Weather; push 6 rebuilt in the earlier look (26 Dec 2026): push 6's AIAIC commits cherry-picked onto AIAIC main 25948b18 as the commit above, and every copy read again there by blob id (`git ls-tree -r`): all 171 the same blob as at ade4ddc4ff431e7d9dd1ff90701fc6d37095457c, which the record named before, so nothing was copied again and the record names the commit that carries push 6 onto main",
+    "at": "2026-12-26T07:15:02+05:30",
+    "by": "push 6: AIAIC's builder (builder 1) copied 41 again from AIAIC 1e32882e (2026-12-25T11:16:19+05:30, the copies named under copied_again); Annapoorna's builder (builder 2) then read every copy again at AIAIC's head then (ade4ddc4), found all 159 equal, and copied 12 new (copied_new) for her start's crops, the risks answer, the Today brief and the crop strip on Weather; push 6 rebuilt in the earlier look (26 Dec 2026): push 6's AIAIC commits cherry-picked onto AIAIC main 25948b18 as the commit above, and every copy read again there by blob id (`git ls-tree -r`): all 171 the same blob as at ade4ddc4ff431e7d9dd1ff90701fc6d37095457c, which the record named before, so nothing was copied again and the record names the commit that carries push 6 onto main; push 6's check, fix round 1 (26 Dec 2026): AIAIC 13a0b3fb says the risks answer's water item first as an average that hides talukas that are not safe (P6LB-8) and recorded its three risks answers again by their own recorder, so those three copies were made again from AIAIC's blob (fix_round); every other copy read again at 13a0b3fb by blob id: the same",
     "how": "AIAIC's blob ids from `git ls-tree -r` of the commit, Annapoorna's from `git ls-files -s`; a file whose blob differed was written again from AIAIC's blob (`git cat-file`): as CRLF in a Windows working tree where AIAIC's blob holds LF (core.autocrlf stores it as LF again), byte for byte where AIAIC's blob holds CRLF (this folder's .gitattributes keeps that file's bytes); then each blob id read again.",
     "found": {
       "equal_already": 118,
       "copied_again": 41,
       "copied_new": 12
+    },
+    "fix_round": {
+      "at": "2026-12-26T07:15:02+05:30",
+      "commit": "13a0b3fba510d67b2879f137d04acda83591211f",
+      "copied_again": {
+        "places_income_risks_onion_nashik_mh_en.json": {
+          "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_en.json",
+          "was_blob": "cea7a37989288e02b25fc48b0c9c1774bb3d2aa7",
+          "now_blob": "3a8bc6b67b6759889ff8f6eb9df0fb817f8fd2c8",
+          "where": [
+            "_recorded.at",
+            "answer.groups[water].items[groundwater].sentence",
+            "answer.groups[water].items[groundwater].tone",
+            "answer.groups[water].items[groundwater].figures.hidden_units",
+            "answer.groups[water].items[groundwater].figures.unit_kind",
+            "answer.groups[water].items[groundwater].figures.units_assessment_year"
+          ]
+        },
+        "places_income_risks_onion_nashik_mh_hi.json": {
+          "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_hi.json",
+          "was_blob": "3612bb6c7a4331bda368e9e78f7041bae16c7fa4",
+          "now_blob": "0af50edcb2827dfaa3a7d23808eea9fba6ce508b",
+          "where": [
+            "_recorded.at",
+            "answer.groups[water].items[groundwater].sentence",
+            "answer.groups[water].items[groundwater].tone",
+            "answer.groups[water].items[groundwater].figures.hidden_units",
+            "answer.groups[water].items[groundwater].figures.unit_kind",
+            "answer.groups[water].items[groundwater].figures.units_assessment_year"
+          ]
+        },
+        "places_income_risks_onion_nashik_mh_mr.json": {
+          "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_mr.json",
+          "was_blob": "b3805767610784968deb68dde09fdf14462895f1",
+          "now_blob": "4f44c312cab93430ee95499f6f919df6ebdb61aa",
+          "where": [
+            "_recorded.at",
+            "answer.groups[water].items[groundwater].sentence",
+            "answer.groups[water].items[groundwater].tone",
+            "answer.groups[water].items[groundwater].figures.hidden_units",
+            "answer.groups[water].items[groundwater].figures.unit_kind",
+            "answer.groups[water].items[groundwater].figures.units_assessment_year"
+          ]
+        }
+      },
+      "equal": 168,
+      "note": "The three are push 6's new copies (copied_new), so the counts of found stay: their blobs there and under files are AIAIC's at 13a0b3fb."
     }
   },
   "copied_again": {
@@ -1135,17 +1182,17 @@
     },
     "places_income_risks_onion_nashik_mh_en.json": {
       "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_en.json",
-      "blob": "cea7a37989288e02b25fc48b0c9c1774bb3d2aa7",
+      "blob": "3a8bc6b67b6759889ff8f6eb9df0fb817f8fd2c8",
       "read_by": "item 7, the risks answer"
     },
     "places_income_risks_onion_nashik_mh_hi.json": {
       "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_hi.json",
-      "blob": "3612bb6c7a4331bda368e9e78f7041bae16c7fa4",
+      "blob": "0af50edcb2827dfaa3a7d23808eea9fba6ce508b",
       "read_by": "item 7, in Hindi"
     },
     "places_income_risks_onion_nashik_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_mr.json",
-      "blob": "b3805767610784968deb68dde09fdf14462895f1",
+      "blob": "4f44c312cab93430ee95499f6f919df6ebdb61aa",
       "read_by": "item 7, in Marathi"
     },
     "view_brief_onion_nashik_mh_en.json": {
@@ -1348,15 +1395,15 @@
     },
     "places_income_risks_onion_nashik_mh_en.json": {
       "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_en.json",
-      "blob": "cea7a37989288e02b25fc48b0c9c1774bb3d2aa7"
+      "blob": "3a8bc6b67b6759889ff8f6eb9df0fb817f8fd2c8"
     },
     "places_income_risks_onion_nashik_mh_hi.json": {
       "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_hi.json",
-      "blob": "3612bb6c7a4331bda368e9e78f7041bae16c7fa4"
+      "blob": "0af50edcb2827dfaa3a7d23808eea9fba6ce508b"
     },
     "places_income_risks_onion_nashik_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_mr.json",
-      "blob": "b3805767610784968deb68dde09fdf14462895f1"
+      "blob": "4f44c312cab93430ee95499f6f919df6ebdb61aa"
     },
     "plant_one_farmer_button_fill_en.json": {
       "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_button_fill_en.json",
@@ -1895,7 +1942,7 @@
       "sale_recording_manifest.json": "AIAIC 44ca2501 (3 Dec 2026), by tests/tools/record_her_sale_answers.py",
       "sell_where_recording_manifest.json": "AIAIC ade4ddc4 (25 Dec 2026), by tests/tools/record_her_sell_where_answers.py: push 6 recorded the 16 scenes again (AIAIC's POST /farmer/sell-where now sets the day's price beside her district's and her state's averages, `price_context`, item 2) and 3 new (Akola, Bhopal and Palghar onion)",
       "transport_recording_manifest.json": "its `files` and `kept_from_an_earlier_server` (AIAIC 4ed3229f, 6 Nov 2026, and 38e83920); its `copied_from_aiaics_tree` (the three Madhya Pradesh district lists) are copies, named under `files` here",
-      "push6_recording_manifest.json": "AIAIC ade4ddc4 (25 Dec 2026), by tests/tools/record_her_push6_answers.py: her storing start month (item 6), the risks to her income (item 7) and her Today brief (item 9)"
+      "push6_recording_manifest.json": "AIAIC 13a0b3fb (26 Dec 2026), by tests/tools/record_her_push6_answers.py: her storing start month (item 6), the risks to her income (item 7) and her Today brief (item 9); recorded again whole in push 6's check, fix round 1: the start month's record now says its figures are the mandi price only and the whole state's, and what a crop that shrinks loses (P6LB-1, P6LB-7), and the risks answer's water item says first that the district's figure hides talukas that are not safe (P6LB-8); every other field that moved is the run's own (the moment, the days of an evidence's age)"
     },
     "derived": {
       "derived_mine_report_without_amount.json": "derived from payout_mine_dlite_direct.json, as trade_recording_manifest.json says",

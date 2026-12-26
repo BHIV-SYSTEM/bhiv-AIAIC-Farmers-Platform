@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_push6_answers.py (Annapoorna's repository)",
     "route": "GET /places/income-risks",
-    "at": "2026-12-25T11:29:36+00:00",
+    "at": "2026-12-26T01:43:37+00:00",
     "status": 200,
     "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
     "request": {
@@ -121,16 +121,44 @@
           {
             "key": "groundwater",
             "held": true,
-            "tone": "info",
+            "tone": "caution",
             "grain": "district",
             "as_of": "2025-03-31",
             "source": "CGWB, गतिशील भूजल संसाधनांचे मूल्यांकन (2025)",
-            "sentence": "नाशिक मधील भूजल सुरक्षित आहे: दरवर्षीच्या पुनर्भरणापैकी 57.59% उपसले जाते, CGWB च्या 2025 च्या मूल्यांकनानुसार.",
+            "sentence": "नाशिक जिल्ह्याच्या भूजलाचा आकडा ही सरासरी आहे, आणि त्यात सुरक्षित नसलेले तालुके दडलेले आहेत: गंभीर (निफाड, सिन्नर); अर्ध-गंभीर (Baglan Satana, Chandwad, Deola, Yeola). एकूण पाहता नाशिक मधील भूजल सुरक्षित आहे: दरवर्षीच्या पुनर्भरणापैकी 57.59% उपसले जाते, CGWB च्या 2025 च्या मूल्यांकनानुसार. तुमची शेती यांपैकी एखाद्या तालुक्यात असेल, तर तिथले भूजल जिल्ह्याच्या आकड्यापेक्षा वाईट स्थितीत आहे.",
             "figures": {
               "category": "safe",
               "stage_of_extraction_pct": 57.59,
               "assessment_year": "2025",
-              "source_id": "cgwb_groundwater"
+              "source_id": "cgwb_groundwater",
+              "hidden_units": [
+                {
+                  "unit": "Niphad",
+                  "category": "critical"
+                },
+                {
+                  "unit": "Sinnar",
+                  "category": "critical"
+                },
+                {
+                  "unit": "Baglan Satana",
+                  "category": "semi_critical"
+                },
+                {
+                  "unit": "Chandwad",
+                  "category": "semi_critical"
+                },
+                {
+                  "unit": "Deola",
+                  "category": "semi_critical"
+                },
+                {
+                  "unit": "Yeola",
+                  "category": "semi_critical"
+                }
+              ],
+              "unit_kind": "taluka",
+              "units_assessment_year": "2025"
             },
             "grain_text": "हा जिल्हा"
           },

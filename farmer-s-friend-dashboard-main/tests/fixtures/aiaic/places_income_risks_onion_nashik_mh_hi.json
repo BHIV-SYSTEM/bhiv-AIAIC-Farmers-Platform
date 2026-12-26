@@ -2,7 +2,7 @@
  "_recorded": {
   "by": "reports/handover_tools/rerecord_named_answers.py (the app in-process over the working tree, fastapi TestClient)",
   "route": "GET /places/income-risks",
-  "at": "2026-12-25T05:15:38+00:00",
+  "at": "2026-12-26T00:45:46+00:00",
   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
   "request": {
    "state": "mh",
@@ -125,16 +125,44 @@
      {
       "key": "groundwater",
       "held": true,
-      "tone": "info",
+      "tone": "caution",
       "grain": "district",
       "as_of": "2025-03-31",
       "source": "CGWB, गतिशील भूजल संसाधन आकलन (2025)",
-      "sentence": "नासिक में भूजल सुरक्षित है: हर साल के पुनर्भरण का 57.59% निकाला जाता है, CGWB के 2025 के आकलन के अनुसार।",
+      "sentence": "नासिक ज़िले के भूजल का आँकड़ा औसत है, और इसमें वे तालुके छिप जाते हैं जो सुरक्षित नहीं हैं: गंभीर (Niphad, Sinnar); अर्ध-गंभीर (Baglan Satana, Chandwad, Deola, Yeola)। कुल मिलाकर नासिक में भूजल सुरक्षित है: हर साल के पुनर्भरण का 57.59% निकाला जाता है, CGWB के 2025 के आकलन के अनुसार। अगर आपकी खेती इनमें से किसी तालुके में है, तो वहाँ का भूजल ज़िले के आँकड़े से बदतर हालत में है।",
       "figures": {
        "category": "safe",
        "stage_of_extraction_pct": 57.59,
        "assessment_year": "2025",
-       "source_id": "cgwb_groundwater"
+       "source_id": "cgwb_groundwater",
+       "hidden_units": [
+        {
+         "unit": "Niphad",
+         "category": "critical"
+        },
+        {
+         "unit": "Sinnar",
+         "category": "critical"
+        },
+        {
+         "unit": "Baglan Satana",
+         "category": "semi_critical"
+        },
+        {
+         "unit": "Chandwad",
+         "category": "semi_critical"
+        },
+        {
+         "unit": "Deola",
+         "category": "semi_critical"
+        },
+        {
+         "unit": "Yeola",
+         "category": "semi_critical"
+        }
+       ],
+       "unit_kind": "taluka",
+       "units_assessment_year": "2025"
       },
       "grain_text": "यह ज़िला"
      },

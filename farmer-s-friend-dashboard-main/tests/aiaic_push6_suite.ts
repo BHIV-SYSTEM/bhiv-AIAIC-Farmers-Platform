@@ -62,8 +62,9 @@ import { inProcess } from "./aiaic_shared_scan";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(here, "fixtures", "aiaic");
 const APP = path.join(here, "..");
-/** The AIAIC commit push 6's recordings are of (their manifest names it; PS19 holds both). */
-const AIAIC_COMMIT = "ade4ddc4ff431e7d9dd1ff90701fc6d37095457c";
+/** The AIAIC commit push 6's recordings are of (their manifest names it; PS19 holds both): asked again of AIAIC's fix round
+ *  of push 6's check (13a0b3fb, 26 Dec 2026), whose storing month and risks answer say more (P6LB-1, P6LB-7, P6LB-8). */
+const AIAIC_COMMIT = "13a0b3fba510d67b2879f137d04acda83591211f";
 const LANGS = ["en", "mr", "hi"] as const;
 type Lang = (typeof LANGS)[number];
 

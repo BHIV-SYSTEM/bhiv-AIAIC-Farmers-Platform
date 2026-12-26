@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_push6_answers.py (Annapoorna's repository)",
     "route": "GET /storage/plan",
-    "at": "2026-12-25T11:29:31+00:00",
+    "at": "2026-12-26T01:43:34+00:00",
     "status": 200,
     "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
     "request": {
@@ -1421,7 +1421,10 @@
         "first_year": 2001,
         "last_year": 2026,
         "source": "Agmarknet variety-wise daily prices (curated realised storage uplift)",
-        "text": "Stored from March in past years (2001 to 2026): what the price did after each length, in a weaker year, a middle year and a better year.",
+        "source_text": "Agmarknet (past years' prices, the whole state)",
+        "grain": "state",
+        "grain_text": "the whole state",
+        "text": "Stored from March in past years (2001 to 2026, the whole state): what the mandi price did after each length, in a weaker year, a middle year and a better year.",
         "horizons": [
           {
             "months": 1,
@@ -1459,7 +1462,15 @@
             "verdict": "consistently_gained",
             "text": "After 4 months: +48% in a middle year (+9% in a weaker year, +87% in a better one; 26 years)."
           }
-        ]
+        ],
+        "price_only": {
+          "text": "These are changes in the mandi price only. Storage charges, weight loss, quality loss and the cost of waiting for the money are not taken off: what you would get is lower, and a small gain can still be a loss."
+        },
+        "loss": {
+          "kind": "with_loss",
+          "value": "30 to 40% lost",
+          "text": "Onion loses weight and quality while stored, far faster than grain (30 to 40% lost, as published). Treat these figures as the most storing could give, not what you would get, and ask locally what shrinkage to expect before deciding."
+        }
       },
       "record_why_not": null,
       "note": "What past years did, not a forecast. The store-or-sell answer above does not change: it uses the price of the day it names.",
