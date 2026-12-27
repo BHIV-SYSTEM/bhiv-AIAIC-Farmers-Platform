@@ -241,8 +241,10 @@ export function AccountChip() {
  * HER "DELETE MY TRADING HISTORY" (push 8, 27 Dec 2026; AIAIC's `/farmer/trade/history`, contract 17ae), in her account
  * menu's own rows and buttons, as "Erase my account" asks: what it would do is read on her press (never before), said
  * with her money first ("not touched"), then what goes, what stays and why, and that her account stays; one press to
- * confirm, its key kept until AIAIC's answer lands (a lost answer goes again as the same press: `answerLanded`). A sale
- * under way, or her money held or on its way, is said and waits; nothing is deleted then.
+ * confirm, its key kept until AIAIC's answer lands (a lost answer goes again as the same press: `answerLanded`). The
+ * answer after says the same parts with AIAIC's counts of what it did (push 8, builder 2: the brief's "said before she
+ * confirms and in the answer after"). A sale under way, or her money held or on its way, is said after her money (held
+ * or on its way: it still comes to her; else not touched) and waits; nothing is deleted then.
  */
 export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
   const { t } = useI18n();
@@ -293,17 +295,35 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
   const refused = erase.data && !erase.data.ok ? erase.data.problem : null;
   const got = plan.data && plan.data.ok ? plan.data.data : null;
   if (done) {
+    // THE ANSWER AFTER says what the question said, in its rows: deleted, her money first, what went, what is kept and
+    // why, her account staying, with AIAIC's counts of what it did (push 8, builder 2)
     body = (
       <>
-        <p role="status" className={row} data-testid="account-history-done">
-          {done.nothingHeld
-            ? t("aiaic.account.history.nothing")
-            : t("aiaic.account.history.done", {
+        {done.nothingHeld ? (
+          <p role="status" className={row} data-testid="account-history-done">
+            {t("aiaic.account.history.nothing")}
+          </p>
+        ) : (
+          <div role="status" className="space-y-2" data-testid="account-history-done">
+            <p className={row}>{t("aiaic.account.history.done")}</p>
+            <p className="text-sm text-foreground">{t("aiaic.account.history.money_first")}</p>
+            <p className="text-sm text-foreground" data-testid="account-history-gone">
+              {t("aiaic.account.history.done_goes", {
                 listings: String(done.listingsErased),
                 offers: String(done.offersErased),
-                orders: String(done.ordersKept),
               })}
-        </p>
+            </p>
+            <p className="text-sm text-foreground" data-testid="account-history-kept">
+              {done.ordersKept + done.listingsKept > 0
+                ? t("aiaic.account.history.done_kept", {
+                    orders: String(done.ordersKept),
+                    lots: String(done.listingsKept),
+                  })
+                : t("aiaic.account.history.stays_none")}
+            </p>
+            <p className="text-sm text-foreground">{t("aiaic.account.history.account_stays")}</p>
+          </div>
+        )}
         <div className="flex flex-wrap gap-2">{ok}</div>
       </>
     );
@@ -317,9 +337,12 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
       <>
         {waiting && historyWaits(waiting) ? (
           <div role="status" className="space-y-1" data-testid="account-history-waits">
-            {waiting.moneyHeld + waiting.sendsOnTheirWay > 0 ? (
-              <p className={row}>{t("aiaic.account.history.waits_money")}</p>
-            ) : null}
+            {/* her money first, always: AIAIC holds it or is sending it (it still comes to her), or it is not touched */}
+            <p className={row}>
+              {waiting.moneyHeld + waiting.sendsOnTheirWay > 0
+                ? t("aiaic.account.history.waits_money")
+                : t("aiaic.account.history.waits_goes_on")}
+            </p>
             {waiting.openOrders > 0 ? (
               <p className={row}>{t("aiaic.account.history.waits_sale")}</p>
             ) : null}
@@ -370,7 +393,12 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
           })}
         </p>
         <p className="text-sm text-foreground" data-testid="account-history-stays">
-          {t("aiaic.account.history.stays", { orders: String(got.ordersToKeep) })}
+          {got.ordersToKeep + got.listingsToKeep > 0
+            ? t("aiaic.account.history.stays", {
+                orders: String(got.ordersToKeep),
+                lots: String(got.listingsToKeep),
+              })
+            : t("aiaic.account.history.stays_none")}
         </p>
         <p className="text-sm text-foreground">{t("aiaic.account.history.account_stays")}</p>
         {refused ? (

@@ -66,7 +66,21 @@ const KEYS = [
   "aiaic.account.history.nothing",
   "aiaic.account.history.done",
   "aiaic.refused.history_waits_for_a_sale",
+  // push 8, builder 2: the answer after says what went and what is kept and why, as the question does; every wait says
+  // her money first; nothing kept is said
+  "aiaic.account.history.done_goes",
+  "aiaic.account.history.done_kept",
+  "aiaic.account.history.stays_none",
+  "aiaic.account.history.waits_goes_on",
 ];
+/** NO BLAME AND NO FEAR (the brief's guardrail: "emotional safety in her words (no blame, no fear; what happens to her
+ *  money said first)"): words of warning, danger, loss, fault or penalty, in each language, none in her lines here. A
+ *  short list, not a reader: a native reader checks the drafts (D10). */
+const FEAR: Record<"en" | "mr" | "hi", RegExp> = {
+  en: /\b(warning|danger|lose|losing|lost|loss|penalt\w*|fine[ds]?|fault|blame|mistake|risk\w*|must|forever|permanent\w*|irreversibl\w*|careful)\b/i,
+  mr: /(धोका|धोक्या|चूक|चुकी|दोष|दंड|गमाव|सावध|कायमच)/,
+  hi: /(ख़तर|खतर|ग़लती|गलती|दोष|जुर्मान|सावधान|हमेशा के लिए)/,
+};
 
 const ok: (value: unknown, message: string) => asserts value = (value, message) => {
   assert.equal(Boolean(value), true, message);
@@ -290,6 +304,25 @@ function suite(app: App, window: Window & typeof globalThis) {
           .match(/[A-Za-z]+/g);
         assert.equal(latin, null, `${key} in ${lang}: ${String(latin)}`);
       }
+      for (const lang of LANGS) {
+        const fear = FEAR[lang].exec(DICTS[lang][key] ?? "");
+        assert.equal(fear, null, `${key} in ${lang}: no blame and no fear: "${fear?.[0]}"`);
+      }
+    }
+    // HER MONEY FIRST in every wait: the wait AIAIC's refusal brings without its facts, and AIAIC's refusal's own words,
+    // begin with what happens to her money, the line every wait whose money AIAIC does not hold begins with
+    for (const lang of LANGS) {
+      const first = words(lang, "aiaic.account.history.waits_goes_on");
+      for (const key of ["aiaic.account.history.waits", "aiaic.refused.history_waits_for_a_sale"])
+        ok(
+          words(lang, key).startsWith(first),
+          `${lang} ${key}: her money first: ${words(lang, key)}`,
+        );
+      assert.equal(
+        words(lang, "aiaic.refused.history_waits_for_a_sale"),
+        words(lang, "aiaic.account.history.waits"),
+        `${lang}: AIAIC's refusal said as her wait is`,
+      );
     }
   });
 
@@ -465,7 +498,10 @@ function suite(app: App, window: Window & typeof globalThis) {
             listings: plan.listingsToErase,
             offers: plan.offersToErase,
           }),
-          fill(lang, "aiaic.account.history.stays", { orders: plan.ordersToKeep }),
+          fill(lang, "aiaic.account.history.stays", {
+            orders: plan.ordersToKeep,
+            lots: plan.listingsToKeep,
+          }),
           words(lang, "aiaic.account.history.account_stays"),
         ].map((s) => said.indexOf(s));
         ok(
@@ -488,14 +524,55 @@ function suite(app: App, window: Window & typeof globalThis) {
           () => p.q('[data-testid="account-history-done"]'),
           "AIAIC's answer said",
         );
+        // THE ANSWER AFTER says what the question said, with AIAIC's counts of what it did (the brief: what is erased and
+        // what is kept and why, "said before she confirms and in the answer after"; her money said first): deleted, her
+        // money untouched, what went, what is kept and why, her account staying, in that order
         const erased = trade.historyErasedOf(ERASED.answer);
-        assert.equal(
-          (done.textContent ?? "").trim(),
-          fill(lang, "aiaic.account.history.done", {
+        const after = (done.textContent ?? "").replace(/\s+/g, " ");
+        const told = [
+          words(lang, "aiaic.account.history.done"),
+          words(lang, "aiaic.account.history.money_first"),
+          fill(lang, "aiaic.account.history.done_goes", {
             listings: erased.listingsErased,
             offers: erased.offersErased,
-            orders: erased.ordersKept,
           }),
+          fill(lang, "aiaic.account.history.done_kept", {
+            orders: erased.ordersKept,
+            lots: erased.listingsKept,
+          }),
+          words(lang, "aiaic.account.history.account_stays"),
+        ].map((s) => after.indexOf(s));
+        ok(
+          told.every((i) => i >= 0),
+          `each part said after: ${JSON.stringify(told)} in ${after}`,
+        );
+        assert.deepEqual(
+          [...told].sort((a, b) => a - b),
+          told,
+          "after: deleted, her money, what went, what is kept and why, her account",
+        );
+        // the reason a sale is kept is said after as before she confirmed: the same sentence closes both lines
+        const why = (key: string) =>
+          (
+            words(lang, key)
+              .split(/[.।]\s*/)
+              .filter(Boolean)
+              .pop() ?? ""
+          ).trim();
+        ok(why("aiaic.account.history.stays").length > 20, `${lang}: the question's reason`);
+        assert.equal(
+          why("aiaic.account.history.done_kept"),
+          why("aiaic.account.history.stays"),
+          `${lang}: the same reason after`,
+        );
+        ok(
+          after.includes(why("aiaic.account.history.done_kept")),
+          `${lang}: the reason said after: ${after}`,
+        );
+        assert.equal(
+          p.q('[data-testid="account-history-yes"]'),
+          null,
+          "no second press offered after",
         );
         await tap(p.q('[data-testid="account-history-close"]'), "OK");
         assert.equal(p.closed(), 1, "OK closes the question");
@@ -515,28 +592,50 @@ function suite(app: App, window: Window & typeof globalThis) {
         ),
       },
     };
-    for (const lang of LANGS) {
-      const p = await mount(lang, waitsPlan);
-      try {
-        const box = await waitFor(
-          () => p.q('[data-testid="account-history-waits"]'),
-          "the wait said",
-        );
-        const t = (box.textContent ?? "").replace(/\s+/g, " ");
-        ok(
-          t.includes(words(lang, "aiaic.account.history.waits_sale")),
-          `${lang}: her sale under way: ${t}`,
-        );
-        ok(
-          t.includes(words(lang, "aiaic.account.history.waits_then")),
-          `${lang}: nothing deleted: ${t}`,
-        );
-        ok(!p.q('[data-testid="account-history-yes"]'), "no yes while it waits");
-        assert.equal(world.keys.length, 0, "nothing sent");
-      } finally {
-        await p.done();
+    // HER MONEY FIRST in every wait (the brief's guardrail): AIAIC holds none of it (an open order only): "not touched,
+    // everything goes on as before"; AIAIC holds it or is sending it: that it still comes to her as before; then what
+    // the wait is for, then that nothing was deleted
+    const heldPlan = {
+      ok: true,
+      data: {
+        ...waitsPlan.data,
+        waitingFor: { ...waitsPlan.data.waitingFor, moneyHeld: 1 },
+      },
+    };
+    for (const [plan, money, notSaid] of [
+      [waitsPlan, "aiaic.account.history.waits_goes_on", "aiaic.account.history.waits_money"],
+      [heldPlan, "aiaic.account.history.waits_money", "aiaic.account.history.waits_goes_on"],
+    ] as const)
+      for (const lang of LANGS) {
+        const p = await mount(lang, plan);
+        try {
+          const box = await waitFor(
+            () => p.q('[data-testid="account-history-waits"]'),
+            "the wait said",
+          );
+          const t = (box.textContent ?? "").replace(/\s+/g, " ");
+          const order = [
+            words(lang, money),
+            words(lang, "aiaic.account.history.waits_sale"),
+            words(lang, "aiaic.account.history.waits_then"),
+          ].map((s) => t.indexOf(s));
+          ok(
+            order.every((i) => i >= 0),
+            `${lang}: her money, her sale under way, nothing deleted: ${JSON.stringify(order)} in ${t}`,
+          );
+          assert.equal(order[0], 0, `${lang}: her money said first: ${t}`);
+          assert.deepEqual(
+            [...order].sort((a, b) => a - b),
+            order,
+            `${lang}: in that order`,
+          );
+          ok(!t.includes(words(lang, notSaid)), `${lang}: one money line, the true one: ${t}`);
+          ok(!p.q('[data-testid="account-history-yes"]'), "no yes while it waits");
+          assert.equal(world.keys.length, 0, "nothing sent");
+        } finally {
+          await p.done();
+        }
       }
-    }
     // the refusal AIAIC answers a press with while it waits (its recorded 409), said the same way
     const p = await mount("mr", planned);
     try {
@@ -553,8 +652,55 @@ function suite(app: App, window: Window & typeof globalThis) {
         (box.textContent ?? "").includes(words("mr", "aiaic.account.history.waits_sale")),
         "said from AIAIC's 409",
       );
+      ok(
+        (box.textContent ?? "")
+          .trim()
+          .startsWith(words("mr", "aiaic.account.history.waits_goes_on")),
+        "her money first, from AIAIC's 409",
+      );
     } finally {
       await p.done();
+    }
+  });
+
+  test("H5 nothing kept: the question and the answer after say no sale of hers needs keeping, never a kept count of 0", async () => {
+    const none = {
+      ok: true,
+      data: { ...trade.historyPlanOf(PLAN.answer), listingsToKeep: 0, ordersToKeep: 0 },
+    };
+    for (const lang of LANGS) {
+      const p = await mount(lang, none);
+      try {
+        await waitFor(() => p.q('[data-testid="account-history-yes"]'), "the yes button");
+        const stays = p.q('[data-testid="account-history-stays"]');
+        assert.equal(
+          (stays?.textContent ?? "").trim(),
+          words(lang, "aiaic.account.history.stays_none"),
+        );
+        world.press = () => ({
+          ok: true,
+          data: { ...trade.historyErasedOf(ERASED.answer), listingsKept: 0, ordersKept: 0 },
+        });
+        await tap(p.q('[data-testid="account-history-yes"]'), "yes");
+        const done = await waitFor(
+          () => p.q('[data-testid="account-history-done"]'),
+          "AIAIC's answer said",
+        );
+        const after = (done.textContent ?? "").replace(/\s+/g, " ");
+        ok(after.includes(words(lang, "aiaic.account.history.stays_none")), `${lang}: ${after}`);
+        ok(
+          after.startsWith(words(lang, "aiaic.account.history.done")) &&
+            after.includes(words(lang, "aiaic.account.history.money_first")),
+          `${lang}: deleted, then her money: ${after}`,
+        );
+        const keptHead = words(lang, "aiaic.account.history.done_kept").split(":")[0] ?? "";
+        ok(
+          keptHead.length > 3 && !after.includes(keptHead),
+          `${lang}: no kept count of 0: ${after}`,
+        );
+      } finally {
+        await p.done();
+      }
     }
   });
 

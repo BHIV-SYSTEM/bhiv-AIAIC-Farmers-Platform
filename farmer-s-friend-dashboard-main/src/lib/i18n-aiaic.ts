@@ -483,24 +483,33 @@ export const AIAIC_EN: Dict = {
   "aiaic.account.history.money_first":
     "Your money is not touched: every sale you agreed to stays on record.",
   "aiaic.account.history.goes":
-    "Deleted: your lots for sale: {listings}; the offers on them: {offers}. Your name, phone number and taluka on your sale records go too.",
+    "Will be deleted: your lots for sale: {listings}; the offers on them: {offers}. Your name, phone number and taluka on your sale records go too.",
   "aiaic.account.history.stays":
-    "Kept, without your name or number: your sales: {orders}. The law and the buyer's own records need a record of each sale and its money.",
+    "Will be kept, without your name or number: your sales: {orders}; your lots that a sale, transport or buyer still needs: {lots}. The law and the buyer's own records need a record of each sale and its money.",
+  // nothing of a sale of hers is kept (no order, no lot another's record needs): said so, never a kept count of 0
+  "aiaic.account.history.stays_none": "No sale of yours needs keeping.",
   "aiaic.account.history.account_stays": "Your account stays: you can still sign in.",
   "aiaic.account.history.yes": "Yes, delete it",
+  // HER MONEY FIRST in every wait (builder 2): what happens to her money, then what the wait is for, then nothing deleted
   "aiaic.account.history.waits":
-    "A sale of yours is still under way, or AIAIC still holds or is sending your money. Your history can be deleted once it is done. Nothing was deleted.",
+    "Your money is not touched: everything goes on as before. A sale of yours, its money or its transport is not done yet: your history can be deleted once it is done. Nothing was deleted.",
   "aiaic.account.history.nothing": "AIAIC holds no trading history for you.",
   "aiaic.account.history.waits_money":
     "AIAIC still holds or is sending your money for a sale: it still comes to you as before.",
+  "aiaic.account.history.waits_goes_on": "Your money is not touched: everything goes on as before.",
   "aiaic.account.history.waits_sale": "A sale of yours is still under way.",
   "aiaic.account.history.waits_trip": "Transport for your lot is still on its way.",
   "aiaic.account.history.waits_then":
     "Your trading history can be deleted once this is done. Nothing was deleted.",
-  "aiaic.account.history.done":
-    "Your trading history is deleted: lots: {listings}; offers: {offers}. Kept without your name: sales: {orders}.",
+  // THE ANSWER AFTER (builder 2): deleted, her money first (`money_first`), what went, what is kept and why, her account
+  // staying (`account_stays`): the question's own parts, with AIAIC's counts of what it did
+  "aiaic.account.history.done": "Your trading history is deleted.",
+  "aiaic.account.history.done_goes":
+    "Deleted: your lots for sale: {listings}; the offers on them: {offers}; your name, phone number and taluka on your sale records.",
+  "aiaic.account.history.done_kept":
+    "Kept, without your name or number: your sales: {orders}; your lots that a sale, transport or buyer still needs: {lots}. The law and the buyer's own records need a record of each sale and its money.",
   "aiaic.refused.history_waits_for_a_sale":
-    "A sale of yours is still under way, or AIAIC still holds or is sending your money. Your history can be deleted once it is done. Nothing was deleted.",
+    "Your money is not touched: everything goes on as before. A sale of yours, its money or its transport is not done yet: your history can be deleted once it is done. Nothing was deleted.",
   "aiaic.help.code.topic_not_known": "Choose what it is about.",
   "aiaic.help.code.text_required": "Please write your question.",
   "aiaic.help.code.text_too_long": "Please write at most 2000 letters.",
@@ -2517,22 +2526,28 @@ export const AIAIC_MR: Dict = {
   "aiaic.account.history.goes":
     "हटवले जाईल: विक्रीसाठी ठेवलेले तुमचे लॉट: {listings}; त्यांवरील ऑफर: {offers}. तुमच्या विक्रीच्या नोंदींवरील तुमचे नाव, फोन नंबर आणि तालुकाही हटवला जाईल.",
   "aiaic.account.history.stays":
-    "तुमच्या नावाशिवाय किंवा नंबरशिवाय ठेवले जाईल: तुमच्या विक्री: {orders}. प्रत्येक विक्रीची आणि तिच्या पैशांची नोंद कायद्याला आणि खरेदीदाराच्या स्वतःच्या नोंदींना लागते.",
+    "तुमच्या नावाशिवाय किंवा नंबरशिवाय ठेवले जाईल: तुमच्या विक्री: {orders}; विक्री, वाहतूक किंवा खरेदीदारासाठी अजून लागणारे तुमचे लॉट: {lots}. प्रत्येक विक्रीची आणि तिच्या पैशांची नोंद कायद्याला आणि खरेदीदाराच्या स्वतःच्या नोंदींना लागते.",
+  "aiaic.account.history.stays_none": "ठेवण्यासारखी तुमची कोणतीही विक्री नाही.",
   "aiaic.account.history.account_stays": "तुमचे खाते राहते: तुम्ही अजूनही साइन इन करू शकता.",
   "aiaic.account.history.yes": "होय, हटवा",
   "aiaic.account.history.waits":
-    "तुमची एखादी विक्री अजून चालू आहे, किंवा AIAIC कडे अजून तुमचे पैसे आहेत किंवा ते पाठवले जात आहेत. ते पूर्ण झाल्यावरच तुमचा इतिहास हटवता येईल. काहीही हटवले नाही.",
+    "तुमच्या पैशांना हात लावला जात नाही: सर्व काही पूर्वीसारखेच चालू राहील. तुमची एखादी विक्री, तिचे पैसे किंवा तिची वाहतूक अजून पूर्ण झालेली नाही: ती पूर्ण झाल्यावर तुमचा इतिहास हटवता येईल. काहीही हटवले नाही.",
   "aiaic.account.history.nothing": "AIAIC कडे तुमचा विक्रीचा इतिहास नाही.",
   "aiaic.account.history.waits_money":
     "एखाद्या विक्रीचे तुमचे पैसे AIAIC कडे अजून आहेत किंवा पाठवले जात आहेत: ते पूर्वीसारखेच तुमच्याकडे येतील.",
+  "aiaic.account.history.waits_goes_on":
+    "तुमच्या पैशांना हात लावला जात नाही: सर्व काही पूर्वीसारखेच चालू राहील.",
   "aiaic.account.history.waits_sale": "तुमची एखादी विक्री अजून चालू आहे.",
   "aiaic.account.history.waits_trip": "तुमच्या लॉटची वाहतूक अजून रस्त्यावर आहे.",
   "aiaic.account.history.waits_then":
     "हे पूर्ण झाल्यावर तुमचा विक्रीचा इतिहास हटवता येईल. काहीही हटवले नाही.",
-  "aiaic.account.history.done":
-    "तुमचा विक्रीचा इतिहास हटवला: लॉट: {listings}; ऑफर: {offers}. तुमच्या नावाशिवाय ठेवले: विक्री: {orders}.",
+  "aiaic.account.history.done": "तुमचा विक्रीचा इतिहास हटवला आहे.",
+  "aiaic.account.history.done_goes":
+    "हटवले: विक्रीसाठी ठेवलेले तुमचे लॉट: {listings}; त्यांवरील ऑफर: {offers}; तुमच्या विक्रीच्या नोंदींवरील तुमचे नाव, फोन नंबर आणि तालुका.",
+  "aiaic.account.history.done_kept":
+    "तुमच्या नावाशिवाय किंवा नंबरशिवाय ठेवले: तुमच्या विक्री: {orders}; विक्री, वाहतूक किंवा खरेदीदारासाठी अजून लागणारे तुमचे लॉट: {lots}. प्रत्येक विक्रीची आणि तिच्या पैशांची नोंद कायद्याला आणि खरेदीदाराच्या स्वतःच्या नोंदींना लागते.",
   "aiaic.refused.history_waits_for_a_sale":
-    "तुमची एखादी विक्री अजून चालू आहे, किंवा AIAIC कडे अजून तुमचे पैसे आहेत किंवा ते पाठवले जात आहेत. ते पूर्ण झाल्यावरच तुमचा इतिहास हटवता येईल. काहीही हटवले नाही.",
+    "तुमच्या पैशांना हात लावला जात नाही: सर्व काही पूर्वीसारखेच चालू राहील. तुमची एखादी विक्री, तिचे पैसे किंवा तिची वाहतूक अजून पूर्ण झालेली नाही: ती पूर्ण झाल्यावर तुमचा इतिहास हटवता येईल. काहीही हटवले नाही.",
   "aiaic.help.code.topic_not_known": "कशाबद्दल आहे ते निवडा.",
   "aiaic.help.code.text_required": "कृपया तुमचा प्रश्न लिहा.",
   "aiaic.help.code.text_too_long": "कृपया जास्तीत जास्त 2000 अक्षरे लिहा.",
@@ -4537,22 +4552,28 @@ export const AIAIC_HI: Dict = {
   "aiaic.account.history.goes":
     "मिटेगा: बिक्री के लिए रखे आपके लॉट: {listings}; उन पर आए ऑफ़र: {offers}। आपकी बिक्री के रिकॉर्ड से आपका नाम, फ़ोन नंबर और तालुका भी हटेगा।",
   "aiaic.account.history.stays":
-    "आपके नाम या नंबर के बिना रखा जाएगा: आपकी बिक्री: {orders}। हर बिक्री और उसके पैसे का रिकॉर्ड क़ानून और ख़रीदार के अपने रिकॉर्ड के लिए ज़रूरी है।",
+    "आपके नाम या नंबर के बिना रखा जाएगा: आपकी बिक्री: {orders}; बिक्री, परिवहन या ख़रीदार के लिए अभी ज़रूरी आपके लॉट: {lots}। हर बिक्री और उसके पैसे का रिकॉर्ड क़ानून और ख़रीदार के अपने रिकॉर्ड के लिए ज़रूरी है।",
+  "aiaic.account.history.stays_none": "रखने लायक आपकी कोई बिक्री नहीं है।",
   "aiaic.account.history.account_stays": "आपका खाता बना रहता है: आप अब भी साइन इन कर सकते हैं।",
   "aiaic.account.history.yes": "हाँ, मिटाएँ",
   "aiaic.account.history.waits":
-    "आपकी कोई बिक्री अभी चल रही है, या AIAIC के पास अभी आपका पैसा है या भेजा जा रहा है। उसके पूरा होने पर ही आपका इतिहास मिटाया जा सकता है। कुछ भी नहीं मिटाया गया।",
+    "आपके पैसे को छुआ नहीं जाता: सब कुछ पहले की तरह चलता रहेगा। आपकी कोई बिक्री, उसका पैसा या उसका परिवहन अभी पूरा नहीं हुआ है: उसके पूरा होने पर आपका इतिहास मिटाया जा सकता है। कुछ भी नहीं मिटाया गया।",
   "aiaic.account.history.nothing": "AIAIC के पास आपका बिक्री का कोई इतिहास नहीं है।",
   "aiaic.account.history.waits_money":
     "किसी बिक्री का आपका पैसा अभी AIAIC के पास है या भेजा जा रहा है: वह पहले की तरह आप तक आएगा।",
+  "aiaic.account.history.waits_goes_on":
+    "आपके पैसे को छुआ नहीं जाता: सब कुछ पहले की तरह चलता रहेगा।",
   "aiaic.account.history.waits_sale": "आपकी कोई बिक्री अभी चल रही है।",
   "aiaic.account.history.waits_trip": "आपके लॉट का परिवहन अभी रास्ते में है।",
   "aiaic.account.history.waits_then":
     "यह पूरा होने पर आपका बिक्री का इतिहास मिटाया जा सकता है। कुछ भी नहीं मिटाया गया।",
-  "aiaic.account.history.done":
-    "आपका बिक्री का इतिहास मिटा दिया गया: लॉट: {listings}; ऑफ़र: {offers}। आपके नाम के बिना रखी गई: बिक्री: {orders}।",
+  "aiaic.account.history.done": "आपका बिक्री का इतिहास मिटा दिया गया है।",
+  "aiaic.account.history.done_goes":
+    "मिटाया गया: बिक्री के लिए रखे आपके लॉट: {listings}; उन पर आए ऑफ़र: {offers}; आपकी बिक्री के रिकॉर्ड से आपका नाम, फ़ोन नंबर और तालुका।",
+  "aiaic.account.history.done_kept":
+    "आपके नाम या नंबर के बिना रखा गया: आपकी बिक्री: {orders}; बिक्री, परिवहन या ख़रीदार के लिए अभी ज़रूरी आपके लॉट: {lots}। हर बिक्री और उसके पैसे का रिकॉर्ड क़ानून और ख़रीदार के अपने रिकॉर्ड के लिए ज़रूरी है।",
   "aiaic.refused.history_waits_for_a_sale":
-    "आपकी कोई बिक्री अभी चल रही है, या AIAIC के पास अभी आपका पैसा है या भेजा जा रहा है। उसके पूरा होने पर ही आपका इतिहास मिटाया जा सकता है। कुछ भी नहीं मिटाया गया।",
+    "आपके पैसे को छुआ नहीं जाता: सब कुछ पहले की तरह चलता रहेगा। आपकी कोई बिक्री, उसका पैसा या उसका परिवहन अभी पूरा नहीं हुआ है: उसके पूरा होने पर आपका इतिहास मिटाया जा सकता है। कुछ भी नहीं मिटाया गया।",
   "aiaic.help.code.topic_not_known": "किस बारे में है, वह चुनें।",
   "aiaic.help.code.text_required": "कृपया अपना प्रश्न लिखें।",
   "aiaic.help.code.text_too_long": "कृपया अधिकतम 2000 अक्षर लिखें।",
