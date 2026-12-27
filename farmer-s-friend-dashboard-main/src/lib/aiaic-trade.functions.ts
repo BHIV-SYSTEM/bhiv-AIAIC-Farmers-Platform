@@ -7,6 +7,8 @@ import {
   type AiaicPricing,
   type AiaicResult,
   type BuyersLooking,
+  type HistoryErased,
+  type HistoryPlan,
   type Json,
   type LotWarehouses,
   type MineForScreen,
@@ -165,6 +167,22 @@ export const sayItReachedMe = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<AiaicResult<true>> => {
     const { sayItReachedMe: say } = await import("./aiaic-trade.server");
     return say(data.key, data.order_id);
+  });
+
+/** WHAT "DELETE MY TRADING HISTORY" WOULD DO NOW (push 8): counts only, read on her press. */
+export const getMyTradeHistory = createServerFn({ method: "GET" }).handler(
+  async (): Promise<AiaicResult<HistoryPlan>> => {
+    const { tradeHistoryPlan } = await import("./aiaic-trade.server");
+    return tradeHistoryPlan();
+  },
+);
+
+/** Her trading history deleted (push 8): her press's key, nothing else. */
+export const deleteMyTradeHistory = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({ key: pressKey }).strict().parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<HistoryErased>> => {
+    const { deleteTradeHistory } = await import("./aiaic-trade.server");
+    return deleteTradeHistory(data.key);
   });
 
 /** AIAIC's contact notice's version (`ctn-` and 12 hex, or another edition's prefix). */

@@ -32,6 +32,8 @@ import {
 } from "./aiaic-identity.server";
 import {
   evidenceKindOf,
+  historyErasedOf,
+  historyPlanOf,
   holdsOf,
   laneOf,
   namesOf,
@@ -49,6 +51,8 @@ import {
   type AiaicResult,
   type BuyerDemand,
   type BuyersLooking,
+  type HistoryErased,
+  type HistoryPlan,
   type LotWarehouses,
   type MineForScreen,
   type NearbyMandis,
@@ -1056,6 +1060,28 @@ export async function sayItReachedMe(key: string, orderId: string): Promise<Aiai
     {},
   );
   return r.ok ? { ok: true, data: true } : r;
+}
+
+/**
+ * WHAT "DELETE MY TRADING HISTORY" WOULD DO NOW (push 8, 27 Dec 2026; AIAIC's `GET /farmer/trade/history`, contract
+ * 17ae): read on her press only, under her own sign-in (a guest has no sale history: `sign_in_to_sell`), counted field by
+ * field (`historyPlanOf`): never a record's id, name or place.
+ */
+export async function tradeHistoryPlan(): Promise<AiaicResult<HistoryPlan>> {
+  const refused = await practiceFirst();
+  if (refused) return { ok: false, problem: refused };
+  const r = await call<unknown>({ path: "/farmer/trade/history", as: "trade" });
+  return r.ok ? { ok: true, data: historyPlanOf(r.data) } : r;
+}
+
+/**
+ * HER TRADING HISTORY DELETED, BY HERSELF (push 8; AIAIC's `POST /farmer/trade/history/erase`, on AIAIC's one erasure):
+ * her press's key, nothing else. AIAIC's 409 `history_waits_for_a_sale` (a sale under way, her money held or on its way,
+ * her lot's trip on the road) comes back as AIAIC's problem with `waiting_for` in its facts; nothing was deleted then.
+ */
+export async function deleteTradeHistory(key: string): Promise<AiaicResult<HistoryErased>> {
+  const r = await write<unknown>("/farmer/trade/history/erase", key, {});
+  return r.ok ? { ok: true, data: historyErasedOf(r.data) } : r;
 }
 
 export async function reportPayment(

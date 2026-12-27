@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -6,6 +6,7 @@ import {
   CalendarClock,
   CircleCheck,
   Handshake,
+  History,
   IndianRupee,
   LogIn,
   LogOut,
@@ -30,11 +31,23 @@ import {
   type TradeNoticeKind,
 } from "@/lib/aiaic-account";
 import { eraseMyAccount, markNoticeRead, signOutFarmer } from "@/lib/aiaic-account.functions";
-import { forgetPersonalReads, useMine, useMyNotices } from "@/lib/aiaic-hooks";
+import { forgetPersonalReads, useMine, useMyNotices, useProblemText } from "@/lib/aiaic-hooks";
 import { useMe } from "@/lib/aiaic-me";
 import { accountMark, forgetSellStart } from "@/lib/aiaic-today";
-import { offerViews, saleRef } from "@/lib/aiaic-trade";
-import { endPlaceOnPhone } from "@/lib/aiaic-trade.functions";
+import {
+  answerLanded,
+  historyWaitOf,
+  historyWaits,
+  newPressKey,
+  offerViews,
+  pressed,
+  saleRef,
+} from "@/lib/aiaic-trade";
+import {
+  deleteMyTradeHistory,
+  endPlaceOnPhone,
+  getMyTradeHistory,
+} from "@/lib/aiaic-trade.functions";
 import { forgetSearches, forgetSharedPhotosOf } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import { ListenButton } from "@/components/farm/aiaic/ListenButton";
@@ -51,6 +64,8 @@ export function AccountChip() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [eraseAsked, setEraseAsked] = useState(false);
+  // her trading history (push 8): its question open in her menu
+  const [historyAsked, setHistoryAsked] = useState(false);
   const outFn = useServerFn(signOutFarmer);
   const eraseFn = useServerFn(eraseMyAccount);
   const endPhoneFn = useServerFn(endPlaceOnPhone);
@@ -143,6 +158,24 @@ export function AccountChip() {
             <div className="mt-1 max-w-72 border-t border-border px-2 pt-2">
               <MyLocation testid="account-location" />
             </div>
+            {/* her trading history (push 8; AIAIC's `/farmer/trade/history`): an ordinary option of her account, drawn as
+                "Erase my account" is, its question in the same rows and buttons */}
+            {historyAsked ? (
+              <TradeHistoryAsk onClose={() => setHistoryAsked(false)} />
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setEraseAsked(false);
+                  setHistoryAsked(true);
+                }}
+                className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-base font-bold text-destructive hover:bg-muted"
+                data-testid="account-history"
+              >
+                <History className="size-4" aria-hidden />
+                {t("aiaic.account.history")}
+              </button>
+            )}
             {eraseAsked ? (
               <div className="mt-1 space-y-2 border-t border-border px-2 pt-2" role="group">
                 <p className="text-sm font-semibold text-foreground">
@@ -181,6 +214,7 @@ export function AccountChip() {
                 type="button"
                 onClick={() => {
                   erase.reset();
+                  setHistoryAsked(false);
                   setEraseAsked(true);
                 }}
                 className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-base font-bold text-destructive hover:bg-muted"
@@ -193,6 +227,185 @@ export function AccountChip() {
           </div>
         </>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * HER "DELETE MY TRADING HISTORY" (push 8, 27 Dec 2026; AIAIC's `/farmer/trade/history`, contract 17ae), in her account
+ * menu's own rows and buttons, as "Erase my account" asks: what it would do is read on her press (never before), said
+ * with her money first ("not touched"), then what goes, what stays and why, and that her account stays; one press to
+ * confirm, its key kept until AIAIC's answer lands (a lost answer goes again as the same press: `answerLanded`). A sale
+ * under way, or her money held or on its way, is said and waits; nothing is deleted then.
+ */
+export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const sayProblem = useProblemText();
+  const planFn = useServerFn(getMyTradeHistory);
+  const eraseFn = useServerFn(deleteMyTradeHistory);
+  const key = useRef<string | null>(null);
+  // one press, one request: a second tap while it is on its way sends nothing (the button's `disabled` comes a render
+  // later)
+  const sending = useRef(false);
+  const plan = useQuery({
+    queryKey: ["aiaic-history-plan"],
+    queryFn: () => pressed(() => planFn()),
+    staleTime: 0,
+    gcTime: 0,
+  });
+  const erase = useMutation({
+    mutationFn: () => {
+      key.current ??= newPressKey();
+      const k = key.current;
+      return pressed(() => eraseFn({ data: { key: k } }));
+    },
+    onSuccess: async (r) => {
+      if (answerLanded(r)) key.current = null;
+      if (r.ok) {
+        // her sale screens read again: nothing of the deleted history stays on this phone
+        forgetPersonalReads(qc);
+        await qc.invalidateQueries();
+      }
+    },
+  });
+  const row = "text-sm font-semibold text-foreground";
+  const ok = (
+    <button
+      type="button"
+      onClick={onClose}
+      className="min-h-11 rounded-xl border-2 border-border px-3 py-2 text-sm font-bold text-foreground"
+      data-testid="account-history-close"
+    >
+      {t("aiaic.account.dismiss")}
+    </button>
+  );
+  let body: React.ReactNode;
+  const done = erase.data && erase.data.ok ? erase.data.data : null;
+  const refused = erase.data && !erase.data.ok ? erase.data.problem : null;
+  const got = plan.data && plan.data.ok ? plan.data.data : null;
+  if (done) {
+    body = (
+      <>
+        <p role="status" className={row} data-testid="account-history-done">
+          {done.nothingHeld
+            ? t("aiaic.account.history.nothing")
+            : t("aiaic.account.history.done", {
+                listings: String(done.listingsErased),
+                offers: String(done.offersErased),
+                orders: String(done.ordersKept),
+              })}
+        </p>
+        <div className="flex flex-wrap gap-2">{ok}</div>
+      </>
+    );
+  } else if (
+    (refused && refused.code === "history_waits_for_a_sale") ||
+    (!refused && got && got.waits)
+  ) {
+    // her money first: it is held or on its way, and nothing was deleted
+    const waiting = refused ? historyWaitOf(refused.facts?.["waiting_for"]) : got?.waitingFor;
+    body = (
+      <>
+        {waiting && historyWaits(waiting) ? (
+          <div role="status" className="space-y-1" data-testid="account-history-waits">
+            {waiting.moneyHeld + waiting.sendsOnTheirWay > 0 ? (
+              <p className={row}>{t("aiaic.account.history.waits_money")}</p>
+            ) : null}
+            {waiting.openOrders > 0 ? (
+              <p className={row}>{t("aiaic.account.history.waits_sale")}</p>
+            ) : null}
+            {waiting.tripsUnderWay > 0 ? (
+              <p className={row}>{t("aiaic.account.history.waits_trip")}</p>
+            ) : null}
+            <p className="text-sm text-foreground">{t("aiaic.account.history.waits_then")}</p>
+          </div>
+        ) : (
+          <p role="status" className={row} data-testid="account-history-waits">
+            {t("aiaic.account.history.waits")}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-2">{ok}</div>
+      </>
+    );
+  } else if (plan.isLoading) {
+    body = <p className={row}>{t("aiaic.account.busy")}</p>;
+  } else if (!got) {
+    body = (
+      <>
+        <p role="alert" className="text-sm font-semibold text-destructive">
+          {plan.data && !plan.data.ok
+            ? sayProblem(plan.data.problem)
+            : t("aiaic.problem.aiaic_unavailable")}
+        </p>
+        <div className="flex flex-wrap gap-2">{ok}</div>
+      </>
+    );
+  } else if (got.nothingHeld) {
+    body = (
+      <>
+        <p role="status" className={row} data-testid="account-history-nothing">
+          {t("aiaic.account.history.nothing")}
+        </p>
+        <div className="flex flex-wrap gap-2">{ok}</div>
+      </>
+    );
+  } else {
+    body = (
+      <>
+        <p className={row}>{t("aiaic.account.history.confirm")}</p>
+        <p className="text-sm text-foreground">{t("aiaic.account.history.money_first")}</p>
+        <p className="text-sm text-foreground" data-testid="account-history-goes">
+          {t("aiaic.account.history.goes", {
+            listings: String(got.listingsToErase),
+            offers: String(got.offersToErase),
+          })}
+        </p>
+        <p className="text-sm text-foreground" data-testid="account-history-stays">
+          {t("aiaic.account.history.stays", { orders: String(got.ordersToKeep) })}
+        </p>
+        <p className="text-sm text-foreground">{t("aiaic.account.history.account_stays")}</p>
+        {refused ? (
+          <p role="alert" className="text-sm font-semibold text-destructive">
+            {sayProblem(refused)}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (sending.current) return;
+              sending.current = true;
+              erase.mutate(undefined, {
+                onSettled: () => {
+                  sending.current = false;
+                },
+              });
+            }}
+            disabled={erase.isPending}
+            className="min-h-11 rounded-xl bg-destructive px-3 py-2 text-sm font-extrabold text-destructive-foreground disabled:opacity-60"
+            data-testid="account-history-yes"
+          >
+            {erase.isPending ? t("aiaic.account.busy") : t("aiaic.account.history.yes")}
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-11 rounded-xl border-2 border-border px-3 py-2 text-sm font-bold text-foreground"
+          >
+            {t("aiaic.account.erase_no")}
+          </button>
+        </div>
+      </>
+    );
+  }
+  return (
+    <div
+      className="mt-1 space-y-2 border-t border-border px-2 pt-2"
+      role="group"
+      data-testid="account-history-ask"
+    >
+      {body}
     </div>
   );
 }

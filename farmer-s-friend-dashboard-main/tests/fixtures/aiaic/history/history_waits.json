@@ -1,0 +1,25 @@
+{
+  "_recorded": {
+    "by": "engine/tests/history_samples_kit.py (push 8)",
+    "route": {
+      "method": "POST",
+      "path": "/farmer/trade/history/erase"
+    },
+    "status": 409,
+    "synthetic": true
+  },
+  "answer": {
+    "detail": {
+      "message": "A sale of yours is still under way, or AIAIC still holds or is sending your money: your trading history is deleted only once it is done. Nothing was deleted.",
+      "reason_code": "history_waits_for_a_sale",
+      "waiting_for": {
+        "money_held": [],
+        "open_orders": [
+          "ord_00000000000000000000"
+        ],
+        "sends_on_their_way": [],
+        "trips_under_way": []
+      }
+    }
+  }
+}
