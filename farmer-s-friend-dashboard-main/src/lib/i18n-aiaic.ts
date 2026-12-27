@@ -1953,6 +1953,78 @@ export const AIAIC_EN: Dict = {
   "aiaic.location.consent.why.account_erased": "the account was erased",
   "aiaic.location.consent.why.device_forgotten": "this phone was forgotten",
   "aiaic.location.consent.why.superseded": "you agreed to a newer notice",
+  // PUSH 6 (25 Dec 2026): her start's buttons, the averages beside the day's price, her storing month, her day at a
+  // glance, the risks to her income and her crop above the weather. Every answer is AIAIC's; these are the frame's words.
+  "aiaic.start.change": "Change",
+  "aiaic.start.district.find": "Find your district",
+  "aiaic.start.crop.find": "Find your crop",
+  "aiaic.start.crop.line": "{mandis}, newest price {day}",
+  "aiaic.start.crop.more": "More crops ({n})",
+  "aiaic.start.crop.unknown":
+    "Which crops your district's mandis price could not be read just now, so every crop of its list is here.",
+  "aiaic.sellwhere.averages.title": "The day's price beside the averages",
+  "aiaic.sellwhere.averages.none": "The averages could not be shown with this answer.",
+  "aiaic.sellwhere.averages.district": "Your district: {place}",
+  "aiaic.sellwhere.averages.state": "Your state: {place}",
+  "aiaic.sellwhere.averages.average": "Average",
+  "aiaic.sellwhere.averages.a_quintal": "a quintal",
+  "aiaic.sellwhere.averages.high": "Highest",
+  "aiaic.sellwhere.averages.low": "Lowest",
+  "aiaic.sellwhere.averages.where_when": "at {mandi}, on {day}",
+  "aiaic.sellwhere.averages.withheld": "Not shown: too few prices were reported.",
+  "aiaic.sellwhere.averages.source": "Source: {source}",
+  "aiaic.sellwhere.averages.no_history": "No months or years of prices are held to draw here.",
+  "aiaic.sellwhere.averages.period": "Prices from {from} to {to}",
+  "aiaic.store.start_month.title": "If you start storing in another month",
+  "aiaic.store.start_month.lead":
+    "Choose the month you would start storing: that month's own price in past years, and what holding from it did.",
+  "aiaic.store.start_month.reading": "Reading that month…",
+  "aiaic.store.start_month.source": "Source: {source}",
+  "aiaic.store.start_month.none": "Choose a month to see it.",
+  "aiaic.fact.careful": "Careful",
+  "aiaic.fact.whose": "Whose figure: {whose}",
+  "aiaic.fact.source": "Source: {source}",
+  "aiaic.fact.date": "Date: {date}",
+  "aiaic.brief.title": "Your day at a glance",
+  "aiaic.brief.for": "{crop} in {district}",
+  "aiaic.brief.purpose":
+    "From our answers for your district and crop: the price its mandis reported, what to do and what to be careful of, each with how sure, its source and its day.",
+  "aiaic.brief.choose":
+    "Choose your district and crop, and your day at a glance shows here: the price, what to do and what to be careful of.",
+  "aiaic.brief.choose.go": "Choose district and crop",
+  "aiaic.brief.do_title": "Do and don't, from the answers",
+  "aiaic.brief.do": "Do",
+  "aiaic.brief.careful": "Careful",
+  "aiaic.brief.no_lines":
+    "No answer here is sure enough to lead today; each answer is below, with how sure it is.",
+  "aiaic.brief.must_read": "Read before you act: {n} lines",
+  "aiaic.brief.must_read.one": "Read before you act: {n} line",
+  "aiaic.brief.must_read.hide": "Hide these lines",
+  "aiaic.brief.tiles_title": "Each answer for your crop here",
+  "aiaic.brief.price": "{crop} at the mandis of {district}",
+  "aiaic.brief.price_none": "No price of this crop is held for this district.",
+  "aiaic.brief.a_quintal": "a quintal",
+  "aiaic.brief.indications": "What we hold about {crop} here",
+  "aiaic.brief.not_answered": "Not answered for your crop here",
+  "aiaic.brief.risks_link": "Risks to your income from {crop}",
+  "aiaic.brief.failed": "Your day at a glance could not be read just now.",
+  "aiaic.brief.not_offered":
+    "Your district's list does not hold this crop, so there is no day at a glance for it. Choose another crop.",
+  "aiaic.risks.title": "Risks to your income",
+  "aiaic.risks.purpose":
+    "The price, weather, water and storage losses that can cut what you earn from this crop here, each with its source and date, and what is not known.",
+  "aiaic.risks.choose":
+    "Choose your district and crop first: this page then shows the risks to your income from that crop there.",
+  "aiaic.risks.uncalibrated":
+    "Farm scientists have not checked this: read it as what the records show, not as a promise.",
+  "aiaic.risks.held": "We hold {held} of the {of} facts we look for here.",
+  "aiaic.risks.not_held": "What we do not hold",
+  "aiaic.risks.not_offered":
+    "Your district's list does not hold this crop, so no risks are shown for it here. Choose a crop from the list.",
+  "aiaic.risks.link": "Risks to your income from this crop",
+  "aiaic.wxstrip.title": "Your crop and the weather",
+  "aiaic.wxstrip.lead":
+    "Your crop's own sowing window and water need first; below them, your district's weather, the same for every crop there.",
 };
 
 export const AIAIC_MR: Dict = {
@@ -3885,6 +3957,78 @@ export const AIAIC_MR: Dict = {
   "aiaic.location.consent.why.account_erased": "खाते पुसले गेले",
   "aiaic.location.consent.why.device_forgotten": "हा फोन विसरला गेला",
   "aiaic.location.consent.why.superseded": "तुम्ही नव्या सूचनेला संमती दिली",
+  // PUSH 6 (25 Dec 2026): machine drafts for a native reader (D10).
+  "aiaic.start.change": "बदला",
+  "aiaic.start.district.find": "तुमचा जिल्हा शोधा",
+  "aiaic.start.crop.find": "तुमचे पीक शोधा",
+  "aiaic.start.crop.line": "{mandis}, नवा भाव {day}",
+  "aiaic.start.crop.more": "आणखी पिके ({n})",
+  "aiaic.start.crop.unknown":
+    "तुमच्या जिल्ह्यातील बाजार समित्या कोणत्या पिकांचे भाव देतात ते आत्ता वाचता आले नाही, म्हणून यादीतील प्रत्येक पीक इथे आहे.",
+  "aiaic.sellwhere.averages.title": "सरासरीच्या शेजारी आजचा भाव",
+  "aiaic.sellwhere.averages.none": "या उत्तरासोबत सरासरी दाखवता आली नाही.",
+  "aiaic.sellwhere.averages.district": "तुमचा जिल्हा: {place}",
+  "aiaic.sellwhere.averages.state": "तुमचे राज्य: {place}",
+  "aiaic.sellwhere.averages.average": "सरासरी",
+  "aiaic.sellwhere.averages.a_quintal": "प्रति क्विंटल",
+  "aiaic.sellwhere.averages.high": "सर्वाधिक",
+  "aiaic.sellwhere.averages.low": "सर्वात कमी",
+  "aiaic.sellwhere.averages.where_when": "{mandi} येथे, {day} रोजी",
+  "aiaic.sellwhere.averages.withheld": "दाखवले नाही: खूप कमी भाव नोंदवले गेले.",
+  "aiaic.sellwhere.averages.source": "स्रोत: {source}",
+  "aiaic.sellwhere.averages.no_history":
+    "इथे दाखवण्यासाठी महिन्यांचे किंवा वर्षांचे भाव आमच्याकडे नाहीत.",
+  "aiaic.sellwhere.averages.period": "{from} ते {to} पर्यंतचे भाव",
+  "aiaic.store.start_month.title": "दुसऱ्या महिन्यात साठवण सुरू केली तर",
+  "aiaic.store.start_month.lead":
+    "साठवण कोणत्या महिन्यात सुरू कराल तो महिना निवडा: मागील वर्षांतील त्या महिन्याचा भाव, आणि तेव्हापासून ठेवल्यावर काय झाले.",
+  "aiaic.store.start_month.reading": "तो महिना वाचत आहे…",
+  "aiaic.store.start_month.source": "स्रोत: {source}",
+  "aiaic.store.start_month.none": "पाहण्यासाठी महिना निवडा.",
+  "aiaic.fact.careful": "सावध",
+  "aiaic.fact.whose": "आकडा कोणाचा: {whose}",
+  "aiaic.fact.source": "स्रोत: {source}",
+  "aiaic.fact.date": "तारीख: {date}",
+  "aiaic.brief.title": "एका नजरेत आजचा दिवस",
+  "aiaic.brief.for": "{district} मधील {crop}",
+  "aiaic.brief.purpose":
+    "तुमच्या जिल्ह्यासाठी आणि पिकासाठी आमच्या उत्तरांमधून: तिथल्या बाजार समित्यांनी नोंदवलेला भाव, काय करावे आणि कशाची काळजी घ्यावी, प्रत्येकाची खात्री, स्रोत आणि दिवसासह.",
+  "aiaic.brief.choose":
+    "तुमचा जिल्हा आणि पीक निवडा, म्हणजे इथे एका नजरेत आजचा दिवस दिसेल: भाव, काय करावे आणि कशाची काळजी घ्यावी.",
+  "aiaic.brief.choose.go": "जिल्हा आणि पीक निवडा",
+  "aiaic.brief.do_title": "उत्तरांमधून: काय करावे आणि काय टाळावे",
+  "aiaic.brief.do": "करा",
+  "aiaic.brief.careful": "सावध",
+  "aiaic.brief.no_lines":
+    "आज पुढे ठेवण्याइतके खात्रीचे उत्तर इथे नाही; प्रत्येक उत्तर खाली, त्याच्या खात्रीसह आहे.",
+  "aiaic.brief.must_read": "कृती करण्यापूर्वी वाचा: {n} ओळी",
+  "aiaic.brief.must_read.one": "कृती करण्यापूर्वी वाचा: {n} ओळ",
+  "aiaic.brief.must_read.hide": "या ओळी लपवा",
+  "aiaic.brief.tiles_title": "इथे तुमच्या पिकासाठी प्रत्येक उत्तर",
+  "aiaic.brief.price": "{district} च्या बाजार समित्यांमध्ये {crop}",
+  "aiaic.brief.price_none": "या जिल्ह्यासाठी या पिकाचा भाव आमच्याकडे नाही.",
+  "aiaic.brief.a_quintal": "प्रति क्विंटल",
+  "aiaic.brief.indications": "इथे {crop} बद्दल आमच्याकडे काय आहे",
+  "aiaic.brief.not_answered": "इथे तुमच्या पिकासाठी उत्तर नाही",
+  "aiaic.brief.risks_link": "{crop} पासून तुमच्या उत्पन्नाचे धोके",
+  "aiaic.brief.failed": "एका नजरेत आजचा दिवस आत्ता वाचता आला नाही.",
+  "aiaic.brief.not_offered":
+    "तुमच्या जिल्ह्याच्या यादीत हे पीक नाही, म्हणून त्याचा एका नजरेतील दिवस नाही. दुसरे पीक निवडा.",
+  "aiaic.risks.title": "तुमच्या उत्पन्नाचे धोके",
+  "aiaic.risks.purpose":
+    "या पिकातून तुमची कमाई कमी करू शकणारे भाव, हवामान, पाणी आणि साठवणीतील नुकसान, प्रत्येकाचा स्रोत आणि तारखेसह, आणि जे माहीत नाही ते.",
+  "aiaic.risks.choose":
+    "आधी तुमचा जिल्हा आणि पीक निवडा: मग हे पान तिथे त्या पिकापासून तुमच्या उत्पन्नाचे धोके दाखवेल.",
+  "aiaic.risks.uncalibrated":
+    "कृषी शास्त्रज्ञांनी हे तपासलेले नाही: नोंदी जे दाखवतात ते म्हणून वाचा, वचन म्हणून नाही.",
+  "aiaic.risks.held": "इथे शोधलेल्या {of} गोष्टींपैकी {held} आमच्याकडे आहेत.",
+  "aiaic.risks.not_held": "आमच्याकडे काय नाही",
+  "aiaic.risks.not_offered":
+    "तुमच्या जिल्ह्याच्या यादीत हे पीक नाही, म्हणून इथे त्याचे धोके दाखवले नाहीत. यादीतील पीक निवडा.",
+  "aiaic.risks.link": "या पिकापासून तुमच्या उत्पन्नाचे धोके",
+  "aiaic.wxstrip.title": "तुमचे पीक आणि हवामान",
+  "aiaic.wxstrip.lead":
+    "आधी तुमच्या पिकाचा स्वतःचा पेरणीचा काळ आणि पाण्याची गरज; त्याखाली तुमच्या जिल्ह्याचे हवामान, तिथल्या प्रत्येक पिकासाठी तेच.",
 };
 
 export const AIAIC_HI: Dict = {
@@ -5806,4 +5950,76 @@ export const AIAIC_HI: Dict = {
   "aiaic.location.consent.why.account_erased": "खाता मिटा दिया गया",
   "aiaic.location.consent.why.device_forgotten": "यह फ़ोन भुला दिया गया",
   "aiaic.location.consent.why.superseded": "आपने नई सूचना पर सहमति दी",
+  // PUSH 6 (25 Dec 2026): machine drafts for a native reader (D10).
+  "aiaic.start.change": "बदलें",
+  "aiaic.start.district.find": "अपना ज़िला खोजें",
+  "aiaic.start.crop.find": "अपनी फ़सल खोजें",
+  "aiaic.start.crop.line": "{mandis}, ताज़ा भाव {day}",
+  "aiaic.start.crop.more": "और फ़सलें ({n})",
+  "aiaic.start.crop.unknown":
+    "आपके ज़िले की मंडियाँ किन फ़सलों के भाव देती हैं, यह अभी पढ़ा नहीं जा सका, इसलिए सूची की हर फ़सल यहाँ है।",
+  "aiaic.sellwhere.averages.title": "औसत के साथ आज का भाव",
+  "aiaic.sellwhere.averages.none": "इस जवाब के साथ औसत नहीं दिखाया जा सका।",
+  "aiaic.sellwhere.averages.district": "आपका ज़िला: {place}",
+  "aiaic.sellwhere.averages.state": "आपका राज्य: {place}",
+  "aiaic.sellwhere.averages.average": "औसत",
+  "aiaic.sellwhere.averages.a_quintal": "प्रति क्विंटल",
+  "aiaic.sellwhere.averages.high": "सबसे ऊँचा",
+  "aiaic.sellwhere.averages.low": "सबसे कम",
+  "aiaic.sellwhere.averages.where_when": "{mandi} में, {day} को",
+  "aiaic.sellwhere.averages.withheld": "नहीं दिखाया: बहुत कम भाव दर्ज हुए।",
+  "aiaic.sellwhere.averages.source": "स्रोत: {source}",
+  "aiaic.sellwhere.averages.no_history":
+    "यहाँ दिखाने के लिए महीनों या सालों के भाव हमारे पास नहीं हैं।",
+  "aiaic.sellwhere.averages.period": "{from} से {to} तक के भाव",
+  "aiaic.store.start_month.title": "किसी दूसरे महीने में भंडारण शुरू करें तो",
+  "aiaic.store.start_month.lead":
+    "जिस महीने भंडारण शुरू करेंगे वह महीना चुनें: पिछले सालों में उस महीने का भाव, और तब से रखने पर क्या हुआ।",
+  "aiaic.store.start_month.reading": "वह महीना पढ़ रहे हैं…",
+  "aiaic.store.start_month.source": "स्रोत: {source}",
+  "aiaic.store.start_month.none": "देखने के लिए महीना चुनें।",
+  "aiaic.fact.careful": "सावधान",
+  "aiaic.fact.whose": "आँकड़ा किसका: {whose}",
+  "aiaic.fact.source": "स्रोत: {source}",
+  "aiaic.fact.date": "तारीख: {date}",
+  "aiaic.brief.title": "एक नज़र में आज का दिन",
+  "aiaic.brief.for": "{district} में {crop}",
+  "aiaic.brief.purpose":
+    "आपके ज़िले और फ़सल के लिए हमारे जवाबों से: वहाँ की मंडियों का दर्ज भाव, क्या करें और किससे सावधान रहें, हर एक का भरोसा, स्रोत और दिन के साथ।",
+  "aiaic.brief.choose":
+    "अपना ज़िला और फ़सल चुनें, तो यहाँ एक नज़र में आज का दिन दिखेगा: भाव, क्या करें और किससे सावधान रहें।",
+  "aiaic.brief.choose.go": "ज़िला और फ़सल चुनें",
+  "aiaic.brief.do_title": "जवाबों से: क्या करें और क्या न करें",
+  "aiaic.brief.do": "करें",
+  "aiaic.brief.careful": "सावधान",
+  "aiaic.brief.no_lines":
+    "आज आगे रखने लायक पक्का कोई जवाब यहाँ नहीं है; हर जवाब नीचे, उसके भरोसे के साथ है।",
+  "aiaic.brief.must_read": "कदम उठाने से पहले पढ़ें: {n} पंक्तियाँ",
+  "aiaic.brief.must_read.one": "कदम उठाने से पहले पढ़ें: {n} पंक्ति",
+  "aiaic.brief.must_read.hide": "ये पंक्तियाँ छिपाएँ",
+  "aiaic.brief.tiles_title": "यहाँ आपकी फ़सल के लिए हर जवाब",
+  "aiaic.brief.price": "{district} की मंडियों में {crop}",
+  "aiaic.brief.price_none": "इस ज़िले के लिए इस फ़सल का भाव हमारे पास नहीं है।",
+  "aiaic.brief.a_quintal": "प्रति क्विंटल",
+  "aiaic.brief.indications": "यहाँ {crop} के बारे में हमारे पास क्या है",
+  "aiaic.brief.not_answered": "यहाँ आपकी फ़सल के लिए जवाब नहीं",
+  "aiaic.brief.risks_link": "{crop} से आपकी आय के जोखिम",
+  "aiaic.brief.failed": "एक नज़र में आज का दिन अभी पढ़ा नहीं जा सका।",
+  "aiaic.brief.not_offered":
+    "आपके ज़िले की सूची में यह फ़सल नहीं है, इसलिए इसका एक नज़र वाला दिन नहीं है। दूसरी फ़सल चुनें।",
+  "aiaic.risks.title": "आपकी आय के जोखिम",
+  "aiaic.risks.purpose":
+    "इस फ़सल से आपकी कमाई घटा सकने वाले भाव, मौसम, पानी और भंडारण का नुकसान, हर एक अपने स्रोत और तारीख के साथ, और जो पता नहीं है वह।",
+  "aiaic.risks.choose":
+    "पहले अपना ज़िला और फ़सल चुनें: फिर यह पन्ना वहाँ उस फ़सल से आपकी आय के जोखिम दिखाएगा।",
+  "aiaic.risks.uncalibrated":
+    "कृषि वैज्ञानिकों ने इसे जाँचा नहीं है: इसे दर्ज आँकड़ों की जानकारी की तरह पढ़ें, वादे की तरह नहीं।",
+  "aiaic.risks.held": "यहाँ खोजी गई {of} बातों में से {held} हमारे पास हैं।",
+  "aiaic.risks.not_held": "हमारे पास क्या नहीं है",
+  "aiaic.risks.not_offered":
+    "आपके ज़िले की सूची में यह फ़सल नहीं है, इसलिए यहाँ इसके जोखिम नहीं दिखाए गए। सूची से फ़सल चुनें।",
+  "aiaic.risks.link": "इस फ़सल से आपकी आय के जोखिम",
+  "aiaic.wxstrip.title": "आपकी फ़सल और मौसम",
+  "aiaic.wxstrip.lead":
+    "पहले आपकी फ़सल का अपना बुवाई का समय और पानी की ज़रूरत; उसके नीचे आपके ज़िले का मौसम, वहाँ की हर फ़सल के लिए एक जैसा।",
 };

@@ -1,0 +1,275 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_push6_answers.py (Annapoorna's repository)",
+    "route": "GET /places/income-risks",
+    "at": "2026-12-27T00:24:46+00:00",
+    "status": 200,
+    "evidence": "sha256c:3c78153864161ff081b7a189cf20f7bc(3798)",
+    "request": {
+      "crop": "soybean",
+      "district": "Indore",
+      "state": "mp",
+      "lang": "hi"
+    },
+    "scene": "Madhya Pradesh in Hindi: an MSP held, no published loss figure, cautions marked",
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in push6_recording_manifest.json, on a *_test database (AIAIC's schema and the committed price slice), the price clock at the slice's day, no road key, no account; the answer as the route served it, without its trace. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "state": "madhya pradesh",
+    "district": "इंदौर",
+    "crop": "soybean",
+    "crop_name": "सोयाबीन",
+    "district_key": "indore",
+    "as_of": "2026-09-29",
+    "title": "इंदौर में सोयाबीन से आपकी आय के जोखिम",
+    "purpose": "इस फ़सल से यहाँ आपकी आय के जोखिमों के बारे में AIAIC के पास जो है, वह एक जगह: भाव, मौसम, पानी और भंडारण में नुकसान, हर एक अपने स्रोत और तारीख़ के साथ; फिर वह जो AIAIC के पास नहीं है।",
+    "groups": [
+      {
+        "key": "price",
+        "title": "भाव",
+        "items": [
+          {
+            "key": "price_position",
+            "held": true,
+            "tone": "info",
+            "grain": "district",
+            "as_of": "2026-09-25",
+            "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+            "sentence": "इस ज़िले की मंडियों में 25/9/2026 को सोयाबीन: ₹5,250/क्विंटल, सितंबर की सामान्य सीमा (2021-2025: ₹4,272 से ₹5,000/क्विंटल) से ऊपर।",
+            "figures": {
+              "price": 5250.0,
+              "day": "2026-09-25",
+              "mandis": 3,
+              "grades": [
+                "faq",
+                "other"
+              ],
+              "where": "above",
+              "p25": 4272.0,
+              "p75": 5000.0,
+              "years": "2021-2025",
+              "band_grades": [
+                "faq",
+                "other"
+              ]
+            },
+            "grain_text": "यह ज़िला"
+          },
+          {
+            "key": "msp",
+            "held": true,
+            "tone": "info",
+            "grain": "country",
+            "as_of": "2025-26",
+            "source": "CACP (Ministry of Agriculture)",
+            "sentence": "सोयाबीन का MSP, 2025-26: ₹5,328/क्विंटल। इस ज़िले के इस महीने के सामान्य भाव (2021-2025) इससे नीचे रहे हैं।",
+            "figures": {
+              "msp": 5328.0,
+              "marketing_year": "2025-26",
+              "variety": "Yellow",
+              "usual_range_below_msp": true
+            },
+            "grain_text": "पूरा भारत"
+          },
+          {
+            "key": "bad_years",
+            "held": true,
+            "tone": "info",
+            "grain": "district",
+            "as_of": "2008-2024",
+            "source": "Agmarknet दैनिक भाव, 2008 से 2024; भाव गिरने या उछलने के वर्ष AIAIC ने खोजे",
+            "sentence": "परखे गए 17 वर्षों (2008–2024) में इस ज़िले की मंडियों में भाव न गिरा न उछला।",
+            "figures": {
+              "years_judged": 17,
+              "first_year": 2008,
+              "last_year": 2024,
+              "crash": [],
+              "spike": []
+            },
+            "grain_text": "यह ज़िला"
+          }
+        ]
+      },
+      {
+        "key": "weather",
+        "title": "मौसम",
+        "items": [
+          {
+            "key": "rain_forecast",
+            "held": true,
+            "tone": "caution",
+            "grain": "district",
+            "as_of": "2026-09-27",
+            "source": "Open-Meteo (अंतरिम स्रोत, IMD नहीं)",
+            "sentence": "इंदौर के लिए Open-Meteo का बारिश का पूर्वानुमान, 27/9/2026 को जारी, 27/9/2026 से 12/10/2026 के लिए: 0.1 मिमी, पिछले वर्षों में इन्हीं दिनों 47.1 मिमी (सामान्य से कम)। यह पूर्वानुमान है, माप नहीं, एक अंतरिम स्रोत से (IMD नहीं)।",
+            "figures": {
+              "issued": "2026-09-27",
+              "period": [
+                "2026-09-27",
+                "2026-10-12"
+              ],
+              "forecast_total_mm": 0.1,
+              "hist_mean_mm": 47.1,
+              "outlook": "below_normal"
+            },
+            "grain_text": "यह ज़िला"
+          },
+          {
+            "key": "season",
+            "held": false,
+            "reason_code": "no_calendar_here",
+            "sentence": "इस राज्य के लिए सोयाबीन की बुवाई का कोई कैलेंडर हमारे पास नहीं है: हमारे पास का ख़रीफ़ समय महाराष्ट्र में बारानी बुवाई के लिए है।"
+          }
+        ]
+      },
+      {
+        "key": "water",
+        "title": "पानी",
+        "items": [
+          {
+            "key": "groundwater",
+            "held": true,
+            "tone": "caution",
+            "grain": "district",
+            "as_of": "2025-03-31",
+            "source": "CGWB, गतिशील भूजल संसाधन आकलन (2025)",
+            "sentence": "इंदौर में भूजल अति-दोहित है: हर साल के पुनर्भरण का 117.96% निकाला जाता है, CGWB के 2025 के आकलन के अनुसार।",
+            "figures": {
+              "category": "over_exploited",
+              "stage_of_extraction_pct": 117.96,
+              "assessment_year": "2025",
+              "source_id": "cgwb_groundwater_mp"
+            },
+            "grain_text": "यह ज़िला"
+          },
+          {
+            "key": "water_need",
+            "held": true,
+            "tone": "info",
+            "grain": "crop",
+            "as_of": null,
+            "source": "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (एक मौसम में 450-700 मिमी)",
+            "sentence": "सोयाबीन की पानी की ज़रूरत: मध्यम। ज़िले का भूजल, जो पानी वाले उत्तर में है, यहाँ हर फ़सल के लिए एक जैसा है।",
+            "figures": {
+              "band": "moderate",
+              "basis": "T5 450-700"
+            },
+            "grain_text": "फ़सल",
+            "date_text": "कोई तारीख़ नहीं: यह फ़सल का गुण है, बताई गई तालिका से।"
+          }
+        ]
+      },
+      {
+        "key": "storage_loss",
+        "title": "भंडारण में नुकसान",
+        "items": [
+          {
+            "key": "storage_loss",
+            "held": false,
+            "reason_code": "no_published_figure",
+            "sentence": "भंडारण में सोयाबीन कितना घटता है, इसका प्रकाशित आँकड़ा हमारे पास नहीं है। भंडारण का जवाब महीने में लगभग 1% नुकसान मानकर चलता है: यह एक धारणा है, माप नहीं। आपका नुकसान नमी, कीट और रख-रखाव से तय होता है।",
+            "figures": {
+              "kind": "dry",
+              "assumed_pct_month": 1.0
+            }
+          },
+          {
+            "key": "storing",
+            "held": true,
+            "tone": "caution",
+            "grain": "state",
+            "as_of": "2001-2026",
+            "source": "Agmarknet (पूरे राज्य के पिछले वर्षों के भाव)",
+            "sentence": "पिछले वर्षों में सितंबर से रखने पर (2001-2026, पूरा राज्य): 1 महीना रखने पर भाव घटा; 2, 3 और 4 महीने रखने पर पिछले वर्ष एकमत नहीं थे।",
+            "figures": {
+              "start_month": 9,
+              "horizons": [
+                {
+                  "horizon_months": 1,
+                  "uplift_pct_p25": -7.2,
+                  "uplift_pct_p50": -3.87,
+                  "uplift_pct_p75": -1.55,
+                  "n_years": 24,
+                  "verdict": "consistently_lost"
+                },
+                {
+                  "horizon_months": 2,
+                  "uplift_pct_p25": -5.8,
+                  "uplift_pct_p50": 0.23,
+                  "uplift_pct_p75": 9.13,
+                  "n_years": 24,
+                  "verdict": "mixed"
+                },
+                {
+                  "horizon_months": 3,
+                  "uplift_pct_p25": -6.41,
+                  "uplift_pct_p50": 2.68,
+                  "uplift_pct_p75": 9.71,
+                  "n_years": 23,
+                  "verdict": "mixed"
+                },
+                {
+                  "horizon_months": 4,
+                  "uplift_pct_p25": -4.53,
+                  "uplift_pct_p50": 7.9,
+                  "uplift_pct_p75": 12.33,
+                  "n_years": 23,
+                  "verdict": "mixed"
+                }
+              ]
+            },
+            "grain_text": "पूरा राज्य"
+          }
+        ]
+      }
+    ],
+    "not_held_title": "AIAIC के पास क्या नहीं है",
+    "not_held": [
+      {
+        "key": "crop_stage",
+        "sentence": "आपने बुवाई कब की और आपकी फ़सल किस अवस्था में है: यह AIAIC के पास नहीं है, इसलिए बारिश का पूर्वानुमान या पानी के आँकड़े आपके खेत के लिए क्या मायने रखते हैं, यह वह नहीं बता सकता।"
+      },
+      {
+        "key": "yield_and_field",
+        "sentence": "आपकी उपज, और आपके खेत का कोई भी नुकसान: इनका कोई रिकॉर्ड या पूर्वानुमान AIAIC के पास नहीं है।"
+      },
+      {
+        "key": "pests_and_disease",
+        "sentence": "आपके ज़िले में कीट या रोग का प्रकोप: इसका कोई रिकॉर्ड AIAIC के पास नहीं है।"
+      },
+      {
+        "key": "input_prices",
+        "sentence": "बीज, खाद और कीटनाशक के दाम: इनमें से कुछ भी AIAIC के पास नहीं है।"
+      },
+      {
+        "key": "her_costs_and_loans",
+        "sentence": "आपकी अपनी लागत और कर्ज़: यहाँ नहीं हैं। आपका कर्ज़ कब चुकाना है, यह आप बताएँ तभी भंडारण योजना इसे ध्यान में रखती है।"
+      },
+      {
+        "key": "official_warnings",
+        "sentence": "आपके ज़िले के लिए आधिकारिक मौसम चेतावनियाँ (IMD): इनमें से कुछ भी AIAIC के पास नहीं है।"
+      },
+      {
+        "key": "crop_insurance",
+        "sentence": "आपकी फ़सल PMFBY के तहत बीमित है या नहीं, और कितने की: इसका कोई रिकॉर्ड AIAIC के पास नहीं है।"
+      }
+    ],
+    "held": 7,
+    "of": 9,
+    "note": "ये वही है जो रिकॉर्ड दिखाते हैं, हर एक अपने स्रोत और तारीख़ के साथ। इसमें से कुछ भी आपके फ़सल-मौसम का पूर्वानुमान या सलाह नहीं है; जहाँ AIAIC के पास कुछ नहीं है, वहाँ यही कहा गया है।",
+    "sources": [
+      "Agmarknet (पूरे राज्य के पिछले वर्षों के भाव)",
+      "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+      "Agmarknet दैनिक भाव, 2008 से 2024; भाव गिरने या उछलने के वर्ष AIAIC ने खोजे",
+      "CACP (Ministry of Agriculture)",
+      "CGWB, गतिशील भूजल संसाधन आकलन (2025)",
+      "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (एक मौसम में 450-700 मिमी)",
+      "Open-Meteo (अंतरिम स्रोत, IMD नहीं)"
+    ],
+    "lang": "hi",
+    "decides": false,
+    "uncalibrated": true,
+    "pending_native_review": true,
+    "english_only": []
+  }
+}

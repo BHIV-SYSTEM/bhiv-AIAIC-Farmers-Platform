@@ -542,7 +542,13 @@ test("S14 cold stores: headline, rows, how many not named, the rate that does no
   assert.equal([...html.matchAll(/data-testid="store-cold-row"/g)].length, cold.near.length);
   for (const r of cold.near) {
     ok(html.includes(esc(r.name)), r.name);
-    for (const part of [r.capacity_text, r.where_text, r.year_text])
+    // the year said once (push 6's walk, its critique C3; the push 6 suite's PS22): by AIAIC's record line where that
+    // record names the same sanction year, else by the year line
+    const yearSaid =
+      r.record?.text && r.record.year_sanctioned && r.record.year_sanctioned === r.year_sanctioned
+        ? r.record.text
+        : r.year_text;
+    for (const part of [r.capacity_text, r.where_text, yearSaid])
       ok(html.includes(esc(part ?? "?")), `${part}`);
   }
   const order = [cold.not_named_text, cold.rate_text, cold.caveat, cold.source].map((s) =>
@@ -1141,7 +1147,9 @@ test("S54 the land box and every list's search box are heard; an address's crop 
   ok(ask.includes("useNumberBoxHeard(land, activeLang)"), "AIAIC reads anything but a number");
   ok(ask.includes("<FarmGate"), "and its card takes the page");
   ok(ask.includes("await readLand()"), "on the button too");
-  ok((ask.match(/onUnmatched=\{hearWords\}/g) ?? []).length === 3, "every list's search box");
+  // push 6 (item 1): the district and the crop each AIAIC's buttons once its list is read (their find box), or the closed
+  // list while it is not; and the mandi's list
+  ok((ask.match(/onUnmatched=\{hearWords\}/g) ?? []).length === 5, "every list's search box");
   const route = sourceOf("src/routes/storage.tsx");
   ok(
     /void scan\.refuse\(dropped, lang/.test(route),
@@ -1163,6 +1171,14 @@ test("S54 the land box and every list's search box are heard; an address's crop 
 const BOXES: Record<string, [count: number, how: "heard" | "demo" | "secret", why: string][]> = {
   "components/farm/BigSelect.tsx": [
     [1, "heard", "words that match nothing go to onUnmatched: useHearWords, or the page's scan"],
+  ],
+  // push 6 (item 1, 25 Dec 2026): the start's buttons, their find box as BigSelect's
+  "components/farm/aiaic/start/StartButtons.tsx": [
+    [
+      1,
+      "heard",
+      "the find box: words that match no button go to onUnmatched (the page's hearWords)",
+    ],
   ],
   // R2-3 lane A (12 Nov 2026): the storage page's Other box moved into the step kit's BoxStep, its one box drawn for every
   // flow; each flow gives its boxes the page's crisis reader (`read`; the storage page's is onWords: its scan). Part A-b:
@@ -1762,6 +1778,7 @@ test("S60 every page that takes an address reads it whole at one gate, every key
     "orders.index.tsx",
     "result.tsx",
     "review.tsx",
+    "risks.tsx",
     "sell-where.tsx",
     "storage.tsx",
   ]);
@@ -2415,6 +2432,8 @@ test("S42 nothing new carries a gendered word, and every control of the page is 
     "src/components/farm/aiaic/storage/StorageTiles.tsx",
     "src/components/farm/aiaic/storage/WastagePanel.tsx",
     "src/components/farm/aiaic/storage/ColdStoresPanel.tsx",
+    // push 6 (item 6, 25 Dec 2026): the storing month's panel
+    "src/components/farm/aiaic/storage/StartMonthPanel.tsx",
     "src/components/farm/aiaic/storage/storage-chart.ts",
     // the step kit the steps are drawn with (R2-3 lane A, 12 Nov 2026)
     "src/components/farm/aiaic/kit/StepFlow.tsx",

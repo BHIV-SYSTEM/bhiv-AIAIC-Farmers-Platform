@@ -52,10 +52,11 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(here, "fixtures", "aiaic");
 const SUITE = "aiaic_her_trip_suite";
-/** The AIAIC commit her trip's recordings come from (AIAIC's push 3 lane LOC-WEB's last commit, 14 Dec 2026: recorded
- * again by lane LOC-ANN for lane LOC-DATA's mandi points; before, push 2b-3 lane D2's 44ca2501 of 3 Dec 2026, recorded
- * there by lane A3 with her lot's trip, and the transport branch's 936b029d of 29 Nov 2026). */
-const AIAIC_COMMIT = "38e83920e48e634bc17252db81a57f97dc94d572";
+/** The AIAIC commit her trip's recordings come from (AIAIC's push 6, 25 Dec 2026: recorded again because AIAIC's list of
+ * WDRA warehouses now says its export does not say dry or cold, item 8; before, push 3 lane LOC-WEB's 38e83920 of
+ * 14 Dec 2026, recorded by lane LOC-ANN for lane LOC-DATA's mandi points; before that, push 2b-3 lane D2's 44ca2501 of
+ * 3 Dec 2026, recorded there by lane A3 with her lot's trip, and the transport branch's 936b029d of 29 Nov 2026). */
+const AIAIC_COMMIT = "ade4ddc4ff431e7d9dd1ff90701fc6d37095457c";
 
 /** `assert.ok` with a message always (given none, Node names another line under tsx). */
 const ok: (value: unknown, message: string) => asserts value = (value, message) => {
@@ -2471,8 +2472,10 @@ function suite(app: App, window: Window & typeof globalThis) {
             district_shown: w["district_shown"],
           })),
           caveat: held["caveat"],
+          // push 6, item 8: AIAIC's list says its export does not say dry or cold, in her language
+          kind_text: held["storage_type_text"],
         },
-        `${lang}: each warehouse's id, name and district in her language, and AIAIC's caveat; nothing else`,
+        `${lang}: each warehouse's id, name and district in her language, AIAIC's caveat and its "dry or cold: not said"; nothing else`,
       );
     }
     // DERIVED in memory (said): a row with no id, an id that is not WDRA's digits, or no name is not offered

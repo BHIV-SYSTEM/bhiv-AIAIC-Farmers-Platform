@@ -22,6 +22,7 @@ import {
   signInAllowed,
 } from "./aiaic-base.server";
 import { sellAskOf, sellWhereShown, type SellLang, type SellWhere } from "./aiaic-sell";
+import { briefOf, risksOf, type IncomeRisks, type TodayBrief } from "./aiaic-brief";
 import {
   askerHeaders,
   deviceId,
@@ -1267,6 +1268,8 @@ export type StorageAsk = {
   lang: string;
   /** What the farmer said of a loan: for the plan, and for that one answer. */
   loan_due_in_days?: number | undefined;
+  /** The month she would start storing (1 to 12; push 6, item 6): for the plan only. AIAIC's decision does not change. */
+  start_month?: number | undefined;
 };
 
 const storageQuery = (q: StorageAsk): Query => ({
@@ -1300,7 +1303,10 @@ export async function storageVerdict(
  * read with one is not kept here, even for a while.
  */
 export async function storagePlan(q: StorageAsk): Promise<AiaicResult<StoragePlan>> {
-  const query = storageQuery(q);
+  const query: Query = {
+    ...storageQuery(q),
+    ...(q.start_month ? { start_month: q.start_month } : {}),
+  };
   if (q.loan_due_in_days)
     return call<StoragePlan>({
       path: "/storage/plan",
@@ -1548,10 +1554,13 @@ export function warehousesForBrowser(raw: unknown): LotWarehouses {
     });
   }
   const caveat = r["caveat"];
+  const kind = r["storage_type_text"];
   return {
     held: r["held"] === true,
     warehouses,
     caveat: typeof caveat === "string" && caveat ? caveat : null,
+    // push 6, item 8: the list does not say dry or cold, said in her language (AIAIC's words)
+    kind_text: typeof kind === "string" && kind ? kind : null,
   };
 }
 
@@ -1571,6 +1580,42 @@ export async function lotWarehouses(q: {
     });
     if (!r.ok) return r;
     return { ok: true as const, data: warehousesForBrowser(r.data) };
+  });
+}
+
+// ------------------------------------------------------------- push 6, items 7 and 9: her risks and her day at a glance
+type PlaceCrop = { state: string; district: string; crop: string; lang: string };
+
+/** GET /places/income-risks: the risks to her income from her crop in her district, in her language (a place answer: no
+ *  sign-in), kept a while as the nearby mandis are. A crop her district's list does not hold is AIAIC's refusal
+ *  (`crop_not_offered_here`), said by her page in her words; AIAIC's crisis answer takes the page (`call`). */
+export async function incomeRisks(q: PlaceCrop): Promise<AiaicResult<IncomeRisks>> {
+  const query: Query = { state: q.state, district: q.district, crop: q.crop, lang: q.lang };
+  return keptTransport(`risks:${JSON.stringify(query)}`, async () => {
+    const r = await call<Record<string, unknown>>({
+      path: "/places/income-risks",
+      query,
+      as: "none",
+    });
+    if (!r.ok) return r;
+    const risks = risksOf(r.data);
+    return risks
+      ? { ok: true as const, data: risks }
+      : { ok: false as const, problem: problem("aiaic_answer_unreadable", { status: 200 }) };
+  });
+}
+
+/** GET /view/brief: her day at a glance for her district and crop, in her language (a place answer: no sign-in), kept a
+ *  while. Only what her Today page shows comes back (`briefOf`). */
+export async function todayBrief(q: PlaceCrop): Promise<AiaicResult<TodayBrief>> {
+  const query: Query = { state: q.state, district: q.district, crop: q.crop, lang: q.lang };
+  return keptTransport(`brief:${JSON.stringify(query)}`, async () => {
+    const r = await call<Record<string, unknown>>({ path: "/view/brief", query, as: "none" });
+    if (!r.ok) return r;
+    const brief = briefOf(r.data);
+    return brief
+      ? { ok: true as const, data: brief }
+      : { ok: false as const, problem: problem("aiaic_answer_unreadable", { status: 200 }) };
   });
 }
 

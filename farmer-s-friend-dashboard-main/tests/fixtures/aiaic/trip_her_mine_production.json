@@ -2,14 +2,14 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_trip_answers.py (Annapoorna's repository)",
     "route": "GET /farmer/trade",
-    "at": "2026-12-14T07:14:35+00:00",
+    "at": "2026-12-25T11:49:28+00:00",
     "status": 200,
     "request": {
       "params": {}
     },
     "scene": {
-      "trip_id": "trp_c85b18beff44f6fdf0c4",
-      "order_id": "ord_cfc1a78743c35a45bd1e",
+      "trip_id": "trp_c0c639e55d7230729a5d",
+      "order_id": "ord_2cb9e647ad6556c19d48",
       "what": "a practice trip after the yes, on a production server"
     },
     "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in trip_recording_manifest.json, on a *_test database, in the workspace rec-her-trip: practice farmers, a practice buyer and practice transporters (rehearsal data; real trips off), Cashfree stood in for on the recording machine (its sandbox, test-only keys), no road key (the straight line x 1.3), the price clock at the committed price slice's day. Replayed by Annapoorna's suites, never edited by hand. Read once with the Cashfree stand-in's PRODUCTION settings (the live server's keys and the owner's live approval, test-only key strings): no call was made to it, as a read makes none."
@@ -23,7 +23,7 @@
     "practice": true,
     "practice_note": "This is a practice account: what it sells is kept as rehearsal data (synthetic, marked so on the operators' dashboard too). No real money moves for it: a payment link for its orders is made only with Cashfree's test keys. Nothing of it counts as a farmer's income.",
     "party": {
-      "party_id": "frm_10bf28871a7eba7d9c14",
+      "party_id": "frm_fda358591e5ae9c3c782",
       "kind": "farmer",
       "buyer_type": null,
       "tenant_id": "rec-her-trip",
@@ -35,16 +35,16 @@
       "consent_withdrawn_at": null,
       "interests": {},
       "synthetic": true,
-      "trace_id": "4f41fec5be514777b05c98b65ad03854",
-      "created_at": "2026-12-14T07:14:34.348551+00:00",
+      "trace_id": "65b3ee7b84c84f2790f1a9d22aab207e",
+      "created_at": "2026-12-25T11:49:27.643320+00:00",
       "from_the_app": true
     },
     "listings": [
       {
-        "listing_id": "lst_fd238b389e3d7a106577",
-        "lot_id": "lot_0480defeed9d33ab02e4",
+        "listing_id": "lst_54e3520831d75993f45e",
+        "lot_id": "lot_9806c40182cb203cd22f",
         "tenant_id": "rec-her-trip",
-        "farmer_id": "frm_10bf28871a7eba7d9c14",
+        "farmer_id": "frm_fda358591e5ae9c3c782",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -138,16 +138,16 @@
           "middle_of_all_per_q": 3930.0
         },
         "synthetic": true,
-        "trace_id": "84882bf33fed44e8ab35782ac46c7a76",
-        "created_at": "2026-12-14T07:14:34.759323+00:00",
-        "updated_at": "2026-12-14T07:14:34.917593+00:00",
+        "trace_id": "fb6acaf06be84935b16a9e1be6fa04e7",
+        "created_at": "2026-12-25T11:49:28.201392+00:00",
+        "updated_at": "2026-12-25T11:49:28.408015+00:00",
         "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_76548aeec7b0e9a251ae",
+            "offer_id": "ofr_1a042c8ac45b12d10bc8",
             "tenant_id": "rec-her-trip",
-            "listing_id": "lst_fd238b389e3d7a106577",
-            "buyer_id": "byr_5ebf484970ddcc45d7d2",
+            "listing_id": "lst_54e3520831d75993f45e",
+            "buyer_id": "byr_081f3cf31ec6221c44c5",
             "price_per_q": 2400.0,
             "quantity_q": 20.0,
             "delivery_terms": "As agreed",
@@ -156,9 +156,9 @@
             "status": "accepted",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "335e32bd8b524a4fa70bed74eb125b51",
-            "created_at": "2026-12-14T07:14:34.883109+00:00",
-            "updated_at": "2026-12-14T07:14:34.917593+00:00",
+            "trace_id": "7ae64f5fbec347cea1a4f82a1d768db3",
+            "created_at": "2026-12-25T11:49:28.356971+00:00",
+            "updated_at": "2026-12-25T11:49:28.408015+00:00",
             "pool_id": null,
             "expired": false,
             "can_accept": false,
@@ -190,10 +190,10 @@
         "group_plan": null
       },
       {
-        "listing_id": "lst_364a92a476228dee5be2",
-        "lot_id": "lot_34f681413fdf67d0a5bc",
+        "listing_id": "lst_3787cc5cdd545ca821a4",
+        "lot_id": "lot_f1e2d1b859151c040414",
         "tenant_id": "rec-her-trip",
-        "farmer_id": "frm_10bf28871a7eba7d9c14",
+        "farmer_id": "frm_fda358591e5ae9c3c782",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -287,16 +287,16 @@
           "middle_of_all_per_q": 3930.0
         },
         "synthetic": true,
-        "trace_id": "4f41fec5be514777b05c98b65ad03854",
-        "created_at": "2026-12-14T07:14:34.348551+00:00",
-        "updated_at": "2026-12-14T07:14:34.586056+00:00",
+        "trace_id": "65b3ee7b84c84f2790f1a9d22aab207e",
+        "created_at": "2026-12-25T11:49:27.643320+00:00",
+        "updated_at": "2026-12-25T11:49:27.960391+00:00",
         "sell_notice_version": null,
         "offers": [
           {
-            "offer_id": "ofr_4c1bf530b534af5472dd",
+            "offer_id": "ofr_33d064730ea2b09826c2",
             "tenant_id": "rec-her-trip",
-            "listing_id": "lst_364a92a476228dee5be2",
-            "buyer_id": "byr_5ebf484970ddcc45d7d2",
+            "listing_id": "lst_3787cc5cdd545ca821a4",
+            "buyer_id": "byr_081f3cf31ec6221c44c5",
             "price_per_q": 2400.0,
             "quantity_q": 20.0,
             "delivery_terms": "As agreed",
@@ -305,9 +305,9 @@
             "status": "accepted",
             "closed_reason": null,
             "synthetic": true,
-            "trace_id": "d96225f0251e4be98244bf365aa88846",
-            "created_at": "2026-12-14T07:14:34.543581+00:00",
-            "updated_at": "2026-12-14T07:14:34.586056+00:00",
+            "trace_id": "1f981b6dda2e49acbf8eefcb33274f6f",
+            "created_at": "2026-12-25T11:49:27.895816+00:00",
+            "updated_at": "2026-12-25T11:49:27.960391+00:00",
             "pool_id": null,
             "expired": false,
             "can_accept": false,
@@ -341,14 +341,14 @@
     ],
     "orders": [
       {
-        "order_id": "ord_cfc1a78743c35a45bd1e",
-        "transaction_id": "txn_4e23d7a87ed65a207a3d",
+        "order_id": "ord_2cb9e647ad6556c19d48",
+        "transaction_id": "txn_964f6de029a18c6370cc",
         "tenant_id": "rec-her-trip",
-        "offer_id": "ofr_76548aeec7b0e9a251ae",
-        "listing_id": "lst_fd238b389e3d7a106577",
-        "lot_id": "lot_0480defeed9d33ab02e4",
-        "farmer_id": "frm_10bf28871a7eba7d9c14",
-        "buyer_id": "byr_5ebf484970ddcc45d7d2",
+        "offer_id": "ofr_1a042c8ac45b12d10bc8",
+        "listing_id": "lst_54e3520831d75993f45e",
+        "lot_id": "lot_9806c40182cb203cd22f",
+        "farmer_id": "frm_fda358591e5ae9c3c782",
+        "buyer_id": "byr_081f3cf31ec6221c44c5",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -367,16 +367,16 @@
         "fee_state": "no_approved_fee_rule",
         "payment_route": "none",
         "synthetic": true,
-        "trace_id": "a2b51629a3fc4acbbf3f9fa3ae0ff2b5",
-        "created_at": "2026-12-14T07:14:34.917593+00:00",
-        "updated_at": "2026-12-14T07:14:34.959232+00:00",
+        "trace_id": "48ec4f4768af4890bccfbc147ed79d20",
+        "created_at": "2026-12-25T11:49:28.408015+00:00",
+        "updated_at": "2026-12-25T11:49:28.447323+00:00",
         "pool_id": null,
         "buyer_name": "Roadside Traders (test)",
         "buyer_type": "wholesaler",
         "buyer_district": "Pune",
         "lane": {
           "code": "agreed",
-          "since": "2026-12-14T07:14:34.917593+00:00",
+          "since": "2026-12-25T11:49:28.408015+00:00",
           "waiting_on": "partner:transporter",
           "synthetic": true
         },
@@ -466,14 +466,14 @@
         }
       },
       {
-        "order_id": "ord_a94df39ed51e066b98b4",
-        "transaction_id": "txn_5d2a036dc23d0693e3c5",
+        "order_id": "ord_6e184f71fc56af236d05",
+        "transaction_id": "txn_2f2e4e0b2c33dac3e28c",
         "tenant_id": "rec-her-trip",
-        "offer_id": "ofr_4c1bf530b534af5472dd",
-        "listing_id": "lst_364a92a476228dee5be2",
-        "lot_id": "lot_34f681413fdf67d0a5bc",
-        "farmer_id": "frm_10bf28871a7eba7d9c14",
-        "buyer_id": "byr_5ebf484970ddcc45d7d2",
+        "offer_id": "ofr_33d064730ea2b09826c2",
+        "listing_id": "lst_3787cc5cdd545ca821a4",
+        "lot_id": "lot_f1e2d1b859151c040414",
+        "farmer_id": "frm_fda358591e5ae9c3c782",
+        "buyer_id": "byr_081f3cf31ec6221c44c5",
         "crop": "onion",
         "variety": null,
         "grade": null,
@@ -492,16 +492,16 @@
         "fee_state": "no_approved_fee_rule",
         "payment_route": "none",
         "synthetic": true,
-        "trace_id": "987347d3ada942b0a8e2ebf76d02159b",
-        "created_at": "2026-12-14T07:14:34.586056+00:00",
-        "updated_at": "2026-12-14T07:14:34.629015+00:00",
+        "trace_id": "e464cea2941941e19bc832506f8d4cc0",
+        "created_at": "2026-12-25T11:49:27.960391+00:00",
+        "updated_at": "2026-12-25T11:49:28.026501+00:00",
         "pool_id": null,
         "buyer_name": "Roadside Traders (test)",
         "buyer_type": "wholesaler",
         "buyer_district": "Pune",
         "lane": {
           "code": "agreed",
-          "since": "2026-12-14T07:14:34.586056+00:00",
+          "since": "2026-12-25T11:49:27.960391+00:00",
           "waiting_on": "farmer",
           "synthetic": true
         },
@@ -655,9 +655,9 @@
     },
     "trips": [
       {
-        "trip_id": "trp_c85b18beff44f6fdf0c4",
+        "trip_id": "trp_c0c639e55d7230729a5d",
         "for": "order",
-        "order_id": "ord_cfc1a78743c35a45bd1e",
+        "order_id": "ord_2cb9e647ad6556c19d48",
         "listing_id": null,
         "crop": "onion",
         "quantity_q": 20.0,
@@ -690,10 +690,10 @@
             "hi": "पुणे"
           }
         },
-        "wanted_on": "2026-12-17",
+        "wanted_on": "2026-12-28",
         "stage": {
           "code": "assigned",
-          "since": "2026-12-14T07:14:35.197042+00:00",
+          "since": "2026-12-25T11:49:28.660022+00:00",
           "waiting_on": "team",
           "sign": "handshake"
         },
@@ -718,7 +718,7 @@
           "method": "estimate",
           "measured": true,
           "rate_cards": 2,
-          "as_of": "2026-12-14",
+          "as_of": "2026-12-25",
           "note": null,
           "information_only": true,
           "said": {
@@ -752,7 +752,7 @@
         },
         "arranged": null,
         "synthetic": true,
-        "created_at": "2026-12-14T07:14:35.002545+00:00",
+        "created_at": "2026-12-25T11:49:28.488063+00:00",
         "notes": [
           {
             "code": "trip_is_a_vehicle_of_its_own",
@@ -780,9 +780,9 @@
         }
       },
       {
-        "trip_id": "trp_230300cbadfd57ac425a",
+        "trip_id": "trp_31ce548847c4c8b73fd8",
         "for": "order",
-        "order_id": "ord_a94df39ed51e066b98b4",
+        "order_id": "ord_6e184f71fc56af236d05",
         "listing_id": null,
         "crop": "onion",
         "quantity_q": 20.0,
@@ -815,10 +815,10 @@
             "hi": "पुणे"
           }
         },
-        "wanted_on": "2026-12-17",
+        "wanted_on": "2026-12-28",
         "stage": {
           "code": "called_off",
-          "since": "2026-12-14T07:14:34.718481+00:00",
+          "since": "2026-12-25T11:49:28.139664+00:00",
           "waiting_on": null,
           "sign": "pause"
         },
@@ -843,7 +843,7 @@
           "method": "estimate",
           "measured": true,
           "rate_cards": 2,
-          "as_of": "2026-12-14",
+          "as_of": "2026-12-25",
           "note": null,
           "information_only": true,
           "said": {
@@ -870,7 +870,7 @@
         "transporter": null,
         "arranged": null,
         "synthetic": true,
-        "created_at": "2026-12-14T07:14:34.669971+00:00",
+        "created_at": "2026-12-25T11:49:28.084000+00:00",
         "notes": [
           {
             "code": "trip_price_confirmed_before_pay",
@@ -941,7 +941,7 @@
     },
     "states_note": "Payment, VAJRA, settlement and fee are separate states. The payment moves only on Cashfree's verified word about a payment link made for the order's buyer (each order says whether one was made); VAJRA only on TANTRA's answer. AIAIC collects, then pays, on this server: the buyer pays their whole total, the payment fee with it, through a Cashfree payment link into AIAIC's account, and AIAIC sends the farmer their amount (the link's own figure) to their UPI ID or bank account through Cashfree Payouts on an operator's press, once per order and only after their produce has left them, or AIAIC's team records a bank transfer it made by hand, with its UTR. Each order's from_aiaic says its step: being prepared, not sent yet, while Cashfree holds the transfer (queued or pending); sent once the money has left AIAIC's account (Cashfree sent it to the farmer's bank) or a transfer made by hand is recorded; reached only on Cashfree's word that the farmer's bank credited it. The farmer's mobile number is kept only for an order where they asked an AIAIC person to call them, sealed, and deleted when that sale ends; only the staff the owner names see it, and each look is recorded.",
     "trace": {
-      "request_id": "b060b85ba5324397b2ed0580670cf93e",
+      "request_id": "056880f784f44217aeb8480096ed2625",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

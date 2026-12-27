@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Archive, ClipboardList, SearchX, Tag } from "lucide-react";
+import { ArrowLeft, Archive, ClipboardList, SearchX, ShieldAlert, Tag } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { DashboardSummary } from "@/components/farm/DashboardSummary";
@@ -417,6 +417,23 @@ function ResultAnswer() {
                 state={search.state}
                 pin={marketAnswered ? [] : ["price_position"]}
               />
+            ) : null}
+
+            {/* the risks to her income from this crop here, in one place (push 6, item 7): one press, never on a crisis */}
+            {search.crop && search.region && !isDistress ? (
+              <Link
+                to="/risks"
+                search={{
+                  region: search.region,
+                  crop: search.crop,
+                  ...(search.state ? { state: search.state } : {}),
+                }}
+                className="inline-flex min-h-11 items-center rounded-xl border-2 border-primary/50 px-3.5 text-sm font-bold text-primary sm:min-h-12 sm:px-4 sm:text-base"
+                data-testid="result-risks"
+              >
+                <ShieldAlert aria-hidden className="mr-1.5 size-4 shrink-0 sm:mr-2 sm:size-5" />
+                {t("aiaic.risks.link")}
+              </Link>
             ) : null}
 
             {/* AIAIC's transport cost from her district to the mandi the market answer names (the sale form's card) */}

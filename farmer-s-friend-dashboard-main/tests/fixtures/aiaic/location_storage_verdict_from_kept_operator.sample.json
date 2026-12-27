@@ -101,7 +101,14 @@
           "source": "WDRA registered warehouses export, Maharashtra and Madhya Pradesh files dated 27 Aug 2026",
           "text": "Registered with WDRA, valid until 2027-08-07"
         },
-        "under_half_full": null
+        "under_half_full": null,
+        "storage_type": "dry",
+        "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+        "record": {
+          "from": "rows",
+          "date": "2026-10-24",
+          "text": "On MSWC's own pages, read on 2026-10-24"
+        }
       },
       "chosen_by": {
         "code": "nearest",
@@ -225,6 +232,13 @@
         "under_half_full": null,
         "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
         "source_date": "2026-10-24",
+        "storage_type": "dry",
+        "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+        "record": {
+          "from": "rows",
+          "date": "2026-10-24",
+          "text": "On MSWC's own pages, read on 2026-10-24"
+        },
         "storing": {
           "code": "unsure",
           "reason_code": "prices_too_old",
@@ -337,6 +351,13 @@
         "under_half_full": null,
         "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
         "source_date": "2026-04-01",
+        "storage_type": "dry",
+        "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+        "record": {
+          "from": "tariff",
+          "date": "2026-04-01",
+          "text": "Listed in CWC's tariff, in force from 2026-04-01"
+        },
         "storing": {
           "code": "unsure",
           "reason_code": "prices_too_old",
@@ -456,6 +477,13 @@
         "under_half_full": null,
         "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
         "source_date": "2026-10-24",
+        "storage_type": "dry",
+        "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+        "record": {
+          "from": "rows",
+          "date": "2026-10-24",
+          "text": "On MSWC's own pages, read on 2026-10-24"
+        },
         "storing": {
           "code": "unsure",
           "reason_code": "prices_too_old",
@@ -580,6 +608,13 @@
         },
         "source": "MSWC list of centres (https://mswarehousing.com/MSwhs/all-districts-list/ and https://mswarehousing.com/Mar-mswc/all-districts-list/), fetched 2026-10-24; town point: OpenStreetMap via Nominatim",
         "source_date": "2026-10-24",
+        "storage_type": "dry",
+        "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+        "record": {
+          "from": "rows",
+          "date": "2026-10-24",
+          "text": "On MSWC's own pages, read on 2026-10-24"
+        },
         "storing": {
           "code": "unsure",
           "reason_code": "prices_too_old",
@@ -687,6 +722,13 @@
         "under_half_full": null,
         "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
         "source_date": "2026-04-01",
+        "storage_type": "dry",
+        "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+        "record": {
+          "from": "tariff",
+          "date": "2026-04-01",
+          "text": "Listed in CWC's tariff, in force from 2026-04-01"
+        },
         "storing": {
           "code": "unsure",
           "reason_code": "prices_too_old",
@@ -801,6 +843,13 @@
         "under_half_full": null,
         "source": "Central Warehousing Corporation: CWC CO-CD/4/2025-COMM (115136) dated 28.02.2026, effective 2026-04-01; town point: OpenStreetMap via Nominatim, 2026-10-24",
         "source_date": "2026-04-01",
+        "storage_type": "dry",
+        "storage_type_text": "Dry storage: a general warehouse (godown), not cooled",
+        "record": {
+          "from": "tariff",
+          "date": "2026-04-01",
+          "text": "Listed in CWC's tariff, in force from 2026-04-01"
+        },
         "storing": {
           "code": "unsure",
           "reason_code": "prices_too_old",
@@ -859,8 +908,16 @@
       ],
       "file_date": "2026-08-27",
       "source": "WDRA registered warehouses export ('registered-wh-public', Maharashtra file dated 27 Aug 2026; https://wdra.gov.in/web/wdra/registered-warehouses)",
+      "storage_type": "not_said",
+      "storage_type_text": "Dry or cold: the list does not say",
+      "record": {
+        "from": "wdra",
+        "date": "2026-08-27",
+        "text": "On the warehouse regulator's list as on 2026-08-27"
+      },
       "text": "Also registered with WDRA in Nashik: 1 warehouse run by an organisation (B T KADLAG CONSTRUCTION PVT LTD)"
     },
+    "chawl_note": "An onion chawl is a farm's own store, not a warehouse: none is listed here.",
     "price": null,
     "past_years": null,
     "first_year": null,

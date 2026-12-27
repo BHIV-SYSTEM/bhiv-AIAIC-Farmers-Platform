@@ -21,6 +21,7 @@ import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResultRouteImport } from './routes/result'
 import { Route as ReviewRouteImport } from './routes/review'
+import { Route as RisksRouteImport } from './routes/risks'
 import { Route as SellWhereRouteImport } from './routes/sell-where'
 import { Route as SharingRouteImport } from './routes/sharing'
 import { Route as SigninRouteImport } from './routes/signin'
@@ -93,6 +94,11 @@ const ResultRoute = ResultRouteImport.update({
 const ReviewRoute = ReviewRouteImport.update({
   id: '/review',
   path: '/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RisksRoute = RisksRouteImport.update({
+  id: '/risks',
+  path: '/risks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SellWhereRoute = SellWhereRouteImport.update({
@@ -174,6 +180,7 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/result': typeof ResultRoute
   '/review': typeof ReviewRoute
+  '/risks': typeof RisksRoute
   '/sell-where': typeof SellWhereRoute
   '/sharing': typeof SharingRoute
   '/signin': typeof SigninRoute
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/result': typeof ResultRoute
   '/review': typeof ReviewRoute
+  '/risks': typeof RisksRoute
   '/sell-where': typeof SellWhereRoute
   '/sharing': typeof SharingRoute
   '/signin': typeof SigninRoute
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/result': typeof ResultRoute
   '/review': typeof ReviewRoute
+  '/risks': typeof RisksRoute
   '/sell-where': typeof SellWhereRoute
   '/sharing': typeof SharingRoute
   '/signin': typeof SigninRoute
@@ -258,6 +267,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/result'
     | '/review'
+    | '/risks'
     | '/sell-where'
     | '/sharing'
     | '/signin'
@@ -285,6 +295,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/result'
     | '/review'
+    | '/risks'
     | '/sell-where'
     | '/sharing'
     | '/signin'
@@ -312,6 +323,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/result'
     | '/review'
+    | '/risks'
     | '/sell-where'
     | '/sharing'
     | '/signin'
@@ -340,6 +352,7 @@ export interface RootRouteChildren {
   RegisterRoute: typeof RegisterRoute
   ResultRoute: typeof ResultRoute
   ReviewRoute: typeof ReviewRoute
+  RisksRoute: typeof RisksRoute
   SellWhereRoute: typeof SellWhereRoute
   SharingRoute: typeof SharingRoute
   SigninRoute: typeof SigninRoute
@@ -439,6 +452,13 @@ declare module '@tanstack/react-router' {
       path: '/review'
       fullPath: '/review'
       preLoaderRoute: typeof ReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risks': {
+      id: '/risks'
+      path: '/risks'
+      fullPath: '/risks'
+      preLoaderRoute: typeof RisksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sell-where': {
@@ -548,6 +568,7 @@ const rootRouteChildren: RootRouteChildren = {
   RegisterRoute: RegisterRoute,
   ResultRoute: ResultRoute,
   ReviewRoute: ReviewRoute,
+  RisksRoute: RisksRoute,
   SellWhereRoute: SellWhereRoute,
   SharingRoute: SharingRoute,
   SigninRoute: SigninRoute,

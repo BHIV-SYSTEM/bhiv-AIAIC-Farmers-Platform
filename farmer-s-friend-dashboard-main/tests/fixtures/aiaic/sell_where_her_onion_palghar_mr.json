@@ -1,0 +1,2517 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_sell_where_answers.py (Annapoorna's repository)",
+    "route": "POST /farmer/sell-where",
+    "at": "2026-12-25T11:21:14+00:00",
+    "status": 200,
+    "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+    "request": {
+      "crop": "onion",
+      "district": "Palghar",
+      "state": "mh",
+      "lang": "mr"
+    },
+    "scene": "no price from her district's own mandis in the window: the district's figures withheld and said, no months held",
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in sell_where_recording_manifest.json, on a *_test database (AIAIC's schema and the committed price slice), the price clock at the slice's day, no road key (AIAIC's trip estimate: the straight line x 1.3), no account; the answer as the route served it, without its trace. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "state": "maharashtra",
+    "available": true,
+    "before_your_costs": true,
+    "before_transport": true,
+    "before_deductions": true,
+    "costs_given": {
+      "transport": "none",
+      "fees": false,
+      "fee_lines": [],
+      "unmatched_mandi_figures": []
+    },
+    "price_day": "2026-09-24",
+    "limit_km": 150,
+    "options": [
+      {
+        "mandi": "APMC Pimpalgaon Baswant",
+        "district": "Nashik",
+        "gross_price": 4300.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 4300.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Pimpalgaon Baswant बाजार समिती"
+      },
+      {
+        "mandi": "APMC Lasalgaon",
+        "district": "Nashik",
+        "gross_price": 4200.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 4200.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Lasalgaon बाजार समिती"
+      },
+      {
+        "mandi": "APMC Nasik",
+        "district": "Nashik",
+        "gross_price": 4100.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 4100.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "नाशिक बाजार समिती"
+      },
+      {
+        "mandi": "Lasalgaon(Niphad)",
+        "district": "Nashik",
+        "gross_price": 4050.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 4050.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Lasalgaon (Niphad) बाजार समिती"
+      },
+      {
+        "mandi": "APMC Manmad",
+        "district": "Nashik",
+        "gross_price": 4000.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 4000.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "मनमाड बाजार समिती"
+      },
+      {
+        "mandi": "Lasalgaon(Vinchur)",
+        "district": "Nashik",
+        "gross_price": 4000.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 4000.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Lasalgaon (Vinchur) बाजार समिती"
+      },
+      {
+        "mandi": "APMC Sinner",
+        "district": "Nashik",
+        "gross_price": 3950.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3950.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "सिन्नर बाजार समिती"
+      },
+      {
+        "mandi": "APMC Chandwad",
+        "district": "Nashik",
+        "gross_price": 3930.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3930.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "चांदवड बाजार समिती"
+      },
+      {
+        "mandi": "APMC Devala",
+        "district": "Nashik",
+        "gross_price": 3925.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3925.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Devala बाजार समिती"
+      },
+      {
+        "mandi": "APMC Kalvan",
+        "district": "Nashik",
+        "gross_price": 3851.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3851.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Kalvan बाजार समिती"
+      },
+      {
+        "mandi": "APMC Satana",
+        "district": "Nashik",
+        "gross_price": 3800.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3800.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "सटाणा बाजार समिती"
+      },
+      {
+        "mandi": "APMC Yeola",
+        "district": "Nashik",
+        "gross_price": 3675.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3675.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "येवला बाजार समिती"
+      },
+      {
+        "mandi": "APMC Nampur",
+        "district": "Nashik",
+        "gross_price": 3600.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3600.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "नामपूर बाजार समिती"
+      },
+      {
+        "mandi": "APMC Umrane",
+        "district": "Nashik",
+        "gross_price": 3600.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3600.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Umrane बाजार समिती"
+      },
+      {
+        "mandi": "Pimpalgaon Baswant(Saykheda)",
+        "district": "Nashik",
+        "gross_price": 3550.0,
+        "km": 111.7,
+        "distance_basis": "straight_line_district_centres",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": 3550.0,
+        "transport_given": false,
+        "compared": true,
+        "price_day": "2026-09-24",
+        "is_local": false,
+        "mandi_shown": "Pimpalgaon Baswant (Saykheda) बाजार समिती"
+      }
+    ],
+    "beyond_radius": [
+      {
+        "mandi": "APMC Ramtek",
+        "district": "Nagpur",
+        "gross_price": 4500.0,
+        "km": 677.8,
+        "price_day": "2026-09-24",
+        "best_price_in_state": true,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Ramtek बाजार समिती"
+      },
+      {
+        "mandi": "APMC Bhusaval",
+        "district": "Jalgaon",
+        "gross_price": 4000.0,
+        "km": 325.6,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Bhusaval बाजार समिती"
+      },
+      {
+        "mandi": "APMC Paithan",
+        "district": "Chattrapati Sambhajinagar",
+        "gross_price": 3950.0,
+        "km": 270.0,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "पैठण बाजार समिती"
+      },
+      {
+        "mandi": "APMC Kopargaon",
+        "district": "Ahilyanagar",
+        "gross_price": 3925.0,
+        "km": 218.0,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "कोपरगाव बाजार समिती"
+      },
+      {
+        "mandi": "APMC Newasa",
+        "district": "Ahilyanagar",
+        "gross_price": 3700.0,
+        "km": 218.0,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Newasa बाजार समिती"
+      },
+      {
+        "mandi": "Rahuri(Vambori)",
+        "district": "Ahilyanagar",
+        "gross_price": 3500.0,
+        "km": 218.0,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "राहुरी (Vambori) बाजार समिती"
+      },
+      {
+        "mandi": "APMC Sangamner",
+        "district": "Ahilyanagar",
+        "gross_price": 3000.0,
+        "km": 218.0,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "संगमनेर बाजार समिती"
+      },
+      {
+        "mandi": "APMC Ahilyanagar",
+        "district": "Ahilyanagar",
+        "gross_price": 2650.0,
+        "km": 218.0,
+        "price_day": "2026-09-24",
+        "best_price_in_state": false,
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "अहिल्यानगर बाजार समिती"
+      }
+    ],
+    "also_in_window": [
+      {
+        "mandi": "APMC Dindori",
+        "district": "Nashik",
+        "gross_price": 3800.0,
+        "km": 111.7,
+        "price_day": "2026-09-23",
+        "is_local": false,
+        "compared": false,
+        "variety": "Unhali",
+        "grade": "Local",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Dindori बाजार समिती"
+      },
+      {
+        "mandi": "Dindori(Vani)",
+        "district": "Nashik",
+        "gross_price": 4211.0,
+        "km": 111.7,
+        "price_day": "2026-09-23",
+        "is_local": false,
+        "compared": false,
+        "variety": "Unhali",
+        "grade": "Local",
+        "transport_per_q": null,
+        "transport_expression": null,
+        "fees_per_q": null,
+        "net_per_q": null,
+        "mandi_shown": "Dindori (Vani) बाजार समिती"
+      }
+    ],
+    "also_in_window_other_products": [],
+    "approximate_centres": {},
+    "approximate_centre_names": [],
+    "breakeven": [
+      {
+        "mandi": "APMC Pimpalgaon Baswant",
+        "price_advantage_per_q": 370.0,
+        "km": 111.7,
+        "break_even_rs_per_q_per_km": 3.313,
+        "text": "Pimpalgaon Baswant बाजार समिती आम्हाला ठिकाण माहीत असलेल्या सर्वात जवळच्या बाजार समितीपेक्षा (चांदवड बाजार समिती, 112 किमी) ₹370/क्विंटल जास्त देते. तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹370 पेक्षा कमी असेल तरच प्रवास फायद्याचा आहे, म्हणजे 112 किमीसाठी (सरळ रेषा) प्रति क्विंटल प्रति किमी सुमारे ₹3.31 पेक्षा कमी.",
+        "lang": "mr"
+      },
+      {
+        "mandi": "APMC Lasalgaon",
+        "price_advantage_per_q": 270.0,
+        "km": 111.7,
+        "break_even_rs_per_q_per_km": 2.417,
+        "text": "Lasalgaon बाजार समिती आम्हाला ठिकाण माहीत असलेल्या सर्वात जवळच्या बाजार समितीपेक्षा (चांदवड बाजार समिती, 112 किमी) ₹270/क्विंटल जास्त देते. तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹270 पेक्षा कमी असेल तरच प्रवास फायद्याचा आहे, म्हणजे 112 किमीसाठी (सरळ रेषा) प्रति क्विंटल प्रति किमी सुमारे ₹2.42 पेक्षा कमी.",
+        "lang": "mr"
+      },
+      {
+        "mandi": "APMC Nasik",
+        "price_advantage_per_q": 170.0,
+        "km": 111.7,
+        "break_even_rs_per_q_per_km": 1.522,
+        "text": "नाशिक बाजार समिती आम्हाला ठिकाण माहीत असलेल्या सर्वात जवळच्या बाजार समितीपेक्षा (चांदवड बाजार समिती, 112 किमी) ₹170/क्विंटल जास्त देते. तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹170 पेक्षा कमी असेल तरच प्रवास फायद्याचा आहे, म्हणजे 112 किमीसाठी (सरळ रेषा) प्रति क्विंटल प्रति किमी सुमारे ₹1.52 पेक्षा कमी.",
+        "lang": "mr"
+      },
+      {
+        "mandi": "Lasalgaon(Niphad)",
+        "price_advantage_per_q": 120.0,
+        "km": 111.7,
+        "break_even_rs_per_q_per_km": 1.074,
+        "text": "Lasalgaon (Niphad) बाजार समिती आम्हाला ठिकाण माहीत असलेल्या सर्वात जवळच्या बाजार समितीपेक्षा (चांदवड बाजार समिती, 112 किमी) ₹120/क्विंटल जास्त देते. तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹120 पेक्षा कमी असेल तरच प्रवास फायद्याचा आहे, म्हणजे 112 किमीसाठी (सरळ रेषा) प्रति क्विंटल प्रति किमी सुमारे ₹1.07 पेक्षा कमी.",
+        "lang": "mr"
+      },
+      {
+        "mandi": "APMC Manmad",
+        "price_advantage_per_q": 70.0,
+        "km": 111.7,
+        "break_even_rs_per_q_per_km": 0.627,
+        "text": "मनमाड बाजार समिती आम्हाला ठिकाण माहीत असलेल्या सर्वात जवळच्या बाजार समितीपेक्षा (चांदवड बाजार समिती, 112 किमी) ₹70/क्विंटल जास्त देते. तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹70 पेक्षा कमी असेल तरच प्रवास फायद्याचा आहे, म्हणजे 112 किमीसाठी (सरळ रेषा) प्रति क्विंटल प्रति किमी सुमारे ₹0.63 पेक्षा कमी.",
+        "lang": "mr"
+      },
+      {
+        "mandi": "Lasalgaon(Vinchur)",
+        "price_advantage_per_q": 70.0,
+        "km": 111.7,
+        "break_even_rs_per_q_per_km": 0.627,
+        "text": "Lasalgaon (Vinchur) बाजार समिती आम्हाला ठिकाण माहीत असलेल्या सर्वात जवळच्या बाजार समितीपेक्षा (चांदवड बाजार समिती, 112 किमी) ₹70/क्विंटल जास्त देते. तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹70 पेक्षा कमी असेल तरच प्रवास फायद्याचा आहे, म्हणजे 112 किमीसाठी (सरळ रेषा) प्रति क्विंटल प्रति किमी सुमारे ₹0.63 पेक्षा कमी.",
+        "lang": "mr"
+      },
+      {
+        "mandi": "APMC Sinner",
+        "price_advantage_per_q": 20.0,
+        "km": 111.7,
+        "break_even_rs_per_q_per_km": 0.179,
+        "text": "सिन्नर बाजार समिती आम्हाला ठिकाण माहीत असलेल्या सर्वात जवळच्या बाजार समितीपेक्षा (चांदवड बाजार समिती, 112 किमी) ₹20/क्विंटल जास्त देते. तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹20 पेक्षा कमी असेल तरच प्रवास फायद्याचा आहे, म्हणजे 112 किमीसाठी (सरळ रेषा) प्रति क्विंटल प्रति किमी सुमारे ₹0.18 पेक्षा कमी.",
+        "lang": "mr"
+      }
+    ],
+    "breakeven_baseline": {
+      "code": "nearest",
+      "mandi": "APMC Chandwad",
+      "km": 111.7,
+      "price": 3930.0,
+      "text": "nearest mandi we can locate (APMC Chandwad, 112 km)"
+    },
+    "engine": {
+      "decision_id": "dec_068eb5e3e985807d9c28b067c4f69de9",
+      "request_id": null,
+      "module": "which_mandi_channel",
+      "schema_version": "1.0",
+      "engine_version": "0.1.0",
+      "as_of": "2026-09-24T12:00:00",
+      "abstained": false,
+      "abstain_reason": null,
+      "recommendation": "SELL_AT_MANDI",
+      "recommendation_label": "Sell at APMC Pimpalgaon Baswant",
+      "recommendation_detail": {
+        "chosen": "APMC Pimpalgaon Baswant",
+        "chosen_net": 4300.0,
+        "mandis": [
+          {
+            "name": "APMC Pimpalgaon Baswant",
+            "net": 4300.0
+          },
+          {
+            "name": "APMC Lasalgaon",
+            "net": 4200.0
+          },
+          {
+            "name": "APMC Nasik",
+            "net": 4100.0
+          },
+          {
+            "name": "Lasalgaon(Niphad)",
+            "net": 4050.0
+          },
+          {
+            "name": "APMC Manmad",
+            "net": 4000.0
+          },
+          {
+            "name": "Lasalgaon(Vinchur)",
+            "net": 4000.0
+          },
+          {
+            "name": "APMC Sinner",
+            "net": 3950.0
+          },
+          {
+            "name": "APMC Chandwad",
+            "net": 3930.0
+          },
+          {
+            "name": "APMC Devala",
+            "net": 3925.0
+          },
+          {
+            "name": "APMC Kalvan",
+            "net": 3851.0
+          },
+          {
+            "name": "APMC Satana",
+            "net": 3800.0
+          },
+          {
+            "name": "APMC Yeola",
+            "net": 3675.0
+          },
+          {
+            "name": "APMC Nampur",
+            "net": 3600.0
+          },
+          {
+            "name": "APMC Umrane",
+            "net": 3600.0
+          },
+          {
+            "name": "Pimpalgaon Baswant(Saykheda)",
+            "net": 3550.0
+          }
+        ],
+        "mandi_spread": 750.0,
+        "alternatives": []
+      },
+      "confidence_band": "high",
+      "confidence_score": 0.9,
+      "best_case": {
+        "label": "best",
+        "value": 4364.5,
+        "unit": "INR_per_quintal",
+        "narrative": "Up to about ₹4364/quintal net (based on today's quoted prices (a same-day comparison))."
+      },
+      "average_case": {
+        "label": "average",
+        "value": 4300.0,
+        "unit": "INR_per_quintal",
+        "narrative": "About ₹4300/quintal net via APMC Pimpalgaon Baswant."
+      },
+      "worst_case": {
+        "label": "worst",
+        "value": 4235.5,
+        "unit": "INR_per_quintal",
+        "narrative": "About ₹4236/quintal net on a weaker day."
+      },
+      "reasoning_trace": [
+        {
+          "step": 0,
+          "name": "step0:precheck",
+          "rule_id": "S0",
+          "detail": "fairness inputs validated at the contract boundary; scanning for distress.",
+          "data": null
+        },
+        {
+          "step": 1,
+          "name": "step1:normalize",
+          "rule_id": "S1",
+          "detail": "signals assessed for freshness/source/confidence; conflicts detected: none",
+          "data": {
+            "recency": {
+              "market": "fresh"
+            },
+            "conflicts": []
+          }
+        },
+        {
+          "step": 2,
+          "name": "step2:sufficiency",
+          "rule_id": "S2",
+          "detail": "required signals present and usable.",
+          "data": null
+        },
+        {
+          "step": 3,
+          "name": "decision:mandi_net",
+          "rule_id": "B1",
+          "detail": "net realisable by mandi: APMC Pimpalgaon Baswant=₹4300, APMC Lasalgaon=₹4200, APMC Nasik=₹4100, Lasalgaon(Niphad)=₹4050, APMC Manmad=₹4000, Lasalgaon(Vinchur)=₹4000, APMC Sinner=₹3950, APMC Chandwad=₹3930, APMC Devala=₹3925, APMC Kalvan=₹3851, APMC Satana=₹3800, APMC Yeola=₹3675, APMC Nampur=₹3600, APMC Umrane=₹3600, Pimpalgaon Baswant(Saykheda)=₹3550",
+          "data": {
+            "best_mandi": "APMC Pimpalgaon Baswant",
+            "best_net": 4300.0,
+            "spread": 750.0
+          }
+        },
+        {
+          "step": 4,
+          "name": "decision:rule",
+          "rule_id": "B2",
+          "detail": "highest net option = APMC Pimpalgaon Baswant at ₹4300/q (material-gain threshold ₹129).",
+          "data": {
+            "chosen": "APMC Pimpalgaon Baswant",
+            "chosen_net": 4300.0,
+            "alternatives": []
+          }
+        },
+        {
+          "step": 5,
+          "name": "step4:confidence",
+          "rule_id": "S4",
+          "detail": "data_quality=0.90 (weakest required & mean present), spread_factor=1.00, spread_frac=0.03, conflicts=0 -> score=0.90 -> high",
+          "data": {
+            "band": "high",
+            "score": 0.9
+          }
+        },
+        {
+          "step": 6,
+          "name": "guardrail:fairness",
+          "rule_id": "fairness",
+          "detail": "protected attributes absent; only feasibility attributes considered.",
+          "data": {
+            "feasibility": []
+          }
+        },
+        {
+          "step": 7,
+          "name": "step7:band_policy",
+          "rule_id": "S7",
+          "detail": "high band -> recommendation delivered with all three cases.",
+          "data": null
+        },
+        {
+          "step": 8,
+          "name": "step8:validation_gate",
+          "rule_id": "S8",
+          "detail": "validation gate passed.",
+          "data": null
+        }
+      ],
+      "guardrails_triggered": [],
+      "sources": [
+        {
+          "signal": "market",
+          "name": "Agmarknet",
+          "tier": "primary_official",
+          "observed_at": "2026-09-24T00:00:00",
+          "age_days": 0.5,
+          "freshness": "fresh",
+          "synthetic": false
+        }
+      ],
+      "recency": {
+        "market": "fresh"
+      },
+      "warnings": [
+        "Engine is using ILLUSTRATIVE, UNCALIBRATED default thresholds ('DEFAULT_ILLUSTRATIVE_UNCALIBRATED'). Outputs are for development/simulation only and must NOT be shown to a farmer until thresholds are calibrated and reviewed."
+      ],
+      "fairness": {
+        "prohibited_features_present": false,
+        "attributes_used_for_quality": [],
+        "feasibility_attributes_considered": [],
+        "note": "Protected attributes are rejected at the contract boundary; land size / indebtedness affect feasibility only, never reasoning quality."
+      },
+      "synthetic_inputs": false,
+      "human_explanation": "Of the options today, APMC Pimpalgaon Baswant pays the most net of transport and fees — about ₹4300/quintal. The spread between the best and worst mandi is about ₹750/quintal, so where you sell matters."
+    },
+    "intelligence": {
+      "recommendation": "SELL_AT_MANDI",
+      "confidence": "high",
+      "sources_used": [
+        {
+          "source_id": "agmarknet_daily_prices",
+          "source_name": "Agmarknet — Current Daily Price of Various Commodities from Various Markets (Mandi)",
+          "signal": "market",
+          "tier": "primary_official",
+          "observed_at": "2026-09-24T00:00:00",
+          "freshness": "fresh",
+          "observed_age_days": 92.47,
+          "real_world_freshness": "stale",
+          "freshness_basis": "decision_clock",
+          "license": "GODL-India",
+          "attribution": "Source: Directorate of Marketing & Inspection (Agmarknet), Ministry of Agriculture & Farmers Welfare, Government of India, via data.gov.in (Government Open Data License – India).",
+          "source_url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+          "synthetic": false
+        }
+      ],
+      "last_refresh": null,
+      "explainability": [
+        "Of the options today, APMC Pimpalgaon Baswant pays the most net of transport and fees — about ₹4300/quintal. The spread between the best and worst mandi is about ₹750/quintal, so where you sell matters.",
+        "Read that literally: Agmarknet publishes no transport or mandi-fee figures, so both were entered as ZERO for every mandi. This is a comparison of REAL GROSS prices — 'net' equals gross here — and a nearer mandi paying slightly less could still leave you with more once travel is paid.",
+        "\"Today\" above means the day these prices were OBSERVED, which is 2026-09-24 — not the day you are reading this. Mandi prices move; treat this as the last reading we hold, and check the current rate before you act on it.",
+        "0. step0:precheck: fairness inputs validated at the contract boundary; scanning for distress.",
+        "1. step1:normalize: signals assessed for freshness/source/confidence; conflicts detected: none",
+        "2. step2:sufficiency: required signals present and usable.",
+        "3. decision:mandi_net: net realisable by mandi: APMC Pimpalgaon Baswant=₹4300, APMC Lasalgaon=₹4200, APMC Nasik=₹4100, Lasalgaon(Niphad)=₹4050, APMC Manmad=₹4000, Lasalgaon(Vinchur)=₹4000, APMC Sinner=₹3950, APMC Chandwad=₹3930, APMC Devala=₹3925, APMC Kalvan=₹3851, APMC Satana=₹3800, APMC Yeola=₹3675, APMC Nampur=₹3600, APMC Umrane=₹3600, Pimpalgaon Baswant(Saykheda)=₹3550",
+        "4. decision:rule: highest net option = APMC Pimpalgaon Baswant at ₹4300/q (material-gain threshold ₹129).",
+        "5. step4:confidence: data_quality=0.90 (weakest required & mean present), spread_factor=1.00, spread_frac=0.03, conflicts=0 -> score=0.90 -> high",
+        "6. guardrail:fairness: protected attributes absent; only feasibility attributes considered.",
+        "7. step7:band_policy: high band -> recommendation delivered with all three cases.",
+        "8. step8:validation_gate: validation gate passed.",
+        "Best case: Up to about ₹4364/quintal net (based on today's quoted prices (a same-day comparison)).",
+        "Average case: About ₹4300/quintal net via APMC Pimpalgaon Baswant.",
+        "Worst case: About ₹4236/quintal net on a weaker day.",
+        "BEFORE YOUR COSTS: these are the prices the mandis reported, with nothing taken off for getting your crop there or for what your agent deducts. Enter your vehicle rate and deductions to see what you would keep."
+      ],
+      "known_unknowns": [
+        "Engine runs on UNCALIBRATED illustrative defaults — this is a demonstration of operation on real evidence, NOT farmer-ready advice. Thresholds must be calibrated on real data and reviewed by an agronomist + agricultural economist before any farmer is advised.",
+        "Engine is using ILLUSTRATIVE, UNCALIBRATED default thresholds ('DEFAULT_ILLUSTRATIVE_UNCALIBRATED'). Outputs are for development/simulation only and must NOT be shown to a farmer until thresholds are calibrated and reviewed.",
+        "Distances are straight lines between district centres; the road is longer, and a mandi in your own district shows 0 km, so your trip to it is only counted if you give a figure for that mandi.",
+        "Compared on Unhali (other), the variety most mandis reported that day; 3 mandis that reported only another variety or grade are listed apart, not compared. Counted among the mandis within 150 km of Palghar. Priced on 2026-09-24: the mandis within 150 km of Palghar last reported onion that day; the newest day held for the state is 2026-09-25.",
+        "8 more mandis reported onion beyond 150 km or where we hold no district location; they are listed apart, not hidden.",
+        "ONE DAY'S PRICES ARE COMPARED (2026-09-24): 2 mandis within 150 km reported the same variety and grade of onion on another of the last 7 days and not on that day: APMC Dindori ₹3,800/q on 2026-09-23; Dindori(Vani) ₹4,211/q on 2026-09-23. Listed apart, not compared: ask that mandi for its current rate."
+      ],
+      "supporting_evidence": {
+        "decision_id": "dec_068eb5e3e985807d9c28b067c4f69de9",
+        "confidence_score": 0.9,
+        "guardrails_triggered": [],
+        "recency": {
+          "market": "fresh"
+        },
+        "source_id": "agmarknet_daily_prices",
+        "signal_kind": "market",
+        "source_name": "Agmarknet — Current Daily Price of Various Commodities from Various Markets (Mandi)",
+        "license": "GODL-India",
+        "attribution": "Source: Directorate of Marketing & Inspection (Agmarknet), Ministry of Agriculture & Farmers Welfare, Government of India, via data.gov.in (Government Open Data License – India).",
+        "source_url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "access_method": "data.gov.in REST API (api-key), resource 9ef84268-d588-465a-a308-a864a43d0070",
+        "record_ids": [
+          "agmarknet_maharashtra_nashik_apmc-manmad_onion_unhali_local_24-09-2026_e0097e95",
+          "agmarknet_maharashtra_nashik_apmc-kalvan_onion_unhali_local_24-09-2026_5906bb17",
+          "agmarknet_maharashtra_nashik_apmc-satana_onion_unhali_local_24-09-2026_2f4ca9bc",
+          "agmarknet_maharashtra_nashik_lasalgaon-vinchur_onion_unhali_local_24-0_9ecc61c4",
+          "agmarknet_maharashtra_nashik_lasalgaon-niphad_onion_unhali_local_24-09_509be673",
+          "agmarknet_maharashtra_nashik_apmc-chandwad_onion_unhali_local_24-09-20_bb08b049",
+          "agmarknet_maharashtra_nashik_apmc-yeola_onion_unhali_local_24-09-2026_a18b8d6d",
+          "agmarknet_maharashtra_nashik_apmc-devala_onion_unhali_local_24-09-2026_3015ef4d",
+          "agmarknet_maharashtra_nashik_apmc-pimpalgaon-baswant_onion_unhali_loca_b131e9c5",
+          "agmarknet_maharashtra_nashik_apmc-nampur_onion_unhali_local_24-09-2026_a6b04920",
+          "agmarknet_maharashtra_nashik_apmc-nasik_onion_unhali_local_24-09-2026_6f2021c7",
+          "agmarknet_maharashtra_nashik_apmc-lasalgaon_onion_unhali_local_24-09-2_9aa82ac1",
+          "agmarknet_maharashtra_nashik_pimpalgaon-baswant-saykheda_onion_unhali__a26ad8b0",
+          "agmarknet_maharashtra_nashik_apmc-umrane_onion_unhali_local_24-09-2026_c1b964d1",
+          "agmarknet_maharashtra_nashik_apmc-sinner_onion_unhali_local_24-09-2026_25d681fd"
+        ],
+        "record_count": 15,
+        "observation_dates": [
+          "2026-09-24"
+        ],
+        "derived": false,
+        "mandi_count": 15,
+        "best_gross": 4300.0,
+        "worst_gross": 3550.0,
+        "costs_given": {
+          "transport": "none",
+          "fees": false,
+          "fee_lines": [],
+          "unmatched_mandi_figures": []
+        },
+        "options": [
+          {
+            "mandi": "APMC Pimpalgaon Baswant",
+            "district": "Nashik",
+            "gross_price": 4300.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 4300.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Lasalgaon",
+            "district": "Nashik",
+            "gross_price": 4200.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 4200.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Nasik",
+            "district": "Nashik",
+            "gross_price": 4100.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 4100.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Lasalgaon(Niphad)",
+            "district": "Nashik",
+            "gross_price": 4050.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 4050.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Manmad",
+            "district": "Nashik",
+            "gross_price": 4000.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 4000.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Lasalgaon(Vinchur)",
+            "district": "Nashik",
+            "gross_price": 4000.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 4000.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Sinner",
+            "district": "Nashik",
+            "gross_price": 3950.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3950.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Chandwad",
+            "district": "Nashik",
+            "gross_price": 3930.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3930.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Devala",
+            "district": "Nashik",
+            "gross_price": 3925.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3925.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Kalvan",
+            "district": "Nashik",
+            "gross_price": 3851.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3851.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Satana",
+            "district": "Nashik",
+            "gross_price": 3800.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3800.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Yeola",
+            "district": "Nashik",
+            "gross_price": 3675.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3675.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Nampur",
+            "district": "Nashik",
+            "gross_price": 3600.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3600.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "APMC Umrane",
+            "district": "Nashik",
+            "gross_price": 3600.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3600.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          },
+          {
+            "mandi": "Pimpalgaon Baswant(Saykheda)",
+            "district": "Nashik",
+            "gross_price": 3550.0,
+            "km": 111.7,
+            "distance_basis": "straight_line_district_centres",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": 3550.0,
+            "transport_given": false,
+            "compared": true,
+            "price_day": "2026-09-24",
+            "is_local": false
+          }
+        ],
+        "breakeven": [
+          {
+            "mandi": "APMC Pimpalgaon Baswant",
+            "price_advantage_per_q": 370.0,
+            "km": 111.7,
+            "break_even_rs_per_q_per_km": 3.313,
+            "text": "APMC Pimpalgaon Baswant pays ₹370/q more than the nearest mandi we can locate (APMC Chandwad, 112 km). Worth the trip only if taking a quintal there costs you less than ₹370 more, about ₹3.31 per quintal per km over 112 km (straight line)."
+          },
+          {
+            "mandi": "APMC Lasalgaon",
+            "price_advantage_per_q": 270.0,
+            "km": 111.7,
+            "break_even_rs_per_q_per_km": 2.417,
+            "text": "APMC Lasalgaon pays ₹270/q more than the nearest mandi we can locate (APMC Chandwad, 112 km). Worth the trip only if taking a quintal there costs you less than ₹270 more, about ₹2.42 per quintal per km over 112 km (straight line)."
+          },
+          {
+            "mandi": "APMC Nasik",
+            "price_advantage_per_q": 170.0,
+            "km": 111.7,
+            "break_even_rs_per_q_per_km": 1.522,
+            "text": "APMC Nasik pays ₹170/q more than the nearest mandi we can locate (APMC Chandwad, 112 km). Worth the trip only if taking a quintal there costs you less than ₹170 more, about ₹1.52 per quintal per km over 112 km (straight line)."
+          },
+          {
+            "mandi": "Lasalgaon(Niphad)",
+            "price_advantage_per_q": 120.0,
+            "km": 111.7,
+            "break_even_rs_per_q_per_km": 1.074,
+            "text": "Lasalgaon(Niphad) pays ₹120/q more than the nearest mandi we can locate (APMC Chandwad, 112 km). Worth the trip only if taking a quintal there costs you less than ₹120 more, about ₹1.07 per quintal per km over 112 km (straight line)."
+          },
+          {
+            "mandi": "APMC Manmad",
+            "price_advantage_per_q": 70.0,
+            "km": 111.7,
+            "break_even_rs_per_q_per_km": 0.627,
+            "text": "APMC Manmad pays ₹70/q more than the nearest mandi we can locate (APMC Chandwad, 112 km). Worth the trip only if taking a quintal there costs you less than ₹70 more, about ₹0.63 per quintal per km over 112 km (straight line)."
+          },
+          {
+            "mandi": "Lasalgaon(Vinchur)",
+            "price_advantage_per_q": 70.0,
+            "km": 111.7,
+            "break_even_rs_per_q_per_km": 0.627,
+            "text": "Lasalgaon(Vinchur) pays ₹70/q more than the nearest mandi we can locate (APMC Chandwad, 112 km). Worth the trip only if taking a quintal there costs you less than ₹70 more, about ₹0.63 per quintal per km over 112 km (straight line)."
+          },
+          {
+            "mandi": "APMC Sinner",
+            "price_advantage_per_q": 20.0,
+            "km": 111.7,
+            "break_even_rs_per_q_per_km": 0.179,
+            "text": "APMC Sinner pays ₹20/q more than the nearest mandi we can locate (APMC Chandwad, 112 km). Worth the trip only if taking a quintal there costs you less than ₹20 more, about ₹0.18 per quintal per km over 112 km (straight line)."
+          }
+        ],
+        "breakeven_baseline": {
+          "code": "nearest",
+          "mandi": "APMC Chandwad",
+          "km": 111.7,
+          "price": 3930.0,
+          "text": "nearest mandi we can locate (APMC Chandwad, 112 km)"
+        },
+        "also_in_window": [
+          {
+            "mandi": "APMC Dindori",
+            "district": "Nashik",
+            "gross_price": 3800.0,
+            "km": 111.7,
+            "price_day": "2026-09-23",
+            "is_local": false,
+            "compared": false,
+            "variety": "Unhali",
+            "grade": "Local",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": null
+          },
+          {
+            "mandi": "Dindori(Vani)",
+            "district": "Nashik",
+            "gross_price": 4211.0,
+            "km": 111.7,
+            "price_day": "2026-09-23",
+            "is_local": false,
+            "compared": false,
+            "variety": "Unhali",
+            "grade": "Local",
+            "transport_per_q": null,
+            "transport_expression": null,
+            "fees_per_q": null,
+            "net_per_q": null
+          }
+        ],
+        "limit_km": 150
+      },
+      "service": "market",
+      "subject": {
+        "crop": "onion",
+        "region": "Palghar"
+      },
+      "recommendation_detail": "Sell at APMC Pimpalgaon Baswant",
+      "abstained": false,
+      "best_case": {
+        "label": "best",
+        "value": 4364.5,
+        "unit": "INR_per_quintal",
+        "narrative": "Up to about ₹4364/quintal net (based on today's quoted prices (a same-day comparison))."
+      },
+      "average_case": {
+        "label": "average",
+        "value": 4300.0,
+        "unit": "INR_per_quintal",
+        "narrative": "About ₹4300/quintal net via APMC Pimpalgaon Baswant."
+      },
+      "worst_case": {
+        "label": "worst",
+        "value": 4235.5,
+        "unit": "INR_per_quintal",
+        "narrative": "About ₹4236/quintal net on a weaker day."
+      },
+      "calibrated": false,
+      "uncalibrated_warning": "Engine runs on UNCALIBRATED illustrative defaults — this is a demonstration of operation on real evidence, NOT farmer-ready advice. Thresholds must be calibrated on real data and reviewed by an agronomist + agricultural economist before any farmer is advised.",
+      "engine_version": "0.1.0",
+      "intelligence_version": "1.5.0",
+      "module": "which_mandi_channel",
+      "decision_id": "dec_068eb5e3e985807d9c28b067c4f69de9",
+      "generated_at": null,
+      "read_these_first": []
+    },
+    "product": {
+      "variety": "Unhali",
+      "grades": [
+        "other"
+      ],
+      "chosen": "most_reported",
+      "varieties_reported": [
+        "1st Sort",
+        "2nd Sort",
+        "Chinchwad",
+        "Fursungi",
+        "Local",
+        "Other",
+        "Red",
+        "Unhali",
+        "White"
+      ]
+    },
+    "other_products": [
+      {
+        "mandi": "APMC Kalyan",
+        "district": "Thane",
+        "variety": "1st Sort",
+        "grade": "Local",
+        "modal_price": 5000.0
+      },
+      {
+        "mandi": "Mumbai-Onion & Potato Market",
+        "district": "Mumbai",
+        "variety": "Other",
+        "grade": "Local",
+        "modal_price": 3750.0
+      },
+      {
+        "mandi": "Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krushi Utpann Bajar Samati-Abhona-Kalwan",
+        "district": "Nashik",
+        "variety": "Other",
+        "grade": "Local",
+        "modal_price": 4150.0
+      }
+    ],
+    "assumptions": {
+      "distance": "Distances are straight lines between district centres; the road is longer, and a mandi in your own district shows 0 km, so your trip to it is only counted if you give a figure for that mandi.",
+      "market_fee": "Enter only what your agent deducts from you (hamali, weighing, commission if any)."
+    },
+    "summary": {
+      "summary_version": "1",
+      "service": "market",
+      "action": {
+        "code": "SELL_AT_MANDI",
+        "text": "Pimpalgaon Baswant बाजार समिती येथे विका",
+        "tone": "act"
+      },
+      "subject": {
+        "crop": "कांदा",
+        "place": "पालघर",
+        "crop_key": "onion",
+        "region_key": "Palghar",
+        "names_translated": true
+      },
+      "confidence": {
+        "engine_band": "high",
+        "shown_band": "medium",
+        "shown_text": "थोडीफार खात्री",
+        "cap_reasons": [
+          "भाव 5 दिवस जुने आहेत, म्हणून विश्वास एक पायरी कमी दाखवला आहे."
+        ]
+      },
+      "key_numbers": [
+        {
+          "key": "best_gross",
+          "label": "सर्वात जास्त भाव",
+          "value": 4300.0,
+          "text": "₹4,300",
+          "unit": "INR/q"
+        },
+        {
+          "key": "worst_gross",
+          "label": "सर्वात कमी भाव",
+          "value": 3550.0,
+          "text": "₹3,550",
+          "unit": "INR/q"
+        },
+        {
+          "key": "mandi_count",
+          "label": "भाव नोंदवणारे बाजार",
+          "value": 15.0,
+          "text": "15",
+          "unit": null
+        }
+      ],
+      "key_findings": [
+        "24/9/2026 रोजी बाजारांमधील भावात ₹750/क्विंटल इतका फरक होता."
+      ],
+      "one_line_reason": "सर्वात जास्त नोंदवलेला भाव ₹4,300/क्विंटल, Pimpalgaon Baswant बाजार समिती येथे, 24/9/2026 रोजी (भाव नोंदवणारे बाजार: 15). भाव 5 दिवस जुने आहेत.",
+      "na_reason": null,
+      "sections": [
+        {
+          "id": "summary",
+          "title": "सारांश",
+          "items": [
+            {
+              "kind": "text",
+              "text": "तुमच्या खर्चापूर्वी: हे बाजार समित्यांनी नोंदवलेले भाव आहेत; पीक तिथे नेण्याचा खर्च किंवा तुमचा आडत्या कापतो ती रक्कम यातून वजा केलेली नाही. तुमच्या हाती किती राहील हे पाहण्यासाठी वाहनाचा दर आणि कपात भरा.",
+              "lang": "mr",
+              "priority": true,
+              "data": {}
+            },
+            {
+              "kind": "text",
+              "text": "सर्वात जास्त नोंदवलेला भाव ₹4,300/क्विंटल, Pimpalgaon Baswant बाजार समिती येथे, 24/9/2026 रोजी (भाव नोंदवणारे बाजार: 15).",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "text",
+              "text": "24/9/2026 रोजी बाजारांमधील भावात ₹750/क्विंटल इतका फरक होता.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "case_band",
+              "text": "या पिकासाठी भावाची कोणतीही श्रेणी आमच्याकडे नाही: सर्वोत्तम व सर्वात वाईट स्थिती एकाच आकड्याच्या दोन्ही बाजूंना ठरावीक टक्क्यावर ठेवली आहे, म्हणून भाव किती घसरू शकतो हे आम्ही सांगू शकत नाही.",
+              "lang": "mr",
+              "priority": false,
+              "data": {
+                "fixed_band": "plus_minus_1_5_pct",
+                "value": 4300.0,
+                "unit": "INR_per_quintal"
+              }
+            }
+          ]
+        },
+        {
+          "id": "actions",
+          "title": "काय करावे",
+          "items": [
+            {
+              "kind": "action",
+              "text": "हे करा: Pimpalgaon Baswant बाजार समिती येथे विका.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "प्रवास करण्यापूर्वी बाजारातील आजचा भाव तपासा.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "खात्री नाही? किसान कॉल सेंटरला 1800-180-1551 वर (मोफत) फोन करा.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            }
+          ]
+        },
+        {
+          "id": "calculations",
+          "title": "हिशोब",
+          "items": [
+            {
+              "kind": "calc",
+              "text": "बाजारांमधील भावाचा फरक: ₹4,300 − ₹3,550 = ₹750",
+              "lang": "mr",
+              "priority": false,
+              "data": {
+                "label": "बाजारांमधील भावाचा फरक",
+                "expression": "₹4,300 − ₹3,550",
+                "value": "₹750"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sources",
+          "title": "स्रोत",
+          "items": [
+            {
+              "kind": "source",
+              "text": "Agmarknet — Current Daily Price of Various Commodities from Various Markets (Mandi) (2026-09-24)",
+              "lang": "en",
+              "priority": false,
+              "data": {
+                "observed_on": "2026-09-24",
+                "age_days": 92.47,
+                "freshness": "stale"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reasoning",
+          "title": "कारणमीमांसा",
+          "items": [
+            {
+              "kind": "step",
+              "text": "हे शब्दशः वाचा: Agmarknet वाहतूक किंवा बाजार शुल्काचे आकडे प्रसिद्ध करत नाही, म्हणून प्रत्येक बाजार समितीसाठी दोन्ही शून्य धरले आहेत. ही खऱ्या, खर्चापूर्वीच्या भावांची तुलना आहे — येथे 'खर्चानंतरचा' भाव खर्चापूर्वीच्या भावाइतकाच आहे — आणि थोडा कमी भाव देणारी जवळची बाजार समिती प्रवासाचा खर्च दिल्यानंतर तुमच्या हाती जास्त ठेवू शकते.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "सध्याच्या पर्यायांपैकी, वाहतूक आणि शुल्क वजा जाता Pimpalgaon Baswant बाजार समिती सर्वाधिक देते — सुमारे ₹4300/क्विंटल. सर्वात चांगल्या आणि सर्वात वाईट बाजार समितीमधील फरक सुमारे ₹750/क्विंटल आहे, म्हणून तुम्ही कुठे विकता याला महत्त्व आहे.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "वर जिथे भाव आत्ताचा असल्यासारखा सांगितला आहे, तिथे त्याचा अर्थ हे भाव नोंदवले गेले तो दिवस आहे, म्हणजे 24/9/2026 — तुम्ही हे वाचत आहात तो दिवस नव्हे. बाजारभाव बदलतात; ही आमच्याकडील शेवटची नोंद समजा, आणि त्यावर कृती करण्यापूर्वी सध्याचा भाव तपासा.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "सर्वात चांगली स्थिती: खर्चानंतर हाती सुमारे ₹4364/क्विंटल पर्यंत (सध्याच्या नोंदवलेल्या भावांवर आधारित (एकाच दिवसाच्या भावांची तुलना)).",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "बहुधा: Pimpalgaon Baswant बाजार समिती येथे विकल्यास खर्चानंतर सुमारे ₹4300/क्विंटल हाती राहतील.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "सर्वात वाईट स्थिती: भाव कमी असलेल्या दिवशी खर्चानंतर हाती सुमारे ₹4236/क्विंटल.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "step",
+              "text": "तुमच्या खर्चापूर्वी: हे बाजार समित्यांनी नोंदवलेले भाव आहेत; पीक तिथे नेण्याचा खर्च किंवा तुमचा आडत्या कापतो ती रक्कम यातून वजा केलेली नाही. तुमच्या हाती किती राहील हे पाहण्यासाठी वाहनाचा दर आणि कपात भरा.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "title": "तपशील",
+          "items": [
+            {
+              "kind": "kv",
+              "text": "सर्वात जास्त भाव: ₹4,300",
+              "lang": "mr",
+              "priority": false,
+              "data": {
+                "key": "best_gross",
+                "label": "सर्वात जास्त भाव",
+                "value": 4300.0,
+                "text": "₹4,300",
+                "unit": "INR/q"
+              }
+            },
+            {
+              "kind": "kv",
+              "text": "सर्वात कमी भाव: ₹3,550",
+              "lang": "mr",
+              "priority": false,
+              "data": {
+                "key": "worst_gross",
+                "label": "सर्वात कमी भाव",
+                "value": 3550.0,
+                "text": "₹3,550",
+                "unit": "INR/q"
+              }
+            },
+            {
+              "kind": "kv",
+              "text": "भाव नोंदवणारे बाजार: 15",
+              "lang": "mr",
+              "priority": false,
+              "data": {
+                "key": "mandi_count",
+                "label": "भाव नोंदवणारे बाजार",
+                "value": 15.0,
+                "text": "15",
+                "unit": null
+              }
+            },
+            {
+              "kind": "text",
+              "text": "अद्याप कृषी शास्त्रज्ञांनी तपासलेले नाही: मार्गदर्शन म्हणून वापरा, हमी म्हणून नाही.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            }
+          ]
+        },
+        {
+          "id": "caveats",
+          "title": "कृती करण्यापूर्वी वाचा",
+          "items": [
+            {
+              "kind": "caveat",
+              "text": "भाव 5 दिवस जुने आहेत, म्हणून विश्वास एक पायरी कमी दाखवला आहे.",
+              "lang": "mr",
+              "priority": true,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "हे अजून कृषी शास्त्रज्ञांनी तपासलेले नाही. याला आदेश म्हणून नव्हे, तर चर्चा करण्याजोगी सूचना म्हणून घ्या.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "अंतरे जिल्हा केंद्रांमधील सरळ रेषेत आहेत; रस्त्याचे अंतर जास्त असते, आणि तुमच्या स्वतःच्या जिल्ह्यातील बाजार समिती 0 किमी दाखवते, म्हणून तिथपर्यंतचा तुमचा प्रवास खर्च तुम्ही त्या बाजार समितीसाठी आकडा दिला तरच मोजला जातो.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "तुलना Unhali (other) या वाणावर केली आहे, जो त्या दिवशी सर्वाधिक बाजार समित्यांनी नोंदवला; फक्त दुसरा वाण किंवा प्रत नोंदवणाऱ्या 3 बाजार समित्या वेगळ्या दाखवल्या आहेत, त्यांची तुलना केलेली नाही. मोजणी पालघर पासून 150 किमीच्या आतील बाजार समित्यांमध्ये केली आहे. भाव 24/9/2026 चा: पालघर पासून 150 किमीच्या आतील बाजार समित्यांनी कांदा शेवटचे त्या दिवशी नोंदवले; राज्यासाठी आमच्याकडील सर्वात नवीन दिवस 25/9/2026 आहे.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "आणखी 8 बाजार समित्यांनी कांदा चा भाव नोंदवला, पण त्या 150 किमीच्या पलीकडे आहेत किंवा त्यांच्या जिल्ह्याचे ठिकाण आमच्याकडे नाही; त्या वेगळ्या दाखवल्या आहेत, लपवलेल्या नाहीत.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            },
+            {
+              "kind": "caveat",
+              "text": "एकाच दिवसाच्या भावांची तुलना केली आहे (24/9/2026): 150 किमीच्या आतील 2 बाजार समित्यांनी मागील 7 दिवसांपैकी इतर दिवशी कांदा च्या याच वाणाचा आणि प्रतीचा भाव नोंदवला, त्या दिवशी नाही: Dindori बाजार समिती ₹3,800/क्विंटल, 23/9/2026 रोजी; Dindori (Vani) बाजार समिती ₹4,211/क्विंटल, 23/9/2026 रोजी. त्या वेगळ्या दाखवल्या आहेत, तुलनेत धरलेल्या नाहीत: त्या बाजार समित्यांकडे सध्याचा भाव विचारा.",
+              "lang": "mr",
+              "priority": false,
+              "data": {}
+            }
+          ]
+        }
+      ],
+      "showcase_eligible": false,
+      "showcase_block_reason": "costs_not_given",
+      "decision_id": "dec_068eb5e3e985807d9c28b067c4f69de9",
+      "translation": {
+        "lang": "mr",
+        "templated": true,
+        "fell_back_to_english": [],
+        "machine_translated_sections": [],
+        "english_only_sections": [
+          "sources"
+        ],
+        "pending_native_review": true
+      },
+      "price_compare": {
+        "unit": "INR_per_quintal",
+        "unit_text": "/क्विंटल",
+        "basis": "gross",
+        "headline": "Pimpalgaon Baswant बाजार समिती येथे 24/9/2026 रोजी ₹4,300/क्विंटल: 150 किमीच्या आत तुलना केलेल्या 15 बाजार समित्यांपैकी सर्वाधिक. भाव 5 दिवस जुने आहेत.",
+        "compare": "Lasalgaon बाजार समिती पेक्षा ₹100/क्विंटल जास्त, जी त्यानंतरची सर्वाधिक आहे.",
+        "note": "बाजार समित्यांनी नोंदवलेले भाव, तुमच्या वाहतूक आणि शुल्कापूर्वी.",
+        "rows": [
+          {
+            "mandi": "APMC Pimpalgaon Baswant",
+            "mandi_shown": "Pimpalgaon Baswant बाजार समिती",
+            "place": "नाशिक",
+            "price": 4300.0,
+            "km": 111.7,
+            "km_text": "112 किमी",
+            "day": "2026-09-24",
+            "role": "chosen",
+            "own_district": false,
+            "badge": ""
+          },
+          {
+            "mandi": "APMC Lasalgaon",
+            "mandi_shown": "Lasalgaon बाजार समिती",
+            "place": "नाशिक",
+            "price": 4200.0,
+            "km": 111.7,
+            "km_text": "112 किमी",
+            "day": "2026-09-24",
+            "role": "compared",
+            "own_district": false,
+            "badge": ""
+          },
+          {
+            "mandi": "APMC Nasik",
+            "mandi_shown": "नाशिक बाजार समिती",
+            "place": "नाशिक",
+            "price": 4100.0,
+            "km": 111.7,
+            "km_text": "112 किमी",
+            "day": "2026-09-24",
+            "role": "compared",
+            "own_district": false,
+            "badge": ""
+          },
+          {
+            "mandi": "Dindori(Vani)",
+            "mandi_shown": "Dindori (Vani) बाजार समिती",
+            "place": "नाशिक",
+            "price": 4211.0,
+            "km": 111.7,
+            "km_text": "112 किमी",
+            "day": "2026-09-23",
+            "role": "other_day",
+            "own_district": false,
+            "badge": "दुसऱ्या दिवसाचा, तुलनेत नाही"
+          },
+          {
+            "mandi": "APMC Dindori",
+            "mandi_shown": "Dindori बाजार समिती",
+            "place": "नाशिक",
+            "price": 3800.0,
+            "km": 111.7,
+            "km_text": "112 किमी",
+            "day": "2026-09-23",
+            "role": "other_day",
+            "own_district": false,
+            "badge": "दुसऱ्या दिवसाचा, तुलनेत नाही"
+          }
+        ],
+        "mandi_count": 15,
+        "radius_km": 150.0
+      }
+    },
+    "short_list": {
+      "rule": {
+        "code": "keep",
+        "compares": "keep",
+        "cut_off_pct": 5.0,
+        "default_pct": 5.0,
+        "setting": "AIAIC_SELL_CUT_OFF_PCT",
+        "best_per_q": 3599.0,
+        "line_per_q": 3419.05,
+        "text": "24/9/2026 रोजीच्या भावांवरून दाखवलेल्या बाजार समित्या: सर्वात जवळची बाजार समिती, उत्तरातील बाजार समिती, आणि जिथे तुमच्या हाती राहणारी रक्कम सर्वाधिक रकमेच्या 5% च्या आत आहे त्या सर्व बाजार समित्या (₹3,419/क्विंटल किंवा अधिक).",
+        "lang": "mr"
+      },
+      "day": {
+        "iso": "2026-09-24",
+        "shown": "24/9/2026"
+      },
+      "start": {
+        "code": "district_centre",
+        "taluka": null,
+        "text": "अंतरे, सर्वात जवळची बाजार समिती आणि फेरीचा आमचा प्रत्येक अंदाज तुमच्या शेतापासून नाही, तुमच्या जिल्ह्याच्या मध्यापासून मोजले आहेत.",
+        "lang": "mr"
+      },
+      "held_back": {
+        "n": 22,
+        "text": "आणखी 22 बाजार समित्या बाजूला ठेवल्या आहेत, लपवलेल्या नाहीत: सर्व 25 पहा.",
+        "lang": "mr"
+      },
+      "counts": {
+        "listed": 3,
+        "held_back": 22,
+        "full": 25,
+        "below_cut_off": 12,
+        "beyond_limit": 8,
+        "other_day": 2,
+        "other_variety": 0
+      },
+      "keep": {
+        "basis": "aiaic_estimate",
+        "quantity_q": 10.0,
+        "quantity_given": false,
+        "setting": "AIAIC_SELL_TRIP_QUINTALS",
+        "default_q": 10.0,
+        "trip_from": "district_centre",
+        "distance": "straight_line_x_1.3",
+        "counted": "middle_of_range",
+        "deductions_per_q": null,
+        "text": "हाती राहणारी रक्कम म्हणजे भाव वजा 10 क्विंटलच्या फेरीच्या खर्चाचा आमचा अंदाज (तुम्ही प्रमाण सांगितले नाही; सरळ रेषा × 1.3, रस्त्याचे अंतर नव्हे), अंदाजाच्या मधल्या आकड्यावर.",
+        "lang": "mr",
+        "deductions_text": "तुमच्या आडत्याची कपात भरलेली नाही, त्यामुळे हातात राहणारी रक्कम दाखवलेल्यापेक्षा कमी असू शकते.",
+        "deductions_lang": "mr"
+      },
+      "nearest": {
+        "mandis": [
+          "APMC Nasik"
+        ],
+        "measured": "mandi_town"
+      },
+      "best": "APMC Pimpalgaon Baswant",
+      "aiaic_choice": "APMC Pimpalgaon Baswant",
+      "rows": [
+        {
+          "mandi": "APMC Pimpalgaon Baswant",
+          "mandi_shown": "Pimpalgaon Baswant बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 4300.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 137.7,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 611,
+            "high": 791,
+            "used": 701.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3599.0,
+          "listed": true,
+          "listed_because": [
+            "within_cut_off",
+            "aiaic_choice"
+          ],
+          "held_back_because": null,
+          "is_nearest": false,
+          "is_best": true,
+          "is_aiaic_choice": true
+        },
+        {
+          "mandi": "APMC Nasik",
+          "mandi_shown": "नाशिक बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 4100.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 112.3,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 498,
+            "high": 592,
+            "used": 545.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3555.0,
+          "listed": true,
+          "listed_because": [
+            "within_cut_off",
+            "nearest"
+          ],
+          "held_back_because": null,
+          "is_nearest": true,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Lasalgaon",
+          "mandi_shown": "Lasalgaon बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 4200.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 161.3,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 706,
+            "high": 838,
+            "used": 772.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3428.0,
+          "listed": true,
+          "listed_because": [
+            "within_cut_off"
+          ],
+          "held_back_because": null,
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Devala",
+          "mandi_shown": "Devala बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 3925.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": null,
+          "located_by": "district_centre",
+          "trip_per_q": {
+            "low": 495,
+            "high": 642,
+            "used": 568.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3356.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Sinner",
+          "mandi_shown": "सिन्नर बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 3950.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 129.8,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 576,
+            "high": 683,
+            "used": 629.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3320.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Lasalgaon(Niphad)",
+          "mandi_shown": "Lasalgaon (Niphad) बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 4050.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 161.3,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 706,
+            "high": 838,
+            "used": 772.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3278.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Lasalgaon(Vinchur)",
+          "mandi_shown": "Lasalgaon (Vinchur) बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 4000.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 161.3,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 706,
+            "high": 838,
+            "used": 772.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3228.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Chandwad",
+          "mandi_shown": "चांदवड बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 3930.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 168.7,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 677,
+            "high": 804,
+            "used": 740.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3189.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Kalvan",
+          "mandi_shown": "Kalvan बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 3851.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 158.0,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 634,
+            "high": 753,
+            "used": 693.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3157.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Manmad",
+          "mandi_shown": "मनमाड बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 4000.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 185.1,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 743,
+            "high": 961,
+            "used": 852.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 3148.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Satana",
+          "mandi_shown": "सटाणा बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 3800.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 180.1,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 723,
+            "high": 935,
+            "used": 829.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 2971.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Pimpalgaon Baswant(Saykheda)",
+          "mandi_shown": "Pimpalgaon Baswant (Saykheda) बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 3550.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 137.7,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 611,
+            "high": 791,
+            "used": 701.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 2849.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Yeola",
+          "mandi_shown": "येवला बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 3675.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 183.8,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 737,
+            "high": 955,
+            "used": 846.0,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 2829.0,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Umrane",
+          "mandi_shown": "Umrane बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 3600.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 183.6,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 737,
+            "high": 954,
+            "used": 845.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 2754.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Nampur",
+          "mandi_shown": "नामपूर बाजार समिती",
+          "district": "Nashik",
+          "group": "within_limit",
+          "price_per_q": 3600.0,
+          "price_day": "2026-09-24",
+          "district_km": 111.7,
+          "straight_km": 197.6,
+          "located_by": "mandi_town",
+          "trip_per_q": {
+            "low": 793,
+            "high": 1026,
+            "used": 909.5,
+            "basis": "aiaic_estimate"
+          },
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": 2690.5,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "below_cut_off",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Ahilyanagar",
+          "mandi_shown": "अहिल्यानगर बाजार समिती",
+          "district": "Ahilyanagar",
+          "group": "beyond_limit",
+          "price_per_q": 2650.0,
+          "price_day": "2026-09-24",
+          "district_km": 218.0,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Kopargaon",
+          "mandi_shown": "कोपरगाव बाजार समिती",
+          "district": "Ahilyanagar",
+          "group": "beyond_limit",
+          "price_per_q": 3925.0,
+          "price_day": "2026-09-24",
+          "district_km": 218.0,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Newasa",
+          "mandi_shown": "Newasa बाजार समिती",
+          "district": "Ahilyanagar",
+          "group": "beyond_limit",
+          "price_per_q": 3700.0,
+          "price_day": "2026-09-24",
+          "district_km": 218.0,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Sangamner",
+          "mandi_shown": "संगमनेर बाजार समिती",
+          "district": "Ahilyanagar",
+          "group": "beyond_limit",
+          "price_per_q": 3000.0,
+          "price_day": "2026-09-24",
+          "district_km": 218.0,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Rahuri(Vambori)",
+          "mandi_shown": "राहुरी (Vambori) बाजार समिती",
+          "district": "Ahilyanagar",
+          "group": "beyond_limit",
+          "price_per_q": 3500.0,
+          "price_day": "2026-09-24",
+          "district_km": 218.0,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Paithan",
+          "mandi_shown": "पैठण बाजार समिती",
+          "district": "Chattrapati Sambhajinagar",
+          "group": "beyond_limit",
+          "price_per_q": 3950.0,
+          "price_day": "2026-09-24",
+          "district_km": 270.0,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Bhusaval",
+          "mandi_shown": "Bhusaval बाजार समिती",
+          "district": "Jalgaon",
+          "group": "beyond_limit",
+          "price_per_q": 4000.0,
+          "price_day": "2026-09-24",
+          "district_km": 325.6,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Ramtek",
+          "mandi_shown": "Ramtek बाजार समिती",
+          "district": "Nagpur",
+          "group": "beyond_limit",
+          "price_per_q": 4500.0,
+          "price_day": "2026-09-24",
+          "district_km": 677.8,
+          "straight_km": null,
+          "located_by": null,
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "beyond_limit",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "APMC Dindori",
+          "mandi_shown": "Dindori बाजार समिती",
+          "district": "Nashik",
+          "group": "other_day",
+          "price_per_q": 3800.0,
+          "price_day": "2026-09-23",
+          "district_km": 111.7,
+          "straight_km": 124.6,
+          "located_by": "mandi_town",
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "other_day",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        },
+        {
+          "mandi": "Dindori(Vani)",
+          "mandi_shown": "Dindori (Vani) बाजार समिती",
+          "district": "Nashik",
+          "group": "other_day",
+          "price_per_q": 4211.0,
+          "price_day": "2026-09-23",
+          "district_km": 111.7,
+          "straight_km": 136.6,
+          "located_by": "mandi_town",
+          "trip_per_q": null,
+          "trip_not_estimated": null,
+          "deductions_per_q": null,
+          "keep_per_q": null,
+          "listed": false,
+          "listed_because": [],
+          "held_back_because": "other_day",
+          "is_nearest": false,
+          "is_best": false,
+          "is_aiaic_choice": false
+        }
+      ],
+      "chart": {
+        "highest": {
+          "role": "highest",
+          "mandi": "APMC Ramtek",
+          "mandi_shown": "Ramtek बाजार समिती",
+          "district": "Nagpur",
+          "price_per_q": 4500.0,
+          "day": "2026-09-24",
+          "source": {
+            "id": "agmarknet_daily_prices",
+            "name": "Agmarknet",
+            "tier": "primary_official",
+            "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+          },
+          "within_limit": false,
+          "straight_km": null,
+          "district_km": 677.8,
+          "missing": null,
+          "last_day": null,
+          "text": null,
+          "lang": null
+        },
+        "nearby": [
+          {
+            "role": "nearby",
+            "mandi": "APMC Nasik",
+            "mandi_shown": "नाशिक बाजार समिती",
+            "district": "Nashik",
+            "price_per_q": 4100.0,
+            "day": "2026-09-24",
+            "source": {
+              "id": "agmarknet_daily_prices",
+              "name": "Agmarknet",
+              "tier": "primary_official",
+              "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+            },
+            "within_limit": true,
+            "straight_km": 112.3,
+            "district_km": 111.7,
+            "missing": null,
+            "last_day": null,
+            "text": null,
+            "lang": null
+          }
+        ],
+        "best": {
+          "role": "best",
+          "mandi": "APMC Pimpalgaon Baswant",
+          "mandi_shown": "Pimpalgaon Baswant बाजार समिती",
+          "district": "Nashik",
+          "price_per_q": 4300.0,
+          "day": "2026-09-24",
+          "source": {
+            "id": "agmarknet_daily_prices",
+            "name": "Agmarknet",
+            "tier": "primary_official",
+            "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+          },
+          "within_limit": true,
+          "straight_km": 137.7,
+          "district_km": 111.7,
+          "missing": null,
+          "last_day": null,
+          "text": null,
+          "lang": null,
+          "keep_per_q": 3599.0
+        },
+        "lowest": {
+          "role": "lowest",
+          "mandi": "APMC Ahilyanagar",
+          "mandi_shown": "अहिल्यानगर बाजार समिती",
+          "district": "Ahilyanagar",
+          "price_per_q": 2650.0,
+          "day": "2026-09-24",
+          "source": {
+            "id": "agmarknet_daily_prices",
+            "name": "Agmarknet",
+            "tier": "primary_official",
+            "url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
+          },
+          "within_limit": false,
+          "straight_km": null,
+          "district_km": 218.0,
+          "missing": null,
+          "last_day": null,
+          "text": null,
+          "lang": null
+        }
+      },
+      "trade_off": [
+        {
+          "code": "best_vs_nearest",
+          "text": "Pimpalgaon Baswant बाजार समिती ही सर्वात जवळच्या बाजार समितीपेक्षा (नाशिक बाजार समिती) दूर आहे: लांबची फेरी फायद्याची ठरण्यासाठी तिने किमान ₹156/क्विंटल जास्त द्यायला हवेत, आमच्या अंदाजानुसार. ती ₹200/क्विंटल जास्त देते, म्हणून तिथे तुमच्या हाती सुमारे ₹44/क्विंटल जास्त राहतात.",
+          "lang": "mr",
+          "figures": {
+            "best": "APMC Pimpalgaon Baswant",
+            "nearest": "APMC Nasik",
+            "price_gap_per_q": 200.0,
+            "trip_gap_per_q": 156.0,
+            "keep_gap_per_q": 44.0,
+            "basis": "estimate"
+          }
+        },
+        {
+          "code": "margin",
+          "text": "Pimpalgaon Baswant बाजार समिती पर्यंतच्या फेरीचा खर्च आमच्या अंदाजापेक्षा ₹44/क्विंटल पर्यंत जास्त झाला तरी तिथे तुमच्या हाती सर्वाधिक राहते; त्यापलीकडे नाशिक बाजार समिती तुमच्या हाती जास्त ठेवते.",
+          "lang": "mr",
+          "figures": {
+            "best": "APMC Pimpalgaon Baswant",
+            "runner_up": "APMC Nasik",
+            "gap_per_q": 44.0,
+            "basis": "estimate"
+          }
+        },
+        {
+          "code": "break_even",
+          "text": "Pimpalgaon Baswant बाजार समिती ही चांदवड बाजार समिती पेक्षा (जिल्हा केंद्रांमधील 112 किमी) ₹370/क्विंटल जास्त देते: तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹370 पेक्षा कमी असेल तरच फेरी फायद्याची आहे, म्हणजे जिल्हा केंद्रांमधील 112 किमीसाठी प्रति क्विंटल प्रति किमी सुमारे ₹3.31 पेक्षा कमी.",
+          "lang": "mr",
+          "figures": {
+            "mandi": "APMC Pimpalgaon Baswant",
+            "baseline_code": "nearest",
+            "baseline_mandi": "APMC Chandwad",
+            "price_advantage_per_q": 370.0,
+            "break_even_rs_per_q_per_km": 3.313,
+            "km": 111.7
+          }
+        },
+        {
+          "code": "break_even",
+          "text": "Lasalgaon बाजार समिती ही चांदवड बाजार समिती पेक्षा (जिल्हा केंद्रांमधील 112 किमी) ₹270/क्विंटल जास्त देते: तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹270 पेक्षा कमी असेल तरच फेरी फायद्याची आहे, म्हणजे जिल्हा केंद्रांमधील 112 किमीसाठी प्रति क्विंटल प्रति किमी सुमारे ₹2.42 पेक्षा कमी.",
+          "lang": "mr",
+          "figures": {
+            "mandi": "APMC Lasalgaon",
+            "baseline_code": "nearest",
+            "baseline_mandi": "APMC Chandwad",
+            "price_advantage_per_q": 270.0,
+            "break_even_rs_per_q_per_km": 2.417,
+            "km": 111.7
+          }
+        },
+        {
+          "code": "break_even",
+          "text": "नाशिक बाजार समिती ही चांदवड बाजार समिती पेक्षा (जिल्हा केंद्रांमधील 112 किमी) ₹170/क्विंटल जास्त देते: तिथे एक क्विंटल नेण्याचा जास्तीचा खर्च ₹170 पेक्षा कमी असेल तरच फेरी फायद्याची आहे, म्हणजे जिल्हा केंद्रांमधील 112 किमीसाठी प्रति क्विंटल प्रति किमी सुमारे ₹1.52 पेक्षा कमी.",
+          "lang": "mr",
+          "figures": {
+            "mandi": "APMC Nasik",
+            "baseline_code": "nearest",
+            "baseline_mandi": "APMC Chandwad",
+            "price_advantage_per_q": 170.0,
+            "break_even_rs_per_q_per_km": 1.522,
+            "km": 111.7
+          }
+        }
+      ]
+    },
+    "price_context": {
+      "crop": "onion",
+      "her_district": "Palghar",
+      "district_key": "palghar",
+      "window": {
+        "days": 30,
+        "from": "2026-08-26",
+        "to": "2026-09-24",
+        "default": 30,
+        "setting": "AIAIC_SELL_AVERAGES_DAYS"
+      },
+      "min_days": {
+        "value": 3,
+        "default": 3,
+        "setting": "AIAIC_SELL_AVERAGES_MIN_DAYS"
+      },
+      "today": {
+        "basis": "answer_mandi",
+        "mandi": "APMC Pimpalgaon Baswant",
+        "mandi_shown": "Pimpalgaon Baswant बाजार समिती",
+        "price_per_q": 4300.0,
+        "day": "2026-09-24",
+        "district": "Nashik",
+        "in_her_district": false,
+        "text": "या उत्तरातील भाव: Pimpalgaon Baswant बाजार समिती येथे 24/9/2026 रोजी प्रति क्विंटल ₹4,300. ती बाजार समिती तुमच्या जिल्ह्यात नाही.",
+        "lang": "mr"
+      },
+      "district": {
+        "scope": "district",
+        "place_shown": "पालघर",
+        "reports": 0,
+        "days": 0,
+        "mandis": 0,
+        "first_day": null,
+        "last_day": null,
+        "average_per_q": null,
+        "high": null,
+        "low": null,
+        "against": null,
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": []
+        },
+        "counts_text": "0 भाव वरून मोजले: 0 बाजार समित्या, भाव असलेले 0 दिवस.",
+        "available": false,
+        "reason_code": "no_prices",
+        "text": "तुमचा जिल्हा, पालघर: 24/9/2026 पर्यंतच्या 30 दिवस मध्ये एकही भाव नाही, म्हणून सरासरी दिलेली नाही.",
+        "lang": "mr"
+      },
+      "state": {
+        "scope": "state",
+        "place_shown": "महाराष्ट्र",
+        "reports": 255,
+        "days": 8,
+        "mandis": 72,
+        "first_day": "2026-09-05",
+        "last_day": "2026-09-24",
+        "average_per_q": 3820.8,
+        "high": {
+          "price_per_q": 5700.0,
+          "mandi": "Chandrapur(Ganjwad)",
+          "district": "Chandrapur",
+          "mandi_shown": "चंद्रपूर (Ganjwad) बाजार समिती",
+          "day": "2026-09-24"
+        },
+        "low": {
+          "price_per_q": 1700.0,
+          "mandi": "Pune(Khadiki)",
+          "district": "Pune",
+          "mandi_shown": "पुणे (Khadiki) बाजार समिती",
+          "day": "2026-09-23"
+        },
+        "against": {
+          "code": "above",
+          "gap_per_q": 479,
+          "text": "₹4,300 हा भाव या सरासरीपेक्षा प्रति क्विंटल ₹479 जास्त आहे."
+        },
+        "one_mandi": false,
+        "one_mandi_text": null,
+        "source": {
+          "dataset": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+          "publisher": "Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare",
+          "licence": "GODL-India",
+          "table": "price_observation",
+          "fed_by": [
+            "committed evidence",
+            "live pull"
+          ]
+        },
+        "counts_text": "255 भाव वरून मोजले: 72 बाजार समित्या, भाव असलेले 8 दिवस.",
+        "available": true,
+        "reason_code": null,
+        "text": "तुमचे राज्य, महाराष्ट्र, 24/9/2026 पर्यंतच्या 30 दिवस मध्ये: सरासरी प्रति क्विंटल ₹3,821; सर्वाधिक ₹5,700, चंद्रपूर (Ganjwad) बाजार समिती येथे 24/9/2026 रोजी; सर्वात कमी ₹1,700, पुणे (Khadiki) बाजार समिती येथे 23/9/2026 रोजी.",
+        "lang": "mr"
+      },
+      "title": "हा भाव सरासरीच्या शेजारी",
+      "purpose": "हा भाव जास्त आहे की कमी? येथे तो तुमच्या जिल्ह्याच्या आणि तुमच्या राज्याच्या 24/9/2026 पर्यंतच्या 30 दिवस मधील भावांशेजारी ठेवला आहे.",
+      "method": {
+        "text": "हे कसे मोजले: प्रत्येक बाजार समितीचा दिवसाचा एक भाव (तिच्या सरासरी चांगल्या प्रतीच्या भावांचा मधला भाव, ते नसल्यास तिच्या सर्व भावांचा; सर्व वाण एकत्र), 24/9/2026 पर्यंतच्या 30 दिवस मधील वापरण्याजोग्या प्रसिद्ध भावांतून. सरासरी म्हणजे या भावांची साधी सरासरी; सर्वाधिक आणि सर्वात कमी हे खरे भाव आहेत, प्रत्येकासोबत त्याची बाजार समिती आणि दिवस. हे मागील भाव आहेत, अंदाज नाही.",
+        "lang": "mr"
+      },
+      "history": {
+        "now": null,
+        "months": [],
+        "years": [],
+        "best_month": null,
+        "lowest_month": null,
+        "held": false,
+        "headline": "या जिल्ह्यातील या पिकाचे मागील भाव आमच्याकडे नाहीत.",
+        "note": null,
+        "sources": []
+      },
+      "lang": "mr"
+    }
+  }
+}

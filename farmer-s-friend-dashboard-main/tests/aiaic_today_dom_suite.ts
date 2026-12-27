@@ -274,7 +274,7 @@ async function loadApp() {
   const { getPriceSeries } = await import("../src/lib/places.functions");
   const { getIntelligence } = await import("../src/lib/aiaic.functions");
   const { scanFirst } = await import("../src/lib/aiaic-account.functions");
-  const { getNearbyMandis, getTransportEstimate, getStorageVerdict } =
+  const { getNearbyMandis, getTransportEstimate, getStorageVerdict, getTodayBrief } =
     await import("../src/lib/aiaic-trade.functions");
   const { getMyTrade } = await import("../src/lib/aiaic-trade.functions");
   const { mineForBrowser } = await import("../src/lib/aiaic-trade.server");
@@ -341,6 +341,7 @@ async function loadApp() {
     getNearbyMandis,
     getTransportEstimate,
     getStorageVerdict,
+    getTodayBrief,
     getMyTrade,
     mineForBrowser,
     problem,
@@ -512,6 +513,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     getNearbyMandis: app.getNearbyMandis,
     getTransportEstimate: app.getTransportEstimate,
     getStorageVerdict: app.getStorageVerdict,
+    getTodayBrief: app.getTodayBrief,
     getPhotoFirst: app.getPhotoFirst,
     checkPhotoFirst: app.checkPhotoFirst,
     getLocateStatus: app.getLocateStatus,
@@ -519,8 +521,10 @@ function suite(app: App, window: Window & typeof globalThis) {
     endPlaceOnPhone: app.endPlaceOnPhone,
   };
   // the ask form's and Help's own reads (lane AD, TD31), and /result's reads but AIAIC's advice (its fix round, TD33):
-  // answered as AIAIC not answering, each page's own failed read
+  // answered as AIAIC not answering, each page's own failed read; her day at a glance on her Today page (push 6, item 9:
+  // its answers are drawn from AIAIC's recordings by the push 6 suite, PS12-PS15), here its own failed read
   const UNREACHED = new Set([
+    "getTodayBrief",
     "getCatalog",
     "getPlacesCrops",
     "getTripTalukas",
@@ -1800,8 +1804,9 @@ function suite(app: App, window: Window & typeof globalThis) {
       await ready(p);
       const today = p.q('[data-testid="today"]') as Element;
       const presses = [...today.querySelectorAll("a, button, summary")];
-      // one sale (its money's control and its page), the six tasks, the three ways to a person
-      assert.equal(presses.length, 11, "her page's presses");
+      // one sale (its money's control and its page), the six tasks, the three ways to a person, and her day at a
+      // glance's one press to choose her crop and district (push 6, item 9: no farm is kept here)
+      assert.equal(presses.length, 12, "her page's presses");
       for (const el of presses) {
         const min = (el as HTMLElement).style.minHeight;
         ok(
@@ -4283,16 +4288,18 @@ function suite(app: App, window: Window & typeof globalThis) {
   // ============================================================================================ TD33 (lane AD's fix round)
 
   test("TD33 /result holds the must-read lines of EVERY card AIAIC sent (lane AD's fix round, 24 Nov 2026: AD-01 and AD-02; before it, only the first card's were drawn there, and the others' nowhere, even opened): /result mounted as she opens it, AIAIC's recorded answers read through her own server's reading, AIAIC's other reads not answering; the first card's must-read lines whole, each in its own box, before the verdict and outside any fold; before the verdict too, ONE amber button that counts every must-read line of the other cards (the owner's D-138), closed until pressed, and pressed, each of those lines whole in its own box under her name for its service, in AIAIC's order, still before the verdict; under the verdict the first card's face (how sure in AIAIC's word, the source with its day); More details closed; in English, Marathi and Hindi", async () => {
+    // AIAIC's push 6 (item 5, 25 Dec 2026): the store call is priced at a mandi of her own district, so its line that
+    // the price was another district's ("the price is not Nashik's", "... not Indore's") is no longer sent: 9 -> 8, 10 -> 9
     const asked = [
       {
         name: "farmer_advice_onion_nashik_mr_named.json",
         at: "/result?region=Nashik&crop=onion&state=mh",
-        lines: 9,
+        lines: 8,
       },
       {
         name: "farmer_advice_soybean_indore_hi_named.json",
         at: "/result?region=Indore&crop=soybean&state=mp",
-        lines: 10,
+        lines: 9,
       },
     ];
     const PIN = {
@@ -5090,6 +5097,52 @@ function suite(app: App, window: Window & typeof globalThis) {
           await page.unmount();
         }
       }
+  });
+
+  // ============================================================================================ TD42
+
+  test("TD42 her tasks and a person stay where they were: her day at a glance (push 6, item 9) is drawn after them, the page's last section, signed in with a farm kept and as a guest with none (push 6's check, P6LB-5: drawn between her records and her tasks, its 3,500 px put 'Choose what to do' four phone screens down)", async () => {
+    for (const [what, signedIn, trade] of [
+      ["signed in, a farm kept", true, JOURNEY],
+      ["a guest, no farm kept", false, EMPTY],
+    ] as const) {
+      window.localStorage.clear();
+      if (signedIn)
+        window.localStorage.setItem(
+          "aiaic.farm",
+          JSON.stringify({ region: "Nashik", crop: "onion", state: "mh" }),
+        );
+      const p = await mount("en", screenOf(trade), { signedIn, keep: true });
+      try {
+        await ready(p);
+        await waitFor(() => p.q('[data-testid="today-brief"]'), `${what}: her day at a glance`);
+        const today = p.q('[data-testid="today"]') as Element;
+        const order = [
+          ...today.querySelectorAll(
+            '[data-testid="today-mine"], [data-testid="today-guest"], [data-testid="today-tasks"], [data-testid="today-person"], [data-testid="today-brief"]',
+          ),
+        ].map((e) => e.getAttribute("data-testid"));
+        assert.deepEqual(
+          order,
+          [signedIn ? "today-mine" : "today-guest", "today-tasks", "today-person", "today-brief"],
+          `${what}: her records, her tasks, a person, then her day at a glance`,
+        );
+        const last = today.lastElementChild;
+        assert.equal(
+          last?.getAttribute("data-testid"),
+          "today-brief",
+          `${what}: the page's last section`,
+        );
+        const choose = today.querySelector("#today-choose-title");
+        ok(choose, `${what}: "Choose what to do"`);
+        ok(
+          (choose!.compareDocumentPosition(last!) & 4) /* DOCUMENT_POSITION_FOLLOWING */ !== 0,
+          `${what}: "Choose what to do" comes before her day at a glance`,
+        );
+      } finally {
+        await p.unmount();
+      }
+    }
   });
 
   return learn;

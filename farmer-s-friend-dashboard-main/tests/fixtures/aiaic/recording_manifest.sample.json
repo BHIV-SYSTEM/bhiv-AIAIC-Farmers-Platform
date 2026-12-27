@@ -2,11 +2,11 @@
  "what": "Real answers of a local AIAIC API on a _test database. Samples: never shown to a farmer.",
  "by": "reports/storage_2026-10-31/record_storage_samples.py",
  "server": "reports/storage_2026-10-31/run_aiaic_on_the_price_slice.py",
- "database": "aiaic_plant_test",
+ "database": "aiaic_d1srv_test",
  "prices": "the committed price slice (Agmarknet, newest day 2026-09-25), judged as of price_clock",
  "trace": "taken out of every answer: the id of the request that asked",
  "tree": {
-  "commit": "2db676c5ba2cd309c832cfcffca2e4eccdb52c57",
+  "commit": "46fc5789dd8044da8979a72f742e3fabd02b7d1d",
   "engine_changed_since": false
  },
  "files": {
@@ -20,10 +20,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "44041a374865ecc232198e0011c86e075c87a8a24d37f72395257da19b052cd0",
-   "bytes": 46353
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "e47ed8b25c0bc15b32a0c1c7d0c54beb2ebb67e7cec24e546f6d10431aec0b5e",
+   "bytes": 49088,
+   "asked": "in-process"
   },
   "storage_plan_wheat_nashik_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -35,10 +36,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "a186cde0b516b1765d5c6ccae2fe318ebecb0d2176175c8e141b42640b51b07b",
-   "bytes": 57875
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "511368ea391be2056aff5d50524bcea5206392c77617f67720eda4c1947c336d",
+   "bytes": 62518,
+   "asked": "in-process"
   },
   "storage_plan_wheat_nashik_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -50,10 +52,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "6197a6b388406d8e7eef5e6cc2fb31421724d500cea754b6f524b7278687bf58",
-   "bytes": 57162
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "f8e9c4b4a1fa59c8a52eef219816b1adf56a55b9fb147e6bf5de18a3a7d51cdf",
+   "bytes": 61728,
+   "asked": "in-process"
   },
   "storage_plan_onion_nashik_en.sample.json": {
    "route": "GET /storage/plan",
@@ -65,10 +68,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "630aa721036657fb96fafed31212c15d9a424b2d678611843a5658ea63da320a",
-   "bytes": 34871
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "75e1c97a8b925c09895ac0d2d881a154b02af5c36d3caa42589dd46983a0d69c",
+   "bytes": 37679,
+   "asked": "in-process"
   },
   "storage_plan_onion_nashik_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -80,10 +84,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "ea80c839ac28a82e8b03f658358505d2f30d06f1a48cfb98a6b3d987e80e2bf7",
-   "bytes": 43458
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "33ecdad08b55c3b2060d87556a088dd5cb2fc540d20cec76c7a1b10f614f2f06",
+   "bytes": 48316,
+   "asked": "in-process"
   },
   "storage_plan_onion_nashik_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -95,10 +100,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "6d2ee0715405631076a76db2574f9828d823bfcca194e304cb07fff1caefb023",
-   "bytes": 42787
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "b1c1545000ca6d7af279de5a95b5bcd08db9ed013fd2e080f7112b642068c996",
+   "bytes": 47555,
+   "asked": "in-process"
   },
   "storage_plan_soybean_nashik_en.sample.json": {
    "route": "GET /storage/plan",
@@ -110,10 +116,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "f782c5cc1f84ccb5a1f62537699666f31a122a83733600d3a4a30c2a0f2db3df",
-   "bytes": 46692
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "e44e2fb882c493cfce58e447f2ffbae3f347013e1cc76ad1ed8c617bdf65f528",
+   "bytes": 49427,
+   "asked": "in-process"
   },
   "storage_plan_soybean_nashik_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -125,10 +132,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "50db13d0b05f7cae3e3c7a0e0e5cb3e53717aad3e4f9513db82eab012124dfa9",
-   "bytes": 58416
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "238e22a148afdd364c05579364664f861f54e82dede06163c67257ce40836650",
+   "bytes": 63059,
+   "asked": "in-process"
   },
   "storage_plan_soybean_nashik_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -140,10 +148,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "9456c0af06cc4cd806a19c6999acd8a987ae4cb82c9b6fcbea7d3211a0f8b6eb",
-   "bytes": 57621
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "b8a3dea0c559beafcbb00e764dd50af47637a82eb8228eaf38c68a7c04b12863",
+   "bytes": 62187,
+   "asked": "in-process"
   },
   "storage_plan_mataki_sangli_en.sample.json": {
    "route": "GET /storage/plan",
@@ -155,10 +164,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "9f5c704cc4ca831b58e51390c9e6745ca10e6658472fc4a1c6fa59d54a08c5b8",
-   "bytes": 43840
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "e343326d12496035cf164c8921c8cf4fb6f3c1303c8c3f52d01d2f2afffd9ec7",
+   "bytes": 46290,
+   "asked": "in-process"
   },
   "storage_plan_mataki_sangli_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -170,10 +180,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "a002a0679f64ed90f1e2351ccea8a8b2653ec691411a6c0b52e19bc38e16a3ce",
-   "bytes": 55600
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "54e4363608d426ad2aa7e02a7f61d721b1fab1eeb2f99905866f6b21440ea140",
+   "bytes": 59864,
+   "asked": "in-process"
   },
   "storage_plan_mataki_sangli_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -185,10 +196,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "1ec0c8a6528d8b88b15e5f4937a3b8c68c4d5279bf7d311d259a8dd77d6ecc77",
-   "bytes": 54897
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "2e77650b87ff77e80897eceeb4305e93a0036ca05774e13c5780915e2a6953d2",
+   "bytes": 59075,
+   "asked": "in-process"
   },
   "storage_plan_tomato_nashik_en.sample.json": {
    "route": "GET /storage/plan",
@@ -200,10 +212,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "ff87d761a19a4c601781a85b3cf1134d6cc347084727c99dcab534893b8070ac",
-   "bytes": 32150
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "7162b2fa285946a140c8f6568424d09f1372b73686377aced62ad4e35466046c",
+   "bytes": 34885,
+   "asked": "in-process"
   },
   "storage_plan_tomato_nashik_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -215,10 +228,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "bc145008b906bbfb864581f4bd991724260f260ae893f6e620f401996cbddbe8",
-   "bytes": 39727
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "1745a39ed4f0cba3dca115940b0b07629878b5d145f8f351a53756c34e0df229",
+   "bytes": 44370,
+   "asked": "in-process"
   },
   "storage_plan_tomato_nashik_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -230,10 +244,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "ddda95fc364b0a5db3eabc0bc504afe971a2893a7a14b277403a4829b151772a",
-   "bytes": 39112
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "fa268eea61d763fdeedd0b6c016c31732579bc8f10f41b89697b1af5c13f4cba",
+   "bytes": 43678,
+   "asked": "in-process"
   },
   "storage_plan_refused_cow.sample.json": {
    "route": "GET /storage/plan",
@@ -245,8 +260,8 @@
    },
    "status": 400,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
    "sha256": "e8ee4275aab3fb2e2be9af881e0fc782c06c70bc7979fa6de6af2486711ea965",
    "bytes": 348,
    "same_body_in": [
@@ -264,8 +279,8 @@
    },
    "status": 404,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
    "sha256": "02bab6329e48ba6f2661060a1039756f6c6135569803f5eaa0fc3b30e8b66eaf",
    "bytes": 227,
    "same_body_in": [
@@ -281,10 +296,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "139580a7b5a619ff080e6caea13f73607675a9b8c7a1ec359657c4f5172910b3",
-   "bytes": 85660
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "fa1df6e8abdc6039fec867b2a1f4bbd30c2ff95f253fa943d2da0394ef3d1aff",
+   "bytes": 85749,
+   "asked": "in-process"
   },
   "wdra_warehouses_mh_mr.sample.json": {
    "route": "GET /places/wdra-warehouses",
@@ -294,10 +310,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "291dba26c38bbdf095690163a4bccf2f169d1be84bad208bbc1b79c5b9224e86",
-   "bytes": 89735
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "75d26e641ff6a3a13e19c11123f687dac872d81da7ffbdc5e40a65ead0af112e",
+   "bytes": 89899,
+   "asked": "in-process"
   },
   "wdra_warehouses_mh_hi.sample.json": {
    "route": "GET /places/wdra-warehouses",
@@ -307,10 +324,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "ab8e2bb00cf39d98c294b5f396e28b37e41b5da91e4b0417df4c62f7161cec0e",
-   "bytes": 89786
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "d339792aa69181f4835a91793b3d61f47f48687944d06b5ed688bcb0139ccd6e",
+   "bytes": 89956,
+   "asked": "in-process"
   },
   "storage_plan_wheat_nashik_prices_too_old_en.sample.json": {
    "route": "GET /storage/plan",
@@ -321,11 +339,12 @@
     "lang": "en"
    },
    "status": 200,
-   "price_clock": "2026-12-13",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "f8afdd8695e2490f0143d0d0a44cae6573cea7110ca8bafbcda660ca877e4408",
-   "bytes": 40601
+   "price_clock": "2026-12-23",
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "9359e6c74683a5c4c310d36f4b66f2b6eb1fa631bb8bfecf5b34c35f54370b41",
+   "bytes": 43336,
+   "asked": "in-process"
   },
   "storage_plan_wheat_nashik_prices_too_old_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -336,11 +355,12 @@
     "lang": "mr"
    },
    "status": 200,
-   "price_clock": "2026-12-13",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "47449cc63b1e1daf7679077d50c39aefaf2ac2482b12acb814a7c2011422e07e",
-   "bytes": 49728
+   "price_clock": "2026-12-23",
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "6a52a7d26dccee0d883d9da180e637b0b715b5082206d43af736daf35e20bbcf",
+   "bytes": 54371,
+   "asked": "in-process"
   },
   "storage_plan_wheat_nashik_prices_too_old_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -351,11 +371,12 @@
     "lang": "hi"
    },
    "status": 200,
-   "price_clock": "2026-12-13",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "ea9247b81595f4cb6d0ff67f3c158a4a4da049d508bf02e1969772bc01f2ea17",
-   "bytes": 49159
+   "price_clock": "2026-12-23",
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "df441ec20972a14f3350ad09aed1941c88ad0ca0e25b920d3e4bdd8af8b7b2bd",
+   "bytes": 53725,
+   "asked": "in-process"
   },
   "storage_plan_lentil_nashik_en.sample.json": {
    "route": "GET /storage/plan",
@@ -367,10 +388,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "50a1ba4959bec328020f99b39afa92e24b279e41e6dff9cdd7d1d0fcf85461fa",
-   "bytes": 32571
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "f820c5c789271d863c77997cffa9d587e1fd0cd213e9d63e51c6e3e1ca55b239",
+   "bytes": 35306,
+   "asked": "in-process"
   },
   "storage_plan_lentil_nashik_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -382,10 +404,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "04d07c1691f1e574f1c233395fc37eec5b84494e8aeb41cb809a57e01faf3638",
-   "bytes": 40421
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "8d687fb94fc2b876ef289f75078fc6899286b949e5549cbfce18455602a40160",
+   "bytes": 45064,
+   "asked": "in-process"
   },
   "storage_plan_lentil_nashik_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -397,10 +420,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "589f077c05f143c2f8700e624b67895190e8ab67cbb019afb9e6880e4c067bd6",
-   "bytes": 39956
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "9bea021af80a8616862cf091b59ba40f05d461ce68eb35d1306fe173809a150a",
+   "bytes": 44522,
+   "asked": "in-process"
   },
   "storage_plan_groundnut_datia_en.sample.json": {
    "route": "GET /storage/plan",
@@ -412,10 +436,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:90c80797d5a8f6961639619ff43caa2b(3798)",
-   "sha256": "2933409a937dc1f4119b93fb2c2b8c4cf42cf9bc3d75090e16de9bbc91c32162",
-   "bytes": 29731
+   "today": "2026-12-23",
+   "evidence": "sha256c:3c78153864161ff081b7a189cf20f7bc(3798)",
+   "sha256": "fca26d411cc6d567ecabcc0597b2bb1acc09e1059d95eac0afc0434c5f9591e6",
+   "bytes": 30977,
+   "asked": "in-process"
   },
   "storage_plan_groundnut_datia_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -427,10 +452,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:90c80797d5a8f6961639619ff43caa2b(3798)",
-   "sha256": "ffff1cd97d30157ee5fa00d6d438af1cbccfb997033bfc9d38e9ff1f1fafe3c0",
-   "bytes": 39969
+   "today": "2026-12-23",
+   "evidence": "sha256c:3c78153864161ff081b7a189cf20f7bc(3798)",
+   "sha256": "0bdc350c904fb997f114c27e9bfc430e5111268be2d19cb3c947182d0b105af5",
+   "bytes": 42077,
+   "asked": "in-process"
   },
   "storage_plan_groundnut_datia_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -442,10 +468,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:90c80797d5a8f6961639619ff43caa2b(3798)",
-   "sha256": "506c5bfa21db0eba755ca9cb8d82d84e385a5386af0b91328d19bd6c474c2721",
-   "bytes": 39321
+   "today": "2026-12-23",
+   "evidence": "sha256c:3c78153864161ff081b7a189cf20f7bc(3798)",
+   "sha256": "daf28e39e00125daa1f5736d66b7877d219890f7e79b6778517c0d05a2793933",
+   "bytes": 41374,
+   "asked": "in-process"
   },
   "storage_plan_mataki_sangli_loan_60_en.sample.json": {
    "route": "GET /storage/plan",
@@ -458,10 +485,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "193ebb64ab2c2ae0cf95c7e443f20d45dc3d32f8712218a35863ee3cc14440ed",
-   "bytes": 42319
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "83d4bbf2d09d6f3475a02f44bc67f485cca1f4cf84142a874d10b5cd71a7ac56",
+   "bytes": 44769,
+   "asked": "in-process"
   },
   "storage_plan_mataki_sangli_loan_60_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -474,10 +502,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "fec91a7af62804f56dc5248648418698585de50dac90229e5c9b6fdc27f0dedc",
-   "bytes": 53743
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "71ed3b1f55031866160669b643be385a580951ba11ec706dcae73d24763315da",
+   "bytes": 58007,
+   "asked": "in-process"
   },
   "storage_plan_mataki_sangli_loan_60_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -490,10 +519,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "3bd25c5449bb0b67c136814786507e7412ba0b9c4ac0454df8732b0b19cca73c",
-   "bytes": 52971
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "c5012b91fe59bde40991f0cd2d865cd3a6b14fd249912b8c495c1932ea6bbe4e",
+   "bytes": 57149,
+   "asked": "in-process"
   },
   "storage_plan_mataki_sangli_loan_30_en.sample.json": {
    "route": "GET /storage/plan",
@@ -506,10 +536,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "e7abb31db82af21e3fe1a0eeb695fb57f8443e4de339ad95eddc74d02ff0816f",
-   "bytes": 39788
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "170b0108534b090138ec848bd68f7b6b184ae15a98e60d9a588e4d460c740437",
+   "bytes": 42238,
+   "asked": "in-process"
   },
   "storage_plan_mataki_sangli_loan_30_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -522,10 +553,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "53559a58bfe3f954020217625624403ba6dfd926d64758aaf063fbde06b4b6f5",
-   "bytes": 49619
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "aa0184ceb5a5a3a0e63612e9ebadb9a10f31adbf3df8bebe040f4b0a58cf7b8a",
+   "bytes": 53883,
+   "asked": "in-process"
   },
   "storage_plan_mataki_sangli_loan_30_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -538,10 +570,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "c039cdb7ca3663dc6e174dd1ab6397b7470a09a924c6694eaa12707bbad26864",
-   "bytes": 48914
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "813310f23c45823aa8fa2cc91d54d6cbdd494e929760c00cc0a43a75541b0b11",
+   "bytes": 53092,
+   "asked": "in-process"
   },
   "storage_plan_tur_akola_en.sample.json": {
    "route": "GET /storage/plan",
@@ -553,10 +586,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "39481b300ba0d5f9205b1f29143937c89f441cba08061d9632948e8d85e32363",
-   "bytes": 46067
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "d47f030e2af5e40ce013670b26341b85dc7c40cad4737f6388e6679d7775c640",
+   "bytes": 48232,
+   "asked": "in-process"
   },
   "storage_plan_tur_akola_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -568,10 +602,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "b1947166594fe97c8f06defde56af285a74c0a0f6b494d68741e339fcb800252",
-   "bytes": 57192
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "ad6776507e7f3037c459eeb015bbfdee7f4f9c4595ef4dfc712e6bff551e5496",
+   "bytes": 61077,
+   "asked": "in-process"
   },
   "storage_plan_tur_akola_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -583,10 +618,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:b7a301978d7be1121437ef3148498015(5306)",
-   "sha256": "207da7f18e054e2c300507b2b44ebcb6bb21191991d499babe710c9cb7df237d",
-   "bytes": 56600
+   "today": "2026-12-23",
+   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+   "sha256": "38b6d588c90b40d8ba06a7917e53f6b2d0e1a1d3fb64a03b5f394b6c253e6ffd",
+   "bytes": 60390,
+   "asked": "in-process"
   },
   "storage_plan_cotton_dhar_en.sample.json": {
    "route": "GET /storage/plan",
@@ -598,10 +634,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:90c80797d5a8f6961639619ff43caa2b(3798)",
-   "sha256": "74f2528c85817a16a5e30ac321f10d13e7b81a73e3f0f1619f8aee4702ecd0f3",
-   "bytes": 33692
+   "today": "2026-12-23",
+   "evidence": "sha256c:3c78153864161ff081b7a189cf20f7bc(3798)",
+   "sha256": "096650222ff0ff30d726c690506f68fe1b4bce13c4600948504acc08b2397f38",
+   "bytes": 36873,
+   "asked": "in-process"
   },
   "storage_plan_cotton_dhar_mr.sample.json": {
    "route": "GET /storage/plan",
@@ -613,10 +650,11 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:90c80797d5a8f6961639619ff43caa2b(3798)",
-   "sha256": "2a7046cbea2f41a5f68590a5de00d9bffbca5e9f995409aae78c6087d107e8b4",
-   "bytes": 43863
+   "today": "2026-12-23",
+   "evidence": "sha256c:3c78153864161ff081b7a189cf20f7bc(3798)",
+   "sha256": "10679a92f262c5f4fd8c8d348f2d311bb0f24ea3b37d81d0bb2f41df75eff826",
+   "bytes": 48640,
+   "asked": "in-process"
   },
   "storage_plan_cotton_dhar_hi.sample.json": {
    "route": "GET /storage/plan",
@@ -628,13 +666,19 @@
    },
    "status": 200,
    "price_clock": "2026-09-29",
-   "today": "2026-12-13",
-   "evidence": "sha256c:90c80797d5a8f6961639619ff43caa2b(3798)",
-   "sha256": "f3aa9e4d43c3f31738b70f60dddfb806816491c261a918a6911c9b14d3265e34",
-   "bytes": 43469
+   "today": "2026-12-23",
+   "evidence": "sha256c:3c78153864161ff081b7a189cf20f7bc(3798)",
+   "sha256": "b506c77526da551662dd84f7fa5e39f8c9a64193aa9ac67faf8bbc1ae9105237",
+   "bytes": 48250,
+   "asked": "in-process"
   }
  },
  "wdra_table_sha256": "8557299b0dc9fbc80a7282ad5d9aed8367008c7c1f2478f481ded790cb944b23",
  "wdra_sources_sha256": "a6babd62969f25757b237118c4b6df4390c6b8aa075b53b41d36e331053e5b07",
- "wdra_as_recorded": "engine/tests/data/wdra_as_recorded/8557299b0dc9"
+ "wdra_as_recorded": "engine/tests/data/wdra_as_recorded/8557299b0dc9",
+ "asked_in_process": {
+  "by": "reports/handover_tools/rerecord_named_samples.py",
+  "named_2026-12-25": "storage_plan_cotton_dhar_en.sample.json, storage_plan_cotton_dhar_hi.sample.json, storage_plan_cotton_dhar_mr.sample.json, storage_plan_groundnut_datia_en.sample.json, storage_plan_groundnut_datia_hi.sample.json, storage_plan_groundnut_datia_mr.sample.json, storage_plan_lentil_nashik_en.sample.json, storage_plan_lentil_nashik_hi.sample.json, storage_plan_lentil_nashik_mr.sample.json, storage_plan_mataki_sangli_en.sample.json, storage_plan_mataki_sangli_hi.sample.json, storage_plan_mataki_sangli_loan_30_en.sample.json, storage_plan_mataki_sangli_loan_30_hi.sample.json, storage_plan_mataki_sangli_loan_30_mr.sample.json, storage_plan_mataki_sangli_loan_60_en.sample.json, storage_plan_mataki_sangli_loan_60_hi.sample.json, storage_plan_mataki_sangli_loan_60_mr.sample.json, storage_plan_mataki_sangli_mr.sample.json, storage_plan_onion_nashik_en.sample.json, storage_plan_onion_nashik_hi.sample.json, storage_plan_onion_nashik_mr.sample.json, storage_plan_soybean_nashik_en.sample.json, storage_plan_soybean_nashik_hi.sample.json, storage_plan_soybean_nashik_mr.sample.json, storage_plan_tomato_nashik_en.sample.json, storage_plan_tomato_nashik_hi.sample.json, storage_plan_tomato_nashik_mr.sample.json, storage_plan_tur_akola_en.sample.json, storage_plan_tur_akola_hi.sample.json, storage_plan_tur_akola_mr.sample.json, storage_plan_wheat_nashik_en.sample.json, storage_plan_wheat_nashik_hi.sample.json, storage_plan_wheat_nashik_mr.sample.json, storage_plan_wheat_nashik_prices_too_old_en.sample.json, storage_plan_wheat_nashik_prices_too_old_hi.sample.json, storage_plan_wheat_nashik_prices_too_old_mr.sample.json, wdra_warehouses_mh_en.sample.json, wdra_warehouses_mh_hi.sample.json, wdra_warehouses_mh_mr.sample.json asked again in-process on the recording's own days and evidence by reports/handover_tools/rerecord_named_samples.py: push 6 (25 Dec 2026): the plan says each warehouse's type and its record's date and lists no onion chawl (item 8), prices the store call at a mandi of her district that reported in the last 7 days or says which price it used and why (item 5), and says her storing start month with that month's price or why not (item 6)",
+  "named_2026-12-25_at": "2026-12-25T05:08:50+00:00"
+ }
 }

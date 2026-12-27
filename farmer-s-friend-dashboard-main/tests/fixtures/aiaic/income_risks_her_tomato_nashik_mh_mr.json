@@ -1,0 +1,248 @@
+{
+  "_recorded": {
+    "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_push6_answers.py (Annapoorna's repository)",
+    "route": "GET /places/income-risks",
+    "at": "2026-12-27T00:24:48+00:00",
+    "status": 200,
+    "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+    "request": {
+      "crop": "tomato",
+      "district": "Nashik",
+      "state": "mh",
+      "lang": "mr"
+    },
+    "scene": "a crop that does not keep, in Marathi: no MSP, no sowing calendar, no storing record, each said",
+    "note": "A real answer of AIAIC's real route, run in-process from a git archive of AIAIC's commit named in push6_recording_manifest.json, on a *_test database (AIAIC's schema and the committed price slice), the price clock at the slice's day, no road key, no account; the answer as the route served it, without its trace. Replayed by Annapoorna's suites, never edited by hand."
+  },
+  "answer": {
+    "state": "maharashtra",
+    "district": "नाशिक",
+    "crop": "tomato",
+    "crop_name": "टोमॅटो",
+    "district_key": "nashik",
+    "as_of": "2026-09-29",
+    "title": "नाशिक मधील टोमॅटो पासूनच्या तुमच्या उत्पन्नाचे धोके",
+    "purpose": "या पिकापासून इथे तुमच्या उत्पन्नाला असलेल्या धोक्यांविषयी AIAIC कडे जे आहे ते एकाच ठिकाणी: भाव, हवामान, पाणी आणि साठवणुकीतील घट, प्रत्येकाचा स्रोत आणि तारखेसह; त्यानंतर AIAIC कडे काय नाही ते.",
+    "groups": [
+      {
+        "key": "price",
+        "title": "भाव",
+        "items": [
+          {
+            "key": "price_position",
+            "held": true,
+            "tone": "info",
+            "grain": "district",
+            "as_of": "2026-09-24",
+            "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+            "sentence": "या जिल्ह्याच्या मंडयांमध्ये 24/9/2026 रोजी टोमॅटो: ₹2,100/क्विंटल, सप्टेंबरच्या नेहमीच्या पट्ट्यावर (2021-2025: ₹600 ते ₹1,700/क्विंटल). या दिवसांचे भाव फक्त साध्या प्रती चे आहेत; नेहमीचा पट्टा FAQ आणि साध्या प्रती वरून बनला आहे.",
+            "figures": {
+              "price": 2100.0,
+              "day": "2026-09-24",
+              "mandis": 1,
+              "grades": [
+                "other"
+              ],
+              "where": "above",
+              "p25": 600.0,
+              "p75": 1700.0,
+              "years": "2021-2025",
+              "band_grades": [
+                "faq",
+                "other"
+              ]
+            },
+            "grain_text": "हा जिल्हा"
+          },
+          {
+            "key": "msp",
+            "held": false,
+            "reason_code": "no_msp",
+            "sentence": "टोमॅटो चा MSP आमच्याकडे नाही (23 पिकांचे MSP आमच्याकडे आहेत)."
+          },
+          {
+            "key": "bad_years",
+            "held": true,
+            "tone": "caution",
+            "grain": "district",
+            "as_of": "2005-2024",
+            "source": "Agmarknet दैनंदिन भाव, 2005 ते 2024; भाव कोसळल्याची किंवा उसळल्याची वर्षे AIAIC ने शोधलेली",
+            "sentence": "या जिल्ह्याच्या मंडयांमध्ये: 2009, 2018 मध्ये भाव कोसळला (20 वर्षे तपासली: 2005–2024).",
+            "figures": {
+              "years_judged": 20,
+              "first_year": 2005,
+              "last_year": 2024,
+              "crash": [
+                2009,
+                2018
+              ],
+              "spike": []
+            },
+            "grain_text": "हा जिल्हा"
+          }
+        ]
+      },
+      {
+        "key": "weather",
+        "title": "हवामान",
+        "items": [
+          {
+            "key": "rain_forecast",
+            "held": true,
+            "tone": "caution",
+            "grain": "district",
+            "as_of": "2026-09-24",
+            "source": "Open-Meteo (तात्पुरता स्रोत, IMD नाही)",
+            "sentence": "नाशिक साठी Open-Meteo चा पावसाचा अंदाज, 24/9/2026 रोजी दिलेला, 24/9/2026 ते 9/10/2026 साठी: 3.8 मिमी, मागील वर्षांत याच दिवसांत 106.3 मिमी (सरासरीपेक्षा कमी). हा अंदाज आहे, मोजमाप नाही, एका तात्पुरत्या स्रोताचा (IMD नाही).",
+            "figures": {
+              "issued": "2026-09-24",
+              "period": [
+                "2026-09-24",
+                "2026-10-09"
+              ],
+              "forecast_total_mm": 3.8,
+              "hist_mean_mm": 106.3,
+              "outlook": "below_normal"
+            },
+            "grain_text": "हा जिल्हा"
+          },
+          {
+            "key": "season",
+            "held": false,
+            "reason_code": "no_calendar",
+            "sentence": "टोमॅटो साठी पेरणीची दिनदर्शिका आमच्याकडे नाही."
+          }
+        ]
+      },
+      {
+        "key": "water",
+        "title": "पाणी",
+        "items": [
+          {
+            "key": "groundwater",
+            "held": true,
+            "tone": "caution",
+            "grain": "district",
+            "as_of": "2025-03-31",
+            "source": "CGWB, गतिशील भूजल संसाधनांचे मूल्यांकन (2025)",
+            "sentence": "नाशिक जिल्ह्याच्या भूजलाचा आकडा ही सरासरी आहे, आणि त्यात सुरक्षित नसलेले तालुके दडलेले आहेत: गंभीर (निफाड, सिन्नर); अर्ध-गंभीर (Baglan Satana, Chandwad, Deola, Yeola). एकूण पाहता नाशिक मधील भूजल सुरक्षित आहे: दरवर्षीच्या पुनर्भरणापैकी 57.59% उपसले जाते, CGWB च्या 2025 च्या मूल्यांकनानुसार. तुमची शेती यांपैकी एखाद्या तालुक्यात असेल, तर तिथले भूजल जिल्ह्याच्या आकड्यापेक्षा वाईट स्थितीत आहे.",
+            "figures": {
+              "category": "safe",
+              "stage_of_extraction_pct": 57.59,
+              "assessment_year": "2025",
+              "source_id": "cgwb_groundwater",
+              "hidden_units": [
+                {
+                  "unit": "Niphad",
+                  "category": "critical"
+                },
+                {
+                  "unit": "Sinnar",
+                  "category": "critical"
+                },
+                {
+                  "unit": "Baglan Satana",
+                  "category": "semi_critical"
+                },
+                {
+                  "unit": "Chandwad",
+                  "category": "semi_critical"
+                },
+                {
+                  "unit": "Deola",
+                  "category": "semi_critical"
+                },
+                {
+                  "unit": "Yeola",
+                  "category": "semi_critical"
+                }
+              ],
+              "unit_kind": "taluka",
+              "units_assessment_year": "2025"
+            },
+            "grain_text": "हा जिल्हा"
+          },
+          {
+            "key": "water_need",
+            "held": true,
+            "tone": "info",
+            "grain": "crop",
+            "as_of": null,
+            "source": "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (एका हंगामात 400-800 मिमी)",
+            "sentence": "टोमॅटो ची पाण्याची गरज: मध्यम. जिल्ह्याचे भूजल, पाण्याच्या उत्तरात असलेले, इथे प्रत्येक पिकासाठी सारखेच आहे.",
+            "figures": {
+              "band": "moderate",
+              "basis": "T5 400-800"
+            },
+            "grain_text": "पीक",
+            "date_text": "तारीख नाही: हा पिकाचा गुणधर्म आहे, नमूद केलेल्या तक्त्यातून."
+          }
+        ]
+      },
+      {
+        "key": "storage_loss",
+        "title": "साठवणुकीतील घट",
+        "items": [
+          {
+            "key": "storage_loss",
+            "held": false,
+            "reason_code": "not_storable",
+            "sentence": "टोमॅटो साध्या साठवणुकीत टिकतो असे आम्ही सांगू शकत नाही, म्हणून त्याची साठवणुकीतील घट मोजलेली नाही."
+          },
+          {
+            "key": "storing",
+            "held": false,
+            "reason_code": "not_storable",
+            "sentence": "टोमॅटो शीतगृहाशिवाय एक महिना टिकते असे मानलेले नाही, म्हणून ठेवण्याची नोंद दाखवली नाही."
+          }
+        ]
+      }
+    ],
+    "not_held_title": "AIAIC कडे काय नाही",
+    "not_held": [
+      {
+        "key": "crop_stage",
+        "sentence": "तुम्ही पेरणी कधी केली आणि तुमचे पीक कोणत्या अवस्थेत आहे: हे AIAIC कडे नाही, म्हणून पावसाचा अंदाज किंवा पाण्याचे आकडे तुमच्या शेतासाठी काय अर्थाचे आहेत हे ते सांगू शकत नाही."
+      },
+      {
+        "key": "yield_and_field",
+        "sentence": "तुमचे उत्पादन आणि तुमच्या शेताचे कोणतेही नुकसान: याची नोंद किंवा अंदाज AIAIC कडे नाही."
+      },
+      {
+        "key": "pests_and_disease",
+        "sentence": "तुमच्या जिल्ह्यातील कीड किंवा रोगाचा प्रादुर्भाव: याची नोंद AIAIC कडे नाही."
+      },
+      {
+        "key": "input_prices",
+        "sentence": "बियाणे, खते आणि कीटकनाशकांचे भाव: यापैकी काहीही AIAIC कडे नाही."
+      },
+      {
+        "key": "her_costs_and_loans",
+        "sentence": "तुमचा स्वतःचा खर्च आणि कर्ज: इथे नाहीत. तुमचे कर्ज कधी फेडायचे आहे हे तुम्ही सांगितले तरच साठवणुकीचा आराखडा ते विचारात घेतो."
+      },
+      {
+        "key": "official_warnings",
+        "sentence": "तुमच्या जिल्ह्यासाठी अधिकृत हवामान इशारे (IMD): यापैकी काहीही AIAIC कडे नाही."
+      },
+      {
+        "key": "crop_insurance",
+        "sentence": "तुमच्या पिकाचा PMFBY अंतर्गत विमा आहे का, आणि किती रकमेचा: याची नोंद AIAIC कडे नाही."
+      }
+    ],
+    "held": 5,
+    "of": 9,
+    "note": "या नोंदी जे दाखवतात तेच हे आहे, प्रत्येकाचा स्रोत आणि तारखेसह. यातील काहीही तुमच्या हंगामाचा अंदाज किंवा सल्ला नाही; जिथे AIAIC कडे काहीच नाही, तिथे तसे सांगितले आहे.",
+    "sources": [
+      "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+      "Agmarknet दैनंदिन भाव, 2005 ते 2024; भाव कोसळल्याची किंवा उसळल्याची वर्षे AIAIC ने शोधलेली",
+      "CGWB, गतिशील भूजल संसाधनांचे मूल्यांकन (2025)",
+      "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (एका हंगामात 400-800 मिमी)",
+      "Open-Meteo (तात्पुरता स्रोत, IMD नाही)"
+    ],
+    "lang": "mr",
+    "decides": false,
+    "uncalibrated": true,
+    "pending_native_review": true,
+    "english_only": []
+  }
+}

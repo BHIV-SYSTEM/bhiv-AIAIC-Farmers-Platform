@@ -276,6 +276,7 @@ export function useStoragePlan({
   quantity,
   taluka,
   loanDueInDays,
+  startMonth,
   enabled = true,
 }: {
   crop: string;
@@ -285,23 +286,33 @@ export function useStoragePlan({
   taluka?: string | undefined;
   /** What the farmer said of a loan on the answer's own question: used for this read only, never saved. */
   loanDueInDays?: number | null | undefined;
+  /** The month the farmer would start storing, from the answer's own question (push 6, item 6): this read only, never saved. */
+  startMonth?: number | null | undefined;
   enabled?: boolean | undefined;
 }) {
   const { lang } = useI18n();
   const planFn = useServerFn(getStoragePlan);
   const estate = estateOf(state);
   const quantityQ = typeof quantity === "number" ? quantity : undefined;
+  const queryKey = [
+    "aiaic-storage-plan",
+    estate,
+    district,
+    crop,
+    quantityQ ?? null,
+    lang,
+    taluka || null,
+    loanDueInDays ?? null,
+    startMonth ?? null,
+  ];
   return useQuery({
-    queryKey: [
-      "aiaic-storage-plan",
-      estate,
-      district,
-      crop,
-      quantityQ ?? null,
-      lang,
-      taluka || null,
-      loanDueInDays ?? null,
-    ],
+    queryKey,
+    // ANOTHER START MONTH ASKED KEEPS THE ANSWER ON SCREEN (push 6, item 6): the same question with only another start month
+    // shows the answer it has until AIAIC's new one comes (its decision is the same); any other change shows none of it
+    placeholderData: (previous, previousQuery) => {
+      const before = previousQuery?.queryKey ?? [];
+      return queryKey.slice(0, 8).every((part, i) => part === before[i]) ? previous : undefined;
+    },
     queryFn: () =>
       planFn({
         data: {
@@ -312,6 +323,7 @@ export function useStoragePlan({
           ...(quantityQ ? { quantity_q: quantityQ } : {}),
           ...(taluka ? { taluka } : {}),
           ...(loanDueInDays ? { loan_due_in_days: loanDueInDays } : {}),
+          ...(startMonth ? { start_month: startMonth } : {}),
         },
       }),
     enabled: enabled && Boolean(crop && district),

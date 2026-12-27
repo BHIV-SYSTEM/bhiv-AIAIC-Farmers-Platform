@@ -7,6 +7,7 @@ import { Check, MapPin, WifiOff } from "lucide-react";
 
 import { BigSelect } from "@/components/farm/BigSelect";
 import { PhotoFirst } from "@/components/farm/PhotoFirst";
+import { PickButtons, type PickItem } from "@/components/farm/aiaic/start/StartButtons";
 import { StartFromPhoto, type Located } from "@/components/farm/location/StartFromPhoto";
 import { heldPointAsked } from "@/lib/my-location";
 import { FarmGate } from "@/components/farm/aiaic/FarmGate";
@@ -20,6 +21,7 @@ import { getPlacesDistricts, getPlacesCrops } from "@/lib/places.functions";
 import { SERVICE_ICON } from "@/lib/service-icons";
 import { plainNumber, useHearWords, useNumberBoxHeard } from "@/lib/aiaic-heard";
 import { farmSearchSchema, parseServices } from "@/lib/aiaic-query";
+import { START_CROPS_FIRST, startCrops } from "@/lib/aiaic-start";
 import { cropIn } from "@/lib/aiaic-storage";
 import { getTripTalukas } from "@/lib/aiaic-trade.functions";
 import { estateOf } from "@/lib/aiaic-trip";
@@ -163,6 +165,43 @@ function AskForm() {
   const formatDistrict = (key: string) =>
     districtNameMap.get(key.toLowerCase()) || displayName(key);
   const formatCrop = (key: string) => cropNameMap.get(key.toLowerCase()) || displayName(key);
+  // AIAIC's lists, read: only then her start draws them as buttons, each in AIAIC's words in her language. While a list
+  // cannot be read, the page keeps the closed list it had before push 6 (the catalogue's keys, shown only when she opens
+  // it), never a fixed list laid out as buttons, so a Marathi or Hindi page never spreads English names across it.
+  const districtsRead = Boolean(
+    districtsQuery.data?.ok && districtsQuery.data.districts.length > 0,
+  );
+  const cropsRead = Boolean(cropsQuery.data?.ok && cropsQuery.data.crops.length > 0);
+
+  // HER START AS BUTTONS (push 6, item 1): her district's buttons from AIAIC's list of the state; her district's crops
+  // from AIAIC's own place reader, those its own mandis price first (`priced_here`, each with its mandis and newest day),
+  // then the rest of the district's list; the catalogue's crops only while the district's list cannot be read
+  const districtItems: PickItem[] = availableDistricts.map((key) => ({
+    value: key,
+    name: formatDistrict(key),
+  }));
+  const pricedHere = cropsQuery.data?.ok ? (cropsQuery.data.pricedHere ?? null) : null;
+  const cropItems: PickItem[] = useMemo(() => {
+    if (!(cropsQuery.data?.ok && cropsQuery.data.crops.length > 0)) return [];
+    const ordered = startCrops(cropsQuery.data.crops, cropsQuery.data.firstPage, pricedHere);
+    const firstUnpriced = pricedHere?.crops.length ? ordered.findIndex((c) => !c.priced) : -1;
+    return ordered.map((c, i) => ({
+      value: c.value,
+      name: c.name,
+      line: c.priced
+        ? t("aiaic.start.crop.line", { mandis: c.priced.mandis, day: c.priced.day })
+        : null,
+      lead: i === firstUnpriced ? (pricedHere?.notPricedText ?? null) : null,
+    }));
+  }, [cropsQuery.data, pricedHere, t]);
+  const cropLead =
+    cropsQuery.data?.ok && cropsQuery.data.crops.length > 0
+      ? pricedHere
+        ? pricedHere.crops.length
+          ? pricedHere.text
+          : (pricedHere.notPricedText ?? pricedHere.text)
+        : t("aiaic.start.crop.unknown")
+      : null;
   // PHOTO-FIRST NAMES A CROP ONLY IN HER LANGUAGE (the one check's PLA-08): AIAIC's own name from her district's crop
   // list; on English, the list's own title; else none, and its card names the crop by AIAIC's words, never by the key
   const cropNameIn = (key: string): string | null =>
@@ -334,6 +373,8 @@ function AskForm() {
           <div className="mt-2 grid grid-cols-1 gap-2.5">
             <button
               type="button"
+              aria-pressed={state === "mh"}
+              data-testid="ask-state-mh"
               onClick={() => {
                 setState("mh");
                 setRegion("");
@@ -352,6 +393,8 @@ function AskForm() {
 
             <button
               type="button"
+              aria-pressed={state === "mp"}
+              data-testid="ask-state-mp"
               onClick={() => {
                 setState("mp");
                 setRegion("");
@@ -380,18 +423,33 @@ function AskForm() {
               {t("aiaic.location.fill.place")}
             </p>
           ) : null}
-          <BigSelect
-            label={t("ask.district")}
-            anyLabel={t("ask.district.any")}
-            options={availableDistricts}
-            display={formatDistrict}
-            onUnmatched={hearWords}
-            value={region}
-            onChange={(v: string) => {
-              setRegion(v);
-              setTaluka("");
-            }}
-          />
+          {districtsRead ? (
+            <PickButtons
+              label={t("ask.district")}
+              items={districtItems}
+              value={region}
+              onChange={(v: string) => {
+                setRegion(v);
+                setTaluka("");
+              }}
+              onUnmatched={hearWords}
+              findLabel={t("aiaic.start.district.find")}
+              testid="ask-districts"
+            />
+          ) : (
+            <BigSelect
+              label={t("ask.district")}
+              anyLabel={t("ask.district.any")}
+              options={availableDistricts}
+              display={formatDistrict}
+              onUnmatched={hearWords}
+              value={region}
+              onChange={(v: string) => {
+                setRegion(v);
+                setTaluka("");
+              }}
+            />
+          )}
         </div>
 
         {/* Taluka Selector: right after the district (28 Oct 2026) */}
@@ -425,15 +483,30 @@ function AskForm() {
               {t("aiaic.location.fill.crop")}
             </p>
           ) : null}
-          <BigSelect
-            label={t("ask.crop")}
-            anyLabel={t("ask.crop.any")}
-            options={availableCrops}
-            display={formatCrop}
-            onUnmatched={hearWords}
-            value={crop}
-            onChange={setCrop}
-          />
+          {cropsRead ? (
+            <PickButtons
+              label={t("ask.crop")}
+              items={cropItems}
+              value={crop}
+              onChange={setCrop}
+              onUnmatched={hearWords}
+              findLabel={t("aiaic.start.crop.find")}
+              testid="ask-crops"
+              lead={cropLead}
+              firstCount={START_CROPS_FIRST}
+              moreKey="aiaic.start.crop.more"
+            />
+          ) : (
+            <BigSelect
+              label={t("ask.crop")}
+              anyLabel={t("ask.crop.any")}
+              options={availableCrops}
+              display={formatCrop}
+              onUnmatched={hearWords}
+              value={crop}
+              onChange={setCrop}
+            />
+          )}
         </div>
 
         {/* Mandi (APMC) if Market Service Selected */}

@@ -1,0 +1,221 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/rerecord_named_answers.py (the app in-process over the working tree, fastapi TestClient)",
+  "route": "GET /places/crop-signals",
+  "at": "2026-12-25T05:13:40+00:00",
+  "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+  "request": {
+   "state": "mh",
+   "lang": "mr",
+   "district": "Nashik",
+   "crop": "onion"
+  },
+  "note": "A real answer of the real route on the committed evidence. Never edited by hand."
+ },
+ "answer": {
+  "state": "maharashtra",
+  "district": "नाशिक",
+  "district_key": "nashik",
+  "lang": "mr",
+  "crop": "onion",
+  "crop_name": "कांदा",
+  "as_of": "2026-09-29",
+  "items": [
+   {
+    "key": "price_position",
+    "held": true,
+    "tone": "info",
+    "grain": "district",
+    "as_of": "2026-09-24",
+    "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+    "sentence": "या जिल्ह्याच्या मंडयांमध्ये 24/9/2026 रोजी कांदा: ₹3,940/क्विंटल, सप्टेंबरच्या नेहमीच्या पट्ट्यावर (2021-2025: ₹1,100 ते ₹2,175/क्विंटल). या दिवसांचे भाव फक्त साध्या प्रती चे आहेत; नेहमीचा पट्टा FAQ आणि साध्या प्रती वरून बनला आहे.",
+    "figures": {
+     "price": 3940.0,
+     "day": "2026-09-24",
+     "mandis": 16,
+     "grades": [
+      "other"
+     ],
+     "where": "above",
+     "p25": 1100.0,
+     "p75": 2175.0,
+     "years": "2021-2025",
+     "band_grades": [
+      "faq",
+      "other"
+     ]
+    },
+    "grain_text": "हा जिल्हा"
+   },
+   {
+    "key": "msp",
+    "held": false,
+    "reason_code": "no_msp",
+    "sentence": "कांदा चा MSP आमच्याकडे नाही (23 पिकांचे MSP आमच्याकडे आहेत)."
+   },
+   {
+    "key": "storing",
+    "held": true,
+    "tone": "info",
+    "grain": "state",
+    "as_of": "2001-2026",
+    "source": "Agmarknet (राज्यभरातील गेल्या वर्षांचे भाव)",
+    "sentence": "मागील वर्षांत सप्टेंबर पासून ठेवल्यावर (2001-2026, संपूर्ण राज्य): 1, 2, 3 आणि 4 महिने ठेवल्यावर मागील वर्षे एकमत नव्हती.",
+    "figures": {
+     "start_month": 9,
+     "horizons": [
+      {
+       "horizon_months": 1,
+       "uplift_pct_p25": -1.09,
+       "uplift_pct_p50": 13.61,
+       "uplift_pct_p75": 42.17,
+       "n_years": 25,
+       "verdict": "mixed"
+      },
+      {
+       "horizon_months": 2,
+       "uplift_pct_p25": -3.31,
+       "uplift_pct_p50": 32.95,
+       "uplift_pct_p75": 56.31,
+       "n_years": 25,
+       "verdict": "mixed"
+      },
+      {
+       "horizon_months": 3,
+       "uplift_pct_p25": -26.77,
+       "uplift_pct_p50": 10.81,
+       "uplift_pct_p75": 66.61,
+       "n_years": 24,
+       "verdict": "mixed"
+      },
+      {
+       "horizon_months": 4,
+       "uplift_pct_p25": -48.62,
+       "uplift_pct_p50": -10.54,
+       "uplift_pct_p75": 57.51,
+       "n_years": 24,
+       "verdict": "mixed"
+      }
+     ]
+    },
+    "grain_text": "संपूर्ण राज्य"
+   },
+   {
+    "key": "bad_years",
+    "held": true,
+    "tone": "caution",
+    "grain": "district",
+    "as_of": "2004-2024",
+    "source": "Agmarknet दैनंदिन भाव, 2004 ते 2024; भाव कोसळल्याची किंवा उसळल्याची वर्षे AIAIC ने शोधलेली",
+    "sentence": "या जिल्ह्याच्या मंडयांमध्ये: 2006, 2008, 2012, 2016 मध्ये भाव कोसळला; 2013, 2015, 2024 मध्ये भाव उसळला (21 वर्षे तपासली: 2004–2024).",
+    "figures": {
+     "years_judged": 21,
+     "first_year": 2004,
+     "last_year": 2024,
+     "crash": [
+      2006,
+      2008,
+      2012,
+      2016
+     ],
+     "spike": [
+      2013,
+      2015,
+      2024
+     ]
+    },
+    "grain_text": "हा जिल्हा"
+   },
+   {
+    "key": "water_need",
+    "held": true,
+    "tone": "info",
+    "grain": "crop",
+    "as_of": null,
+    "source": "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (एका हंगामात 350-550 मिमी)",
+    "sentence": "कांदा ची पाण्याची गरज: मध्यम. जिल्ह्याचे भूजल, पाण्याच्या उत्तरात असलेले, इथे प्रत्येक पिकासाठी सारखेच आहे.",
+    "figures": {
+     "band": "moderate",
+     "basis": "T5 350-550"
+    },
+    "grain_text": "पीक"
+   },
+   {
+    "key": "season",
+    "held": false,
+    "reason_code": "no_calendar",
+    "sentence": "कांदा साठी पेरणीची दिनदर्शिका आमच्याकडे नाही."
+   },
+   {
+    "key": "area_yield",
+    "held": true,
+    "tone": "info",
+    "grain": "district",
+    "as_of": "2016-17",
+    "source": "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+    "sentence": "या जिल्ह्यात 2016-17 मध्ये (HSAG): कांदा 139.14 हजार हेक्टरवर, उत्पादन 2,365.33 हजार टन. आमच्याकडे असलेले जिल्ह्याचे हे सर्वात अलीकडचे आकडे आहेत; या हंगामाचा आकडा आमच्याकडे नाही.",
+    "figures": {
+     "basis": "hsag",
+     "table": "7.5.26",
+     "source_crop": "Onion",
+     "all_citrus": false,
+     "year": "2016-17",
+     "years": {
+      "2015-16": {
+       "area_kha": 142.63,
+       "production_kt": 2424.63
+      },
+      "2016-17": {
+       "area_kha": 139.14,
+       "production_kt": 2365.33
+      }
+     }
+    },
+    "grain_text": "हा जिल्हा"
+   },
+   {
+    "key": "trade",
+    "held": true,
+    "tone": "info",
+    "grain": "district",
+    "as_of": "2023-24 ते 2025-26",
+    "source": "Agmarknet भावांचा इतिहास, पीक वर्षे 2023-24 ते 2025-26",
+    "sentence": "एका पीक वर्षात या जिल्ह्याच्या जास्तीत जास्त 26 मंडयांमध्ये विकले गेले (पीक वर्षे 2023-24 ते 2025-26 मध्ये 932 बाजार दिवस).",
+    "figures": {
+     "most_mandis_in_a_crop_year": 26,
+     "market_days": 932,
+     "label": "onion",
+     "label_rule": "own"
+    },
+    "grain_text": "हा जिल्हा"
+   },
+   {
+    "key": "water_plan",
+    "held": false,
+    "reason_code": "not_listed",
+    "sentence": "या जिल्ह्याच्या उप-खोऱ्याच्या राज्य जल आराखड्याच्या पत्रकात मुख्य पिकांत कांदा नाही."
+   }
+  ],
+  "key_indications": [
+   "price_position",
+   "storing"
+  ],
+  "held": 6,
+  "not_held": [
+   "msp",
+   "season",
+   "water_plan"
+  ],
+  "note": "या पिकाबद्दल इथे आमच्याकडे जे आहे, जिल्ह्याच्या सामायिक परिस्थितीसोबत. प्रत्येक ओळ सांगते की आकडा कोणाचा आहे, त्याचा स्रोत आणि त्याची तारीख. यातील काहीही सल्ला नाही.",
+  "uncalibrated": true,
+  "pending_native_review": true,
+  "sources": [
+   "Agmarknet (राज्यभरातील गेल्या वर्षांचे भाव)",
+   "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
+   "Agmarknet दैनंदिन भाव, 2004 ते 2024; भाव कोसळल्याची किंवा उसळल्याची वर्षे AIAIC ने शोधलेली",
+   "Agmarknet भावांचा इतिहास, पीक वर्षे 2023-24 ते 2025-26",
+   "FAO Irrigation Water Management, Training Manual No. 3, Table 5 (एका हंगामात 350-550 मिमी)",
+   "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)"
+  ]
+ }
+}

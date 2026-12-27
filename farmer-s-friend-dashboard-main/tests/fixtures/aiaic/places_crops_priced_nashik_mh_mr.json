@@ -1,0 +1,3262 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_plan_answers.py",
+  "route": "GET /places/crops",
+  "at": "2026-12-25T05:10:11+00:00",
+  "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
+  "request": {
+   "state": "mh",
+   "lang": "mr",
+   "district": "Nashik"
+  },
+  "note": "A real answer of the real route on the committed evidence. Never edited by hand."
+ },
+ "answer": {
+  "district": "नाशिक",
+  "crops": [
+   {
+    "crop": "bajra",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Devala",
+       "APMC Lasalgaon",
+       "APMC Malegaon",
+       "APMC Nandgaon",
+       "APMC Satana",
+       "APMC Sinner",
+       "Lasalgaon(Niphad)"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25",
+     "Agmarknet: sold at 7 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "बाजरी",
+    "name_translated": true,
+    "name_en": "Bajra"
+   },
+   {
+    "crop": "black gram(urd beans)(whole)",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Devala",
+       "APMC Malegaon",
+       "Lasalgaon(Niphad)"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25",
+     "Agmarknet: sold at 3 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "उडीद",
+    "name_translated": true,
+    "name_en": "Black gram (urad)"
+   },
+   {
+    "crop": "cotton",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "assessed_only",
+    "evidence": [],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "कापूस",
+    "name_translated": true,
+    "name_en": "Cotton"
+   },
+   {
+    "crop": "green gram(moong)(whole)",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Devala",
+       "APMC Malegaon",
+       "APMC Nandgaon",
+       "APMC Sinner",
+       "Lasalgaon(Niphad)"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25",
+     "Agmarknet: sold at 5 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "मूग",
+    "name_translated": true,
+    "name_en": "Green gram (moong)"
+   },
+   {
+    "crop": "groundnut",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Malegaon"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "DES state crop statistics 2024-25",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "भुईमूग",
+    "name_translated": true,
+    "name_en": "Groundnut"
+   },
+   {
+    "crop": "jowar",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Devala",
+       "APMC Malegaon"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25",
+     "Agmarknet: sold at 2 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "ज्वारी",
+    "name_translated": true,
+    "name_en": "Jowar"
+   },
+   {
+    "crop": "maize",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Devala",
+       "APMC Lasalgaon",
+       "APMC Malegaon",
+       "APMC Satana",
+       "APMC Sinner",
+       "Lasalgaon(Niphad)"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25",
+     "Agmarknet: sold at 6 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "मका",
+    "name_translated": true,
+    "name_en": "Maize"
+   },
+   {
+    "crop": "paddy(common)",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "भात",
+    "name_translated": true,
+    "name_en": "Paddy"
+   },
+   {
+    "crop": "rice",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Sinner"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "processed_form",
+    "evidence": [
+     "DES district crop statistics 2024-25",
+     "Agmarknet's \"rice\" is a processed form; the farm produce is paddy",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 1 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "तांदूळ",
+    "name_translated": true,
+    "name_en": "Rice (milled)"
+   },
+   {
+    "crop": "soybean",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Lasalgaon",
+       "APMC Sinner",
+       "Lasalgaon(Niphad)",
+       "Lasalgaon(Vinchur)"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "DES state crop statistics 2024-25",
+     "Agmarknet: sold at 4 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "सोयाबीन",
+    "name_translated": true,
+    "name_en": "Soybean"
+   },
+   {
+    "crop": "tur",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Devala",
+       "APMC Malegaon"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 5,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25",
+     "Agmarknet: sold at 2 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "तूर",
+    "name_translated": true,
+    "name_en": "Tur (arhar)"
+   },
+   {
+    "crop": "banana",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "केळी",
+    "name_translated": true,
+    "name_en": "Banana"
+   },
+   {
+    "crop": "brinjal",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Ghoti",
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 2 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "वांगी",
+    "name_translated": true,
+    "name_en": "Brinjal"
+   },
+   {
+    "crop": "cabbage",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Ghoti",
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 2 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "कोबी",
+    "name_translated": true,
+    "name_en": "Cabbage"
+   },
+   {
+    "crop": "carrot",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "गाजर",
+    "name_translated": true,
+    "name_en": "Carrot"
+   },
+   {
+    "crop": "cauliflower",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Ghoti",
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 2 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "फूलकोबी",
+    "name_translated": true,
+    "name_en": "Cauliflower"
+   },
+   {
+    "crop": "chilli",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "मिरची",
+    "name_translated": true,
+    "name_en": "Chilli"
+   },
+   {
+    "crop": "garlic",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "लसूण",
+    "name_translated": true,
+    "name_en": "Garlic"
+   },
+   {
+    "crop": "gram",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Devala",
+       "APMC Malegaon",
+       "APMC Nandgaon",
+       "APMC Satana",
+       "APMC Sinner",
+       "Lasalgaon(Niphad)"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25",
+     "Agmarknet: sold at 6 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "हरभरा",
+    "name_translated": true,
+    "name_en": "Gram (chana)"
+   },
+   {
+    "crop": "mustard",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "assessed_only",
+    "evidence": [
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 1 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "मोहरी",
+    "name_translated": true,
+    "name_en": "Mustard"
+   },
+   {
+    "crop": "onion",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Chandwad",
+       "APMC Devala",
+       "APMC Dindori",
+       "APMC Kalvan",
+       "APMC Lasalgaon",
+       "APMC Manmad",
+       "APMC Nampur",
+       "APMC Nasik",
+       "APMC Pimpalgaon Baswant",
+       "APMC Satana",
+       "APMC Sinner",
+       "APMC Umrane",
+       "APMC Yeola",
+       "Dindori(Vani)",
+       "Lasalgaon(Niphad)",
+       "Lasalgaon(Vinchur)",
+       "Pimpalgaon Baswant(Saykheda)",
+       "Shivsiddha Govind Producer Company Ltd Sanchalit Khajgi Krushi Utpann Bajar Samati-Abhona-Kalwan"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 18 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "कांदा",
+    "name_translated": true,
+    "name_en": "Onion"
+   },
+   {
+    "crop": "potato",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "बटाटा",
+    "name_translated": true,
+    "name_en": "Potato"
+   },
+   {
+    "crop": "safflower",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "assessed_only",
+    "evidence": [],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "करडई",
+    "name_translated": true,
+    "name_en": "Safflower"
+   },
+   {
+    "crop": "sesamum(sesame,gingelly,til)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Malegaon"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "DES state crop statistics 2024-25",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "तीळ",
+    "name_translated": true,
+    "name_en": "Sesame (til)"
+   },
+   {
+    "crop": "tomato",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Ghoti"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "टोमॅटो",
+    "name_translated": true,
+    "name_en": "Tomato"
+   },
+   {
+    "crop": "wheat",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Devala",
+       "APMC Lasalgaon",
+       "APMC Malegaon",
+       "APMC Nandgaon",
+       "APMC Satana",
+       "APMC Sinner",
+       "Lasalgaon(Niphad)"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 4,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25",
+     "Agmarknet: sold at 7 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "गहू",
+    "name_translated": true,
+    "name_en": "Wheat"
+   },
+   {
+    "crop": "moong",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 3,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "first_page_shown_as": "green gram(moong)(whole)",
+    "name": "मूग",
+    "name_translated": true,
+    "name_en": "Green gram (moong)"
+   },
+   {
+    "crop": "paddy",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 3,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "first_page_shown_as": "paddy(common)",
+    "name": "भात",
+    "name_translated": true,
+    "name_en": "Paddy"
+   },
+   {
+    "crop": "urad",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": true,
+      "na_reason_code": null
+     }
+    },
+    "answerable_by": 3,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "first_page_shown_as": "black gram(urd beans)(whole)",
+    "name": "उडीद",
+    "name_translated": true,
+    "name_en": "Black gram (urad)"
+   },
+   {
+    "crop": "amla(nelli kai)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 2 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "आवळा",
+    "name_translated": true,
+    "name_en": "Amla"
+   },
+   {
+    "crop": "apple",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_no_growing_record",
+    "evidence": [
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "सफरचंद",
+    "name_translated": true,
+    "name_en": "Apple"
+   },
+   {
+    "crop": "beans",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "घेवडा",
+    "name_translated": true,
+    "name_en": "Beans"
+   },
+   {
+    "crop": "bitter gourd",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_every_year_no_table",
+    "evidence": [
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "कारले",
+    "name_translated": true,
+    "name_en": "Bitter gourd (karela)"
+   },
+   {
+    "crop": "bottle gourd",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "दुधी भोपळा",
+    "name_translated": true,
+    "name_en": "Bottle gourd"
+   },
+   {
+    "crop": "castor seed",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Malegaon"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "DES state crop statistics 2024-25",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 2 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "एरंडी",
+    "name_translated": true,
+    "name_en": "Castor seed"
+   },
+   {
+    "crop": "chikoos(sapota)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "चिकू",
+    "name_translated": true,
+    "name_en": "Sapota (chikoo)"
+   },
+   {
+    "crop": "chilly capsicum",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Ghoti",
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 2 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "ढोबळी मिरची",
+    "name_translated": true,
+    "name_en": "Capsicum"
+   },
+   {
+    "crop": "coriander(leaves)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "कोथिंबीर",
+    "name_translated": true,
+    "name_en": "Coriander (leaves)"
+   },
+   {
+    "crop": "corriander seed",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "धणे",
+    "name_translated": true,
+    "name_en": "Coriander seed"
+   },
+   {
+    "crop": "cowpea(lobia/karamani)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_every_year_no_table",
+    "evidence": [
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "चवळी",
+    "name_translated": true,
+    "name_en": "Cowpea (lobia)"
+   },
+   {
+    "crop": "cucumbar(kheera)",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Ghoti",
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 2 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "काकडी",
+    "name_translated": true,
+    "name_en": "Cucumber"
+   },
+   {
+    "crop": "drumstick",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_no_growing_record",
+    "evidence": [
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 2 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "शेवगा",
+    "name_translated": true,
+    "name_en": "Drumstick (moringa)"
+   },
+   {
+    "crop": "french beans(frasbean)",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "फरसबी",
+    "name_translated": true,
+    "name_en": "French beans"
+   },
+   {
+    "crop": "ginger(green)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "आले",
+    "name_translated": true,
+    "name_en": "Ginger (fresh)"
+   },
+   {
+    "crop": "grape",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 1 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "द्राक्षे",
+    "name_translated": true,
+    "name_en": "Grapes"
+   },
+   {
+    "crop": "green peas",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "मटार",
+    "name_translated": true,
+    "name_en": "Green peas"
+   },
+   {
+    "crop": "guar",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_every_year_no_table",
+    "evidence": [
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "गवार",
+    "name_translated": true,
+    "name_en": "Cluster beans (guar)"
+   },
+   {
+    "crop": "guava",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "पेरू",
+    "name_translated": true,
+    "name_en": "Guava"
+   },
+   {
+    "crop": "karbuja(musk melon)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_no_growing_record",
+    "evidence": [
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "खरबूज",
+    "name_translated": true,
+    "name_en": "Muskmelon"
+   },
+   {
+    "crop": "lentil",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "assessed_only",
+    "evidence": [],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "मसूर",
+    "name_translated": true,
+    "name_en": "Lentil (masoor)"
+   },
+   {
+    "crop": "lime",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": true,
+    "first_page": true,
+    "name": "लिंबू",
+    "name_translated": true,
+    "name_en": "Lime"
+   },
+   {
+    "crop": "mataki",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_every_year_no_table",
+    "evidence": [
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "मटकी",
+    "name_translated": true,
+    "name_en": "Moth bean (matki)"
+   },
+   {
+    "crop": "methi(leaves)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_no_growing_record",
+    "evidence": [
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "मेथी (पाने)",
+    "name_translated": true,
+    "name_en": "Fenugreek leaves (methi)"
+   },
+   {
+    "crop": "mousambi(sweet lime)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 1 of the last 3 crop years"
+    ],
+    "citrus_counted_together": true,
+    "first_page": true,
+    "name": "मोसंबी",
+    "name_translated": true,
+    "name_en": "Sweet lime (mosambi)"
+   },
+   {
+    "crop": "okra",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "भेंडी",
+    "name_translated": true,
+    "name_en": "Okra (bhindi)"
+   },
+   {
+    "crop": "onion green",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_every_year_no_table",
+    "evidence": [
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "कांद्याची पात",
+    "name_translated": true,
+    "name_en": "Spring onion"
+   },
+   {
+    "crop": "orange",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": true,
+    "first_page": true,
+    "name": "संत्री",
+    "name_translated": true,
+    "name_en": "Orange"
+   },
+   {
+    "crop": "papaya",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "पपई",
+    "name_translated": true,
+    "name_en": "Papaya"
+   },
+   {
+    "crop": "peas wet",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "first_page_shown_as": "green peas",
+    "name": "मटार",
+    "name_translated": true,
+    "name_en": "Green peas"
+   },
+   {
+    "crop": "pomegranate",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik",
+       "APMC Pimpalgaon Baswant",
+       "Perfect Krishi Market Yard Pvt Ltd, Dist Nashik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_district",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+     "Agmarknet: sold at 3 mandis in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "डाळिंब",
+    "name_translated": true,
+    "name_en": "Pomegranate"
+   },
+   {
+    "crop": "raddish",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "मुळा",
+    "name_translated": true,
+    "name_en": "Radish"
+   },
+   {
+    "crop": "ragi(finger millet)",
+    "grown_here": true,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_district",
+    "evidence": [
+     "DES district crop statistics 2024-25"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "नाचणी",
+    "name_translated": true,
+    "name_en": "Ragi (finger millet)"
+   },
+   {
+    "crop": "ridgeguard(tori)",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_every_year_no_table",
+    "evidence": [
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "दोडका",
+    "name_translated": true,
+    "name_en": "Ridge gourd (turai)"
+   },
+   {
+    "crop": "seetapal",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_every_year_no_table",
+    "evidence": [
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "सीताफळ",
+    "name_translated": true,
+    "name_en": "Custard apple (sitaphal)"
+   },
+   {
+    "crop": "sesamum",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "assessed_only",
+    "evidence": [],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "तीळ",
+    "name_translated": true,
+    "name_en": "Sesame (til)"
+   },
+   {
+    "crop": "spinach",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_every_year_no_table",
+    "evidence": [
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "पालक",
+    "name_translated": true,
+    "name_en": "Spinach (palak)"
+   },
+   {
+    "crop": "sugarcane",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": false,
+      "na_reason_code": "no_mandi_reported"
+     },
+     "water": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "crop": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "assessed_only",
+    "evidence": [],
+    "citrus_counted_together": false,
+    "first_page": false,
+    "name": "ऊस",
+    "name_translated": true,
+    "name_en": "Sugarcane"
+   },
+   {
+    "crop": "sweet pumpkin",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "sold_here_every_year_no_table",
+    "evidence": [
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "गोड भोपळा",
+    "name_translated": true,
+    "name_en": "Sweet pumpkin"
+   },
+   {
+    "crop": "tamarind fruit",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": "nearby_mandis_only",
+      "local_mandis": []
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": "statewide_only"
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 2 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "चिंच",
+    "name_translated": true,
+    "name_en": "Tamarind"
+   },
+   {
+    "crop": "tender coconut",
+    "grown_here": false,
+    "services": {
+     "market": {
+      "available": true,
+      "na_reason_code": null,
+      "local_mandis": [
+       "APMC Nasik"
+      ]
+     },
+     "storage": {
+      "available": true,
+      "na_reason_code": null
+     },
+     "water": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "crop": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     },
+     "weather": {
+      "available": false,
+      "na_reason_code": "not_assessed_here"
+     }
+    },
+    "answerable_by": 2,
+    "basis": "grown_in_state_sold_here",
+    "evidence": [
+     "Horticultural Statistics at a Glance 2018 (state figures, 2015-16 to 2017-18)",
+     "Agmarknet: sold at 1 mandi in this district",
+     "Agmarknet price history, crop years 2023-24 to 2025-26: sold at this district's mandis in 3 of the last 3 crop years"
+    ],
+    "citrus_counted_together": false,
+    "first_page": true,
+    "name": "शहाळे",
+    "name_translated": true,
+    "name_en": "Tender coconut"
+   }
+  ],
+  "grown_not_answered": [],
+  "na_reasons": {
+   "no_mandi_reported": "आमच्याकडील सर्वात नव्या भाव-दिवशी या जिल्ह्यातील कोणत्याही मंडीने या पिकाचा भाव कळवला नाही.",
+   "not_assessed_here": "या सेवेकडे या जिल्ह्यातील या पिकाचे कोणतेही मूल्यांकन नाही.",
+   "outside_service_scope": "ही सेवा या पिकाबद्दल सल्ला देत नाही.",
+   "no_forecast_held": "या जिल्ह्यासाठी हवामानाचा कोणताही अंदाज आमच्याकडे नाही.",
+   "nearby_mandis_only": "या जिल्ह्यातील कोणत्याही मंडीने त्याचा भाव कळवला नाही. उत्तर 150 किमीच्या आतील मंड्यांची तुलना करते, किंवा त्यांपैकी एकीनेही तो कळवला नाही असे सांगते.",
+   "statewide_only": "हे उत्तर राज्यभरातील पिकासाठी आहे (एका प्रातिनिधिक मंडीचा भाव), या जिल्ह्याच्या स्वतःच्या मंड्यांसाठी नव्हे."
+  },
+  "bases": {
+   "grown_in_district": "अधिकृत आकडेवारीत हे पीक या जिल्ह्यात घेतले जाते अशी नोंद आहे.",
+   "grown_in_state_sold_here": "अधिकृत आकडेवारीत हे पीक या राज्यात घेतले जाते अशी नोंद आहे, आणि या जिल्ह्याच्या स्वतःच्या मंड्यांमध्ये ते विकले जाते.",
+   "sold_here_no_district_record": "अधिकृत आकडेवारीत हे पीक या राज्यात घेतले जाते अशी नोंद आहे आणि या जिल्ह्याच्या मंड्यांमध्ये ते विकले जाते, पण या जिल्ह्यात कोणतेही पीक घेतले जाते अशी एकही नोंद आमच्याकडे नाही, म्हणून इथल्या मंड्यांमध्ये पीक विकले जाणे म्हणजे ते इथे घेतले जाते असे दिसत नाही.",
+   "sold_here_no_growing_record": "या जिल्ह्याच्या मंड्यांमध्ये ते विकले जाते, पण ते या जिल्ह्यात किंवा या राज्यात घेतले जाते अशी अधिकृत नोंद आमच्याकडे नाही: ते बाहेरून आणलेले असू शकते.",
+   "sold_here_every_year_no_table": "आमच्याकडील कोणतीही लागवड-तालिका हे पीक अजिबात समाविष्ट करत नाही, आणि या जिल्ह्याच्या स्वतःच्या मंड्यांमध्ये मागील 3 पीक-वर्षांपैकी प्रत्येक वर्षी ते विकले गेले: हा व्यापार हीच इथली त्याची आमच्याकडील एकमेव नोंद आहे.",
+   "processed_form": "बाजारात या पिकाचे प्रक्रिया केलेले रूप विकले जाते (भरडलेला तांदूळ, डाळी), शेतकरी मंडीत आणतो ते नव्हे; शेतातील माल (भात, अख्खे कडधान्य) त्याच्या स्वतःच्या नावाने दिला आहे.",
+   "assessed_only": "या जिल्ह्यासाठी फक्त आमच्या पाणी, पीक किंवा हवामान मूल्यांकनांत ते आहे; ते इथे घेतले जाते किंवा विकले जाते अशी कोणतीही नोंद आमच्याकडे नाही."
+  },
+  "first_page": [
+   "onion",
+   "maize",
+   "soybean",
+   "wheat",
+   "gram",
+   "bajra",
+   "green gram(moong)(whole)",
+   "tur",
+   "jowar",
+   "tomato",
+   "black gram(urd beans)(whole)",
+   "bitter gourd",
+   "pomegranate",
+   "groundnut",
+   "tamarind fruit",
+   "brinjal",
+   "cucumbar(kheera)",
+   "okra",
+   "cabbage",
+   "mataki",
+   "cauliflower",
+   "bottle gourd",
+   "guar",
+   "coriander(leaves)",
+   "beans",
+   "chilli",
+   "corriander seed",
+   "cowpea(lobia/karamani)",
+   "sesamum(sesame,gingelly,til)",
+   "castor seed",
+   "guava",
+   "french beans(frasbean)",
+   "grape",
+   "paddy(common)",
+   "ragi(finger millet)",
+   "chilly capsicum",
+   "ridgeguard(tori)",
+   "onion green",
+   "raddish",
+   "sweet pumpkin",
+   "carrot",
+   "spinach",
+   "green peas",
+   "potato",
+   "garlic",
+   "banana",
+   "lime",
+   "ginger(green)",
+   "tender coconut",
+   "papaya",
+   "orange",
+   "chikoos(sapota)",
+   "seetapal",
+   "amla(nelli kai)",
+   "mousambi(sweet lime)"
+  ],
+  "priced_here": {
+   "crops": [
+    {
+     "crop": "onion",
+     "mandis": 18,
+     "newest_day": "2026-09-24",
+     "name": "कांदा",
+     "name_en": "Onion",
+     "mandis_said": "18 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "maize",
+     "mandis": 6,
+     "newest_day": "2026-09-24",
+     "name": "मका",
+     "name_en": "Maize",
+     "mandis_said": "6 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "soybean",
+     "mandis": 4,
+     "newest_day": "2026-09-24",
+     "name": "सोयाबीन",
+     "name_en": "Soybean",
+     "mandis_said": "4 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "wheat",
+     "mandis": 7,
+     "newest_day": "2026-09-24",
+     "name": "गहू",
+     "name_en": "Wheat",
+     "mandis_said": "7 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "gram",
+     "mandis": 6,
+     "newest_day": "2026-09-24",
+     "name": "हरभरा",
+     "name_en": "Gram (chana)",
+     "mandis_said": "6 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "bajra",
+     "mandis": 7,
+     "newest_day": "2026-09-24",
+     "name": "बाजरी",
+     "name_en": "Bajra",
+     "mandis_said": "7 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "green gram(moong)(whole)",
+     "mandis": 5,
+     "newest_day": "2026-09-24",
+     "name": "मूग",
+     "name_en": "Green gram (moong)",
+     "mandis_said": "5 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "tur",
+     "mandis": 2,
+     "newest_day": "2026-09-24",
+     "name": "तूर",
+     "name_en": "Tur (arhar)",
+     "mandis_said": "2 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "jowar",
+     "mandis": 2,
+     "newest_day": "2026-09-24",
+     "name": "ज्वारी",
+     "name_en": "Jowar",
+     "mandis_said": "2 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "tomato",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "टोमॅटो",
+     "name_en": "Tomato",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "black gram(urd beans)(whole)",
+     "mandis": 3,
+     "newest_day": "2026-09-24",
+     "name": "उडीद",
+     "name_en": "Black gram (urad)",
+     "mandis_said": "3 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "bitter gourd",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "कारले",
+     "name_en": "Bitter gourd (karela)",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "pomegranate",
+     "mandis": 3,
+     "newest_day": "2026-09-25",
+     "name": "डाळिंब",
+     "name_en": "Pomegranate",
+     "mandis_said": "3 बाजार समित्या",
+     "newest_shown": "25/9/2026"
+    },
+    {
+     "crop": "groundnut",
+     "mandis": 1,
+     "newest_day": "2026-09-21",
+     "name": "भुईमूग",
+     "name_en": "Groundnut",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "21/9/2026"
+    },
+    {
+     "crop": "brinjal",
+     "mandis": 2,
+     "newest_day": "2026-09-24",
+     "name": "वांगी",
+     "name_en": "Brinjal",
+     "mandis_said": "2 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "cucumbar(kheera)",
+     "mandis": 2,
+     "newest_day": "2026-09-24",
+     "name": "काकडी",
+     "name_en": "Cucumber",
+     "mandis_said": "2 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "okra",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "भेंडी",
+     "name_en": "Okra (bhindi)",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "cabbage",
+     "mandis": 2,
+     "newest_day": "2026-09-24",
+     "name": "कोबी",
+     "name_en": "Cabbage",
+     "mandis_said": "2 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "cauliflower",
+     "mandis": 2,
+     "newest_day": "2026-09-24",
+     "name": "फूलकोबी",
+     "name_en": "Cauliflower",
+     "mandis_said": "2 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "bottle gourd",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "दुधी भोपळा",
+     "name_en": "Bottle gourd",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "guar",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "गवार",
+     "name_en": "Cluster beans (guar)",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "sesamum(sesame,gingelly,til)",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "तीळ",
+     "name_en": "Sesame (til)",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "castor seed",
+     "mandis": 1,
+     "newest_day": "2026-09-21",
+     "name": "एरंडी",
+     "name_en": "Castor seed",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "21/9/2026"
+    },
+    {
+     "crop": "guava",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "पेरू",
+     "name_en": "Guava",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "chilly capsicum",
+     "mandis": 2,
+     "newest_day": "2026-09-24",
+     "name": "ढोबळी मिरची",
+     "name_en": "Capsicum",
+     "mandis_said": "2 बाजार समित्या",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "ridgeguard(tori)",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "दोडका",
+     "name_en": "Ridge gourd (turai)",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "sweet pumpkin",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "गोड भोपळा",
+     "name_en": "Sweet pumpkin",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "potato",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "बटाटा",
+     "name_en": "Potato",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "garlic",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "लसूण",
+     "name_en": "Garlic",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "banana",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "केळी",
+     "name_en": "Banana",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "lime",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "लिंबू",
+     "name_en": "Lime",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "tender coconut",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "शहाळे",
+     "name_en": "Tender coconut",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "papaya",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "पपई",
+     "name_en": "Papaya",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "orange",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "संत्री",
+     "name_en": "Orange",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    },
+    {
+     "crop": "chikoos(sapota)",
+     "mandis": 1,
+     "newest_day": "2026-09-23",
+     "name": "चिकू",
+     "name_en": "Sapota (chikoo)",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "23/9/2026"
+    },
+    {
+     "crop": "mousambi(sweet lime)",
+     "mandis": 1,
+     "newest_day": "2026-09-24",
+     "name": "मोसंबी",
+     "name_en": "Sweet lime (mosambi)",
+     "mandis_said": "1 बाजार समिती",
+     "newest_shown": "24/9/2026"
+    }
+   ],
+   "count": 36,
+   "not_priced": [
+    "tamarind fruit",
+    "mataki",
+    "coriander(leaves)",
+    "beans",
+    "chilli",
+    "corriander seed",
+    "cowpea(lobia/karamani)",
+    "french beans(frasbean)",
+    "grape",
+    "paddy(common)",
+    "ragi(finger millet)",
+    "onion green",
+    "raddish",
+    "carrot",
+    "spinach",
+    "green peas",
+    "ginger(green)",
+    "seetapal",
+    "amla(nelli kai)"
+   ],
+   "not_priced_text": "येथे घेतली जातात, पण तिथल्याच बाजार समित्यांचा भाव आमच्याकडे नाही: चिंच, मटकी, कोथिंबीर, घेवडा, मिरची, धणे, चवळी, फरसबी, द्राक्षे, भात, नाचणी, कांद्याची पात, मुळा, गाजर, पालक, मटार, आले, सीताफळ, आवळा.",
+   "text": "तुमच्या जिल्ह्यातील ज्या पिकांचे भाव तिथल्याच बाजार समित्यांकडून आमच्याकडे आहेत ती पिके, सर्वाधिक व्यापार होणारी आधी.",
+   "lang": "mr"
+  },
+  "sources": [
+   "Agmarknet daily mandi prices (district field)",
+   "DES district crop statistics",
+   "the water, crop and weather assessments held for this district",
+   "Horticultural Statistics at a Glance 2018 (district figures for 2016-17)",
+   "DES state crop statistics 2024-25"
+  ],
+  "state": "maharashtra",
+  "lang": "mr",
+  "district_key": "nashik",
+  "english_only": [
+   "sources",
+   "crops.evidence"
+  ]
+ }
+}

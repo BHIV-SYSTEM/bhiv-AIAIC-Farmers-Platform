@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import type { PricedHere } from "./aiaic-start";
+
 // Schema definitions
 const districtsQuerySchema = z.object({
   state: z.string().trim().default("mh"),
@@ -138,10 +140,18 @@ export const getPlacesCrops = createServerFn({ method: "GET" })
   .handler(
     async ({
       data,
-    }): Promise<{ ok: boolean; crops: CropItem[]; firstPage: string[]; error?: string }> => {
+    }): Promise<{
+      ok: boolean;
+      crops: CropItem[];
+      firstPage: string[];
+      /** AIAIC's `priced_here` (push 6, item 1): the crops her district's own mandis price; null when it holds none. */
+      pricedHere?: PricedHere | null;
+      error?: string;
+    }> => {
       const { resolveBaseUrl, aiaicHeaders } = await import("./aiaic-base.server");
       // one time limit over the whole call, its answer included (lane AN, item 4: `outside-call.server.ts`)
       const { outsideFetch } = await import("./outside-call.server");
+      const { pricedHereOf } = await import("./aiaic-start");
       const { baseUrl } = resolveBaseUrl();
 
       const url = new URL(`${baseUrl}/places/crops`);
@@ -161,6 +171,7 @@ export const getPlacesCrops = createServerFn({ method: "GET" })
           ok: true,
           crops: Array.isArray(json.crops) ? json.crops : [],
           firstPage: Array.isArray(json.first_page) ? json.first_page : [],
+          pricedHere: pricedHereOf(json.priced_here),
         };
       } catch (err: any) {
         console.error("[places] getCrops error", err);

@@ -39,7 +39,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(here, "fixtures", "aiaic");
 const APP = path.join(here, "..");
 /** The AIAIC commit the recordings are of (its manifest names it; SW13 holds both). */
-const AIAIC_COMMIT = "4e6ed4223ab3b94c28e057fae6ce7da0dbb50329";
+const AIAIC_COMMIT = "ade4ddc4ff431e7d9dd1ff90701fc6d37095457c";
 
 const ok: (value: unknown, message?: string) => asserts value = (value, message) => {
   assert.equal(Boolean(value), true, message ?? "expected a true value");

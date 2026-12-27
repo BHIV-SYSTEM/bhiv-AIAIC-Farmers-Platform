@@ -11,6 +11,7 @@ import {
   type SignalItem,
 } from "@/lib/aiaic-analysis";
 import { getCropSignals } from "@/lib/aiaic-analysis.functions";
+import { sourceSaid } from "@/lib/aiaic-source-words";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -178,7 +179,11 @@ export function SignalsCard({
   );
 }
 
-/** One fact: AIAIC's sentence, then whose figure it is, its source and its date; a fact not held is said as not held. */
+/**
+ * One fact: AIAIC's sentence, then whose figure it is, its source and its date; a fact not held is said as not held. The
+ * source is said by her app's one source-words rule (`sourceSaid`, push 6's verification, V-2), as her price pools, her
+ * risks page and her day at a glance say theirs.
+ */
 function SignalLine({ item }: { item: SignalItem }) {
   const { t, lang } = useI18n();
   if (!item.held) {
@@ -189,7 +194,9 @@ function SignalLine({ item }: { item: SignalItem }) {
     );
   }
   const caution = item.tone === "caution";
-  const backing = [item.grain_text, item.source, asOfLabel(item.as_of, lang)].filter(Boolean);
+  const backing = [item.grain_text, sourceSaid(t, item.source), asOfLabel(item.as_of, lang)].filter(
+    Boolean,
+  );
   return (
     <li
       data-held="true"
@@ -202,12 +209,14 @@ function SignalLine({ item }: { item: SignalItem }) {
           : "border-border bg-muted/40 text-foreground",
       )}
     >
+      {/* a caution says "Careful" in words beside its mark, never the mark alone (push 6's walk, its critique C1: only the
+          word is carried; the box, the mark and the line of whose, source and date stay as this page drew them) */}
       {caution ? (
         <>
           <span aria-hidden className="mr-1 font-extrabold">
             !
           </span>
-          <span className="sr-only">{t("aiaic.signals.caution")} </span>
+          <span className="mr-1 font-extrabold">{t("aiaic.fact.careful")}</span>
         </>
       ) : null}
       <span>{item.sentence}</span>
