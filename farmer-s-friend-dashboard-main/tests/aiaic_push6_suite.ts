@@ -41,6 +41,11 @@
  * not safe (AIAIC_COMMIT, PS19); PS4's source line, PS7's source and PS14's place on her Today page moved with the fixes
  * (each said where it stands); PS24 (P6LB-1, P6LB-7), PS26 (P6LB-4) and PS27 (P6LB-5) new, and after PS15, in jsdom of
  * their own, PS25 (P6LB-2). Each new rule fails on the code before it.
+ *
+ * PUSH 6'S VERIFICATION, V-2 (27 Dec 2026): the pools' rule for AIAIC's English dataset line is her app's one source-words
+ * rule (`src/lib/aiaic-source-words.ts`), said by her risks page, her day at a glance, her crop card and her price brief
+ * too: PS4, PS10, PS13 and PS20 say each source by it (`saidSource`, written in this file apart from the helper) where
+ * they read it as AIAIC sent it; PS28 is new (mr and hi), and fails on the code before it.
  */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -419,6 +424,13 @@ const AVERAGES = [
 /** AIAIC's own English description of the price pools' dataset (`places/price_ranges.py` SOURCE), as its answers send it. */
 const AGMARKNET_DATASET =
   'Agmarknet daily mandi prices (data.gov.in "Variety-wise Daily Market Prices" archives)';
+/**
+ * A source as her pages say it, by her app's one source-words rule (push 6's verification, V-2, 27 Dec 2026; the pools'
+ * rule of P6LB-4): AIAIC's dataset line in her word table's words, any other text exactly as AIAIC sent it. Written here
+ * apart from her helper (`src/lib/aiaic-source-words.ts`), so that a helper which says it otherwise fails these tests.
+ */
+const saidSource = (lang: Lang, source: string): string =>
+  source === AGMARKNET_DATASET ? (DICTS[lang]["aiaic.src.agmarknet_daily_prices"] ?? "?") : source;
 
 test("PS4 beside the day's price, her district's and her state's prices of the same days, as AIAIC counted them: each pool's period, average, highest and lowest (each at its mandi, on its day), where the day's price sits, its prices, mandis and days, its source; a pool AIAIC withheld said in AIAIC's words with no figure; the months and years from AIAIC's history (en, mr, hi)", async () => {
   const { sellWhereShown, sellDay } = await sellLib();
@@ -485,13 +497,12 @@ test("PS4 beside the day's price, her district's and her state's prices of the s
         assert.equal(count(part, "sell-averages-average"), 0, `${name}: no figure`);
       }
       if (pool["counts_text"]) says(part, pool["counts_text"], `${name}: ${scope}'s counts`);
-      // its source in her words where her word table holds AIAIC's dataset (push 6's check, P6LB-4: PS26), else as sent
+      // its source in her words where her word table holds AIAIC's dataset (push 6's check, P6LB-4: PS26), else as sent:
+      // her app's one source-words rule (push 6's verification, V-2: PS28)
       if (pool["source"])
         ok(
           plain(partOf(part, "sell-averages-source")).includes(
-            pool["source"]["dataset"] === AGMARKNET_DATASET
-              ? (DICTS[lang]["aiaic.src.agmarknet_daily_prices"] ?? "?")
-              : pool["source"]["dataset"],
+            saidSource(lang, pool["source"]["dataset"]),
           ),
           `${name}: ${scope}'s source`,
         );
@@ -773,7 +784,11 @@ test("PS10 the risks to her income, as AIAIC holds them: its title and question,
         says(part, item["sentence"], `${name}: ${item["key"]}`);
         if (!item["held"]) continue;
         if (item["grain_text"]) says(part, item["grain_text"], `${name}: ${item["key"]}'s whose`);
-        ok(plain(part).includes(item["source"]), `${name}: ${item["key"]}'s source`);
+        // its source by her app's one source-words rule (push 6's verification, V-2: PS28), else as AIAIC sent it
+        ok(
+          plain(part).includes(saidSource(lang, item["source"])),
+          `${name}: ${item["key"]}'s source`,
+        );
         const day = item["as_of"] ? asOfLabel(item["as_of"], lang) : item["date_text"];
         if (day) ok(plain(part).includes(day), `${name}: ${item["key"]}'s day`);
       }
@@ -970,7 +985,8 @@ test("PS13 her brief, drawn: AIAIC's 'not checked' line before any line, tile or
       ok(word && plain(part).includes(word), `${name}: line ${i + 1} says ${word} in words`);
       says(part, l.text, `${name}: line ${i + 1}'s words`);
       if (l.band_text) says(part, l.band_text, `${name}: how sure`);
-      if (l.source) ok(plain(part).includes(l.source), `${name}: its source`);
+      // its source by her app's one source-words rule (push 6's verification, V-2: PS28), else as AIAIC sent it
+      if (l.source) ok(plain(part).includes(saidSource(lang, l.source)), `${name}: its source`);
       if (l.observed_on) ok(plain(part).includes(asOfLabel(l.observed_on, lang)), `${name}: day`);
       if (l.must_read.length) {
         const button =
@@ -1012,10 +1028,19 @@ test("PS13 her brief, drawn: AIAIC's 'not checked' line before any line, tile or
         `${name}: the price`,
       );
       if (p["reading"]) says(partOf(html, "today-brief-price"), p["reading"], `${name}: reading`);
-      ok(plain(partOf(html, "today-brief-price")).includes(p["source"]), `${name}: its source`);
+      ok(
+        plain(partOf(html, "today-brief-price")).includes(saidSource(lang, p["source"])),
+        `${name}: its source`,
+      );
     } else says(partOf(html, "today-brief-price-none"), p["reason"], `${name}: why no price`);
-    for (const f of raw["crop_indications"] as Raw[])
+    for (const f of raw["crop_indications"] as Raw[]) {
       says(partOf(html, "today-brief-indications"), f["sentence"], `${name}: ${f["key"]}`);
+      if (f["held"] && f["source"])
+        ok(
+          plain(partOf(html, "today-brief-indications")).includes(saidSource(lang, f["source"])),
+          `${name}: ${f["key"]}'s source`,
+        );
+    }
     for (const n of raw["not_answered"] as Raw[])
       says(partOf(html, "today-brief-not-answered"), n["sentence"], `${name}: not answered`);
     if (raw["note"]) says(partOf(html, "today-brief-note"), raw["note"], `${name}: the note`);
@@ -1285,7 +1310,8 @@ test("PS20 a caution in her crop card says Careful in words beside its mark, nev
       says(html, item["sentence"], `${lang}: ${item["key"]} in AIAIC's words`);
       if (!item["held"]) continue;
       if (item["grain_text"]) says(html, item["grain_text"], `${lang}: ${item["key"]}'s whose`);
-      says(html, item["source"], `${lang}: ${item["key"]}'s source`);
+      // its source by her app's one source-words rule (push 6's verification, V-2: PS28), else as AIAIC sent it
+      says(html, saidSource(lang, item["source"]), `${lang}: ${item["key"]}'s source`);
       if (item["as_of"])
         says(html, asOfLabel(item["as_of"], lang), `${lang}: ${item["key"]}'s day`);
     }
@@ -1540,6 +1566,228 @@ test("PS27 her Today page's first paint draws her tasks and a person before her 
       `${lang}: her day at a glance drawn once`,
     );
   }
+});
+
+// =================================== push 6's verification, V-2 (27 Dec 2026): one source-words rule for her app
+//
+// P6LB-4 said the pools' source in her words, but the same English dataset line AIAIC sends stayed English on her Marathi
+// and Hindi risks page (its price line), her day at a glance (its price tile and her crop's facts) and her crop card (her
+// weather, advice and result pages), and on her price brief (her result page): the pools' rule now stands in one helper
+// (`src/lib/aiaic-source-words.ts`) that every one of those parts says its source by.
+
+test("PS28 AIAIC's English description of its price dataset is said in her words by her app's one source-words rule wherever she reads it: her risks page's price line, her day at a glance's price tile and her crop's facts, her crop card and her price brief, as her price pools say it; any other source exactly as AIAIC sent it (push 6's verification, V-2; mr, hi)", async () => {
+  const { risksOf, briefOf } = await briefLib();
+  const { IncomeRisksAnswer } = await risksUi();
+  const { BriefShown } = await briefUi();
+  const { SignalsCard } = await signalsUi();
+  const { signalItemOf } = await analysis();
+  const { PriceBrief } = await import("../src/components/farm/aiaic/PriceBrief");
+  /** AIAIC's English description, or any part of it, on a page. */
+  const ENGLISH = /data\.gov\.in|Variety-wise|Daily Market Prices|daily mandi prices/;
+  /** One element of a page, by its test id and its `data-key`, up to the next one of the same id. */
+  const keyed = (html: string, id: string, key: string) =>
+    allOf(html, id).find((x) => x.slice(0, 120).includes(`data-key="${key}"`)) ?? "";
+  /** One fact of her crop card (a line of its list, by its `data-key`), up to the line's end. */
+  const cardLine = (html: string, key: string) => {
+    const from = html.indexOf(`data-key="${key}"`);
+    return from < 0 ? "" : html.slice(from, html.indexOf("</li>", from));
+  };
+  const RISKS_IN = {
+    mr: ["places_income_risks_onion_nashik_mh_mr", "income_risks_her_tomato_nashik_mh_mr"],
+    hi: ["places_income_risks_onion_nashik_mh_hi", "income_risks_her_soybean_indore_mp_hi"],
+  } as const;
+  const BRIEFS_IN = {
+    mr: ["view_brief_onion_nashik_mh_mr", "view_brief_her_onion_ahilyanagar_mh_mr"],
+    hi: ["view_brief_onion_nashik_mh_hi", "view_brief_her_soybean_indore_mp_hi"],
+  } as const;
+  const read = { risks: 0, others: 0, tiles: 0, facts: 0, cards: 0 };
+  for (const lang of ["mr", "hi"] as const) {
+    const d = DICTS[lang];
+    const words = d["aiaic.src.agmarknet_daily_prices"] ?? "?";
+    ok(
+      words !== "?" && !/[A-Za-z]/.test(words),
+      `${lang}: her table holds the dataset in her script (${words})`,
+    );
+    /** The backing's source line, as her page writes it, for a source. */
+    const line = (source: string) =>
+      (d["aiaic.fact.source"] ?? "?").replace("{source}", () => source);
+    // her risks page: the price line's source in her words; every other source as AIAIC sent it
+    for (const name of RISKS_IN[lang]) {
+      const raw = recording(name).answer;
+      assert.equal(raw["lang"], lang, `${name}: in ${lang}`);
+      const html = page(createElement(IncomeRisksAnswer, { risks: risksOf(raw)! }), lang);
+      for (const item of (raw["groups"] as Raw[]).flatMap((g) => g["items"] as Raw[])) {
+        if (!item["held"] || !item["source"]) continue;
+        const texts = textsOf(keyed(html, "risks-fact", item["key"]));
+        if (item["source"] === AGMARKNET_DATASET) {
+          read.risks += 1;
+          ok(
+            texts.includes(line(words)),
+            `${name}: ${item["key"]}'s source in her words (${texts.join(" | ").slice(0, 160)})`,
+          );
+        } else {
+          read.others += 1;
+          ok(
+            texts.includes(line(item["source"])),
+            `${name}: ${item["key"]}'s source as AIAIC sent it`,
+          );
+        }
+      }
+      ok(
+        !ENGLISH.test(plain(html)),
+        `${name}: AIAIC's English description is not on her page (${ENGLISH.exec(plain(html))?.[0]})`,
+      );
+    }
+    // her day at a glance: the price tile's source and her crop's facts' sources in her words
+    for (const name of BRIEFS_IN[lang]) {
+      const raw = recording(name).answer;
+      assert.equal(raw["lang"], lang, `${name}: in ${lang}`);
+      const brief = briefOf(raw)!;
+      const farm = { state: "mh", district: raw["district"], crop: raw["crop_name"] };
+      const html = page(createElement(BriefShown, { brief, farm }), lang);
+      const p = raw["price"] as Raw;
+      if (p["available"] && p["source"] === AGMARKNET_DATASET) {
+        read.tiles += 1;
+        const texts = textsOf(partOf(html, "today-brief-price", "today-brief-tile"));
+        ok(
+          texts.includes(line(words)),
+          `${name}: the price tile's source in her words (${texts.join(" | ").slice(-160)})`,
+        );
+      }
+      for (const f of raw["crop_indications"] as Raw[]) {
+        if (!f["held"] || !f["source"]) continue;
+        const texts = textsOf(keyed(html, "today-brief-fact", f["key"]));
+        if (f["source"] === AGMARKNET_DATASET) {
+          read.facts += 1;
+          ok(texts.includes(line(words)), `${name}: ${f["key"]}'s source in her words`);
+        } else
+          ok(texts.includes(line(f["source"])), `${name}: ${f["key"]}'s source as AIAIC sent it`);
+      }
+      ok(
+        !ENGLISH.test(plain(html)),
+        `${name}: AIAIC's English description is not on her brief (${ENGLISH.exec(plain(html))?.[0]})`,
+      );
+    }
+    // her crop card (her weather, advice and result pages): every fact open, the price line's source in her words
+    const raw = recording(`places_crop_signals_onion_nashik_mh_${lang}`).answer;
+    const items = (raw["items"] as unknown[]).map(signalItemOf).filter(Boolean) as Raw[];
+    const signals = {
+      district: raw["district"],
+      crop_name: raw["crop_name"],
+      key_indications: raw["key_indications"],
+      items,
+      note: raw["note"] ?? null,
+    } as never;
+    const card = page(
+      createElement(SignalsCard, { signals, open: true, onToggle: () => undefined }),
+      lang,
+    );
+    for (const item of items) {
+      if (!item["held"] || !item["source"]) continue;
+      const said = plain(cardLine(card, item["key"]));
+      if (item["source"] === AGMARKNET_DATASET) {
+        read.cards += 1;
+        ok(
+          said.includes(words),
+          `${lang}: the crop card's ${item["key"]} says its source in her words (${said.slice(0, 160)})`,
+        );
+      } else
+        ok(
+          said.includes(item["source"]),
+          `${lang}: the crop card's ${item["key"]}: its source as AIAIC sent it`,
+        );
+    }
+    ok(
+      !ENGLISH.test(plain(card)),
+      `${lang}: AIAIC's English description is not on her crop card (${ENGLISH.exec(plain(card))?.[0]})`,
+    );
+    // her price brief (her result page, without the market answer): her app holds no recording of AIAIC's price series,
+    // so ONE SERIES IS MADE HERE, SAID SO: AIAIC's own dataset line as its recordings carry it (the risks answer's price
+    // line read above), no day's price and no publisher; the brief writes its source line whatever it holds
+    const dataset = (recording(RISKS_IN[lang][0]).answer["groups"] as Raw[])[0]?.["items"]?.[0]?.[
+      "source"
+    ];
+    assert.equal(
+      dataset,
+      AGMARKNET_DATASET,
+      `${lang}: AIAIC's dataset line, as its recording carries it`,
+    );
+    const series = {
+      ok: true,
+      available: true,
+      district: "Nashik",
+      crop_name: raw["crop_name"],
+      days: 30,
+      from: "2026-08-31",
+      to: "2026-09-29",
+      unit: "INR_per_quintal",
+      points: [],
+      source: { dataset },
+    };
+    const brief = plain(
+      page(createElement(PriceBrief, { series: series as never, crop: raw["crop_name"] }), lang),
+    );
+    ok(
+      brief.includes(words),
+      `${lang}: her price brief says its source in her words (${brief.slice(-160)})`,
+    );
+    ok(!ENGLISH.test(brief), `${lang}: AIAIC's English description is not on her price brief`);
+  }
+  ok(read.risks >= 4 && read.others >= 8, `the risks pages read: ${JSON.stringify(read)}`);
+  ok(
+    read.tiles >= 4 && read.facts >= 4 && read.cards >= 2,
+    `the briefs and cards read: ${JSON.stringify(read)}`,
+  );
+  // ONE RULE: the dataset's text and its words' key are named in her src/ only by the helper (and the key by her word
+  // table), and each part that draws one of AIAIC's sources says it through the helper
+  const walk = (dir: string): string[] =>
+    fs
+      .readdirSync(path.join(APP, dir), { withFileTypes: true })
+      .flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+  const HELPER = "src/lib/aiaic-source-words.ts";
+  const naming = walk("src").filter(
+    (f) => /\.(tsx?|jsx?)$/.test(f) && sourceOf(f).includes("Variety-wise Daily Market Prices"),
+  );
+  assert.deepEqual(naming, [HELPER], "the dataset's text is named by the helper alone");
+  const keyNaming = walk("src").filter(
+    (f) => /\.(tsx?|jsx?)$/.test(f) && sourceOf(f).includes('"aiaic.src.agmarknet_daily_prices"'),
+  );
+  assert.deepEqual(
+    keyNaming.sort(),
+    [HELPER, "src/lib/i18n-aiaic.ts"].sort(),
+    "its words' key: the helper and her word table",
+  );
+  for (const f of [
+    "src/components/farm/aiaic/sell/SellPriceContext.tsx",
+    "src/components/farm/aiaic/brief/BriefParts.tsx",
+    "src/components/farm/aiaic/CropSignals.tsx",
+    "src/components/farm/aiaic/PriceBrief.tsx",
+  ])
+    ok(
+      /import \{ sourceSaid \} from "@\/lib\/aiaic-source-words";/.test(sourceOf(f)),
+      `${f}: says its sources by the one rule`,
+    );
+  const { SOURCE_WORDS, sourceSaid } = await import("../src/lib/aiaic-source-words");
+  assert.equal(
+    SOURCE_WORDS.get(AGMARKNET_DATASET),
+    "aiaic.src.agmarknet_daily_prices",
+    "it holds AIAIC's dataset line, whole",
+  );
+  for (const key of SOURCE_WORDS.values())
+    for (const lang of LANGS) ok(DICTS[lang][key], `${key}: in her ${lang} word table`);
+  const t = (key: string) => DICTS.hi[key] ?? key;
+  assert.equal(
+    sourceSaid(t, AGMARKNET_DATASET),
+    DICTS.hi["aiaic.src.agmarknet_daily_prices"],
+    "said in her words",
+  );
+  assert.equal(
+    sourceSaid(t, `${AGMARKNET_DATASET} `),
+    `${AGMARKNET_DATASET} `,
+    "never by a part of a text",
+  );
+  assert.equal(sourceSaid(t, "toString"), "toString", "a text it does not hold: as sent");
+  assert.equal(sourceSaid(t, null), null, "none: none");
 });
 
 // ============================================================ the one press read in a browser's way (last)

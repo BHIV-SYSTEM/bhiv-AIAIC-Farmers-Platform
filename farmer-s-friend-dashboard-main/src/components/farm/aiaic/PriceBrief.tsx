@@ -9,6 +9,7 @@ import {
   type DayPrice,
 } from "@/lib/aiaic-analysis";
 import type { PriceSeriesResponse } from "@/lib/places.functions";
+import { sourceSaid } from "@/lib/aiaic-source-words";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -76,8 +77,9 @@ export function PriceBrief({
   const withPrice =
     series.counts?.days_with_prices ?? points.filter((p) => p.median !== null).length;
   const age = series.newest_age_days;
+  // the dataset said by her app's one source-words rule (push 6's verification, V-2), as her price pools say it
   const sourceLine = [
-    series.source?.dataset,
+    sourceSaid(t, series.source?.dataset),
     series.source?.publisher,
     t("aiaic.price.days", { n: withPrice, of: days }),
     series.newest_day

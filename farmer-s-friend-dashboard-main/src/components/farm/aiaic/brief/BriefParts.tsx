@@ -3,6 +3,7 @@ import { useState, type CSSProperties } from "react";
 
 import { asOfLabel } from "@/lib/aiaic-analysis";
 import type { Fact } from "@/lib/aiaic-brief";
+import { sourceSaid } from "@/lib/aiaic-source-words";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +17,11 @@ import { cn } from "@/lib/utils";
  * (her Today page draws every word at 16 px or more, written as a style, so a test reads it on each element).
  */
 
-/** A fact's backing: whose figure it is, its source and its date (or AIAIC's words on why it has none), one to a line. */
+/**
+ * A fact's backing: whose figure it is, its source and its date (or AIAIC's words on why it has none), one to a line. The
+ * source is said by her app's one source-words rule (`sourceSaid`, push 6's verification, V-2): AIAIC's English
+ * description of its price dataset in her table's words, as her price pools say it; a publisher's title as AIAIC sent it.
+ */
 export function Backing({
   whose,
   source,
@@ -38,7 +43,9 @@ export function Backing({
   return (
     <div className="space-y-0.5 text-sm text-foreground" style={style} data-testid={testid}>
       {whose ? <p>{t("aiaic.fact.whose", { whose })}</p> : null}
-      {source ? <p className="break-words">{t("aiaic.fact.source", { source })}</p> : null}
+      {source ? (
+        <p className="break-words">{t("aiaic.fact.source", { source: sourceSaid(t, source) })}</p>
+      ) : null}
       {date ? <p>{t("aiaic.fact.date", { date })}</p> : dateText ? <p>{dateText}</p> : null}
     </div>
   );
