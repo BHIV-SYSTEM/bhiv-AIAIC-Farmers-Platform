@@ -6,19 +6,23 @@
  *       AIAIC checkout> also holds her copies to AIAIC's committed recordings by blob id)
  *
  * - H1 AIAIC'S RECORDINGS, NEVER WRITTEN BY HAND: AIAIC's own answers to her two routes, recorded from AIAIC's real
- *   routes on a *_test database (`record_history_answers.py`, push 8) and committed in AIAIC at
- *   `aiaic-frontend/src/test/recorded_history/`: the plan before she confirms, her press, a later press (nothing held),
- *   and the refusal while a sale is under way (409 `history_waits_for_a_sale`). Her copies are those bytes: each held to
- *   the sha256 below, and, given AIAIC's checkout, to AIAIC's committed blob.
+ *   routes on a *_test database (`engine/tests/history_samples_kit.py`, push 8 and its fix round) and committed in AIAIC
+ *   at `aiaic-frontend/src/test/recorded_history/`: a test farmer's plan before she confirms, her press, a later press
+ *   (nothing held); a practice account's plan and press (its rehearsal sales erased whole, none kept: the check's P8-4);
+ *   the refusal while a sale is under way (409 `history_waits_for_a_sale`: an open, unpaid order), and while a sale is
+ *   complete but its buyer has not paid (`money_to_come` alone: the check's P8-2). Her copies are those bytes: each held
+ *   to the sha256 below, and, given AIAIC's checkout, to AIAIC's committed blob.
  * - H2 her server reads AIAIC's answers field by field: counts only (never a record's id, name or place); AIAIC's
  *   refusal keeps what it waits for, counted.
  * - H3 her words, in en, mr and hi: every key in each language with the same slots; mr and hi hold no Latin word but
  *   AIAIC's name (machine drafts for a native reader, D10).
  * - H4 her press sends her key and nothing else (the server function's own validator).
  * - H5 the question in her account menu (`TradeHistoryAsk`, the real component, in jsdom under React's `act`), in each
- *   language: her money said first, then what goes and what stays and why with AIAIC's counts, her account staying; one
- *   press sends one key though she presses twice; AIAIC's answer said after with its counts; a sale under way said and
- *   nothing deleted; nothing held said; a lost answer keeps the key for the same press again.
+ *   language: what happens to her money said first (P8-7: her money, never her records), then what goes and what stays
+ *   and why with AIAIC's counts (a practice account's: erased whole, no law claimed), her account staying; one press sends
+ *   one key though she presses twice; AIAIC's answer said after with its counts; a sale under way said, her money first,
+ *   each part it waits for, and nothing deleted; nothing held said; a lost answer keeps the key for the same press
+ *   again.
  * Nothing leaves this machine: AIAIC is a closed port; every connection and every fetch is refused by the suite's guard.
  */
 process.env["AIAIC_BASE_URL"] = "http://127.0.0.1:9";
@@ -44,16 +48,19 @@ const FIXTURES = path.join(here, "fixtures", "aiaic", "history");
 const SUITE = "aiaic_history_suite";
 /** AIAIC's recordings as AIAIC committed them (push 8, `aiaic-frontend/src/test/recorded_history/`), by sha256. */
 const RECORDED: Record<string, string> = {
-  history_plan: "6113732f647437372cb8299e57ee35b38dcfe2d8220793e21a5e992f4aca3393",
-  history_erased: "1de2b980cc84802c917214f270c3b27844052e95f269fc0081e6941fe3a70629",
-  history_nothing_held: "e5b0faf5a23bba63ea63233273f2103f92b32e56a50c5e1d5b1f8a979a778d25",
-  history_waits: "7f564931941983037cd84a683c7036b4ece0165639ff447a703a68656cce42da",
+  history_plan: "de37b442f7e321ba93a7a696c7739420493d83e40d906cb8e8994f3d348c392f",
+  history_erased: "237967609fe8bf1dced1577afcba6cfea83ccb7af31d605130bedc1731075719",
+  history_nothing_held: "7a4e6efc1c96151ac6e11fa4b2f03fdaf1f3f39f380000c2529510abd69a738b",
+  history_waits: "aba1853814511e5bcdc8236a425e25c689847e53912da38d655f17ffc5491b4d",
+  history_waits_money: "dbd3abe08b0cf121194bccd3e34f5e398667c52873c9695478fe2f699a8f0ff0",
+  history_plan_rehearsal: "c7a5430207e3151954099f0dc6dc4c869f75523f7938841d969da8899f8b1b77",
+  history_erased_rehearsal: "8d84415564c52c1b3e638c326c358795552397200e9c75aaebf4279e17deb300",
 };
 /** The keys of her words this push adds (en, mr, hi). */
 const KEYS = [
   "aiaic.account.history",
   "aiaic.account.history.confirm",
-  "aiaic.account.history.money_first",
+  "aiaic.account.history.money_none",
   "aiaic.account.history.goes",
   "aiaic.account.history.stays",
   "aiaic.account.history.account_stays",
@@ -72,7 +79,16 @@ const KEYS = [
   "aiaic.account.history.done_kept",
   "aiaic.account.history.stays_none",
   "aiaic.account.history.waits_goes_on",
+  // push 8's fix round: what happens to her money in each case (P8-7), a buyer's money still to come and AIAIC's sending
+  // (P8-2), a practice account's history erased whole (P8-4)
+  "aiaic.account.history.done_money",
+  "aiaic.account.history.waits_paid",
+  "aiaic.account.history.waits_sending",
+  "aiaic.account.history.rehearsal",
+  "aiaic.account.history.done_rehearsal",
 ];
+/** Her word for a sale, in each language: her money's lines speak of her money, never of her sale records (P8-7). */
+const SALE: Record<"en" | "mr" | "hi", RegExp> = { en: /\bsales?\b/i, mr: /विक्री/, hi: /बिक्री/ };
 /** NO BLAME AND NO FEAR (the brief's guardrail: "emotional safety in her words (no blame, no fear; what happens to her
  *  money said first)"): words of warning, danger, loss, fault or penalty, in each language, none in her lines here. A
  *  short list, not a reader: a native reader checks the drafts (D10). */
@@ -225,19 +241,30 @@ function suite(app: App, window: Window & typeof globalThis) {
   const ERASED = recording("history_erased");
   const NOTHING = recording("history_nothing_held");
   const WAITS = recording("history_waits");
+  const WAITS_MONEY = recording("history_waits_money");
+  const PLAN_REHEARSAL = recording("history_plan_rehearsal");
+  const ERASED_REHEARSAL = recording("history_erased_rehearsal");
+  const ALL = [PLAN, ERASED, NOTHING, WAITS, WAITS_MONEY, PLAN_REHEARSAL, ERASED_REHEARSAL];
 
   // ------------------------------------------------------------------- H1 to H4: no page
-  test("H1 her four copies are AIAIC's recordings, recorded from AIAIC's real routes; given AIAIC's checkout, its committed blobs", async () => {
-    for (const r of [PLAN, ERASED, NOTHING, WAITS]) {
+  test("H1 her seven copies are AIAIC's recordings, recorded from AIAIC's real routes; given AIAIC's checkout, its committed blobs", async () => {
+    for (const r of ALL) {
       assert.equal(
         r._recorded["by"],
         "engine/tests/history_samples_kit.py (push 8)",
         "made by AIAIC's kit",
       );
-      assert.equal(r._recorded["synthetic"], true, "a practice account's: synthetic");
+      assert.equal(r._recorded["synthetic"], true, "made-up test data: synthetic");
+      ok(
+        ["test_farmer", "practice_farmer"].includes(String(r._recorded["account"])),
+        `whose account: ${String(r._recorded["account"])}`,
+      );
     }
+    assert.equal(PLAN._recorded["account"], "test_farmer");
+    assert.equal(PLAN_REHEARSAL._recorded["account"], "practice_farmer");
     assert.equal(PLAN._recorded["status"], 200);
     assert.equal(WAITS._recorded["status"], 409);
+    assert.equal(WAITS_MONEY._recorded["status"], 409);
     const checkout = process.env["AIAIC_CHECKOUT"];
     if (!checkout) return;
     for (const name of Object.keys(RECORDED)) {
@@ -255,6 +282,13 @@ function suite(app: App, window: Window & typeof globalThis) {
   });
 
   test("H2 her server reads AIAIC's answers field by field: counts only, and a refusal's wait counted", async () => {
+    const none = {
+      openOrders: 0,
+      moneyToCome: 0,
+      moneyHeld: 0,
+      sendsOnTheirWay: 0,
+      tripsUnderWay: 0,
+    };
     const plan = trade.historyPlanOf(PLAN.answer);
     assert.deepEqual(plan, {
       saleRecords: 1,
@@ -262,30 +296,62 @@ function suite(app: App, window: Window & typeof globalThis) {
       offersToErase: 1,
       listingsToKeep: 1,
       ordersToKeep: 1,
+      ordersToErase: 0,
+      rehearsal: false,
       nothingHeld: false,
       waits: false,
-      waitingFor: { openOrders: 0, moneyHeld: 0, sendsOnTheirWay: 0, tripsUnderWay: 0 },
+      waitingFor: none,
     });
     assert.deepEqual(trade.historyErasedOf(ERASED.answer), {
       nothingHeld: false,
+      rehearsal: false,
       listingsErased: 1,
       offersErased: 1,
+      ordersErased: 0,
       listingsKept: 1,
       ordersKept: 1,
     });
     assert.equal(trade.historyErasedOf(NOTHING.answer).nothingHeld, true);
+    // A PRACTICE ACCOUNT'S HISTORY (P8-4): her rehearsal sale erased whole, none kept
+    assert.deepEqual(trade.historyPlanOf(PLAN_REHEARSAL.answer), {
+      saleRecords: 1,
+      listingsToErase: 2,
+      offersToErase: 2,
+      listingsToKeep: 0,
+      ordersToKeep: 0,
+      ordersToErase: 1,
+      rehearsal: true,
+      nothingHeld: false,
+      waits: false,
+      waitingFor: none,
+    });
+    assert.deepEqual(trade.historyErasedOf(ERASED_REHEARSAL.answer), {
+      nothingHeld: false,
+      rehearsal: true,
+      listingsErased: 2,
+      offersErased: 2,
+      ordersErased: 1,
+      listingsKept: 0,
+      ordersKept: 0,
+    });
+    // AIAIC'S WAITS, counted (P8-2): an open order not paid waits on both; a complete sale not paid on its money alone
     const refused = app.refusalOf(409, WAITS.answer);
     assert.equal(refused.code, "history_waits_for_a_sale");
     assert.deepEqual(trade.historyWaitOf(refused.facts?.["waiting_for"]), {
+      ...none,
       openOrders: 1,
-      moneyHeld: 0,
-      sendsOnTheirWay: 0,
-      tripsUnderWay: 0,
+      moneyToCome: 1,
+    });
+    const unpaid = app.refusalOf(409, WAITS_MONEY.answer);
+    assert.deepEqual(trade.historyWaitOf(unpaid.facts?.["waiting_for"]), {
+      ...none,
+      moneyToCome: 1,
     });
     // nothing else of AIAIC's answer is kept: no id, no English sentence
     const kept = JSON.stringify([
       trade.historyPlanOf(PLAN.answer),
       trade.historyErasedOf(ERASED.answer),
+      trade.historyPlanOf(PLAN_REHEARSAL.answer),
     ]);
     ok(!/ord_|lst_|frm_|Your name|law/.test(kept), `only counts are kept: ${kept}`);
   });
@@ -323,6 +389,14 @@ function suite(app: App, window: Window & typeof globalThis) {
         words(lang, "aiaic.account.history.waits"),
         `${lang}: AIAIC's refusal said as her wait is`,
       );
+      // HER MONEY'S LINES SPEAK OF HER MONEY (P8-7), never of her sale records ("every sale ... stays" was said to a
+      // farmer with no sale)
+      for (const key of ["aiaic.account.history.money_none", "aiaic.account.history.done_money"])
+        assert.equal(
+          SALE[lang].exec(words(lang, key)),
+          null,
+          `${lang} ${key}: her money, not her sales`,
+        );
     }
   });
 
@@ -495,7 +569,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         const plan = trade.historyPlanOf(PLAN.answer);
         const order = [
           words(lang, "aiaic.account.history.confirm"),
-          words(lang, "aiaic.account.history.money_first"),
+          words(lang, "aiaic.account.history.money_none"),
           fill(lang, "aiaic.account.history.goes", {
             listings: plan.listingsToErase,
             offers: plan.offersToErase,
@@ -533,7 +607,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         const after = (done.textContent ?? "").replace(/\s+/g, " ");
         const told = [
           words(lang, "aiaic.account.history.done"),
-          words(lang, "aiaic.account.history.money_first"),
+          words(lang, "aiaic.account.history.done_money"),
           fill(lang, "aiaic.account.history.done_goes", {
             listings: erased.listingsErased,
             offers: erased.offersErased,
@@ -583,31 +657,55 @@ function suite(app: App, window: Window & typeof globalThis) {
       }
     });
 
-  test("H5 a sale under way: said, her money first, nothing deleted; AIAIC's own refusal says the same", async () => {
-    const waitsPlan = {
+  test("H5 a sale under way: said, her money first, each part it waits for, nothing deleted; AIAIC's own refusals say the same", async () => {
+    const waiting = (w: Record<string, unknown>) => ({
       ok: true,
       data: {
         ...trade.historyPlanOf(PLAN.answer),
         waits: true,
-        waitingFor: trade.historyWaitOf(
-          (WAITS.answer["detail"] as Record<string, unknown>)["waiting_for"],
-        ),
+        waitingFor: trade.historyWaitOf(w),
       },
-    };
-    // HER MONEY FIRST in every wait (the brief's guardrail): AIAIC holds none of it (an open order only): "not touched,
-    // everything goes on as before"; AIAIC holds it or is sending it: that it still comes to her as before; then what
-    // the wait is for, then that nothing was deleted
-    const heldPlan = {
-      ok: true,
-      data: {
-        ...waitsPlan.data,
-        waitingFor: { ...waitsPlan.data.waitingFor, moneyHeld: 1 },
-      },
-    };
-    for (const [plan, money, notSaid] of [
-      [waitsPlan, "aiaic.account.history.waits_goes_on", "aiaic.account.history.waits_money"],
-      [heldPlan, "aiaic.account.history.waits_money", "aiaic.account.history.waits_goes_on"],
-    ] as const)
+    });
+    const recorded = (r: typeof WAITS) =>
+      (r.answer["detail"] as Record<string, unknown>)["waiting_for"] as Record<string, unknown>;
+    const one = ["ord_00000000000000000000"];
+    // HER MONEY FIRST in every wait (the brief's guardrail; P8-7: what happens to her money): AIAIC holds none of it and
+    // none is to come (an open order whose money reached her, or her lot's transport): "not touched, everything goes on
+    // as before"; money not yet with her (a buyer to pay, AIAIC holding or sending it): that it still comes to her as
+    // before; then each part it waits for, then that nothing was deleted
+    const cases: [ReturnType<typeof waiting>, string, string[], string[]][] = [
+      [
+        waiting({ open_orders: one }),
+        "aiaic.account.history.waits_goes_on",
+        ["aiaic.account.history.waits_sale"],
+        ["aiaic.account.history.waits_paid", "aiaic.account.history.waits_sending"],
+      ],
+      [
+        waiting(recorded(WAITS)),
+        "aiaic.account.history.waits_money",
+        ["aiaic.account.history.waits_sale", "aiaic.account.history.waits_paid"],
+        ["aiaic.account.history.waits_sending", "aiaic.account.history.waits_trip"],
+      ],
+      [
+        waiting(recorded(WAITS_MONEY)),
+        "aiaic.account.history.waits_money",
+        ["aiaic.account.history.waits_paid"],
+        ["aiaic.account.history.waits_sale", "aiaic.account.history.waits_sending"],
+      ],
+      [
+        waiting({ money_held: one, sends_on_their_way: one }),
+        "aiaic.account.history.waits_money",
+        ["aiaic.account.history.waits_sending"],
+        ["aiaic.account.history.waits_sale", "aiaic.account.history.waits_paid"],
+      ],
+      [
+        waiting({ trips_under_way: ["trp_00000000000000000000"] }),
+        "aiaic.account.history.waits_goes_on",
+        ["aiaic.account.history.waits_trip"],
+        ["aiaic.account.history.waits_sale", "aiaic.account.history.waits_paid"],
+      ],
+    ];
+    for (const [plan, money, parts, notSaid] of cases)
       for (const lang of LANGS) {
         const p = await mount(lang, plan);
         try {
@@ -616,14 +714,12 @@ function suite(app: App, window: Window & typeof globalThis) {
             "the wait said",
           );
           const t = (box.textContent ?? "").replace(/\s+/g, " ");
-          const order = [
-            words(lang, money),
-            words(lang, "aiaic.account.history.waits_sale"),
-            words(lang, "aiaic.account.history.waits_then"),
-          ].map((s) => t.indexOf(s));
+          const order = [money, ...parts, "aiaic.account.history.waits_then"].map((k) =>
+            t.indexOf(words(lang, k)),
+          );
           ok(
             order.every((i) => i >= 0),
-            `${lang}: her money, her sale under way, nothing deleted: ${JSON.stringify(order)} in ${t}`,
+            `${lang}: her money, what it waits for, nothing deleted: ${JSON.stringify(order)} in ${t}`,
           );
           assert.equal(order[0], 0, `${lang}: her money said first: ${t}`);
           assert.deepEqual(
@@ -631,37 +727,43 @@ function suite(app: App, window: Window & typeof globalThis) {
             order,
             `${lang}: in that order`,
           );
-          ok(!t.includes(words(lang, notSaid)), `${lang}: one money line, the true one: ${t}`);
+          const other =
+            money === "aiaic.account.history.waits_money"
+              ? "aiaic.account.history.waits_goes_on"
+              : "aiaic.account.history.waits_money";
+          for (const k of [other, ...notSaid])
+            ok(!t.includes(words(lang, k)), `${lang}: only the true lines (${k}): ${t}`);
           ok(!p.q('[data-testid="account-history-yes"]'), "no yes while it waits");
           assert.equal(world.keys.length, 0, "nothing sent");
         } finally {
           await p.done();
         }
       }
-    // the refusal AIAIC answers a press with while it waits (its recorded 409), said the same way
-    const p = await mount("mr", planned);
-    try {
-      world.press = () => ({ ok: false, problem: app.refusalOf(409, WAITS.answer) });
-      await tap(
-        await waitFor(() => p.q('[data-testid="account-history-yes"]'), "the yes button"),
-        "yes",
-      );
-      const box = await waitFor(
-        () => p.q('[data-testid="account-history-waits"]'),
-        "the wait said",
-      );
-      ok(
-        (box.textContent ?? "").includes(words("mr", "aiaic.account.history.waits_sale")),
-        "said from AIAIC's 409",
-      );
-      ok(
-        (box.textContent ?? "")
-          .trim()
-          .startsWith(words("mr", "aiaic.account.history.waits_goes_on")),
-        "her money first, from AIAIC's 409",
-      );
-    } finally {
-      await p.done();
+    // the refusals AIAIC answers a press with while it waits (its recorded 409s), said the same way
+    for (const [rec, parts] of [
+      [WAITS, ["aiaic.account.history.waits_sale", "aiaic.account.history.waits_paid"]],
+      [WAITS_MONEY, ["aiaic.account.history.waits_paid"]],
+    ] as const) {
+      const p = await mount("mr", planned);
+      try {
+        world.press = () => ({ ok: false, problem: app.refusalOf(409, rec.answer) });
+        await tap(
+          await waitFor(() => p.q('[data-testid="account-history-yes"]'), "the yes button"),
+          "yes",
+        );
+        const box = await waitFor(
+          () => p.q('[data-testid="account-history-waits"]'),
+          "the wait said",
+        );
+        const t = (box.textContent ?? "").trim();
+        ok(
+          t.startsWith(words("mr", "aiaic.account.history.waits_money")),
+          `her money first, from AIAIC's 409: ${t}`,
+        );
+        for (const k of parts) ok(t.includes(words("mr", k)), `said from AIAIC's 409 (${k}): ${t}`);
+      } finally {
+        await p.done();
+      }
     }
   });
 
@@ -692,7 +794,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         ok(after.includes(words(lang, "aiaic.account.history.stays_none")), `${lang}: ${after}`);
         ok(
           after.startsWith(words(lang, "aiaic.account.history.done")) &&
-            after.includes(words(lang, "aiaic.account.history.money_first")),
+            after.includes(words(lang, "aiaic.account.history.done_money")),
           `${lang}: deleted, then her money: ${after}`,
         );
         const keptHead = words(lang, "aiaic.account.history.done_kept").split(":")[0] ?? "";
@@ -700,6 +802,50 @@ function suite(app: App, window: Window & typeof globalThis) {
           keptHead.length > 3 && !after.includes(keptHead),
           `${lang}: no kept count of 0: ${after}`,
         );
+      } finally {
+        await p.done();
+      }
+    }
+  });
+
+  test("H5 a practice account: its rehearsal sales are erased whole and said so, before and after, and no law is claimed for one", async () => {
+    const law = (lang: Lang) =>
+      (
+        words(lang, "aiaic.account.history.stays")
+          .split(/[.।]\s*/)
+          .filter(Boolean)
+          .pop() ?? ""
+      ).trim();
+    const rehearsal = trade.historyPlanOf(PLAN_REHEARSAL.answer);
+    const erased = trade.historyErasedOf(ERASED_REHEARSAL.answer);
+    for (const lang of LANGS) {
+      const p = await mount(lang, { ok: true, data: rehearsal });
+      try {
+        await waitFor(() => p.q('[data-testid="account-history-yes"]'), "the yes button");
+        const stays = (p.q('[data-testid="account-history-stays"]')?.textContent ?? "").trim();
+        assert.equal(
+          stays,
+          fill(lang, "aiaic.account.history.rehearsal", { orders: rehearsal.ordersToErase }),
+          `${lang}: the practice line, with AIAIC's count`,
+        );
+        ok(
+          !p.text().includes(law(lang)),
+          `${lang}: no law is claimed for a rehearsal: ${p.text()}`,
+        );
+        world.press = () => ({ ok: true, data: erased });
+        await tap(p.q('[data-testid="account-history-yes"]'), "yes");
+        const done = await waitFor(
+          () => p.q('[data-testid="account-history-done"]'),
+          "AIAIC's answer said",
+        );
+        const after = (done.textContent ?? "").replace(/\s+/g, " ");
+        ok(
+          after.includes(
+            fill(lang, "aiaic.account.history.done_rehearsal", { orders: erased.ordersErased }),
+          ),
+          `${lang}: the practice line after: ${after}`,
+        );
+        ok(!after.includes(law(lang)), `${lang}: no law claimed after: ${after}`);
       } finally {
         await p.done();
       }

@@ -1,5 +1,6 @@
 {
   "_recorded": {
+    "account": "test_farmer",
     "by": "engine/tests/history_samples_kit.py (push 8)",
     "route": {
       "method": "POST",
@@ -11,14 +12,17 @@
   "answer": {
     "change_log_lines_erased": 0,
     "erased": true,
-    "erases": "Your name and how you agreed are removed from your sale records, and so are your listings' own words and their change log, your phone number for a sale and your payout account's hint. Each listing that no sale, trip, group plan, group sale or buyer's request needs is erased whole, with the offers made on it. Your taluka is removed from every listing kept.",
+    "erases": "Your name and how you agreed are removed from your sale records, and so are your listings' own words and their change log, your phone number for a sale and your payout account's hint; your choices to show your name to buyers end. Each listing that no sale, trip, group plan, group sale or buyer's request needs is erased whole, with the offers made on it. Your taluka is removed from every listing and trip kept, and no sale record kept names your account. A practice account's rehearsal sales are erased whole.",
     "keeps": "Each sale you agreed to is kept, without your name or number: its crop, quantity, price, amount and day, its district, its steps and its payments, because the law and the buyer's own records need a record of each sale and its money. A trip, a group plan, a group sale or a buyer's request made for your lot keeps that lot the same way. The record of what you were told and agreed to is kept, without your name. Your account stays: you still sign in.",
     "listings_erased": 0,
     "listings_kept": 0,
     "nothing_held": true,
     "offers_erased": 0,
+    "orders_erased": 0,
     "orders_kept": 0,
     "places_removed": 0,
+    "rehearsal": false,
+    "rehearsal_rows_erased": 0,
     "sale_records_de_named": 0,
     "trace": {
       "build": "unknown",

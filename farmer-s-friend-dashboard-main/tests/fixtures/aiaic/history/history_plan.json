@@ -1,5 +1,6 @@
 {
   "_recorded": {
+    "account": "test_farmer",
     "by": "engine/tests/history_samples_kit.py (push 8)",
     "route": {
       "method": "GET",
@@ -9,13 +10,15 @@
     "synthetic": true
   },
   "answer": {
-    "erases": "Your name and how you agreed are removed from your sale records, and so are your listings' own words and their change log, your phone number for a sale and your payout account's hint. Each listing that no sale, trip, group plan, group sale or buyer's request needs is erased whole, with the offers made on it. Your taluka is removed from every listing kept.",
+    "erases": "Your name and how you agreed are removed from your sale records, and so are your listings' own words and their change log, your phone number for a sale and your payout account's hint; your choices to show your name to buyers end. Each listing that no sale, trip, group plan, group sale or buyer's request needs is erased whole, with the offers made on it. Your taluka is removed from every listing and trip kept, and no sale record kept names your account. A practice account's rehearsal sales are erased whole.",
     "keeps": "Each sale you agreed to is kept, without your name or number: its crop, quantity, price, amount and day, its district, its steps and its payments, because the law and the buyer's own records need a record of each sale and its money. A trip, a group plan, a group sale or a buyer's request made for your lot keeps that lot the same way. The record of what you were told and agreed to is kept, without your name. Your account stays: you still sign in.",
     "listings_to_erase": 1,
     "listings_to_keep": 1,
     "nothing_held": false,
     "offers_to_erase": 1,
+    "orders_to_erase": 0,
     "orders_to_keep": 1,
+    "rehearsal": false,
     "sale_records": 1,
     "trace": {
       "build": "unknown",
@@ -27,11 +30,12 @@
     },
     "waiting_for": {
       "money_held": [],
+      "money_to_come": [],
       "open_orders": [],
       "sends_on_their_way": [],
       "trips_under_way": []
     },
     "waits": false,
-    "waits_words": "A sale of yours is still under way, or AIAIC still holds or is sending your money: your trading history is deleted only once it is done. Nothing was deleted."
+    "waits_words": "A sale of yours is still under way (an order is complete once its buyer's receipt is recorded), a buyer has not yet paid all of a sale's money, AIAIC still holds or is sending your money, or your lot's transport is on its way: your trading history is deleted only once it is done. Nothing was deleted."
   }
 }

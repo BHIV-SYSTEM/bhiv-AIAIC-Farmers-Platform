@@ -1,5 +1,6 @@
 {
   "_recorded": {
+    "account": "practice_farmer",
     "by": "engine/tests/history_samples_kit.py (push 8)",
     "route": {
       "method": "POST",
@@ -10,10 +11,13 @@
   },
   "answer": {
     "detail": {
-      "message": "A sale of yours is still under way, or AIAIC still holds or is sending your money: your trading history is deleted only once it is done. Nothing was deleted.",
+      "message": "A sale of yours is still under way (an order is complete once its buyer's receipt is recorded), a buyer has not yet paid all of a sale's money, AIAIC still holds or is sending your money, or your lot's transport is on its way: your trading history is deleted only once it is done. Nothing was deleted.",
       "reason_code": "history_waits_for_a_sale",
       "waiting_for": {
         "money_held": [],
+        "money_to_come": [
+          "ord_00000000000000000000"
+        ],
         "open_orders": [
           "ord_00000000000000000000"
         ],

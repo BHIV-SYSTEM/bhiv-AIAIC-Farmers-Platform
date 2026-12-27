@@ -245,11 +245,14 @@ export function AccountChip() {
 /**
  * HER "DELETE MY TRADING HISTORY" (push 8, 27 Dec 2026; AIAIC's `/farmer/trade/history`, contract 17ae), in her account
  * menu's own rows and buttons, as "Erase my account" asks: what it would do is read on her press (never before), said
- * with her money first ("not touched"), then what goes, what stays and why, and that her account stays; one press to
- * confirm, its key kept until AIAIC's answer lands (a lost answer goes again as the same press: `answerLanded`). The
- * answer after says the same parts with AIAIC's counts of what it did (push 8, builder 2: the brief's "said before she
- * confirms and in the answer after"). A sale under way, or her money held or on its way, is said after her money (held
- * or on its way: it still comes to her; else not touched) and waits; nothing is deleted then.
+ * with her money first, then what goes, what stays and why (a practice account's: erased whole, no law claimed), and
+ * that her account stays; one press to confirm, its key kept until AIAIC's answer lands (a lost answer goes again as the
+ * same press: `answerLanded`). The answer after says the same parts with AIAIC's counts of what it did (push 8, builder
+ * 2: the brief's "said before she confirms and in the answer after"). HER MONEY, IN EACH CASE (push 8's fix round,
+ * P8-7): the question is asked only when nothing waits, so AIAIC holds none of her money and none is still to come, and
+ * nothing of it changes; in a wait, money not yet with her (a buyer to pay, AIAIC holding or sending it) still comes to
+ * her as before, else it is not touched; then each part the wait is for (her sale not finished, a buyer to pay, AIAIC
+ * holding or sending it, her lot's transport), and that nothing was deleted.
  */
 export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
   const { t } = useI18n();
@@ -316,7 +319,7 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
         ) : (
           <div role="status" className="space-y-2" data-testid="account-history-done">
             <p className={row}>{t("aiaic.account.history.done")}</p>
-            <p className="text-sm text-foreground">{t("aiaic.account.history.money_first")}</p>
+            <p className="text-sm text-foreground">{t("aiaic.account.history.done_money")}</p>
             <p className="text-sm text-foreground" data-testid="account-history-gone">
               {t("aiaic.account.history.done_goes", {
                 listings: String(done.listingsErased),
@@ -324,12 +327,14 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
               })}
             </p>
             <p className="text-sm text-foreground" data-testid="account-history-kept">
-              {done.ordersKept + done.listingsKept > 0
-                ? t("aiaic.account.history.done_kept", {
-                    orders: String(done.ordersKept),
-                    lots: String(done.listingsKept),
-                  })
-                : t("aiaic.account.history.stays_none")}
+              {done.rehearsal
+                ? t("aiaic.account.history.done_rehearsal", { orders: String(done.ordersErased) })
+                : done.ordersKept + done.listingsKept > 0
+                  ? t("aiaic.account.history.done_kept", {
+                      orders: String(done.ordersKept),
+                      lots: String(done.listingsKept),
+                    })
+                  : t("aiaic.account.history.stays_none")}
             </p>
             <p className="text-sm text-foreground">{t("aiaic.account.history.account_stays")}</p>
           </div>
@@ -348,14 +353,21 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
       <>
         {waiting && historyWaits(waiting) ? (
           <div role="status" className="space-y-1" data-testid="account-history-waits">
-            {/* her money first, always: AIAIC holds it or is sending it (it still comes to her), or it is not touched */}
+            {/* her money first, always: not yet with her (a buyer to pay, AIAIC holding or sending it: it still comes
+                to her), or it is not touched; then each part the wait is for */}
             <p className={row}>
-              {waiting.moneyHeld + waiting.sendsOnTheirWay > 0
+              {waiting.moneyToCome + waiting.moneyHeld + waiting.sendsOnTheirWay > 0
                 ? t("aiaic.account.history.waits_money")
                 : t("aiaic.account.history.waits_goes_on")}
             </p>
             {waiting.openOrders > 0 ? (
               <p className={row}>{t("aiaic.account.history.waits_sale")}</p>
+            ) : null}
+            {waiting.moneyToCome > 0 ? (
+              <p className={row}>{t("aiaic.account.history.waits_paid")}</p>
+            ) : null}
+            {waiting.moneyHeld + waiting.sendsOnTheirWay > 0 ? (
+              <p className={row}>{t("aiaic.account.history.waits_sending")}</p>
             ) : null}
             {waiting.tripsUnderWay > 0 ? (
               <p className={row}>{t("aiaic.account.history.waits_trip")}</p>
@@ -400,7 +412,9 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
     body = (
       <>
         <p className={row}>{t("aiaic.account.history.confirm")}</p>
-        <p className="text-sm text-foreground">{t("aiaic.account.history.money_first")}</p>
+        <p className="text-sm text-foreground" data-testid="account-history-money">
+          {t("aiaic.account.history.money_none")}
+        </p>
         <p className="text-sm text-foreground" data-testid="account-history-goes">
           {t("aiaic.account.history.goes", {
             listings: String(got.listingsToErase),
@@ -408,12 +422,14 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
           })}
         </p>
         <p className="text-sm text-foreground" data-testid="account-history-stays">
-          {got.ordersToKeep + got.listingsToKeep > 0
-            ? t("aiaic.account.history.stays", {
-                orders: String(got.ordersToKeep),
-                lots: String(got.listingsToKeep),
-              })
-            : t("aiaic.account.history.stays_none")}
+          {got.rehearsal
+            ? t("aiaic.account.history.rehearsal", { orders: String(got.ordersToErase) })
+            : got.ordersToKeep + got.listingsToKeep > 0
+              ? t("aiaic.account.history.stays", {
+                  orders: String(got.ordersToKeep),
+                  lots: String(got.listingsToKeep),
+                })
+              : t("aiaic.account.history.stays_none")}
         </p>
         <p className="text-sm text-foreground">{t("aiaic.account.history.account_stays")}</p>
         {refused ? (
