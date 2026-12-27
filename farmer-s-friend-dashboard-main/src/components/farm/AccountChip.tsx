@@ -31,7 +31,13 @@ import {
   type TradeNoticeKind,
 } from "@/lib/aiaic-account";
 import { eraseMyAccount, markNoticeRead, signOutFarmer } from "@/lib/aiaic-account.functions";
-import { forgetPersonalReads, useMine, useMyNotices, useProblemText } from "@/lib/aiaic-hooks";
+import {
+  forgetPersonalReads,
+  PERSONAL_READS,
+  useMine,
+  useMyNotices,
+  useProblemText,
+} from "@/lib/aiaic-hooks";
 import { useMe } from "@/lib/aiaic-me";
 import { accountMark, forgetSellStart } from "@/lib/aiaic-today";
 import {
@@ -263,9 +269,11 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
     onSuccess: async (r) => {
       if (answerLanded(r)) key.current = null;
       if (r.ok) {
-        // her sale screens read again: nothing of the deleted history stays on this phone
-        forgetPersonalReads(qc);
+        // THE SAME PERSON STAYS (push 8's walk: her offer card and her sale's notices stayed on her screen after the
+        // deletion, because a removed query's screen keeps its old answer): every screen she has open reads again at
+        // once, and only the personal reads no screen shows now are dropped from this phone
         await qc.invalidateQueries();
+        for (const k of PERSONAL_READS) qc.removeQueries({ queryKey: [k], type: "inactive" });
       }
     },
   });
