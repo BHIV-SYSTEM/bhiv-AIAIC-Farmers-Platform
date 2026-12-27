@@ -145,8 +145,13 @@ export function AccountChip() {
           <div className="fixed inset-0 z-50 bg-black/20" onClick={() => setOpen(false)} />
           {/* as wide as her place's lines need (LOC-DESIGN's review, A4), never wider than her screen less its margins;
               on a phone placed from her header's right group (TopNav), so it stays on her screen; from sm up, from
-              this chip */}
-          <div className="absolute right-0 top-full z-50 mt-1 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border-2 border-border bg-card p-2 shadow-lg">
+              this chip. Never taller than her screen less her two bars, and it scrolls itself (push 8's walk: her top
+              bar is sticky and her bottom bar fixed, so a page scroll never moves this menu, and at 360x640 the
+              question's Yes and Cancel were under her bottom bar) */}
+          <div
+            className="absolute right-0 top-full z-50 mt-1 max-h-[calc(100dvh-9rem)] w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border-2 border-border bg-card p-2 shadow-lg"
+            data-testid="account-menu"
+          >
             <p className="px-2 pb-2 text-xs font-semibold text-muted-foreground">
               {t("aiaic.account.signed_in_as", { name })}
             </p>
@@ -256,6 +261,8 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
   // one press, one request: a second tap while it is on its way sends nothing (the button's `disabled` comes a render
   // later)
   const sending = useRef(false);
+  // the question's box, kept in view in her account menu (`account-menu`), which scrolls itself
+  const group = useRef<HTMLDivElement>(null);
   const plan = useQuery({
     queryKey: ["aiaic-history-plan"],
     queryFn: () => pressed(() => planFn()),
@@ -291,10 +298,13 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
     </button>
   );
   let body: React.ReactNode;
+  // which of her question's states is drawn (each change brings its end into view: `group`)
+  let stage = "ask";
   const done = erase.data && erase.data.ok ? erase.data.data : null;
   const refused = erase.data && !erase.data.ok ? erase.data.problem : null;
   const got = plan.data && plan.data.ok ? plan.data.data : null;
   if (done) {
+    stage = done.nothingHeld ? "done-nothing" : "done";
     // THE ANSWER AFTER says what the question said, in its rows: deleted, her money first, what went, what is kept and
     // why, her account staying, with AIAIC's counts of what it did (push 8, builder 2)
     body = (
@@ -331,6 +341,7 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
     (refused && refused.code === "history_waits_for_a_sale") ||
     (!refused && got && got.waits)
   ) {
+    stage = "waits";
     // her money first: it is held or on its way, and nothing was deleted
     const waiting = refused ? historyWaitOf(refused.facts?.["waiting_for"]) : got?.waitingFor;
     body = (
@@ -360,8 +371,10 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
       </>
     );
   } else if (plan.isLoading) {
+    stage = "loading";
     body = <p className={row}>{t("aiaic.account.busy")}</p>;
   } else if (!got) {
+    stage = "unread";
     body = (
       <>
         <p role="alert" className="text-sm font-semibold text-destructive">
@@ -373,6 +386,7 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
       </>
     );
   } else if (got.nothingHeld) {
+    stage = "nothing";
     body = (
       <>
         <p role="status" className={row} data-testid="account-history-nothing">
@@ -382,6 +396,7 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
       </>
     );
   } else {
+    stage = refused ? "ask-refused" : "ask";
     body = (
       <>
         <p className={row}>{t("aiaic.account.history.confirm")}</p>
@@ -435,8 +450,21 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
       </>
     );
   }
+  // HER BUTTONS IN SIGHT (push 8's walk, builder 2): her account menu scrolls itself; each time the question's state
+  // changes, the menu is moved just enough to show the question's end (her buttons), never past its first line (her
+  // money, said first). A question that fits moves nothing; outside her menu (no `account-menu`), nothing either.
+  useEffect(() => {
+    const box = group.current;
+    const menu = box?.closest<HTMLElement>('[data-testid="account-menu"]');
+    if (!box || !menu) return;
+    const b = box.getBoundingClientRect();
+    const m = menu.getBoundingClientRect();
+    const under = b.bottom - m.bottom;
+    if (under > 0) menu.scrollTop += Math.max(0, Math.min(under, b.top - m.top));
+  }, [stage]);
   return (
     <div
+      ref={group}
       className="mt-1 space-y-2 border-t border-border px-2 pt-2"
       role="group"
       data-testid="account-history-ask"

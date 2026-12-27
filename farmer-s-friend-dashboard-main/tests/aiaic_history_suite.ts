@@ -431,7 +431,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     assert.fail(`${what}: not there after 3 s`);
   };
 
-  const mount = async (lang: Lang, plan: unknown) => {
+  // `inMenu`: the question inside a panel named as her account menu's (`account-menu`), as AccountChip draws it
+  const mount = async (lang: Lang, plan: unknown, inMenu = false) => {
     world.plan = plan;
     world.press = null;
     world.keys = [];
@@ -440,13 +441,14 @@ function suite(app: App, window: Window & typeof globalThis) {
     let closed = 0;
     const qc = new app.QueryClient({ defaultOptions: { queries: { retry: false } } });
     const R = app.router;
+    const ask = () => h(app.TradeHistoryAsk, { onClose: () => (closed += 1) });
     const root = R.createRootRoute({
       component: () =>
         h(app.QueryClientProvider, {
           client: qc,
           children: h(app.I18nProvider, {
             initialLang: lang,
-            children: h(app.TradeHistoryAsk, { onClose: () => (closed += 1) }),
+            children: inMenu ? h("div", { "data-testid": "account-menu" }, ask()) : ask(),
           }),
         }),
     });
@@ -734,6 +736,96 @@ function suite(app: App, window: Window & typeof globalThis) {
       assert.equal(world.keys[0], world.keys[1], "the same press again: the same key");
     } finally {
       await q.done();
+    }
+  });
+
+  // ------------------------------------------------------------------- H6: her buttons within her reach
+  // Her top bar is sticky and her bottom bar fixed, so a page scroll never moves her account menu: a button drawn under
+  // the bottom bar is out of her reach (push 8's walk, builder 2: at 360x640 the question's Yes and Cancel were under it,
+  // measured by p8b2_reach_probe.cjs). The menu scrolls itself within her screen, and the question is scrolled into view.
+  test("H6 her account menu is never taller than her screen between her two bars: it scrolls itself", async () => {
+    const src = fs.readFileSync(
+      path.join(here, "..", "src", "components", "farm", "AccountChip.tsx"),
+      "utf-8",
+    );
+    const panel = /<div\s+className="([^"]+)"\s+data-testid="account-menu"/.exec(src);
+    ok(panel, "her account menu's panel is named account-menu");
+    const cls = (panel?.[1] ?? "").split(/\s+/);
+    ok(cls.includes("overflow-y-auto"), `it scrolls itself: ${cls.join(" ")}`);
+    ok(
+      cls.some((c) => /^max-h-\[calc\(100dvh-\d+(\.\d+)?rem\)\]$/.test(c)),
+      `never taller than her screen less her two bars: ${cls.join(" ")}`,
+    );
+  });
+
+  test("H6 the question is scrolled into view in her menu to its end (her buttons), never past its first line (her money)", async () => {
+    // a phone's boxes (jsdom draws none): the menu shows 300 px; the question starts 200 px down and is 400 px tall
+    const proto = window.Element.prototype;
+    const realBox = proto.getBoundingClientRect;
+    const realTop = Object.getOwnPropertyDescriptor(proto, "scrollTop");
+    const tops = new WeakMap<Element, number>();
+    let question = { top: 200, bottom: 600 };
+    proto.getBoundingClientRect = function (this: Element) {
+      const id = this.getAttribute("data-testid");
+      const menu = this.closest('[data-testid="account-menu"]');
+      const s = id === "account-history-ask" && menu ? (tops.get(menu) ?? 0) : 0;
+      const box =
+        id === "account-menu"
+          ? { top: 0, bottom: 300 }
+          : id === "account-history-ask"
+            ? { top: question.top - s, bottom: question.bottom - s }
+            : null;
+      if (!box) return realBox.call(this);
+      return {
+        ...box,
+        left: 0,
+        right: 280,
+        width: 280,
+        height: box.bottom - box.top,
+        x: 0,
+        y: box.top,
+        toJSON: () => box,
+      } as DOMRect;
+    };
+    Object.defineProperty(proto, "scrollTop", {
+      configurable: true,
+      get(this: Element) {
+        return tops.get(this) ?? 0;
+      },
+      set(this: Element, v: number) {
+        tops.set(this, v);
+      },
+    });
+    try {
+      const p = await mount("mr", planned, true);
+      try {
+        await waitFor(() => p.q('[data-testid="account-history-yes"]'), "the yes button");
+        await settle(100);
+        assert.equal(
+          tops.get(p.q('[data-testid="account-menu"]') as Element) ?? 0,
+          200,
+          "the menu moved to show the question's end, and stopped at its first line (her money stays in sight)",
+        );
+      } finally {
+        await p.done();
+      }
+      question = { top: 100, bottom: 280 };
+      const q = await mount("mr", planned, true);
+      try {
+        await waitFor(() => q.q('[data-testid="account-history-yes"]'), "the yes button");
+        await settle(100);
+        assert.equal(
+          tops.get(q.q('[data-testid="account-menu"]') as Element) ?? 0,
+          0,
+          "a question that fits: the menu is not moved",
+        );
+      } finally {
+        await q.done();
+      }
+    } finally {
+      proto.getBoundingClientRect = realBox;
+      if (realTop) Object.defineProperty(proto, "scrollTop", realTop);
+      else delete (proto as unknown as Record<string, unknown>)["scrollTop"];
     }
   });
 
