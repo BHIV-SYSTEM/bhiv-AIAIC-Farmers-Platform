@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "farmer-s-friend-dashboard-main/tests/tools/record_her_push6_answers.py (Annapoorna's repository)",
     "route": "GET /view/brief",
-    "at": "2026-12-26T01:43:46+00:00",
+    "at": "2026-12-27T00:25:10+00:00",
     "status": 200,
     "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
     "request": {
@@ -70,7 +70,7 @@
             "lang": "en"
           },
           {
-            "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (635 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+            "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (636 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
             "lang": "en"
           }
         ]
@@ -111,7 +111,7 @@
             "lang": "en"
           },
           {
-            "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (635 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+            "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (636 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
             "lang": "en"
           }
         ]

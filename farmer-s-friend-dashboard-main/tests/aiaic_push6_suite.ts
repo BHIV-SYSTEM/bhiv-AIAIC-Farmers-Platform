@@ -69,8 +69,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(here, "fixtures", "aiaic");
 const APP = path.join(here, "..");
 /** The AIAIC commit push 6's recordings are of (their manifest names it; PS19 holds both): asked again of AIAIC's fix round
- *  of push 6's check (13a0b3fb, 26 Dec 2026), whose storing month and risks answer say more (P6LB-1, P6LB-7, P6LB-8). */
-const AIAIC_COMMIT = "13a0b3fba510d67b2879f137d04acda83591211f";
+ *  of push 6's check (13a0b3fb, 26 Dec 2026), whose storing month and risks answer say more (P6LB-1, P6LB-7, P6LB-8), and
+ *  again of AIAIC's head after push 6's verification (2ff9cb4a, 27 Dec 2026), whose cards call a taluka or block more
+ *  stressed than its district only where CGWB rates it in a worse category (V-5): her Ahilyanagar and Indore briefs. */
+const AIAIC_COMMIT = "2ff9cb4af8ed84437c121d93aed55de1a2b02f5c";
 const LANGS = ["en", "mr", "hi"] as const;
 type Lang = (typeof LANGS)[number];
 

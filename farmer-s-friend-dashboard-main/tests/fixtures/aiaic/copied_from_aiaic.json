@@ -2,13 +2,13 @@
   "what": "Annapoorna's copies of AIAIC's recorded samples: each file named under `files` is AIAIC's file at the commit below, byte for byte as git stores it (the git blob id), under the name Annapoorna's tests read it by. Checked again and copied again for push 6 (after push D2), 12 new copies added. Held by tests/aiaic_copies_suite.ts; never edited by hand; never shown to a farmer.",
   "aiaic": {
     "branch": "push6-in-earlier-look-2026-12-26",
-    "commit": "13a0b3fba510d67b2879f137d04acda83591211f",
-    "committed": "2026-12-26T05:40:18+04:00",
-    "subject": "Push 6's check, fix round 1: her storing month says its figures are the mandi price only and the whole state's, and the risks answer says first that Nashik's water figure hides critical talukas"
+    "commit": "2ff9cb4af8ed84437c121d93aed55de1a2b02f5c",
+    "committed": "2026-12-27T03:48:11+04:00",
+    "subject": "The committed intelligence examples generated again, so their water and crop cards say the V-5 rule"
   },
   "checked": {
-    "at": "2026-12-26T07:15:02+05:30",
-    "by": "push 6: AIAIC's builder (builder 1) copied 41 again from AIAIC 1e32882e (2026-12-25T11:16:19+05:30, the copies named under copied_again); Annapoorna's builder (builder 2) then read every copy again at AIAIC's head then (ade4ddc4), found all 159 equal, and copied 12 new (copied_new) for her start's crops, the risks answer, the Today brief and the crop strip on Weather; push 6 rebuilt in the earlier look (26 Dec 2026): push 6's AIAIC commits cherry-picked onto AIAIC main 25948b18 as the commit above, and every copy read again there by blob id (`git ls-tree -r`): all 171 the same blob as at ade4ddc4ff431e7d9dd1ff90701fc6d37095457c, which the record named before, so nothing was copied again and the record names the commit that carries push 6 onto main; push 6's check, fix round 1 (26 Dec 2026): AIAIC 13a0b3fb says the risks answer's water item first as an average that hides talukas that are not safe (P6LB-8) and recorded its three risks answers again by their own recorder, so those three copies were made again from AIAIC's blob (fix_round); every other copy read again at 13a0b3fb by blob id: the same",
+    "at": "2026-12-27T05:56:52+05:30",
+    "by": "push 6: AIAIC's builder (builder 1) copied 41 again from AIAIC 1e32882e (2026-12-25T11:16:19+05:30, the copies named under copied_again); Annapoorna's builder (builder 2) then read every copy again at AIAIC's head then (ade4ddc4), found all 159 equal, and copied 12 new (copied_new) for her start's crops, the risks answer, the Today brief and the crop strip on Weather; push 6 rebuilt in the earlier look (26 Dec 2026): push 6's AIAIC commits cherry-picked onto AIAIC main 25948b18 as the commit above, and every copy read again there by blob id (`git ls-tree -r`): all 171 the same blob as at ade4ddc4ff431e7d9dd1ff90701fc6d37095457c, which the record named before, so nothing was copied again and the record names the commit that carries push 6 onto main; push 6's check, fix round 1 (26 Dec 2026): AIAIC 13a0b3fb says the risks answer's water item first as an average that hides talukas that are not safe (P6LB-8) and recorded its three risks answers again by their own recorder, so those three copies were made again from AIAIC's blob (fix_round); every other copy read again at 13a0b3fb by blob id: the same; push 6's verification, V-2 round (27 Dec 2026): AIAIC 2ff9cb4a calls a taluka or block more stressed than its district only where CGWB rates it in a worse category (V-5) and recorded its two Hindi answers for Indore soybean again by their own recorder, so the one copy of them here (farmer_advice_soybean_indore_hi_named.json) was made again from AIAIC's blob (fix_round_2); every other copy read again at 2ff9cb4a by blob id: the same",
     "how": "AIAIC's blob ids from `git ls-tree -r` of the commit, Annapoorna's from `git ls-files -s`; a file whose blob differed was written again from AIAIC's blob (`git cat-file`): as CRLF in a Windows working tree where AIAIC's blob holds LF (core.autocrlf stores it as LF again), byte for byte where AIAIC's blob holds CRLF (this folder's .gitattributes keeps that file's bytes); then each blob id read again.",
     "found": {
       "equal_already": 118,
@@ -61,6 +61,34 @@
       },
       "equal": 168,
       "note": "The three are push 6's new copies (copied_new), so the counts of found stay: their blobs there and under files are AIAIC's at 13a0b3fb."
+    },
+    "fix_round_2": {
+      "at": "2026-12-27T05:56:52+05:30",
+      "commit": "2ff9cb4af8ed84437c121d93aed55de1a2b02f5c",
+      "was_commit": "13a0b3fba510d67b2879f137d04acda83591211f",
+      "copied_again": {
+        "farmer_advice_soybean_indore_hi_named.json": {
+          "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_soybean_indore_mp_hi.json",
+          "was_blob": "b91b1f5c1171084f59c9de147ed2c07471161e18",
+          "now_blob": "3936b88765cb34126877e6384a3958d53a184c3b",
+          "leaves_moved": 40,
+          "where": [
+            "_recorded.at",
+            "answer.cards[].read_these_first[] (2)",
+            "answer.cards[].summary.sections[].items[]",
+            "answer.cards[].summary.sections[].items[].data.age_days (5)",
+            "answer.cards[].summary.sections[].items[].lang (2)",
+            "answer.cards[].summary.sections[].items[].priority",
+            "answer.cards[].summary.sections[].items[].text (12)",
+            "answer.cards[].what_we_do_not_know[] (2)",
+            "answer.cards[].why[] (7)",
+            "answer.cards[].why_lead[] (3)",
+            "answer.cards[].why_rest[] (4)"
+          ]
+        }
+      },
+      "equal": 170,
+      "note": "The copy made again was already one of push 6's copies made again (copied_again), so the counts of found stay; its blob there and under files is AIAIC's at 2ff9cb4a. Leaves counted position by position, so a list that lost its first line counts each line after it."
     }
   },
   "copied_again": {
@@ -95,7 +123,7 @@
     "farmer_advice_soybean_indore_hi_named.json": {
       "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_soybean_indore_mp_hi.json",
       "was_blob": "60d633248e6fcff084072d77f6ae0ca0979d7457",
-      "now_blob": "b91b1f5c1171084f59c9de147ed2c07471161e18",
+      "now_blob": "3936b88765cb34126877e6384a3958d53a184c3b",
       "leaves_moved": 109,
       "where": [
         "_recorded.at",
@@ -119,7 +147,8 @@
         "answer.cards[].why[] (17)",
         "answer.cards[].why_lead[] (3)",
         "answer.cards[].why_rest[] (14)"
-      ]
+      ],
+      "copied_again_since": "push 6's verification, V-2 round (27 Dec 2026): copied again from AIAIC 2ff9cb4a (b91b1f5c -> 3936b887; checked.fix_round_2 says which leaves moved); was_blob, leaves_moved and where above are push 6's builder 1's copy of it"
     },
     "location_storage_plan_from_point_operator_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_location/location_storage_plan_from_point_operator_en.sample.json",
@@ -1237,7 +1266,7 @@
     },
     "farmer_advice_soybean_indore_hi_named.json": {
       "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_soybean_indore_mp_hi.json",
-      "blob": "b91b1f5c1171084f59c9de147ed2c07471161e18"
+      "blob": "3936b88765cb34126877e6384a3958d53a184c3b"
     },
     "location_estimate_from_kept_farmer.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_location/location_estimate_from_kept_farmer.sample.json",
@@ -1942,7 +1971,7 @@
       "sale_recording_manifest.json": "AIAIC 44ca2501 (3 Dec 2026), by tests/tools/record_her_sale_answers.py",
       "sell_where_recording_manifest.json": "AIAIC ade4ddc4 (25 Dec 2026), by tests/tools/record_her_sell_where_answers.py: push 6 recorded the 16 scenes again (AIAIC's POST /farmer/sell-where now sets the day's price beside her district's and her state's averages, `price_context`, item 2) and 3 new (Akola, Bhopal and Palghar onion)",
       "transport_recording_manifest.json": "its `files` and `kept_from_an_earlier_server` (AIAIC 4ed3229f, 6 Nov 2026, and 38e83920); its `copied_from_aiaics_tree` (the three Madhya Pradesh district lists) are copies, named under `files` here",
-      "push6_recording_manifest.json": "AIAIC 13a0b3fb (26 Dec 2026), by tests/tools/record_her_push6_answers.py: her storing start month (item 6), the risks to her income (item 7) and her Today brief (item 9); recorded again whole in push 6's check, fix round 1: the start month's record now says its figures are the mandi price only and the whole state's, and what a crop that shrinks loses (P6LB-1, P6LB-7), and the risks answer's water item says first that the district's figure hides talukas that are not safe (P6LB-8); every other field that moved is the run's own (the moment, the days of an evidence's age)"
+      "push6_recording_manifest.json": "AIAIC 2ff9cb4a (27 Dec 2026), by tests/tools/record_her_push6_answers.py: her storing start month (item 6), the risks to her income (item 7) and her Today brief (item 9); recorded again whole in push 6's check, fix round 1 (AIAIC 13a0b3fb: the start month's record says its figures are the mandi price only and the whole state's, and what a crop that shrinks loses, P6LB-1, P6LB-7; the risks answer's water item says first that the district's figure hides talukas that are not safe, P6LB-8), and again in push 6's verification (AIAIC 2ff9cb4a, V-5): the cards' lead in her Ahilyanagar and Indore briefs calls only a worse category more stressed than the district; every other field that moved is the run's own (the moment, the days of an evidence's age)"
     },
     "derived": {
       "derived_mine_report_without_amount.json": "derived from payout_mine_dlite_direct.json, as trade_recording_manifest.json says",
