@@ -1352,7 +1352,15 @@
    "rs_per_q": 5775.5,
    "day": "2026-09-24",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 4,
+   "variety": "Other",
+   "middle": "two_middle",
+   "middle_mandis": [
+    "APMC Lasalgaon",
+    "Lasalgaon(Niphad)"
+   ],
+   "sentence": "Soybean (other variety) at 4 mandis of this district on 2026-09-24: ₹5,776/q, the average of the two middle mandis (APMC Lasalgaon and Lasalgaon(Niphad))."
   },
   "past_years": [
    {
@@ -1401,8 +1409,12 @@
   "sources": [
    {
     "what": "price",
-    "text": "Latest price ₹5,776/q, the middle price across the mandis of Nashik that reported (4), observed 2026-09-24.",
-    "date": "2026-09-24"
+    "text": "Latest price ₹5,776/q, the average of the two middle mandis of Nashik that reported (4): APMC Lasalgaon and Lasalgaon(Niphad), observed 2026-09-24.",
+    "date": "2026-09-24",
+    "names": [
+     "APMC Lasalgaon",
+     "Lasalgaon(Niphad)"
+    ]
    },
    {
     "what": "tariff",

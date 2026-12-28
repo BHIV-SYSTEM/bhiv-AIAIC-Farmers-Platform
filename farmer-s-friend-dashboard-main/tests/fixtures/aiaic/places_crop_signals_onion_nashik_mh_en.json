@@ -2,7 +2,7 @@
  "_recorded": {
   "by": "reports/handover_tools/rerecord_named_answers.py (the app in-process over the working tree, fastapi TestClient)",
   "route": "GET /places/crop-signals",
-  "at": "2026-12-25T05:13:19+00:00",
+  "at": "2026-12-27T21:44:37+00:00",
   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
   "request": {
    "state": "mh",
@@ -28,22 +28,27 @@
     "grain": "district",
     "as_of": "2026-09-24",
     "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
-    "sentence": "Onion at this district's mandis on 2026-09-24: ₹3,940/q, above the usual range for September (2021-2025: ₹1,100 to ₹2,175/q). These days' prices are of the plain grades only; the usual range was built from FAQ and the plain grades.",
+    "sentence": "Onion (Unhali) at 15 mandis of this district on 2026-09-24: ₹3,930/q, the middle one (APMC Chandwad). That is above the usual range for September (2021-2025: ₹1,100 to ₹2,175/q, all varieties). This price is of the plain grades only; the usual range was built from FAQ and the plain grades.",
     "figures": {
-     "price": 3940.0,
+     "price": 3930.0,
      "day": "2026-09-24",
-     "mandis": 16,
+     "mandis": 15,
+     "variety": "Unhali",
+     "kind": "middle_mandi",
+     "mandi_names": [
+      "APMC Chandwad"
+     ],
      "grades": [
+      "other"
+     ],
+     "band_grades": [
+      "faq",
       "other"
      ],
      "where": "above",
      "p25": 1100.0,
      "p75": 2175.0,
-     "years": "2021-2025",
-     "band_grades": [
-      "faq",
-      "other"
-     ]
+     "years": "2021-2025"
     },
     "grain_text": "this district"
    },

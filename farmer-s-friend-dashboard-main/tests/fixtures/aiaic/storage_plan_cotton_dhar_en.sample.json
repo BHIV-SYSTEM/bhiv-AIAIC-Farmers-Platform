@@ -773,7 +773,15 @@
    "rs_per_q": 7500.0,
    "day": "2026-09-25",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 4,
+   "variety": "Without Ginned Cotton",
+   "middle": "two_middle",
+   "middle_mandis": [
+    "Gandhwani APMC",
+    "Kukshi APMC"
+   ],
+   "sentence": "Cotton (Without Ginned Cotton) at 4 mandis of this district on 2026-09-25: ₹7,500/q, the average of the two middle mandis (Gandhwani APMC and Kukshi APMC)."
   },
   "past_years": [
    {
@@ -822,8 +830,12 @@
   "sources": [
    {
     "what": "price",
-    "text": "Latest price ₹7,500/q, the middle price across the mandis of Dhar that reported (4), observed 2026-09-25.",
-    "date": "2026-09-25"
+    "text": "Latest price ₹7,500/q, the average of the two middle mandis of Dhar that reported (4): Gandhwani APMC and Kukshi APMC, observed 2026-09-25.",
+    "date": "2026-09-25",
+    "names": [
+     "Gandhwani APMC",
+     "Kukshi APMC"
+    ]
    },
    {
     "what": "tariff",

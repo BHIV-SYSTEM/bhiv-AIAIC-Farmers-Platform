@@ -1352,7 +1352,15 @@
    "rs_per_q": 5775.5,
    "day": "2026-09-24",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 4,
+   "variety": "Other",
+   "middle": "two_middle",
+   "middle_mandis": [
+    "APMC Lasalgaon",
+    "Lasalgaon(Niphad)"
+   ],
+   "sentence": "24/9/2026 को इस ज़िले में सोयाबीन (अन्य किस्म): ₹5,776/क्विंटल। भाव दर्ज करने वाली मंडियाँ: 4 मंडियाँ; यह बीच की दो मंडियों (Lasalgaon मंडी और Lasalgaon (Niphad) मंडी) के भावों का औसत है।"
   },
   "past_years": [
    {
@@ -1401,8 +1409,12 @@
   "sources": [
    {
     "what": "price",
-    "text": "ताज़ा भाव ₹5,776/क्विंटल, नासिक की रिपोर्ट करने वाली मंडियों (4) का बीच का भाव, 24/9/2026 को दर्ज।",
-    "date": "2026-09-24"
+    "text": "ताज़ा भाव ₹5,776/क्विंटल, नासिक की रिपोर्ट करने वाली मंडियों (4) में बीच की दो मंडियों (Lasalgaon मंडी और Lasalgaon (Niphad) मंडी) के भावों का औसत, 24/9/2026 को दर्ज।",
+    "date": "2026-09-24",
+    "names": [
+     "Lasalgaon मंडी",
+     "Lasalgaon (Niphad) मंडी"
+    ]
    },
    {
     "what": "tariff",

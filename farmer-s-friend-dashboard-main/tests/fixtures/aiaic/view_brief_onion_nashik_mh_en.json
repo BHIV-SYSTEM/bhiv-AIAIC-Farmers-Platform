@@ -2,7 +2,7 @@
  "_recorded": {
   "by": "reports/handover_tools/rerecord_named_answers.py (the app in-process over the working tree, fastapi TestClient)",
   "route": "GET /view/brief",
-  "at": "2026-12-25T05:10:32+00:00",
+  "at": "2026-12-27T21:44:37+00:00",
   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
   "request": {
    "state": "mh",
@@ -93,7 +93,7 @@
       "lang": "en"
      },
      {
-      "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (634 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+      "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (637 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
       "lang": "en"
      },
      {
@@ -231,7 +231,7 @@
       "lang": "en"
      },
      {
-      "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (634 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+      "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (637 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
       "lang": "en"
      }
     ]
@@ -268,7 +268,7 @@
       "lang": "en"
      },
      {
-      "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (634 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
+      "text": "AGE OF THE EVIDENCE: 'Central Ground Water Board — Dynamic Ground Water Resources / assessment categories' was observed on 2025-03-31 — about 1.7 years ago (637 days). It is the newest assessment this answer could use at the date it was judged, and it is used for that reason, not because it is current. Conditions may have changed since. Check locally before acting on this. The confidence shown was judged as of 2025-03-31, when this evidence was 0 days old, not at today's date.",
       "lang": "en"
      }
     ]
@@ -284,11 +284,19 @@
    "available": true,
    "day": "2026-09-24",
    "age_days": 5,
-   "price": 3940.0,
+   "price": 3930.0,
    "unit": "INR_per_quintal",
-   "reading": "The district's price on 2026-09-24, ₹3,940/q, is above the usual range for September in 2021-2025 (₹1,100 to ₹2,175/q).",
-   "band_note": "These days' prices are of the plain grades only; the usual range for September was built from FAQ and the plain grades.",
-   "left_out_note": null,
+   "mandis": 15,
+   "variety": "Unhali",
+   "kind": "middle_mandi",
+   "mandi_names": [
+    "APMC Chandwad"
+   ],
+   "sentence": "Onion (Unhali) at 15 mandis of this district on 2026-09-24: ₹3,930/q, the middle one (APMC Chandwad).",
+   "reading": "That is above the usual range for September (2021-2025: ₹1,100 to ₹2,175/q, all varieties). This price is of the plain grades only; the usual range was built from FAQ and the plain grades.",
+   "band_note": null,
+   "where": "above",
+   "days": 7,
    "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)"
   },
   "crop_indications": [
@@ -299,22 +307,27 @@
     "grain": "district",
     "as_of": "2026-09-24",
     "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
-    "sentence": "Onion at this district's mandis on 2026-09-24: ₹3,940/q, above the usual range for September (2021-2025: ₹1,100 to ₹2,175/q). These days' prices are of the plain grades only; the usual range was built from FAQ and the plain grades.",
+    "sentence": "Onion (Unhali) at 15 mandis of this district on 2026-09-24: ₹3,930/q, the middle one (APMC Chandwad). That is above the usual range for September (2021-2025: ₹1,100 to ₹2,175/q, all varieties). This price is of the plain grades only; the usual range was built from FAQ and the plain grades.",
     "figures": {
-     "price": 3940.0,
+     "price": 3930.0,
      "day": "2026-09-24",
-     "mandis": 16,
+     "mandis": 15,
+     "variety": "Unhali",
+     "kind": "middle_mandi",
+     "mandi_names": [
+      "APMC Chandwad"
+     ],
      "grades": [
+      "other"
+     ],
+     "band_grades": [
+      "faq",
       "other"
      ],
      "where": "above",
      "p25": 1100.0,
      "p75": 2175.0,
-     "years": "2021-2025",
-     "band_grades": [
-      "faq",
-      "other"
-     ]
+     "years": "2021-2025"
     },
     "grain_text": "this district"
    },
