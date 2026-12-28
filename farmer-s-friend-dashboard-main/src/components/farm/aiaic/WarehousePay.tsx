@@ -225,7 +225,11 @@ export function SumLines({
         <p data-testid={`${testid}-storage`}>
           {t("aiaic.wpay.sum.storage", {
             amount: rupees(sum.storage_inr),
-            fee: feeWords(t, fee),
+            // the rate as a multiplier: a bag's weight is said once, with the quantity (the walk's critique, round 1)
+            fee:
+              unit === "bag"
+                ? t("aiaic.wpay.fee.bag_plain", { rate: rupees(fee.rate_inr) })
+                : feeWords(t, fee),
             quantity: q,
             months: monthsWords(t, sum.months),
           })}
@@ -388,7 +392,7 @@ function HerWords({
   const fn = useServerFn(sayOfMyWarehousePayment);
   const press = usePress();
   const key = useKeyForPress();
-  const [asking, setAsking] = useState<null | "problem" | "cancel">(null);
+  const [asking, setAsking] = useState<null | "deposited" | "problem" | "cancel">(null);
   const [busy, setBusy] = useState(false);
   const [refusal, setRefusal] = useState<AiaicProblem | null>(null);
   const [said, setSaid] = useState(false);
@@ -443,12 +447,40 @@ function HerWords({
           {say(refusal)}
         </p>
       ) : null}
-      {can.deposited ? (
+      {can.deposited && asking === "deposited" ? (
+        // ASKED ONCE MORE (the walk's critique, round 1): her word cannot be said twice and lets AIAIC's team pay the
+        // warehouse, so it is sent only once she says her crop is there
+        <div className="space-y-2" data-testid={`${testid}-deposited-ask`}>
+          <p className="text-base font-bold text-foreground">
+            {t("aiaic.wpay.word.deposited_ask")}
+          </p>
+          <p className="text-sm text-muted-foreground">{t("aiaic.wpay.word.deposited_note")}</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void send("deposited")}
+              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground disabled:opacity-60"
+              data-testid={`${testid}-deposited-yes`}
+            >
+              {t("aiaic.wpay.word.deposited_yes")}
+            </button>
+            <button
+              type="button"
+              onClick={() => setAsking(null)}
+              className={button}
+              data-testid={`${testid}-deposited-no`}
+            >
+              {t("aiaic.wpay.word.not_yet")}
+            </button>
+          </div>
+        </div>
+      ) : can.deposited && asking === null ? (
         <div className="space-y-1">
           <button
             type="button"
             disabled={busy}
-            onClick={() => void send("deposited")}
+            onClick={() => setAsking("deposited")}
             className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-base font-extrabold text-primary-foreground disabled:opacity-60"
             data-testid={`${testid}-deposited`}
           >
@@ -512,7 +544,7 @@ function HerWords({
             </button>
           </div>
         </div>
-      ) : (
+      ) : asking === "deposited" ? null : (
         <div className="flex flex-wrap gap-2">
           {can.problem ? (
             <button

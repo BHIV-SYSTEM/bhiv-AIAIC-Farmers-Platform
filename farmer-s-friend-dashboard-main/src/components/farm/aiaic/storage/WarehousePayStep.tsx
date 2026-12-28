@@ -540,7 +540,7 @@ function PayFlow({
         <ChoiceStep<number>
           label={t("aiaic.wpay.months.ask")}
           testid="store-wpay-months"
-          className="grid grid-cols-2 gap-2 min-[350px]:grid-cols-3"
+          className="grid grid-cols-2 gap-2 sm:grid-cols-3"
           choices={months.map((n) => ({
             value: n,
             label: monthsWords(t, n),

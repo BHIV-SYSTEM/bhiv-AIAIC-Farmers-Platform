@@ -1157,12 +1157,31 @@ function suite(app: App, window: Window & typeof globalThis) {
         text(dep.parentElement).includes(words("mr", "aiaic.wpay.word.deposited_note")),
         "what it does",
       );
+      // ASKED ONCE MORE (the walk's critique, round 1): her word cannot be said twice and lets AIAIC's team pay the
+      // warehouse, so nothing is sent until she says her crop is there; Not yet closes the question and sends nothing
+      const sentWords = () => world.sent.filter((s) => s.name === "sayOfMyWarehousePayment");
+      await tap(dep, "I deposited it");
+      const ask = await waitFor(
+        () => p.q('[data-testid="wpay-receipt-deposited-ask"]'),
+        "asked once more",
+      );
+      ok(text(ask).includes(words("mr", "aiaic.wpay.word.deposited_ask")), text(ask));
+      assert.equal(sentWords().length, 0, "nothing sent on the first tap");
+      await tap(p.q('[data-testid="wpay-receipt-deposited-no"]'), "Not yet");
+      ok(!p.q('[data-testid="wpay-receipt-deposited-ask"]'), "Not yet closes the question");
+      assert.equal(sentWords().length, 0, "and sends nothing");
+      await tap(p.q('[data-testid="wpay-receipt-deposited"]'), "I deposited it, again");
+      const yes = await waitFor(
+        () => p.q('[data-testid="wpay-receipt-deposited-yes"]'),
+        "Yes, it is there",
+      );
+      assert.equal(text(yes), words("mr", "aiaic.wpay.word.deposited_yes"));
       await act(async () => {
-        (dep as HTMLButtonElement).click();
-        (dep as HTMLButtonElement).click();
+        (yes as HTMLButtonElement).click();
+        (yes as HTMLButtonElement).click();
       });
       await settle(150);
-      const words1 = world.sent.filter((s) => s.name === "sayOfMyWarehousePayment");
+      const words1 = sentWords();
       assert.equal(words1.length, 1, "one press, one request");
       assert.equal(words1[0]?.data["word"], "deposited");
       const steps = p.all("[data-step]").map((s) => s.getAttribute("data-step"));
@@ -1463,6 +1482,71 @@ function suite(app: App, window: Window & typeof globalThis) {
       !/[^\n]*\bcan_report\b/.test(sourceOf("src/components/farm/aiaic/WarehousePay.tsx")),
       "no can_report",
     );
+  });
+
+  test("WP14 the walk's critique, round 1: the months in two columns on a phone, so no word breaks", async () => {
+    resetWorld();
+    const p = await step("en");
+    try {
+      await openFold(p);
+      await tap(
+        await waitFor(() => p.q(`[data-testid="store-wpay-warehouse-${GODAVARI}"]`), "Godavari"),
+        "Godavari",
+      );
+      const months = await waitFor(() => p.q('[data-testid="store-wpay-months"]'), "the months");
+      const cls = months.className.split(/\s+/);
+      ok(
+        cls.includes("grid-cols-2") && cls.includes("sm:grid-cols-3"),
+        `two columns: ${months.className}`,
+      );
+      ok(!cls.some((c) => /^min-\[\d+px\]:grid-cols-3$/.test(c)), "never three on a phone");
+    } finally {
+      await p.done();
+    }
+  });
+
+  test("WP15 the walk's critique, round 1: her record's line names it a record of its day", async () => {
+    resetWorld();
+    assert.equal(words("en", "aiaic.wpay.receipt.ref"), "Record of {day}, AIAIC reference");
+    for (const lang of LANGS) {
+      const r = await mount(lang, () => h(Holder, { start: receiptOf(PAY_BAGS) }));
+      try {
+        const line = await waitFor(() => r.q('[data-testid="wpay-receipt-ref"]'), "the reference");
+        assert.equal(
+          text(line.parentElement),
+          `${fill(lang, "aiaic.wpay.receipt.ref", { day: "2026-12-28" })} ${text(line)}`,
+          `${lang}: a record of its day`,
+        );
+      } finally {
+        await r.done();
+      }
+    }
+  });
+
+  test("WP16 the walk's critique, round 1: a per-bag warehouse's storage line says the bag's weight once", async () => {
+    resetWorld();
+    for (const lang of LANGS) {
+      const r = await mount(lang, () => h(Holder, { start: receiptOf(PAY_BAGS) }));
+      try {
+        assert.equal(
+          text(
+            await waitFor(
+              () => r.q('[data-testid="wpay-receipt-parts-storage"]'),
+              "the storage line",
+            ),
+          ),
+          fill(lang, "aiaic.wpay.sum.storage", {
+            amount: "₹160",
+            fee: fill(lang, "aiaic.wpay.fee.bag_plain", { rate: "₹4" }),
+            quantity: fill(lang, "aiaic.wpay.bags", { n: "20", kg: "50" }),
+            months: fill(lang, "aiaic.wpay.months.n", { n: 2 }),
+          }),
+          `${lang}: the bag's weight said once`,
+        );
+      } finally {
+        await r.done();
+      }
+    }
   });
 
   return learn;

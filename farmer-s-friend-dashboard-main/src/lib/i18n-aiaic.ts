@@ -2168,7 +2168,7 @@ export const AIAIC_EN: Dict = {
     "AIAIC holds your payment for the warehouse. Your record is below, and on your Payments page.",
   "aiaic.wpay.to_payments": "Open your Payments page",
   "aiaic.wpay.receipt.title": "AIAIC's record of your payment",
-  "aiaic.wpay.receipt.ref": "Of {day}, AIAIC reference",
+  "aiaic.wpay.receipt.ref": "Record of {day}, AIAIC reference",
   "aiaic.wpay.receipt.what": "{crop} · {quantity} · {months}",
   "aiaic.wpay.receipt.not_theirs":
     "This is AIAIC's record, not the warehouse's receipt: keep the warehouse's own receipt for your crop.",
@@ -2197,6 +2197,9 @@ export const AIAIC_EN: Dict = {
   "aiaic.wpay.word.deposited": "I deposited it",
   "aiaic.wpay.word.deposited_note":
     "Press it only once your crop is at the warehouse: your word lets AIAIC's team pay the warehouse.",
+  "aiaic.wpay.word.deposited_ask": "Is your crop at the warehouse now?",
+  "aiaic.wpay.word.deposited_yes": "Yes, it is there",
+  "aiaic.wpay.word.not_yet": "Not yet",
   "aiaic.wpay.word.problem": "There is a problem",
   "aiaic.wpay.word.problem_ask": "What is the problem?",
   "aiaic.wpay.word.problem_paid": "The warehouse is already paid: AIAIC's team reads what you say.",
@@ -4371,7 +4374,7 @@ export const AIAIC_MR: Dict = {
     "AIAIC तुमचे पैसे गोदामासाठी राखून ठेवते. तुमची नोंद खाली आहे, आणि तुमच्या पेमेंट पानावरही.",
   "aiaic.wpay.to_payments": "तुमचे पेमेंट पान उघडा",
   "aiaic.wpay.receipt.title": "तुमच्या पैशांची AIAIC कडील नोंद",
-  "aiaic.wpay.receipt.ref": "{day} ची, AIAIC संदर्भ",
+  "aiaic.wpay.receipt.ref": "{day} ची नोंद, AIAIC संदर्भ",
   "aiaic.wpay.receipt.what": "{crop} · {quantity} · {months}",
   "aiaic.wpay.receipt.not_theirs":
     "ही AIAIC ची नोंद आहे, गोदामाची पावती नाही: तुमच्या मालासाठी गोदामाची स्वतःची पावती जपून ठेवा.",
@@ -4399,6 +4402,9 @@ export const AIAIC_MR: Dict = {
   "aiaic.wpay.word.deposited": "मी माल ठेवला",
   "aiaic.wpay.word.deposited_note":
     "माल गोदामात पोहोचल्यावरच दाबा: तुमच्या सांगण्यावर AIAIC ची टीम गोदामाला पैसे देऊ शकते.",
+  "aiaic.wpay.word.deposited_ask": "तुमचा माल आता गोदामात आहे का?",
+  "aiaic.wpay.word.deposited_yes": "होय, माल तिथे आहे",
+  "aiaic.wpay.word.not_yet": "अजून नाही",
   "aiaic.wpay.word.problem": "अडचण आहे",
   "aiaic.wpay.word.problem_ask": "काय अडचण आहे?",
   "aiaic.wpay.word.problem_paid":
@@ -6563,7 +6569,7 @@ export const AIAIC_HI: Dict = {
     "AIAIC आपका भुगतान गोदाम के लिए रोककर रखता है। आपका ब्योरा नीचे है, और आपके भुगतान पेज पर भी।",
   "aiaic.wpay.to_payments": "अपना भुगतान पेज खोलें",
   "aiaic.wpay.receipt.title": "आपके भुगतान का AIAIC के पास का ब्योरा",
-  "aiaic.wpay.receipt.ref": "{day} का, AIAIC संदर्भ",
+  "aiaic.wpay.receipt.ref": "{day} का ब्योरा, AIAIC संदर्भ",
   "aiaic.wpay.receipt.what": "{crop} · {quantity} · {months}",
   "aiaic.wpay.receipt.not_theirs":
     "यह AIAIC का ब्योरा है, गोदाम की रसीद नहीं: अपनी फ़सल के लिए गोदाम की अपनी रसीद संभालकर रखें।",
@@ -6590,6 +6596,9 @@ export const AIAIC_HI: Dict = {
   "aiaic.wpay.word.deposited": "मैंने माल जमा किया",
   "aiaic.wpay.word.deposited_note":
     "माल गोदाम में पहुँचने पर ही दबाएँ: आपके बताने पर AIAIC की टीम गोदाम को भुगतान कर सकती है।",
+  "aiaic.wpay.word.deposited_ask": "क्या आपका माल अभी गोदाम में है?",
+  "aiaic.wpay.word.deposited_yes": "हाँ, माल वहाँ है",
+  "aiaic.wpay.word.not_yet": "अभी नहीं",
   "aiaic.wpay.word.problem": "समस्या है",
   "aiaic.wpay.word.problem_ask": "क्या समस्या है?",
   "aiaic.wpay.word.problem_paid":
