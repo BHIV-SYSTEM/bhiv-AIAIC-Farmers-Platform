@@ -628,9 +628,10 @@ test("S17 a Marathi or Hindi page: the frame says no English word; the check its
     // one price of the day names the two middle mandis; a mandi with no Devanagari name held keeps its published
     // letters, the names rule, until a named source gives one)
     const names = new Set(
-      ((plan as { card?: { price?: { middle_mandis?: string[] } } }).card?.price?.middle_mandis ?? []).flatMap(
-        (n) => n.match(/[A-Za-z]{2,}/g) ?? [],
-      ),
+      (
+        (plan as { card?: { price?: { middle_mandis?: string[] } } }).card?.price?.middle_mandis ??
+        []
+      ).flatMap((n) => n.match(/[A-Za-z]{2,}/g) ?? []),
     );
     const head = partOf(html, "store-verdict", "store-prices");
     for (const text of textsOf(head))
