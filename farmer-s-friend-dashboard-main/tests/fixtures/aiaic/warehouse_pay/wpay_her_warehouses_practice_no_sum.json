@@ -1,0 +1,138 @@
+{
+  "_recorded": {
+    "by": "reports/handover_tools/record_warehouse_pay_answers.py",
+    "route": "GET /farmer/trade/warehouses",
+    "at": "2026-12-28T17:59:57+00:00",
+    "status": 200,
+    "request": {
+      "params": {}
+    },
+    "note": "A real answer of the real route on a *_test database, in the workspace rec-wpay: a practice farmer and practice warehouses (rehearsal data: no money moves), and a real farmer and a real warehouse whose payments are refused (the owner's switch off, then the go-live items); no gateway is asked. Replayed by the web tests, never edited by hand."
+  },
+  "answer": {
+    "practice": true,
+    "practice_said": {
+      "en": "Practice: no money moves.",
+      "mr": "सराव: पैसे हलत नाहीत.",
+      "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+    },
+    "real_open": false,
+    "why_not": null,
+    "warehouses": [
+      {
+        "user_id": "31b09c46-ddab-4abf-be92-2d4b5133c07a",
+        "display_name": "Godavari Practice Godown",
+        "state": "maharashtra",
+        "district": "Nashik",
+        "practice": true,
+        "terms": {
+          "terms_id": "wht_3179314157ae62500e4c",
+          "wdra": {
+            "name": "Agrobaba Producer Company Limited",
+            "said": "in_aiaics_copy",
+            "found": true,
+            "state": "maharashtra",
+            "wh_id": "4585892",
+            "status": "active",
+            "district": "Ahilyanagar",
+            "list_date": "2026-10-21",
+            "valid_upto": "2031-10-08",
+            "valid_today": true
+          },
+          "fee": {
+            "rate_inr": 5.25,
+            "unit": "quintal",
+            "bag_kg": null,
+            "handling_inr": 2.0,
+            "handling_stated": true,
+            "charged_when": "monthly",
+            "stated_how": "tariff_card",
+            "stated_on": "2026-12-26"
+          },
+          "practice": true,
+          "recorded_at": "2026-12-28T17:59:57.000648+00:00"
+        },
+        "sum": null,
+        "sum_why": "quantity_and_months_not_given",
+        "can_pay": true,
+        "why_not": null
+      },
+      {
+        "user_id": "9a94e116-bb20-4a8c-bd33-8463744baef3",
+        "display_name": "Second Practice Godown",
+        "state": "maharashtra",
+        "district": "Pune",
+        "practice": true,
+        "terms": {
+          "terms_id": "wht_ae5d15994cf0e01c829c",
+          "wdra": {
+            "said": "not_in_aiaics_copy",
+            "found": false,
+            "wh_id": "4242",
+            "list_date": "2026-10-21"
+          },
+          "fee": {
+            "rate_inr": 4.0,
+            "unit": "bag",
+            "bag_kg": 50,
+            "handling_inr": null,
+            "handling_stated": false,
+            "charged_when": "at_withdrawal",
+            "stated_how": "written_word",
+            "stated_on": "2026-12-26"
+          },
+          "practice": true,
+          "recorded_at": "2026-12-28T17:59:57.142576+00:00"
+        },
+        "sum": null,
+        "sum_why": "quantity_and_months_not_given",
+        "can_pay": true,
+        "why_not": null
+      }
+    ],
+    "notice": {
+      "version": "wpn-881fe2ca548e",
+      "en": [
+        "Paying a warehouse through AIAIC: your consent",
+        "You pay this warehouse's own storage fee, as the warehouse stated it to AIAIC: its rate for your quantity and the months you choose, and its handling charge when it states one. AIAIC adds nothing to it.",
+        "Pay only what you can afford. You can choose fewer months, or pay the warehouse yourself, as you do today.",
+        "AIAIC holds your payment for the warehouse, and pays the warehouse only after your deposit there is recorded and confirmed by you or by a person at AIAIC.",
+        "Until the warehouse is paid you can cancel, and your money comes back to you. If something is wrong, press \"There is a problem\": the warehouse is not paid until a person at AIAIC settles it.",
+        "AIAIC's record of your payment is not the warehouse's receipt: keep the warehouse's own receipt for your produce.",
+        "For this payment AIAIC keeps the warehouse, your crop, the quantity, the months and the amount. The warehouse sees your AIAIC reference, the crop and the quantity, never your contact number.",
+        "Questions or a complaint: not named yet."
+      ],
+      "mr": [
+        "AIAIC मार्फत गोदामाला पैसे देणे: तुमची संमती",
+        "तुम्ही या गोदामाचे स्वतःचे साठवणूक शुल्क भरता, गोदामाने AIAIC ला सांगितले तसे: तुमच्या मालाच्या प्रमाणासाठी आणि तुम्ही निवडलेल्या महिन्यांसाठी त्याचा दर, आणि गोदामाने हाताळणी शुल्क सांगितले असल्यास ते. AIAIC त्यात काहीही जोडत नाही.",
+        "तुम्हाला परवडेल तेवढेच भरा. तुम्ही कमी महिने निवडू शकता, किंवा आजवर करता तसे गोदामाला स्वतः पैसे देऊ शकता.",
+        "AIAIC तुमचे पैसे गोदामासाठी राखून ठेवते, आणि तुमचा माल तिथे जमा झाल्याची नोंद होऊन तुम्ही किंवा AIAIC च्या व्यक्तीने त्याची खात्री केल्यावरच गोदामाला पैसे देते.",
+        "गोदामाला पैसे दिले जाईपर्यंत तुम्ही रद्द करू शकता, आणि तुमचे पैसे तुम्हाला परत मिळतात. काही चुकले असल्यास \"अडचण आहे\" दाबा: AIAIC ची व्यक्ती ती सोडवेपर्यंत गोदामाला पैसे दिले जात नाहीत.",
+        "AIAIC कडील तुमच्या पैशांची नोंद ही गोदामाची पावती नाही: तुमच्या मालासाठी गोदामाची स्वतःची पावती जपून ठेवा.",
+        "या पैशांसाठी AIAIC गोदाम, तुमचे पीक, प्रमाण, महिने आणि रक्कम एवढेच ठेवते. गोदामाला तुमचा AIAIC संदर्भ, पीक आणि प्रमाण दिसते, तुमचा संपर्क क्रमांक कधीही नाही.",
+        "प्रश्न किंवा तक्रार: अजून ठरलेले नाही."
+      ],
+      "hi": [
+        "AIAIC के ज़रिए गोदाम को भुगतान: आपकी सहमति",
+        "आप इस गोदाम का अपना भंडारण शुल्क चुकाते हैं, जैसा गोदाम ने AIAIC को बताया: आपकी मात्रा और आपके चुने महीनों के लिए उसकी दर, और गोदाम ने बताया हो तो माल संभालने का उसका शुल्क। AIAIC उसमें कुछ नहीं जोड़ता।",
+        "उतना ही चुकाएँ जितना आप दे सकें। आप कम महीने चुन सकते हैं, या आज की तरह गोदाम को खुद पैसे दे सकते हैं।",
+        "AIAIC आपका भुगतान गोदाम के लिए रोककर रखता है, और वहाँ आपका माल जमा होने की बात दर्ज होने और आपके या AIAIC के किसी व्यक्ति के उसकी पुष्टि करने के बाद ही गोदाम को पैसे देता है।",
+        "गोदाम को पैसे दिए जाने तक आप रद्द कर सकते हैं, और आपका पैसा आपको वापस मिलता है। कुछ गलत हो तो \"समस्या है\" दबाएँ: AIAIC का व्यक्ति उसे सुलझाए तब तक गोदाम को पैसे नहीं दिए जाते।",
+        "AIAIC के पास आपके भुगतान का ब्योरा गोदाम की रसीद नहीं है: अपने माल के लिए गोदाम की अपनी रसीद संभालकर रखें।",
+        "इस भुगतान के लिए AIAIC केवल गोदाम, आपकी फ़सल, मात्रा, महीने और राशि रखता है। गोदाम को आपका AIAIC संदर्भ, फ़सल और मात्रा दिखती है, आपका संपर्क क्रमांक कभी नहीं।",
+        "प्रश्न या शिकायत: अभी तय नहीं।"
+      ]
+    },
+    "months_max": 12,
+    "commission_words": "commission_not_set",
+    "tax_words": "no_tax_line",
+    "trace": {
+      "request_id": "eaf660299aba420eb9d0f57d64f4d96a",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

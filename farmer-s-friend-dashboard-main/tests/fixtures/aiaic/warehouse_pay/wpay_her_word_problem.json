@@ -1,0 +1,124 @@
+{
+  "_recorded": {
+    "by": "reports/handover_tools/record_warehouse_pay_answers.py",
+    "route": "POST /farmer/trade/warehouse-payments/{payment_id}/word",
+    "at": "2026-12-28T18:00:04+00:00",
+    "status": 200,
+    "request": {
+      "body": {
+        "word": "problem",
+        "kind": "fee_differs"
+      }
+    },
+    "note": "A real answer of the real route on a *_test database, in the workspace rec-wpay: a practice farmer and practice warehouses (rehearsal data: no money moves), and a real farmer and a real warehouse whose payments are refused (the owner's switch off, then the go-live items); no gateway is asked. Replayed by the web tests, never edited by hand."
+  },
+  "answer": {
+    "payment": {
+      "payment_id": "wpy_c80173afcfe092eb43ea",
+      "ref": "6489 1882",
+      "crop": "onion",
+      "quantity": 20.0,
+      "unit": "bag",
+      "bag_kg": 50,
+      "months": 2,
+      "status": "held",
+      "steps": {
+        "paid": {
+          "at": "2026-12-28T18:00:04.691068+00:00",
+          "by": "farmer"
+        },
+        "deposit": {
+          "at": "2026-12-28T18:00:04.758868+00:00",
+          "by": "team",
+          "quantity": 20.0
+        },
+        "her_word": null,
+        "confirmed": {
+          "at": "2026-12-28T18:00:04.758868+00:00",
+          "by": "team"
+        },
+        "paid_to_warehouse": null,
+        "cancelled": null
+      },
+      "problem": {
+        "at": "2026-12-28T18:00:04.829976+00:00",
+        "kind": "fee_differs",
+        "settled_at": null,
+        "open": true
+      },
+      "practice": true,
+      "practice_said": {
+        "en": "Practice: no money moves.",
+        "mr": "सराव: पैसे हलत नाहीत.",
+        "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+      },
+      "created_at": "2026-12-28T18:00:04.691068+00:00",
+      "warehouse": {
+        "user_id": "9a94e116-bb20-4a8c-bd33-8463744baef3",
+        "display_name": "Second Practice Godown",
+        "state": "maharashtra",
+        "district": "Pune"
+      },
+      "wdra": {
+        "said": "not_in_aiaics_copy",
+        "found": false,
+        "wh_id": "4242",
+        "list_date": "2026-10-21"
+      },
+      "fee": {
+        "rate_inr": 4.0,
+        "unit": "bag",
+        "bag_kg": 50,
+        "handling_inr": null,
+        "handling_stated": false,
+        "charged_when": "at_withdrawal",
+        "stated_how": "written_word",
+        "stated_on": "2026-12-26"
+      },
+      "amount_inr": 160.0,
+      "parts": {
+        "quantity": 20.0,
+        "months": 2,
+        "storage_inr": 160.0,
+        "handling_inr": null,
+        "handling_stated": false,
+        "amount_inr": 160.0,
+        "commission": null,
+        "commission_words": "commission_not_set",
+        "tax_words": "no_tax_line"
+      },
+      "can": {
+        "deposited": true,
+        "problem": true,
+        "cancel": true
+      },
+      "receipt": {
+        "is": "practice_record",
+        "not_the_warehouse_receipt": true,
+        "said": {
+          "en": "This is not a payment: pay the warehouse yourself, as you do today.",
+          "mr": "हे पैसे देणे नाही: आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+          "hi": "यह भुगतान नहीं है: आज की तरह गोदाम को पैसे खुद दें।"
+        }
+      },
+      "consent": {
+        "notice_version": "wpn-881fe2ca548e",
+        "read_in": "mr",
+        "at": "2026-12-28T18:00:04.691068+00:00"
+      }
+    },
+    "practice_said": {
+      "en": "Practice: no money moves.",
+      "mr": "सराव: पैसे हलत नाहीत.",
+      "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+    },
+    "trace": {
+      "request_id": "73445b49649d4b1ba3ffcc38d0f6e75d",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

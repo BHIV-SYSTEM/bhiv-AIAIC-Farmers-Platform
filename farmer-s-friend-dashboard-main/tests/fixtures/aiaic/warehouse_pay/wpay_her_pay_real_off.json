@@ -1,0 +1,31 @@
+{
+  "_recorded": {
+    "by": "reports/handover_tools/record_warehouse_pay_answers.py",
+    "route": "POST /farmer/trade/warehouse-payments",
+    "at": "2026-12-28T18:00:05+00:00",
+    "status": 409,
+    "request": {
+      "body": {
+        "warehouse_user_id": "fab2bb8c-7a57-48d1-858e-490f0485d7b1",
+        "crop": "onion",
+        "quantity": 10,
+        "months": 1,
+        "agreed": true,
+        "notice_version": "wpn-881fe2ca548e",
+        "read_in": "mr"
+      }
+    },
+    "note": "A real answer of the real route on a *_test database, in the workspace rec-wpay: a practice farmer and practice warehouses (rehearsal data: no money moves), and a real farmer and a real warehouse whose payments are refused (the owner's switch off, then the go-live items); no gateway is asked. Replayed by the web tests, never edited by hand."
+  },
+  "answer": {
+    "detail": {
+      "reason_code": "warehouse_payments_off",
+      "message": "AIAIC does not take or send warehouse money on this server yet: only practice runs. Pay the warehouse yourself, as you do today. Nothing was kept.",
+      "practice_said": {
+        "en": "Practice: no money moves.",
+        "mr": "सराव: पैसे हलत नाहीत.",
+        "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+      }
+    }
+  }
+}

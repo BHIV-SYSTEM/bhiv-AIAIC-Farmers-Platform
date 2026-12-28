@@ -2434,6 +2434,8 @@ test("S42 nothing new carries a gendered word, and every control of the page is 
     "src/components/farm/aiaic/storage/ColdStoresPanel.tsx",
     // push 6 (item 6, 25 Dec 2026): the storing month's panel
     "src/components/farm/aiaic/storage/StartMonthPanel.tsx",
+    // push 10 (28 Dec 2026): the step that pays the warehouse, after the answer
+    "src/components/farm/aiaic/storage/WarehousePayStep.tsx",
     "src/components/farm/aiaic/storage/storage-chart.ts",
     // the step kit the steps are drawn with (R2-3 lane A, 12 Nov 2026)
     "src/components/farm/aiaic/kit/StepFlow.tsx",

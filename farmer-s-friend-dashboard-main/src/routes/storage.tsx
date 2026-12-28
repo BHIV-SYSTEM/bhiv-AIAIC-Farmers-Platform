@@ -12,6 +12,7 @@ import {
   PlanFailed,
   StorageAnswer,
 } from "@/components/farm/aiaic/storage/StorageAnswer";
+import { WarehousePayStep } from "@/components/farm/aiaic/storage/WarehousePayStep";
 import {
   CropStep,
   PlaceStep,
@@ -382,6 +383,16 @@ function StorageFlow() {
           startMonth={startMonth}
           onStartMonth={setStartMonth}
           reading={plan.isFetching && plan.isPlaceholderData}
+        />
+      ) : null}
+      {/* PAY THE WAREHOUSE THROUGH AIAIC (push 10): after the answer, never before it, for a signed-in farmer; nothing
+          of it reaches the plan's request */}
+      {step === "answer" && answer ? (
+        <WarehousePayStep
+          crop={crop}
+          cropShown={cropLine}
+          district={region}
+          quantityQ={typeof quantity === "number" ? quantity : null}
         />
       ) : null}
     </div>

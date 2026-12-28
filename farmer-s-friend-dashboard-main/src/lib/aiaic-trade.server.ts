@@ -101,6 +101,15 @@ import {
 import { buildKind, demoStoreAllowed } from "./demo-store.server";
 import type { Lang } from "./i18n";
 import { isTimeout, outsideFetch } from "./outside-call.server";
+import {
+  wpayMineOf,
+  wpayOfferedOf,
+  wpayPaidOf,
+  wpayRefusalOf,
+  type WpayMine,
+  type WpayOfferedForScreen,
+  type WpayPaid,
+} from "./aiaic-wpay";
 
 export const USERNAME_ENV = "AIAIC_FARMER_USERNAME";
 export const PASSWORD_ENV = "AIAIC_FARMER_PASSWORD";
@@ -1082,6 +1091,131 @@ export async function tradeHistoryPlan(): Promise<AiaicResult<HistoryPlan>> {
 export async function deleteTradeHistory(key: string): Promise<AiaicResult<HistoryErased>> {
   const r = await write<unknown>("/farmer/trade/history/erase", key, {});
   return r.ok ? { ok: true, data: historyErasedOf(r.data) } : r;
+}
+
+// ------------------------------ her payment of a warehouse's own fee (push 10, 28 Dec 2026; AIAIC's contract 17af)
+
+/** The districts of the warehouses her screen names, in her language (AIAIC's own list): only those, never the whole
+ *  list; a district AIAIC names in no language is shown as AIAIC wrote it. */
+async function districtsNamed(lang: string, districts: (string | null)[]) {
+  const wanted = [...new Set(districts.filter((d): d is string => Boolean(d)))];
+  const out: Record<string, string> = {};
+  if (!wanted.length) return out;
+  const all = { ...(await districtNamesOf("mp", lang)), ...(await districtNamesOf("mh", lang)) };
+  for (const d of wanted) {
+    const named = all[d] ?? all[d.toLowerCase()];
+    if (named) out[d] = named;
+  }
+  return out;
+}
+
+/**
+ * THE WAREHOUSES SHE CAN PAY THROUGH AIAIC (`GET /farmer/trade/warehouses`): read under her own sign-in only (a guest
+ * has none: `sign_in_to_sell`), when she opens the step on her storage answer; with her quantity (in the chosen
+ * warehouse's own unit) and the months once she gave them, so AIAIC's sum comes back for them. Field by field
+ * (`wpayOfferedOf`): AIAIC's English sentences stay here. Nothing of it is a decision: the storage answer came first.
+ */
+export async function myWarehouses(q: {
+  quantity?: number | undefined;
+  months?: number | undefined;
+  district?: string | undefined;
+  lang: string;
+}): Promise<AiaicResult<WpayOfferedForScreen>> {
+  const refused = await practiceFirst();
+  if (refused) return { ok: false, problem: refused };
+  const r = await call<unknown>({
+    path: "/farmer/trade/warehouses",
+    query: { quantity: q.quantity, months: q.months, district: q.district },
+    as: "trade",
+  });
+  if (!r.ok) return { ok: false, problem: wpayRefusalOf(r.problem) };
+  const offered = wpayOfferedOf(r.data);
+  const districtNames = await districtsNamed(
+    q.lang,
+    offered.warehouses.map((w) => w.district),
+  );
+  return { ok: true, data: { ...offered, districtNames } };
+}
+
+/**
+ * HER PRESS (`POST /farmer/trade/warehouse-payments`): the warehouse, her crop, her quantity in its own unit, the
+ * months, and her agreement: `agreed: true` is the only value this server sends (her press is drawn only after her
+ * tick), with the version of AIAIC's notice she read and the language she read it in; one key a press. A practice
+ * account's payment is recorded and no money moves, as AIAIC's answer says; a real one while the owner's switch is off,
+ * or before its go-live items, is AIAIC's 409, said in her words. Refusals keep only what her screen shows.
+ */
+export async function payWarehouse(
+  key: string,
+  d: {
+    warehouse_user_id: string;
+    crop: string;
+    quantity: number;
+    months: number;
+    notice_version: string;
+    read_in: "en" | "mr" | "hi";
+  },
+): Promise<AiaicResult<WpayPaid>> {
+  const r = await write<unknown>("/farmer/trade/warehouse-payments", key, {
+    warehouse_user_id: d.warehouse_user_id,
+    crop: d.crop,
+    quantity: d.quantity,
+    months: d.months,
+    agreed: true,
+    notice_version: d.notice_version,
+    read_in: d.read_in,
+  });
+  if (!r.ok) return { ok: false, problem: wpayRefusalOf(r.problem) };
+  const paid = wpayPaidOf(r.data);
+  return paid
+    ? { ok: true, data: paid }
+    : { ok: false, problem: problem("aiaic_answer_unreadable", { status: 201 }) };
+}
+
+/** HER WAREHOUSE PAYMENTS (`GET /farmer/trade/warehouse-payments`), each AIAIC's record of it, with her crops' and the
+ *  warehouses' districts' names in her language (AIAIC's own lists; a name AIAIC does not send is not made up here). */
+export async function myWarehousePayments(lang: string): Promise<AiaicResult<WpayMine>> {
+  const refused = await practiceFirst();
+  if (refused) return { ok: false, problem: refused };
+  const r = await call<unknown>({ path: "/farmer/trade/warehouse-payments", as: "trade" });
+  if (!r.ok) return { ok: false, problem: wpayRefusalOf(r.problem) };
+  const mine = wpayMineOf(r.data);
+  const cropNames: Record<string, string> = {};
+  if (mine.payments.length) {
+    const every = await everyCropName(lang);
+    for (const p of mine.payments) {
+      const named = every[p.crop];
+      if (named) cropNames[p.crop] = named;
+    }
+  }
+  const districtNames = await districtsNamed(
+    lang,
+    mine.payments.map((p) => p.warehouse.district),
+  );
+  return { ok: true, data: { ...mine, cropNames, districtNames } };
+}
+
+/**
+ * HER WORD ON HER PAYMENT (`POST /farmer/trade/warehouse-payments/{payment_id}/word`): "I deposited it", "There is a
+ * problem" with its kind (AIAIC's closed list: no free text can be sent), or "Cancel this payment"; one key a press.
+ * A real payment's cancel is a refund, a money step: AIAIC refuses it while the owner's switch is off (said in her
+ * words).
+ */
+export async function sayOfWarehousePayment(
+  key: string,
+  paymentId: string,
+  word: "deposited" | "problem" | "cancel",
+  kind?: string | undefined,
+): Promise<AiaicResult<WpayPaid>> {
+  const r = await write<unknown>(
+    `/farmer/trade/warehouse-payments/${encodeURIComponent(paymentId)}/word`,
+    key,
+    word === "problem" && kind ? { word, kind } : { word },
+  );
+  if (!r.ok) return { ok: false, problem: wpayRefusalOf(r.problem) };
+  const said = wpayPaidOf(r.data);
+  return said
+    ? { ok: true, data: said }
+    : { ok: false, problem: problem("aiaic_answer_unreadable", { status: 200 }) };
 }
 
 export async function reportPayment(

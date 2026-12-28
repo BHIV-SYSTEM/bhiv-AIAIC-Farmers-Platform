@@ -97,6 +97,9 @@ export const PERSONAL_READS = [
   "aiaic-offer-compare",
   // what buyers see of her and her choice (Round 2): it names her name as AIAIC holds it
   "aiaic-sharing",
+  // the warehouses she can pay and her payments to them (push 10): her own money's records
+  "aiaic-wpay-offered",
+  "aiaic-wpay-mine",
 ] as const;
 
 /** Who is signed in changed (signed in, signed out, account erased): one person's reads are dropped, so the next person
