@@ -36,7 +36,7 @@ import {
   dayOf,
   districtName,
   lostCallCode,
-  problem as problemOf,
+  problem,
   rupees,
   type AiaicProblem,
 } from "@/lib/aiaic-trade";
@@ -112,7 +112,7 @@ function useCrisisRead(lang: "en" | "mr" | "hi"): CrisisRead {
   const scan = useScanBeforeRefusing();
   const raise = useRaiseCrisis();
   useEffect(() => {
-    if (scan.inCrisis) raise?.(problemOf("crisis", { crisis: scan.crisis }));
+    if (scan.inCrisis) raise?.(problem("crisis", { crisis: scan.crisis }));
   }, [scan.inCrisis, scan.crisis, raise]);
   const now = useRef(scan);
   now.current = scan;
@@ -191,7 +191,7 @@ function PayBody({
     );
   const got = first.data && first.data.ok ? first.data.data : null;
   if (!got) {
-    const p = first.data && !first.data.ok ? first.data.problem : problemOf(lostCallCode("read"));
+    const p = first.data && !first.data.ok ? first.data.problem : problem(lostCallCode("read"));
     if (p.code === "not_found")
       return (
         <p
@@ -366,7 +366,7 @@ function PayFlow({
   if (!notice) held = t("aiaic.wpay.no_notice");
   else if (ready && sumRead.isPending) held = t("aiaic.wpay.sum.reading");
   else if (ready && sumRead.data && !sumRead.data.ok) held = say(sumRead.data.problem);
-  else if (ready && sumRead.isError) held = say(problemOf(lostCallCode("read")));
+  else if (ready && sumRead.isError) held = say(problem(lostCallCode("read")));
   else if (!priced) held = t("aiaic.wpay.sum_why.other");
   else if (!sum)
     held =
