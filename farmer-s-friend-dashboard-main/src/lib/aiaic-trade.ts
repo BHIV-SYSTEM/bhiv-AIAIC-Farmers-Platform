@@ -2708,3 +2708,103 @@ export function nameChoice(s: MySharing): NameChoice {
 export function fieldsNotHeld(s: MySharing): string[] {
   return s.fields.filter((f) => !f.offered && f.why_not === "field_not_held").map((f) => f.field);
 }
+
+// ------------------------------------------------------------------------------------------- her trading history (push 8)
+
+/** What her "Delete my trading history" waits for (AIAIC's `waiting_for` lists, counted here; push 8, 27 Dec 2026): her
+ *  sales not finished yet, a buyer's money not yet paid in full (push 8's fix round), the money AIAIC holds for her or
+ *  is sending her, her lot's trip on the road. Never their ids. */
+export type HistoryWait = {
+  openOrders: number;
+  moneyToCome: number;
+  moneyHeld: number;
+  sendsOnTheirWay: number;
+  tripsUnderWay: number;
+};
+
+/** WHAT DELETING HER TRADING HISTORY WOULD DO NOW (AIAIC's `GET /farmer/trade/history`, contract 17ae), field by field:
+ *  counts only. AIAIC's own English sentences stay with AIAIC: her app says each part in her language from its keys. */
+export type HistoryPlan = {
+  saleRecords: number;
+  listingsToErase: number;
+  offersToErase: number;
+  listingsToKeep: number;
+  ordersToKeep: number;
+  /** a practice account's rehearsal orders, erased whole (push 8's fix round) */
+  ordersToErase: number;
+  /** every sale record of hers is a practice account's rehearsal: erased whole, none kept, no law claimed */
+  rehearsal: boolean;
+  nothingHeld: boolean;
+  waits: boolean;
+  waitingFor: HistoryWait;
+};
+
+/** What her press did (AIAIC's `POST /farmer/trade/history/erase`): what was erased and what is kept, counted. */
+export type HistoryErased = {
+  nothingHeld: boolean;
+  rehearsal: boolean;
+  listingsErased: number;
+  offersErased: number;
+  ordersErased: number;
+  listingsKept: number;
+  ordersKept: number;
+};
+
+function countOf(v: unknown): number {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+}
+
+function listedOf(v: unknown): number {
+  return Array.isArray(v) ? v.length : 0;
+}
+
+function fieldsOf(v: unknown): Record<string, unknown> {
+  return v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
+}
+
+/** AIAIC's `waiting_for` (from the plan, or from its 409 `history_waits_for_a_sale`), as counts. */
+export function historyWaitOf(v: unknown): HistoryWait {
+  const w = fieldsOf(v);
+  return {
+    openOrders: listedOf(w["open_orders"]),
+    moneyToCome: listedOf(w["money_to_come"]),
+    moneyHeld: listedOf(w["money_held"]),
+    sendsOnTheirWay: listedOf(w["sends_on_their_way"]),
+    tripsUnderWay: listedOf(w["trips_under_way"]),
+  };
+}
+
+/** Whether anything makes her request wait. */
+export function historyWaits(w: HistoryWait): boolean {
+  return w.openOrders + w.moneyToCome + w.moneyHeld + w.sendsOnTheirWay + w.tripsUnderWay > 0;
+}
+
+export function historyPlanOf(answer: unknown): HistoryPlan {
+  const a = fieldsOf(answer);
+  const waitingFor = historyWaitOf(a["waiting_for"]);
+  return {
+    saleRecords: countOf(a["sale_records"]),
+    listingsToErase: countOf(a["listings_to_erase"]),
+    offersToErase: countOf(a["offers_to_erase"]),
+    listingsToKeep: countOf(a["listings_to_keep"]),
+    ordersToKeep: countOf(a["orders_to_keep"]),
+    ordersToErase: countOf(a["orders_to_erase"]),
+    rehearsal: a["rehearsal"] === true,
+    nothingHeld: a["nothing_held"] === true,
+    waits: a["waits"] === true || historyWaits(waitingFor),
+    waitingFor,
+  };
+}
+
+export function historyErasedOf(answer: unknown): HistoryErased {
+  const a = fieldsOf(answer);
+  return {
+    nothingHeld: a["nothing_held"] === true,
+    rehearsal: a["rehearsal"] === true,
+    listingsErased: countOf(a["listings_erased"]),
+    offersErased: countOf(a["offers_erased"]),
+    ordersErased: countOf(a["orders_erased"]),
+    listingsKept: countOf(a["listings_kept"]),
+    ordersKept: countOf(a["orders_kept"]),
+  };
+}

@@ -3505,9 +3505,12 @@ function suite(app: App, window: Window & typeof globalThis) {
       /const name = me\.data[^\n]*\n\s*return \(\n\s*<div className="([^"]*)">/,
     )?.[1];
     assert.equal(box, "sm:relative", "the chip's own box places her menu only from sm up");
+    // the panel, named `account-menu` since push 8's walk (its height bounded and its own scroll: the history suite's H6)
     const menu =
       chip
-        .match(/<div className="(absolute [^"]*)">\n\s*<p className="px-2 pb-2/)?.[1]
+        .match(
+          /<div\s+className="(absolute [^"]*)"(?:\s+data-testid="account-menu")?\s*>\n\s*<p className="px-2 pb-2/,
+        )?.[1]
         ?.split(/\s+/) ?? [];
     const want = ["absolute", "right-0", "top-full", "w-72", "max-w-[calc(100vw-1.5rem)]"];
     ok(

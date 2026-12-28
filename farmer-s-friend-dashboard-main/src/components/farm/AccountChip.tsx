@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
@@ -6,6 +6,7 @@ import {
   CalendarClock,
   CircleCheck,
   Handshake,
+  History,
   IndianRupee,
   LogIn,
   LogOut,
@@ -30,11 +31,29 @@ import {
   type TradeNoticeKind,
 } from "@/lib/aiaic-account";
 import { eraseMyAccount, markNoticeRead, signOutFarmer } from "@/lib/aiaic-account.functions";
-import { forgetPersonalReads, useMine, useMyNotices } from "@/lib/aiaic-hooks";
+import {
+  forgetPersonalReads,
+  PERSONAL_READS,
+  useMine,
+  useMyNotices,
+  useProblemText,
+} from "@/lib/aiaic-hooks";
 import { useMe } from "@/lib/aiaic-me";
 import { accountMark, forgetSellStart } from "@/lib/aiaic-today";
-import { offerViews, saleRef } from "@/lib/aiaic-trade";
-import { endPlaceOnPhone } from "@/lib/aiaic-trade.functions";
+import {
+  answerLanded,
+  historyWaitOf,
+  historyWaits,
+  newPressKey,
+  offerViews,
+  pressed,
+  saleRef,
+} from "@/lib/aiaic-trade";
+import {
+  deleteMyTradeHistory,
+  endPlaceOnPhone,
+  getMyTradeHistory,
+} from "@/lib/aiaic-trade.functions";
 import { forgetSearches, forgetSharedPhotosOf } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import { ListenButton } from "@/components/farm/aiaic/ListenButton";
@@ -51,6 +70,8 @@ export function AccountChip() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [eraseAsked, setEraseAsked] = useState(false);
+  // her trading history (push 8): its question open in her menu
+  const [historyAsked, setHistoryAsked] = useState(false);
   const outFn = useServerFn(signOutFarmer);
   const eraseFn = useServerFn(eraseMyAccount);
   const endPhoneFn = useServerFn(endPlaceOnPhone);
@@ -124,8 +145,13 @@ export function AccountChip() {
           <div className="fixed inset-0 z-50 bg-black/20" onClick={() => setOpen(false)} />
           {/* as wide as her place's lines need (LOC-DESIGN's review, A4), never wider than her screen less its margins;
               on a phone placed from her header's right group (TopNav), so it stays on her screen; from sm up, from
-              this chip */}
-          <div className="absolute right-0 top-full z-50 mt-1 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border-2 border-border bg-card p-2 shadow-lg">
+              this chip. Never taller than her screen less her two bars, and it scrolls itself (push 8's walk: her top
+              bar is sticky and her bottom bar fixed, so a page scroll never moves this menu, and at 360x640 the
+              question's Yes and Cancel were under her bottom bar) */}
+          <div
+            className="absolute right-0 top-full z-50 mt-1 max-h-[calc(100dvh-9rem)] w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border-2 border-border bg-card p-2 shadow-lg"
+            data-testid="account-menu"
+          >
             <p className="px-2 pb-2 text-xs font-semibold text-muted-foreground">
               {t("aiaic.account.signed_in_as", { name })}
             </p>
@@ -143,6 +169,24 @@ export function AccountChip() {
             <div className="mt-1 max-w-72 border-t border-border px-2 pt-2">
               <MyLocation testid="account-location" />
             </div>
+            {/* her trading history (push 8; AIAIC's `/farmer/trade/history`): an ordinary option of her account, drawn as
+                "Erase my account" is, its question in the same rows and buttons */}
+            {historyAsked ? (
+              <TradeHistoryAsk onClose={() => setHistoryAsked(false)} />
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setEraseAsked(false);
+                  setHistoryAsked(true);
+                }}
+                className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-base font-bold text-destructive hover:bg-muted"
+                data-testid="account-history"
+              >
+                <History className="size-4" aria-hidden />
+                {t("aiaic.account.history")}
+              </button>
+            )}
             {eraseAsked ? (
               <div className="mt-1 space-y-2 border-t border-border px-2 pt-2" role="group">
                 <p className="text-sm font-semibold text-foreground">
@@ -181,6 +225,7 @@ export function AccountChip() {
                 type="button"
                 onClick={() => {
                   erase.reset();
+                  setHistoryAsked(false);
                   setEraseAsked(true);
                 }}
                 className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-base font-bold text-destructive hover:bg-muted"
@@ -193,6 +238,254 @@ export function AccountChip() {
           </div>
         </>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * HER "DELETE MY TRADING HISTORY" (push 8, 27 Dec 2026; AIAIC's `/farmer/trade/history`, contract 17ae), in her account
+ * menu's own rows and buttons, as "Erase my account" asks: what it would do is read on her press (never before), said
+ * with her money first, then what goes, what stays and why (a practice account's: erased whole, no law claimed), and
+ * that her account stays; one press to confirm, its key kept until AIAIC's answer lands (a lost answer goes again as the
+ * same press: `answerLanded`). The answer after says the same parts with AIAIC's counts of what it did (push 8, builder
+ * 2: the brief's "said before she confirms and in the answer after"). HER MONEY, IN EACH CASE (push 8's fix round,
+ * P8-7): the question is asked only when nothing waits, so AIAIC holds none of her money and none is still to come, and
+ * nothing of it changes; in a wait, money not yet with her (a buyer to pay, AIAIC holding or sending it) still comes to
+ * her as before, else it is not touched; then each part the wait is for (her sale not finished, a buyer to pay, AIAIC
+ * holding or sending it, her lot's transport), and that nothing was deleted.
+ */
+export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const sayProblem = useProblemText();
+  const planFn = useServerFn(getMyTradeHistory);
+  const eraseFn = useServerFn(deleteMyTradeHistory);
+  const key = useRef<string | null>(null);
+  // one press, one request: a second tap while it is on its way sends nothing (the button's `disabled` comes a render
+  // later)
+  const sending = useRef(false);
+  // the question's box, kept in view in her account menu (`account-menu`), which scrolls itself
+  const group = useRef<HTMLDivElement>(null);
+  const plan = useQuery({
+    queryKey: ["aiaic-history-plan"],
+    queryFn: () => pressed(() => planFn()),
+    staleTime: 0,
+    gcTime: 0,
+  });
+  const erase = useMutation({
+    mutationFn: () => {
+      key.current ??= newPressKey();
+      const k = key.current;
+      return pressed(() => eraseFn({ data: { key: k } }));
+    },
+    onSuccess: async (r) => {
+      if (answerLanded(r)) key.current = null;
+      if (r.ok) {
+        // THE SAME PERSON STAYS (push 8's walk: her offer card and her sale's notices stayed on her screen after the
+        // deletion, because a removed query's screen keeps its old answer): every screen she has open reads again at
+        // once, and only the personal reads no screen shows now are dropped from this phone
+        await qc.invalidateQueries();
+        for (const k of PERSONAL_READS) qc.removeQueries({ queryKey: [k], type: "inactive" });
+      }
+    },
+  });
+  const row = "text-sm font-semibold text-foreground";
+  const ok = (
+    <button
+      type="button"
+      onClick={onClose}
+      className="min-h-11 rounded-xl border-2 border-border px-3 py-2 text-sm font-bold text-foreground"
+      data-testid="account-history-close"
+    >
+      {t("aiaic.account.dismiss")}
+    </button>
+  );
+  let body: React.ReactNode;
+  // which of her question's states is drawn (each change brings its end into view: `group`)
+  let stage = "ask";
+  const done = erase.data && erase.data.ok ? erase.data.data : null;
+  const refused = erase.data && !erase.data.ok ? erase.data.problem : null;
+  const got = plan.data && plan.data.ok ? plan.data.data : null;
+  if (done) {
+    stage = done.nothingHeld ? "done-nothing" : "done";
+    // THE ANSWER AFTER says what the question said, in its rows: deleted, her money first, what went, what is kept and
+    // why, her account staying, with AIAIC's counts of what it did (push 8, builder 2)
+    body = (
+      <>
+        {done.nothingHeld ? (
+          <p role="status" className={row} data-testid="account-history-done">
+            {t("aiaic.account.history.nothing")}
+          </p>
+        ) : (
+          <div role="status" className="space-y-2" data-testid="account-history-done">
+            <p className={row}>{t("aiaic.account.history.done")}</p>
+            <p className="text-sm text-foreground">{t("aiaic.account.history.done_money")}</p>
+            <p className="text-sm text-foreground" data-testid="account-history-gone">
+              {t("aiaic.account.history.done_goes", {
+                listings: String(done.listingsErased),
+                offers: String(done.offersErased),
+              })}
+            </p>
+            <p className="text-sm text-foreground" data-testid="account-history-kept">
+              {done.rehearsal
+                ? t("aiaic.account.history.done_rehearsal", { orders: String(done.ordersErased) })
+                : done.ordersKept + done.listingsKept > 0
+                  ? t("aiaic.account.history.done_kept", {
+                      orders: String(done.ordersKept),
+                      lots: String(done.listingsKept),
+                    })
+                  : t("aiaic.account.history.stays_none")}
+            </p>
+            <p className="text-sm text-foreground">{t("aiaic.account.history.account_stays")}</p>
+          </div>
+        )}
+        <div className="flex flex-wrap gap-2">{ok}</div>
+      </>
+    );
+  } else if (
+    (refused && refused.code === "history_waits_for_a_sale") ||
+    (!refused && got && got.waits)
+  ) {
+    stage = "waits";
+    // her money first: it is held or on its way, and nothing was deleted
+    const waiting = refused ? historyWaitOf(refused.facts?.["waiting_for"]) : got?.waitingFor;
+    body = (
+      <>
+        {waiting && historyWaits(waiting) ? (
+          <div role="status" className="space-y-1" data-testid="account-history-waits">
+            {/* her money first, always: not yet with her (a buyer to pay, AIAIC holding or sending it: it still comes
+                to her), or it is not touched; then each part the wait is for */}
+            <p className={row}>
+              {waiting.moneyToCome + waiting.moneyHeld + waiting.sendsOnTheirWay > 0
+                ? t("aiaic.account.history.waits_money")
+                : t("aiaic.account.history.waits_goes_on")}
+            </p>
+            {waiting.openOrders > 0 ? (
+              <p className={row}>{t("aiaic.account.history.waits_sale")}</p>
+            ) : null}
+            {waiting.moneyToCome > 0 ? (
+              <p className={row}>{t("aiaic.account.history.waits_paid")}</p>
+            ) : null}
+            {waiting.moneyHeld + waiting.sendsOnTheirWay > 0 ? (
+              <p className={row}>{t("aiaic.account.history.waits_sending")}</p>
+            ) : null}
+            {waiting.tripsUnderWay > 0 ? (
+              <p className={row}>{t("aiaic.account.history.waits_trip")}</p>
+            ) : null}
+            <p className="text-sm text-foreground">{t("aiaic.account.history.waits_then")}</p>
+          </div>
+        ) : (
+          <p role="status" className={row} data-testid="account-history-waits">
+            {t("aiaic.account.history.waits")}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-2">{ok}</div>
+      </>
+    );
+  } else if (plan.isLoading) {
+    stage = "loading";
+    body = <p className={row}>{t("aiaic.account.busy")}</p>;
+  } else if (!got) {
+    stage = "unread";
+    body = (
+      <>
+        <p role="alert" className="text-sm font-semibold text-destructive">
+          {plan.data && !plan.data.ok
+            ? sayProblem(plan.data.problem)
+            : t("aiaic.problem.aiaic_unavailable")}
+        </p>
+        <div className="flex flex-wrap gap-2">{ok}</div>
+      </>
+    );
+  } else if (got.nothingHeld) {
+    stage = "nothing";
+    body = (
+      <>
+        <p role="status" className={row} data-testid="account-history-nothing">
+          {t("aiaic.account.history.nothing")}
+        </p>
+        <div className="flex flex-wrap gap-2">{ok}</div>
+      </>
+    );
+  } else {
+    stage = refused ? "ask-refused" : "ask";
+    body = (
+      <>
+        <p className={row}>{t("aiaic.account.history.confirm")}</p>
+        <p className="text-sm text-foreground" data-testid="account-history-money">
+          {t("aiaic.account.history.money_none")}
+        </p>
+        <p className="text-sm text-foreground" data-testid="account-history-goes">
+          {t("aiaic.account.history.goes", {
+            listings: String(got.listingsToErase),
+            offers: String(got.offersToErase),
+          })}
+        </p>
+        <p className="text-sm text-foreground" data-testid="account-history-stays">
+          {got.rehearsal
+            ? t("aiaic.account.history.rehearsal", { orders: String(got.ordersToErase) })
+            : got.ordersToKeep + got.listingsToKeep > 0
+              ? t("aiaic.account.history.stays", {
+                  orders: String(got.ordersToKeep),
+                  lots: String(got.listingsToKeep),
+                })
+              : t("aiaic.account.history.stays_none")}
+        </p>
+        <p className="text-sm text-foreground">{t("aiaic.account.history.account_stays")}</p>
+        {refused ? (
+          <p role="alert" className="text-sm font-semibold text-destructive">
+            {sayProblem(refused)}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (sending.current) return;
+              sending.current = true;
+              erase.mutate(undefined, {
+                onSettled: () => {
+                  sending.current = false;
+                },
+              });
+            }}
+            disabled={erase.isPending}
+            className="min-h-11 rounded-xl bg-destructive px-3 py-2 text-sm font-extrabold text-destructive-foreground disabled:opacity-60"
+            data-testid="account-history-yes"
+          >
+            {erase.isPending ? t("aiaic.account.busy") : t("aiaic.account.history.yes")}
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-11 rounded-xl border-2 border-border px-3 py-2 text-sm font-bold text-foreground"
+          >
+            {t("aiaic.account.erase_no")}
+          </button>
+        </div>
+      </>
+    );
+  }
+  // HER BUTTONS IN SIGHT (push 8's walk, builder 2): her account menu scrolls itself; each time the question's state
+  // changes, the menu is moved just enough to show the question's end (her buttons), never past its first line (her
+  // money, said first). A question that fits moves nothing; outside her menu (no `account-menu`), nothing either.
+  useEffect(() => {
+    const box = group.current;
+    const menu = box?.closest<HTMLElement>('[data-testid="account-menu"]');
+    if (!box || !menu) return;
+    const b = box.getBoundingClientRect();
+    const m = menu.getBoundingClientRect();
+    const under = b.bottom - m.bottom;
+    if (under > 0) menu.scrollTop += Math.max(0, Math.min(under, b.top - m.top));
+  }, [stage]);
+  return (
+    <div
+      ref={group}
+      className="mt-1 space-y-2 border-t border-border px-2 pt-2"
+      role="group"
+      data-testid="account-history-ask"
+    >
+      {body}
     </div>
   );
 }
