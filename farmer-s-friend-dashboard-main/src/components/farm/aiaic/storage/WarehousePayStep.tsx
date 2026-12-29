@@ -72,6 +72,14 @@ import { useI18n } from "@/lib/i18n";
  * part, then ONE press that names the amount ("Practise paying" on a practice account). EXPLICIT AND INFORMED CONSENT
  * BEFORE ANY MONEY COULD MOVE: the press is made only after the tick, and carries the notice's version and the language
  * it was read in. AIAIC's record comes after, with the steps it waits for and the words that can be said on it.
+ *
+ * PUSH 10'S FIX ROUND (AIAIC's check of 29 Dec 2026): ONLY UNDER AN ANSWER THAT SAYS STORE (P10-12; AIAIC's fixed rule
+ * `her_warehouse_step_only_under_a_store_answer`): under sell now or not sure there is no step at all, so nothing here
+ * pushes the storage the answer advised against. Under store, the answer's own best months are chosen first and said,
+ * and a warehouse whose monthly rate is above the rate the answer was worked out with is said so (both AIAIC's
+ * figures). The check says every month is paid at the press and is not given back once the warehouse is paid (P10-11).
+ * A real account whose list AIAIC holds back (the owner's setting, P10-3) reads only that AIAIC takes no warehouse
+ * money yet.
  */
 
 const STEPS = [
@@ -119,12 +127,15 @@ function useCrisisRead(lang: "en" | "mr" | "hi"): CrisisRead {
   return useCallback<CrisisRead>((words) => readForCrisis(now.current, words, lang), [lang]);
 }
 
-/** The fold, for a signed-in farmer once the storage answer is on the page. */
+/** The fold, for a signed-in farmer once the storage answer is on the page, and only under one that says store. */
 export function WarehousePayStep({
   crop,
   cropShown,
   district,
   quantityQ,
+  verdict,
+  bestMonths = null,
+  answerRate = null,
 }: {
   /** the crop the answer is for, as AIAIC's lists name it (its key) */
   crop: string;
@@ -133,11 +144,17 @@ export function WarehousePayStep({
   district: string;
   /** the quintals given in the steps above, or null (an example was priced) */
   quantityQ: number | null;
+  /** the storage answer's own verdict (`store`, `sell_now`, `unsure`): the step is drawn under `store` only */
+  verdict: string | null | undefined;
+  /** the months the answer found best, or null */
+  bestMonths?: number | null;
+  /** the storage rate a quintal a month the answer was worked out with (its `storage_cost`), or null */
+  answerRate?: number | null;
 }) {
   const { t } = useI18n();
   const me = useMe();
   const [open, setOpen] = useState(false);
-  if (!me.data?.signedIn || !crop) return null;
+  if (!me.data?.signedIn || !crop || verdict !== "store") return null;
   return (
     <details
       className="group rounded-3xl border-2 border-border bg-card"
@@ -159,7 +176,14 @@ export function WarehousePayStep({
       </summary>
       {open ? (
         <div className="space-y-3 px-3 pb-4 sm:px-4" data-testid="store-wpay-body">
-          <PayBody crop={crop} cropShown={cropShown} district={district} quantityQ={quantityQ} />
+          <PayBody
+            crop={crop}
+            cropShown={cropShown}
+            district={district}
+            quantityQ={quantityQ}
+            bestMonths={bestMonths}
+            answerRate={answerRate}
+          />
         </div>
       ) : null}
     </details>
@@ -171,11 +195,15 @@ function PayBody({
   cropShown,
   district,
   quantityQ,
+  bestMonths,
+  answerRate,
 }: {
   crop: string;
   cropShown: string;
   district: string;
   quantityQ: number | null;
+  bestMonths: number | null;
+  answerRate: number | null;
 }) {
   const { t } = useI18n();
   const first = useMyWarehouses({ district });
@@ -219,7 +247,7 @@ function PayBody({
           {t("aiaic.wpay.not_open")}
         </p>
       ) : null}
-      {got.warehouses.length === 0 ? (
+      {got.fees_held ? null : got.warehouses.length === 0 ? (
         <p className="text-base font-semibold text-foreground" data-testid="store-wpay-none">
           {t("aiaic.wpay.none")}
         </p>
@@ -234,6 +262,8 @@ function PayBody({
             cropShown={cropShown}
             district={district}
             quantityQ={quantityQ}
+            bestMonths={bestMonths}
+            answerRate={answerRate}
           />
         </>
       ) : (
@@ -278,12 +308,16 @@ function PayFlow({
   cropShown,
   district,
   quantityQ,
+  bestMonths,
+  answerRate,
 }: {
   offered: WpayOfferedForScreen;
   crop: string;
   cropShown: string;
   district: string;
   quantityQ: number | null;
+  bestMonths: number | null;
+  answerRate: number | null;
 }) {
   const { t, lang } = useI18n();
   const l = lang3(lang);
@@ -294,10 +328,18 @@ function PayFlow({
   const key = useKeyForPress();
   const payFn = useServerFn(payMyWarehouse);
   const agreeId = useId();
+  // THE ANSWER'S OWN BEST MONTHS, CHOSEN FIRST (P10-12): changed with one tap like any other step
+  const best =
+    typeof bestMonths === "number" &&
+    Number.isInteger(bestMonths) &&
+    bestMonths >= 1 &&
+    bestMonths <= offered.months_max
+      ? bestMonths
+      : null;
   const [a, setA] = useState<Answers>({
     warehouse: null,
     quantity: null,
-    months: null,
+    months: best,
     notice: null,
   });
   // a newer notice AIAIC's refusal named: shown to be read again, never agreed to by itself
@@ -535,7 +577,11 @@ function PayFlow({
         testid="store-wpay-step-months"
         title={t("aiaic.wpay.step.months")}
         summary={a.months ? monthsWords(t, a.months) : null}
-        why={t("aiaic.wpay.months.hint")}
+        why={
+          best
+            ? `${t("aiaic.wpay.months.best", { months: monthsWords(t, best) })} ${t("aiaic.wpay.months.hint")}`
+            : t("aiaic.wpay.months.hint")
+        }
       >
         <ChoiceStep<number>
           label={t("aiaic.wpay.months.ask")}
@@ -676,6 +722,24 @@ function PayFlow({
           {sum ? (
             <SumLines sum={sum} fee={chosen?.fee ?? null} bagKg={bagKg} testid="store-wpay-sum" />
           ) : null}
+          {best && a.months === best ? (
+            <p className="text-sm text-foreground" data-testid="store-wpay-check-best">
+              {t("aiaic.wpay.months.best", { months: monthsWords(t, best) })}
+            </p>
+          ) : null}
+          {chosen?.fee?.per_quintal_month_inr != null &&
+          typeof answerRate === "number" &&
+          chosen.fee.per_quintal_month_inr > answerRate ? (
+            <p className="text-sm font-bold text-foreground" data-testid="store-wpay-check-dearer">
+              {t("aiaic.wpay.fee_above", {
+                its: rupees(chosen.fee.per_quintal_month_inr),
+                answer: rupees(answerRate),
+              })}
+            </p>
+          ) : null}
+          <p className="text-sm text-foreground" data-testid="store-wpay-check-months-paid">
+            {t("aiaic.wpay.check.months_paid_now")}
+          </p>
           {offered.practice ? (
             <p
               className="text-sm font-bold text-foreground"

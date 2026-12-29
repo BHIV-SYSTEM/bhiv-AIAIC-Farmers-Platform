@@ -492,6 +492,10 @@ function HerWords({
       {asking === "problem" ? (
         <div className="space-y-2" data-testid={`${testid}-problem-ask`}>
           <p className="text-base font-bold text-foreground">{t("aiaic.wpay.word.problem_ask")}</p>
+          {/* WHO READS IT (AIAIC's check P10-2): AIAIC's team only; the warehouse is never told what she said */}
+          <p className="text-sm text-foreground" data-testid={`${testid}-problem-who`}>
+            {t("aiaic.wpay.word.problem_who")}
+          </p>
           {r.status === "paid_out" ? (
             <p className="text-sm text-foreground">{t("aiaic.wpay.word.problem_paid")}</p>
           ) : null}
@@ -618,7 +622,10 @@ export function MyWarehousePayments() {
   if (!d || d.payments.length === 0) return null;
   return (
     <section className="space-y-3" data-testid="wpay-mine">
-      <h2 className="text-lg font-bold text-foreground">{t("aiaic.wpay.mine.title")}</h2>
+      {/* A PRACTICE RECORD NEVER READS AS PAID (AIAIC's check P10-5): a practice account's heading says practice */}
+      <h2 className="text-lg font-bold text-foreground" data-testid="wpay-mine-title">
+        {d.practice ? t("aiaic.wpay.mine.title_practice") : t("aiaic.wpay.mine.title")}
+      </h2>
       {d.practice ? <PracticeBanner said={d.practice_said} testid="wpay-mine-practice" /> : null}
       {d.payments.map((p) => (
         <WpayReceiptCard

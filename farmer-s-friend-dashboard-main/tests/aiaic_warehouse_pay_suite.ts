@@ -30,6 +30,11 @@
  * - WP10-WP12 her record and her words on it, her Payments page's "Paid to warehouses", a guest shown nothing; every rupee
  *   figure on her screens is AIAIC's; display after the decision (the storage plan's request is untouched); every
  *   control at least 44 px.
+ * - WP17-WP25 PUSH 10'S FIX ROUND (AIAIC's check of 29 Dec 2026): the step only under an answer that says store, none
+ *   under sell now (WP17) or not sure (WP24), the answer's best months chosen first and a dearer warehouse said (WP25)
+ *   (P10-12); every month paid at the press, said (P10-11); a
+ *   real list AIAIC holds back (P10-3); her early word and a short record (P10-4); who reads her problem (P10-2); her
+ *   payments' heading never "paid" (P10-5); WDRA's list's own name for the registration (P10-7).
  * Nothing leaves this machine: AIAIC is a closed port; every connection and every fetch is refused by the suite's guard.
  */
 process.env["AIAIC_BASE_URL"] = "http://127.0.0.1:9";
@@ -57,23 +62,31 @@ const SUITE = "aiaic_warehouse_pay_suite";
 /** AIAIC's recordings as AIAIC committed them (push 10, `aiaic-frontend/src/test/recorded_warehouse_pay/`), by sha256
  *  of their bytes as git stores them (LF). */
 const RECORDED: Record<string, string> = {
-  wpay_her_pay_practice: "dec76a67e2ff953458654e1f35316fc14a7512e3e13d7040f3957475c1f2609f",
-  wpay_her_pay_practice_again: "720e83225efca9e1611f042515a8c40de5993fc2cf2e102653bf8ea706530336",
-  wpay_her_pay_practice_bags: "154f4fc0063160925784ba8e6528b4f937d061fc5f177b16293f49bde9a1576d",
-  wpay_her_pay_real_not_ready: "c416c41df71a100d90ed5973d88b6b15b8aadafe7ffe2e3fc5115ecc79175c6a",
-  wpay_her_pay_real_off: "f384fd8cc520d7944c002a7a916d04825c4bb6f7e1ad02c0c74b738a7266bc7d",
+  wpay_her_pay_practice: "6bdafcf433262e6d4ad0d4698b9f2ab4ca301387691ef5e7e897f2f6bc946ca3",
+  wpay_her_pay_practice_again: "c34711fb3c1d7041425d3ea000cd552e22cded1459e243329a83e00285efa84f",
+  wpay_her_pay_practice_bags: "2efb6001e12d71d91caf6bd21f6cc1fe4a9f23b52897909461bbb0956148cf10",
+  wpay_her_pay_real_not_ready: "294b93280350a78b0e517c65cc7e11c02bf816c5ebe6001452e7ecc0edbe171b",
+  wpay_her_pay_real_off: "5c33c00a845a2be504702e3a8bbb96f5915268e42452c0f3b37159856eb39bf8",
   wpay_her_pay_refused_already_held:
-    "a213e7db9648984a929398d4b5d75af04c0ae89846c11ec6ea5ab3ad06029fe2",
-  wpay_her_pay_refused_consent: "e3bd59ebe4586ab3036727a4b390424c4fc7823d0d841dd8c00147eba74fe60e",
-  wpay_her_payments_mixed: "bc392e63f97bcc319990d6b1f253e4f7364a866d05d4a40650e3fe0e75c64e93",
-  wpay_her_payments_paid: "a9b95c92293b6d1f0a65a57e169917fb4a97ca6245c776543572366dde09244b",
-  wpay_her_warehouses_practice: "e01eca9633e15b276c3485b1f81e0cb59f332ad5d1fbf09bb7f323f37ae31e70",
+    "5795d98a5ad65ad66e58219219f4598c721c67bb18d8d0375972eeb683c80674",
+  wpay_her_pay_refused_consent: "94bab197f320ae8acc8add2dba9ec16587d117672a531789a952845a3dc77193",
+  wpay_her_payments_mixed: "b6587de70b489557b794bbe3fc239106a3cc8d6d5c54c17906a52ebb36540e8d",
+  wpay_her_payments_paid: "2ff6c421956bca095ea8f45961d0de9c09a19f94c190e98dcf89ef0c89f0e42a",
+  wpay_her_warehouses_practice: "254716a18d4f04f5a341d09a717c6512a00de07eb14434b8800db50702d3dbd9",
   wpay_her_warehouses_practice_no_sum:
-    "cbb199a407d21b89167bac76bfb525faf21c67d608240ed00e0fe38937f6a4b7",
-  wpay_her_warehouses_real_off: "47b1514f445e5d48a27764b8c926637d229ac5d078872283db246ba801cfc004",
-  wpay_her_word_cancel: "8665efbbf27722ef6ac4370754989be289619806ead6ac852058e287ae5e1692",
-  wpay_her_word_deposited: "0fb777e0b5db2cdf31bb479f7808608c8fd56e6af9d772eee1629a71cb3621df",
-  wpay_her_word_problem: "8e2722bc9390f9121c08327887a96f2e77d1534b9d9e0dcf34a1a073e41627ce",
+    "38a66d1a2b7cbd512ff03d9856b416558920da8af14057fffae6f38dfd7affc8",
+  wpay_her_warehouses_real_off: "db61150c9f86d771239ab0a010aace06e8b89652b958b473557dd459788477a2",
+  wpay_her_word_cancel: "f659b0002086574a5dd0c77ba845072bda10b59ec546146871ef55130bda1619",
+  wpay_her_word_deposited: "6a0bd6a342e3b6c2ae8c6a0a3c4276d5536ed87820ea6c2909cdd675c4e293fc",
+  wpay_her_word_problem: "17e08995ffa923767c99b81118bce39d239a1dd81c08ce952c8dd18eb930a788",
+  // push 10's fix round (29 Dec 2026, AIAIC's check): a real list AIAIC holds back (P10-3), her early word and a short
+  // record of the warehouse (P10-4)
+  wpay_her_warehouses_real_off_fees_held:
+    "a7c209355c38c251f6ddda70a9c59322d4e16827b25c824b219e1f9fcfae1b58",
+  wpay_her_payments_deposit_short:
+    "3bf629e73bf346759cdc8c8a7ef0b3bfc40d8966fcd88fd11fd1f40267f4621c",
+  wpay_her_word_deposited_before_record:
+    "574757d66c84c1637a32bd1be3cf6468c1edf73db6c7d7ae1f16b89daff11b15",
 };
 const RECORDER = "reports/handover_tools/record_warehouse_pay_answers.py";
 /** NO BLAME AND NO FEAR (push 8's list, the same words): none in her lines here. A short list, not a reader: a native
@@ -253,7 +266,14 @@ function suite(app: App, window: Window & typeof globalThis) {
   const W_DEPOSITED = recording("wpay_her_word_deposited");
   const W_PROBLEM = recording("wpay_her_word_problem");
   const W_CANCEL = recording("wpay_her_word_cancel");
+  // push 10's fix round (AIAIC's check): a real list held back, her early word and a short record
+  const FEES_HELD = recording("wpay_her_warehouses_real_off_fees_held");
+  const DEP_SHORT = recording("wpay_her_payments_deposit_short");
+  const W_BEFORE = recording("wpay_her_word_deposited_before_record");
   const ALL = [
+    FEES_HELD,
+    DEP_SHORT,
+    W_BEFORE,
     NO_SUM,
     SUM,
     REAL_OFF,
@@ -292,13 +312,45 @@ function suite(app: App, window: Window & typeof globalThis) {
     ok: false as const,
     problem: wpay.wpayRefusalOf(app.refusalOf(Number(r._recorded["status"]), r.answer)),
   });
+  /** her first payment's AIAIC reference and each recording's day (India's), read from the recordings: they are asked
+   *  again by AIAIC's recorder, so no earlier run's literal is held here (push 10's fix round) */
+  const REF = String((PAY.answer["payment"] as Record<string, unknown>)["ref"]);
+  ok(/^\d{4} \d{4}$/.test(REF), `AIAIC's reference of her payment: ${REF}`);
+  const mixedPayments = (MIXED.answer["payments"] ?? []) as Record<
+    string,
+    Record<string, unknown>
+  >[];
+  const SETTLED_DAY = trade.dayOf(
+    String(mixedPayments.find((x) => x["problem"])?.["problem"]?.["settled_at"] ?? ""),
+  );
+  const PAID_OUT_DAY = trade.dayOf(
+    String(
+      (
+        mixedPayments.find((x) => x["status"] === "paid_out")?.["steps"] as Record<
+          string,
+          Record<string, unknown>
+        >
+      )?.["paid_to_warehouse"]?.["at"] ?? "",
+    ),
+  );
+  const BAGS_DAY = trade.dayOf(
+    String(
+      (
+        (PAY_BAGS.answer["payment"] as Record<string, unknown>)["steps"] as Record<
+          string,
+          Record<string, unknown>
+        >
+      )["paid"]?.["at"] ?? "",
+    ),
+  );
+  ok(SETTLED_DAY && PAID_OUT_DAY && BAGS_DAY, "each recording's day is read");
   const notice = wpay.noticeOf(NO_SUM.answer["notice"]);
   ok(notice, "AIAIC's notice is in its answer");
   const said = wpay.saidOf(NO_SUM.answer["practice_said"]);
   ok(said, "AIAIC's practice line is in its answer");
 
   // ------------------------------------------------------------------- WP1 to WP4: no page
-  test("WP1 her 15 copies are AIAIC's recordings, made by AIAIC's recorder from its real routes on a test database; given AIAIC's checkout, its committed blobs", async () => {
+  test("WP1 her 18 copies are AIAIC's recordings, made by AIAIC's recorder from its real routes on a test database; given AIAIC's checkout, its committed blobs", async () => {
     for (const r of ALL) {
       assert.equal(r._recorded["by"], RECORDER, "made by AIAIC's recorder");
       const note = String(r._recorded["note"]);
@@ -373,7 +425,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     assert.equal(real.warehouses[0]?.can_pay, false);
     assert.equal(real.warehouses[0]?.why_not, "warehouse_payments_off");
     const paid = wpay.wpayPaidOf(PAY.answer);
-    assert.equal(paid?.payment.ref, "5053 9066");
+    assert.equal(paid?.payment.ref, REF);
     assert.equal(paid?.payment.status, "held");
     assert.equal(paid?.payment.practice, true);
     assert.equal(paid?.payment.not_the_warehouse_receipt, true);
@@ -719,13 +771,26 @@ function suite(app: App, window: Window & typeof globalThis) {
   type Page = Awaited<ReturnType<typeof mount>>;
 
   const CROP_SHOWN: Record<Lang, string> = { en: "Onion", mr: "कांदा", hi: "प्याज़" };
-  const step = (lang: Lang, quantityQ: number | null = 12.5) =>
+  /** The step under a storage answer: one that says store (the step's only place, AIAIC's fixed rule, P10-12), unless a
+   *  test names another verdict; the answer's best months and its rate only where a test gives them. */
+  const step = (
+    lang: Lang,
+    quantityQ: number | null = 12.5,
+    answer: {
+      verdict?: string | null;
+      bestMonths?: number | null;
+      answerRate?: number | null;
+    } = {},
+  ) =>
     mount(lang, () =>
       h(app.WarehousePayStep, {
         crop: "onion",
         cropShown: CROP_SHOWN[lang],
         district: "nashik",
         quantityQ,
+        verdict: "verdict" in answer ? answer.verdict : "store",
+        bestMonths: answer.bestMonths ?? null,
+        answerRate: answer.answerRate ?? null,
       }),
     );
   /** The fold opened as a tap opens it (jsdom's details toggles and says so). */
@@ -904,7 +969,7 @@ function suite(app: App, window: Window & typeof globalThis) {
           "pay the warehouse yourself",
         );
         assert.equal(text(p.q('[data-testid="store-wpay-receipt-amount"]')), "₹221.88");
-        assert.equal(text(p.q('[data-testid="store-wpay-receipt-ref"]')), "5053 9066");
+        assert.equal(text(p.q('[data-testid="store-wpay-receipt-ref"]')), REF);
         assert.deepEqual(
           [...(rec?.querySelectorAll("[data-step]") ?? [])].map((s) => [
             s.getAttribute("data-step"),
@@ -1274,7 +1339,13 @@ function suite(app: App, window: Window & typeof globalThis) {
       const p = await mount(lang, () => h(app.ui.MyWarehousePayments));
       try {
         const section = await waitFor(() => p.q('[data-testid="wpay-mine"]'), "the section");
-        ok(text(section).startsWith(words(lang, "aiaic.wpay.mine.title")), "its heading");
+        // A PRACTICE ACCOUNT'S HEADING SAYS PRACTICE, never "paid" (push 10's fix round, P10-5)
+        assert.equal(
+          text(p.q('[data-testid="wpay-mine-title"]')),
+          words(lang, "aiaic.wpay.mine.title_practice"),
+          `${lang}: its heading says practice`,
+        );
+        ok(text(section).startsWith(words(lang, "aiaic.wpay.mine.title_practice")), "its heading");
         const banner = p.q('[data-testid="wpay-mine-practice"]');
         ok(
           banner && text(section).indexOf(text(banner)) < text(section).indexOf("Godavari"),
@@ -1296,14 +1367,14 @@ function suite(app: App, window: Window & typeof globalThis) {
           text(cards[1]).includes(
             fill(lang, "aiaic.wpay.problem.settled", {
               kind: words(lang, "aiaic.wpay.problem.kind.fee_differs"),
-              day: "2026-12-28",
+              day: SETTLED_DAY,
             }),
           ),
           "her problem, settled by AIAIC's team, with its day",
         );
         ok(
           text(cards[2]).includes(
-            fill(lang, "aiaic.wpay.line.paid_out_practice", { day: "2026-12-28" }),
+            fill(lang, "aiaic.wpay.line.paid_out_practice", { day: PAID_OUT_DAY }),
           ),
           "recorded as paid to the warehouse: practice, no money moved",
         );
@@ -1514,7 +1585,7 @@ function suite(app: App, window: Window & typeof globalThis) {
         const line = await waitFor(() => r.q('[data-testid="wpay-receipt-ref"]'), "the reference");
         assert.equal(
           text(line.parentElement),
-          `${fill(lang, "aiaic.wpay.receipt.ref", { day: "2026-12-28" })} ${text(line)}`,
+          `${fill(lang, "aiaic.wpay.receipt.ref", { day: BAGS_DAY })} ${text(line)}`,
           `${lang}: a record of its day`,
         );
       } finally {
@@ -1547,6 +1618,277 @@ function suite(app: App, window: Window & typeof globalThis) {
         await r.done();
       }
     }
+  });
+
+  // ------------------------------------------------------------------- push 10's fix round (AIAIC's check)
+  test("WP17 under an answer that says sell now there is no step to pay a warehouse, and nothing is asked of AIAIC (it would push the storage the answer advised against)", async () => {
+    const VERDICTS = ["sell_now"];
+    for (const verdict of VERDICTS) {
+      resetWorld();
+      const p = await step("en", 12.5, { verdict });
+      try {
+        await settle(150);
+        ok(!p.q('[data-testid="store-wpay"]'), `${String(verdict)}: no step at all`);
+        assert.deepEqual(
+          world.sent.filter((s) => s.name === "getMyWarehouses"),
+          [],
+          `${String(verdict)}: nothing asked of AIAIC's warehouses`,
+        );
+      } finally {
+        await p.done();
+      }
+    }
+  });
+
+  test("WP24 under an answer that is not sure, or with no verdict, there is no step either, and nothing is asked of AIAIC", async () => {
+    const VERDICTS = ["unsure", null];
+    for (const verdict of VERDICTS) {
+      resetWorld();
+      const p = await step("en", 12.5, { verdict });
+      try {
+        await settle(150);
+        ok(!p.q('[data-testid="store-wpay"]'), `${String(verdict)}: no step at all`);
+        assert.deepEqual(
+          world.sent.filter((s) => s.name === "getMyWarehouses"),
+          [],
+          `${String(verdict)}: nothing asked of AIAIC's warehouses`,
+        );
+      } finally {
+        await p.done();
+      }
+    }
+  });
+
+  test("WP25 under an answer that says store: the answer's own best months chosen first and said, and a warehouse dearer than the rate the answer was worked out with said, with both of AIAIC's figures", async () => {
+    // the page passes the answer's OWN verdict, best months and rate (never its own reckoning)
+    const page = sourceOf("src/routes/storage.tsx");
+    ok(page.includes("verdict={answer.card?.verdict.code ?? null}"), "the answer's own verdict");
+    ok(
+      page.includes("bestMonths={answer.card?.verdict.months ?? null}"),
+      "the answer's own months",
+    );
+    ok(
+      page.includes("answerRate={answer.card?.storage_cost?.value ?? null}"),
+      "the answer's own rate",
+    );
+    const godavari = wpay.wpayOfferedOf(SUM.answer).warehouses.find((w) => w.user_id === GODAVARI);
+    ok(godavari?.fee?.per_quintal_month_inr === 5.25, "AIAIC's rate for a quintal a month");
+    for (const lang of LANGS) {
+      resetWorld();
+      // the answer was worked out with ₹5 a quintal a month and found 3 months best (a store answer's own figures)
+      const p = await step(lang, 12.5, { verdict: "store", bestMonths: 3, answerRate: 5 });
+      try {
+        await openFold(p);
+        await tap(
+          await waitFor(() => p.q(`[data-testid="store-wpay-warehouse-${GODAVARI}"]`), "Godavari"),
+          "Godavari",
+        );
+        // the months were chosen first: the notice opens next, the months said as the answer's
+        const agree = await waitFor(() => p.q('[data-testid="store-wpay-agree"]'), "the tick");
+        ok(!p.q('[data-testid="store-wpay-month-3"]'), `${lang}: the months already chosen`);
+        await tap(agree, "the tick");
+        await tap(p.q('[data-testid="store-wpay-notice-continue"]'), "Continue");
+        await waitFor(() => p.q('[data-testid="store-wpay-check-press"]'), "the press");
+        assert.equal(
+          text(p.q('[data-testid="store-wpay-check-best"]')),
+          fill(lang, "aiaic.wpay.months.best", {
+            months: fill(lang, "aiaic.wpay.months.n", { n: 3 }),
+          }),
+          `${lang}: the answer's best months said`,
+        );
+        assert.equal(
+          text(p.q('[data-testid="store-wpay-check-dearer"]')),
+          fill(lang, "aiaic.wpay.fee_above", { its: "₹5.25", answer: "₹5" }),
+          `${lang}: a dearer warehouse said, both figures AIAIC's`,
+        );
+        ok(
+          world.sent.some((s) => s.name === "getMyWarehouses" && s.data["months"] === 3),
+          `${lang}: AIAIC's sum asked for the answer's months`,
+        );
+      } finally {
+        await p.done();
+      }
+    }
+    // a warehouse no dearer than the answer's rate: no such line
+    resetWorld();
+    const q = await step("en", 12.5, { verdict: "store", bestMonths: 3, answerRate: 6 });
+    try {
+      await openFold(q);
+      await tap(
+        await waitFor(() => q.q(`[data-testid="store-wpay-warehouse-${GODAVARI}"]`), "Godavari"),
+        "Godavari",
+      );
+      await tap(
+        await waitFor(() => q.q('[data-testid="store-wpay-agree"]'), "the tick"),
+        "the tick",
+      );
+      await tap(q.q('[data-testid="store-wpay-notice-continue"]'), "Continue");
+      await waitFor(() => q.q('[data-testid="store-wpay-check-press"]'), "the press");
+      ok(
+        !q.q('[data-testid="store-wpay-check-dearer"]'),
+        "no dearer line at or below the answer's rate",
+      );
+    } finally {
+      await q.done();
+    }
+  });
+
+  test("WP18 every month is paid at the press and is not given back once the warehouse is paid: said in the check, in each language, as AIAIC's notice says it", async () => {
+    ok(
+      (notice?.en ?? []).join(" ").includes("Every month you choose is paid now, at your press"),
+      "AIAIC's notice says it",
+    );
+    for (const lang of LANGS) {
+      resetWorld();
+      const p = await step(lang);
+      try {
+        await toCheck(p);
+        assert.equal(
+          text(p.q('[data-testid="store-wpay-check-months-paid"]')),
+          words(lang, "aiaic.wpay.check.months_paid_now"),
+          `${lang}: the months paid now, said at the check`,
+        );
+      } finally {
+        await p.done();
+      }
+    }
+  });
+
+  test("WP19 a real account whose list AIAIC holds back (the owner's setting): only that AIAIC takes no warehouse money yet; no warehouse, no other line", async () => {
+    const held = wpay.wpayOfferedOf(FEES_HELD.answer);
+    assert.equal(held.fees_held, true);
+    assert.deepEqual(held.warehouses, []);
+    for (const lang of LANGS) {
+      resetWorld();
+      world.offered = () => offeredFor(FEES_HELD);
+      const p = await step(lang);
+      try {
+        const fold = await openFold(p);
+        const line = await waitFor(() => p.q('[data-testid="store-wpay-not-open"]'), "the line");
+        assert.equal(text(fold), text(line), `${lang}: the line alone`);
+        assert.equal(text(line), words(lang, "aiaic.wpay.not_open"));
+        ok(!p.q('[data-testid="store-wpay-none"]'), `${lang}: never "no warehouse here"`);
+      } finally {
+        await p.done();
+      }
+    }
+  });
+
+  test("WP20 her early word confirms nothing: a short record of the warehouse said with both figures, her word said as before the record, and I deposited it offered again", async () => {
+    const mine = wpay.wpayMineOf(DEP_SHORT.answer);
+    const short = mine.payments.find((x) => x.steps.deposit?.short);
+    ok(
+      short && short.steps.word_before_record && short.can.deposited,
+      "AIAIC's short record and her word again",
+    );
+    const before = wpay.wpayPaidOf(W_BEFORE.answer);
+    ok(
+      before?.payment.steps.word_before_record && !before.payment.can.deposited,
+      "her first word, said before any record",
+    );
+    for (const lang of LANGS) {
+      resetWorld();
+      const p = await mount(lang, () => h(Holder, { start: short ?? null }));
+      try {
+        const line = await waitFor(() => p.q('[data-step="deposit_short"]'), "the short record");
+        const q = (n: number | null) => wpay.quantityWords(tOf(lang), n ?? 0, "quintal", null);
+        assert.equal(
+          text(line),
+          fill(lang, "aiaic.wpay.line.deposit_short", {
+            quantity: q(short?.steps.deposit?.quantity ?? null),
+            paid: q(short?.quantity ?? null),
+          }),
+          `${lang}: both of AIAIC's figures`,
+        );
+        assert.equal(
+          text(p.q('[data-step="word"]')),
+          fill(lang, "aiaic.wpay.line.word_before", { day: trade.dayOf(short?.steps.word) }),
+          `${lang}: her word, before the warehouse's record`,
+        );
+        ok(p.q('[data-step="confirm"]'), `${lang}: her confirmation still waited for`);
+        ok(p.q('[data-testid="wpay-receipt-deposited"]'), `${lang}: I deposited it, offered again`);
+      } finally {
+        await p.done();
+      }
+    }
+  });
+
+  test("WP21 who reads her problem: AIAIC's team only, said beside her choice of its kind, in each language", async () => {
+    for (const lang of LANGS) {
+      resetWorld();
+      const p = await mount(lang, () => h(Holder, { start: receiptOf(PAY) }));
+      try {
+        await tap(
+          await waitFor(
+            () => p.q('[data-testid="wpay-receipt-problem-open"]'),
+            "There is a problem",
+          ),
+          "There is a problem",
+        );
+        assert.equal(
+          text(
+            await waitFor(() => p.q('[data-testid="wpay-receipt-problem-who"]'), "who reads it"),
+          ),
+          words(lang, "aiaic.wpay.word.problem_who"),
+          `${lang}: who reads it`,
+        );
+      } finally {
+        await p.done();
+      }
+    }
+  });
+
+  test("WP22 her payments' heading never says paid: practice on a practice account, through AIAIC on a real one", async () => {
+    for (const lang of LANGS) {
+      ok(words(lang, "aiaic.wpay.mine.title").includes("AIAIC"), `${lang}: through AIAIC`);
+      ok(!/\bpaid\b/i.test(words(lang, "aiaic.wpay.mine.title")), `${lang}: never "paid"`);
+      resetWorld();
+      world.mine = () => ({
+        ok: true,
+        data: {
+          ...wpay.wpayMineOf(MIXED.answer),
+          practice: false,
+          practice_said: null,
+          cropNames: {},
+          districtNames: {},
+        },
+      });
+      const p = await mount(lang, () => h(app.ui.MyWarehousePayments));
+      try {
+        assert.equal(
+          text(await waitFor(() => p.q('[data-testid="wpay-mine-title"]'), "the heading")),
+          words(lang, "aiaic.wpay.mine.title"),
+          `${lang}: a real account's heading (a variant made here: the practice record read as a real account's)`,
+        );
+      } finally {
+        await p.done();
+      }
+    }
+  });
+
+  test("WP23 WDRA's list's own name for the registration, said as the list's; where it names it otherwise, AIAIC's team's check said", async () => {
+    const w = wpay.wpayOfferedOf(SUM.answer).warehouses.find((x) => x.user_id === GODAVARI);
+    ok(
+      w?.wdra?.found && w.wdra.name_differs && w.wdra.same_operator,
+      "AIAIC's lookup and its team's word",
+    );
+    for (const lang of LANGS) {
+      const t = tOf(lang);
+      const said = wpay.wdraWords(t, w?.wdra ?? null);
+      ok(
+        said.startsWith(words(lang, "aiaic.wpay.wdra.found").split("{name}")[0] ?? "?"),
+        `${lang}: the list's name said as the list's: ${said}`,
+      );
+      ok(said.includes(w?.wdra?.name ?? "?"), `${lang}: WDRA's own name`);
+      ok(
+        said.endsWith(words(lang, "aiaic.wpay.wdra.same_operator")),
+        `${lang}: AIAIC's team's check said`,
+      );
+    }
+    assert.equal(
+      words("en", "aiaic.wpay.wdra.found"),
+      "WDRA's list names this registration: {name}, valid until {until} (AIAIC's copy of WDRA's list of {list})",
+    );
   });
 
   return learn;

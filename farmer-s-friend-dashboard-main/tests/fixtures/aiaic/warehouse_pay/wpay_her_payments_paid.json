@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_warehouse_pay_answers.py",
     "route": "GET /farmer/trade/warehouse-payments",
-    "at": "2026-12-28T18:00:04+00:00",
+    "at": "2026-12-28T23:44:54+00:00",
     "status": 200,
     "request": {
       "params": {}
@@ -12,8 +12,8 @@
   "answer": {
     "payments": [
       {
-        "payment_id": "wpy_ecf9f2ddb93808f90b3a",
-        "ref": "5053 9066",
+        "payment_id": "wpy_5aa426ad5180c4a452b6",
+        "ref": "9910 3414",
         "crop": "onion",
         "quantity": 12.5,
         "unit": "quintal",
@@ -22,23 +22,25 @@
         "status": "paid_out",
         "steps": {
           "paid": {
-            "at": "2026-12-28T18:00:04.108282+00:00",
+            "at": "2026-12-28T23:44:54.484429+00:00",
             "by": "farmer"
           },
           "deposit": {
-            "at": "2026-12-28T18:00:04.352689+00:00",
+            "at": "2026-12-28T23:44:54.689120+00:00",
             "by": "warehouse",
-            "quantity": 12.5
+            "quantity": 12.5,
+            "short": false
           },
           "her_word": {
-            "at": "2026-12-28T18:00:04.489077+00:00"
+            "at": "2026-12-28T23:44:54.784249+00:00",
+            "before_record": false
           },
           "confirmed": {
-            "at": "2026-12-28T18:00:04.489077+00:00",
+            "at": "2026-12-28T23:44:54.784249+00:00",
             "by": "farmer"
           },
           "paid_to_warehouse": {
-            "at": "2026-12-28T18:00:04.582692+00:00",
+            "at": "2026-12-28T23:44:54.839073+00:00",
             "rail": "practice"
           },
           "cancelled": null
@@ -50,9 +52,9 @@
           "mr": "सराव: पैसे हलत नाहीत.",
           "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
         },
-        "created_at": "2026-12-28T18:00:04.108282+00:00",
+        "created_at": "2026-12-28T23:44:54.484429+00:00",
         "warehouse": {
-          "user_id": "31b09c46-ddab-4abf-be92-2d4b5133c07a",
+          "user_id": "e8cb8e20-1de9-4e7e-afc8-57597c288c60",
           "display_name": "Godavari Practice Godown",
           "state": "maharashtra",
           "district": "Nashik"
@@ -67,7 +69,10 @@
           "district": "Ahilyanagar",
           "list_date": "2026-10-21",
           "valid_upto": "2031-10-08",
-          "valid_today": true
+          "valid_today": true,
+          "name_differs": true,
+          "partner_name": "Godavari Practice Godown",
+          "same_operator": "confirmed_by_team"
         },
         "fee": {
           "rate_inr": 5.25,
@@ -77,7 +82,7 @@
           "handling_stated": true,
           "charged_when": "monthly",
           "stated_how": "tariff_card",
-          "stated_on": "2026-12-26"
+          "stated_on": "2026-12-27"
         },
         "amount_inr": 221.88,
         "parts": {
@@ -106,9 +111,9 @@
           }
         },
         "consent": {
-          "notice_version": "wpn-881fe2ca548e",
+          "notice_version": "wpn-c45237f545e6",
           "read_in": "mr",
-          "at": "2026-12-28T18:00:04.108282+00:00"
+          "at": "2026-12-28T23:44:54.484429+00:00"
         }
       }
     ],
@@ -119,7 +124,7 @@
       "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
     },
     "trace": {
-      "request_id": "e06662f961f34c329b8bf0b49d73ad58",
+      "request_id": "3d49c75bbd714cc186bea9d0ee0c7bac",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

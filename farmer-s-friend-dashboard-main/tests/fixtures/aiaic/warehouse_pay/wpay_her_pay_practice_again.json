@@ -2,16 +2,16 @@
   "_recorded": {
     "by": "reports/handover_tools/record_warehouse_pay_answers.py",
     "route": "POST /farmer/trade/warehouse-payments",
-    "at": "2026-12-28T18:00:05+00:00",
+    "at": "2026-12-28T23:44:55+00:00",
     "status": 201,
     "request": {
       "body": {
-        "warehouse_user_id": "31b09c46-ddab-4abf-be92-2d4b5133c07a",
+        "warehouse_user_id": "e8cb8e20-1de9-4e7e-afc8-57597c288c60",
         "crop": "onion",
         "quantity": 12.5,
         "months": 1,
         "agreed": true,
-        "notice_version": "wpn-881fe2ca548e",
+        "notice_version": "wpn-c45237f545e6",
         "read_in": "mr"
       }
     },
@@ -19,8 +19,8 @@
   },
   "answer": {
     "payment": {
-      "payment_id": "wpy_f57b2625cbee2cd8e375",
-      "ref": "5241 1509",
+      "payment_id": "wpy_fce4b50dab186fa175ee",
+      "ref": "7285 2462",
       "crop": "onion",
       "quantity": 12.5,
       "unit": "quintal",
@@ -29,7 +29,7 @@
       "status": "held",
       "steps": {
         "paid": {
-          "at": "2026-12-28T18:00:04.997522+00:00",
+          "at": "2026-12-28T23:44:55.116678+00:00",
           "by": "farmer"
         },
         "deposit": null,
@@ -45,9 +45,9 @@
         "mr": "सराव: पैसे हलत नाहीत.",
         "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
       },
-      "created_at": "2026-12-28T18:00:04.997522+00:00",
+      "created_at": "2026-12-28T23:44:55.116678+00:00",
       "warehouse": {
-        "user_id": "31b09c46-ddab-4abf-be92-2d4b5133c07a",
+        "user_id": "e8cb8e20-1de9-4e7e-afc8-57597c288c60",
         "display_name": "Godavari Practice Godown",
         "state": "maharashtra",
         "district": "Nashik"
@@ -62,7 +62,10 @@
         "district": "Ahilyanagar",
         "list_date": "2026-10-21",
         "valid_upto": "2031-10-08",
-        "valid_today": true
+        "valid_today": true,
+        "name_differs": true,
+        "partner_name": "Godavari Practice Godown",
+        "same_operator": "confirmed_by_team"
       },
       "fee": {
         "rate_inr": 5.25,
@@ -72,7 +75,7 @@
         "handling_stated": true,
         "charged_when": "monthly",
         "stated_how": "tariff_card",
-        "stated_on": "2026-12-26"
+        "stated_on": "2026-12-27"
       },
       "amount_inr": 90.63,
       "parts": {
@@ -101,9 +104,9 @@
         }
       },
       "consent": {
-        "notice_version": "wpn-881fe2ca548e",
+        "notice_version": "wpn-c45237f545e6",
         "read_in": "mr",
-        "at": "2026-12-28T18:00:04.997522+00:00"
+        "at": "2026-12-28T23:44:55.116678+00:00"
       }
     },
     "practice_said": {
@@ -112,7 +115,7 @@
       "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
     },
     "trace": {
-      "request_id": "dfed03d3db824a1ab2230add2cc69f55",
+      "request_id": "d276205278654ee781bafce33fd207d7",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",

@@ -2,16 +2,16 @@
   "_recorded": {
     "by": "reports/handover_tools/record_warehouse_pay_answers.py",
     "route": "POST /farmer/trade/warehouse-payments",
-    "at": "2026-12-28T18:00:05+00:00",
+    "at": "2026-12-28T23:44:55+00:00",
     "status": 409,
     "request": {
       "body": {
-        "warehouse_user_id": "fab2bb8c-7a57-48d1-858e-490f0485d7b1",
+        "warehouse_user_id": "1f516802-857d-49d7-8610-df01cbffb27e",
         "crop": "onion",
         "quantity": 10,
         "months": 1,
         "agreed": true,
-        "notice_version": "wpn-881fe2ca548e",
+        "notice_version": "wpn-c45237f545e6",
         "read_in": "mr"
       }
     },

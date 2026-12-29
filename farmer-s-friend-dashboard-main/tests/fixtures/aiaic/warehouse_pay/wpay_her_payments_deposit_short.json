@@ -1,0 +1,423 @@
+{
+  "_recorded": {
+    "by": "reports/handover_tools/record_warehouse_pay_answers.py",
+    "route": "GET /farmer/trade/warehouse-payments",
+    "at": "2026-12-28T23:44:55+00:00",
+    "status": 200,
+    "request": {
+      "params": {}
+    },
+    "note": "A real answer of the real route on a *_test database, in the workspace rec-wpay: a practice farmer and practice warehouses (rehearsal data: no money moves), and a real farmer and a real warehouse whose payments are refused (the owner's switch off, then the go-live items); no gateway is asked. Replayed by the web tests, never edited by hand."
+  },
+  "answer": {
+    "payments": [
+      {
+        "payment_id": "wpy_fea1aab4390a222dcb58",
+        "ref": "7342 6520",
+        "crop": "onion",
+        "quantity": 12.5,
+        "unit": "quintal",
+        "bag_kg": null,
+        "months": 2,
+        "status": "held",
+        "steps": {
+          "paid": {
+            "at": "2026-12-28T23:44:55.274182+00:00",
+            "by": "farmer"
+          },
+          "deposit": {
+            "at": "2026-12-28T23:44:55.345707+00:00",
+            "by": "warehouse",
+            "quantity": 10.0,
+            "short": true
+          },
+          "her_word": {
+            "at": "2026-12-28T23:44:55.315649+00:00",
+            "before_record": true
+          },
+          "confirmed": null,
+          "paid_to_warehouse": null,
+          "cancelled": null
+        },
+        "problem": null,
+        "practice": true,
+        "practice_said": {
+          "en": "Practice: no money moves.",
+          "mr": "सराव: पैसे हलत नाहीत.",
+          "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+        },
+        "created_at": "2026-12-28T23:44:55.274182+00:00",
+        "warehouse": {
+          "user_id": "e8cb8e20-1de9-4e7e-afc8-57597c288c60",
+          "display_name": "Godavari Practice Godown",
+          "state": "maharashtra",
+          "district": "Nashik"
+        },
+        "wdra": {
+          "name": "Agrobaba Producer Company Limited",
+          "said": "in_aiaics_copy",
+          "found": true,
+          "state": "maharashtra",
+          "wh_id": "4585892",
+          "status": "active",
+          "district": "Ahilyanagar",
+          "list_date": "2026-10-21",
+          "valid_upto": "2031-10-08",
+          "valid_today": true,
+          "name_differs": true,
+          "partner_name": "Godavari Practice Godown",
+          "same_operator": "confirmed_by_team"
+        },
+        "fee": {
+          "rate_inr": 5.25,
+          "unit": "quintal",
+          "bag_kg": null,
+          "handling_inr": 2.0,
+          "handling_stated": true,
+          "charged_when": "monthly",
+          "stated_how": "tariff_card",
+          "stated_on": "2026-12-27"
+        },
+        "amount_inr": 156.25,
+        "parts": {
+          "quantity": 12.5,
+          "months": 2,
+          "storage_inr": 131.25,
+          "handling_inr": 25.0,
+          "handling_stated": true,
+          "amount_inr": 156.25,
+          "commission": null,
+          "commission_words": "commission_not_set",
+          "tax_words": "no_tax_line"
+        },
+        "can": {
+          "deposited": true,
+          "problem": true,
+          "cancel": true
+        },
+        "receipt": {
+          "is": "practice_record",
+          "not_the_warehouse_receipt": true,
+          "said": {
+            "en": "This is not a payment: pay the warehouse yourself, as you do today.",
+            "mr": "हे पैसे देणे नाही: आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+            "hi": "यह भुगतान नहीं है: आज की तरह गोदाम को पैसे खुद दें।"
+          }
+        },
+        "consent": {
+          "notice_version": "wpn-c45237f545e6",
+          "read_in": "mr",
+          "at": "2026-12-28T23:44:55.274182+00:00"
+        }
+      },
+      {
+        "payment_id": "wpy_fce4b50dab186fa175ee",
+        "ref": "7285 2462",
+        "crop": "onion",
+        "quantity": 12.5,
+        "unit": "quintal",
+        "bag_kg": null,
+        "months": 1,
+        "status": "cancelled",
+        "steps": {
+          "paid": {
+            "at": "2026-12-28T23:44:55.116678+00:00",
+            "by": "farmer"
+          },
+          "deposit": null,
+          "her_word": null,
+          "confirmed": null,
+          "paid_to_warehouse": null,
+          "cancelled": {
+            "at": "2026-12-28T23:44:55.150185+00:00",
+            "by": "farmer"
+          }
+        },
+        "problem": null,
+        "practice": true,
+        "practice_said": {
+          "en": "Practice: no money moves.",
+          "mr": "सराव: पैसे हलत नाहीत.",
+          "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+        },
+        "created_at": "2026-12-28T23:44:55.116678+00:00",
+        "warehouse": {
+          "user_id": "e8cb8e20-1de9-4e7e-afc8-57597c288c60",
+          "display_name": "Godavari Practice Godown",
+          "state": "maharashtra",
+          "district": "Nashik"
+        },
+        "wdra": {
+          "name": "Agrobaba Producer Company Limited",
+          "said": "in_aiaics_copy",
+          "found": true,
+          "state": "maharashtra",
+          "wh_id": "4585892",
+          "status": "active",
+          "district": "Ahilyanagar",
+          "list_date": "2026-10-21",
+          "valid_upto": "2031-10-08",
+          "valid_today": true,
+          "name_differs": true,
+          "partner_name": "Godavari Practice Godown",
+          "same_operator": "confirmed_by_team"
+        },
+        "fee": {
+          "rate_inr": 5.25,
+          "unit": "quintal",
+          "bag_kg": null,
+          "handling_inr": 2.0,
+          "handling_stated": true,
+          "charged_when": "monthly",
+          "stated_how": "tariff_card",
+          "stated_on": "2026-12-27"
+        },
+        "amount_inr": 90.63,
+        "parts": {
+          "quantity": 12.5,
+          "months": 1,
+          "storage_inr": 65.63,
+          "handling_inr": 25.0,
+          "handling_stated": true,
+          "amount_inr": 90.63,
+          "commission": null,
+          "commission_words": "commission_not_set",
+          "tax_words": "no_tax_line"
+        },
+        "can": {
+          "deposited": false,
+          "problem": false,
+          "cancel": false
+        },
+        "receipt": {
+          "is": "practice_record",
+          "not_the_warehouse_receipt": true,
+          "said": {
+            "en": "This is not a payment: pay the warehouse yourself, as you do today.",
+            "mr": "हे पैसे देणे नाही: आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+            "hi": "यह भुगतान नहीं है: आज की तरह गोदाम को पैसे खुद दें।"
+          }
+        },
+        "consent": {
+          "notice_version": "wpn-c45237f545e6",
+          "read_in": "mr",
+          "at": "2026-12-28T23:44:55.116678+00:00"
+        }
+      },
+      {
+        "payment_id": "wpy_e98f10aa85452e8e2309",
+        "ref": "8106 7017",
+        "crop": "onion",
+        "quantity": 20.0,
+        "unit": "bag",
+        "bag_kg": 50,
+        "months": 2,
+        "status": "held",
+        "steps": {
+          "paid": {
+            "at": "2026-12-28T23:44:54.932056+00:00",
+            "by": "farmer"
+          },
+          "deposit": {
+            "at": "2026-12-28T23:44:54.976122+00:00",
+            "by": "team",
+            "quantity": 20.0,
+            "short": false
+          },
+          "her_word": null,
+          "confirmed": {
+            "at": "2026-12-28T23:44:54.976122+00:00",
+            "by": "team"
+          },
+          "paid_to_warehouse": null,
+          "cancelled": null
+        },
+        "problem": {
+          "at": "2026-12-28T23:44:55.008243+00:00",
+          "kind": "fee_differs",
+          "settled_at": "2026-12-28T23:44:55.085200+00:00",
+          "open": false
+        },
+        "practice": true,
+        "practice_said": {
+          "en": "Practice: no money moves.",
+          "mr": "सराव: पैसे हलत नाहीत.",
+          "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+        },
+        "created_at": "2026-12-28T23:44:54.932056+00:00",
+        "warehouse": {
+          "user_id": "8b30010e-46a0-4bfa-8368-45819ac6d2bc",
+          "display_name": "Second Practice Godown",
+          "state": "maharashtra",
+          "district": "Pune"
+        },
+        "wdra": {
+          "said": "not_in_aiaics_copy",
+          "found": false,
+          "wh_id": "4242",
+          "list_date": "2026-10-21"
+        },
+        "fee": {
+          "rate_inr": 4.0,
+          "unit": "bag",
+          "bag_kg": 50,
+          "handling_inr": null,
+          "handling_stated": false,
+          "charged_when": "at_withdrawal",
+          "stated_how": "written_word",
+          "stated_on": "2026-12-27"
+        },
+        "amount_inr": 160.0,
+        "parts": {
+          "quantity": 20.0,
+          "months": 2,
+          "storage_inr": 160.0,
+          "handling_inr": null,
+          "handling_stated": false,
+          "amount_inr": 160.0,
+          "commission": null,
+          "commission_words": "commission_not_set",
+          "tax_words": "no_tax_line"
+        },
+        "can": {
+          "deposited": true,
+          "problem": true,
+          "cancel": true
+        },
+        "receipt": {
+          "is": "practice_record",
+          "not_the_warehouse_receipt": true,
+          "said": {
+            "en": "This is not a payment: pay the warehouse yourself, as you do today.",
+            "mr": "हे पैसे देणे नाही: आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+            "hi": "यह भुगतान नहीं है: आज की तरह गोदाम को पैसे खुद दें।"
+          }
+        },
+        "consent": {
+          "notice_version": "wpn-c45237f545e6",
+          "read_in": "mr",
+          "at": "2026-12-28T23:44:54.932056+00:00"
+        }
+      },
+      {
+        "payment_id": "wpy_5aa426ad5180c4a452b6",
+        "ref": "9910 3414",
+        "crop": "onion",
+        "quantity": 12.5,
+        "unit": "quintal",
+        "bag_kg": null,
+        "months": 3,
+        "status": "paid_out",
+        "steps": {
+          "paid": {
+            "at": "2026-12-28T23:44:54.484429+00:00",
+            "by": "farmer"
+          },
+          "deposit": {
+            "at": "2026-12-28T23:44:54.689120+00:00",
+            "by": "warehouse",
+            "quantity": 12.5,
+            "short": false
+          },
+          "her_word": {
+            "at": "2026-12-28T23:44:54.784249+00:00",
+            "before_record": false
+          },
+          "confirmed": {
+            "at": "2026-12-28T23:44:54.784249+00:00",
+            "by": "farmer"
+          },
+          "paid_to_warehouse": {
+            "at": "2026-12-28T23:44:54.839073+00:00",
+            "rail": "practice"
+          },
+          "cancelled": null
+        },
+        "problem": null,
+        "practice": true,
+        "practice_said": {
+          "en": "Practice: no money moves.",
+          "mr": "सराव: पैसे हलत नाहीत.",
+          "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+        },
+        "created_at": "2026-12-28T23:44:54.484429+00:00",
+        "warehouse": {
+          "user_id": "e8cb8e20-1de9-4e7e-afc8-57597c288c60",
+          "display_name": "Godavari Practice Godown",
+          "state": "maharashtra",
+          "district": "Nashik"
+        },
+        "wdra": {
+          "name": "Agrobaba Producer Company Limited",
+          "said": "in_aiaics_copy",
+          "found": true,
+          "state": "maharashtra",
+          "wh_id": "4585892",
+          "status": "active",
+          "district": "Ahilyanagar",
+          "list_date": "2026-10-21",
+          "valid_upto": "2031-10-08",
+          "valid_today": true,
+          "name_differs": true,
+          "partner_name": "Godavari Practice Godown",
+          "same_operator": "confirmed_by_team"
+        },
+        "fee": {
+          "rate_inr": 5.25,
+          "unit": "quintal",
+          "bag_kg": null,
+          "handling_inr": 2.0,
+          "handling_stated": true,
+          "charged_when": "monthly",
+          "stated_how": "tariff_card",
+          "stated_on": "2026-12-27"
+        },
+        "amount_inr": 221.88,
+        "parts": {
+          "quantity": 12.5,
+          "months": 3,
+          "storage_inr": 196.88,
+          "handling_inr": 25.0,
+          "handling_stated": true,
+          "amount_inr": 221.88,
+          "commission": null,
+          "commission_words": "commission_not_set",
+          "tax_words": "no_tax_line"
+        },
+        "can": {
+          "deposited": false,
+          "problem": true,
+          "cancel": false
+        },
+        "receipt": {
+          "is": "practice_record",
+          "not_the_warehouse_receipt": true,
+          "said": {
+            "en": "This is not a payment: pay the warehouse yourself, as you do today.",
+            "mr": "हे पैसे देणे नाही: आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+            "hi": "यह भुगतान नहीं है: आज की तरह गोदाम को पैसे खुद दें।"
+          }
+        },
+        "consent": {
+          "notice_version": "wpn-c45237f545e6",
+          "read_in": "mr",
+          "at": "2026-12-28T23:44:54.484429+00:00"
+        }
+      }
+    ],
+    "practice": true,
+    "practice_said": {
+      "en": "Practice: no money moves.",
+      "mr": "सराव: पैसे हलत नाहीत.",
+      "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+    },
+    "trace": {
+      "request_id": "3a273c0d6447474dbfb91515fa7c7916",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

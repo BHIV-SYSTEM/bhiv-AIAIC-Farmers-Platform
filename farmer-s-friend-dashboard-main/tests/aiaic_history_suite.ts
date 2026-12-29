@@ -46,15 +46,17 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES = path.join(here, "fixtures", "aiaic", "history");
 const SUITE = "aiaic_history_suite";
-/** AIAIC's recordings as AIAIC committed them (push 8, `aiaic-frontend/src/test/recorded_history/`), by sha256. */
+/** AIAIC's recordings as AIAIC committed them (push 8, `aiaic-frontend/src/test/recorded_history/`), by sha256; asked
+ *  again by AIAIC's kit in push 10's fix round (29 Dec 2026): each answer counts her practice payments to warehouses,
+ *  and the practice farmer's case holds one, erased whole (AIAIC's check P10-8). */
 const RECORDED: Record<string, string> = {
-  history_plan: "de37b442f7e321ba93a7a696c7739420493d83e40d906cb8e8994f3d348c392f",
-  history_erased: "237967609fe8bf1dced1577afcba6cfea83ccb7af31d605130bedc1731075719",
-  history_nothing_held: "7a4e6efc1c96151ac6e11fa4b2f03fdaf1f3f39f380000c2529510abd69a738b",
-  history_waits: "aba1853814511e5bcdc8236a425e25c689847e53912da38d655f17ffc5491b4d",
-  history_waits_money: "dbd3abe08b0cf121194bccd3e34f5e398667c52873c9695478fe2f699a8f0ff0",
-  history_plan_rehearsal: "c7a5430207e3151954099f0dc6dc4c869f75523f7938841d969da8899f8b1b77",
-  history_erased_rehearsal: "8d84415564c52c1b3e638c326c358795552397200e9c75aaebf4279e17deb300",
+  history_plan: "be094440124bb988227766f9cc50f7a08b7a097af67e052ebf37234472de5850",
+  history_erased: "8ac3c6a4aa192c7e7b71391ae035e4d10209bbff2971e1bb140cbed8b89db4f6",
+  history_nothing_held: "c717a573834fed87c8f32cd4a2532d89be794fec06e0a43d76fe45fef13c9958",
+  history_waits: "a0c3a841ab835ff9d86764c5b5b7ce4db0e4189e7b6bd3ad138ac0c5a3104a4d",
+  history_waits_money: "01aa7368901be2a02c3781a79da37aead24eab0bc7dd77846a132a0dc5f01bc3",
+  history_plan_rehearsal: "2be67cb3467b0c346325b3c628f012212ac8e3e8585ac9bc6206fa4df767d34d",
+  history_erased_rehearsal: "f56410477657591482ac7e5f5e1c6ab2db7f9dfdf2dfde2683893fb2cbd8ffb0",
 };
 /** The keys of her words this push adds (en, mr, hi). */
 const KEYS = [
@@ -86,6 +88,9 @@ const KEYS = [
   "aiaic.account.history.waits_sending",
   "aiaic.account.history.rehearsal",
   "aiaic.account.history.done_rehearsal",
+  // push 10's fix round (P10-8): her practice payments to warehouses, erased whole, before and after
+  "aiaic.account.history.goes_wpay",
+  "aiaic.account.history.done_wpay",
 ];
 /** Her word for a sale, in each language: her money's lines speak of her money, never of her sale records (P8-7). */
 const SALE: Record<"en" | "mr" | "hi", RegExp> = { en: /\bsales?\b/i, mr: /विक्री/, hi: /बिक्री/ };
@@ -297,6 +302,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       listingsToKeep: 1,
       ordersToKeep: 1,
       ordersToErase: 0,
+      warehousePaymentsToErase: 0,
       rehearsal: false,
       nothingHeld: false,
       waits: false,
@@ -308,6 +314,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       listingsErased: 1,
       offersErased: 1,
       ordersErased: 0,
+      warehousePaymentsErased: 0,
       listingsKept: 1,
       ordersKept: 1,
     });
@@ -320,6 +327,8 @@ function suite(app: App, window: Window & typeof globalThis) {
       listingsToKeep: 0,
       ordersToKeep: 0,
       ordersToErase: 1,
+      // her practice payment to a warehouse, erased whole too (push 10's fix round, P10-8)
+      warehousePaymentsToErase: 1,
       rehearsal: true,
       nothingHeld: false,
       waits: false,
@@ -331,6 +340,7 @@ function suite(app: App, window: Window & typeof globalThis) {
       listingsErased: 2,
       offersErased: 2,
       ordersErased: 1,
+      warehousePaymentsErased: 1,
       listingsKept: 0,
       ordersKept: 0,
     });
@@ -832,6 +842,13 @@ function suite(app: App, window: Window & typeof globalThis) {
           !p.text().includes(law(lang)),
           `${lang}: no law is claimed for a rehearsal: ${p.text()}`,
         );
+        // HER PRACTICE PAYMENTS TO WAREHOUSES, said before she confirms, with AIAIC's count (push 10's fix round, P10-8)
+        assert.equal(rehearsal.warehousePaymentsToErase, 1);
+        assert.equal(
+          (p.q('[data-testid="account-history-goes-wpay"]')?.textContent ?? "").trim(),
+          fill(lang, "aiaic.account.history.goes_wpay", { n: rehearsal.warehousePaymentsToErase }),
+          `${lang}: her practice payments to warehouses said before she confirms`,
+        );
         world.press = () => ({ ok: true, data: erased });
         await tap(p.q('[data-testid="account-history-yes"]'), "yes");
         const done = await waitFor(
@@ -846,6 +863,11 @@ function suite(app: App, window: Window & typeof globalThis) {
           `${lang}: the practice line after: ${after}`,
         );
         ok(!after.includes(law(lang)), `${lang}: no law claimed after: ${after}`);
+        assert.equal(
+          (p.q('[data-testid="account-history-gone-wpay"]')?.textContent ?? "").trim(),
+          fill(lang, "aiaic.account.history.done_wpay", { n: erased.warehousePaymentsErased }),
+          `${lang}: her practice payments to warehouses said after`,
+        );
       } finally {
         await p.done();
       }

@@ -22,7 +22,9 @@ export type WpayLang = "en" | "mr" | "hi";
 export type WpaySaid = Record<WpayLang, string>;
 
 /** A warehouse's WDRA registration as AIAIC's copy of WDRA's list says it (found: WDRA's own name and validity), or
- *  that the copy does not hold its number (the copy holds organisation-run warehouses only: never "not registered"). */
+ *  that the copy does not hold its number (the copy holds organisation-run warehouses only: never "not registered").
+ *  `name_differs`: WDRA's list names it otherwise than the warehouse is named here, and AIAIC's team confirmed they are
+ *  the same operator (`same_operator`; AIAIC's check P10-7): her line says whose name the list holds. */
 export type WpayWdra = {
   found: boolean;
   wh_id: string | null;
@@ -30,6 +32,8 @@ export type WpayWdra = {
   valid_upto: string | null;
   valid_today: boolean | null;
   list_date: string | null;
+  name_differs: boolean;
+  same_operator: boolean;
 };
 
 /** The warehouse's own fee, as it stated it to AIAIC's team. `handling_inr` null with `handling_stated` false: it
@@ -38,6 +42,9 @@ export type WpayFee = {
   rate_inr: number;
   unit: "quintal" | "bag";
   bag_kg: number | null;
+  /** its rate for a quintal a month, AIAIC's arithmetic on its own figures (a bag's rate x 100 / its weight), for the
+   *  storage answer's own rate beside it (AIAIC's check P10-12); null where AIAIC gave none */
+  per_quintal_month_inr: number | null;
   handling_inr: number | null;
   handling_stated: boolean;
   charged_when: string | null;
@@ -84,6 +91,9 @@ export type WpayOffered = {
   /** why a real account cannot pay now (AIAIC's code), or null */
   why_not: string | null;
   warehouses: WpayWarehouse[];
+  /** a real account while real payments are not open, and the owner's setting holds the list back: AIAIC sent no
+   *  warehouse, and her screen says only that AIAIC takes no warehouse money yet (AIAIC's check P10-3) */
+  fees_held: boolean;
   notice: WpayNotice | null;
   months_max: number;
 };
@@ -100,8 +110,12 @@ export type WpayReceipt = {
   status: string;
   steps: {
     paid: string | null;
-    deposit: { at: string; by: string | null; quantity: number | null } | null;
+    /** `short`: recorded below the quantity she paid for (AIAIC's check P10-4) */
+    deposit: { at: string; by: string | null; quantity: number | null; short: boolean } | null;
     word: string | null;
+    /** her "I deposited it" came before the warehouse's record: it confirms nothing, and she says it again once the
+     *  record is right (AIAIC's check P10-4) */
+    word_before_record: boolean;
     confirmed: { at: string; by: string | null } | null;
     paid_out: string | null;
     cancelled: { at: string; by: string | null } | null;
@@ -178,6 +192,8 @@ export function wdraOf(v: unknown): WpayWdra | null {
     valid_upto: str(o["valid_upto"]),
     valid_today: typeof o["valid_today"] === "boolean" ? o["valid_today"] : null,
     list_date: str(o["list_date"]),
+    name_differs: o["name_differs"] === true,
+    same_operator: o["same_operator"] === "confirmed_by_team",
   };
 }
 
@@ -192,6 +208,7 @@ export function feeOf(v: unknown): WpayFee | null {
     rate_inr: rate,
     unit,
     bag_kg: num(o["bag_kg"]),
+    per_quintal_month_inr: num(o["per_quintal_month_inr"]),
     handling_inr: stated ? num(o["handling_inr"]) : null,
     handling_stated: stated,
     charged_when: str(o["charged_when"]),
@@ -269,6 +286,7 @@ export function wpayOfferedOf(raw: unknown): WpayOffered {
     real_open: o["real_open"] === true,
     why_not: why ? str(why["code"]) : null,
     warehouses: list.map(warehouseOf).filter((w): w is WpayWarehouse => w !== null),
+    fees_held: o["fees_held"] === true,
     notice: noticeOf(o["notice"]),
     months_max:
       most !== null && Number.isInteger(most) && most >= 1 && most <= WPAY_MONTHS_MOST
@@ -314,8 +332,16 @@ export function wpayReceiptOf(raw: unknown): WpayReceipt | null {
     status,
     steps: {
       paid: atOf(steps["paid"]),
-      deposit: depAt ? { at: depAt, by: str(dep?.["by"]), quantity: num(dep?.["quantity"]) } : null,
+      deposit: depAt
+        ? {
+            at: depAt,
+            by: str(dep?.["by"]),
+            quantity: num(dep?.["quantity"]),
+            short: dep?.["short"] === true,
+          }
+        : null,
       word: atOf(steps["her_word"]),
+      word_before_record: obj(steps["her_word"])?.["before_record"] === true,
       confirmed: confAt ? { at: confAt, by: str(conf?.["by"]) } : null,
       paid_out: atOf(steps["paid_to_warehouse"]),
       cancelled: offAt ? { at: offAt, by: str(off?.["by"]) } : null,
@@ -448,7 +474,9 @@ export function statedWords(t: Words, fee: WpayFee): string | null {
   return t("aiaic.wpay.stated.other", { day });
 }
 
-/** Its WDRA registration as AIAIC's copy of WDRA's list says it; never "not registered". */
+/** Its WDRA registration as AIAIC's copy of WDRA's list says it, the list's own name for it said as the list's
+ *  ("WDRA's list names this registration: ...", AIAIC's check P10-7: a trade name may differ from the registered
+ *  business); never "not registered". */
 export function wdraWords(t: Words, wdra: WpayWdra | null): string {
   if (!wdra || !wdra.wh_id) return t("aiaic.wpay.wdra.none");
   const list = dayOf(wdra.list_date);
@@ -458,12 +486,17 @@ export function wdraWords(t: Words, wdra: WpayWdra | null): string {
       : t("aiaic.wpay.wdra.not_in_copy_plain", { wh_id: wdra.wh_id });
   const name = wdra.name ?? wdra.wh_id;
   const until = dayOf(wdra.valid_upto);
-  if (!until) return t("aiaic.wpay.wdra.found_plain", { name, list: list || "—" });
-  return t(wdra.valid_today === false ? "aiaic.wpay.wdra.found_lapsed" : "aiaic.wpay.wdra.found", {
-    name,
-    until,
-    list: list || "—",
-  });
+  // where the list names it otherwise than the warehouse is named here, AIAIC's team's check is said after it
+  const checked =
+    wdra.name_differs && wdra.same_operator ? ` ${t("aiaic.wpay.wdra.same_operator")}` : "";
+  if (!until) return t("aiaic.wpay.wdra.found_plain", { name, list: list || "—" }) + checked;
+  return (
+    t(wdra.valid_today === false ? "aiaic.wpay.wdra.found_lapsed" : "aiaic.wpay.wdra.found", {
+      name,
+      until,
+      list: list || "—",
+    }) + checked
+  );
 }
 
 /** One line of her record's steps: what happened (`done`) or the next one it waits for. */
@@ -500,14 +533,26 @@ export function stepLines(t: Words, r: WpayReceipt): WpayStepLine[] {
       ),
     });
   else if (held) out.push({ id: "deposit", done: false, text: t("aiaic.wpay.line.deposit_waits") });
+  // A RECORD BELOW WHAT SHE PAID FOR (AIAIC's check P10-4): both AIAIC's figures, said
+  if (dep && dep.short && dep.by !== "team")
+    out.push({
+      id: "deposit_short",
+      done: false,
+      text: t("aiaic.wpay.line.deposit_short", { quantity: q(dep.quantity), paid: q(r.quantity) }),
+    });
+  const confirmedByHer = Boolean(r.steps.confirmed) && r.steps.confirmed?.by === "farmer";
   if (r.steps.word)
     out.push({
       id: "word",
       done: true,
-      text: t("aiaic.wpay.line.word", { day: dayOf(r.steps.word) }),
+      text:
+        r.steps.word_before_record && !confirmedByHer
+          ? t("aiaic.wpay.line.word_before", { day: dayOf(r.steps.word) })
+          : t("aiaic.wpay.line.word", { day: dayOf(r.steps.word) }),
     });
-  else if (held && dep && dep.by !== "team")
-    out.push({ id: "word", done: false, text: t("aiaic.wpay.line.confirm_waits") });
+  // her word confirms the warehouse's record only when said after it: asked while it has not
+  if (held && dep && dep.by !== "team" && !r.steps.confirmed)
+    out.push({ id: "confirm", done: false, text: t("aiaic.wpay.line.confirm_waits") });
   if (r.steps.paid_out)
     out.push({
       id: "paid_out",
@@ -557,6 +602,7 @@ export const WPAY_REFUSALS = [
   "payment_not_found",
   "payment_cancelled",
   "already_said",
+  "word_before_record",
   "already_paid_out",
   "cannot_cancel_paid",
   "problem_kind_required",

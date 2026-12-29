@@ -2,7 +2,7 @@
   "_recorded": {
     "by": "reports/handover_tools/record_warehouse_pay_answers.py",
     "route": "POST /farmer/trade/warehouse-payments/{payment_id}/word",
-    "at": "2026-12-28T18:00:04+00:00",
+    "at": "2026-12-28T23:44:55+00:00",
     "status": 200,
     "request": {
       "body": {
@@ -14,8 +14,8 @@
   },
   "answer": {
     "payment": {
-      "payment_id": "wpy_c80173afcfe092eb43ea",
-      "ref": "6489 1882",
+      "payment_id": "wpy_e98f10aa85452e8e2309",
+      "ref": "8106 7017",
       "crop": "onion",
       "quantity": 20.0,
       "unit": "bag",
@@ -24,24 +24,25 @@
       "status": "held",
       "steps": {
         "paid": {
-          "at": "2026-12-28T18:00:04.691068+00:00",
+          "at": "2026-12-28T23:44:54.932056+00:00",
           "by": "farmer"
         },
         "deposit": {
-          "at": "2026-12-28T18:00:04.758868+00:00",
+          "at": "2026-12-28T23:44:54.976122+00:00",
           "by": "team",
-          "quantity": 20.0
+          "quantity": 20.0,
+          "short": false
         },
         "her_word": null,
         "confirmed": {
-          "at": "2026-12-28T18:00:04.758868+00:00",
+          "at": "2026-12-28T23:44:54.976122+00:00",
           "by": "team"
         },
         "paid_to_warehouse": null,
         "cancelled": null
       },
       "problem": {
-        "at": "2026-12-28T18:00:04.829976+00:00",
+        "at": "2026-12-28T23:44:55.008243+00:00",
         "kind": "fee_differs",
         "settled_at": null,
         "open": true
@@ -52,9 +53,9 @@
         "mr": "सराव: पैसे हलत नाहीत.",
         "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
       },
-      "created_at": "2026-12-28T18:00:04.691068+00:00",
+      "created_at": "2026-12-28T23:44:54.932056+00:00",
       "warehouse": {
-        "user_id": "9a94e116-bb20-4a8c-bd33-8463744baef3",
+        "user_id": "8b30010e-46a0-4bfa-8368-45819ac6d2bc",
         "display_name": "Second Practice Godown",
         "state": "maharashtra",
         "district": "Pune"
@@ -73,7 +74,7 @@
         "handling_stated": false,
         "charged_when": "at_withdrawal",
         "stated_how": "written_word",
-        "stated_on": "2026-12-26"
+        "stated_on": "2026-12-27"
       },
       "amount_inr": 160.0,
       "parts": {
@@ -102,9 +103,9 @@
         }
       },
       "consent": {
-        "notice_version": "wpn-881fe2ca548e",
+        "notice_version": "wpn-c45237f545e6",
         "read_in": "mr",
-        "at": "2026-12-28T18:00:04.691068+00:00"
+        "at": "2026-12-28T23:44:54.932056+00:00"
       }
     },
     "practice_said": {
@@ -113,7 +114,7 @@
       "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
     },
     "trace": {
-      "request_id": "73445b49649d4b1ba3ffcc38d0f6e75d",
+      "request_id": "1d9827e864d0446884b628f543bad429",
       "decision_ids": [],
       "price_day": "not held",
       "price_from": "not held",
