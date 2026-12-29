@@ -104,25 +104,25 @@
     "text": "Of the warehouses listed where storing can be counted (6), this one comes out best a quintal after storage, loss and the trip"
    },
    "net_gain_per_q": {
-    "low_rs": -145,
+    "low_rs": -146,
     "typical_rs": -76,
-    "high_rs": -14,
-    "text": "-₹145 to -₹14 a quintal"
+    "high_rs": -15,
+    "text": "-₹146 to -₹15 a quintal"
    },
    "gain_before_transport_per_q": {
-    "low_rs": -25,
+    "low_rs": -26,
     "typical_rs": 27,
-    "high_rs": 71
+    "high_rs": 70
    },
    "parts_per_q": {
-    "price_now_rs": 2750.0,
+    "price_now_rs": 2745.0,
     "price_later_rs": {
-     "p25": 2866.6,
-     "p50": 2918.57,
-     "p75": 2961.75
+     "p25": 2861.39,
+     "p50": 2913.27,
+     "p75": 2956.36
     },
     "storage_rs": 31.6,
-    "loss_rs": 110.0,
+    "loss_rs": 109.8,
     "finance_rs": 0.0,
     "transport_rs": {
      "low_rs": 85,
@@ -136,10 +136,10 @@
     "4": "SELL_NOW"
    },
    "decision_ids": [
-    "dec_abeda12db888fcd06b78555f9593b509",
-    "dec_9f9211484d1316bdeab164cb0fa5b07c",
-    "dec_5bbc2eb520455a7e2c30a566fc979028",
-    "dec_f9900717dff0d8d446fc8c88d1f38d27"
+    "dec_40ec0789cdec0214a20fe42c13a7da2a",
+    "dec_c38d04cac1c61a9cbb1eff042137258c",
+    "dec_893cf6e6d3b0d97f5a8406006b560da3",
+    "dec_aab1803ae4c95860a83d9ffc75ee3113"
    ],
    "assumptions": [
     {
@@ -378,16 +378,16 @@
      "months": 4,
      "months_text": null,
      "net_gain_per_q": {
-      "low_rs": -145,
+      "low_rs": -146,
       "typical_rs": -76,
-      "high_rs": -14,
-      "text": "-₹145 to -₹14 a quintal"
+      "high_rs": -15,
+      "text": "-₹146 to -₹15 a quintal"
      },
      "decision_ids": [
-      "dec_abeda12db888fcd06b78555f9593b509",
-      "dec_9f9211484d1316bdeab164cb0fa5b07c",
-      "dec_5bbc2eb520455a7e2c30a566fc979028",
-      "dec_f9900717dff0d8d446fc8c88d1f38d27"
+      "dec_40ec0789cdec0214a20fe42c13a7da2a",
+      "dec_c38d04cac1c61a9cbb1eff042137258c",
+      "dec_893cf6e6d3b0d97f5a8406006b560da3",
+      "dec_aab1803ae4c95860a83d9ffc75ee3113"
      ]
     },
     "rule": {
@@ -543,10 +543,10 @@
       "text": "-₹164 to -₹33 a quintal"
      },
      "decision_ids": [
-      "dec_457a1e54e232035ccf7ffeed786167c1",
-      "dec_68b7c19668af328e9982f9b9834bca68",
-      "dec_f88bbf1ced5b4117dbf9756cd727d094",
-      "dec_d08385bc8aeab948476bcee1a57868b5"
+      "dec_d3a5c149dc4fa80fde3af791c4d2a346",
+      "dec_ba0344011ea537eeff2701f4e2a0deb1",
+      "dec_fc24738500214a4b462c9783a91eb359",
+      "dec_f218949b273fd43fb69c721bd925b2f8"
      ]
     },
     "rule": {
@@ -736,16 +736,16 @@
      "months": 4,
      "months_text": null,
      "net_gain_per_q": {
-      "low_rs": -201,
+      "low_rs": -202,
       "typical_rs": -135,
-      "high_rs": -76,
-      "text": "-₹201 to -₹76 a quintal"
+      "high_rs": -77,
+      "text": "-₹202 to -₹77 a quintal"
      },
      "decision_ids": [
-      "dec_abeda12db888fcd06b78555f9593b509",
-      "dec_9f9211484d1316bdeab164cb0fa5b07c",
-      "dec_5bbc2eb520455a7e2c30a566fc979028",
-      "dec_f9900717dff0d8d446fc8c88d1f38d27"
+      "dec_40ec0789cdec0214a20fe42c13a7da2a",
+      "dec_c38d04cac1c61a9cbb1eff042137258c",
+      "dec_893cf6e6d3b0d97f5a8406006b560da3",
+      "dec_aab1803ae4c95860a83d9ffc75ee3113"
      ]
     },
     "rule": {
@@ -940,16 +940,16 @@
      "months": 4,
      "months_text": null,
      "net_gain_per_q": {
-      "low_rs": -253,
+      "low_rs": -254,
       "typical_rs": -183,
-      "high_rs": -120,
-      "text": "-₹253 to -₹120 a quintal"
+      "high_rs": -121,
+      "text": "-₹254 to -₹121 a quintal"
      },
      "decision_ids": [
-      "dec_abeda12db888fcd06b78555f9593b509",
-      "dec_9f9211484d1316bdeab164cb0fa5b07c",
-      "dec_5bbc2eb520455a7e2c30a566fc979028",
-      "dec_f9900717dff0d8d446fc8c88d1f38d27"
+      "dec_40ec0789cdec0214a20fe42c13a7da2a",
+      "dec_c38d04cac1c61a9cbb1eff042137258c",
+      "dec_893cf6e6d3b0d97f5a8406006b560da3",
+      "dec_aab1803ae4c95860a83d9ffc75ee3113"
      ]
     },
     "rule": {
@@ -1105,10 +1105,10 @@
       "text": "-₹557 to -₹379 a quintal"
      },
      "decision_ids": [
-      "dec_eb6afbe77937cb2078547ecbd8b3cb14",
-      "dec_f1300052c10a21084ee335c97e5934c7",
-      "dec_82baace0ce12f20dc3add1375d53c2c2",
-      "dec_b2d675d595ccf123134774ef7ffbe182"
+      "dec_55bee5d159d811a9270de837d52c1346",
+      "dec_a2b244292fa81dc137dca82f2f86a073",
+      "dec_aaf4c630c544dc6299fffd3b74ba6a80",
+      "dec_cc41cc584d2fc82d481ae57c7451489e"
      ]
     },
     "rule": {
@@ -1271,10 +1271,10 @@
       "text": "-₹625 to -₹439 a quintal"
      },
      "decision_ids": [
-      "dec_c82cd7bb5645092059df36e72ae17ad5",
-      "dec_95925092b6b4bdd5d94243f00f095ca0",
-      "dec_95f0faf0202f053b04687dcae38c6736",
-      "dec_d3f8ca808c372666dbed830cc41d4d4d"
+      "dec_e2d8fc5fecfd0586ce251001b7c523c0",
+      "dec_fc2d642f464d0dfa776ccda08abb4b8e",
+      "dec_3f6fbc6014825abe0f28943afe0d51ca",
+      "dec_c064715c28795f785bdfa8363178d06e"
      ]
     },
     "rule": {
@@ -1337,10 +1337,18 @@
   },
   "chawl_note": null,
   "price": {
-   "rs_per_q": 2750.0,
+   "rs_per_q": 2745.0,
    "day": "2026-09-24",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 4,
+   "variety": "Maharashtra 2189",
+   "middle": "two_middle",
+   "middle_mandis": [
+    "Lasalgaon(Niphad)",
+    "APMC Nandgaon"
+   ],
+   "sentence": "Wheat (Maharashtra 2189) at 4 mandis of this district on 2026-09-24: ₹2,745/q, the average of the two middle mandis (Lasalgaon(Niphad) and APMC Nandgaon)."
   },
   "past_years": [
    {
@@ -1389,8 +1397,12 @@
   "sources": [
    {
     "what": "price",
-    "text": "Latest price ₹2,750/q, the middle price across the mandis of Nashik that reported (3), observed 2026-09-24.",
-    "date": "2026-09-24"
+    "text": "Latest price ₹2,745/q, the average of the two middle mandis of Nashik that reported (4): Lasalgaon(Niphad) and APMC Nandgaon, observed 2026-09-24.",
+    "date": "2026-09-24",
+    "names": [
+     "Lasalgaon(Niphad)",
+     "APMC Nandgaon"
+    ]
    },
    {
     "what": "tariff",
@@ -1445,14 +1457,14 @@
   {
    "key": "net_gain",
    "label": "After storage, loss and the trip",
-   "value": "-₹145 to -₹14 a quintal",
+   "value": "-₹146 to -₹15 a quintal",
    "note": "Interest, insurance, fumigation and handling are not counted",
    "tone": "warn"
   },
   {
    "key": "price_now",
    "label": "Price now",
-   "value": "₹2,750 a quintal",
+   "value": "₹2,745 a quintal",
    "note": "Above the usual range for September",
    "tone": "good"
   },
@@ -1494,8 +1506,8 @@
  ],
  "prices": {
   "now": {
-   "rs_per_q": 2750.0,
-   "text": "₹2,750",
+   "rs_per_q": 2745.0,
+   "text": "₹2,745",
    "day": "2026-09-24",
    "against": "above",
    "against_text": "Above the usual range for September",

@@ -773,7 +773,15 @@
    "rs_per_q": 7500.0,
    "day": "2026-09-25",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 4,
+   "variety": "Without Ginned Cotton",
+   "middle": "two_middle",
+   "middle_mandis": [
+    "Gandhwani APMC",
+    "Kukshi APMC"
+   ],
+   "sentence": "25/9/2026 को इस ज़िले में कपास (Without Ginned Cotton): ₹7,500/क्विंटल। भाव दर्ज करने वाली मंडियाँ: 4 मंडियाँ; यह बीच की दो मंडियों (Gandhwani मंडी और Kukshi मंडी) के भावों का औसत है।"
   },
   "past_years": [
    {
@@ -822,8 +830,12 @@
   "sources": [
    {
     "what": "price",
-    "text": "ताज़ा भाव ₹7,500/क्विंटल, धार की रिपोर्ट करने वाली मंडियों (4) का बीच का भाव, 25/9/2026 को दर्ज।",
-    "date": "2026-09-25"
+    "text": "ताज़ा भाव ₹7,500/क्विंटल, धार की रिपोर्ट करने वाली मंडियों (4) में बीच की दो मंडियों (Gandhwani मंडी और Kukshi मंडी) के भावों का औसत, 25/9/2026 को दर्ज।",
+    "date": "2026-09-25",
+    "names": [
+     "Gandhwani मंडी",
+     "Kukshi मंडी"
+    ]
    },
    {
     "what": "tariff",

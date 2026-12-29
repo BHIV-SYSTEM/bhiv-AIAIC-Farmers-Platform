@@ -1359,7 +1359,15 @@
    "rs_per_q": 9335.0,
    "day": "2026-09-24",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 2,
+   "variety": "Other",
+   "middle": "two_middle",
+   "middle_mandis": [
+    "APMC Akola",
+    "APMC Akot"
+   ],
+   "sentence": "Tur (arhar) (other variety) at 2 mandis of this district on 2026-09-24: ₹9,335/q, the average of the two middle mandis (APMC Akola and APMC Akot)."
   },
   "past_years": [
    {
@@ -1408,8 +1416,12 @@
   "sources": [
    {
     "what": "price",
-    "text": "Latest price ₹9,335/q, the middle price across the mandis of Akola that reported (2), observed 2026-09-24.",
-    "date": "2026-09-24"
+    "text": "Latest price ₹9,335/q, the average of the two middle mandis of Akola that reported (2): APMC Akola and APMC Akot, observed 2026-09-24.",
+    "date": "2026-09-24",
+    "names": [
+     "APMC Akola",
+     "APMC Akot"
+    ]
    },
    {
     "what": "tariff",

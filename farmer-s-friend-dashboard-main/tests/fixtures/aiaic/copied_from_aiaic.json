@@ -1,1260 +1,447 @@
 {
   "what": "Annapoorna's copies of AIAIC's recorded samples: each file named under `files` is AIAIC's file at the commit below, byte for byte as git stores it (the git blob id), under the name Annapoorna's tests read it by. Checked again and copied again for push 6 (after push D2), 12 new copies added. Held by tests/aiaic_copies_suite.ts; never edited by hand; never shown to a farmer.",
   "aiaic": {
-    "branch": "push6-in-earlier-look-2026-12-26",
-    "commit": "2ff9cb4af8ed84437c121d93aed55de1a2b02f5c",
-    "committed": "2026-12-27T03:48:11+04:00",
-    "subject": "The committed intelligence examples generated again, so their water and crop cards say the V-5 rule"
+    "branch": "push9-status-health-graphs-2026-12-22",
+    "commit": "a7d65b2a51a335424bbe3bf4439aba38a1ad7fb8",
+    "committed": "2026-12-28T15:20:41+04:00",
+    "subject": "Push 9's fix round: the backend contract says push 9's answers; the BIQOS fact follows the adapter's line"
   },
   "checked": {
-    "at": "2026-12-27T05:56:52+05:30",
-    "by": "push 6: AIAIC's builder (builder 1) copied 41 again from AIAIC 1e32882e (2026-12-25T11:16:19+05:30, the copies named under copied_again); Annapoorna's builder (builder 2) then read every copy again at AIAIC's head then (ade4ddc4), found all 159 equal, and copied 12 new (copied_new) for her start's crops, the risks answer, the Today brief and the crop strip on Weather; push 6 rebuilt in the earlier look (26 Dec 2026): push 6's AIAIC commits cherry-picked onto AIAIC main 25948b18 as the commit above, and every copy read again there by blob id (`git ls-tree -r`): all 171 the same blob as at ade4ddc4ff431e7d9dd1ff90701fc6d37095457c, which the record named before, so nothing was copied again and the record names the commit that carries push 6 onto main; push 6's check, fix round 1 (26 Dec 2026): AIAIC 13a0b3fb says the risks answer's water item first as an average that hides talukas that are not safe (P6LB-8) and recorded its three risks answers again by their own recorder, so those three copies were made again from AIAIC's blob (fix_round); every other copy read again at 13a0b3fb by blob id: the same; push 6's verification, V-2 round (27 Dec 2026): AIAIC 2ff9cb4a calls a taluka or block more stressed than its district only where CGWB rates it in a worse category (V-5) and recorded its two Hindi answers for Indore soybean again by their own recorder, so the one copy of them here (farmer_advice_soybean_indore_hi_named.json) was made again from AIAIC's blob (fix_round_2); every other copy read again at 2ff9cb4a by blob id: the same",
-    "how": "AIAIC's blob ids from `git ls-tree -r` of the commit, Annapoorna's from `git ls-files -s`; a file whose blob differed was written again from AIAIC's blob (`git cat-file`): as CRLF in a Windows working tree where AIAIC's blob holds LF (core.autocrlf stores it as LF again), byte for byte where AIAIC's blob holds CRLF (this folder's .gitattributes keeps that file's bytes); then each blob id read again.",
+    "at": "2026-12-28T18:14:11+05:30",
+    "by": "push 9: the main session read every copy again at AIAIC a7d65b2a (push9-status-health-graphs-2026-12-22, push 9's final head) by git blob id, and copied again the 40 whose AIAIC file differed (named under copied_again, each with the leaves that moved); the other 131 were equal; no new copy",
     "found": {
-      "equal_already": 118,
-      "copied_again": 41,
-      "copied_new": 12
-    },
-    "fix_round": {
-      "at": "2026-12-26T07:15:02+05:30",
-      "commit": "13a0b3fba510d67b2879f137d04acda83591211f",
-      "copied_again": {
-        "places_income_risks_onion_nashik_mh_en.json": {
-          "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_en.json",
-          "was_blob": "cea7a37989288e02b25fc48b0c9c1774bb3d2aa7",
-          "now_blob": "3a8bc6b67b6759889ff8f6eb9df0fb817f8fd2c8",
-          "where": [
-            "_recorded.at",
-            "answer.groups[water].items[groundwater].sentence",
-            "answer.groups[water].items[groundwater].tone",
-            "answer.groups[water].items[groundwater].figures.hidden_units",
-            "answer.groups[water].items[groundwater].figures.unit_kind",
-            "answer.groups[water].items[groundwater].figures.units_assessment_year"
-          ]
-        },
-        "places_income_risks_onion_nashik_mh_hi.json": {
-          "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_hi.json",
-          "was_blob": "3612bb6c7a4331bda368e9e78f7041bae16c7fa4",
-          "now_blob": "0af50edcb2827dfaa3a7d23808eea9fba6ce508b",
-          "where": [
-            "_recorded.at",
-            "answer.groups[water].items[groundwater].sentence",
-            "answer.groups[water].items[groundwater].tone",
-            "answer.groups[water].items[groundwater].figures.hidden_units",
-            "answer.groups[water].items[groundwater].figures.unit_kind",
-            "answer.groups[water].items[groundwater].figures.units_assessment_year"
-          ]
-        },
-        "places_income_risks_onion_nashik_mh_mr.json": {
-          "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_mr.json",
-          "was_blob": "b3805767610784968deb68dde09fdf14462895f1",
-          "now_blob": "4f44c312cab93430ee95499f6f919df6ebdb61aa",
-          "where": [
-            "_recorded.at",
-            "answer.groups[water].items[groundwater].sentence",
-            "answer.groups[water].items[groundwater].tone",
-            "answer.groups[water].items[groundwater].figures.hidden_units",
-            "answer.groups[water].items[groundwater].figures.unit_kind",
-            "answer.groups[water].items[groundwater].figures.units_assessment_year"
-          ]
-        }
-      },
-      "equal": 168,
-      "note": "The three are push 6's new copies (copied_new), so the counts of found stay: their blobs there and under files are AIAIC's at 13a0b3fb."
-    },
-    "fix_round_2": {
-      "at": "2026-12-27T05:56:52+05:30",
-      "commit": "2ff9cb4af8ed84437c121d93aed55de1a2b02f5c",
-      "was_commit": "13a0b3fba510d67b2879f137d04acda83591211f",
-      "copied_again": {
-        "farmer_advice_soybean_indore_hi_named.json": {
-          "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_soybean_indore_mp_hi.json",
-          "was_blob": "b91b1f5c1171084f59c9de147ed2c07471161e18",
-          "now_blob": "3936b88765cb34126877e6384a3958d53a184c3b",
-          "leaves_moved": 40,
-          "where": [
-            "_recorded.at",
-            "answer.cards[].read_these_first[] (2)",
-            "answer.cards[].summary.sections[].items[]",
-            "answer.cards[].summary.sections[].items[].data.age_days (5)",
-            "answer.cards[].summary.sections[].items[].lang (2)",
-            "answer.cards[].summary.sections[].items[].priority",
-            "answer.cards[].summary.sections[].items[].text (12)",
-            "answer.cards[].what_we_do_not_know[] (2)",
-            "answer.cards[].why[] (7)",
-            "answer.cards[].why_lead[] (3)",
-            "answer.cards[].why_rest[] (4)"
-          ]
-        }
-      },
-      "equal": 170,
-      "note": "The copy made again was already one of push 6's copies made again (copied_again), so the counts of found stay; its blob there and under files is AIAIC's at 2ff9cb4a. Leaves counted position by position, so a list that lost its first line counts each line after it."
+      "equal_already": 131,
+      "copied_again": 40,
+      "copied_new": 0
     }
   },
   "copied_again": {
-    "farmer_advice_onion_nashik_mr_named.json": {
-      "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_onion_nashik_mh_mr.json",
-      "was_blob": "a2ba255f50109e74633480e4eee5b847f8b23128",
-      "now_blob": "8f47ab7511708c5376b0a3c8b9abe7c1ea37de90",
-      "leaves_moved": 91,
+    "places_crop_signals_onion_nashik_mh_en.json": {
+      "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_en.json",
+      "was_blob": "2cbba8ac5528f7f16f818085bfc17ba6599c2ccb",
+      "now_blob": "5e618ee9ebbefd78991a9c1966c591a7b26f358f",
+      "leaves_moved": 7,
       "where": [
         "_recorded.at",
-        "answer.cards[].read_these_first[] (7)",
-        "answer.cards[].reference",
-        "answer.cards[].summary.decision_id",
-        "answer.cards[].summary.key_findings[]",
-        "answer.cards[].summary.key_numbers[].text",
-        "answer.cards[].summary.key_numbers[].value",
-        "answer.cards[].summary.one_line_reason",
-        "answer.cards[].summary.sections[].items[] (3)",
-        "answer.cards[].summary.sections[].items[].data.age_days (4)",
-        "answer.cards[].summary.sections[].items[].data.fixed_band",
-        "answer.cards[].summary.sections[].items[].data.text",
-        "answer.cards[].summary.sections[].items[].data.unit",
-        "answer.cards[].summary.sections[].items[].data.value (2)",
-        "answer.cards[].summary.sections[].items[].kind",
-        "answer.cards[].summary.sections[].items[].priority",
-        "answer.cards[].summary.sections[].items[].text (27)",
-        "answer.cards[].what_we_do_not_know[] (12)",
-        "answer.cards[].why[] (12)",
-        "answer.cards[].why_rest[] (12)"
+        "answer.items"
       ]
     },
-    "farmer_advice_soybean_indore_hi_named.json": {
-      "from": "aiaic-frontend/src/test/recorded_platform/farmer_advice_soybean_indore_mp_hi.json",
-      "was_blob": "60d633248e6fcff084072d77f6ae0ca0979d7457",
-      "now_blob": "3936b88765cb34126877e6384a3958d53a184c3b",
-      "leaves_moved": 109,
+    "places_crop_signals_onion_nashik_mh_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_hi.json",
+      "was_blob": "2e34f56bf5e84226a627970baf28468c4011e711",
+      "now_blob": "4cb43eca78e6525cb8fb22e0e1ef1e3f346a9e57",
+      "leaves_moved": 7,
       "where": [
         "_recorded.at",
-        "answer.cards[].read_these_first[] (6)",
-        "answer.cards[].reference",
-        "answer.cards[].summary.decision_id",
-        "answer.cards[].summary.key_findings[] (2)",
-        "answer.cards[].summary.key_numbers[].text",
-        "answer.cards[].summary.key_numbers[].value",
-        "answer.cards[].summary.one_line_reason",
-        "answer.cards[].summary.sections[].items[] (3)",
-        "answer.cards[].summary.sections[].items[].data.age_days (5)",
-        "answer.cards[].summary.sections[].items[].data.fixed_band",
-        "answer.cards[].summary.sections[].items[].data.text",
-        "answer.cards[].summary.sections[].items[].data.unit",
-        "answer.cards[].summary.sections[].items[].data.value (2)",
-        "answer.cards[].summary.sections[].items[].kind",
-        "answer.cards[].summary.sections[].items[].priority",
-        "answer.cards[].summary.sections[].items[].text (34)",
-        "answer.cards[].what_we_do_not_know[] (12)",
-        "answer.cards[].why[] (17)",
-        "answer.cards[].why_lead[] (3)",
-        "answer.cards[].why_rest[] (14)"
-      ],
-      "copied_again_since": "push 6's verification, V-2 round (27 Dec 2026): copied again from AIAIC 2ff9cb4a (b91b1f5c -> 3936b887; checked.fix_round_2 says which leaves moved); was_blob, leaves_moved and where above are push 6's builder 1's copy of it"
-    },
-    "location_storage_plan_from_point_operator_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_location/location_storage_plan_from_point_operator_en.sample.json",
-      "was_blob": "119a38663bcc7abe1164c36bbf5730bfd60a6892",
-      "now_blob": "71ea0bc9f00064c19f1d73a616266a772df4ab7b",
-      "leaves_moved": 35,
-      "where": [
-        "answer.card.chawl_note",
-        "answer.card.verdict.warehouse.record",
-        "answer.card.verdict.warehouse.storage_type",
-        "answer.card.verdict.warehouse.storage_type_text",
-        "answer.card.warehouses[].record (6)",
-        "answer.card.warehouses[].storage_type (6)",
-        "answer.card.warehouses[].storage_type_text (6)",
-        "answer.card.wdra_others.record",
-        "answer.card.wdra_others.storage_type",
-        "answer.card.wdra_others.storage_type_text",
-        "answer.cold_storages.near[].record (2)",
-        "answer.cold_storages.near[].storage_type (2)",
-        "answer.cold_storages.near[].storage_type_text (2)",
-        "answer.start_month",
-        "answer.wdra_list.record",
-        "answer.wdra_list.storage_type",
-        "answer.wdra_list.storage_type_text"
+        "answer.items"
       ]
     },
-    "location_storage_verdict_from_kept_operator.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_location/location_storage_verdict_from_kept_operator.sample.json",
-      "was_blob": "5f2c995ee50f9f2d76e18711af483871e654a4f8",
-      "now_blob": "994c7c5a0d53670f3406c1062318ae6f3af7cf55",
-      "leaves_moved": 25,
+    "places_crop_signals_onion_nashik_mh_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_mr.json",
+      "was_blob": "280d8077f6b24f0ae32f1f055fd0b1c31b26819f",
+      "now_blob": "7c03278c30ff6dad5f14e94c2c38c5a6f53e5063",
+      "leaves_moved": 7,
       "where": [
-        "answer.chawl_note",
-        "answer.verdict.warehouse.record",
-        "answer.verdict.warehouse.storage_type",
-        "answer.verdict.warehouse.storage_type_text",
-        "answer.warehouses[].record (6)",
-        "answer.warehouses[].storage_type (6)",
-        "answer.warehouses[].storage_type_text (6)",
-        "answer.wdra_others.record",
-        "answer.wdra_others.storage_type",
-        "answer.wdra_others.storage_type_text"
+        "_recorded.at",
+        "answer.items"
+      ]
+    },
+    "places_income_risks_onion_nashik_mh_en.json": {
+      "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_en.json",
+      "was_blob": "3a8bc6b67b6759889ff8f6eb9df0fb817f8fd2c8",
+      "now_blob": "3a3ed91c2f1cb327f935b81e4f9f28909fa15025",
+      "leaves_moved": 7,
+      "where": [
+        "_recorded.at",
+        "answer.groups"
+      ]
+    },
+    "places_income_risks_onion_nashik_mh_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_hi.json",
+      "was_blob": "0af50edcb2827dfaa3a7d23808eea9fba6ce508b",
+      "now_blob": "0ee0e2af2975aae963fe483cc727cdc6bc998893",
+      "leaves_moved": 7,
+      "where": [
+        "_recorded.at",
+        "answer.groups"
+      ]
+    },
+    "places_income_risks_onion_nashik_mh_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_mr.json",
+      "was_blob": "4f44c312cab93430ee95499f6f919df6ebdb61aa",
+      "now_blob": "7f62791147cc292c209d14764c691135a65f2c27",
+      "leaves_moved": 7,
+      "where": [
+        "_recorded.at",
+        "answer.groups"
       ]
     },
     "recording_manifest.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/recording_manifest.sample.json",
-      "was_blob": "e14b503eab4e49fd190a89e75efbb300752ecd24",
-      "now_blob": "c5e85990f43d68e45450a8de18b2dc4464a993a1",
-      "leaves_moved": 118,
+      "was_blob": "c5e85990f43d68e45450a8de18b2dc4464a993a1",
+      "now_blob": "a301b4b93fd30f6f4beefc65a1b301fe7598c372",
+      "leaves_moved": 66,
       "where": [
-        "asked_in_process",
-        "files.storage_plan_cotton_dhar_en.sample.json.asked",
-        "files.storage_plan_cotton_dhar_en.sample.json.bytes",
-        "files.storage_plan_cotton_dhar_en.sample.json.sha256",
-        "files.storage_plan_cotton_dhar_hi.sample.json.asked",
-        "files.storage_plan_cotton_dhar_hi.sample.json.bytes",
-        "files.storage_plan_cotton_dhar_hi.sample.json.sha256",
-        "files.storage_plan_cotton_dhar_mr.sample.json.asked",
-        "files.storage_plan_cotton_dhar_mr.sample.json.bytes",
-        "files.storage_plan_cotton_dhar_mr.sample.json.sha256",
-        "files.storage_plan_groundnut_datia_en.sample.json.asked",
-        "files.storage_plan_groundnut_datia_en.sample.json.bytes",
-        "files.storage_plan_groundnut_datia_en.sample.json.sha256",
-        "files.storage_plan_groundnut_datia_hi.sample.json.asked",
-        "files.storage_plan_groundnut_datia_hi.sample.json.bytes",
-        "files.storage_plan_groundnut_datia_hi.sample.json.sha256",
-        "files.storage_plan_groundnut_datia_mr.sample.json.asked",
-        "files.storage_plan_groundnut_datia_mr.sample.json.bytes",
-        "files.storage_plan_groundnut_datia_mr.sample.json.sha256",
-        "files.storage_plan_lentil_nashik_en.sample.json.asked",
-        "files.storage_plan_lentil_nashik_en.sample.json.bytes",
-        "files.storage_plan_lentil_nashik_en.sample.json.sha256",
-        "files.storage_plan_lentil_nashik_hi.sample.json.asked",
-        "files.storage_plan_lentil_nashik_hi.sample.json.bytes",
-        "files.storage_plan_lentil_nashik_hi.sample.json.sha256",
-        "files.storage_plan_lentil_nashik_mr.sample.json.asked",
-        "files.storage_plan_lentil_nashik_mr.sample.json.bytes",
-        "files.storage_plan_lentil_nashik_mr.sample.json.sha256",
-        "files.storage_plan_mataki_sangli_en.sample.json.asked",
-        "files.storage_plan_mataki_sangli_en.sample.json.bytes",
-        "files.storage_plan_mataki_sangli_en.sample.json.sha256",
-        "files.storage_plan_mataki_sangli_hi.sample.json.asked",
-        "files.storage_plan_mataki_sangli_hi.sample.json.bytes",
-        "files.storage_plan_mataki_sangli_hi.sample.json.sha256",
-        "files.storage_plan_mataki_sangli_loan_30_en.sample.json.asked",
-        "files.storage_plan_mataki_sangli_loan_30_en.sample.json.bytes",
-        "files.storage_plan_mataki_sangli_loan_30_en.sample.json.sha256",
-        "files.storage_plan_mataki_sangli_loan_30_hi.sample.json.asked",
-        "files.storage_plan_mataki_sangli_loan_30_hi.sample.json.bytes",
-        "files.storage_plan_mataki_sangli_loan_30_hi.sample.json.sha256",
-        "files.storage_plan_mataki_sangli_loan_30_mr.sample.json.asked",
-        "files.storage_plan_mataki_sangli_loan_30_mr.sample.json.bytes",
-        "files.storage_plan_mataki_sangli_loan_30_mr.sample.json.sha256",
-        "files.storage_plan_mataki_sangli_loan_60_en.sample.json.asked",
-        "files.storage_plan_mataki_sangli_loan_60_en.sample.json.bytes",
-        "files.storage_plan_mataki_sangli_loan_60_en.sample.json.sha256",
-        "files.storage_plan_mataki_sangli_loan_60_hi.sample.json.asked",
-        "files.storage_plan_mataki_sangli_loan_60_hi.sample.json.bytes",
-        "files.storage_plan_mataki_sangli_loan_60_hi.sample.json.sha256",
-        "files.storage_plan_mataki_sangli_loan_60_mr.sample.json.asked",
-        "files.storage_plan_mataki_sangli_loan_60_mr.sample.json.bytes",
-        "files.storage_plan_mataki_sangli_loan_60_mr.sample.json.sha256",
-        "files.storage_plan_mataki_sangli_mr.sample.json.asked",
-        "files.storage_plan_mataki_sangli_mr.sample.json.bytes",
-        "files.storage_plan_mataki_sangli_mr.sample.json.sha256",
-        "files.storage_plan_onion_nashik_en.sample.json.asked",
-        "files.storage_plan_onion_nashik_en.sample.json.bytes",
-        "files.storage_plan_onion_nashik_en.sample.json.sha256",
-        "files.storage_plan_onion_nashik_hi.sample.json.asked",
-        "files.storage_plan_onion_nashik_hi.sample.json.bytes",
-        "files.storage_plan_onion_nashik_hi.sample.json.sha256",
-        "files.storage_plan_onion_nashik_mr.sample.json.asked",
-        "files.storage_plan_onion_nashik_mr.sample.json.bytes",
-        "files.storage_plan_onion_nashik_mr.sample.json.sha256",
-        "files.storage_plan_soybean_nashik_en.sample.json.asked",
-        "files.storage_plan_soybean_nashik_en.sample.json.bytes",
-        "files.storage_plan_soybean_nashik_en.sample.json.sha256",
-        "files.storage_plan_soybean_nashik_hi.sample.json.asked",
-        "files.storage_plan_soybean_nashik_hi.sample.json.bytes",
-        "files.storage_plan_soybean_nashik_hi.sample.json.sha256",
-        "files.storage_plan_soybean_nashik_mr.sample.json.asked",
-        "files.storage_plan_soybean_nashik_mr.sample.json.bytes",
-        "files.storage_plan_soybean_nashik_mr.sample.json.sha256",
-        "files.storage_plan_tomato_nashik_en.sample.json.asked",
-        "files.storage_plan_tomato_nashik_en.sample.json.bytes",
-        "files.storage_plan_tomato_nashik_en.sample.json.sha256",
-        "files.storage_plan_tomato_nashik_hi.sample.json.asked",
-        "files.storage_plan_tomato_nashik_hi.sample.json.bytes",
-        "files.storage_plan_tomato_nashik_hi.sample.json.sha256",
-        "files.storage_plan_tomato_nashik_mr.sample.json.asked",
-        "files.storage_plan_tomato_nashik_mr.sample.json.bytes",
-        "files.storage_plan_tomato_nashik_mr.sample.json.sha256",
-        "files.storage_plan_tur_akola_en.sample.json.asked",
-        "files.storage_plan_tur_akola_en.sample.json.bytes",
-        "files.storage_plan_tur_akola_en.sample.json.sha256",
-        "files.storage_plan_tur_akola_hi.sample.json.asked",
-        "files.storage_plan_tur_akola_hi.sample.json.bytes",
-        "files.storage_plan_tur_akola_hi.sample.json.sha256",
-        "files.storage_plan_tur_akola_mr.sample.json.asked",
-        "files.storage_plan_tur_akola_mr.sample.json.bytes",
-        "files.storage_plan_tur_akola_mr.sample.json.sha256",
-        "files.storage_plan_wheat_nashik_en.sample.json.asked",
-        "files.storage_plan_wheat_nashik_en.sample.json.bytes",
-        "files.storage_plan_wheat_nashik_en.sample.json.sha256",
-        "files.storage_plan_wheat_nashik_hi.sample.json.asked",
-        "files.storage_plan_wheat_nashik_hi.sample.json.bytes",
-        "files.storage_plan_wheat_nashik_hi.sample.json.sha256",
-        "files.storage_plan_wheat_nashik_mr.sample.json.asked",
-        "files.storage_plan_wheat_nashik_mr.sample.json.bytes",
-        "files.storage_plan_wheat_nashik_mr.sample.json.sha256",
-        "files.storage_plan_wheat_nashik_prices_too_old_en.sample.json.asked",
-        "files.storage_plan_wheat_nashik_prices_too_old_en.sample.json.bytes",
-        "files.storage_plan_wheat_nashik_prices_too_old_en.sample.json.sha256",
-        "files.storage_plan_wheat_nashik_prices_too_old_hi.sample.json.asked",
-        "files.storage_plan_wheat_nashik_prices_too_old_hi.sample.json.bytes",
-        "files.storage_plan_wheat_nashik_prices_too_old_hi.sample.json.sha256",
-        "files.storage_plan_wheat_nashik_prices_too_old_mr.sample.json.asked",
-        "files.storage_plan_wheat_nashik_prices_too_old_mr.sample.json.bytes",
-        "files.storage_plan_wheat_nashik_prices_too_old_mr.sample.json.sha256",
-        "files.wdra_warehouses_mh_en.sample.json.asked",
-        "files.wdra_warehouses_mh_en.sample.json.bytes",
-        "files.wdra_warehouses_mh_en.sample.json.sha256",
-        "files.wdra_warehouses_mh_hi.sample.json.asked",
-        "files.wdra_warehouses_mh_hi.sample.json.bytes",
-        "files.wdra_warehouses_mh_hi.sample.json.sha256",
-        "files.wdra_warehouses_mh_mr.sample.json.asked",
-        "files.wdra_warehouses_mh_mr.sample.json.bytes",
-        "files.wdra_warehouses_mh_mr.sample.json.sha256"
+        "asked_in_process.named_2026-12-27",
+        "asked_in_process.named_2026-12-27_at",
+        "asked_in_process.named_2026-12-28",
+        "asked_in_process.named_2026-12-28_2",
+        "asked_in_process.named_2026-12-28_2_at",
+        "asked_in_process.named_2026-12-28_at",
+        "files.storage_plan_cotton_dhar_en",
+        "files.storage_plan_cotton_dhar_hi",
+        "files.storage_plan_cotton_dhar_mr",
+        "files.storage_plan_groundnut_datia_en",
+        "files.storage_plan_groundnut_datia_hi",
+        "files.storage_plan_groundnut_datia_mr",
+        "files.storage_plan_mataki_sangli_en",
+        "files.storage_plan_mataki_sangli_hi",
+        "files.storage_plan_mataki_sangli_loan_30_en",
+        "files.storage_plan_mataki_sangli_loan_30_hi",
+        "files.storage_plan_mataki_sangli_loan_30_mr",
+        "files.storage_plan_mataki_sangli_loan_60_en",
+        "files.storage_plan_mataki_sangli_loan_60_hi",
+        "files.storage_plan_mataki_sangli_loan_60_mr"
       ]
     },
     "storage_plan_cotton_dhar_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_en.sample.json",
-      "was_blob": "2f7f3b37cad828bedb4a79ad6c8143a2a2ac2525",
-      "now_blob": "91cc9a724f3f632ee9abb25b854b78414d72bf71",
-      "leaves_moved": 38,
+      "was_blob": "91cc9a724f3f632ee9abb25b854b78414d72bf71",
+      "now_blob": "ddb932049b20c25ef036f652c054522506c70975",
+      "leaves_moved": 9,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (3)",
-        "card.warehouses[].storage_type (3)",
-        "card.warehouses[].storage_type_text (3)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (6)",
-        "cold_storages.near[].storage_type (6)",
-        "cold_storages.near[].storage_type_text (6)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources"
       ]
     },
     "storage_plan_cotton_dhar_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_hi.sample.json",
-      "was_blob": "aea1499128b220b48c4613e666d1791d2ccaadc4",
-      "now_blob": "ef0331c3b335e2d2fd17f2b4b05e42e26dc9fbc2",
-      "leaves_moved": 38,
+      "was_blob": "ef0331c3b335e2d2fd17f2b4b05e42e26dc9fbc2",
+      "now_blob": "eabc192cd9374b7e9754b5ad4493a407a1337e29",
+      "leaves_moved": 9,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (3)",
-        "card.warehouses[].storage_type (3)",
-        "card.warehouses[].storage_type_text (3)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (6)",
-        "cold_storages.near[].storage_type (6)",
-        "cold_storages.near[].storage_type_text (6)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources"
       ]
     },
     "storage_plan_cotton_dhar_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_mr.sample.json",
-      "was_blob": "31aa7879fcca743ee42174e8a9ee71ac5b13ea0b",
-      "now_blob": "af2f35e9743e28c91131b06c6f62979da2dabe9c",
-      "leaves_moved": 38,
+      "was_blob": "af2f35e9743e28c91131b06c6f62979da2dabe9c",
+      "now_blob": "ab91d6b04da3a4d06ea7d78b7329ecc00ac87584",
+      "leaves_moved": 9,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (3)",
-        "card.warehouses[].storage_type (3)",
-        "card.warehouses[].storage_type_text (3)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (6)",
-        "cold_storages.near[].storage_type (6)",
-        "cold_storages.near[].storage_type_text (6)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources"
       ]
     },
     "storage_plan_groundnut_datia_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_en.sample.json",
-      "was_blob": "af4bafba8215ec0f5806d8f16b3c6e7500ca136f",
-      "now_blob": "497c79a2b4b695f7c18e45d6d8032af127be2a8e",
-      "leaves_moved": 17,
+      "was_blob": "497c79a2b4b695f7c18e45d6d8032af127be2a8e",
+      "now_blob": "6d2741ab644a7dd5dbc2fd8e6533554adad8943e",
+      "leaves_moved": 4,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (3)",
-        "card.warehouses[].storage_type (3)",
-        "card.warehouses[].storage_type_text (3)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_groundnut_datia_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_hi.sample.json",
-      "was_blob": "723af5ed132cb2d748c4ff75de22e67ed6cad432",
-      "now_blob": "3735ca990d46e4f2cde11f87413d97bc3aaad7d8",
-      "leaves_moved": 17,
+      "was_blob": "3735ca990d46e4f2cde11f87413d97bc3aaad7d8",
+      "now_blob": "1a3f635bc0cb62e09acdeeba87699a09973072e1",
+      "leaves_moved": 4,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (3)",
-        "card.warehouses[].storage_type (3)",
-        "card.warehouses[].storage_type_text (3)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_groundnut_datia_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_mr.sample.json",
-      "was_blob": "a4e9eea7964ee4c55984c410355ec250ba09d7cd",
-      "now_blob": "c348f522f2819f7b975eaacda1fe7993b33e7dbe",
-      "leaves_moved": 17,
+      "was_blob": "c348f522f2819f7b975eaacda1fe7993b33e7dbe",
+      "now_blob": "a87e71dd980571e5f60dd2c86d76cc11d11dd4ce",
+      "leaves_moved": 4,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (3)",
-        "card.warehouses[].storage_type (3)",
-        "card.warehouses[].storage_type_text (3)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
-      ]
-    },
-    "storage_plan_lentil_nashik_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_lentil_nashik_en.sample.json",
-      "was_blob": "4212ba25b0c525e5619473ff413172a8c654c740",
-      "now_blob": "0f2b5b976702dc381804dc8dccbce54539150791",
-      "leaves_moved": 35,
-      "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
-      ]
-    },
-    "storage_plan_lentil_nashik_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_lentil_nashik_hi.sample.json",
-      "was_blob": "3fc2c7a68aac46617ba77454b114e91369483cbd",
-      "now_blob": "1b86baa2b7e4e7f1a586a98f0c21b6a24c43bba4",
-      "leaves_moved": 35,
-      "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
-      ]
-    },
-    "storage_plan_lentil_nashik_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_lentil_nashik_mr.sample.json",
-      "was_blob": "668417c6baf359002d464c3774d2ce7d64e6066b",
-      "now_blob": "e23af0b8c9e180457cde426f15773fd90cea5ce9",
-      "leaves_moved": 35,
-      "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_mataki_sangli_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_en.sample.json",
-      "was_blob": "a02d1eeb5a5c6a42ad0fadf1eadf09e9c3469de4",
-      "now_blob": "04af7f20de7913d7aadcf7ffd3c00392f84f0774",
-      "leaves_moved": 32,
+      "was_blob": "04af7f20de7913d7aadcf7ffd3c00392f84f0774",
+      "now_blob": "fa943169b0a28a3423d6c23aa85ae227397f2f61",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record",
-        "cold_storages.near[].storage_type",
-        "cold_storages.near[].storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_mataki_sangli_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_hi.sample.json",
-      "was_blob": "b2e576b9d297495babf3ac4d9aa320b3f6b5035f",
-      "now_blob": "f31545ed742f2c2f83cca2408c126b8aec79f853",
-      "leaves_moved": 32,
+      "was_blob": "f31545ed742f2c2f83cca2408c126b8aec79f853",
+      "now_blob": "56e37dd7e4212987761fe063d51aeee7c612d185",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record",
-        "cold_storages.near[].storage_type",
-        "cold_storages.near[].storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_mataki_sangli_loan_30_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_en.sample.json",
-      "was_blob": "2aaa6814e53d66a917d3d4d558f4231cfbc5034e",
-      "now_blob": "554102c3b9ff17d2f37d7ac0a9f1f8af1dd05c05",
-      "leaves_moved": 32,
+      "was_blob": "554102c3b9ff17d2f37d7ac0a9f1f8af1dd05c05",
+      "now_blob": "2cf3e246127bed118dd65fb8470adc23a6dd2020",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record",
-        "cold_storages.near[].storage_type",
-        "cold_storages.near[].storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_mataki_sangli_loan_30_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_hi.sample.json",
-      "was_blob": "917cf2ff6a7b2efe40665f405b2b290e964bc684",
-      "now_blob": "62dcc11876e038be694e7f280d0ddfd533a6af83",
-      "leaves_moved": 32,
+      "was_blob": "62dcc11876e038be694e7f280d0ddfd533a6af83",
+      "now_blob": "60bb96f9fba88e2d58da06dadb51667a4780df1a",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record",
-        "cold_storages.near[].storage_type",
-        "cold_storages.near[].storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_mataki_sangli_loan_30_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_mr.sample.json",
-      "was_blob": "8f5ea15f089afcffe5469b1c0478e7e2f5ba694c",
-      "now_blob": "d6eb130893d7db64221938b73a88d469e0353bbc",
-      "leaves_moved": 32,
+      "was_blob": "d6eb130893d7db64221938b73a88d469e0353bbc",
+      "now_blob": "263081b1d8a0bf42823e2eaef8b8a147067b3bee",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record",
-        "cold_storages.near[].storage_type",
-        "cold_storages.near[].storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_mataki_sangli_loan_60_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_en.sample.json",
-      "was_blob": "d023312ab70897444d4378b841d6c53548176a4a",
-      "now_blob": "c9718061f6fcc95c48c9a086d783d30a0230fb5d",
-      "leaves_moved": 32,
+      "was_blob": "c9718061f6fcc95c48c9a086d783d30a0230fb5d",
+      "now_blob": "411e883ac739047c7319aee20eb3557fc8e3bee7",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record",
-        "cold_storages.near[].storage_type",
-        "cold_storages.near[].storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_mataki_sangli_loan_60_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_hi.sample.json",
-      "was_blob": "907ae05185d225ee50f37d1ba2cd0bb16b42f269",
-      "now_blob": "36ef31df9f16279fc2fa99adc5173c0d9f393a8b",
-      "leaves_moved": 32,
+      "was_blob": "36ef31df9f16279fc2fa99adc5173c0d9f393a8b",
+      "now_blob": "21d345106a39f2a849e54657ce270ada0deead49",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record",
-        "cold_storages.near[].storage_type",
-        "cold_storages.near[].storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_mataki_sangli_loan_60_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_mr.sample.json",
-      "was_blob": "b0e783cb806ec464290327697b5c72bd1e38b20a",
-      "now_blob": "9fc054092a88d405515d7b618288ffa94ed84369",
-      "leaves_moved": 32,
+      "was_blob": "9fc054092a88d405515d7b618288ffa94ed84369",
+      "now_blob": "8477f9cdd902aecd2129255e113a5ff31de32c60",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record",
-        "cold_storages.near[].storage_type",
-        "cold_storages.near[].storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_mataki_sangli_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_mr.sample.json",
-      "was_blob": "bbb19cea8471e2e5073db927c90769d7adb917b9",
-      "now_blob": "f810cdb58d9c962ea34159905e47a8f4922c442e",
-      "leaves_moved": 32,
+      "was_blob": "f810cdb58d9c962ea34159905e47a8f4922c442e",
+      "now_blob": "9946abad605b001692d58f48877bee007c8fc374",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record",
-        "cold_storages.near[].storage_type",
-        "cold_storages.near[].storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_onion_nashik_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_en.sample.json",
-      "was_blob": "84d8dc6ac4156b68a36889d0ef7d853f253044a4",
-      "now_blob": "7cd8940122f8c99fd85362d4a1ca724545377a02",
-      "leaves_moved": 35,
+      "was_blob": "7cd8940122f8c99fd85362d4a1ca724545377a02",
+      "now_blob": "bf0794b1ec20648ff43c616003183361bc11ee5d",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_onion_nashik_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_hi.sample.json",
-      "was_blob": "2f8303a74cd8e9e42f1977150cbf418533d00ec5",
-      "now_blob": "c4e181985e4cf41ee6232413e2d2242b26788717",
-      "leaves_moved": 35,
+      "was_blob": "c4e181985e4cf41ee6232413e2d2242b26788717",
+      "now_blob": "100f5cb25a62e8376c3bf9309990383725480a3f",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_onion_nashik_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_mr.sample.json",
-      "was_blob": "8333f1cbde542dab75e086523980acf0ccc15ecf",
-      "now_blob": "12600c822273bc9420386c6b19407aa912e383e9",
-      "leaves_moved": 35,
+      "was_blob": "12600c822273bc9420386c6b19407aa912e383e9",
+      "now_blob": "515f34f3d409f59145bcecde70bde9e290b91ab4",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_soybean_nashik_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_en.sample.json",
-      "was_blob": "36035ae1866214570833a3a0ac665d980adb2187",
-      "now_blob": "63defd14799d3a569b8055faa79674dcd32df7ce",
-      "leaves_moved": 35,
+      "was_blob": "63defd14799d3a569b8055faa79674dcd32df7ce",
+      "now_blob": "4ffa825b0f11cf2377c684b8904c6037afb21ea8",
+      "leaves_moved": 9,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources"
       ]
     },
     "storage_plan_soybean_nashik_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_hi.sample.json",
-      "was_blob": "1ae3b8a14c6020215382319dc5234cdf842eeab8",
-      "now_blob": "fa3ddab1c124a6850caa680f1118a87925665c7c",
-      "leaves_moved": 35,
+      "was_blob": "fa3ddab1c124a6850caa680f1118a87925665c7c",
+      "now_blob": "bfd83328d3db83d10d74dfc1c18ab46b395649bd",
+      "leaves_moved": 9,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources"
       ]
     },
     "storage_plan_soybean_nashik_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_mr.sample.json",
-      "was_blob": "366b9d42c5a18887823c7a0381cbcd454ced3057",
-      "now_blob": "e0fcb17db4f992210051244898853b351b10fd28",
-      "leaves_moved": 35,
+      "was_blob": "e0fcb17db4f992210051244898853b351b10fd28",
+      "now_blob": "6f6b178ec72a935f0eccd93abdb87de230df4bb9",
+      "leaves_moved": 9,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources"
       ]
     },
     "storage_plan_tomato_nashik_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_en.sample.json",
-      "was_blob": "ea627fdd03c1732c1483d223a6fa4acb67d9083c",
-      "now_blob": "425605bb2fec4b86f3da44a5feb7d1c5ae7dbe1a",
-      "leaves_moved": 35,
+      "was_blob": "425605bb2fec4b86f3da44a5feb7d1c5ae7dbe1a",
+      "now_blob": "aada8c4edb27cdf2bafa145be78eebdddb27fccc",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_tomato_nashik_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_hi.sample.json",
-      "was_blob": "074a5950c28f3c4297a414ce952cde11cbc4aaf1",
-      "now_blob": "d760c4365179d3529b8f23e7520788a314f0bcb1",
-      "leaves_moved": 35,
+      "was_blob": "d760c4365179d3529b8f23e7520788a314f0bcb1",
+      "now_blob": "7a6672ac5de3239b134d62329c703e3248ff515d",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_tomato_nashik_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_mr.sample.json",
-      "was_blob": "1b5b871e128b65e10b1f057327bb6294d153eb90",
-      "now_blob": "d172935d15c67b0d238fb45718e9e08ca2502f10",
-      "leaves_moved": 35,
+      "was_blob": "d172935d15c67b0d238fb45718e9e08ca2502f10",
+      "now_blob": "f28e264cedb3704d45d2cdecbd708aee88296e98",
+      "leaves_moved": 5,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price"
       ]
     },
     "storage_plan_tur_akola_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_en.sample.json",
-      "was_blob": "acaafc8adc5c23e051fb51883a6c62e3fd2869a9",
-      "now_blob": "b67df7aa1c7a4a3494562e1f93ee9816a12c7486",
-      "leaves_moved": 29,
+      "was_blob": "b67df7aa1c7a4a3494562e1f93ee9816a12c7486",
+      "now_blob": "987fc956fd745a514f4938ef585d51d227781377",
+      "leaves_moved": 9,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources"
       ]
     },
     "storage_plan_tur_akola_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_hi.sample.json",
-      "was_blob": "a665f7e3ad57d862a8154315ed60d09000d402a3",
-      "now_blob": "0804d935a26f4f09da001fceaaf4033ebd0233ec",
-      "leaves_moved": 29,
+      "was_blob": "0804d935a26f4f09da001fceaaf4033ebd0233ec",
+      "now_blob": "940bb902bdf11af6d8225e54fd82d6a5d967b7d7",
+      "leaves_moved": 9,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources"
       ]
     },
     "storage_plan_tur_akola_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_mr.sample.json",
-      "was_blob": "40867d0193f0290e292e8d271d55eed17087f4b0",
-      "now_blob": "ef496b5c3f4f2fd7151fbee132b41fec33f36aec",
-      "leaves_moved": 29,
+      "was_blob": "ef496b5c3f4f2fd7151fbee132b41fec33f36aec",
+      "now_blob": "675366ab56384738ca4a31904bed52e9ac956af0",
+      "leaves_moved": 9,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources"
       ]
     },
     "storage_plan_wheat_nashik_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_en.sample.json",
-      "was_blob": "61166b61f6dac77afbfea2472e3d03600e9dcd91",
-      "now_blob": "d889cf8740abc62a5df3c252013301a0998e9146",
-      "leaves_moved": 35,
+      "was_blob": "d889cf8740abc62a5df3c252013301a0998e9146",
+      "now_blob": "fea40a06c6f21592df7d381bcd8453e5453228de",
+      "leaves_moved": 61,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources",
+        "card.verdict",
+        "card.warehouses",
+        "indicators.[1]",
+        "indicators.[2]",
+        "prices.now"
       ]
     },
     "storage_plan_wheat_nashik_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_hi.sample.json",
-      "was_blob": "db4de61ecf2480a54a660c3da6105d3271e275f0",
-      "now_blob": "e0bdd9e49285f145fe8f07736fa65fb1b0316630",
-      "leaves_moved": 35,
+      "was_blob": "e0bdd9e49285f145fe8f07736fa65fb1b0316630",
+      "now_blob": "9d6e794b082eaa385ce6e18f92a948627cd4d6bb",
+      "leaves_moved": 61,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources",
+        "card.verdict",
+        "card.warehouses",
+        "indicators.[1]",
+        "indicators.[2]",
+        "prices.now"
       ]
     },
     "storage_plan_wheat_nashik_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_mr.sample.json",
-      "was_blob": "ea2c9a07c613c26cf63d3b723521b06b38e67c30",
-      "now_blob": "8463d7b157454de627d11972614c2be0f821f4fc",
-      "leaves_moved": 35,
+      "was_blob": "8463d7b157454de627d11972614c2be0f821f4fc",
+      "now_blob": "a387957c20e868fb028c549f8e6283bbaf8b8c94",
+      "leaves_moved": 61,
       "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
+        "card.price",
+        "card.sources",
+        "card.verdict",
+        "card.warehouses",
+        "indicators.[1]",
+        "indicators.[2]",
+        "prices.now"
       ]
-    },
-    "storage_plan_wheat_nashik_prices_too_old_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_prices_too_old_en.sample.json",
-      "was_blob": "97312288c672dbb112d10f5a8883ee373dcea4b5",
-      "now_blob": "acf07ca29d6a328d1a376067cf9f4d5f7a8840e4",
-      "leaves_moved": 35,
-      "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
-      ]
-    },
-    "storage_plan_wheat_nashik_prices_too_old_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_prices_too_old_hi.sample.json",
-      "was_blob": "1551040e017a7390bb3d71153a512e3b3e82e50b",
-      "now_blob": "a38517ea68de1aad11f468ea3ac629ac8bb41cc7",
-      "leaves_moved": 35,
-      "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
-      ]
-    },
-    "storage_plan_wheat_nashik_prices_too_old_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_prices_too_old_mr.sample.json",
-      "was_blob": "24590fce8db4fd10d61a069b01cf4b6534148123",
-      "now_blob": "092ba9f003df65a02dc6726d74e590cd0663518d",
-      "leaves_moved": 35,
-      "where": [
-        "card.chawl_note",
-        "card.verdict.warehouse.record",
-        "card.verdict.warehouse.storage_type",
-        "card.verdict.warehouse.storage_type_text",
-        "card.warehouses[].record (6)",
-        "card.warehouses[].storage_type (6)",
-        "card.warehouses[].storage_type_text (6)",
-        "card.wdra_others.record",
-        "card.wdra_others.storage_type",
-        "card.wdra_others.storage_type_text",
-        "cold_storages.near[].record (2)",
-        "cold_storages.near[].storage_type (2)",
-        "cold_storages.near[].storage_type_text (2)",
-        "start_month",
-        "wdra_list.record",
-        "wdra_list.storage_type",
-        "wdra_list.storage_type_text"
-      ]
-    }
-  },
-  "copied_new": {
-    "places_crops_priced_nashik_mh_en.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_crops_nashik_mh_en.json",
-      "blob": "1d7d4b7c11682d6572345034c795ed700928f787",
-      "read_by": "item 1, her start's crops as buttons (priced_here)"
-    },
-    "places_crops_priced_nashik_mh_hi.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_crops_nashik_mh_hi.json",
-      "blob": "74cba270a3bbc3ee4f917f04bd99ce806aeb2eb3",
-      "read_by": "item 1, in Hindi"
-    },
-    "places_crops_priced_nashik_mh_mr.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_crops_nashik_mh_mr.json",
-      "blob": "914cbefbb0a54778426f19073b4b1e7037fe19ae",
-      "read_by": "item 1, in Marathi"
-    },
-    "places_income_risks_onion_nashik_mh_en.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_en.json",
-      "blob": "3a8bc6b67b6759889ff8f6eb9df0fb817f8fd2c8",
-      "read_by": "item 7, the risks answer"
-    },
-    "places_income_risks_onion_nashik_mh_hi.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_hi.json",
-      "blob": "0af50edcb2827dfaa3a7d23808eea9fba6ce508b",
-      "read_by": "item 7, in Hindi"
-    },
-    "places_income_risks_onion_nashik_mh_mr.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_mr.json",
-      "blob": "4f44c312cab93430ee95499f6f919df6ebdb61aa",
-      "read_by": "item 7, in Marathi"
     },
     "view_brief_onion_nashik_mh_en.json": {
       "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_en.json",
-      "blob": "8bd2209de3dc9bfa581b949f6ce81e47fa5ab4bb",
-      "read_by": "item 9, the Today brief"
+      "was_blob": "8bd2209de3dc9bfa581b949f6ce81e47fa5ab4bb",
+      "now_blob": "65c611be3da51cbb7f9a035e8db11648da50a35d",
+      "leaves_moved": 21,
+      "where": [
+        "_recorded.at",
+        "answer.crop_indications",
+        "answer.do",
+        "answer.price",
+        "answer.verdicts"
+      ]
     },
     "view_brief_onion_nashik_mh_hi.json": {
       "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_hi.json",
-      "blob": "e4681d1ba88d70ca29e3b2960bb72589be9476f5",
-      "read_by": "item 9, in Hindi"
+      "was_blob": "e4681d1ba88d70ca29e3b2960bb72589be9476f5",
+      "now_blob": "02b856b310005ee8addd90bc3cfc4fe3e1e44185",
+      "leaves_moved": 21,
+      "where": [
+        "_recorded.at",
+        "answer.crop_indications",
+        "answer.do",
+        "answer.price",
+        "answer.verdicts"
+      ]
     },
     "view_brief_onion_nashik_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_mr.json",
-      "blob": "3c050855167f27772c67d3441a0aa55b9fffd9a5",
-      "read_by": "item 9, in Marathi"
-    },
-    "places_crop_signals_onion_nashik_mh_en.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_en.json",
-      "blob": "2cbba8ac5528f7f16f818085bfc17ba6599c2ccb",
-      "read_by": "item 9, the crop strip on Weather"
-    },
-    "places_crop_signals_onion_nashik_mh_hi.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_hi.json",
-      "blob": "2e34f56bf5e84226a627970baf28468c4011e711",
-      "read_by": "item 9, in Hindi"
-    },
-    "places_crop_signals_onion_nashik_mh_mr.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_mr.json",
-      "blob": "280d8077f6b24f0ae32f1f055fd0b1c31b26819f",
-      "read_by": "item 9, in Marathi"
+      "was_blob": "3c050855167f27772c67d3441a0aa55b9fffd9a5",
+      "now_blob": "04810c28be4b64f2fc2671ee2728bad7f35ab6c7",
+      "leaves_moved": 21,
+      "where": [
+        "_recorded.at",
+        "answer.crop_indications",
+        "answer.do",
+        "answer.price",
+        "answer.verdicts"
+      ]
     }
   },
+  "copied_new": {},
   "files": {
     "catalog_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded_catalog/catalog_mh_mr.json",
@@ -1378,15 +565,15 @@
     },
     "places_crop_signals_onion_nashik_mh_en.json": {
       "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_en.json",
-      "blob": "2cbba8ac5528f7f16f818085bfc17ba6599c2ccb"
+      "blob": "5e618ee9ebbefd78991a9c1966c591a7b26f358f"
     },
     "places_crop_signals_onion_nashik_mh_hi.json": {
       "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_hi.json",
-      "blob": "2e34f56bf5e84226a627970baf28468c4011e711"
+      "blob": "4cb43eca78e6525cb8fb22e0e1ef1e3f346a9e57"
     },
     "places_crop_signals_onion_nashik_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_mr.json",
-      "blob": "280d8077f6b24f0ae32f1f055fd0b1c31b26819f"
+      "blob": "7c03278c30ff6dad5f14e94c2c38c5a6f53e5063"
     },
     "places_crops_nashik_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded_platform/places_crops_nashik_mh_mr.json",
@@ -1424,15 +611,15 @@
     },
     "places_income_risks_onion_nashik_mh_en.json": {
       "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_en.json",
-      "blob": "3a8bc6b67b6759889ff8f6eb9df0fb817f8fd2c8"
+      "blob": "3a3ed91c2f1cb327f935b81e4f9f28909fa15025"
     },
     "places_income_risks_onion_nashik_mh_hi.json": {
       "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_hi.json",
-      "blob": "0af50edcb2827dfaa3a7d23808eea9fba6ce508b"
+      "blob": "0ee0e2af2975aae963fe483cc727cdc6bc998893"
     },
     "places_income_risks_onion_nashik_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_mr.json",
-      "blob": "4f44c312cab93430ee95499f6f919df6ebdb61aa"
+      "blob": "7f62791147cc292c209d14764c691135a65f2c27"
     },
     "plant_one_farmer_button_fill_en.json": {
       "from": "aiaic-frontend/src/test/recorded_plant/plant_one_farmer_button_fill_en.json",
@@ -1772,7 +959,7 @@
     },
     "recording_manifest.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/recording_manifest.sample.json",
-      "blob": "c5e85990f43d68e45450a8de18b2dc4464a993a1"
+      "blob": "a301b4b93fd30f6f4beefc65a1b301fe7598c372"
     },
     "safety_check_crisis.json": {
       "from": "aiaic-frontend/src/test/recorded_ops/safety_check_crisis.json",
@@ -1780,27 +967,27 @@
     },
     "storage_plan_cotton_dhar_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_en.sample.json",
-      "blob": "91cc9a724f3f632ee9abb25b854b78414d72bf71"
+      "blob": "ddb932049b20c25ef036f652c054522506c70975"
     },
     "storage_plan_cotton_dhar_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_hi.sample.json",
-      "blob": "ef0331c3b335e2d2fd17f2b4b05e42e26dc9fbc2"
+      "blob": "eabc192cd9374b7e9754b5ad4493a407a1337e29"
     },
     "storage_plan_cotton_dhar_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_mr.sample.json",
-      "blob": "af2f35e9743e28c91131b06c6f62979da2dabe9c"
+      "blob": "ab91d6b04da3a4d06ea7d78b7329ecc00ac87584"
     },
     "storage_plan_groundnut_datia_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_en.sample.json",
-      "blob": "497c79a2b4b695f7c18e45d6d8032af127be2a8e"
+      "blob": "6d2741ab644a7dd5dbc2fd8e6533554adad8943e"
     },
     "storage_plan_groundnut_datia_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_hi.sample.json",
-      "blob": "3735ca990d46e4f2cde11f87413d97bc3aaad7d8"
+      "blob": "1a3f635bc0cb62e09acdeeba87699a09973072e1"
     },
     "storage_plan_groundnut_datia_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_mr.sample.json",
-      "blob": "c348f522f2819f7b975eaacda1fe7993b33e7dbe"
+      "blob": "a87e71dd980571e5f60dd2c86d76cc11d11dd4ce"
     },
     "storage_plan_lentil_nashik_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_lentil_nashik_en.sample.json",
@@ -1816,117 +1003,117 @@
     },
     "storage_plan_mataki_sangli_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_en.sample.json",
-      "blob": "04af7f20de7913d7aadcf7ffd3c00392f84f0774"
+      "blob": "fa943169b0a28a3423d6c23aa85ae227397f2f61"
     },
     "storage_plan_mataki_sangli_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_hi.sample.json",
-      "blob": "f31545ed742f2c2f83cca2408c126b8aec79f853"
+      "blob": "56e37dd7e4212987761fe063d51aeee7c612d185"
     },
     "storage_plan_mataki_sangli_loan_30_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_en.sample.json",
-      "blob": "554102c3b9ff17d2f37d7ac0a9f1f8af1dd05c05"
+      "blob": "2cf3e246127bed118dd65fb8470adc23a6dd2020"
     },
     "storage_plan_mataki_sangli_loan_30_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_hi.sample.json",
-      "blob": "62dcc11876e038be694e7f280d0ddfd533a6af83"
+      "blob": "60bb96f9fba88e2d58da06dadb51667a4780df1a"
     },
     "storage_plan_mataki_sangli_loan_30_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_mr.sample.json",
-      "blob": "d6eb130893d7db64221938b73a88d469e0353bbc"
+      "blob": "263081b1d8a0bf42823e2eaef8b8a147067b3bee"
     },
     "storage_plan_mataki_sangli_loan_60_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_en.sample.json",
-      "blob": "c9718061f6fcc95c48c9a086d783d30a0230fb5d"
+      "blob": "411e883ac739047c7319aee20eb3557fc8e3bee7"
     },
     "storage_plan_mataki_sangli_loan_60_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_hi.sample.json",
-      "blob": "36ef31df9f16279fc2fa99adc5173c0d9f393a8b"
+      "blob": "21d345106a39f2a849e54657ce270ada0deead49"
     },
     "storage_plan_mataki_sangli_loan_60_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_mr.sample.json",
-      "blob": "9fc054092a88d405515d7b618288ffa94ed84369"
+      "blob": "8477f9cdd902aecd2129255e113a5ff31de32c60"
     },
     "storage_plan_mataki_sangli_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_mr.sample.json",
-      "blob": "f810cdb58d9c962ea34159905e47a8f4922c442e"
+      "blob": "9946abad605b001692d58f48877bee007c8fc374"
     },
     "storage_plan_onion_nashik_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_en.sample.json",
-      "blob": "7cd8940122f8c99fd85362d4a1ca724545377a02",
+      "blob": "bf0794b1ec20648ff43c616003183361bc11ee5d",
       "also_at": [
         "aiaic-frontend/src/test/recorded_district/storage_plan_onion_nashik_en.sample.json"
       ]
     },
     "storage_plan_onion_nashik_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_hi.sample.json",
-      "blob": "c4e181985e4cf41ee6232413e2d2242b26788717",
+      "blob": "100f5cb25a62e8376c3bf9309990383725480a3f",
       "also_at": [
         "aiaic-frontend/src/test/recorded_district/storage_plan_onion_nashik_hi.sample.json"
       ]
     },
     "storage_plan_onion_nashik_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_mr.sample.json",
-      "blob": "12600c822273bc9420386c6b19407aa912e383e9",
+      "blob": "515f34f3d409f59145bcecde70bde9e290b91ab4",
       "also_at": [
         "aiaic-frontend/src/test/recorded_district/storage_plan_onion_nashik_mr.sample.json"
       ]
     },
     "storage_plan_soybean_nashik_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_en.sample.json",
-      "blob": "63defd14799d3a569b8055faa79674dcd32df7ce",
+      "blob": "4ffa825b0f11cf2377c684b8904c6037afb21ea8",
       "also_at": [
         "aiaic-frontend/src/test/recorded_district/storage_plan_soybean_nashik_en.sample.json"
       ]
     },
     "storage_plan_soybean_nashik_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_hi.sample.json",
-      "blob": "fa3ddab1c124a6850caa680f1118a87925665c7c",
+      "blob": "bfd83328d3db83d10d74dfc1c18ab46b395649bd",
       "also_at": [
         "aiaic-frontend/src/test/recorded_district/storage_plan_soybean_nashik_hi.sample.json"
       ]
     },
     "storage_plan_soybean_nashik_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_mr.sample.json",
-      "blob": "e0fcb17db4f992210051244898853b351b10fd28",
+      "blob": "6f6b178ec72a935f0eccd93abdb87de230df4bb9",
       "also_at": [
         "aiaic-frontend/src/test/recorded_district/storage_plan_soybean_nashik_mr.sample.json"
       ]
     },
     "storage_plan_tomato_nashik_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_en.sample.json",
-      "blob": "425605bb2fec4b86f3da44a5feb7d1c5ae7dbe1a"
+      "blob": "aada8c4edb27cdf2bafa145be78eebdddb27fccc"
     },
     "storage_plan_tomato_nashik_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_hi.sample.json",
-      "blob": "d760c4365179d3529b8f23e7520788a314f0bcb1"
+      "blob": "7a6672ac5de3239b134d62329c703e3248ff515d"
     },
     "storage_plan_tomato_nashik_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_mr.sample.json",
-      "blob": "d172935d15c67b0d238fb45718e9e08ca2502f10"
+      "blob": "f28e264cedb3704d45d2cdecbd708aee88296e98"
     },
     "storage_plan_tur_akola_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_en.sample.json",
-      "blob": "b67df7aa1c7a4a3494562e1f93ee9816a12c7486"
+      "blob": "987fc956fd745a514f4938ef585d51d227781377"
     },
     "storage_plan_tur_akola_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_hi.sample.json",
-      "blob": "0804d935a26f4f09da001fceaaf4033ebd0233ec"
+      "blob": "940bb902bdf11af6d8225e54fd82d6a5d967b7d7"
     },
     "storage_plan_tur_akola_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_mr.sample.json",
-      "blob": "ef496b5c3f4f2fd7151fbee132b41fec33f36aec"
+      "blob": "675366ab56384738ca4a31904bed52e9ac956af0"
     },
     "storage_plan_wheat_nashik_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_en.sample.json",
-      "blob": "d889cf8740abc62a5df3c252013301a0998e9146"
+      "blob": "fea40a06c6f21592df7d381bcd8453e5453228de"
     },
     "storage_plan_wheat_nashik_hi.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_hi.sample.json",
-      "blob": "e0bdd9e49285f145fe8f07736fa65fb1b0316630"
+      "blob": "9d6e794b082eaa385ce6e18f92a948627cd4d6bb"
     },
     "storage_plan_wheat_nashik_mr.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_mr.sample.json",
-      "blob": "8463d7b157454de627d11972614c2be0f821f4fc"
+      "blob": "a387957c20e868fb028c549f8e6283bbaf8b8c94"
     },
     "storage_plan_wheat_nashik_prices_too_old_en.sample.json": {
       "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_prices_too_old_en.sample.json",
@@ -1950,16 +1137,16 @@
     },
     "view_brief_onion_nashik_mh_en.json": {
       "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_en.json",
-      "blob": "8bd2209de3dc9bfa581b949f6ce81e47fa5ab4bb",
+      "blob": "65c611be3da51cbb7f9a035e8db11648da50a35d",
       "bytes_kept": "AIAIC's blob holds CRLF; this folder's .gitattributes keeps the file's bytes"
     },
     "view_brief_onion_nashik_mh_hi.json": {
       "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_hi.json",
-      "blob": "e4681d1ba88d70ca29e3b2960bb72589be9476f5"
+      "blob": "02b856b310005ee8addd90bc3cfc4fe3e1e44185"
     },
     "view_brief_onion_nashik_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_mr.json",
-      "blob": "3c050855167f27772c67d3441a0aa55b9fffd9a5"
+      "blob": "04810c28be4b64f2fc2671ee2728bad7f35ab6c7"
     }
   },
   "not_copies": {
