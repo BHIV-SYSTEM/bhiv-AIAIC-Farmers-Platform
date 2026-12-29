@@ -18,6 +18,7 @@ import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { ModeChip, WithMine } from "./AiaicBits";
+import { MyWarehousePayments } from "./WarehousePay";
 
 /** Her money across her sales, at a glance, then each sale's line (where AIAIC sends her money is given on her sale's
  * own page, `FromAiaicCard`). */
@@ -51,6 +52,8 @@ export function AiaicPayments() {
           </>
         )}
       </WithMine>
+      {/* her payments to warehouses through AIAIC (push 10): each AIAIC's record, drawn once she has one */}
+      <MyWarehousePayments />
     </div>
   );
 }

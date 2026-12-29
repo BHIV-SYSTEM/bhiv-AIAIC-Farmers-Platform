@@ -12,6 +12,7 @@ import {
   PlanFailed,
   StorageAnswer,
 } from "@/components/farm/aiaic/storage/StorageAnswer";
+import { WarehousePayStep } from "@/components/farm/aiaic/storage/WarehousePayStep";
 import {
   CropStep,
   PlaceStep,
@@ -382,6 +383,20 @@ function StorageFlow() {
           startMonth={startMonth}
           onStartMonth={setStartMonth}
           reading={plan.isFetching && plan.isPlaceholderData}
+        />
+      ) : null}
+      {/* PAY THE WAREHOUSE THROUGH AIAIC (push 10): after the answer, never before it, for a signed-in farmer; nothing
+          of it reaches the plan's request. Only under an answer that says store (its fix round, P10-12: AIAIC's fixed
+          rule), with the answer's own best months and the rate it was worked out with */}
+      {step === "answer" && answer ? (
+        <WarehousePayStep
+          crop={crop}
+          cropShown={cropLine}
+          district={region}
+          quantityQ={typeof quantity === "number" ? quantity : null}
+          verdict={answer.card?.verdict.code ?? null}
+          bestMonths={answer.card?.verdict.months ?? null}
+          answerRate={answer.card?.storage_cost?.value ?? null}
         />
       ) : null}
     </div>

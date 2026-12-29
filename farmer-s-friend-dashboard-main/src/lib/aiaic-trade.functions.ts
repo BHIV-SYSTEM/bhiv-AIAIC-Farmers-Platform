@@ -22,6 +22,18 @@ import {
   type TransportEstimate,
 } from "./aiaic-trade";
 import type { LocateStatus, MyLocation } from "./aiaic-location";
+import {
+  WPAY_MONTHS_MOST,
+  WPAY_NOTICE_RE,
+  WPAY_PAYMENT_ID_RE,
+  WPAY_PROBLEMS,
+  WPAY_QUANTITY_MOST,
+  WPAY_USER_ID_RE,
+  WPAY_WORDS,
+  type WpayMine,
+  type WpayOfferedForScreen,
+  type WpayPaid,
+} from "./aiaic-wpay";
 import type { SellWhere } from "./aiaic-sell";
 import type { IncomeRisks, TodayBrief } from "./aiaic-brief";
 import {
@@ -183,6 +195,86 @@ export const deleteMyTradeHistory = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<AiaicResult<HistoryErased>> => {
     const { deleteTradeHistory } = await import("./aiaic-trade.server");
     return deleteTradeHistory(data.key);
+  });
+
+// ------------------------------ her payment of a warehouse's own fee (push 10, 28 Dec 2026; AIAIC's contract 17af)
+
+const wpayQuantity = z.number().positive().max(WPAY_QUANTITY_MOST);
+const wpayMonths = z.number().int().min(1).max(WPAY_MONTHS_MOST);
+
+/** The warehouses she can pay through AIAIC, read when she opens the step on her storage answer; with her quantity (in
+ *  the chosen warehouse's own unit) and the months once given, for AIAIC's sum. No person's data: a GET's address. */
+export const getMyWarehouses = createServerFn({ method: "GET" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        quantity: wpayQuantity.optional(),
+        months: wpayMonths.optional(),
+        district: district.optional(),
+        lang,
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<WpayOfferedForScreen>> => {
+    const { myWarehouses } = await import("./aiaic-trade.server");
+    return myWarehouses(data);
+  });
+
+/**
+ * HER PRESS: one warehouse's own fee for her quantity and months, AFTER HER CONSENT. `agreed` takes only `true` (her
+ * tick: a press without it is refused here, before AIAIC is asked), with the version of AIAIC's notice she read and the
+ * language she read it in. A POST: its payload travels in the body. The validator is strict (no other field).
+ */
+export const payMyWarehouse = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        warehouse_user_id: z.string().regex(WPAY_USER_ID_RE),
+        crop: z.string().trim().min(1).max(64),
+        quantity: wpayQuantity,
+        months: wpayMonths,
+        agreed: z.literal(true),
+        notice_version: z.string().regex(WPAY_NOTICE_RE),
+        read_in: lang,
+      })
+      .strict()
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<WpayPaid>> => {
+    const { payWarehouse } = await import("./aiaic-trade.server");
+    const { key, agreed: _agreed, ...rest } = data;
+    return payWarehouse(key, rest);
+  });
+
+/** Her warehouse payments, each AIAIC's record of it, with her crops' and districts' names in her language. */
+export const getMyWarehousePayments = createServerFn({ method: "GET" })
+  .validator((d: unknown) => z.object({ lang }).strict().parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<WpayMine>> => {
+    const { myWarehousePayments } = await import("./aiaic-trade.server");
+    return myWarehousePayments(data.lang);
+  });
+
+/** Her word on her payment: "I deposited it", "There is a problem" with its kind (AIAIC's list only), or "Cancel". */
+export const sayOfMyWarehousePayment = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        payment_id: z.string().regex(WPAY_PAYMENT_ID_RE),
+        word: z.enum(WPAY_WORDS),
+        kind: z.enum(WPAY_PROBLEMS).optional(),
+      })
+      .strict()
+      .refine((v) => (v.word === "problem") === (v.kind !== undefined), {
+        message: "a problem says its kind; no other word carries one",
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<WpayPaid>> => {
+    const { sayOfWarehousePayment } = await import("./aiaic-trade.server");
+    return sayOfWarehousePayment(data.key, data.payment_id, data.word, data.kind);
   });
 
 /** AIAIC's contact notice's version (`ctn-` and 12 hex, or another edition's prefix). */

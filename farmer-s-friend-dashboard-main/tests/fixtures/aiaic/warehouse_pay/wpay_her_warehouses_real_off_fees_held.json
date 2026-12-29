@@ -1,0 +1,71 @@
+{
+  "_recorded": {
+    "by": "reports/handover_tools/record_warehouse_pay_answers.py",
+    "route": "GET /farmer/trade/warehouses",
+    "at": "2026-12-28T23:44:55+00:00",
+    "status": 200,
+    "request": {
+      "params": {
+        "quantity": 10,
+        "months": 1
+      }
+    },
+    "note": "A real answer of the real route on a *_test database, in the workspace rec-wpay: a practice farmer and practice warehouses (rehearsal data: no money moves), and a real farmer and a real warehouse whose payments are refused (the owner's switch off, then the go-live items); no gateway is asked. Replayed by the web tests, never edited by hand."
+  },
+  "answer": {
+    "practice": false,
+    "practice_said": null,
+    "real_open": false,
+    "why_not": {
+      "code": "warehouse_payments_off",
+      "why": "AIAIC does not take or send warehouse money on this server yet: only practice runs. Pay the warehouse yourself, as you do today. Nothing was kept."
+    },
+    "warehouses": [],
+    "fees_held": true,
+    "fees_held_why": "fees_shown_while_closed_off",
+    "notice": {
+      "version": "wpn-c45237f545e6",
+      "en": [
+        "Paying a warehouse through AIAIC: your consent",
+        "You pay this warehouse's own storage fee, as the warehouse stated it to AIAIC: its rate for your quantity and the months you choose, and its handling charge when it states one. AIAIC adds nothing to it.",
+        "Pay only what you can afford. Every month you choose is paid now, at your press; once the warehouse is paid, months you do not use are not given back here. You can choose fewer months, or pay the warehouse yourself, as you do today.",
+        "AIAIC holds your payment for the warehouse, and pays the warehouse only after your deposit there is recorded and confirmed by you or by a person at AIAIC.",
+        "Until the warehouse is paid you can cancel, and your money comes back to you. If something is wrong, press \"There is a problem\": only a person at AIAIC reads what you say, and the warehouse is not paid until that person settles it.",
+        "AIAIC's record of your payment is not the warehouse's receipt: keep the warehouse's own receipt for your produce.",
+        "For this payment AIAIC keeps the warehouse, its fee, your crop, the quantity, the months, the amount, your consent to this notice (its version, language and time), each step and when it happened, and a problem you report with its kind. The warehouse sees your AIAIC reference, the crop, the quantity, the months, its amount, its records of your deposit, and whether the payment is confirmed, held by AIAIC's team, paid to it or cancelled; never your name, your contact number, or what you say of a problem.",
+        "Questions or a complaint: not named yet."
+      ],
+      "mr": [
+        "AIAIC मार्फत गोदामाला पैसे देणे: तुमची संमती",
+        "तुम्ही या गोदामाचे स्वतःचे साठवणूक शुल्क भरता, गोदामाने AIAIC ला सांगितले तसे: तुमच्या मालाच्या प्रमाणासाठी आणि तुम्ही निवडलेल्या महिन्यांसाठी त्याचा दर, आणि गोदामाने हाताळणी शुल्क सांगितले असल्यास ते. AIAIC त्यात काहीही जोडत नाही.",
+        "तुम्हाला परवडेल तेवढेच भरा. तुम्ही निवडलेल्या सर्व महिन्यांचे पैसे आत्ताच, तुम्ही बटण दाबताच दिले जातात; गोदामाला पैसे दिल्यानंतर न वापरलेल्या महिन्यांचे पैसे इथे परत मिळत नाहीत. तुम्ही कमी महिने निवडू शकता, किंवा आजवर करता तसे गोदामाला स्वतः पैसे देऊ शकता.",
+        "AIAIC तुमचे पैसे गोदामासाठी राखून ठेवते, आणि तुमचा माल तिथे जमा झाल्याची नोंद होऊन तुम्ही किंवा AIAIC च्या व्यक्तीने त्याची खात्री केल्यावरच गोदामाला पैसे देते.",
+        "गोदामाला पैसे दिले जाईपर्यंत तुम्ही रद्द करू शकता, आणि तुमचे पैसे तुम्हाला परत मिळतात. काही चुकले असल्यास \"अडचण आहे\" दाबा: तुम्ही सांगितलेले फक्त AIAIC ची व्यक्ती वाचते, आणि ती व्यक्ती अडचण सोडवेपर्यंत गोदामाला पैसे दिले जात नाहीत.",
+        "AIAIC कडील तुमच्या पैशांची नोंद ही गोदामाची पावती नाही: तुमच्या मालासाठी गोदामाची स्वतःची पावती जपून ठेवा.",
+        "या पैशांसाठी AIAIC गोदाम, त्याचे शुल्क, तुमचे पीक, प्रमाण, महिने, रक्कम, या सूचनेला तुमची संमती (तिची आवृत्ती, भाषा आणि वेळ), प्रत्येक टप्पा व तो कधी झाला, आणि तुम्ही सांगितलेली अडचण व तिचा प्रकार ठेवते. गोदामाला तुमचा AIAIC संदर्भ, पीक, प्रमाण, महिने, त्याची रक्कम, तुमचा माल जमा झाल्याच्या नोंदी, आणि पैशांची खात्री झाली का, AIAIC च्या टीमने ते राखून ठेवले का, गोदामाला दिले का किंवा रद्द झाले का, एवढेच दिसते; तुमचे नाव, तुमचा संपर्क क्रमांक किंवा अडचणीबद्दल तुम्ही सांगितलेले कधीही नाही.",
+        "प्रश्न किंवा तक्रार: अजून ठरलेले नाही."
+      ],
+      "hi": [
+        "AIAIC के ज़रिए गोदाम को भुगतान: आपकी सहमति",
+        "आप इस गोदाम का अपना भंडारण शुल्क चुकाते हैं, जैसा गोदाम ने AIAIC को बताया: आपकी मात्रा और आपके चुने महीनों के लिए उसकी दर, और गोदाम ने बताया हो तो माल संभालने का उसका शुल्क। AIAIC उसमें कुछ नहीं जोड़ता।",
+        "उतना ही चुकाएँ जितना आप दे सकें। आपके चुने सभी महीनों का पैसा अभी, आपके बटन दबाते ही लिया जाता है; गोदाम को भुगतान हो जाने के बाद जिन महीनों का उपयोग न हो, उनका पैसा यहाँ वापस नहीं मिलता। आप कम महीने चुन सकते हैं, या आज की तरह गोदाम को खुद पैसे दे सकते हैं।",
+        "AIAIC आपका भुगतान गोदाम के लिए रोककर रखता है, और वहाँ आपका माल जमा होने की बात दर्ज होने और आपके या AIAIC के किसी व्यक्ति के उसकी पुष्टि करने के बाद ही गोदाम को पैसे देता है।",
+        "गोदाम को पैसे दिए जाने तक आप रद्द कर सकते हैं, और आपका पैसा आपको वापस मिलता है। कुछ गलत हो तो \"समस्या है\" दबाएँ: आप जो बताएँ उसे केवल AIAIC का व्यक्ति पढ़ता है, और वह उसे सुलझाए तब तक गोदाम को पैसे नहीं दिए जाते।",
+        "AIAIC के पास आपके भुगतान का ब्योरा गोदाम की रसीद नहीं है: अपने माल के लिए गोदाम की अपनी रसीद संभालकर रखें।",
+        "इस भुगतान के लिए AIAIC गोदाम, उसका शुल्क, आपकी फ़सल, मात्रा, महीने, राशि, इस सूचना पर आपकी सहमति (उसका संस्करण, भाषा और समय), हर चरण और वह कब हुआ, और आपकी बताई समस्या व उसका प्रकार रखता है। गोदाम को आपका AIAIC संदर्भ, फ़सल, मात्रा, महीने, उसकी राशि, आपके माल जमा होने के ब्योरे, और यह कि भुगतान की पुष्टि हुई या नहीं, AIAIC की टीम ने उसे रोका है या नहीं, गोदाम को भुगतान हुआ या रद्द हुआ, इतना ही दिखता है; आपका नाम, आपका संपर्क क्रमांक या समस्या के बारे में आपकी कही बात कभी नहीं।",
+        "प्रश्न या शिकायत: अभी तय नहीं।"
+      ]
+    },
+    "months_max": 12,
+    "commission_words": "commission_not_set",
+    "tax_words": "no_tax_line",
+    "trace": {
+      "request_id": "007922c4760a4f6bb4f882726a454a98",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

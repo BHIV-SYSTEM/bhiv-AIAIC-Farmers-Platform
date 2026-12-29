@@ -196,7 +196,7 @@ async function loadApp() {
   const { CrisisFirst } = await import("../src/components/farm/aiaic/CrisisFirst");
   const { useRaiseCrisis } = await import("../src/lib/aiaic-crisis");
   const { useScanBeforeRefusing } = await import("../src/lib/aiaic-scan");
-  const { scanFirst } = await import("../src/lib/aiaic-account.functions");
+  const { scanFirst, whoAmI } = await import("../src/lib/aiaic-account.functions");
   const { getTripTalukas, getStoragePlan, getStorageVerdict } =
     await import("../src/lib/aiaic-trade.functions");
   const { getPlacesCrops, getPlacesDistricts } = await import("../src/lib/places.functions");
@@ -219,6 +219,7 @@ async function loadApp() {
     useRaiseCrisis,
     useScanBeforeRefusing,
     scanFirst,
+    whoAmI,
     getTripTalukas,
     getStoragePlan,
     getStorageVerdict,
@@ -300,6 +301,8 @@ function suite(app: App, window: Window & typeof globalThis) {
   const handlers = new Map<unknown, string>();
   const named = {
     scanFirst: app.scanFirst,
+    // push 10: the storage answer's step to pay a warehouse reads who is signed in (a guest here: it draws nothing)
+    whoAmI: app.whoAmI,
     getPlacesDistricts: app.getPlacesDistricts,
     getPlacesCrops: app.getPlacesCrops,
     getTripTalukas: app.getTripTalukas,
@@ -310,6 +313,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     options: {
       client: async (ctx: Record<string, unknown>) => {
         const name = handlers.get(ctx["extractedFn"]);
+        if (name === "whoAmI") return { ...ctx, result: { signedIn: false } };
         if (name === "scanFirst")
           return {
             ...ctx,

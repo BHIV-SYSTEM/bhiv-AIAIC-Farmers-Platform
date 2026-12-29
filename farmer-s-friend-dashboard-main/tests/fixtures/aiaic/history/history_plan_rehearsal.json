@@ -10,8 +10,8 @@
     "synthetic": true
   },
   "answer": {
-    "erases": "Your name and how you agreed are removed from your sale records, and so are your listings' own words and their change log, your phone number for a sale and your payout account's hint; your choices to show your name to buyers end. Each listing that no sale, trip, group plan, group sale or buyer's request needs is erased whole, with the offers made on it. Your taluka is removed from every listing and trip kept, and no sale record kept names your account. A practice account's rehearsal sales are erased whole.",
-    "keeps": "This is a practice account: its sales are rehearsals (synthetic records, no real money moved), so none of them is kept: each is erased whole. Your account stays: you still sign in.",
+    "erases": "Your name and how you agreed are removed from your sale records, and so are your listings' own words and their change log, your phone number for a sale and your payout account's hint; your choices to show your name to buyers end. Each listing that no sale, trip, group plan, group sale or buyer's request needs is erased whole, with the offers made on it. Your taluka is removed from every listing and trip kept, and no sale record kept names your account. A practice account's rehearsal sales are erased whole, and so is each practice payment to a warehouse through AIAIC (no money moved for it).",
+    "keeps": "This is a practice account: its sales and its payments to warehouses are rehearsals (synthetic records, no real money moved), so none of them is kept: each is erased whole. Your account stays: you still sign in.",
     "listings_to_erase": 2,
     "listings_to_keep": 0,
     "nothing_held": false,
@@ -36,6 +36,7 @@
       "trips_under_way": []
     },
     "waits": false,
-    "waits_words": "A sale of yours is still under way (an order is complete once its buyer's receipt is recorded), a buyer has not yet paid all of a sale's money, AIAIC still holds or is sending your money, or your lot's transport is on its way: your trading history is deleted only once it is done. Nothing was deleted."
+    "waits_words": "A sale of yours is still under way (an order is complete once its buyer's receipt is recorded), a buyer has not yet paid all of a sale's money, AIAIC still holds or is sending your money (a payment of yours held for a warehouse included), or your lot's transport is on its way: your trading history is deleted only once it is done. Nothing was deleted.",
+    "warehouse_payments_to_erase": 1
   }
 }

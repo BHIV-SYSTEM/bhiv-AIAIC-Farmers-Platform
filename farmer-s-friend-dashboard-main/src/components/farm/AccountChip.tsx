@@ -326,6 +326,14 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
                 offers: String(done.offersErased),
               })}
             </p>
+            {/* her practice payments to warehouses, erased whole too (AIAIC's check P10-8) */}
+            {done.warehousePaymentsErased > 0 ? (
+              <p className="text-sm text-foreground" data-testid="account-history-gone-wpay">
+                {t("aiaic.account.history.done_wpay", {
+                  n: String(done.warehousePaymentsErased),
+                })}
+              </p>
+            ) : null}
             <p className="text-sm text-foreground" data-testid="account-history-kept">
               {done.rehearsal
                 ? t("aiaic.account.history.done_rehearsal", { orders: String(done.ordersErased) })
@@ -421,6 +429,11 @@ export function TradeHistoryAsk({ onClose }: { onClose: () => void }) {
             offers: String(got.offersToErase),
           })}
         </p>
+        {got.warehousePaymentsToErase > 0 ? (
+          <p className="text-sm text-foreground" data-testid="account-history-goes-wpay">
+            {t("aiaic.account.history.goes_wpay", { n: String(got.warehousePaymentsToErase) })}
+          </p>
+        ) : null}
         <p className="text-sm text-foreground" data-testid="account-history-stays">
           {got.rehearsal
             ? t("aiaic.account.history.rehearsal", { orders: String(got.ordersToErase) })

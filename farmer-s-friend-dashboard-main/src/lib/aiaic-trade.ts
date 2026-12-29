@@ -1524,6 +1524,8 @@ export type StorageVerdict = {
     /** How sure AIAIC is of this verdict, and why: always shown with it. */
     confidence?: StorageConfidence | null;
     months_text: string | null;
+    /** the months it found best (a store verdict's), as a number: chosen first on her warehouse payment's step */
+    months?: number | null;
     warehouse: StorageWarehouse | null;
     net_gain_per_q: { text: string | null } | null;
     chosen_by: { text: string | null } | null;
@@ -1543,6 +1545,9 @@ export type StorageVerdict = {
   chawl_note?: string | null;
   /** `what` names a source's subject (`price`: the price the verdict used, and how it was found: item 5). */
   sources: { text: string | null; what?: string | null; date?: string | null }[];
+  /** the storage rate a quintal a month the answer was worked out with (`value`), and whose (`kind`: a published rate,
+   *  her own, none): set beside a warehouse's own rate on her payment's step (AIAIC's check P10-12) */
+  storage_cost?: { value: number | null; kind: string | null } | null;
   attribution: { text: string; url?: string }[];
 };
 
@@ -2732,6 +2737,8 @@ export type HistoryPlan = {
   ordersToKeep: number;
   /** a practice account's rehearsal orders, erased whole (push 8's fix round) */
   ordersToErase: number;
+  /** her practice payments to warehouses, erased whole (push 10's fix round, AIAIC's check P10-8) */
+  warehousePaymentsToErase: number;
   /** every sale record of hers is a practice account's rehearsal: erased whole, none kept, no law claimed */
   rehearsal: boolean;
   nothingHeld: boolean;
@@ -2746,6 +2753,8 @@ export type HistoryErased = {
   listingsErased: number;
   offersErased: number;
   ordersErased: number;
+  /** her practice payments to warehouses, erased whole (push 10's fix round) */
+  warehousePaymentsErased: number;
   listingsKept: number;
   ordersKept: number;
 };
@@ -2789,6 +2798,7 @@ export function historyPlanOf(answer: unknown): HistoryPlan {
     listingsToKeep: countOf(a["listings_to_keep"]),
     ordersToKeep: countOf(a["orders_to_keep"]),
     ordersToErase: countOf(a["orders_to_erase"]),
+    warehousePaymentsToErase: countOf(a["warehouse_payments_to_erase"]),
     rehearsal: a["rehearsal"] === true,
     nothingHeld: a["nothing_held"] === true,
     waits: a["waits"] === true || historyWaits(waitingFor),
@@ -2804,6 +2814,7 @@ export function historyErasedOf(answer: unknown): HistoryErased {
     listingsErased: countOf(a["listings_erased"]),
     offersErased: countOf(a["offers_erased"]),
     ordersErased: countOf(a["orders_erased"]),
+    warehousePaymentsErased: countOf(a["warehouse_payments_erased"]),
     listingsKept: countOf(a["listings_kept"]),
     ordersKept: countOf(a["orders_kept"]),
   };

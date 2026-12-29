@@ -1,0 +1,126 @@
+{
+  "_recorded": {
+    "by": "reports/handover_tools/record_warehouse_pay_answers.py",
+    "route": "POST /farmer/trade/warehouse-payments",
+    "at": "2026-12-28T23:44:54+00:00",
+    "status": 201,
+    "request": {
+      "body": {
+        "warehouse_user_id": "e8cb8e20-1de9-4e7e-afc8-57597c288c60",
+        "crop": "onion",
+        "quantity": 12.5,
+        "months": 3,
+        "agreed": true,
+        "notice_version": "wpn-c45237f545e6",
+        "read_in": "mr"
+      }
+    },
+    "note": "A real answer of the real route on a *_test database, in the workspace rec-wpay: a practice farmer and practice warehouses (rehearsal data: no money moves), and a real farmer and a real warehouse whose payments are refused (the owner's switch off, then the go-live items); no gateway is asked. Replayed by the web tests, never edited by hand."
+  },
+  "answer": {
+    "payment": {
+      "payment_id": "wpy_5aa426ad5180c4a452b6",
+      "ref": "9910 3414",
+      "crop": "onion",
+      "quantity": 12.5,
+      "unit": "quintal",
+      "bag_kg": null,
+      "months": 3,
+      "status": "held",
+      "steps": {
+        "paid": {
+          "at": "2026-12-28T23:44:54.484429+00:00",
+          "by": "farmer"
+        },
+        "deposit": null,
+        "her_word": null,
+        "confirmed": null,
+        "paid_to_warehouse": null,
+        "cancelled": null
+      },
+      "problem": null,
+      "practice": true,
+      "practice_said": {
+        "en": "Practice: no money moves.",
+        "mr": "सराव: पैसे हलत नाहीत.",
+        "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+      },
+      "created_at": "2026-12-28T23:44:54.484429+00:00",
+      "warehouse": {
+        "user_id": "e8cb8e20-1de9-4e7e-afc8-57597c288c60",
+        "display_name": "Godavari Practice Godown",
+        "state": "maharashtra",
+        "district": "Nashik"
+      },
+      "wdra": {
+        "name": "Agrobaba Producer Company Limited",
+        "said": "in_aiaics_copy",
+        "found": true,
+        "state": "maharashtra",
+        "wh_id": "4585892",
+        "status": "active",
+        "district": "Ahilyanagar",
+        "list_date": "2026-10-21",
+        "valid_upto": "2031-10-08",
+        "valid_today": true,
+        "name_differs": true,
+        "partner_name": "Godavari Practice Godown",
+        "same_operator": "confirmed_by_team"
+      },
+      "fee": {
+        "rate_inr": 5.25,
+        "unit": "quintal",
+        "bag_kg": null,
+        "handling_inr": 2.0,
+        "handling_stated": true,
+        "charged_when": "monthly",
+        "stated_how": "tariff_card",
+        "stated_on": "2026-12-27"
+      },
+      "amount_inr": 221.88,
+      "parts": {
+        "quantity": 12.5,
+        "months": 3,
+        "storage_inr": 196.88,
+        "handling_inr": 25.0,
+        "handling_stated": true,
+        "amount_inr": 221.88,
+        "commission": null,
+        "commission_words": "commission_not_set",
+        "tax_words": "no_tax_line"
+      },
+      "can": {
+        "deposited": true,
+        "problem": true,
+        "cancel": true
+      },
+      "receipt": {
+        "is": "practice_record",
+        "not_the_warehouse_receipt": true,
+        "said": {
+          "en": "This is not a payment: pay the warehouse yourself, as you do today.",
+          "mr": "हे पैसे देणे नाही: आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+          "hi": "यह भुगतान नहीं है: आज की तरह गोदाम को पैसे खुद दें।"
+        }
+      },
+      "consent": {
+        "notice_version": "wpn-c45237f545e6",
+        "read_in": "mr",
+        "at": "2026-12-28T23:44:54.484429+00:00"
+      }
+    },
+    "practice_said": {
+      "en": "Practice: no money moves.",
+      "mr": "सराव: पैसे हलत नाहीत.",
+      "hi": "अभ्यास: कोई पैसा नहीं हिलता।"
+    },
+    "trace": {
+      "request_id": "fa9faae33511432a812a467816d7f7f1",
+      "decision_ids": [],
+      "price_day": "not held",
+      "price_from": "not held",
+      "datasets": "not held",
+      "build": "unknown"
+    }
+  }
+}

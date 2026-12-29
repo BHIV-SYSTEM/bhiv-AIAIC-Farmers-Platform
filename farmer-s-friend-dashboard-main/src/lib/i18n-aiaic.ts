@@ -486,6 +486,7 @@ export const AIAIC_EN: Dict = {
     "Your money: AIAIC holds none of it and no buyer's payment is still to come, so nothing of it changes.",
   "aiaic.account.history.goes":
     "Will be deleted: your lots for sale: {listings}; the offers on them: {offers}; your name, phone number and taluka.",
+  "aiaic.account.history.goes_wpay": "Practice payments to warehouses erased whole: {n}.",
   "aiaic.account.history.stays":
     "Will be kept without your name: your sales: {orders}; your lots still needed for a sale, transport or buyer: {lots}. The law and the buyer need a record of each sale.",
   // a practice account's history (P8-4): erased whole, no law claimed for a rehearsal
@@ -517,6 +518,7 @@ export const AIAIC_EN: Dict = {
     "Nothing of your money changed: AIAIC held none of it and no buyer's payment was still to come.",
   "aiaic.account.history.done_goes":
     "Deleted: your lots for sale: {listings}; the offers on them: {offers}; your name, phone number and taluka.",
+  "aiaic.account.history.done_wpay": "Practice payments to warehouses erased: {n}.",
   "aiaic.account.history.done_kept":
     "Kept without your name: your sales: {orders}; your lots still needed for a sale, transport or buyer: {lots}. The law and the buyer need a record of each sale.",
   "aiaic.account.history.done_rehearsal":
@@ -2072,6 +2074,189 @@ export const AIAIC_EN: Dict = {
   "aiaic.wxstrip.title": "Your crop and the weather",
   "aiaic.wxstrip.lead":
     "Your crop's own sowing window and water need first; below them, your district's weather, the same for every crop there.",
+  // PUSH 10 (28 Dec 2026): paying a warehouse's own storage fee through AIAIC (AIAIC's contract 17af): the storage
+  // answer's step, her consent before any money could move, her record; practice said on every screen while
+  // the owner's switch is off
+  "aiaic.wpay.title": "Pay the warehouse through AIAIC",
+  "aiaic.wpay.intro":
+    "If you store your crop at one of these warehouses, you can pay its own storage fee here. AIAIC adds nothing to it.",
+  "aiaic.wpay.practice_said": "Practice: no money moves.",
+  "aiaic.wpay.practice_line":
+    "This is a practice account: nothing you press here takes or sends money. Pay the warehouse yourself, as you do today.",
+  "aiaic.wpay.not_open":
+    "AIAIC does not take or send warehouse money yet: only practice runs. Pay the warehouse yourself, as you do today.",
+  "aiaic.wpay.not_open_list": "Each warehouse's own fee, as it stated it to AIAIC:",
+  "aiaic.wpay.not_on_server":
+    "AIAIC does not take warehouse payments here yet. Pay the warehouse yourself, as you do today.",
+  "aiaic.wpay.none":
+    "No warehouse takes payments through AIAIC here yet. Pay the warehouse yourself, as you do today.",
+  "aiaic.wpay.reading": "Reading the warehouses you can pay…",
+  "aiaic.wpay.flow": "Paying a warehouse, step by step",
+  "aiaic.wpay.step.warehouse": "Which warehouse",
+  "aiaic.wpay.step.quantity": "How much you store there",
+  "aiaic.wpay.step.months": "For how many months",
+  "aiaic.wpay.step.notice": "Read and agree",
+  "aiaic.wpay.step.check": "Check and pay",
+  "aiaic.wpay.choose": "Choose the warehouse where you store your crop.",
+  "aiaic.wpay.choice": "{name}, {district}: {fee}",
+  "aiaic.wpay.choice_plain": "{name}: {fee}",
+  "aiaic.wpay.fee.quintal": "{rate} a quintal a month",
+  "aiaic.wpay.fee.bag": "{rate} a bag ({kg} kg) a month",
+  "aiaic.wpay.fee.bag_plain": "{rate} a bag a month",
+  "aiaic.wpay.per.quintal": "{rate} a quintal",
+  "aiaic.wpay.per.bag": "{rate} a bag",
+  "aiaic.wpay.handling.once": "Handling: {rate}, once",
+  "aiaic.wpay.handling.none": "Handling: the warehouse charges none",
+  "aiaic.wpay.handling.not_stated": "Handling: not stated by the warehouse. Ask it.",
+  "aiaic.wpay.charged.at_deposit": "It charges when you deposit your crop.",
+  "aiaic.wpay.charged.monthly": "It charges each month.",
+  "aiaic.wpay.charged.at_withdrawal": "It charges when you take your crop out.",
+  "aiaic.wpay.stated.tariff_card": "Stated on its rate card ({day})",
+  "aiaic.wpay.stated.written_word": "Stated in writing ({day})",
+  "aiaic.wpay.stated.receipt": "Stated on its receipt ({day})",
+  "aiaic.wpay.stated.other": "Stated to AIAIC ({day})",
+  "aiaic.wpay.wdra.found":
+    "WDRA's list names this registration: {name}, valid until {until} (AIAIC's copy of WDRA's list of {list})",
+  "aiaic.wpay.wdra.found_lapsed":
+    "WDRA's list names this registration: {name}, valid until {until}, so not valid today (AIAIC's copy of WDRA's list of {list})",
+  "aiaic.wpay.wdra.found_plain":
+    "WDRA's list names this registration: {name} (AIAIC's copy of WDRA's list of {list})",
+  "aiaic.wpay.wdra.not_in_copy":
+    "WDRA number {wh_id}: not in AIAIC's copy of WDRA's list of {list}. That copy holds only warehouses run by organisations.",
+  "aiaic.wpay.wdra.not_in_copy_plain":
+    "WDRA number {wh_id}: not in AIAIC's copy of WDRA's list. That copy holds only warehouses run by organisations.",
+  "aiaic.wpay.wdra.none": "No WDRA number was given for this warehouse.",
+  "aiaic.wpay.wdra.same_operator":
+    "AIAIC's team checked that this registration is this warehouse's.",
+  "aiaic.wpay.qty.quintal": "How many quintals do you store there?",
+  "aiaic.wpay.qty.bag": "How many bags of {kg} kg do you store there?",
+  "aiaic.wpay.qty.bag_plain": "How many bags do you store there?",
+  "aiaic.wpay.qty.hint_quintal":
+    "Your quantity from the steps above; change it if you store a different amount.",
+  "aiaic.wpay.qty.hint_bag": "This warehouse charges by the bag: give the number of bags.",
+  "aiaic.wpay.qty.error_number": "Give a number, for example 12.5.",
+  "aiaic.wpay.qty.error_whole": "Give a whole number of bags, for example 20.",
+  "aiaic.wpay.qty.error_range": "Give a number from 0.01 to 1,00,000.",
+  "aiaic.wpay.bags": "{n} bags ({kg} kg)",
+  "aiaic.wpay.bags.one": "1 bag ({kg} kg)",
+  "aiaic.wpay.bags_plain": "{n} bags",
+  "aiaic.wpay.bags_plain.one": "1 bag",
+  "aiaic.wpay.months.ask": "For how many months do you pay now?",
+  "aiaic.wpay.months.hint": "Fewer months is a smaller payment. Pay only what you can afford.",
+  "aiaic.wpay.months.best":
+    "The answer above found {months} best for storing: chosen for you. Change it if you wish.",
+  "aiaic.wpay.fee_above":
+    "This warehouse's rate, {its} a quintal a month, is above the {answer} a quintal a month the answer above was worked out with: storing here may gain less than the answer says.",
+  "aiaic.wpay.months.one": "1 month",
+  "aiaic.wpay.months.n": "{n} months",
+  "aiaic.wpay.agree": "I have read this and I agree.",
+  "aiaic.wpay.agree_first": "Tick that you agree first.",
+  "aiaic.wpay.agreed": "You agreed to the notice",
+  "aiaic.wpay.no_notice":
+    "AIAIC's notice did not arrive, so nothing can be paid now. Try again later.",
+  "aiaic.wpay.part.warehouse": "Warehouse",
+  "aiaic.wpay.part.quantity": "Quantity",
+  "aiaic.wpay.part.months": "Months",
+  "aiaic.wpay.part.notice": "Your consent",
+  "aiaic.wpay.part.amount": "To pay",
+  "aiaic.wpay.sum.storage": "Storage: {amount} ({fee} × {quantity} × {months})",
+  "aiaic.wpay.sum.handling": "Handling: {amount} ({rate} × {quantity}, once)",
+  "aiaic.wpay.sum.nothing_added": "AIAIC adds no commission and no tax to this.",
+  "aiaic.wpay.check.months_paid_now":
+    "Every month you choose is paid at the press, all at once. Once the warehouse is paid, months you do not use are not given back here.",
+  "aiaic.wpay.sum.reading": "AIAIC is working out the amount…",
+  "aiaic.wpay.sum_why.whole_bags_only":
+    "This warehouse charges by the bag: give a whole number of bags.",
+  "aiaic.wpay.sum_why.other": "AIAIC gave no amount for this: check the quantity and the months.",
+  "aiaic.wpay.press.practice": "Practise paying {amount}",
+  "aiaic.wpay.press.real": "Pay {amount}",
+  "aiaic.wpay.press.practice_plain": "Practise paying",
+  "aiaic.wpay.press.real_plain": "Pay",
+  "aiaic.wpay.done.practice":
+    "Practice: nothing was taken or sent. Your record is below, and on your Payments page.",
+  "aiaic.wpay.done.real":
+    "AIAIC holds your payment for the warehouse. Your record is below, and on your Payments page.",
+  "aiaic.wpay.to_payments": "Open your Payments page",
+  "aiaic.wpay.receipt.title": "AIAIC's record of your payment",
+  "aiaic.wpay.receipt.ref": "Record of {day}, AIAIC reference",
+  "aiaic.wpay.receipt.what": "{crop} · {quantity} · {months}",
+  "aiaic.wpay.receipt.not_theirs":
+    "This is AIAIC's record, not the warehouse's receipt: keep the warehouse's own receipt for your crop.",
+  "aiaic.wpay.receipt.practice_fallback":
+    "This is not a payment: pay the warehouse yourself, as you do today.",
+  "aiaic.wpay.line.paid_practice": "Practice record made: {day}",
+  "aiaic.wpay.line.paid": "You paid AIAIC: {day}",
+  "aiaic.wpay.line.deposit_warehouse": "The warehouse recorded your deposit of {quantity}: {day}",
+  "aiaic.wpay.line.deposit_team": "AIAIC's team recorded your deposit of {quantity}: {day}",
+  "aiaic.wpay.line.deposit_waits": "Your deposit at the warehouse: not recorded yet.",
+  "aiaic.wpay.line.word": "You said you deposited it: {day}",
+  "aiaic.wpay.line.word_before": "You said you deposited it, before the warehouse's record: {day}",
+  "aiaic.wpay.line.deposit_short":
+    'The warehouse recorded {quantity}, less than the {paid} you paid for. If it is not right, press "There is a problem".',
+  "aiaic.wpay.line.confirm_waits":
+    'Not confirmed yet: once your crop is there, press "I deposited it".',
+  "aiaic.wpay.line.paid_out_practice":
+    "Recorded as paid to the warehouse (practice: no money moved): {day}",
+  "aiaic.wpay.line.paid_out": "Paid to the warehouse: {day}",
+  "aiaic.wpay.line.paid_out_waits": "Not paid to the warehouse yet.",
+  "aiaic.wpay.line.cancelled": "You cancelled it: {day}. Nothing is paid to the warehouse for it.",
+  "aiaic.wpay.problem.open":
+    "You said there is a problem: {kind}. AIAIC's team has not settled it yet.",
+  "aiaic.wpay.problem.settled": "Your problem ({kind}) was settled by AIAIC's team: {day}",
+  "aiaic.wpay.problem.kind.not_received": "the warehouse did not receive it",
+  "aiaic.wpay.problem.kind.quantity_differs": "the quantity differs",
+  "aiaic.wpay.problem.kind.fee_differs": "the fee differs",
+  "aiaic.wpay.problem.kind.other": "something else",
+  "aiaic.wpay.word.deposited": "I deposited it",
+  "aiaic.wpay.word.deposited_note":
+    "Press it only once your crop is at the warehouse: your word lets AIAIC's team pay the warehouse.",
+  "aiaic.wpay.word.deposited_ask": "Is your crop at the warehouse now?",
+  "aiaic.wpay.word.deposited_yes": "Yes, it is there",
+  "aiaic.wpay.word.not_yet": "Not yet",
+  "aiaic.wpay.word.problem": "There is a problem",
+  "aiaic.wpay.word.problem_ask": "What is the problem?",
+  "aiaic.wpay.word.problem_who":
+    "Only AIAIC's team reads what you choose here: the warehouse is not told what you said.",
+  "aiaic.wpay.word.problem_paid": "The warehouse is already paid: AIAIC's team reads what you say.",
+  "aiaic.wpay.word.cancel": "Cancel this payment",
+  "aiaic.wpay.word.cancel_ask": "Cancel this payment? Nothing is paid to the warehouse for it.",
+  "aiaic.wpay.word.cancel_practice": "Practice: there is no money to give back.",
+  "aiaic.wpay.word.cancel_real": "Your money comes back to you.",
+  "aiaic.wpay.word.cancel_yes": "Yes, cancel it",
+  "aiaic.wpay.word.keep": "Keep it",
+  "aiaic.wpay.word.said": "Recorded.",
+  "aiaic.wpay.mine.title": "Payments to warehouses through AIAIC",
+  "aiaic.wpay.mine.title_practice": "Practice payments to warehouses",
+  "aiaic.wpay.mine.not_read": "Your payments to warehouses could not be read just now.",
+  "aiaic.wpay.refused.consent_required": "Tick that you agree first. Nothing was kept.",
+  "aiaic.wpay.refused.whole_bags_only":
+    "This warehouse charges by the bag: give a whole number of bags. Nothing was kept.",
+  "aiaic.wpay.refused.amount_out_of_range":
+    "This amount is outside what AIAIC takes in one payment (₹1 to ₹10,00,000). Nothing was kept.",
+  "aiaic.wpay.refused.warehouse_not_found":
+    "This warehouse is no longer offered for payment through AIAIC. Nothing was kept.",
+  "aiaic.wpay.refused.warehouse_not_taking_payments":
+    "This warehouse is not taking payments through AIAIC now: pay it yourself, as you do today, or choose another. Nothing was kept.",
+  "aiaic.wpay.refused.practice_and_real_never_meet":
+    "A practice account pays only a practice warehouse. Nothing was kept.",
+  "aiaic.wpay.refused.warehouse_payments_off":
+    "AIAIC does not take or send warehouse money yet: only practice runs. Pay the warehouse yourself, as you do today. Nothing was kept.",
+  "aiaic.wpay.refused.warehouse_payments_not_ready":
+    "AIAIC does not take or send warehouse money yet: only practice runs. Pay the warehouse yourself, as you do today. Nothing was kept.",
+  "aiaic.wpay.refused.warehouse_fee_not_stated":
+    "AIAIC holds no fee stated by this warehouse, so it cannot be paid through AIAIC. Nothing was kept.",
+  "aiaic.wpay.refused.payment_already_held":
+    "You already have a payment held for this warehouse (below): cancel it, or wait until the warehouse is paid, before paying again. Nothing was kept.",
+  "aiaic.wpay.refused.payment_not_found": "This payment is no longer here.",
+  "aiaic.wpay.refused.payment_cancelled":
+    "This payment was cancelled: nothing is paid to the warehouse for it.",
+  "aiaic.wpay.refused.already_said": "You already said you deposited it.",
+  "aiaic.wpay.refused.word_before_record":
+    "You already said it. Say it again once the warehouse has recorded your crop.",
+  "aiaic.wpay.refused.already_paid_out": "The warehouse is already paid for this payment.",
+  "aiaic.wpay.refused.cannot_cancel_paid":
+    "The warehouse is already paid for this payment, so it cannot be cancelled here. Tell AIAIC's team on the Help tab.",
+  "aiaic.wpay.refused.problem_kind_required": "Choose what the problem is.",
 };
 
 export const AIAIC_MR: Dict = {
@@ -2538,6 +2723,8 @@ export const AIAIC_MR: Dict = {
     "तुमचे पैसे: AIAIC कडे तुमचे कोणतेही पैसे नाहीत आणि कोणत्याही खरेदीदाराकडून पैसे येणे बाकी नाही, म्हणून त्यात काहीही बदलत नाही.",
   "aiaic.account.history.goes":
     "हटवले जाईल: विक्रीसाठी ठेवलेले तुमचे लॉट: {listings}; त्यांवरील ऑफर: {offers}; तुमचे नाव, फोन नंबर आणि तालुका.",
+  "aiaic.account.history.goes_wpay":
+    "पूर्ण पुसल्या जाणाऱ्या गोदामांच्या सरावाच्या पैशांच्या नोंदी: {n}.",
   "aiaic.account.history.stays":
     "तुमच्या नावाशिवाय ठेवले जाईल: तुमच्या विक्री: {orders}; विक्री, वाहतूक किंवा खरेदीदारासाठी अजून लागणारे तुमचे लॉट: {lots}. प्रत्येक विक्रीची नोंद कायद्याला आणि खरेदीदाराला लागते.",
   "aiaic.account.history.rehearsal":
@@ -2563,6 +2750,7 @@ export const AIAIC_MR: Dict = {
     "तुमच्या पैशांत काहीही बदलले नाही: AIAIC कडे तुमचे कोणतेही पैसे नव्हते आणि कोणत्याही खरेदीदाराकडून पैसे येणे बाकी नव्हते.",
   "aiaic.account.history.done_goes":
     "हटवले: विक्रीसाठी ठेवलेले तुमचे लॉट: {listings}; त्यांवरील ऑफर: {offers}; तुमचे नाव, फोन नंबर आणि तालुका.",
+  "aiaic.account.history.done_wpay": "पुसलेल्या गोदामांच्या सरावाच्या पैशांच्या नोंदी: {n}.",
   "aiaic.account.history.done_kept":
     "तुमच्या नावाशिवाय ठेवले: तुमच्या विक्री: {orders}; विक्री, वाहतूक किंवा खरेदीदारासाठी अजून लागणारे तुमचे लॉट: {lots}. प्रत्येक विक्रीची नोंद कायद्याला आणि खरेदीदाराला लागते.",
   "aiaic.account.history.done_rehearsal":
@@ -4114,6 +4302,185 @@ export const AIAIC_MR: Dict = {
   "aiaic.wxstrip.title": "तुमचे पीक आणि हवामान",
   "aiaic.wxstrip.lead":
     "आधी तुमच्या पिकाचा स्वतःचा पेरणीचा काळ आणि पाण्याची गरज; त्याखाली तुमच्या जिल्ह्याचे हवामान, तिथल्या प्रत्येक पिकासाठी तेच.",
+  // PUSH 10 (28 Dec 2026): paying a warehouse through AIAIC. Machine drafts for a native reader (D10).
+  "aiaic.wpay.title": "AIAIC मार्फत गोदामाला पैसे द्या",
+  "aiaic.wpay.intro":
+    "तुम्ही यापैकी एखाद्या गोदामात तुमचे पीक साठवत असाल, तर त्याचे स्वतःचे साठवणूक शुल्क इथे भरू शकता. AIAIC त्यात काहीही जोडत नाही.",
+  "aiaic.wpay.practice_said": "सराव: पैसे हलत नाहीत.",
+  "aiaic.wpay.practice_line":
+    "हे सरावाचे खाते आहे: इथे तुम्ही काहीही दाबले तरी पैसे घेतले किंवा पाठवले जात नाहीत. आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+  "aiaic.wpay.not_open":
+    "AIAIC अजून गोदामाचे पैसे घेत नाही किंवा पाठवत नाही: फक्त सराव चालतो. आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+  "aiaic.wpay.not_open_list": "प्रत्येक गोदामाचे स्वतःचे शुल्क, त्याने AIAIC ला सांगितले तसे:",
+  "aiaic.wpay.not_on_server":
+    "AIAIC अजून इथे गोदामाचे पैसे घेत नाही. आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+  "aiaic.wpay.none":
+    "इथे अजून कोणतेही गोदाम AIAIC मार्फत पैसे घेत नाही. आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+  "aiaic.wpay.reading": "पैसे देता येतील ती गोदामे वाचत आहे…",
+  "aiaic.wpay.flow": "गोदामाला पैसे देणे, एकेक टप्पा",
+  "aiaic.wpay.step.warehouse": "कोणते गोदाम",
+  "aiaic.wpay.step.quantity": "तिथे किती साठवता",
+  "aiaic.wpay.step.months": "किती महिन्यांसाठी",
+  "aiaic.wpay.step.notice": "वाचा आणि मान्य करा",
+  "aiaic.wpay.step.check": "तपासा आणि भरा",
+  "aiaic.wpay.choose": "तुम्ही पीक जिथे साठवता ते गोदाम निवडा.",
+  "aiaic.wpay.choice": "{name}, {district}: {fee}",
+  "aiaic.wpay.choice_plain": "{name}: {fee}",
+  "aiaic.wpay.fee.quintal": "दर क्विंटलला दरमहा {rate}",
+  "aiaic.wpay.fee.bag": "दर पोत्याला ({kg} किलो) दरमहा {rate}",
+  "aiaic.wpay.fee.bag_plain": "दर पोत्याला दरमहा {rate}",
+  "aiaic.wpay.per.quintal": "दर क्विंटलला {rate}",
+  "aiaic.wpay.per.bag": "दर पोत्याला {rate}",
+  "aiaic.wpay.handling.once": "हाताळणी: {rate}, एकदाच",
+  "aiaic.wpay.handling.none": "हाताळणी: गोदाम काहीही घेत नाही",
+  "aiaic.wpay.handling.not_stated": "हाताळणी: गोदामाने सांगितलेले नाही. गोदामाला विचारा.",
+  "aiaic.wpay.charged.at_deposit": "माल ठेवताना ते शुल्क घेते.",
+  "aiaic.wpay.charged.monthly": "ते दर महिन्याला शुल्क घेते.",
+  "aiaic.wpay.charged.at_withdrawal": "माल काढताना ते शुल्क घेते.",
+  "aiaic.wpay.stated.tariff_card": "त्याच्या दरपत्रकावर सांगितले ({day})",
+  "aiaic.wpay.stated.written_word": "लेखी सांगितले ({day})",
+  "aiaic.wpay.stated.receipt": "त्याच्या पावतीवर सांगितले ({day})",
+  "aiaic.wpay.stated.other": "AIAIC ला सांगितले ({day})",
+  "aiaic.wpay.wdra.found":
+    "डब्ल्यूडीआरएच्या यादीत ही नोंदणी या नावाने आहे: {name}, {until} पर्यंत वैध (वखार विकास व नियामक प्राधिकरणाच्या {list} च्या यादीची AIAIC कडील प्रत)",
+  "aiaic.wpay.wdra.found_lapsed":
+    "डब्ल्यूडीआरएच्या यादीत ही नोंदणी या नावाने आहे: {name}, {until} पर्यंत वैध, म्हणून आज वैध नाही (वखार विकास व नियामक प्राधिकरणाच्या {list} च्या यादीची AIAIC कडील प्रत)",
+  "aiaic.wpay.wdra.found_plain":
+    "डब्ल्यूडीआरएच्या यादीत ही नोंदणी या नावाने आहे: {name} (वखार विकास व नियामक प्राधिकरणाच्या {list} च्या यादीची AIAIC कडील प्रत)",
+  "aiaic.wpay.wdra.not_in_copy":
+    "डब्ल्यूडीआरए क्रमांक {wh_id}: वखार विकास व नियामक प्राधिकरणाच्या {list} च्या यादीच्या AIAIC कडील प्रतीत नाही. त्या प्रतीत फक्त संस्थांची गोदामे आहेत.",
+  "aiaic.wpay.wdra.not_in_copy_plain":
+    "डब्ल्यूडीआरए क्रमांक {wh_id}: वखार विकास व नियामक प्राधिकरणाच्या यादीच्या AIAIC कडील प्रतीत नाही. त्या प्रतीत फक्त संस्थांची गोदामे आहेत.",
+  "aiaic.wpay.wdra.none": "या गोदामाचा डब्ल्यूडीआरए क्रमांक दिलेला नाही.",
+  "aiaic.wpay.wdra.same_operator": "ही नोंदणी याच गोदामाची आहे, हे AIAIC च्या टीमने तपासले.",
+  "aiaic.wpay.qty.quintal": "तिथे किती क्विंटल साठवता?",
+  "aiaic.wpay.qty.bag": "तिथे {kg} किलोची किती पोती साठवता?",
+  "aiaic.wpay.qty.bag_plain": "तिथे किती पोती साठवता?",
+  "aiaic.wpay.qty.hint_quintal": "वरील टप्प्यांतील तुमचे प्रमाण; वेगळे प्रमाण साठवत असाल तर बदला.",
+  "aiaic.wpay.qty.hint_bag": "हे गोदाम पोत्यानुसार शुल्क घेते: पोत्यांची संख्या द्या.",
+  "aiaic.wpay.qty.error_number": "आकडा द्या, उदाहरणार्थ 12.5.",
+  "aiaic.wpay.qty.error_whole": "पोत्यांची पूर्ण संख्या द्या, उदाहरणार्थ 20.",
+  "aiaic.wpay.qty.error_range": "0.01 ते 1,00,000 मधील आकडा द्या.",
+  "aiaic.wpay.bags": "{n} पोती ({kg} किलोची)",
+  "aiaic.wpay.bags.one": "1 पोते ({kg} किलोचे)",
+  "aiaic.wpay.bags_plain": "{n} पोती",
+  "aiaic.wpay.bags_plain.one": "1 पोते",
+  "aiaic.wpay.months.ask": "आता किती महिन्यांचे पैसे भरता?",
+  "aiaic.wpay.months.hint": "कमी महिने म्हणजे कमी रक्कम. तुम्हाला परवडेल तेवढेच भरा.",
+  "aiaic.wpay.months.best":
+    "वरच्या उत्तरानुसार साठवणुकीसाठी {months} सर्वोत्तम: तुमच्यासाठी निवडले आहे. हवे तर बदला.",
+  "aiaic.wpay.fee_above":
+    "या गोदामाचा दर, क्विंटलला महिन्याला {its}, वरचे उत्तर ज्या क्विंटलला महिन्याला {answer} दराने काढले त्यापेक्षा जास्त आहे: इथे साठवल्यास उत्तरात सांगितल्यापेक्षा कमी फायदा होऊ शकतो.",
+  "aiaic.wpay.months.one": "1 महिना",
+  "aiaic.wpay.months.n": "{n} महिने",
+  "aiaic.wpay.agree": "मी हे वाचले आणि मला मान्य आहे.",
+  "aiaic.wpay.agree_first": "आधी मान्य असल्याची खूण करा.",
+  "aiaic.wpay.agreed": "तुम्ही सूचना मान्य केली",
+  "aiaic.wpay.no_notice":
+    "AIAIC ची सूचना आली नाही, म्हणून आता काहीही भरता येत नाही. नंतर पुन्हा प्रयत्न करा.",
+  "aiaic.wpay.part.warehouse": "गोदाम",
+  "aiaic.wpay.part.quantity": "प्रमाण",
+  "aiaic.wpay.part.months": "महिने",
+  "aiaic.wpay.part.notice": "तुमची संमती",
+  "aiaic.wpay.part.amount": "भरायचे",
+  "aiaic.wpay.sum.storage": "साठवणूक: {amount} ({fee} × {quantity} × {months})",
+  "aiaic.wpay.sum.handling": "हाताळणी: {amount} ({rate} × {quantity}, एकदाच)",
+  "aiaic.wpay.sum.nothing_added": "AIAIC यात कोणतेही कमिशन किंवा कर जोडत नाही.",
+  "aiaic.wpay.check.months_paid_now":
+    "तुम्ही निवडलेल्या सर्व महिन्यांचे पैसे बटण दाबताच एकदम दिले जातात. गोदामाला पैसे दिल्यानंतर न वापरलेल्या महिन्यांचे पैसे इथे परत मिळत नाहीत.",
+  "aiaic.wpay.sum.reading": "AIAIC रक्कम काढत आहे…",
+  "aiaic.wpay.sum_why.whole_bags_only":
+    "हे गोदाम पोत्यानुसार शुल्क घेते: पोत्यांची पूर्ण संख्या द्या.",
+  "aiaic.wpay.sum_why.other": "AIAIC ने यासाठी रक्कम दिली नाही: प्रमाण आणि महिने तपासा.",
+  "aiaic.wpay.press.practice": "{amount} भरण्याचा सराव करा",
+  "aiaic.wpay.press.real": "{amount} भरा",
+  "aiaic.wpay.press.practice_plain": "भरण्याचा सराव करा",
+  "aiaic.wpay.press.real_plain": "भरा",
+  "aiaic.wpay.done.practice":
+    "सराव: काहीही घेतले किंवा पाठवले गेले नाही. तुमची नोंद खाली आहे, आणि तुमच्या पेमेंट पानावरही.",
+  "aiaic.wpay.done.real":
+    "AIAIC तुमचे पैसे गोदामासाठी राखून ठेवते. तुमची नोंद खाली आहे, आणि तुमच्या पेमेंट पानावरही.",
+  "aiaic.wpay.to_payments": "तुमचे पेमेंट पान उघडा",
+  "aiaic.wpay.receipt.title": "तुमच्या पैशांची AIAIC कडील नोंद",
+  "aiaic.wpay.receipt.ref": "{day} ची नोंद, AIAIC संदर्भ",
+  "aiaic.wpay.receipt.what": "{crop} · {quantity} · {months}",
+  "aiaic.wpay.receipt.not_theirs":
+    "ही AIAIC ची नोंद आहे, गोदामाची पावती नाही: तुमच्या मालासाठी गोदामाची स्वतःची पावती जपून ठेवा.",
+  "aiaic.wpay.receipt.practice_fallback":
+    "हे पैसे देणे नाही: आजवर करता तसे गोदामाला पैसे स्वतः द्या.",
+  "aiaic.wpay.line.paid_practice": "सरावाची नोंद झाली: {day}",
+  "aiaic.wpay.line.paid": "तुम्ही AIAIC ला पैसे दिले: {day}",
+  "aiaic.wpay.line.deposit_warehouse": "गोदामाने तुमचे {quantity} जमा झाल्याची नोंद केली: {day}",
+  "aiaic.wpay.line.deposit_team": "AIAIC च्या टीमने तुमचे {quantity} जमा झाल्याची नोंद केली: {day}",
+  "aiaic.wpay.line.deposit_waits": "गोदामात तुमचा माल जमा झाल्याची नोंद: अजून नाही.",
+  "aiaic.wpay.line.word": "तुम्ही माल ठेवल्याचे सांगितले: {day}",
+  "aiaic.wpay.line.word_before": "तुम्ही माल ठेवल्याचे सांगितले, गोदामाच्या नोंदीआधी: {day}",
+  "aiaic.wpay.line.deposit_short":
+    'गोदामाने नोंदवलेला माल: {quantity}, तुम्ही पैसे दिलेल्या प्रमाणापेक्षा ({paid}) कमी. हे बरोबर नसल्यास "अडचण आहे" दाबा.',
+  "aiaic.wpay.line.confirm_waits":
+    'अजून खात्री झालेली नाही: माल तिथे पोहोचला की "मी माल ठेवला" दाबा.',
+  "aiaic.wpay.line.paid_out_practice": "गोदामाला पैसे दिल्याची नोंद (सराव: पैसे हलले नाहीत): {day}",
+  "aiaic.wpay.line.paid_out": "गोदामाला पैसे दिले: {day}",
+  "aiaic.wpay.line.paid_out_waits": "गोदामाला अजून पैसे दिलेले नाहीत.",
+  "aiaic.wpay.line.cancelled": "तुम्ही हे रद्द केले: {day}. यासाठी गोदामाला काहीही दिले जात नाही.",
+  "aiaic.wpay.problem.open":
+    "तुम्ही अडचण सांगितली: {kind}. AIAIC च्या टीमने ती अजून सोडवलेली नाही.",
+  "aiaic.wpay.problem.settled": "तुमची अडचण ({kind}) AIAIC च्या टीमने सोडवली: {day}",
+  "aiaic.wpay.problem.kind.not_received": "गोदामाला माल मिळाला नाही",
+  "aiaic.wpay.problem.kind.quantity_differs": "प्रमाण वेगळे आहे",
+  "aiaic.wpay.problem.kind.fee_differs": "शुल्क वेगळे आहे",
+  "aiaic.wpay.problem.kind.other": "दुसरे काही",
+  "aiaic.wpay.word.deposited": "मी माल ठेवला",
+  "aiaic.wpay.word.deposited_note":
+    "माल गोदामात पोहोचल्यावरच दाबा: तुमच्या सांगण्यावर AIAIC ची टीम गोदामाला पैसे देऊ शकते.",
+  "aiaic.wpay.word.deposited_ask": "तुमचा माल आता गोदामात आहे का?",
+  "aiaic.wpay.word.deposited_yes": "होय, माल तिथे आहे",
+  "aiaic.wpay.word.not_yet": "अजून नाही",
+  "aiaic.wpay.word.problem": "अडचण आहे",
+  "aiaic.wpay.word.problem_ask": "काय अडचण आहे?",
+  "aiaic.wpay.word.problem_who":
+    "तुम्ही इथे निवडलेले फक्त AIAIC ची टीम वाचते: तुम्ही काय सांगितले ते गोदामाला सांगितले जात नाही.",
+  "aiaic.wpay.word.problem_paid":
+    "गोदामाला आधीच पैसे दिले आहेत: तुम्ही सांगितलेले AIAIC ची टीम वाचते.",
+  "aiaic.wpay.word.cancel": "हे पैसे देणे रद्द करा",
+  "aiaic.wpay.word.cancel_ask": "हे पैसे देणे रद्द करायचे? यासाठी गोदामाला काहीही दिले जाणार नाही.",
+  "aiaic.wpay.word.cancel_practice": "सराव: परत द्यायचे पैसे नाहीत.",
+  "aiaic.wpay.word.cancel_real": "तुमचे पैसे तुम्हाला परत मिळतात.",
+  "aiaic.wpay.word.cancel_yes": "होय, रद्द करा",
+  "aiaic.wpay.word.keep": "ठेवा",
+  "aiaic.wpay.word.said": "नोंदवले.",
+  "aiaic.wpay.mine.title": "AIAIC मार्फत गोदामांचे पैसे",
+  "aiaic.wpay.mine.title_practice": "गोदामांच्या सरावाच्या पैशांच्या नोंदी",
+  "aiaic.wpay.mine.not_read": "गोदामांना दिलेल्या पैशांची माहिती आत्ता वाचता आली नाही.",
+  "aiaic.wpay.refused.consent_required": "आधी मान्य असल्याची खूण करा. काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.whole_bags_only":
+    "हे गोदाम पोत्यानुसार शुल्क घेते: पोत्यांची पूर्ण संख्या द्या. काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.amount_out_of_range":
+    "ही रक्कम AIAIC एका वेळी घेते त्या मर्यादेबाहेर आहे (₹1 ते ₹10,00,000). काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.warehouse_not_found":
+    "हे गोदाम आता AIAIC मार्फत पैसे देण्यासाठी उपलब्ध नाही. काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.warehouse_not_taking_payments":
+    "हे गोदाम आता AIAIC मार्फत पैसे घेत नाही: आजवर करता तसे स्वतः पैसे द्या, किंवा दुसरे निवडा. काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.practice_and_real_never_meet":
+    "सरावाचे खाते फक्त सरावाच्या गोदामाला पैसे देते. काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.warehouse_payments_off":
+    "AIAIC अजून गोदामाचे पैसे घेत नाही किंवा पाठवत नाही: फक्त सराव चालतो. आजवर करता तसे गोदामाला पैसे स्वतः द्या. काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.warehouse_payments_not_ready":
+    "AIAIC अजून गोदामाचे पैसे घेत नाही किंवा पाठवत नाही: फक्त सराव चालतो. आजवर करता तसे गोदामाला पैसे स्वतः द्या. काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.warehouse_fee_not_stated":
+    "या गोदामाने सांगितलेले शुल्क AIAIC कडे नाही, म्हणून AIAIC मार्फत पैसे देता येत नाहीत. काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.payment_already_held":
+    "या गोदामासाठी तुमचे एक पैसे देणे आधीच राखून ठेवलेले आहे (खाली): पुन्हा भरण्याआधी ते रद्द करा, किंवा गोदामाला पैसे मिळेपर्यंत थांबा. काहीही ठेवले गेले नाही.",
+  "aiaic.wpay.refused.payment_not_found": "हे पैसे देणे आता इथे नाही.",
+  "aiaic.wpay.refused.payment_cancelled":
+    "हे पैसे देणे रद्द झाले: यासाठी गोदामाला काहीही दिले जात नाही.",
+  "aiaic.wpay.refused.already_said": "तुम्ही माल ठेवल्याचे आधीच सांगितले आहे.",
+  "aiaic.wpay.refused.word_before_record":
+    "तुम्ही आधीच सांगितले आहे. गोदामाने तुमच्या मालाची नोंद केल्यावर पुन्हा सांगा.",
+  "aiaic.wpay.refused.already_paid_out": "या पैशांसाठी गोदामाला आधीच पैसे दिले आहेत.",
+  "aiaic.wpay.refused.cannot_cancel_paid":
+    "या पैशांसाठी गोदामाला आधीच पैसे दिले आहेत, म्हणून इथे रद्द करता येत नाही. मदत टॅबवर AIAIC च्या टीमला सांगा.",
+  "aiaic.wpay.refused.problem_kind_required": "अडचण कोणती ते निवडा.",
 };
 
 export const AIAIC_HI: Dict = {
@@ -4572,6 +4939,7 @@ export const AIAIC_HI: Dict = {
     "आपका पैसा: AIAIC के पास आपका कोई पैसा नहीं है और किसी ख़रीदार से पैसा आना बाक़ी नहीं है, इसलिए उसमें कुछ नहीं बदलता।",
   "aiaic.account.history.goes":
     "मिटेगा: बिक्री के लिए रखे आपके लॉट: {listings}; उन पर आए ऑफ़र: {offers}; आपका नाम, फ़ोन नंबर और तालुका।",
+  "aiaic.account.history.goes_wpay": "पूरी तरह मिटाए जाने वाले गोदामों के अभ्यास भुगतान: {n}।",
   "aiaic.account.history.stays":
     "आपके नाम के बिना रखा जाएगा: आपकी बिक्री: {orders}; बिक्री, परिवहन या ख़रीदार के लिए अभी ज़रूरी आपके लॉट: {lots}। हर बिक्री का रिकॉर्ड क़ानून और ख़रीदार के लिए ज़रूरी है।",
   "aiaic.account.history.rehearsal":
@@ -4597,6 +4965,7 @@ export const AIAIC_HI: Dict = {
     "आपके पैसे में कुछ नहीं बदला: AIAIC के पास आपका कोई पैसा नहीं था और किसी ख़रीदार से पैसा आना बाक़ी नहीं था।",
   "aiaic.account.history.done_goes":
     "मिटाया गया: बिक्री के लिए रखे आपके लॉट: {listings}; उन पर आए ऑफ़र: {offers}; आपका नाम, फ़ोन नंबर और तालुका।",
+  "aiaic.account.history.done_wpay": "मिटाए गए गोदामों के अभ्यास भुगतान: {n}।",
   "aiaic.account.history.done_kept":
     "आपके नाम के बिना रखा गया: आपकी बिक्री: {orders}; बिक्री, परिवहन या ख़रीदार के लिए अभी ज़रूरी आपके लॉट: {lots}। हर बिक्री का रिकॉर्ड क़ानून और ख़रीदार के लिए ज़रूरी है।",
   "aiaic.account.history.done_rehearsal":
@@ -6145,4 +6514,182 @@ export const AIAIC_HI: Dict = {
   "aiaic.wxstrip.title": "आपकी फ़सल और मौसम",
   "aiaic.wxstrip.lead":
     "पहले आपकी फ़सल का अपना बुवाई का समय और पानी की ज़रूरत; उसके नीचे आपके ज़िले का मौसम, वहाँ की हर फ़सल के लिए एक जैसा।",
+  // PUSH 10 (28 Dec 2026): paying a warehouse through AIAIC. Machine drafts for a native reader (D10).
+  "aiaic.wpay.title": "AIAIC के ज़रिए गोदाम को भुगतान करें",
+  "aiaic.wpay.intro":
+    "अगर आप इनमें से किसी गोदाम में अपनी फ़सल रखते हैं, तो उसका अपना भंडारण शुल्क यहाँ चुका सकते हैं। AIAIC उसमें कुछ नहीं जोड़ता।",
+  "aiaic.wpay.practice_said": "अभ्यास: कोई पैसा नहीं हिलता।",
+  "aiaic.wpay.practice_line":
+    "यह अभ्यास खाता है: यहाँ आप कुछ भी दबाएँ, कोई पैसा न लिया जाता है, न भेजा जाता है। आज की तरह गोदाम को पैसे खुद दें।",
+  "aiaic.wpay.not_open":
+    "AIAIC अभी गोदाम का पैसा न लेता है, न भेजता है: केवल अभ्यास चलता है। आज की तरह गोदाम को पैसे खुद दें।",
+  "aiaic.wpay.not_open_list": "हर गोदाम का अपना शुल्क, जैसा उसने AIAIC को बताया:",
+  "aiaic.wpay.not_on_server":
+    "AIAIC अभी यहाँ गोदाम का भुगतान नहीं लेता। आज की तरह गोदाम को पैसे खुद दें।",
+  "aiaic.wpay.none":
+    "यहाँ अभी कोई गोदाम AIAIC के ज़रिए भुगतान नहीं लेता। आज की तरह गोदाम को पैसे खुद दें।",
+  "aiaic.wpay.reading": "जिन गोदामों को भुगतान कर सकते हैं, उन्हें पढ़ रहे हैं…",
+  "aiaic.wpay.flow": "गोदाम को भुगतान, एक-एक कदम",
+  "aiaic.wpay.step.warehouse": "कौन-सा गोदाम",
+  "aiaic.wpay.step.quantity": "वहाँ कितना रखते हैं",
+  "aiaic.wpay.step.months": "कितने महीनों के लिए",
+  "aiaic.wpay.step.notice": "पढ़ें और सहमति दें",
+  "aiaic.wpay.step.check": "जाँचें और चुकाएँ",
+  "aiaic.wpay.choose": "वह गोदाम चुनें जहाँ आप अपनी फ़सल रखते हैं।",
+  "aiaic.wpay.choice": "{name}, {district}: {fee}",
+  "aiaic.wpay.choice_plain": "{name}: {fee}",
+  "aiaic.wpay.fee.quintal": "प्रति क्विंटल प्रति माह {rate}",
+  "aiaic.wpay.fee.bag": "प्रति बोरी ({kg} किलो) प्रति माह {rate}",
+  "aiaic.wpay.fee.bag_plain": "प्रति बोरी प्रति माह {rate}",
+  "aiaic.wpay.per.quintal": "प्रति क्विंटल {rate}",
+  "aiaic.wpay.per.bag": "प्रति बोरी {rate}",
+  "aiaic.wpay.handling.once": "माल संभालना: {rate}, एक बार",
+  "aiaic.wpay.handling.none": "माल संभालना: गोदाम कुछ नहीं लेता",
+  "aiaic.wpay.handling.not_stated": "माल संभालना: गोदाम ने नहीं बताया। गोदाम से पूछें।",
+  "aiaic.wpay.charged.at_deposit": "माल रखते समय वह शुल्क लेता है।",
+  "aiaic.wpay.charged.monthly": "वह हर महीने शुल्क लेता है।",
+  "aiaic.wpay.charged.at_withdrawal": "माल निकालते समय वह शुल्क लेता है।",
+  "aiaic.wpay.stated.tariff_card": "उसकी दर-सूची पर बताया ({day})",
+  "aiaic.wpay.stated.written_word": "लिखकर बताया ({day})",
+  "aiaic.wpay.stated.receipt": "उसकी रसीद पर बताया ({day})",
+  "aiaic.wpay.stated.other": "AIAIC को बताया ({day})",
+  "aiaic.wpay.wdra.found":
+    "डब्ल्यूडीआरए की सूची में यह पंजीकरण इस नाम से है: {name}, {until} तक वैध (भंडारण विकास एवं विनियामक प्राधिकरण की {list} की सूची की AIAIC के पास की प्रति)",
+  "aiaic.wpay.wdra.found_lapsed":
+    "डब्ल्यूडीआरए की सूची में यह पंजीकरण इस नाम से है: {name}, {until} तक वैध, इसलिए आज वैध नहीं (भंडारण विकास एवं विनियामक प्राधिकरण की {list} की सूची की AIAIC के पास की प्रति)",
+  "aiaic.wpay.wdra.found_plain":
+    "डब्ल्यूडीआरए की सूची में यह पंजीकरण इस नाम से है: {name} (भंडारण विकास एवं विनियामक प्राधिकरण की {list} की सूची की AIAIC के पास की प्रति)",
+  "aiaic.wpay.wdra.not_in_copy":
+    "डब्ल्यूडीआरए क्रमांक {wh_id}: भंडारण विकास एवं विनियामक प्राधिकरण की {list} की सूची की AIAIC के पास की प्रति में नहीं है। उस प्रति में केवल संस्थाओं के गोदाम हैं।",
+  "aiaic.wpay.wdra.not_in_copy_plain":
+    "डब्ल्यूडीआरए क्रमांक {wh_id}: भंडारण विकास एवं विनियामक प्राधिकरण की सूची की AIAIC के पास की प्रति में नहीं है। उस प्रति में केवल संस्थाओं के गोदाम हैं।",
+  "aiaic.wpay.wdra.none": "इस गोदाम का डब्ल्यूडीआरए क्रमांक नहीं दिया गया।",
+  "aiaic.wpay.wdra.same_operator": "AIAIC की टीम ने जाँचा कि यह पंजीकरण इसी गोदाम का है।",
+  "aiaic.wpay.qty.quintal": "वहाँ कितने क्विंटल रखते हैं?",
+  "aiaic.wpay.qty.bag": "वहाँ {kg} किलो की कितनी बोरियाँ रखते हैं?",
+  "aiaic.wpay.qty.bag_plain": "वहाँ कितनी बोरियाँ रखते हैं?",
+  "aiaic.wpay.qty.hint_quintal": "ऊपर के कदमों से आपकी मात्रा; अलग मात्रा रखते हों तो बदलें।",
+  "aiaic.wpay.qty.hint_bag": "यह गोदाम बोरी के हिसाब से शुल्क लेता है: बोरियों की संख्या दें।",
+  "aiaic.wpay.qty.error_number": "संख्या दें, उदाहरण के लिए 12.5।",
+  "aiaic.wpay.qty.error_whole": "बोरियों की पूरी संख्या दें, उदाहरण के लिए 20।",
+  "aiaic.wpay.qty.error_range": "0.01 से 1,00,000 के बीच की संख्या दें।",
+  "aiaic.wpay.bags": "{n} बोरियाँ ({kg} किलो की)",
+  "aiaic.wpay.bags.one": "1 बोरी ({kg} किलो की)",
+  "aiaic.wpay.bags_plain": "{n} बोरियाँ",
+  "aiaic.wpay.bags_plain.one": "1 बोरी",
+  "aiaic.wpay.months.ask": "अभी कितने महीनों का भुगतान करते हैं?",
+  "aiaic.wpay.months.hint": "कम महीने यानी कम राशि। उतना ही चुकाएँ जितना आप दे सकें।",
+  "aiaic.wpay.months.best":
+    "ऊपर के उत्तर के अनुसार भंडारण के लिए {months} सबसे अच्छे: आपके लिए चुने गए हैं। चाहें तो बदलें।",
+  "aiaic.wpay.fee_above":
+    "इस गोदाम की दर, क्विंटल पर महीने की {its}, ऊपर का उत्तर जिस क्विंटल पर महीने की {answer} दर से निकाला गया उससे ज़्यादा है: यहाँ रखने पर उत्तर में बताए से कम फ़ायदा हो सकता है।",
+  "aiaic.wpay.months.one": "1 महीना",
+  "aiaic.wpay.months.n": "{n} महीने",
+  "aiaic.wpay.agree": "मैंने यह पढ़ा और मुझे मंज़ूर है।",
+  "aiaic.wpay.agree_first": "पहले सहमति का निशान लगाएँ।",
+  "aiaic.wpay.agreed": "आपने सूचना से सहमति दी",
+  "aiaic.wpay.no_notice":
+    "AIAIC की सूचना नहीं आई, इसलिए अभी कुछ नहीं चुकाया जा सकता। बाद में फिर कोशिश करें।",
+  "aiaic.wpay.part.warehouse": "गोदाम",
+  "aiaic.wpay.part.quantity": "मात्रा",
+  "aiaic.wpay.part.months": "महीने",
+  "aiaic.wpay.part.notice": "आपकी सहमति",
+  "aiaic.wpay.part.amount": "चुकाना है",
+  "aiaic.wpay.sum.storage": "भंडारण: {amount} ({fee} × {quantity} × {months})",
+  "aiaic.wpay.sum.handling": "माल संभालना: {amount} ({rate} × {quantity}, एक बार)",
+  "aiaic.wpay.sum.nothing_added": "AIAIC इसमें कोई कमीशन या कर नहीं जोड़ता।",
+  "aiaic.wpay.check.months_paid_now":
+    "आपके चुने सभी महीनों का पैसा बटन दबाते ही एक साथ चुकाया जाता है। गोदाम को भुगतान हो जाने के बाद जिन महीनों का उपयोग न हो, उनका पैसा यहाँ वापस नहीं मिलता।",
+  "aiaic.wpay.sum.reading": "AIAIC राशि निकाल रहा है…",
+  "aiaic.wpay.sum_why.whole_bags_only":
+    "यह गोदाम बोरी के हिसाब से शुल्क लेता है: बोरियों की पूरी संख्या दें।",
+  "aiaic.wpay.sum_why.other": "AIAIC ने इसके लिए राशि नहीं दी: मात्रा और महीने जाँचें।",
+  "aiaic.wpay.press.practice": "{amount} चुकाने का अभ्यास करें",
+  "aiaic.wpay.press.real": "{amount} चुकाएँ",
+  "aiaic.wpay.press.practice_plain": "चुकाने का अभ्यास करें",
+  "aiaic.wpay.press.real_plain": "चुकाएँ",
+  "aiaic.wpay.done.practice":
+    "अभ्यास: न कुछ लिया गया, न भेजा गया। आपका ब्योरा नीचे है, और आपके भुगतान पेज पर भी।",
+  "aiaic.wpay.done.real":
+    "AIAIC आपका भुगतान गोदाम के लिए रोककर रखता है। आपका ब्योरा नीचे है, और आपके भुगतान पेज पर भी।",
+  "aiaic.wpay.to_payments": "अपना भुगतान पेज खोलें",
+  "aiaic.wpay.receipt.title": "आपके भुगतान का AIAIC के पास का ब्योरा",
+  "aiaic.wpay.receipt.ref": "{day} का ब्योरा, AIAIC संदर्भ",
+  "aiaic.wpay.receipt.what": "{crop} · {quantity} · {months}",
+  "aiaic.wpay.receipt.not_theirs":
+    "यह AIAIC का ब्योरा है, गोदाम की रसीद नहीं: अपनी फ़सल के लिए गोदाम की अपनी रसीद संभालकर रखें।",
+  "aiaic.wpay.receipt.practice_fallback": "यह भुगतान नहीं है: आज की तरह गोदाम को पैसे खुद दें।",
+  "aiaic.wpay.line.paid_practice": "अभ्यास का ब्योरा बना: {day}",
+  "aiaic.wpay.line.paid": "आपने AIAIC को भुगतान किया: {day}",
+  "aiaic.wpay.line.deposit_warehouse": "गोदाम ने आपका {quantity} जमा होना दर्ज किया: {day}",
+  "aiaic.wpay.line.deposit_team": "AIAIC की टीम ने आपका {quantity} जमा होना दर्ज किया: {day}",
+  "aiaic.wpay.line.deposit_waits": "गोदाम में आपका माल जमा होने का ब्योरा: अभी नहीं।",
+  "aiaic.wpay.line.word": "आपने बताया कि माल जमा किया: {day}",
+  "aiaic.wpay.line.word_before": "आपने बताया कि माल जमा किया, गोदाम के ब्योरे से पहले: {day}",
+  "aiaic.wpay.line.deposit_short":
+    'गोदाम ने {quantity} दर्ज किया, आपके चुकाए {paid} से कम। यह सही न हो तो "समस्या है" दबाएँ।',
+  "aiaic.wpay.line.confirm_waits":
+    'अभी पुष्टि नहीं हुई: माल वहाँ पहुँचने पर "मैंने माल जमा किया" दबाएँ।',
+  "aiaic.wpay.line.paid_out_practice":
+    "गोदाम को भुगतान का ब्योरा (अभ्यास: कोई पैसा नहीं हिला): {day}",
+  "aiaic.wpay.line.paid_out": "गोदाम को भुगतान हुआ: {day}",
+  "aiaic.wpay.line.paid_out_waits": "गोदाम को अभी भुगतान नहीं हुआ।",
+  "aiaic.wpay.line.cancelled": "आपने इसे रद्द किया: {day}। इसके लिए गोदाम को कुछ नहीं दिया जाता।",
+  "aiaic.wpay.problem.open": "आपने समस्या बताई: {kind}। AIAIC की टीम ने उसे अभी सुलझाया नहीं है।",
+  "aiaic.wpay.problem.settled": "आपकी समस्या ({kind}) AIAIC की टीम ने सुलझाई: {day}",
+  "aiaic.wpay.problem.kind.not_received": "गोदाम को माल नहीं मिला",
+  "aiaic.wpay.problem.kind.quantity_differs": "मात्रा अलग है",
+  "aiaic.wpay.problem.kind.fee_differs": "शुल्क अलग है",
+  "aiaic.wpay.problem.kind.other": "कुछ और",
+  "aiaic.wpay.word.deposited": "मैंने माल जमा किया",
+  "aiaic.wpay.word.deposited_note":
+    "माल गोदाम में पहुँचने पर ही दबाएँ: आपके बताने पर AIAIC की टीम गोदाम को भुगतान कर सकती है।",
+  "aiaic.wpay.word.deposited_ask": "क्या आपका माल अभी गोदाम में है?",
+  "aiaic.wpay.word.deposited_yes": "हाँ, माल वहाँ है",
+  "aiaic.wpay.word.not_yet": "अभी नहीं",
+  "aiaic.wpay.word.problem": "समस्या है",
+  "aiaic.wpay.word.problem_ask": "क्या समस्या है?",
+  "aiaic.wpay.word.problem_who":
+    "आप यहाँ जो चुनें, उसे केवल AIAIC की टीम पढ़ती है: गोदाम को नहीं बताया जाता कि आपने क्या कहा।",
+  "aiaic.wpay.word.problem_paid":
+    "गोदाम को पहले ही भुगतान हो चुका है: आप जो बताएँ, उसे AIAIC की टीम पढ़ती है।",
+  "aiaic.wpay.word.cancel": "यह भुगतान रद्द करें",
+  "aiaic.wpay.word.cancel_ask": "यह भुगतान रद्द करें? इसके लिए गोदाम को कुछ नहीं दिया जाएगा।",
+  "aiaic.wpay.word.cancel_practice": "अभ्यास: लौटाने को कोई पैसा नहीं है।",
+  "aiaic.wpay.word.cancel_real": "आपका पैसा आपको वापस मिलता है।",
+  "aiaic.wpay.word.cancel_yes": "हाँ, रद्द करें",
+  "aiaic.wpay.word.keep": "रहने दें",
+  "aiaic.wpay.word.said": "दर्ज हुआ।",
+  "aiaic.wpay.mine.title": "AIAIC के ज़रिए गोदामों के भुगतान",
+  "aiaic.wpay.mine.title_practice": "गोदामों को अभ्यास के भुगतान",
+  "aiaic.wpay.mine.not_read": "गोदामों को आपके भुगतान अभी पढ़े नहीं जा सके।",
+  "aiaic.wpay.refused.consent_required": "पहले सहमति का निशान लगाएँ। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.whole_bags_only":
+    "यह गोदाम बोरी के हिसाब से शुल्क लेता है: बोरियों की पूरी संख्या दें। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.amount_out_of_range":
+    "यह राशि AIAIC के एक भुगतान की सीमा से बाहर है (₹1 से ₹10,00,000)। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.warehouse_not_found":
+    "यह गोदाम अब AIAIC के ज़रिए भुगतान के लिए उपलब्ध नहीं है। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.warehouse_not_taking_payments":
+    "यह गोदाम अभी AIAIC के ज़रिए भुगतान नहीं ले रहा: आज की तरह खुद भुगतान करें, या दूसरा चुनें। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.practice_and_real_never_meet":
+    "अभ्यास खाता केवल अभ्यास वाले गोदाम को भुगतान करता है। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.warehouse_payments_off":
+    "AIAIC अभी गोदाम का पैसा न लेता है, न भेजता है: केवल अभ्यास चलता है। आज की तरह गोदाम को पैसे खुद दें। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.warehouse_payments_not_ready":
+    "AIAIC अभी गोदाम का पैसा न लेता है, न भेजता है: केवल अभ्यास चलता है। आज की तरह गोदाम को पैसे खुद दें। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.warehouse_fee_not_stated":
+    "इस गोदाम का बताया शुल्क AIAIC के पास नहीं है, इसलिए AIAIC के ज़रिए भुगतान नहीं हो सकता। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.payment_already_held":
+    "इस गोदाम के लिए आपका एक भुगतान पहले से रुका हुआ है (नीचे): दोबारा चुकाने से पहले उसे रद्द करें, या गोदाम को भुगतान होने तक रुकें। कुछ भी नहीं रखा गया।",
+  "aiaic.wpay.refused.payment_not_found": "यह भुगतान अब यहाँ नहीं है।",
+  "aiaic.wpay.refused.payment_cancelled":
+    "यह भुगतान रद्द हो चुका है: इसके लिए गोदाम को कुछ नहीं दिया जाता।",
+  "aiaic.wpay.refused.already_said": "आप पहले ही बता चुके हैं कि माल जमा किया।",
+  "aiaic.wpay.refused.word_before_record":
+    "आप पहले ही बता चुके हैं। गोदाम आपका माल दर्ज कर ले, तब फिर से बताएँ।",
+  "aiaic.wpay.refused.already_paid_out": "इस भुगतान के लिए गोदाम को पहले ही भुगतान हो चुका है।",
+  "aiaic.wpay.refused.cannot_cancel_paid":
+    "इस भुगतान के लिए गोदाम को पहले ही भुगतान हो चुका है, इसलिए यहाँ रद्द नहीं हो सकता। मदद टैब पर AIAIC की टीम को बताएँ।",
+  "aiaic.wpay.refused.problem_kind_required": "समस्या कौन-सी है, चुनें।",
 };
