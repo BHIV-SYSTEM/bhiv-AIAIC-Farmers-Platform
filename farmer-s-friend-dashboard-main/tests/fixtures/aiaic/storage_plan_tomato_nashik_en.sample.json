@@ -861,7 +861,14 @@
    "rs_per_q": 2100.0,
    "day": "2026-09-24",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 1,
+   "variety": "Other",
+   "middle": "one_mandi",
+   "middle_mandis": [
+    "APMC Ghoti"
+   ],
+   "sentence": "Tomato (other variety) at APMC Ghoti, the one mandi of this district that reported it on 2026-09-24: ₹2,100/q."
   },
   "past_years": null,
   "first_year": null,

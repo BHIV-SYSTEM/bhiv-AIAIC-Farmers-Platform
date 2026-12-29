@@ -773,7 +773,15 @@
    "rs_per_q": 7500.0,
    "day": "2026-09-25",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 4,
+   "variety": "Without Ginned Cotton",
+   "middle": "two_middle",
+   "middle_mandis": [
+    "Gandhwani APMC",
+    "Kukshi APMC"
+   ],
+   "sentence": "25/9/2026 रोजी या जिल्ह्यात कापूस (Without Ginned Cotton): ₹7,500/क्विंटल. भाव नोंदवणाऱ्या बाजार समित्या: 4 बाजार समित्या; हा मधल्या दोन बाजार समित्यांच्या (Gandhwani बाजार समिती आणि Kukshi बाजार समिती) भावांची सरासरी आहे."
   },
   "past_years": [
    {
@@ -822,8 +830,12 @@
   "sources": [
    {
     "what": "price",
-    "text": "अलीकडचा भाव ₹7,500/क्विंटल, धार मधील नोंद देणाऱ्या मंड्यांचा (4) मधला भाव, 25/9/2026 रोजी नोंदवलेला.",
-    "date": "2026-09-25"
+    "text": "अलीकडचा भाव ₹7,500/क्विंटल, धार मधील नोंद देणाऱ्या मंड्यांपैकी (4) मधल्या दोन मंड्यांच्या (Gandhwani बाजार समिती आणि Kukshi बाजार समिती) भावांची सरासरी, 25/9/2026 रोजी नोंदवलेला.",
+    "date": "2026-09-25",
+    "names": [
+     "Gandhwani बाजार समिती",
+     "Kukshi बाजार समिती"
+    ]
    },
    {
     "what": "tariff",

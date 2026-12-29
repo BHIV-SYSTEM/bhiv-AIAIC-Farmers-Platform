@@ -1228,7 +1228,14 @@
    "rs_per_q": 16500.0,
    "day": "2026-09-24",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 1,
+   "variety": "Other",
+   "middle": "one_mandi",
+   "middle_mandis": [
+    "APMC Sangli"
+   ],
+   "sentence": "24/9/2026 रोजी या जिल्ह्यात मटकी (इतर वाण): ₹16,500/क्विंटल. भाव नोंदवणारी एकमेव बाजार समिती: सांगली बाजार समिती."
   },
   "past_years": [
    {

@@ -901,7 +901,14 @@
    "rs_per_q": 3930.0,
    "day": "2026-09-24",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 15,
+   "variety": "Unhali",
+   "middle": "middle_mandi",
+   "middle_mandis": [
+    "APMC Chandwad"
+   ],
+   "sentence": "24/9/2026 को इस ज़िले में प्याज (Unhali): ₹3,930/क्विंटल। भाव दर्ज करने वाली मंडियाँ: 15 मंडियाँ; बीच की: चांदवड मंडी।"
   },
   "past_years": [
    {

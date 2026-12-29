@@ -2,7 +2,7 @@
  "_recorded": {
   "by": "reports/handover_tools/rerecord_named_answers.py (the app in-process over the working tree, fastapi TestClient)",
   "route": "GET /places/crop-signals",
-  "at": "2026-12-25T05:13:40+00:00",
+  "at": "2026-12-27T21:44:37+00:00",
   "evidence": "sha256c:298a6207609935836a0db041495c84cc(5306)",
   "request": {
    "state": "mh",
@@ -28,22 +28,27 @@
     "grain": "district",
     "as_of": "2026-09-24",
     "source": "Agmarknet daily mandi prices (data.gov.in \"Variety-wise Daily Market Prices\" archives)",
-    "sentence": "या जिल्ह्याच्या मंडयांमध्ये 24/9/2026 रोजी कांदा: ₹3,940/क्विंटल, सप्टेंबरच्या नेहमीच्या पट्ट्यावर (2021-2025: ₹1,100 ते ₹2,175/क्विंटल). या दिवसांचे भाव फक्त साध्या प्रती चे आहेत; नेहमीचा पट्टा FAQ आणि साध्या प्रती वरून बनला आहे.",
+    "sentence": "24/9/2026 रोजी या जिल्ह्यात कांदा (Unhali): ₹3,930/क्विंटल. भाव नोंदवणाऱ्या बाजार समित्या: 15 बाजार समित्या; मधली: चांदवड बाजार समिती. हा भाव सप्टेंबरच्या नेहमीच्या पट्ट्यावर आहे (2021-2025: ₹1,100 ते ₹2,175/क्विंटल, सर्व वाण एकत्र). हा भाव फक्त साध्या प्रती चा आहे; नेहमीचा पट्टा FAQ आणि साध्या प्रती वरून बनला आहे.",
     "figures": {
-     "price": 3940.0,
+     "price": 3930.0,
      "day": "2026-09-24",
-     "mandis": 16,
+     "mandis": 15,
+     "variety": "Unhali",
+     "kind": "middle_mandi",
+     "mandi_names": [
+      "APMC Chandwad"
+     ],
      "grades": [
+      "other"
+     ],
+     "band_grades": [
+      "faq",
       "other"
      ],
      "where": "above",
      "p25": 1100.0,
      "p75": 2175.0,
-     "years": "2021-2025",
-     "band_grades": [
-      "faq",
-      "other"
-     ]
+     "years": "2021-2025"
     },
     "grain_text": "हा जिल्हा"
    },

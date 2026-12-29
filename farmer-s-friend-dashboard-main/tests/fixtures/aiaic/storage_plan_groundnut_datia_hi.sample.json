@@ -758,7 +758,12 @@
    "rs_per_q": 8012.0,
    "day": "2026-09-24",
    "basis_kind": "reach_median",
-   "radius_km": 150
+   "radius_km": 150,
+   "mandis": null,
+   "variety": null,
+   "middle": null,
+   "middle_mandis": [],
+   "sentence": null
   },
   "past_years": [
    {

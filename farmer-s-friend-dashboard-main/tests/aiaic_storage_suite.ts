@@ -623,10 +623,23 @@ test("S17 a Marathi or Hindi page: the frame says no English word; the check its
     assert.deepEqual(frameLatin(html, plan), [], `${lang}: ${plan.crop}`);
     const years = pageIn(lang, createElement(YearsChart, { prices: plan.prices as never }));
     assert.deepEqual(frameLatin(years, plan), [], `${lang}: ${plan.crop}`);
-    // AIAIC's own sentences on the verdict and the tiles are in the language too: no Latin word there at all
+    // AIAIC's own sentences on the verdict and the tiles are in the language too: no Latin word there at all, but the
+    // words of the middle mandis' own names, which AIAIC sends as published (`card.price.middle_mandis`, AIAIC's push 9:
+    // one price of the day names the two middle mandis; a mandi with no Devanagari name held keeps its published
+    // letters, the names rule, until a named source gives one)
+    const names = new Set(
+      (
+        (plan as { card?: { price?: { middle_mandis?: string[] } } }).card?.price?.middle_mandis ??
+        []
+      ).flatMap((n) => n.match(/[A-Za-z]{2,}/g) ?? []),
+    );
     const head = partOf(html, "store-verdict", "store-prices");
     for (const text of textsOf(head))
-      assert.deepEqual(text.match(/[A-Za-z]{2,}/g) ?? [], [], `${lang}: ${plan.crop}: ${text}`);
+      assert.deepEqual(
+        (text.match(/[A-Za-z]{2,}/g) ?? []).filter((w) => !names.has(w)),
+        [],
+        `${lang}: ${plan.crop}: ${text}`,
+      );
   }
   // the steps and the failures, which AIAIC has no words in: no Latin word at all
   const noWords = { busy: false, onRetry: () => undefined, advice: null };

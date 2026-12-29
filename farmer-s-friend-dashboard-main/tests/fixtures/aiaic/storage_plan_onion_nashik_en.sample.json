@@ -901,7 +901,14 @@
    "rs_per_q": 3930.0,
    "day": "2026-09-24",
    "basis_kind": "district_median",
-   "radius_km": null
+   "radius_km": null,
+   "mandis": 15,
+   "variety": "Unhali",
+   "middle": "middle_mandi",
+   "middle_mandis": [
+    "APMC Chandwad"
+   ],
+   "sentence": "Onion (Unhali) at 15 mandis of this district on 2026-09-24: ₹3,930/q, the middle one (APMC Chandwad)."
   },
   "past_years": [
    {
