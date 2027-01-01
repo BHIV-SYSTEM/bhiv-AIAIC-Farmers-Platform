@@ -110,6 +110,9 @@ export function keepNotNow(who: string | null, now: number = Date.now()): void {
 
 // ------------------------------------------------------------------------------------------- her words of a refusal
 
+/** The kinds of photo her phone draws again before sending (`photo-shrink.ts`), leaving their hidden details behind. */
+const SENDABLE = /^image\/(jpeg|png|webp)$/;
+
 /** AIAIC's refusals of her photo that her app words itself (AIAIC's contract 17ah). */
 const PHOTO_REFUSALS = [
   "photo_type_not_taken",
@@ -118,6 +121,9 @@ const PHOTO_REFUSALS = [
   "photo_not_readable",
   "photo_too_small",
   "photo_consent_needed",
+  // the one worker kept answering (push 13's fix round, P13-9): two made at once, and her own pace
+  "photo_busy",
+  "photo_too_many",
 ] as const;
 
 /** A refusal of her photo, in her words where this app holds them; else her app's problem card. */
@@ -159,9 +165,14 @@ export function AddPhoto({
 }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
-  const [refusal, setRefusal] = useState<"photo_too_large" | "photo_not_readable" | null>(null);
+  const [refusal, setRefusal] = useState<
+    "photo_too_large" | "photo_not_readable" | "photo_type_not_taken" | null
+  >(null);
   const [working, setWorking] = useState(false);
   const pick = async (file: File) => {
+    // A KIND OF PHOTO HER PHONE CANNOT DRAW AGAIN (HEIC, or a file with no kind: P13-5 of push 13's check) stays on her
+    // phone: it would go as she picked it, hidden details and all, and AIAIC takes only JPEG, PNG and WebP anyway
+    if (!SENDABLE.test(file.type)) return setRefusal("photo_type_not_taken");
     setWorking(true);
     const photo = await photoToSend(file);
     setWorking(false);

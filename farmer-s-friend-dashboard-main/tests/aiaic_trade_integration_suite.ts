@@ -828,6 +828,18 @@ test("A14 AIAIC's refusals become codes with their facts; a plain detail never b
     "refused",
   );
   assert.equal(client.refusalOf(503, { detail: "database unavailable" }).code, "aiaic_unavailable");
+  // her photos' own pace and the photos AIAIC makes at once (push 13's fix round, P13-9): each said as itself
+  assert.equal(
+    client.refusalOf(429, { detail: { reason_code: "photo_too_many", message: "x" } }).code,
+    "photo_too_many",
+  );
+  assert.equal(client.refusalOf(429, { detail: "Too many requests" }).code, "aiaic_busy");
+  assert.equal(
+    client.refusalOf(503, {
+      detail: { reason_code: "photo_busy", message: "x", retry_after_s: 60 },
+    }).code,
+    "photo_busy",
+  );
 });
 
 // ---------------------------- A, the audit fix round of 24 Oct 2026: ANN-1 to ANN-6 and ENG-01's rule for her screen
@@ -2218,6 +2230,10 @@ type StandIn = {
   compare: string;
   /** What GET /notifications answers with, when set (else AIAIC's recorded answer). */
   notices: unknown;
+  /** GET /farmer/trade asked with `when` is refused as AIAIC's routes refuse a parameter they do not read (400, its
+   * `unknown` naming `names`): `{when: "photos", names: ["photos"]}` is AIAIC before push 13 (its live main at push 12),
+   * which does not read her photos yet (P13-3). */
+  refuses: { when: string; names: string[] } | null;
   close: () => Promise<void>;
 };
 
@@ -2253,6 +2269,7 @@ async function standIn(): Promise<StandIn> {
     nearby: "transport_nearby_nashik",
     compare: "offer_compare_depends_on_sharing",
     notices: null,
+    refuses: null,
     close: async () => {},
   };
   const valid = () => `standin-token-${s.tokenNo}`;
@@ -2311,6 +2328,18 @@ async function standIn(): Promise<StandIn> {
       }
       if (req.method === "GET") {
         s.gets.push({ path: u.pathname, query: u.searchParams });
+        // AIAIC's rule 2 (`service/main.py`, `_only_params_the_route_declares`): a parameter its route does not read is
+        // a 400 naming it, in its own words and shape
+        if (u.pathname === "/farmer/trade" && s.refuses && u.searchParams.has(s.refuses.when))
+          return send(400, {
+            detail: {
+              error:
+                "unknown query parameter(s): this route does not read them, and silently ignoring one has served " +
+                "another state's data",
+              unknown: s.refuses.names,
+              accepted: [],
+            },
+          });
         if (u.pathname === "/farmer/trade")
           return send(
             200,
@@ -2541,6 +2570,59 @@ test("B5 her token AIAIC no longer takes: she is asked to sign in again; nothing
     const r = await client.getMine("en");
     assert.equal(!r.ok ? r.problem.code : "", "aiaic_signed_out");
     assert.equal(s.logins, 0, "no other account signed in instead");
+  } finally {
+    await s.close();
+  }
+});
+
+test("P13-3 an AIAIC without her photos yet (push 12's, the live main before push 13) refuses photos=1: her lots are asked again as before and load, each with its crop's sample picture", async () => {
+  const s = await standIn();
+  try {
+    settings(s.url, USER, PASSWORD);
+    asHer(s);
+    s.refuses = { when: "photos", names: ["photos"] };
+    const r = await client.getMine("en");
+    assert.equal(r.ok, true, JSON.stringify(!r.ok ? r.problem : null));
+    assert.deepEqual(
+      s.gets.filter((g) => g.path === "/farmer/trade").map((g) => g.query.get("photos")),
+      ["1", null],
+      "asked with her photos, then as before",
+    );
+    assert.ok(r.ok && r.data.mine.listings.length > 0, "her lots load");
+    assert.ok(
+      r.ok && r.data.mine.listings.every((l) => !l.photo),
+      "no photo of hers: each lot draws its crop's sample picture",
+    );
+    // an AIAIC that reads her photos is asked once
+    client.resetForTests();
+    s.refuses = null;
+    s.gets.length = 0;
+    const again = await client.getMine("en");
+    assert.equal(again.ok, true);
+    assert.deepEqual(
+      s.gets.filter((g) => g.path === "/farmer/trade").map((g) => g.query.get("photos")),
+      ["1"],
+    );
+  } finally {
+    await s.close();
+  }
+});
+
+test("P13-3 a 400 that names another parameter is said as it was, never asked again", async () => {
+  const s = await standIn();
+  try {
+    settings(s.url, USER, PASSWORD);
+    asHer(s);
+    s.refuses = { when: "photos", names: ["x"] };
+    const r = await client.getMine("en");
+    assert.equal(!r.ok ? r.problem.code : "", "refused");
+    assert.deepEqual(!r.ok ? r.problem.facts : null, { unknown: ["x"] });
+    assert.equal(s.gets.filter((g) => g.path === "/farmer/trade").length, 1, "asked once");
+    // a refusal that names nothing keeps no fact made up
+    assert.equal(
+      client.refusalOf(400, { detail: { error: "unknown query parameter(s)" } }).facts,
+      null,
+    );
   } finally {
     await s.close();
   }

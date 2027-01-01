@@ -2301,6 +2301,9 @@ export const AIAIC_EN: Dict = {
     "This photo could not be read: take a new one with the camera button.",
   "aiaic.pic.refused.photo_too_small":
     "This photo is too small to show: take a new one with the camera button.",
+  "aiaic.pic.refused.photo_busy": "Many photos are being read right now: try again in a minute.",
+  "aiaic.pic.refused.photo_too_many":
+    "You have sent many photos in a short time: wait a few minutes, then try again.",
   "aiaic.pic.refused.photo_consent_needed":
     "Your yes to showing your photos is not in place now, so nothing was kept.",
   "aiaic.pic.line.shown_both": "Buyers, and AIAIC's partners on your sale, see your photo.",
@@ -4602,6 +4605,9 @@ export const AIAIC_MR: Dict = {
   "aiaic.pic.refused.photo_not_readable": "हा फोटो वाचता आला नाही: कॅमेरा बटणाने नवा फोटो काढा.",
   "aiaic.pic.refused.photo_too_small":
     "हा फोटो दाखवण्यासाठी खूप लहान आहे: कॅमेरा बटणाने नवा फोटो काढा.",
+  "aiaic.pic.refused.photo_busy": "आत्ता खूप फोटो वाचले जात आहेत: एका मिनिटाने पुन्हा प्रयत्न करा.",
+  "aiaic.pic.refused.photo_too_many":
+    "तुम्ही थोड्या वेळात खूप फोटो पाठवले आहेत: काही मिनिटे थांबा, मग पुन्हा प्रयत्न करा.",
   "aiaic.pic.refused.photo_consent_needed":
     "फोटो दाखवण्यासाठी तुमचे होय आत्ता नोंदलेले नाही, म्हणून काहीही ठेवले नाही.",
   "aiaic.pic.line.shown_both":
@@ -6891,6 +6897,10 @@ export const AIAIC_HI: Dict = {
   "aiaic.pic.refused.photo_not_readable": "यह फ़ोटो पढ़ी नहीं जा सकी: कैमरा बटन से नई फ़ोटो लें।",
   "aiaic.pic.refused.photo_too_small":
     "यह फ़ोटो दिखाने के लिए बहुत छोटी है: कैमरा बटन से नई फ़ोटो लें।",
+  "aiaic.pic.refused.photo_busy":
+    "अभी बहुत सारी फ़ोटो पढ़ी जा रही हैं: एक मिनट बाद फिर कोशिश करें।",
+  "aiaic.pic.refused.photo_too_many":
+    "आपने थोड़े समय में बहुत सारी फ़ोटो भेजी हैं: कुछ मिनट रुकें, फिर कोशिश करें।",
   "aiaic.pic.refused.photo_consent_needed":
     "फ़ोटो दिखाने के लिए आपकी हाँ अभी दर्ज नहीं है, इसलिए कुछ नहीं रखा गया।",
   "aiaic.pic.line.shown_both":

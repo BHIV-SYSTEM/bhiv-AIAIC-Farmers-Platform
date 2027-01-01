@@ -229,16 +229,16 @@ function crisisOf(body: Record<string, unknown>): AiaicCrisis {
 export function refusalOf(status: number, body: unknown, refused?: string | null): AiaicProblem {
   if (status === 429) {
     // AIAIC's own limit on her contact choice (five choices on one sale in a day: `too_many_changes`, contract 17e; lane
-    // A4) is said as itself, never as AIAIC being busy; every other 429 as before
+    // A4) and on her photos (ten in ten minutes: `photo_too_many`, contract 17ah, push 13's fix round) are said as
+    // themselves, never as AIAIC being busy; every other 429 as before
     const busy =
       body && typeof body === "object" ? (body as Record<string, unknown>)["detail"] : undefined;
-    if (
-      refused !== "server_busy" &&
-      busy &&
-      typeof busy === "object" &&
-      (busy as Record<string, unknown>)["reason_code"] === "too_many_changes"
-    )
-      return problem("too_many_changes", { status });
+    const own =
+      busy && typeof busy === "object"
+        ? (busy as Record<string, unknown>)["reason_code"]
+        : undefined;
+    if (refused !== "server_busy" && (own === "too_many_changes" || own === "photo_too_many"))
+      return problem(own, { status });
     return problem(refused === "server_busy" ? "aiaic_server_busy" : "aiaic_busy", { status });
   }
   const detail =
@@ -255,7 +255,18 @@ export function refusalOf(status: number, body: unknown, refused?: string | null
         facts: Object.keys(facts).length ? facts : null,
       });
     }
-    if (typeof d["error"] === "string") return problem("refused", { status, message: d["error"] });
+    if (typeof d["error"] === "string") {
+      // AIAIC's refusal of a query parameter its route does not read (its contract's rule 2) names them (`unknown`):
+      // kept as a fact, so a read that asks a newer AIAIC's parameter can ask again without it (P13-3, push 13's check)
+      const unknown = Array.isArray(d["unknown"])
+        ? d["unknown"].filter((u): u is string => typeof u === "string")
+        : [];
+      return problem("refused", {
+        status,
+        message: d["error"],
+        facts: unknown.length ? { unknown } : null,
+      });
+    }
   }
   if (Array.isArray(detail)) return problem("invalid", { status });
   return problem(status >= 500 ? "aiaic_unavailable" : status === 404 ? "not_found" : "refused", {
@@ -867,13 +878,24 @@ export async function everyCropName(lang: string): Promise<Record<string, string
 
 // ------------------------------------------------------------------------------------------------ her sale
 
+/** Whether AIAIC refused a read because its route does not read `param` (400, its `unknown` naming it). */
+function namesUnknown(p: AiaicProblem, param: string): boolean {
+  const unknown = p.facts?.["unknown"];
+  return p.status === 400 && Array.isArray(unknown) && unknown.includes(param);
+}
+
 /** GET /farmer/trade, kept small, with the names of her crops and districts in her language. A real farmer's
  * account is refused here, before anything of hers leaves this server. */
 export async function getMine(lang: string): Promise<AiaicResult<MineForScreen>> {
   // HER OWN SALE ONLY (28 Oct 2026; real payments): a guest is asked to sign in, never shown a shared account's records
   if (!herSession()) return { ok: false, problem: problem("sign_in_to_sell") };
   // with her photos (push 13): AIAIC's one rule says, at this read, which photo of hers it keeps on each lot and sale
-  const r = await call<unknown>({ path: "/farmer/trade", query: { photos: 1 }, as: "trade" });
+  let r = await call<unknown>({ path: "/farmer/trade", query: { photos: 1 }, as: "trade" });
+  // AN AIAIC WITHOUT HER PHOTOS YET (P13-3 of push 13's check: AIAIC at push 12, or one rolled back to it, refuses the
+  // parameter its route does not read, 400 naming `photos`): her lots are asked again as before, so they load, each with
+  // its crop's sample picture and no photo of hers. Any other refusal is said as it was, never asked again.
+  if (!r.ok && namesUnknown(r.problem, "photos"))
+    r = await call<unknown>({ path: "/farmer/trade", as: "trade" });
   if (!r.ok) return r;
   const mine = mineForBrowser(r.data, langOf(lang));
   const places = new Map<string, { state: string; district: string }>();

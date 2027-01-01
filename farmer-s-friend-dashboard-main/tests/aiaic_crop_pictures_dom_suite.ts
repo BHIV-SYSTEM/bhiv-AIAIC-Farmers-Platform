@@ -1502,6 +1502,56 @@ function suite(app: App, window: Window & typeof globalThis) {
     });
   });
 
+  // ===================================================== P13-5 of push 13's check: a photo her phone cannot draw again
+  test("S4b a kind of photo her phone cannot draw again (a HEIC, a file with no kind) stays on her phone: 'Add your photo' says it cannot be used, in her words; nothing is held, carried or sent, and her lot keeps the sample", async () => {
+    await inStart(async () => {
+      await learn();
+      calls.length = 0;
+      sharingAnswer = sharingOn();
+      carried.dropEveryPhoto();
+      const p = await toCrop();
+      try {
+        await toCheck(p);
+        await tap(p.q('[data-testid="sell-photo-add"]'), "Add your photo");
+        const input = (await waitFor(
+          () => p.q('[data-testid="sell-photo-add-pick-gallery-file"]'),
+          "her gallery's file box",
+        )) as HTMLInputElement;
+        for (const [type, name] of [
+          ["image/heic", "IMG_2027.heic"],
+          ["", "IMG_2027"],
+        ]) {
+          const file = new window.File([new Uint8Array(JPEG)], name, { type });
+          Object.defineProperty(input, "files", { value: [file], configurable: true });
+          await act(async () => {
+            input.dispatchEvent(new window.Event("change", { bubbles: true }));
+          });
+          const said = await waitFor(
+            () => p.q('[data-testid="sell-photo-add-refused"]'),
+            `a ${type || "file with no kind"} said on her phone`,
+          );
+          assert.equal(said?.getAttribute("data-code"), "photo_type_not_taken");
+          assert.equal(
+            (said?.textContent ?? "").trim(),
+            words("mr", "aiaic.pic.refused.photo_type_not_taken"),
+          );
+          assert.equal(
+            picOf(p.q('[data-testid="sell-check-pic"]')?.parentElement ?? null),
+            "sample",
+            "nothing held: her check step keeps the crop's sample",
+          );
+          noEl(p.q('[data-testid="photo-will-show"]'), "no photo of hers to show");
+        }
+        await tap(press(p), "List it");
+        await waitFor(() => p.q('[data-testid="sell-done"]'), "her lot listed with the sample");
+        assert.equal(sent("addLotPhoto").length, 0, "nothing of that photo left her phone");
+      } finally {
+        await p.unmount();
+      }
+      sharingAnswer = SHARING_BEFORE;
+    });
+  });
+
   // ============================================================================== A-S6: her lots and sales
   test("S6 A-S6 her lots, one lot, offers, sales and payments show her kept photo when AIAIC's answer gives photo, else the sample; after her Stop (AIAIC's answer holds none) every one shows the sample; her server asks her trade with photos=1 and passes photo and photo_not_fit field by field", async () => {
     for (const [name, want] of [
@@ -1813,6 +1863,11 @@ function suite(app: App, window: Window & typeof globalThis) {
       "Remove this photo",
       "A buyer who saw a photo before may remember it",
       "30 days unless AIAIC's team sets another number",
+      // P13-5 of push 13's check: what her phone does, and what it cannot, said case by case
+      "leaves out its hidden details (such as where it was taken) before it is sent",
+      "A kind of photo your phone cannot draw again this way (such as a HEIC photo) is not sent with your lot at all",
+      "on an older phone whose browser cannot draw photos again, a JPEG, PNG or WebP photo is sent as you picked it, with its hidden details",
+      "Either way Annapoorna's server passes it to AIAIC and keeps no copy",
       "held only in this browser tab's memory",
       "for up to an hour, never in your phone's storage",
       "Not now",
