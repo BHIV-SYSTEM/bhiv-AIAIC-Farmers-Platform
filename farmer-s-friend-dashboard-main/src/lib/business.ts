@@ -51,8 +51,11 @@ export const BUSINESS = {
  * 17 Dec 2026, push 3's own day (its audit's fix round, AUD-12, the owner's default of 14 Dec): her searches are kept
  * only while she is signed in, none while nobody is, so the Help tab's "Forget this phone's questions" no longer
  * names them.
+ * 1 Jan 2027, push 13's day (her crop photo with her lot, with her yes; the photo carried for her sale in the tab's
+ * memory; her "Not now" kept 30 days on her phone): the words are drafts marked for the lawyer in the page's own text (an
+ * HTML comment, which never reaches the page); move this day to the push's real day if it is merged later.
  */
-export const PAGE_UPDATED = { privacy: "17 December 2026" } as const;
+export const PAGE_UPDATED = { privacy: "1 January 2027" } as const;
 
 /** Krishi Sampada (AIAIC), where real sales and their payments are made. Its home page links all its own policies. */
 export const AIAIC_SITE_URL = "https://krishisampada.blackholeinfiverse.com/";

@@ -41,6 +41,7 @@ import { getPlacesDistricts } from "@/lib/places.functions";
 import { cn } from "@/lib/utils";
 
 import { ProblemCard } from "./AiaicBits";
+import { CropPicture } from "./CropPicture";
 import { TripWaysTiles } from "./TripWaysTiles";
 import { RouteMap } from "./RouteMap";
 import { routeMapOf } from "./route-map";
@@ -461,7 +462,9 @@ export function TransportCostCard({
           <span className="text-xs font-bold text-muted-foreground">
             {t("aiaic.transport.goods")}
           </span>
-          <p className="mt-0.5 flex min-h-12 items-center rounded-xl border-2 border-border bg-muted px-3 text-base font-semibold text-foreground">
+          <p className="mt-0.5 flex min-h-12 items-center gap-2 rounded-xl border-2 border-border bg-muted px-3 text-base font-semibold text-foreground">
+            {/* the load's crop, with its sample picture (push 13) */}
+            <CropPicture crop={crop} size="thumb" testid="transport-pic" className="my-1" />
             <span className="truncate" title={crop}>
               {cropLabel}
             </span>

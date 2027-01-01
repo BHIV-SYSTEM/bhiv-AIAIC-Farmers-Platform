@@ -9,6 +9,7 @@
  */
 import type { ContactPath, HerContact } from "./aiaic-contact";
 import type { HerTrip } from "./aiaic-her-trip";
+import type { HerPhoto, NotFit } from "./crop-pictures";
 
 // ------------------------------------------------------------------------------------------------ the answers
 
@@ -102,6 +103,11 @@ export type AiaicListing = {
   pooled_in?: AiaicPooled | null | undefined;
   /** A group's sale plan with this lot (AIAIC section 26, 27 Oct 2026); null when none is being asked. */
   group_plan?: AiaicGroupPlan | null | undefined;
+  /** HER PHOTO OF THIS LOT as AIAIC keeps it under her consent (push 13; `GET /farmer/trade?photos=1`, contract 17ah):
+   *  her block, or null; none from an answer asked without photos. */
+  photo?: HerPhoto | null | undefined;
+  /** AIAIC's team took her newest photo of this lot off for not fitting (its closed list), none added since; else null. */
+  photo_not_fit?: NotFit | null | undefined;
 };
 
 export type AiaicStep = {
@@ -303,6 +309,8 @@ export type AiaicOrder = {
    *  digits, her call code, the buyer's business number while her (A) is live, the times, AIAIC's staff's looks and what
    *  she may press (`herContactOf`); null when AIAIC sends none. */
   contact?: HerContact | null | undefined;
+  /** Her photo of the sale's lot, as AIAIC says it on her order (push 13, `photos=1`); null or none when none. */
+  photo?: HerPhoto | null | undefined;
 };
 
 export type AiaicMine = {
@@ -2648,6 +2656,9 @@ export const SHARE_WHY_NOT = [
   "switched_off",
   "not_open_yet",
   "grievance_contact_not_set",
+  // her photo's own (push 13, contract 17ah)
+  "photo_switched_off",
+  "photo_not_open_yet",
 ] as const;
 /** One personal field as AIAIC says it to her (route 4): offered or why not, what a buyer would read (`held_as`, hers
  * only), whether her yes stands under the current notice, since when, and the notice version she said yes to. */
@@ -2670,7 +2681,15 @@ export type MySharing = {
   notice: XNotice | null;
   fields: ShareField[];
   buyers_see_now: string[];
+  /** HER PHOTO'S OWN NOTICE (push 13, contract 17ah: `photo_notice`, version `lpn-`): her yes to showing her crop photos
+   *  with her lots is to these words; null from an AIAIC without it. */
+  photo_notice?: XNotice | null | undefined;
+  /** the owner has opened photos for real farmers (`AIAIC_PHOTOS_REAL_APPROVED`); a practice account takes the whole
+   *  path before it */
+  real_photos_open?: boolean | undefined;
 };
+/** AIAIC's answer to her photo's sending (push 13): her block as AIAIC keeps it, and whether it replaced another. */
+export type LotPhotoAdded = { listing_id: string; photo: HerPhoto | null; replaced: boolean };
 /** AIAIC's answer to her press (route 5): her yes kept (`shared: true`, since, the version) or ended (`ended_at`). */
 export type ShareAnswer = {
   shared: boolean;
@@ -2709,6 +2728,34 @@ export function nameChoice(s: MySharing): NameChoice {
     shownAs: f.held_as,
   };
 }
+/**
+ * HER PHOTO'S CHOICE NOW, FROM AIAIC'S ANSWER ALONE (push 13; contract 17ah): `on` while her yes stands under the photo
+ * notice's current version and AIAIC offers it (her photos go with her lots, no question); `on_held` while her yes
+ * stands but AIAIC does not show photos now (she can still stop); `ask` while it is offered and her yes does not stand
+ * (`again`: she said yes to older words); `held` while AIAIC does not offer it (`photo_not_open_yet` for a real farmer
+ * before the owner's go-live, `photo_switched_off`, `grievance_contact_not_set`), so her photo stays on her phone only;
+ * `unknown` when the answer holds no photo row (an AIAIC without it). Never worked out from a switch here.
+ */
+export type PhotoChoice =
+  | { kind: "on"; since: string | null }
+  | { kind: "on_held"; why: string; since: string | null }
+  | { kind: "ask"; again: boolean }
+  | { kind: "held"; why: string }
+  | { kind: "unknown" };
+export function photoChoice(s: MySharing): PhotoChoice {
+  const f = s.fields.find((x) => x.field === "photo");
+  if (!f) return { kind: "unknown" };
+  const why = f.why_not ?? "not_offered";
+  if (f.shared)
+    return f.offered ? { kind: "on", since: f.since } : { kind: "on_held", why, since: f.since };
+  if (!f.offered) return { kind: "held", why };
+  if (!s.photo_notice) return { kind: "held", why: "no_notice" };
+  return {
+    kind: "ask",
+    again: f.version_given !== null && f.version_given !== s.photo_notice.version,
+  };
+}
+
 /** The fields AIAIC holds none of for buyers (`field_not_held`): said plainly, never offered. */
 export function fieldsNotHeld(s: MySharing): string[] {
   return s.fields.filter((f) => !f.offered && f.why_not === "field_not_held").map((f) => f.field);

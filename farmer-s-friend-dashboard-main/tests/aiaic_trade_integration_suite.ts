@@ -7810,7 +7810,7 @@ test("B21 AN-1 a form this phone would not refuse goes to AIAIC, whose crisis mi
   }
 });
 
-test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its own (AIAIC's website rule, its 4b743b02): her Selling section, as her own parser draws it, is its seven items by their leads, in order, and nothing else; officers are named only in their own item, in her sharing list's pointer to it, as the grievance officer, and in her location's item, where they never see it, each in its own words (lane A3, 3 Dec 2026; lane LOC-ANN, 14 Dec 2026)", () => {
+test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its own (AIAIC's website rule, its 4b743b02): her Selling section, as her own parser draws it, is its eight items by their leads, in order, and nothing else; officers are named only in their own item, in her sharing list's pointer to it, as the grievance officer, and in her location's item, where they never see it, each in its own words (lane A3, 3 Dec 2026; lane LOC-ANN, 14 Dec 2026)", () => {
   const page = fs
     .readFileSync(path.join(APP, "src", "content", "policies", "privacy.md"), "utf-8")
     .replace(/\r\n/g, "\n");
@@ -7835,6 +7835,8 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
     "Where AIAIC sends your money",
     "Transport AIAIC arranges",
     "What buyers see of you",
+    // push 13 (1 Jan 2027): her crop photo with her lot, only with her yes
+    "Your crop photo with your lot",
   ];
   const items = (section[0] as { kind: "ul"; items: Inline[][] }).items.map(wordsOf);
   assert.deepEqual(
@@ -7853,6 +7855,8 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
   // her location's "Who sees it" (push 3, lane LOC-ANN; AIAIC's notice v2, part C3): officers never see her location
   const LOCATION_NEVER =
     "Buyers, transport and other partners, and the officers of organisations working with AIAIC never see your location";
+  // her crop photo's item (push 13): officers never see her photo
+  const PHOTO_NEVER = "The officers of organisations working with AIAIC never see it";
   const said = blocks.flatMap((b) =>
     b.kind === "ul" ? b.items.map(wordsOf) : [wordsOf(b.inline)],
   );
@@ -7861,6 +7865,7 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
     const rest = text
       .replace(POINTER, "")
       .replace(LOCATION_NEVER, "")
+      .replace(PHOTO_NEVER, "")
       .replace(/grievance officer/g, "")
       .replace(/\{\{grievance_officer_[a-z_]+\}\}/g, "");
     assert.ok(
@@ -7877,6 +7882,12 @@ test("A78 AE4-03-V17 her privacy page's pins catch a contradicting block of its 
     said.filter((t) => t.includes(LOCATION_NEVER)).length,
     1,
     "her location's item says officers never see her location, once",
+  );
+  assert.equal(
+    said.filter((t) => t.startsWith("Your crop photo with your lot") && t.includes(PHOTO_NEVER))
+      .length,
+    1,
+    "her crop photo's item says officers never see it, once",
   );
 });
 
@@ -8080,8 +8091,10 @@ test("A77 AE4-03-V3 her privacy page names the officers of an organisation worki
   // 9 Dec 2026 (lane PL-ANN): her plant line (her rating, the photo box she ticks, taking it back), held by the plant
   // suite's P16; 14 Dec 2026 (push 3, lane LOC-ANN): her location (AIAIC's notice v2, part C, and the legal read's RC-17
   // and RC-18), held by the location suite's L21; 17 Dec 2026, push 3's own day (its fix round, AUD-12): a guest's
-  // searches kept nowhere, held by the location suite's L6
-  assert.equal(PAGE_UPDATED.privacy, "17 December 2026");
+  // searches kept nowhere, held by the location suite's L6; 1 Jan 2027 (push 13): her crop photo with her lot, the photo
+  // carried for her sale in the tab's memory and her "Not now", held by the crop pictures suite's words and this page's
+  // own lines
+  assert.equal(PAGE_UPDATED.privacy, "1 January 2027");
   // HER DEVICE LIST NAMES HER UNFINISHED WORK HER PHONE KEEPS (AUD-ANN-F1): the sale she started and did not finish, for
   // her account only and until when, and the registration's boxes, in this tab only; never her password
   const device =

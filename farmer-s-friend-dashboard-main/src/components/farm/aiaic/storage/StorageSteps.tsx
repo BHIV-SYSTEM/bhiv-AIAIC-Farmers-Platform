@@ -3,6 +3,12 @@ import { useContext, useEffect, useRef, useState, type ReactNode, type Ref } fro
 
 import { TalukaSelect } from "@/components/farm/aiaic/TalukaSelect";
 import {
+  CropPicture,
+  SampleLegend,
+  shownWith,
+  useCropPictures,
+} from "@/components/farm/aiaic/CropPicture";
+import {
   BoxStep,
   ChoiceButton,
   ChoiceStep,
@@ -311,6 +317,9 @@ export function CropStep({
   const [all, setAll] = useState(false);
   const { first, more } = cropsOffered(crops.rows, firstPage, chosen);
   const shown = all ? [...first, ...more] : first;
+  // each crop's sample picture on its button (push 13), marked; none while AIAIC's pictures are not read
+  const pics = useCropPictures();
+  const samples = shown.some((c) => shownWith(pics, c.crop).kind === "sample");
   return (
     <>
       <ListState
@@ -325,9 +334,25 @@ export function CropStep({
           <p className="text-sm font-semibold text-muted-foreground sm:text-base">
             {t(firstPage.length ? "aiaic.store.crop.hint" : "aiaic.store.crop.not_grown")}
           </p>
+          {samples ? <SampleLegend testid="store-crops-legend" /> : null}
           <ChoiceStep
             label={t("ask.crop")}
-            choices={shown.map((c) => ({ value: c, label: c.name }))}
+            choices={shown.map((c, i) => ({
+              value: c,
+              label: c.name,
+              ...(shownWith(pics, c.crop).kind !== "nothing"
+                ? {
+                    picture: (
+                      <CropPicture
+                        crop={c.crop}
+                        size="tile"
+                        priority={i < 4}
+                        testid="store-crop-pic"
+                      />
+                    ),
+                  }
+                : {}),
+            }))}
             pressed={(c) => sameName(c.crop, chosen) || sameName(c.name_en, chosen)}
             onChoose={(c) => onChoose(c.crop)}
             testid="store-crops"

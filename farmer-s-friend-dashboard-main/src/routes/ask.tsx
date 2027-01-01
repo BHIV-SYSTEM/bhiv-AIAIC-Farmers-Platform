@@ -9,6 +9,13 @@ import { BigSelect } from "@/components/farm/BigSelect";
 import { PhotoFirst } from "@/components/farm/PhotoFirst";
 import { PickButtons, type PickItem } from "@/components/farm/aiaic/start/StartButtons";
 import { StartFromPhoto, type Located } from "@/components/farm/location/StartFromPhoto";
+import { keepOnlyFor } from "@/lib/carried-photo";
+import {
+  CropPicture,
+  SampleLegend,
+  shownWith,
+  useCropPictures,
+} from "@/components/farm/aiaic/CropPicture";
 import { heldPointAsked } from "@/lib/my-location";
 import { FarmGate } from "@/components/farm/aiaic/FarmGate";
 import {
@@ -75,6 +82,11 @@ function AskForm() {
   // HER TALUKA, RIGHT AFTER HER DISTRICT (28 Oct 2026): only the distance and the transport change
   const [taluka, setTaluka] = useState(search.taluka ?? "");
   const [crop, setCrop] = useState(search.crop ?? "");
+  // her choice of a crop: a photo carried for another crop is dropped (it is of that crop only; push 13)
+  const chooseCrop = (next: string) => {
+    keepOnlyFor(next);
+    setCrop(next);
+  };
   const [mandi, setMandi] = useState(search.mandi ?? "");
   const [land, setLand] = useState(landOf(search.land));
   const [selected, setSelected] = useState<Service[]>(parseServices(search.services));
@@ -204,6 +216,13 @@ function AskForm() {
       : null;
   // PHOTO-FIRST NAMES A CROP ONLY IN HER LANGUAGE (the one check's PLA-08): AIAIC's own name from her district's crop
   // list; on English, the list's own title; else none, and its card names the crop by AIAIC's words, never by the key
+  // HER DISTRICT'S CROPS WITH THEIR PICTURES (push 13): each crop's sample picture on its button, marked; none drawn
+  // while AIAIC's pictures are not read (the buttons as before)
+  const pics = useCropPictures();
+  const cropPicture = (value: string, index: number) =>
+    shownWith(pics, value).kind !== "nothing" ? (
+      <CropPicture crop={value} size="tile" priority={index < 4} testid="ask-crop-pic" />
+    ) : null;
   const cropNameIn = (key: string): string | null =>
     cropNameMap.get(key.toLowerCase()) ?? (activeLang === "en" ? displayName(key) : null);
 
@@ -282,7 +301,7 @@ function AskForm() {
       setRegion("");
       setTaluka("");
     }
-    setCrop(found);
+    chooseCrop(found);
     setMissing({ place: !p, crop: !found });
     const first = p && !found ? "ask-crop" : "ask-district";
     window.setTimeout(() => {
@@ -469,7 +488,7 @@ function AskForm() {
           state={state}
           listed={availableCrops}
           nameOf={cropNameIn}
-          onFill={setCrop}
+          onFill={chooseCrop}
           startOpen={photoFirstAsked}
         />
 
@@ -488,14 +507,19 @@ function AskForm() {
               label={t("ask.crop")}
               items={cropItems}
               value={crop}
-              onChange={setCrop}
+              onChange={chooseCrop}
               onUnmatched={hearWords}
               findLabel={t("aiaic.start.crop.find")}
               testid="ask-crops"
               lead={cropLead}
               firstCount={START_CROPS_FIRST}
               moreKey="aiaic.start.crop.more"
-            />
+              picture={cropPicture}
+            >
+              {cropItems.some((c) => shownWith(pics, c.value).kind === "sample") ? (
+                <SampleLegend testid="ask-crops-legend" />
+              ) : null}
+            </PickButtons>
           ) : (
             <BigSelect
               label={t("ask.crop")}
@@ -504,7 +528,7 @@ function AskForm() {
               display={formatCrop}
               onUnmatched={hearWords}
               value={crop}
-              onChange={setCrop}
+              onChange={chooseCrop}
             />
           )}
         </div>

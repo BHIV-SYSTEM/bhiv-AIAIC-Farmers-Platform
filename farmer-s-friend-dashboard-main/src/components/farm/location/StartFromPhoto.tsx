@@ -34,6 +34,7 @@ import { useI18n } from "@/lib/i18n";
 import { buttonDrawn, useLiveLocation, useSecurePage } from "@/lib/location-status";
 import { askBrowser, forgetHeldPoint, holdPoint, type Point } from "@/lib/my-location";
 import { photoToSend } from "@/lib/photo-shrink";
+import { carryPhoto } from "@/lib/carried-photo";
 import type { PlantResult } from "@/lib/plant-answer";
 import { checkButtonCrop, getButtonCrop } from "@/lib/plant.functions";
 import { getPlacesCrops, getPlacesDistricts } from "@/lib/places.functions";
@@ -415,6 +416,9 @@ export function StartFromPhoto({
       crop: crop ?? { status: "skipped", why: "no_photo" },
       place: place ?? { status: "skipped", why: "myself" },
     };
+    // HER PHOTO GOES WITH HER TO HER SELL PAGE FOR THE CROP SHE KEPT (push 13): held in this tab's memory only
+    if (located.crop.status === "found" && located.crop.label)
+      carryPhoto(located.crop.label, photo);
     setPhase("closed");
     onDone(located);
   };

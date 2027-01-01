@@ -15,6 +15,7 @@ import {
 } from "@/lib/aiaic-trade";
 import { useI18n } from "@/lib/i18n";
 
+import { CropPicture, shownWith, useCropPictures } from "./CropPicture";
 import { GroupAnswer, GroupSteps, type GroupPrices } from "./GroupSteps";
 import { PooledLine } from "./PooledLine";
 import { SaleJourney } from "./SaleJourney";
@@ -57,12 +58,19 @@ export function GroupOfferSteps({
   const { t } = useI18n();
   const o = view.offer;
   const answering = !order && group.action === "answer";
+  // the group's crop as its sample picture (push 13: a group of many farmers' lots), beside the page's title
+  const pics = useCropPictures();
+  const picture =
+    shownWith(pics, view.listing.crop).kind !== "nothing" ? (
+      <CropPicture crop={view.listing.crop} size="header" priority testid="group-pic" />
+    ) : null;
   return (
     <GroupSteps
       view={group}
       prices={prices}
       pricesInAnswer={answering}
       practice={o.synthetic}
+      picture={picture}
       heading={`${crop} · ${quintalWords(t, o.quantity_q)}`}
       subline={buyer}
       chips={chip}
@@ -121,11 +129,18 @@ export function GroupSaleSteps({
 }) {
   const { t } = useI18n();
   const calledOff = order.order_state === "cancelled";
+  // the group's crop as its sample picture (push 13), beside the page's title
+  const pics = useCropPictures();
+  const picture =
+    shownWith(pics, order.crop).kind !== "nothing" ? (
+      <CropPicture crop={order.crop} size="header" priority testid="group-pic" />
+    ) : null;
   return (
     <GroupSteps
       view={group}
       prices={prices}
       practice={order.synthetic}
+      picture={picture}
       paidWords={groupPaidWords(t, order)}
       heading={`${crop} · ${quintalWords(t, order.quantity_q)}`}
       subline={buyer}

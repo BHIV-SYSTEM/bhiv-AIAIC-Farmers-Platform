@@ -166,5 +166,5 @@ function RisksRead() {
     );
   }
   // AIAIC's answer drawn: its title is the page's one heading and its line the page's one line (P6LB-2)
-  return <IncomeRisksAnswer risks={answer.data} />;
+  return <IncomeRisksAnswer risks={answer.data} crop={crop} />;
 }

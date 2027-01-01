@@ -58,6 +58,7 @@ import { forgetSearches, forgetSharedPhotosOf } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import { ListenButton } from "@/components/farm/aiaic/ListenButton";
 import { forgetPhoneCopy, MyLocation } from "@/components/farm/location/KeptPlace";
+import { dropEveryPhoto } from "@/lib/carried-photo";
 
 /**
  * THE ACCOUNT CHIP in the top bar (push 4b, 25 Oct 2026): a signed-in farmer's name and Sign out; a guest, Sign in.
@@ -91,6 +92,8 @@ export function AccountChip() {
       forgetPersonalReads(qc);
       // a sale she started and left, kept on this phone, ends with her account (AUD-ANN-F1)
       forgetSellStart();
+      // and a photo carried to her sell page in this tab's memory (push 13)
+      dropEveryPhoto();
       // and so does the list of plant photos she shared (AIAIC deletes them with her account; PLA-01)
       forgetSharedPhotosOf(accountMark(me.data?.username));
       forgetHerPlaceAndSearches(accountMark(me.data?.username));
@@ -105,6 +108,8 @@ export function AccountChip() {
       forgetPersonalReads(qc);
       // signed out: a sale she started and left is no longer kept on this phone for the next person (AUD-ANN-F1)
       forgetSellStart();
+      // and no photo she carried in this tab's memory stays for the next person (push 13)
+      dropEveryPhoto();
       forgetHerPlaceAndSearches(accountMark(me.data?.username));
       await qc.invalidateQueries();
       void navigate({ to: "/" });

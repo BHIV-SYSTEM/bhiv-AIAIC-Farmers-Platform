@@ -55,6 +55,7 @@ import {
   type Service,
 } from "@/lib/aiaic-types";
 import { useI18n, type Lang } from "@/lib/i18n";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
 
 const detailSearchSchema = farmSearchSchema.extend({ i: z.number().int().min(0).optional() });
 
@@ -339,7 +340,15 @@ export function ItemDetail({
                 className="mt-4"
               />
             ) : null}
-            {subject ? <p className="mt-3 text-base text-muted-foreground">{subject}</p> : null}
+            {subject ? (
+              <div className="mt-3 flex items-center gap-3">
+                {/* the answer's crop, as its sample picture beside its subject (push 13) */}
+                {farm.crop ? (
+                  <CropPicture crop={farm.crop} size="header" testid="service-pic" />
+                ) : null}
+                <p className="min-w-0 text-base text-muted-foreground">{subject}</p>
+              </div>
+            ) : null}
           </div>
 
           {/* Confirmed checked_note */}

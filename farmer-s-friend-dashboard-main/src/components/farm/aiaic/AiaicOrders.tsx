@@ -24,6 +24,7 @@ import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { ModeChip, WithMine } from "./AiaicBits";
+import { CropPicture, PictureMark, usePictureShown } from "./CropPicture";
 import { GroupStepsLine } from "./GroupSteps";
 import { PooledLine } from "./PooledLine";
 import { SaleStepper } from "./SaleStepper";
@@ -127,6 +128,8 @@ export function OfferRow({
   const { t } = useI18n();
   const o = view.offer;
   const ask = view.listing.ask_price_per_q;
+  // her lot's picture (push 13): her photo where AIAIC says so, else the crop's sample
+  const shown = usePictureShown(view.listing.crop, { photo: view.listing.photo ?? null });
   const diff = askDiffPct(o.price_per_q, ask);
   // a group sale's invitation: its steps on one line (30 Oct 2026)
   const group = o.pool
@@ -146,36 +149,46 @@ export function OfferRow({
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className={cn(
-                "rounded-full px-2 py-0.5 text-[11px] font-extrabold",
-                view.chip === "open"
-                  ? "bg-warning-soft text-warning-foreground"
-                  : "bg-muted text-muted-foreground",
-              )}
-            >
-              {t(`aiaic.offer.chip.${view.chip}`)}
-            </span>
-            {o.pool_id ? (
-              <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-extrabold text-primary-foreground">
-                {t("aiaic.group.chip")}
+        <div className="flex min-w-0 items-start gap-3">
+          <CropPicture
+            crop={view.listing.crop}
+            size="thumb"
+            photo={view.listing.photo ?? null}
+            mark={false}
+            testid="offer-pic"
+          />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <PictureMark shown={shown} testid="offer-pic-mark" />
+              <span
+                className={cn(
+                  "rounded-full px-2 py-0.5 text-[11px] font-extrabold",
+                  view.chip === "open"
+                    ? "bg-warning-soft text-warning-foreground"
+                    : "bg-muted text-muted-foreground",
+                )}
+              >
+                {t(`aiaic.offer.chip.${view.chip}`)}
               </span>
-            ) : null}
-            {o.synthetic ? <ModeChip kind="practice" /> : null}
-          </div>
-          <p className="mt-1 break-words text-lg font-extrabold text-foreground">
-            {cropName(data.cropNames, view.listing.crop)} · {quintalWords(t, o.quantity_q)}
-          </p>
-          <p className="break-words text-xs text-muted-foreground">
-            {buyerLine(t, data.districtNames, o.buyer_type, o.buyer_district, o.buyer_name)}
-          </p>
-          {o.valid_until && !group && !closedWhy ? (
-            <p className="text-xs text-muted-foreground">
-              {t("aiaic.offer.open_until", { day: dayOf(o.valid_until) })}
+              {o.pool_id ? (
+                <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-extrabold text-primary-foreground">
+                  {t("aiaic.group.chip")}
+                </span>
+              ) : null}
+              {o.synthetic ? <ModeChip kind="practice" /> : null}
+            </div>
+            <p className="mt-1 break-words text-lg font-extrabold text-foreground">
+              {cropName(data.cropNames, view.listing.crop)} · {quintalWords(t, o.quantity_q)}
             </p>
-          ) : null}
+            <p className="break-words text-xs text-muted-foreground">
+              {buyerLine(t, data.districtNames, o.buyer_type, o.buyer_district, o.buyer_name)}
+            </p>
+            {o.valid_until && !group && !closedWhy ? (
+              <p className="text-xs text-muted-foreground">
+                {t("aiaic.offer.open_until", { day: dayOf(o.valid_until) })}
+              </p>
+            ) : null}
+          </div>
         </div>
         <div className="shrink-0 text-right">
           <p className="text-xl font-black text-primary">
@@ -218,6 +231,8 @@ export function OfferRow({
 
 export function SaleRow({ order, data }: { order: AiaicOrder; data: MineForScreen }) {
   const { t } = useI18n();
+  // her sale's picture (push 13): her photo of its lot where AIAIC says so, else the crop's sample
+  const shown = usePictureShown(order.crop, { photo: order.photo ?? null });
   return (
     <Link
       to="/orders/$orderId"
@@ -225,27 +240,37 @@ export function SaleRow({ order, data }: { order: AiaicOrder; data: MineForScree
       className="block rounded-3xl border-2 border-border bg-card p-4 shadow-sm transition hover:border-primary/60"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {order.order_state === "cancelled" ? (
-              <span className="rounded-full bg-danger-soft px-2 py-0.5 text-[11px] font-extrabold text-destructive">
-                {t("aiaic.sale.cancelled")}
-              </span>
-            ) : null}
-            {order.synthetic ? <ModeChip kind="practice" /> : null}
+        <div className="flex min-w-0 items-start gap-3">
+          <CropPicture
+            crop={order.crop}
+            size="thumb"
+            photo={order.photo ?? null}
+            mark={false}
+            testid="sale-pic"
+          />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <PictureMark shown={shown} testid="sale-pic-mark" />
+              {order.order_state === "cancelled" ? (
+                <span className="rounded-full bg-danger-soft px-2 py-0.5 text-[11px] font-extrabold text-destructive">
+                  {t("aiaic.sale.cancelled")}
+                </span>
+              ) : null}
+              {order.synthetic ? <ModeChip kind="practice" /> : null}
+            </div>
+            <p className="mt-1 break-words text-lg font-extrabold text-foreground">
+              {cropName(data.cropNames, order.crop)} · {quintalWords(t, order.quantity_q)}
+            </p>
+            <p className="break-words text-xs text-muted-foreground">
+              {buyerLine(
+                t,
+                data.districtNames,
+                order.buyer_type,
+                order.buyer_district,
+                order.buyer_name,
+              )}
+            </p>
           </div>
-          <p className="mt-1 break-words text-lg font-extrabold text-foreground">
-            {cropName(data.cropNames, order.crop)} · {quintalWords(t, order.quantity_q)}
-          </p>
-          <p className="break-words text-xs text-muted-foreground">
-            {buyerLine(
-              t,
-              data.districtNames,
-              order.buyer_type,
-              order.buyer_district,
-              order.buyer_name,
-            )}
-          </p>
         </div>
         <div className="shrink-0 text-right">
           <p className="text-xl font-black text-foreground">{rupees(order.amount_inr)}</p>

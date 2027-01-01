@@ -10,6 +10,7 @@ import {
 import { FactLine } from "@/components/farm/aiaic/brief/BriefParts";
 import type { IncomeRisks } from "@/lib/aiaic-brief";
 import { useI18n } from "@/lib/i18n";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
 
 /**
  * THE RISKS TO HER INCOME FROM HER CROP HERE, IN ONE PLACE (push 6, item 7; 25 Dec 2026): AIAIC's `GET /places/income-risks`
@@ -42,19 +43,23 @@ const GROUP_MARK: Record<string, LucideIcon> = {
   storage_loss: Warehouse,
 };
 
-export function IncomeRisksAnswer({ risks }: { risks: IncomeRisks }) {
+export function IncomeRisksAnswer({ risks, crop = "" }: { risks: IncomeRisks; crop?: string }) {
   const { t } = useI18n();
   const stage = risks.not_held.find((n) => n.key === "crop_stage") ?? null;
   const notHeld = risks.not_held.filter((n) => n !== stage);
   return (
     <div className="space-y-5" lang={risks.lang} data-testid="risks-answer">
       <div className="space-y-2">
-        <h1
-          className="break-words text-2xl font-extrabold text-foreground sm:text-3xl"
-          data-testid="risks-title"
-        >
-          {risks.title}
-        </h1>
+        {/* her crop, as its sample picture beside the page's title (push 13) */}
+        <div className="flex items-start gap-3">
+          <h1
+            className="min-w-0 flex-1 break-words text-2xl font-extrabold text-foreground sm:text-3xl"
+            data-testid="risks-title"
+          >
+            {risks.title}
+          </h1>
+          {crop ? <CropPicture crop={crop} size="header" priority testid="risks-pic" /> : null}
+        </div>
         <p className="break-words text-base text-foreground/80" data-testid="risks-purpose">
           {risks.purpose ?? t("aiaic.risks.purpose")}
         </p>

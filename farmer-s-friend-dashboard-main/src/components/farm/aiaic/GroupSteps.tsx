@@ -231,6 +231,7 @@ export function GroupSteps({
   heading,
   subline,
   chips,
+  picture = null,
   extra,
   record,
   children,
@@ -245,6 +246,8 @@ export function GroupSteps({
   subline?: string | undefined;
   /** The page's own marks beside the group sale's (the offer's state, the order's number). */
   chips?: ReactNode;
+  /** The crop's picture beside the page's title (push 13), only where one is drawn. */
+  picture?: ReactNode;
   extra?: Partial<Record<GroupStepKey, ReactNode>> | undefined;
   record?: { count: number; node: ReactNode } | null | undefined;
   children?: ReactNode;
@@ -270,7 +273,17 @@ export function GroupSteps({
         {chips}
         {practice ? <ModeChip kind="practice" /> : null}
       </div>
-      {heading ? (
+      {heading && picture ? (
+        <div className="flex items-start gap-3">
+          {picture}
+          <div className="min-w-0">
+            <h1 className="break-words text-2xl font-extrabold text-foreground">{heading}</h1>
+            {subline ? (
+              <p className="break-words text-sm text-muted-foreground">{subline}</p>
+            ) : null}
+          </div>
+        </div>
+      ) : heading ? (
         <div>
           <h1 className="break-words text-2xl font-extrabold text-foreground">{heading}</h1>
           {subline ? <p className="break-words text-sm text-muted-foreground">{subline}</p> : null}

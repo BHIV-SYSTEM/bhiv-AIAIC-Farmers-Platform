@@ -48,6 +48,7 @@ import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { ModeChip, ProblemCard, WithMine } from "./AiaicBits";
+import { CropPicture } from "./CropPicture";
 import { GroupOfferSteps, GroupSaleSteps, type AnswerPress } from "./GroupPages";
 import { GroupAnswer, type GroupPrices } from "./GroupSteps";
 import { ContactCard } from "./ContactCard";
@@ -142,6 +143,15 @@ function OfferHead({ view, data, crop }: { view: OfferView; data: MineForScreen;
       <h1 className="mt-2 break-words text-2xl font-extrabold text-foreground">
         {crop} · {quintalWords(t, o.quantity_q)}
       </h1>
+      {/* her lot's picture (push 13): her photo where AIAIC says so, else the crop's sample */}
+      <CropPicture
+        crop={view.listing.crop}
+        size="hero"
+        photo={view.listing.photo ?? null}
+        priority
+        className="mt-2"
+        testid="offer-hero"
+      />
       <p className="break-words text-sm text-muted-foreground">
         {buyerLine(t, data.districtNames, o.buyer_type, o.buyer_district, o.buyer_name)}
       </p>
@@ -288,6 +298,15 @@ function OfferDetail({ view, data }: { view: OfferView; data: MineForScreen }) {
         <h1 className="mt-2 break-words text-2xl font-extrabold text-foreground">
           {crop} · {quintalWords(t, o.quantity_q)}
         </h1>
+        {/* her lot's picture (push 13): her photo where AIAIC says so, else the crop's sample */}
+        <CropPicture
+          crop={view.listing.crop}
+          size="hero"
+          photo={view.listing.photo ?? null}
+          priority
+          className="mt-2"
+          testid="offer-hero"
+        />
         <p className="break-words text-sm text-muted-foreground">
           {buyerLine(t, data.districtNames, o.buyer_type, o.buyer_district, o.buyer_name)}
         </p>
@@ -502,6 +521,15 @@ function SaleDetail({ order, data }: { order: AiaicOrder; data: MineForScreen })
         <h1 className="mt-2 break-words text-2xl font-extrabold text-foreground">
           {crop} · {quintalWords(t, order.quantity_q)}
         </h1>
+        {/* her sale's picture (push 13): her photo of its lot where AIAIC says so, else the crop's sample */}
+        <CropPicture
+          crop={order.crop}
+          size="hero"
+          photo={order.photo ?? null}
+          priority
+          className="mt-2"
+          testid="sale-hero"
+        />
         <p className="break-words text-sm text-muted-foreground">
           {buyerLine(
             t,

@@ -17,6 +17,7 @@ import { AccountNotices } from "../components/farm/AccountChip";
 import { AppUpdatedNotice } from "../components/farm/AppUpdatedNotice";
 import { BottomNav } from "../components/farm/BottomNav";
 import { FooterNote } from "../components/farm/FooterNote";
+import { CropPicturesProvider } from "../components/farm/aiaic/CropPicture";
 import { SweepPhonePlace } from "../components/farm/location/KeptPlace";
 import { HeldPointScope } from "../components/farm/location/HeldPointScope";
 
@@ -132,23 +133,26 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
-        <div className="flex min-h-screen flex-col bg-background text-foreground">
-          {/* after a deploy, an old server function: "The app was updated." (lane AN, item 3) */}
-          <AppUpdatedNotice />
-          {/* her place kept on this phone, gone once unused past AIAIC's days (push 3, lane LOC-ANN; RC-08, F-08) */}
-          <SweepPhonePlace />
-          {/* the point she confirmed (not kept) only on the advice it was found for, let go as she leaves it
+        {/* AIAIC's crop pictures, read once for every page from her own server (push 13) */}
+        <CropPicturesProvider>
+          <div className="flex min-h-screen flex-col bg-background text-foreground">
+            {/* after a deploy, an old server function: "The app was updated." (lane AN, item 3) */}
+            <AppUpdatedNotice />
+            {/* her place kept on this phone, gone once unused past AIAIC's days (push 3, lane LOC-ANN; RC-08, F-08) */}
+            <SweepPhonePlace />
+            {/* the point she confirmed (not kept) only on the advice it was found for, let go as she leaves it
               (push 3, lane LOC-ANN; the one check's CK-F2) */}
-          <HeldPointScope />
-          <TopNav />
-          <AccountNotices />
-          <main className="flex-1 pb-20 sm:pb-24">
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-            <Outlet />
-          </main>
-          <FooterNote />
-          <BottomNav />
-        </div>
+            <HeldPointScope />
+            <TopNav />
+            <AccountNotices />
+            <main className="flex-1 pb-20 sm:pb-24">
+              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+              <Outlet />
+            </main>
+            <FooterNote />
+            <BottomNav />
+          </div>
+        </CropPicturesProvider>
       </I18nProvider>
     </QueryClientProvider>
   );
