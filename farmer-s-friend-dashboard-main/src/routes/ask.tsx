@@ -515,11 +515,12 @@ function AskForm() {
               firstCount={START_CROPS_FIRST}
               moreKey="aiaic.start.crop.more"
               picture={cropPicture}
-            >
-              {cropItems.some((c) => shownWith(pics, c.value).kind === "sample") ? (
-                <SampleLegend testid="ask-crops-legend" />
-              ) : null}
-            </PickButtons>
+              legend={
+                cropItems.some((c) => shownWith(pics, c.value).kind === "sample") ? (
+                  <SampleLegend testid="ask-crops-legend" className="mt-1" />
+                ) : null
+              }
+            />
           ) : (
             <BigSelect
               label={t("ask.crop")}

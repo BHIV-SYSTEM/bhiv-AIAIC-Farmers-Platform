@@ -165,7 +165,7 @@ export function PictureMark({ shown, testid }: { shown: PictureShown; testid?: s
   if (shown.kind === "sample")
     return (
       <span
-        className="inline-flex rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs font-extrabold text-foreground"
+        className="inline-flex self-start rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs font-extrabold text-foreground"
         data-testid={testid}
         data-mark="sample"
       >
@@ -175,7 +175,7 @@ export function PictureMark({ shown, testid }: { shown: PictureShown; testid?: s
   if (shown.kind === "hers" || shown.kind === "carried")
     return (
       <span
-        className="inline-flex rounded-full border border-primary/30 bg-success-soft px-2.5 py-0.5 text-xs font-extrabold text-foreground"
+        className="inline-flex self-start rounded-full border border-primary/30 bg-success-soft px-2.5 py-0.5 text-xs font-extrabold text-foreground"
         data-testid={testid}
         data-mark="yours"
       >
@@ -304,12 +304,18 @@ export function CropPicture({
 }
 
 /** The sample's one line, where a page first shows sample pictures (A-PIC3): what a sample is, and that it is not hers. */
-export function SampleLegend({ testid = "crop-picture-legend" }: { testid?: string }) {
+export function SampleLegend({
+  testid = "crop-picture-legend",
+  className = "",
+}: {
+  testid?: string;
+  className?: string;
+}) {
   const { t } = useI18n();
   const ctx = useContext(PicturesContext);
   if (!ctx?.pictures || ctx.saveData) return null;
   return (
-    <p className="text-sm text-muted-foreground" data-testid={testid}>
+    <p className={cn("text-sm text-muted-foreground", className)} data-testid={testid}>
       {t("aiaic.pic.sample_legend")}
     </p>
   );

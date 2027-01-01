@@ -49,6 +49,7 @@ export function PickButtons({
   firstCount = null,
   moreKey = null,
   picture = null,
+  legend = null,
   children = null,
 }: {
   label: string;
@@ -68,6 +69,8 @@ export function PickButtons({
   moreKey?: string | null;
   /** a crop's picture for a choice (push 13: her district's crops), or null where none is drawn */
   picture?: ((value: string, index: number) => ReactNode | null) | null;
+  /** what the pictures are (push 13: the sample's line), after AIAIC's line, in the open list only */
+  legend?: ReactNode;
   /** a line of the page's own above the list (what the photo button could not fill) */
   children?: ReactNode;
 }) {
@@ -147,6 +150,7 @@ export function PickButtons({
           {lead}
         </p>
       ) : null}
+      {legend}
       {items.length > 8 ? (
         <input
           type="search"
