@@ -820,6 +820,7 @@ function suite(app: App, window: Window & typeof globalThis) {
     ["A10 A11 crop step", "src/components/farm/aiaic/storage/StorageSteps.tsx", "tile"],
     ["A10 board", "src/components/farm/aiaic/sell/SellWhereAnswer.tsx", "header"],
     ["A11 answer", "src/routes/storage.tsx", "header"],
+    ["A11 pay step", "src/components/farm/aiaic/storage/WarehousePayStep.tsx", "header"],
     ["A12", "src/components/farm/aiaic/risks/IncomeRisksAnswer.tsx", "header"],
     ["A13", "src/components/farm/aiaic/AiaicSellForm.tsx", "tile"],
     ["A14", "src/components/farm/aiaic/AiaicListings.tsx", "thumb"],
