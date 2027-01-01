@@ -144,6 +144,16 @@ async function answer(request: Request, env: unknown, ctx: unknown): Promise<Res
   if (url.pathname === "/api/tts" || url.pathname === "/api/tts/health") {
     return handleTtsApiRoute(request);
   }
+  // THE CROP PICTURES AND HER OWN PHOTOS, FROM HER OWN ORIGIN (push 13): AIAIC's library by the names it names, her photo
+  // asked of AIAIC as her (`lib/crop-pictures.server.ts`); her browser never calls AIAIC
+  if (
+    url.pathname === "/crop-pictures/manifest" ||
+    url.pathname.startsWith("/crop-pictures/files/") ||
+    url.pathname.startsWith("/my-photos/")
+  ) {
+    const { answerPictureRoute } = await import("./lib/crop-pictures.server");
+    return answerPictureRoute(request);
+  }
 
   try {
     const handler = await getServerEntry();

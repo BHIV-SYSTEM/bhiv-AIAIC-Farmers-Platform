@@ -1244,6 +1244,8 @@ test("AN12 every call her server makes to another server goes through one door, 
       "lib/aiaic-identity.server.ts": 1, // advice, intelligence, crop signals (fetchForHer): 15-20 s
       "lib/aiaic-trade.server.ts": 1, // sale, payment, transport, storage, places names: 20 s
       "lib/catalog.functions.ts": 1, // the catalogue: 15 s
+      // AIAIC's crop picture library, one of its files, her own photo (push 13; her server's picture routes): 15 s each
+      "lib/crop-pictures.server.ts": 3,
       "lib/places.functions.ts": 5, // districts, crops, place, price series, brief: 10-15 s
       // the plant check (45 s; photo-first's 20 s), a crisis scan of her boxes, her rating and withdraw (15 s), photo-first's
       // switch (10 s): one door for all of them (lane PL-ANN, 9 Dec 2026: plant.functions.ts hands them to plant.server.ts)
@@ -1624,10 +1626,216 @@ test("AN17 her own calls share as the rule says: her sale record read twice at o
     "aiaic-identity.server.ts": ["true"],
     "aiaic-trade.server.ts": ['(opts.method ?? "GET") === "GET"'],
     "catalog.functions.ts": ["true"],
+    // the library and its files are public reads (shared); her own photo is asked alone, as her, at every read
+    "crop-pictures.server.ts": ["true", "true", "none"],
     "places.functions.ts": ["true", "true", "true", "true", "true"],
     "plant.server.ts": ["none"],
     "vaani-tts.server.ts": ["none"],
   });
+});
+
+// ======================================================================= push 13: her server's picture routes
+
+test("A-SRV1 her server serves AIAIC's crop pictures and her own photos from her own origin: the manifest shaped, gzip when asked, AIAIC's max-age kept; a library file only by a name the manifest names (no open proxy: any other name, a traversal or another case is the one 404 and AIAIC is not asked), its immutable header, ETag and nosniff kept, 304 passed on; her photo asked of AIAIC as her (her token from her own cookie, only in that call's header), private and no-store, nothing kept, every refusal the one 404; her token never in an answer, an address or a log line", async () => {
+  const ok: (v: unknown, m: string) => asserts v = (v, m) => assert.ok(v, m);
+  const server = fs.readFileSync(path.join(APP, "src", "server.ts"), "utf8");
+  const body = server.slice(server.indexOf("async function answer("));
+  const routed = body.indexOf("answerPictureRoute(request)");
+  ok(
+    routed > 0 && routed < body.indexOf("getServerEntry()"),
+    "answered as the speech route is, before Start's handler",
+  );
+  for (const p of ['"/crop-pictures/manifest"', '"/crop-pictures/files/"', '"/my-photos/"'])
+    ok(body.includes(p), `server.ts hands ${p} to the picture routes`);
+  const pics = await import("../src/lib/crop-pictures");
+  const routes = await import("../src/lib/crop-pictures.server");
+  const zlib = await import("node:zlib");
+  const fixture = (name: string) =>
+    JSON.parse(
+      fs.readFileSync(path.join(APP, "tests", "fixtures", "aiaic", `${name}.json`), "utf-8"),
+    ) as Record<string, unknown>;
+  const LIB = fixture("crop_pictures_en");
+  const library = pics.picturesOf(LIB["answer"]);
+  ok(library, "AIAIC's recorded library");
+  const names = Object.values(library.pictures).flatMap((p) => p.files.map((f) => f.name));
+  const name = names[0] as string;
+  const HEADERS = (
+    fixture("her_photo_file_headers")["_recorded"] as { headers: Record<string, string> }
+  ).headers;
+  const NO_PHOTO = fixture("photo_file_no_photo");
+  const photoId = "lph_10f396d99cb583b9dbcf";
+  const token = "standin-token-photo-000000000001";
+  const bytes = Buffer.from("RIFF\u0000\u0000\u0000\u0000WEBPVP8 stand-in bytes", "latin1");
+  const etag = `"${"a".repeat(64)}"`;
+  const hits: { path: string; auth: string | null }[] = [];
+  const stand = http.createServer((req, res) => {
+    const u = new URL(req.url ?? "/", "http://127.0.0.1");
+    hits.push({
+      path: u.pathname,
+      auth: typeof req.headers.authorization === "string" ? req.headers.authorization : null,
+    });
+    if (u.pathname === "/crop-pictures" && u.searchParams.get("lang") === "en") {
+      res.writeHead(200, {
+        "content-type": "application/json",
+        ...(LIB["_recorded"] as { headers: Record<string, string> }).headers,
+      });
+      return res.end(JSON.stringify(LIB["answer"]));
+    }
+    if (u.pathname.startsWith("/crop-pictures/files/")) {
+      if (!names.includes(u.pathname.slice("/crop-pictures/files/".length))) {
+        res.writeHead(404, { "content-type": "application/json" });
+        return res.end("{}");
+      }
+      if (req.headers["if-none-match"] === etag) {
+        res.writeHead(304, { etag, "cache-control": "public, max-age=31536000, immutable" });
+        return res.end();
+      }
+      res.writeHead(200, {
+        "content-type": "image/webp",
+        "cache-control": "public, max-age=31536000, immutable",
+        etag,
+        "x-content-type-options": "nosniff",
+      });
+      return res.end(bytes);
+    }
+    if (u.pathname.startsWith("/farmer/trade/photos/")) {
+      if (
+        req.headers.authorization === `Bearer ${token}` &&
+        u.pathname === `/farmer/trade/photos/${photoId}/320`
+      ) {
+        res.writeHead(200, HEADERS);
+        return res.end(bytes);
+      }
+      res.writeHead(404, (NO_PHOTO["_recorded"] as { headers: Record<string, string> }).headers);
+      return res.end(JSON.stringify(NO_PHOTO["answer"]));
+    }
+    res.writeHead(404, { "content-type": "application/json" });
+    res.end("{}");
+  });
+  await new Promise<void>((resolve) => stand.listen(0, "127.0.0.1", () => resolve()));
+  const savedBase = process.env["AIAIC_BASE_URL"];
+  process.env["AIAIC_BASE_URL"] = `http://127.0.0.1:${(stand.address() as AddressInfo).port}`;
+  routes.forgetPicturesForTests();
+  const ask = (p: string, init: RequestInit = {}) =>
+    routes.answerPictureRoute(new Request(`http://localhost${p}`, init));
+  const asked = (p: string) => hits.filter((h) => h.path === p).length;
+  try {
+    // the manifest: AIAIC's library shaped (her browser reads it again with the same reader), AIAIC's rule kept
+    const m = await ask("/crop-pictures/manifest");
+    assert.equal(m.status, 200);
+    assert.equal(m.headers.get("cache-control"), "public, max-age=3600", "AIAIC's own max-age");
+    const read = pics.picturesOf(await m.json());
+    ok(read, "her browser reads it");
+    assert.deepEqual(read.pictures, library.pictures, "every key's three files");
+    assert.deepEqual(read.none_held, library.none_held, "the keys AIAIC holds none of");
+    assert.equal(read.credits.length, library.credits.length, "every credit");
+    for (const f of Object.values(read.pictures).flatMap((p) => p.files))
+      ok(!f.name.includes("/"), "a name, never a path of AIAIC's");
+    const gz = await ask("/crop-pictures/manifest", { headers: { "accept-encoding": "gzip, br" } });
+    assert.equal(gz.headers.get("content-encoding"), "gzip", "gzip when her browser takes it");
+    assert.equal(gz.headers.get("vary"), "accept-encoding");
+    const unzipped = JSON.parse(
+      zlib.gunzipSync(Buffer.from(await gz.arrayBuffer())).toString("utf-8"),
+    );
+    assert.deepEqual(pics.picturesOf(unzipped)?.pictures, library.pictures, "the same, whole");
+    assert.equal(asked("/crop-pictures"), 1, "the library asked once, then held (AIAIC's hour)");
+    // a file: only a name the manifest names; AIAIC's headers kept
+    const f = await ask(`/crop-pictures/files/${name}`);
+    assert.equal(f.status, 200);
+    assert.equal(f.headers.get("content-type"), "image/webp");
+    assert.equal(
+      f.headers.get("cache-control"),
+      "public, max-age=31536000, immutable",
+      "immutable kept",
+    );
+    assert.equal(f.headers.get("etag"), etag, "its ETag");
+    assert.equal(f.headers.get("x-content-type-options"), "nosniff");
+    assert.deepEqual(Buffer.from(await f.arrayBuffer()), bytes, "AIAIC's bytes, as they are");
+    const again = await ask(`/crop-pictures/files/${name}`, { headers: { "if-none-match": etag } });
+    assert.equal(again.status, 304, "AIAIC's 304 passed on");
+    const before = hits.length;
+    for (const other of [
+      `/crop-pictures/files/${name.replace(/\.[0-9a-f]{10}\./, ".0000000000.")}`,
+      "/crop-pictures/files/..%2F..%2Fetc%2Fpasswd",
+      "/crop-pictures/files/../../farmer/trade",
+      `/crop-pictures/files/${name.toUpperCase()}`,
+      "/crop-pictures/files/",
+    ]) {
+      const r = await ask(other);
+      assert.equal(r.status, 404, `${other}: the one 404`);
+      assert.equal(r.headers.get("cache-control"), "no-store");
+    }
+    assert.equal(hits.length, before, "no name outside the manifest reaches AIAIC: no open proxy");
+    const post = await ask(`/crop-pictures/files/${name}`, { method: "POST", body: "x" });
+    assert.equal(post.status, 405, "GET only");
+    // her own photo, as her: her token from her own cookie, only in that call's header
+    const cookie = `aiaic_session=${encodeURIComponent(
+      JSON.stringify({ t: token, u: "standin_farmer", n: null, e: Date.now() + 60 * 60_000 }),
+    )}; aiaic_guest=${"0".repeat(32)}`;
+    const lines: string[] = [];
+    const mine = await timedRequest(
+      new Request(`http://localhost/my-photos/${photoId}/320`, { headers: { cookie } }),
+      () => ask(`/my-photos/${photoId}/320`, { headers: { cookie } }),
+      { slowMs: 0, log: (l) => lines.push(l) },
+    );
+    assert.equal(mine.status, 200);
+    assert.equal(
+      mine.headers.get("cache-control"),
+      "private, no-store",
+      "kept by no browser or proxy",
+    );
+    assert.equal(mine.headers.get("content-type"), "image/webp");
+    assert.equal(mine.headers.get("x-content-type-options"), "nosniff");
+    const got = Buffer.from(await mine.arrayBuffer());
+    assert.deepEqual(got, bytes, "her photo, streamed on, nothing else");
+    const theirs = hits.filter((h) => h.path.startsWith("/farmer/trade/photos/"));
+    assert.deepEqual(
+      theirs.map((h) => [h.path, h.auth]),
+      [[`/farmer/trade/photos/${photoId}/320`, `Bearer ${token}`]],
+      "asked of AIAIC as her, once",
+    );
+    for (const [k, v] of mine.headers) ok(!v.includes(token), `no token in her answer's ${k}`);
+    ok(!got.toString("latin1").includes(token), "no token in her answer's body");
+    assert.equal(lines.length, 1, "the slow line, once");
+    for (const never of [token, photoId, "standin_farmer", "aiaic_session"])
+      ok(!(lines[0] ?? "").includes(never), `the log line holds no "${never}": ${lines[0]}`);
+    ok(
+      (lines[0] ?? "").includes("GET /my-photos/:id/:id "),
+      `path only, its id and size as :id (numbers are never kept): ${lines[0]}`,
+    );
+    // every refusal is the one 404, kept by nobody; with no sign-in, a bad id or size AIAIC is not asked
+    const n = hits.length;
+    for (const [p, init] of [
+      [`/my-photos/${photoId}/320`, {}],
+      [`/my-photos/${photoId}/999`, { headers: { cookie } }],
+      ["/my-photos/not-a-photo-id/320", { headers: { cookie } }],
+      [`/my-photos/${photoId}/320/more`, { headers: { cookie } }],
+      ["/my-photos/..%2F..%2Ffarmer%2Ftrade/320", { headers: { cookie } }],
+    ] as [string, RequestInit][]) {
+      const r = await ask(p, init);
+      assert.equal(r.status, 404, `${p}: the one 404`);
+      ok((r.headers.get("cache-control") ?? "").includes("no-store"), `${p}: no-store`);
+    }
+    assert.equal(hits.length, n, "none of those reached AIAIC");
+    const other = await ask(`/my-photos/lph_00000000000000000000/320`, { headers: { cookie } });
+    assert.equal(other.status, 404, "AIAIC's one 404 (not hers, or not shown): her one 404");
+    assert.equal(other.headers.get("cache-control"), "private, no-store");
+    assert.deepEqual(await other.json(), { ok: false }, "nothing of AIAIC's refusal passed on");
+    // a token AIAIC's address may not be sent to (plain http to a public address): not sent, the one 404
+    process.env["AIAIC_BASE_URL"] = "http://203.0.113.9:8017";
+    const m2 = hits.length;
+    const far = await ask(`/my-photos/${photoId}/320`, { headers: { cookie } });
+    assert.equal(far.status, 404);
+    assert.equal(hits.length, m2, "her token never goes over plain http to a public address");
+  } finally {
+    routes.forgetPicturesForTests();
+    if (savedBase === undefined) delete process.env["AIAIC_BASE_URL"];
+    else process.env["AIAIC_BASE_URL"] = savedBase;
+    await new Promise<void>((resolve) => {
+      stand.closeAllConnections();
+      stand.close(() => resolve());
+    });
+  }
 });
 
 // ------------------------------------------------------------------------------------------- run
