@@ -1,0 +1,43 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_listing_photo_answers.py",
+  "route": "POST /farmer/trade/listings/{listing_id}/photo",
+  "at": "2027-01-01T03:56:02+00:00",
+  "request": {
+   "photo": "a JPEG, 1600 x 1200"
+  },
+  "status": 201,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-store",
+   "vary": "Origin",
+   "x-content-type-options": "nosniff",
+   "idempotent-replay": "false"
+  },
+  "why": "her photo added to her own open lot: 201 with her block (checked false while the team's check comes first)",
+  "note": "A real answer of the real route on a *_test database, in a workspace of the recorder's own, with practice accounts and photos made by the recorder. Never edited by hand."
+ },
+ "answer": {
+  "listing_id": "lst_37eeea8b2bc4a85ea1f6",
+  "photo": {
+   "photo_id": "lph_10f396d99cb583b9dbcf",
+   "sizes": [
+    160,
+    320,
+    640
+   ],
+   "checked": false,
+   "shown_to_buyers": false,
+   "shown_to_partners": false
+  },
+  "replaced": false,
+  "trace": {
+   "request_id": "9656bb0411f14cd390d3b73ad92625df",
+   "decision_ids": [],
+   "price_day": "not held",
+   "price_from": "not held",
+   "datasets": "not held",
+   "build": "unknown"
+  }
+ }
+}

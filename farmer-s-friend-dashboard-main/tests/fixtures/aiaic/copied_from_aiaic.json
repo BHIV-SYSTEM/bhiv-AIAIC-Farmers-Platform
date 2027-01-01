@@ -1,447 +1,113 @@
 {
   "what": "Annapoorna's copies of AIAIC's recorded samples: each file named under `files` is AIAIC's file at the commit below, byte for byte as git stores it (the git blob id), under the name Annapoorna's tests read it by. Checked again and copied again for push 6 (after push D2), 12 new copies added. Held by tests/aiaic_copies_suite.ts; never edited by hand; never shown to a farmer.",
   "aiaic": {
-    "branch": "push9-status-health-graphs-2026-12-22",
-    "commit": "a7d65b2a51a335424bbe3bf4439aba38a1ad7fb8",
-    "committed": "2026-12-28T15:20:41+04:00",
-    "subject": "Push 9's fix round: the backend contract says push 9's answers; the BIQOS fact follows the adapter's line"
+    "branch": "push13-crop-pictures-2026-12-31",
+    "commit": "e968b8f57f549fe1194d9a207776cd09d169de72",
+    "committed": "2027-01-01T08:42:21+04:00",
+    "subject": "17ah says her upload and her Stop at once: 409, or kept then removed"
   },
   "checked": {
-    "at": "2026-12-28T18:14:11+05:30",
-    "by": "push 9: the main session read every copy again at AIAIC a7d65b2a (push9-status-health-graphs-2026-12-22, push 9's final head) by git blob id, and copied again the 40 whose AIAIC file differed (named under copied_again, each with the leaves that moved); the other 131 were equal; no new copy",
+    "at": "2027-01-01T10:32:54+05:30",
+    "by": "push 13, builder 4: every copy read again at AIAIC e968b8f5 (push13-crop-pictures-2026-12-31, builder 3's last head) by git blob id: the 171 earlier copies were all equal, none copied again; 18 new copies of the push's new recorded answers her tests read (GET /crop-pictures in en, mr and hi; her sharing with the photo row; her trade with photos=1; her photo routes' answers), each named under copied_new with what reads it",
     "found": {
-      "equal_already": 131,
-      "copied_again": 40,
-      "copied_new": 0
+      "equal_already": 171,
+      "copied_again": 0,
+      "copied_new": 18
     }
   },
-  "copied_again": {
-    "places_crop_signals_onion_nashik_mh_en.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_en.json",
-      "was_blob": "2cbba8ac5528f7f16f818085bfc17ba6599c2ccb",
-      "now_blob": "5e618ee9ebbefd78991a9c1966c591a7b26f358f",
-      "leaves_moved": 7,
-      "where": [
-        "_recorded.at",
-        "answer.items"
-      ]
+  "copied_again": {},
+  "copied_new": {
+    "crop_pictures_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_crop_pictures/crop_pictures_en.json",
+      "blob": "689cd7e84445c4d6a25cd7f75780ed4caf0b1f1d",
+      "read_by": "tests/aiaic_crop_pictures_dom_suite.ts (A-PIC1 to A-PIC4); tests/aiaic_server_calls_suite.ts (A-SRV1)"
     },
-    "places_crop_signals_onion_nashik_mh_hi.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_hi.json",
-      "was_blob": "2e34f56bf5e84226a627970baf28468c4011e711",
-      "now_blob": "4cb43eca78e6525cb8fb22e0e1ef1e3f346a9e57",
-      "leaves_moved": 7,
-      "where": [
-        "_recorded.at",
-        "answer.items"
-      ]
+    "crop_pictures_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_crop_pictures/crop_pictures_mr.json",
+      "blob": "1fa2424bb665da894b96991460689e5737e183b0",
+      "read_by": "tests/aiaic_crop_pictures_dom_suite.ts (A-PIC1 to A-PIC4), tests/aiaic_sell_kit_dom_suite.ts (A-S1 to A-S5), tests/aiaic_step_kit_dom_suite.ts (A-S7)"
     },
-    "places_crop_signals_onion_nashik_mh_mr.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_crop_signals_onion_nashik_mh_mr.json",
-      "was_blob": "280d8077f6b24f0ae32f1f055fd0b1c31b26819f",
-      "now_blob": "7c03278c30ff6dad5f14e94c2c38c5a6f53e5063",
-      "leaves_moved": 7,
-      "where": [
-        "_recorded.at",
-        "answer.items"
-      ]
+    "crop_pictures_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_crop_pictures/crop_pictures_hi.json",
+      "blob": "6e526f3d1d44a1ecc915762dfe3164da91ea53bb",
+      "read_by": "tests/aiaic_crop_pictures_dom_suite.ts (A-PIC1, A-PIC3)"
     },
-    "places_income_risks_onion_nashik_mh_en.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_en.json",
-      "was_blob": "3a8bc6b67b6759889ff8f6eb9df0fb817f8fd2c8",
-      "now_blob": "3a3ed91c2f1cb327f935b81e4f9f28909fa15025",
-      "leaves_moved": 7,
-      "where": [
-        "_recorded.at",
-        "answer.groups"
-      ]
+    "her_sharing_before.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_sharing_before.json",
+      "blob": "8338b36de5dd66f558dc41f7bbb202b9a766d829",
+      "read_by": "tests/aiaic_sell_kit_dom_suite.ts (A-S3 to A-S5), tests/aiaic_sharing_dom_suite.ts (A-W)"
     },
-    "places_income_risks_onion_nashik_mh_hi.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_hi.json",
-      "was_blob": "0af50edcb2827dfaa3a7d23808eea9fba6ce508b",
-      "now_blob": "0ee0e2af2975aae963fe483cc727cdc6bc998893",
-      "leaves_moved": 7,
-      "where": [
-        "_recorded.at",
-        "answer.groups"
-      ]
+    "her_sharing_after_stop.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_sharing_after_stop.json",
+      "blob": "85dc37296ba773907648536a8aaa5d2611060cb7",
+      "read_by": "tests/aiaic_sharing_dom_suite.ts (A-W)"
     },
-    "places_income_risks_onion_nashik_mh_mr.json": {
-      "from": "aiaic-frontend/src/test/recorded/places_income_risks_onion_nashik_mh_mr.json",
-      "was_blob": "4f44c312cab93430ee95499f6f919df6ebdb61aa",
-      "now_blob": "7f62791147cc292c209d14764c691135a65f2c27",
-      "leaves_moved": 7,
-      "where": [
-        "_recorded.at",
-        "answer.groups"
-      ]
+    "her_sharing_real_not_open_yet.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_sharing_real_not_open_yet.json",
+      "blob": "46a888812fbabef53842ec9370b5a7cef328ca1f",
+      "read_by": "tests/aiaic_sell_kit_dom_suite.ts (A-S3), tests/aiaic_sharing_dom_suite.ts (A-W)"
     },
-    "recording_manifest.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/recording_manifest.sample.json",
-      "was_blob": "c5e85990f43d68e45450a8de18b2dc4464a993a1",
-      "now_blob": "a301b4b93fd30f6f4beefc65a1b301fe7598c372",
-      "leaves_moved": 66,
-      "where": [
-        "asked_in_process.named_2026-12-27",
-        "asked_in_process.named_2026-12-27_at",
-        "asked_in_process.named_2026-12-28",
-        "asked_in_process.named_2026-12-28_2",
-        "asked_in_process.named_2026-12-28_2_at",
-        "asked_in_process.named_2026-12-28_at",
-        "files.storage_plan_cotton_dhar_en",
-        "files.storage_plan_cotton_dhar_hi",
-        "files.storage_plan_cotton_dhar_mr",
-        "files.storage_plan_groundnut_datia_en",
-        "files.storage_plan_groundnut_datia_hi",
-        "files.storage_plan_groundnut_datia_mr",
-        "files.storage_plan_mataki_sangli_en",
-        "files.storage_plan_mataki_sangli_hi",
-        "files.storage_plan_mataki_sangli_loan_30_en",
-        "files.storage_plan_mataki_sangli_loan_30_hi",
-        "files.storage_plan_mataki_sangli_loan_30_mr",
-        "files.storage_plan_mataki_sangli_loan_60_en",
-        "files.storage_plan_mataki_sangli_loan_60_hi",
-        "files.storage_plan_mataki_sangli_loan_60_mr"
-      ]
+    "her_photo_consent_given.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_consent_given.json",
+      "blob": "391351cf0adb324185a081e04a8fcb99bf723837",
+      "read_by": "tests/aiaic_sell_kit_dom_suite.ts (A-S3), tests/aiaic_sharing_dom_suite.ts (A-W)"
     },
-    "storage_plan_cotton_dhar_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_en.sample.json",
-      "was_blob": "91cc9a724f3f632ee9abb25b854b78414d72bf71",
-      "now_blob": "ddb932049b20c25ef036f652c054522506c70975",
-      "leaves_moved": 9,
-      "where": [
-        "card.price",
-        "card.sources"
-      ]
+    "her_photo_stopped.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_stopped.json",
+      "blob": "632246e60576eebeeeda2a3d92fa4555701e62e6",
+      "read_by": "tests/aiaic_sharing_dom_suite.ts (A-W), tests/aiaic_trade_integration_suite.ts (A-S6)"
     },
-    "storage_plan_cotton_dhar_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_hi.sample.json",
-      "was_blob": "ef0331c3b335e2d2fd17f2b4b05e42e26dc9fbc2",
-      "now_blob": "eabc192cd9374b7e9754b5ad4493a407a1337e29",
-      "leaves_moved": 9,
-      "where": [
-        "card.price",
-        "card.sources"
-      ]
+    "her_photo_added.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_added.json",
+      "blob": "4ab1fbf5e424767a8dfbe567710dceb7a6fc17cb",
+      "read_by": "tests/aiaic_sell_kit_dom_suite.ts (A-S3, A-S4)"
     },
-    "storage_plan_cotton_dhar_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_cotton_dhar_mr.sample.json",
-      "was_blob": "af2f35e9743e28c91131b06c6f62979da2dabe9c",
-      "now_blob": "ab91d6b04da3a4d06ea7d78b7329ecc00ac87584",
-      "leaves_moved": 9,
-      "where": [
-        "card.price",
-        "card.sources"
-      ]
+    "her_photo_refused_consent_needed.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_refused_consent_needed.json",
+      "blob": "b2f7d040c889eae1af82227e716c89722c71b967",
+      "read_by": "tests/aiaic_sell_kit_dom_suite.ts (A-S4)"
     },
-    "storage_plan_groundnut_datia_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_en.sample.json",
-      "was_blob": "497c79a2b4b695f7c18e45d6d8032af127be2a8e",
-      "now_blob": "6d2741ab644a7dd5dbc2fd8e6533554adad8943e",
-      "leaves_moved": 4,
-      "where": [
-        "card.price"
-      ]
+    "her_photo_refused_type.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_refused_type.json",
+      "blob": "79b8e30dd653d7a0bb8a0c776a1ac780d2f51632",
+      "read_by": "tests/aiaic_sell_kit_dom_suite.ts (A-S4)"
     },
-    "storage_plan_groundnut_datia_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_hi.sample.json",
-      "was_blob": "3735ca990d46e4f2cde11f87413d97bc3aaad7d8",
-      "now_blob": "1a3f635bc0cb62e09acdeeba87699a09973072e1",
-      "leaves_moved": 4,
-      "where": [
-        "card.price"
-      ]
+    "her_photo_refused_no_such_listing.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_refused_no_such_listing.json",
+      "blob": "607eec379fccd128efbad7a8f8d0fc7ac96b6ce2",
+      "read_by": "tests/aiaic_server_calls_suite.ts (A-SRV1)"
     },
-    "storage_plan_groundnut_datia_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_groundnut_datia_mr.sample.json",
-      "was_blob": "c348f522f2819f7b975eaacda1fe7993b33e7dbe",
-      "now_blob": "a87e71dd980571e5f60dd2c86d76cc11d11dd4ce",
-      "leaves_moved": 4,
-      "where": [
-        "card.price"
-      ]
+    "her_photo_removed.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_removed.json",
+      "blob": "d3553231c5c85f0b01073ac02920d633854021c7",
+      "read_by": "tests/aiaic_trade_integration_suite.ts (A-S6)"
     },
-    "storage_plan_mataki_sangli_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_en.sample.json",
-      "was_blob": "04af7f20de7913d7aadcf7ffd3c00392f84f0774",
-      "now_blob": "fa943169b0a28a3423d6c23aa85ae227397f2f61",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
+    "her_trade_photos.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_trade_photos.json",
+      "blob": "86834ba7bdc415c252c6e881600333ac2d074dd9",
+      "read_by": "tests/aiaic_trade_integration_suite.ts (A-S6), tests/aiaic_crop_pictures_dom_suite.ts (A-PIC2)"
     },
-    "storage_plan_mataki_sangli_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_hi.sample.json",
-      "was_blob": "f31545ed742f2c2f83cca2408c126b8aec79f853",
-      "now_blob": "56e37dd7e4212987761fe063d51aeee7c612d185",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
+    "her_trade_photo_waiting_check.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_trade_photo_waiting_check.json",
+      "blob": "d0f35317fcd9710467ab7409dc166b25090f5118",
+      "read_by": "tests/aiaic_trade_integration_suite.ts (A-S6)"
     },
-    "storage_plan_mataki_sangli_loan_30_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_en.sample.json",
-      "was_blob": "554102c3b9ff17d2f37d7ac0a9f1f8af1dd05c05",
-      "now_blob": "2cf3e246127bed118dd65fb8470adc23a6dd2020",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
+    "her_trade_after_stop.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_trade_after_stop.json",
+      "blob": "8637b2e2436214ac74b67c0d8f931dbc62184edf",
+      "read_by": "tests/aiaic_trade_integration_suite.ts (A-S6)"
     },
-    "storage_plan_mataki_sangli_loan_30_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_hi.sample.json",
-      "was_blob": "62dcc11876e038be694e7f280d0ddfd533a6af83",
-      "now_blob": "60bb96f9fba88e2d58da06dadb51667a4780df1a",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
+    "her_photo_file_headers.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_file_headers.json",
+      "blob": "e7af157c723b5a169c305b207e5924c51f31a362",
+      "read_by": "tests/aiaic_server_calls_suite.ts (A-SRV1)"
     },
-    "storage_plan_mataki_sangli_loan_30_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_30_mr.sample.json",
-      "was_blob": "d6eb130893d7db64221938b73a88d469e0353bbc",
-      "now_blob": "263081b1d8a0bf42823e2eaef8b8a147067b3bee",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_mataki_sangli_loan_60_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_en.sample.json",
-      "was_blob": "c9718061f6fcc95c48c9a086d783d30a0230fb5d",
-      "now_blob": "411e883ac739047c7319aee20eb3557fc8e3bee7",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_mataki_sangli_loan_60_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_hi.sample.json",
-      "was_blob": "36ef31df9f16279fc2fa99adc5173c0d9f393a8b",
-      "now_blob": "21d345106a39f2a849e54657ce270ada0deead49",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_mataki_sangli_loan_60_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_loan_60_mr.sample.json",
-      "was_blob": "9fc054092a88d405515d7b618288ffa94ed84369",
-      "now_blob": "8477f9cdd902aecd2129255e113a5ff31de32c60",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_mataki_sangli_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_mataki_sangli_mr.sample.json",
-      "was_blob": "f810cdb58d9c962ea34159905e47a8f4922c442e",
-      "now_blob": "9946abad605b001692d58f48877bee007c8fc374",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_onion_nashik_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_en.sample.json",
-      "was_blob": "7cd8940122f8c99fd85362d4a1ca724545377a02",
-      "now_blob": "bf0794b1ec20648ff43c616003183361bc11ee5d",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_onion_nashik_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_hi.sample.json",
-      "was_blob": "c4e181985e4cf41ee6232413e2d2242b26788717",
-      "now_blob": "100f5cb25a62e8376c3bf9309990383725480a3f",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_onion_nashik_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_onion_nashik_mr.sample.json",
-      "was_blob": "12600c822273bc9420386c6b19407aa912e383e9",
-      "now_blob": "515f34f3d409f59145bcecde70bde9e290b91ab4",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_soybean_nashik_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_en.sample.json",
-      "was_blob": "63defd14799d3a569b8055faa79674dcd32df7ce",
-      "now_blob": "4ffa825b0f11cf2377c684b8904c6037afb21ea8",
-      "leaves_moved": 9,
-      "where": [
-        "card.price",
-        "card.sources"
-      ]
-    },
-    "storage_plan_soybean_nashik_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_hi.sample.json",
-      "was_blob": "fa3ddab1c124a6850caa680f1118a87925665c7c",
-      "now_blob": "bfd83328d3db83d10d74dfc1c18ab46b395649bd",
-      "leaves_moved": 9,
-      "where": [
-        "card.price",
-        "card.sources"
-      ]
-    },
-    "storage_plan_soybean_nashik_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_soybean_nashik_mr.sample.json",
-      "was_blob": "e0fcb17db4f992210051244898853b351b10fd28",
-      "now_blob": "6f6b178ec72a935f0eccd93abdb87de230df4bb9",
-      "leaves_moved": 9,
-      "where": [
-        "card.price",
-        "card.sources"
-      ]
-    },
-    "storage_plan_tomato_nashik_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_en.sample.json",
-      "was_blob": "425605bb2fec4b86f3da44a5feb7d1c5ae7dbe1a",
-      "now_blob": "aada8c4edb27cdf2bafa145be78eebdddb27fccc",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_tomato_nashik_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_hi.sample.json",
-      "was_blob": "d760c4365179d3529b8f23e7520788a314f0bcb1",
-      "now_blob": "7a6672ac5de3239b134d62329c703e3248ff515d",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_tomato_nashik_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tomato_nashik_mr.sample.json",
-      "was_blob": "d172935d15c67b0d238fb45718e9e08ca2502f10",
-      "now_blob": "f28e264cedb3704d45d2cdecbd708aee88296e98",
-      "leaves_moved": 5,
-      "where": [
-        "card.price"
-      ]
-    },
-    "storage_plan_tur_akola_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_en.sample.json",
-      "was_blob": "b67df7aa1c7a4a3494562e1f93ee9816a12c7486",
-      "now_blob": "987fc956fd745a514f4938ef585d51d227781377",
-      "leaves_moved": 9,
-      "where": [
-        "card.price",
-        "card.sources"
-      ]
-    },
-    "storage_plan_tur_akola_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_hi.sample.json",
-      "was_blob": "0804d935a26f4f09da001fceaaf4033ebd0233ec",
-      "now_blob": "940bb902bdf11af6d8225e54fd82d6a5d967b7d7",
-      "leaves_moved": 9,
-      "where": [
-        "card.price",
-        "card.sources"
-      ]
-    },
-    "storage_plan_tur_akola_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_tur_akola_mr.sample.json",
-      "was_blob": "ef496b5c3f4f2fd7151fbee132b41fec33f36aec",
-      "now_blob": "675366ab56384738ca4a31904bed52e9ac956af0",
-      "leaves_moved": 9,
-      "where": [
-        "card.price",
-        "card.sources"
-      ]
-    },
-    "storage_plan_wheat_nashik_en.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_en.sample.json",
-      "was_blob": "d889cf8740abc62a5df3c252013301a0998e9146",
-      "now_blob": "fea40a06c6f21592df7d381bcd8453e5453228de",
-      "leaves_moved": 61,
-      "where": [
-        "card.price",
-        "card.sources",
-        "card.verdict",
-        "card.warehouses",
-        "indicators.[1]",
-        "indicators.[2]",
-        "prices.now"
-      ]
-    },
-    "storage_plan_wheat_nashik_hi.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_hi.sample.json",
-      "was_blob": "e0bdd9e49285f145fe8f07736fa65fb1b0316630",
-      "now_blob": "9d6e794b082eaa385ce6e18f92a948627cd4d6bb",
-      "leaves_moved": 61,
-      "where": [
-        "card.price",
-        "card.sources",
-        "card.verdict",
-        "card.warehouses",
-        "indicators.[1]",
-        "indicators.[2]",
-        "prices.now"
-      ]
-    },
-    "storage_plan_wheat_nashik_mr.sample.json": {
-      "from": "aiaic-frontend/src/test/recorded_storage_plan/storage_plan_wheat_nashik_mr.sample.json",
-      "was_blob": "8463d7b157454de627d11972614c2be0f821f4fc",
-      "now_blob": "a387957c20e868fb028c549f8e6283bbaf8b8c94",
-      "leaves_moved": 61,
-      "where": [
-        "card.price",
-        "card.sources",
-        "card.verdict",
-        "card.warehouses",
-        "indicators.[1]",
-        "indicators.[2]",
-        "prices.now"
-      ]
-    },
-    "view_brief_onion_nashik_mh_en.json": {
-      "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_en.json",
-      "was_blob": "8bd2209de3dc9bfa581b949f6ce81e47fa5ab4bb",
-      "now_blob": "65c611be3da51cbb7f9a035e8db11648da50a35d",
-      "leaves_moved": 21,
-      "where": [
-        "_recorded.at",
-        "answer.crop_indications",
-        "answer.do",
-        "answer.price",
-        "answer.verdicts"
-      ]
-    },
-    "view_brief_onion_nashik_mh_hi.json": {
-      "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_hi.json",
-      "was_blob": "e4681d1ba88d70ca29e3b2960bb72589be9476f5",
-      "now_blob": "02b856b310005ee8addd90bc3cfc4fe3e1e44185",
-      "leaves_moved": 21,
-      "where": [
-        "_recorded.at",
-        "answer.crop_indications",
-        "answer.do",
-        "answer.price",
-        "answer.verdicts"
-      ]
-    },
-    "view_brief_onion_nashik_mh_mr.json": {
-      "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_mr.json",
-      "was_blob": "3c050855167f27772c67d3441a0aa55b9fffd9a5",
-      "now_blob": "04810c28be4b64f2fc2671ee2728bad7f35ab6c7",
-      "leaves_moved": 21,
-      "where": [
-        "_recorded.at",
-        "answer.crop_indications",
-        "answer.do",
-        "answer.price",
-        "answer.verdicts"
-      ]
+    "photo_file_no_photo.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/photo_file_no_photo.json",
+      "blob": "1e641cddb2b048da912a474503894233458d119e",
+      "read_by": "tests/aiaic_server_calls_suite.ts (A-SRV1)"
     }
   },
-  "copied_new": {},
   "files": {
     "catalog_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded_catalog/catalog_mh_mr.json",
@@ -1147,6 +813,78 @@
     "view_brief_onion_nashik_mh_mr.json": {
       "from": "aiaic-frontend/src/test/recorded/view_brief_onion_nashik_mh_mr.json",
       "blob": "04810c28be4b64f2fc2671ee2728bad7f35ab6c7"
+    },
+    "crop_pictures_en.json": {
+      "from": "aiaic-frontend/src/test/recorded_crop_pictures/crop_pictures_en.json",
+      "blob": "689cd7e84445c4d6a25cd7f75780ed4caf0b1f1d"
+    },
+    "crop_pictures_mr.json": {
+      "from": "aiaic-frontend/src/test/recorded_crop_pictures/crop_pictures_mr.json",
+      "blob": "1fa2424bb665da894b96991460689e5737e183b0"
+    },
+    "crop_pictures_hi.json": {
+      "from": "aiaic-frontend/src/test/recorded_crop_pictures/crop_pictures_hi.json",
+      "blob": "6e526f3d1d44a1ecc915762dfe3164da91ea53bb"
+    },
+    "her_sharing_before.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_sharing_before.json",
+      "blob": "8338b36de5dd66f558dc41f7bbb202b9a766d829"
+    },
+    "her_sharing_after_stop.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_sharing_after_stop.json",
+      "blob": "85dc37296ba773907648536a8aaa5d2611060cb7"
+    },
+    "her_sharing_real_not_open_yet.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_sharing_real_not_open_yet.json",
+      "blob": "46a888812fbabef53842ec9370b5a7cef328ca1f"
+    },
+    "her_photo_consent_given.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_consent_given.json",
+      "blob": "391351cf0adb324185a081e04a8fcb99bf723837"
+    },
+    "her_photo_stopped.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_stopped.json",
+      "blob": "632246e60576eebeeeda2a3d92fa4555701e62e6"
+    },
+    "her_photo_added.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_added.json",
+      "blob": "4ab1fbf5e424767a8dfbe567710dceb7a6fc17cb"
+    },
+    "her_photo_refused_consent_needed.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_refused_consent_needed.json",
+      "blob": "b2f7d040c889eae1af82227e716c89722c71b967"
+    },
+    "her_photo_refused_type.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_refused_type.json",
+      "blob": "79b8e30dd653d7a0bb8a0c776a1ac780d2f51632"
+    },
+    "her_photo_refused_no_such_listing.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_refused_no_such_listing.json",
+      "blob": "607eec379fccd128efbad7a8f8d0fc7ac96b6ce2"
+    },
+    "her_photo_removed.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_removed.json",
+      "blob": "d3553231c5c85f0b01073ac02920d633854021c7"
+    },
+    "her_trade_photos.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_trade_photos.json",
+      "blob": "86834ba7bdc415c252c6e881600333ac2d074dd9"
+    },
+    "her_trade_photo_waiting_check.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_trade_photo_waiting_check.json",
+      "blob": "d0f35317fcd9710467ab7409dc166b25090f5118"
+    },
+    "her_trade_after_stop.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_trade_after_stop.json",
+      "blob": "8637b2e2436214ac74b67c0d8f931dbc62184edf"
+    },
+    "her_photo_file_headers.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/her_photo_file_headers.json",
+      "blob": "e7af157c723b5a169c305b207e5924c51f31a362"
+    },
+    "photo_file_no_photo.json": {
+      "from": "aiaic-frontend/src/test/recorded_listing_photos/photo_file_no_photo.json",
+      "blob": "1e641cddb2b048da912a474503894233458d119e"
     }
   },
   "not_copies": {

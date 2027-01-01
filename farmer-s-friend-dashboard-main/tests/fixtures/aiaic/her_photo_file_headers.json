@@ -1,0 +1,18 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_listing_photo_answers.py",
+  "route": "GET /farmer/trade/photos/{photo_id}/{w}",
+  "at": "2027-01-01T03:56:02+00:00",
+  "request": {},
+  "status": 200,
+  "headers": {
+   "content-type": "image/webp",
+   "cache-control": "private, no-store",
+   "vary": "Authorization, Origin",
+   "x-content-type-options": "nosniff"
+  },
+  "why": "her own photo file: the same headers",
+  "note": "A real answer of the real route on a *_test database, in a workspace of the recorder's own, with practice accounts and photos made by the recorder. Never edited by hand."
+ },
+ "bytes": 182
+}

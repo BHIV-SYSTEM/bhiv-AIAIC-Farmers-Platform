@@ -1,0 +1,3672 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_crop_picture_answers.py",
+  "route": "GET /crop-pictures",
+  "at": "2026-12-31T08:30:24+00:00",
+  "request": {
+   "lang": "hi"
+  },
+  "library_version": "69bb7133aeecc3612791acb97b4daae2b6e343e89d14343c91964fc529f4bc7f",
+  "headers": {
+   "cache-control": "public, max-age=3600"
+  },
+  "note": "A real answer of the real route on the committed crop picture library. Never edited by hand."
+ },
+ "answer": {
+  "version": "69bb7133aeecc3612791acb97b4daae2b6e343e89d14343c91964fc529f4bc7f",
+  "lang": "hi",
+  "pictures": {
+   "ajwan": {
+    "picture_id": "ajwan",
+    "avg_colour": "#8e96ac",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/ajwan.56dcfe7dc2.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/ajwan.4b51843c8f.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/ajwan.27c5fe414f.640.webp"
+     }
+    ]
+   },
+   "almond(badam)": {
+    "picture_id": "almond_badam",
+    "avg_colour": "#7f6753",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/almond_badam.44531d1833.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/almond_badam.c313bb6a3d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/almond_badam.e7dbaf659c.640.webp"
+     }
+    ]
+   },
+   "ambrette seed/muskmallow": {
+    "picture_id": "ambrette_seed_muskmallow",
+    "avg_colour": "#848381",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/ambrette_seed_muskmallow.640ee3882d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/ambrette_seed_muskmallow.1c4ca3294e.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/ambrette_seed_muskmallow.6d6b55adc6.640.webp"
+     }
+    ]
+   },
+   "amla(nelli kai)": {
+    "picture_id": "amla",
+    "avg_colour": "#b0a35c",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/amla.a8aa16b85c.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/amla.d8e0028b54.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/amla.8e803d31f3.640.webp"
+     }
+    ]
+   },
+   "apple": {
+    "picture_id": "apple",
+    "avg_colour": "#aa512e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/apple.b5f8a9b25c.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/apple.67e818817b.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/apple.bcbc23782e.640.webp"
+     }
+    ]
+   },
+   "arecanut(betelnut/supari)": {
+    "picture_id": "arecanut_supari",
+    "avg_colour": "#8d6d41",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/arecanut_supari.e7c4de298e.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/arecanut_supari.bcdb9ab055.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/arecanut_supari.4014d02d93.640.webp"
+     }
+    ]
+   },
+   "baby corn": {
+    "picture_id": "baby_corn",
+    "avg_colour": "#7d5b21",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/baby_corn.5e2c7a055f.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/baby_corn.b6723d3851.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/baby_corn.69c18b0f45.640.webp"
+     }
+    ]
+   },
+   "bajra": {
+    "picture_id": "bajra",
+    "avg_colour": "#51493e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/bajra.4c442f4c5a.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/bajra.de9d59c36b.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/bajra.8a0699f3be.640.webp"
+     }
+    ]
+   },
+   "banana": {
+    "picture_id": "banana",
+    "avg_colour": "#695915",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/banana.4efb6fa813.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/banana.b29e68a643.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/banana.c2991c4f6c.640.webp"
+     }
+    ]
+   },
+   "banana - green": {
+    "picture_id": "banana_raw",
+    "avg_colour": "#496a1c",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/banana_raw.46f8aab3d4.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/banana_raw.22d7dfea37.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/banana_raw.5f4f2767c4.640.webp"
+     }
+    ]
+   },
+   "barley(jau)": {
+    "picture_id": "barley",
+    "avg_colour": "#ebdac0",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/barley.f062035266.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/barley.0b15825246.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/barley.41ca66fd17.640.webp"
+     }
+    ]
+   },
+   "beans": {
+    "picture_id": "beans",
+    "avg_colour": "#979c89",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/beans.b5a5f161bc.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/beans.6069c2bcaf.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/beans.151d5c9b64.640.webp"
+     }
+    ]
+   },
+   "beetroot": {
+    "picture_id": "beetroot",
+    "avg_colour": "#894448",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/beetroot.197448a3e3.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/beetroot.1e3ddbeefd.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/beetroot.d0c38f7e48.640.webp"
+     }
+    ]
+   },
+   "behada": {
+    "picture_id": "behada",
+    "avg_colour": "#957e69",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/behada.7024b50496.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/behada.eac2d4505d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/behada.8cc978410b.640.webp"
+     }
+    ]
+   },
+   "bengal gram dal(chana dal)": {
+    "picture_id": "bengal_gram_dal_chana_dal",
+    "avg_colour": "#ac771c",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/bengal_gram_dal_chana_dal.9c29431530.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/bengal_gram_dal_chana_dal.5c753d7828.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/bengal_gram_dal_chana_dal.d5dfcc6259.640.webp"
+     }
+    ]
+   },
+   "bitter gourd": {
+    "picture_id": "bitter_gourd_karela",
+    "avg_colour": "#64824c",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/bitter_gourd_karela.a40942837e.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/bitter_gourd_karela.d92478ca4e.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/bitter_gourd_karela.906b36bd3a.640.webp"
+     }
+    ]
+   },
+   "black gram dal(urd dal)": {
+    "picture_id": "black_gram_dal_urd_dal",
+    "avg_colour": "#777576",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/black_gram_dal_urd_dal.14c8ffbcfb.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/black_gram_dal_urd_dal.cbe90998a0.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/black_gram_dal_urd_dal.4833ada10e.640.webp"
+     }
+    ]
+   },
+   "black gram(urd beans)(whole)": {
+    "picture_id": "black_gram_urad",
+    "avg_colour": "#86807a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/black_gram_urad.ef7101fae8.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/black_gram_urad.db0634d0c4.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/black_gram_urad.2b3f490017.640.webp"
+     }
+    ]
+   },
+   "black pepper": {
+    "picture_id": "black_pepper",
+    "avg_colour": "#897d5e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/black_pepper.47bd2fbbd5.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/black_pepper.3a70ef9d06.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/black_pepper.94aa31a767.640.webp"
+     }
+    ]
+   },
+   "bottle gourd": {
+    "picture_id": "bottle_gourd",
+    "avg_colour": "#4f5d2f",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/bottle_gourd.83251647b6.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/bottle_gourd.74485f3a3e.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/bottle_gourd.a552a898c4.640.webp"
+     }
+    ]
+   },
+   "brinjal": {
+    "picture_id": "brinjal",
+    "avg_colour": "#6e585c",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/brinjal.33240315be.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/brinjal.d780f4d8a3.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/brinjal.58a403118a.640.webp"
+     }
+    ]
+   },
+   "cabbage": {
+    "picture_id": "cabbage",
+    "avg_colour": "#7e845b",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cabbage.1e75c1e743.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cabbage.cddf0abbfc.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cabbage.4bf77e79e7.640.webp"
+     }
+    ]
+   },
+   "capsicum": {
+    "picture_id": "capsicum",
+    "avg_colour": "#3cb22a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/capsicum.f26cd5b57d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/capsicum.12c72f817f.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/capsicum.8efd21aa4d.640.webp"
+     }
+    ]
+   },
+   "cardamom": {
+    "picture_id": "cardamom",
+    "avg_colour": "#a89569",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cardamom.71537490d2.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cardamom.4c3e7657e6.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cardamom.fb5d01a10a.640.webp"
+     }
+    ]
+   },
+   "carrot": {
+    "picture_id": "carrot",
+    "avg_colour": "#703913",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/carrot.ad3bac48b2.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/carrot.344092260d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/carrot.146b91a41b.640.webp"
+     }
+    ]
+   },
+   "castor seed": {
+    "picture_id": "castor_seed",
+    "avg_colour": "#423345",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/castor_seed.57c0c575a4.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/castor_seed.6c3cb9821e.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/castor_seed.c26af929de.640.webp"
+     }
+    ]
+   },
+   "cauliflower": {
+    "picture_id": "cauliflower",
+    "avg_colour": "#6d693a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cauliflower.3d7ef16e78.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cauliflower.b7c401d97d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cauliflower.8ed7c3cf35.640.webp"
+     }
+    ]
+   },
+   "chiaseeds": {
+    "picture_id": "chiaseeds",
+    "avg_colour": "#7c6654",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/chiaseeds.f8d72796b4.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/chiaseeds.858f0ce6ea.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/chiaseeds.63c3f196bb.640.webp"
+     }
+    ]
+   },
+   "chikoos(sapota)": {
+    "picture_id": "sapota_chikoo",
+    "avg_colour": "#a1968b",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/sapota_chikoo.181395a8f6.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/sapota_chikoo.5555d6342a.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/sapota_chikoo.79d634f363.640.webp"
+     }
+    ]
+   },
+   "chili red": {
+    "picture_id": "red_chilli_dry",
+    "avg_colour": "#80564e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/red_chilli_dry.aaf19024e1.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/red_chilli_dry.24cd3ab387.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/red_chilli_dry.4b13de6c4a.640.webp"
+     }
+    ]
+   },
+   "chilli": {
+    "picture_id": "chilli",
+    "avg_colour": "#456224",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/chilli.23f58035b2.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/chilli.0c713ab0e5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/chilli.bda03150e4.640.webp"
+     }
+    ]
+   },
+   "chilly capsicum": {
+    "picture_id": "capsicum",
+    "avg_colour": "#3cb22a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/capsicum.f26cd5b57d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/capsicum.12c72f817f.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/capsicum.8efd21aa4d.640.webp"
+     }
+    ]
+   },
+   "cinamon(dalchini)": {
+    "picture_id": "cinamon_dalchini",
+    "avg_colour": "#70635d",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cinamon_dalchini.d52f6b94d5.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cinamon_dalchini.17f2c8db3d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cinamon_dalchini.dbb586e1dd.640.webp"
+     }
+    ]
+   },
+   "cluster beans": {
+    "picture_id": "cluster_beans_gavar",
+    "avg_colour": "#5a856a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cluster_beans_gavar.ee435b153d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cluster_beans_gavar.03238679e5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cluster_beans_gavar.e253e14ad0.640.webp"
+     }
+    ]
+   },
+   "coconut": {
+    "picture_id": "coconut",
+    "avg_colour": "#97737e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/coconut.57017f54f6.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/coconut.b92e9509bc.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/coconut.5d2f9e268d.640.webp"
+     }
+    ]
+   },
+   "colacasia": {
+    "picture_id": "colocasia_arbi",
+    "avg_colour": "#a78f86",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/colocasia_arbi.7d43d3eff4.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/colocasia_arbi.d187e67bad.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/colocasia_arbi.a7fc795bf1.640.webp"
+     }
+    ]
+   },
+   "coriander(leaves)": {
+    "picture_id": "coriander_leaves",
+    "avg_colour": "#72784f",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/coriander_leaves.ab7d5b705d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/coriander_leaves.42a2d2e687.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/coriander_leaves.8fc97bc2bf.640.webp"
+     }
+    ]
+   },
+   "corriander seed": {
+    "picture_id": "coriander_seed",
+    "avg_colour": "#bb8d58",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/coriander_seed.c979182045.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/coriander_seed.90c2d45098.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/coriander_seed.87268d1391.640.webp"
+     }
+    ]
+   },
+   "cotton": {
+    "picture_id": "cotton",
+    "avg_colour": "#7f7566",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cotton.9f9c0ef9a9.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cotton.099ac6f3ea.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cotton.a1d69ff27c.640.webp"
+     }
+    ]
+   },
+   "cowpea(lobia/karamani)": {
+    "picture_id": "cowpea_lobia",
+    "avg_colour": "#93918e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cowpea_lobia.544e97edd9.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cowpea_lobia.692a884873.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cowpea_lobia.b144a51d39.640.webp"
+     }
+    ]
+   },
+   "cucumbar(kheera)": {
+    "picture_id": "cucumber",
+    "avg_colour": "#bebfaf",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cucumber.0aa6585aa4.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cucumber.82b0196c9e.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cucumber.97f627c5a4.640.webp"
+     }
+    ]
+   },
+   "cummin seed(jeera)": {
+    "picture_id": "cummin_seed_jeera",
+    "avg_colour": "#9f9896",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cummin_seed_jeera.d94152807c.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cummin_seed_jeera.b58d913d07.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cummin_seed_jeera.d6a041f98f.640.webp"
+     }
+    ]
+   },
+   "dhawai flowers": {
+    "picture_id": "dhawai_flowers",
+    "avg_colour": "#5d392b",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/dhawai_flowers.02e0b2253c.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/dhawai_flowers.2177c66e6c.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/dhawai_flowers.c42fdb4ee8.640.webp"
+     }
+    ]
+   },
+   "drumstick": {
+    "picture_id": "drumstick_moringa",
+    "avg_colour": "#5a5b44",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/drumstick_moringa.5433e44b2a.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/drumstick_moringa.161f1dbdfb.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/drumstick_moringa.03255207d4.640.webp"
+     }
+    ]
+   },
+   "dry grapes": {
+    "picture_id": "raisins_dry_grapes",
+    "avg_colour": "#8c8562",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/raisins_dry_grapes.d755901c8f.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/raisins_dry_grapes.001ce3b551.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/raisins_dry_grapes.f67d073f18.640.webp"
+     }
+    ]
+   },
+   "french beans(frasbean)": {
+    "picture_id": "french_beans",
+    "avg_colour": "#819459",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/french_beans.e419987e06.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/french_beans.fc43f7f095.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/french_beans.46f90620fd.640.webp"
+     }
+    ]
+   },
+   "garlic": {
+    "picture_id": "garlic",
+    "avg_colour": "#aca27d",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/garlic.2742282134.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/garlic.4535fcff62.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/garlic.7ce8888f0a.640.webp"
+     }
+    ]
+   },
+   "ginger(dry)": {
+    "picture_id": "ginger_dry_sonth",
+    "avg_colour": "#6d4a33",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/ginger_dry_sonth.47ac7fa054.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/ginger_dry_sonth.a87508be8c.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/ginger_dry_sonth.b7c8468117.640.webp"
+     }
+    ]
+   },
+   "ginger(green)": {
+    "picture_id": "ginger_fresh",
+    "avg_colour": "#797373",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/ginger_fresh.683d83f8e5.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/ginger_fresh.4582e8caea.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/ginger_fresh.6ae4174aac.640.webp"
+     }
+    ]
+   },
+   "gram": {
+    "picture_id": "gram_chana",
+    "avg_colour": "#be4629",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/gram_chana.7148997650.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/gram_chana.8203d318ea.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/gram_chana.fd1717b89f.640.webp"
+     }
+    ]
+   },
+   "grape": {
+    "picture_id": "grapes",
+    "avg_colour": "#6c6d41",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/grapes.dbab665ff6.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/grapes.430a545554.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/grapes.e03dc138fb.640.webp"
+     }
+    ]
+   },
+   "green gram(moong)(whole)": {
+    "picture_id": "green_gram_moong",
+    "avg_colour": "#969961",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/green_gram_moong.8f4ee92516.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/green_gram_moong.4f72de39aa.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/green_gram_moong.01ea64a6c6.640.webp"
+     }
+    ]
+   },
+   "green peas": {
+    "picture_id": "green_peas",
+    "avg_colour": "#7d8257",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/green_peas.0016a54c16.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/green_peas.3b83c31ea5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/green_peas.a1d1552f42.640.webp"
+     }
+    ]
+   },
+   "ground nut seed": {
+    "picture_id": "groundnut",
+    "avg_colour": "#877b73",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/groundnut.779ecf68d8.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/groundnut.abd0d0fdc5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/groundnut.606464b95d.640.webp"
+     }
+    ]
+   },
+   "groundnut": {
+    "picture_id": "groundnut",
+    "avg_colour": "#877b73",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/groundnut.779ecf68d8.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/groundnut.abd0d0fdc5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/groundnut.606464b95d.640.webp"
+     }
+    ]
+   },
+   "guar": {
+    "picture_id": "cluster_beans_guar",
+    "avg_colour": "#5a856a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/cluster_beans_guar.ee435b153d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/cluster_beans_guar.03238679e5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/cluster_beans_guar.e253e14ad0.640.webp"
+     }
+    ]
+   },
+   "guava": {
+    "picture_id": "guava",
+    "avg_colour": "#536130",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/guava.5c9ad0e7a0.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/guava.cfbc13cf96.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/guava.4402830b8b.640.webp"
+     }
+    ]
+   },
+   "jowar": {
+    "picture_id": "jowar",
+    "avg_colour": "#bab09f",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/jowar.2a7fab231d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/jowar.1ca8a44ea4.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/jowar.4a3702f6f0.640.webp"
+     }
+    ]
+   },
+   "kabuli chana(chickpeas-white)": {
+    "picture_id": "kabuli_chana",
+    "avg_colour": "#a69984",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/kabuli_chana.f6ea734560.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/kabuli_chana.3bef3d7aad.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/kabuli_chana.77c376cfae.640.webp"
+     }
+    ]
+   },
+   "karbuja(musk melon)": {
+    "picture_id": "muskmelon",
+    "avg_colour": "#514e43",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/muskmelon.acf68167e2.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/muskmelon.dcd98a5cf0.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/muskmelon.2005a01bc3.640.webp"
+     }
+    ]
+   },
+   "kiwi fruit": {
+    "picture_id": "kiwi_fruit",
+    "avg_colour": "#575149",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/kiwi_fruit.b282cee89f.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/kiwi_fruit.a9a1b4199e.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/kiwi_fruit.9870d51293.640.webp"
+     }
+    ]
+   },
+   "ladies finger": {
+    "picture_id": "okra_bhindi",
+    "avg_colour": "#4e6a46",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/okra_bhindi.a8d497f33e.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/okra_bhindi.a46d20dc54.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/okra_bhindi.3f72eba524.640.webp"
+     }
+    ]
+   },
+   "lemon": {
+    "picture_id": "lemon",
+    "avg_colour": "#e2dbc7",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/lemon.d00cbd6705.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/lemon.bbe6cc38d8.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/lemon.149c2fbda5.640.webp"
+     }
+    ]
+   },
+   "lime": {
+    "picture_id": "lime",
+    "avg_colour": "#8d7f10",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/lime.17a18850e2.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/lime.8f5de09696.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/lime.fab09bfe04.640.webp"
+     }
+    ]
+   },
+   "little gourd(kundru)": {
+    "picture_id": "ivy_gourd_kundru",
+    "avg_colour": "#4e662e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/ivy_gourd_kundru.dbf3ce1126.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/ivy_gourd_kundru.61c1d41acc.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/ivy_gourd_kundru.5283f66e07.640.webp"
+     }
+    ]
+   },
+   "mahua": {
+    "picture_id": "mahua",
+    "avg_colour": "#cbbb64",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/mahua.8e685fad5a.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/mahua.ca35ae5565.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/mahua.890688cebf.640.webp"
+     }
+    ]
+   },
+   "maize": {
+    "picture_id": "maize",
+    "avg_colour": "#534738",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/maize.dbc5d17cc7.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/maize.c4e9a92204.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/maize.7bac6a26c1.640.webp"
+     }
+    ]
+   },
+   "mango(raw-ripe)": {
+    "picture_id": "mango",
+    "avg_colour": "#8a8b4e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/mango.1acb7c02f7.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/mango.584d7436fd.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/mango.f4e523153c.640.webp"
+     }
+    ]
+   },
+   "marigold(calcutta)": {
+    "picture_id": "marigold",
+    "avg_colour": "#756b4e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/marigold.ecb59e8c34.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/marigold.4b95653016.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/marigold.4f7c5cf301.640.webp"
+     }
+    ]
+   },
+   "masur dal": {
+    "picture_id": "masur_dal",
+    "avg_colour": "#99755a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/masur_dal.add969a4c1.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/masur_dal.f068deabcc.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/masur_dal.73c56af80d.640.webp"
+     }
+    ]
+   },
+   "methi seeds": {
+    "picture_id": "fenugreek_seeds_methi",
+    "avg_colour": "#9f8d82",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/fenugreek_seeds_methi.7b67d4fbef.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/fenugreek_seeds_methi.d64fef7a39.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/fenugreek_seeds_methi.9d4b766f2f.640.webp"
+     }
+    ]
+   },
+   "methi(leaves)": {
+    "picture_id": "fenugreek_leaves_methi",
+    "avg_colour": "#569942",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/fenugreek_leaves_methi.fff166ac04.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/fenugreek_leaves_methi.8c5236036d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/fenugreek_leaves_methi.e2ed158848.640.webp"
+     }
+    ]
+   },
+   "mint(pudina)": {
+    "picture_id": "mint_pudina",
+    "avg_colour": "#477344",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/mint_pudina.940bc8fd53.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/mint_pudina.81139634d9.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/mint_pudina.913e7b0ab7.640.webp"
+     }
+    ]
+   },
+   "moong": {
+    "picture_id": "green_gram_moong",
+    "avg_colour": "#969961",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/green_gram_moong.8f4ee92516.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/green_gram_moong.4f72de39aa.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/green_gram_moong.01ea64a6c6.640.webp"
+     }
+    ]
+   },
+   "mousambi(sweet lime)": {
+    "picture_id": "sweet_lime_mosambi",
+    "avg_colour": "#61842f",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/sweet_lime_mosambi.a8930a913d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/sweet_lime_mosambi.dbf7f5d5d7.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/sweet_lime_mosambi.ff22d4de22.640.webp"
+     }
+    ]
+   },
+   "muskmelon seeds": {
+    "picture_id": "muskmelon_seeds",
+    "avg_colour": "#9f968d",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/muskmelon_seeds.aeda0c16ad.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/muskmelon_seeds.513ff0a76f.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/muskmelon_seeds.ed15dbc799.640.webp"
+     }
+    ]
+   },
+   "mustard": {
+    "picture_id": "mustard",
+    "avg_colour": "#7d675e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/mustard.574226d98e.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/mustard.0caaf8f162.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/mustard.d3efe53aa0.640.webp"
+     }
+    ]
+   },
+   "nigella seeds": {
+    "picture_id": "nigella_seeds",
+    "avg_colour": "#bab9ba",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/nigella_seeds.8982e5ae27.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/nigella_seeds.bb34c2490d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/nigella_seeds.52b791aeef.640.webp"
+     }
+    ]
+   },
+   "niger seed(ramtil)": {
+    "picture_id": "niger_seed_ramtil",
+    "avg_colour": "#857a75",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/niger_seed_ramtil.df2d22bc0d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/niger_seed_ramtil.dd45bebebf.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/niger_seed_ramtil.c465e642d3.640.webp"
+     }
+    ]
+   },
+   "okra": {
+    "picture_id": "okra_bhindi",
+    "avg_colour": "#4e6a46",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/okra_bhindi.a8d497f33e.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/okra_bhindi.a46d20dc54.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/okra_bhindi.3f72eba524.640.webp"
+     }
+    ]
+   },
+   "onion": {
+    "picture_id": "onion",
+    "avg_colour": "#783034",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/onion.6bd8fabd62.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/onion.62496096d9.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/onion.48174719fd.640.webp"
+     }
+    ]
+   },
+   "onion green": {
+    "picture_id": "spring_onion",
+    "avg_colour": "#717238",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/spring_onion.8be9662a50.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/spring_onion.eaf939f716.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/spring_onion.6400a1841d.640.webp"
+     }
+    ]
+   },
+   "orange": {
+    "picture_id": "orange",
+    "avg_colour": "#d86d13",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/orange.827e2cac07.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/orange.cb3c7e1ed7.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/orange.9509ffe3d1.640.webp"
+     }
+    ]
+   },
+   "papaya": {
+    "picture_id": "papaya",
+    "avg_colour": "#81745f",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/papaya.0dcf59b9fe.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/papaya.0610dbcf0c.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/papaya.7999de68cc.640.webp"
+     }
+    ]
+   },
+   "pea pod/pea cod/हरी मटर": {
+    "picture_id": "green_peas",
+    "avg_colour": "#7d8257",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/green_peas.0016a54c16.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/green_peas.3b83c31ea5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/green_peas.a1d1552f42.640.webp"
+     }
+    ]
+   },
+   "pear(marasebu)": {
+    "picture_id": "pear_marasebu",
+    "avg_colour": "#877e5a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/pear_marasebu.9e53d0f7cf.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/pear_marasebu.b42982e140.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/pear_marasebu.dc8c45f0a2.640.webp"
+     }
+    ]
+   },
+   "peas wet": {
+    "picture_id": "green_peas",
+    "avg_colour": "#7d8257",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/green_peas.0016a54c16.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/green_peas.3b83c31ea5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/green_peas.a1d1552f42.640.webp"
+     }
+    ]
+   },
+   "pineapple": {
+    "picture_id": "pineapple",
+    "avg_colour": "#6f5735",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/pineapple.a3cd172199.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/pineapple.c191b4da38.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/pineapple.b2753d9590.640.webp"
+     }
+    ]
+   },
+   "pointed gourd(parval)": {
+    "picture_id": "pointed_gourd_parval",
+    "avg_colour": "#8d9f61",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/pointed_gourd_parval.fd93e67f84.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/pointed_gourd_parval.e5c53d5cb8.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/pointed_gourd_parval.209a0833ad.640.webp"
+     }
+    ]
+   },
+   "pomegranate": {
+    "picture_id": "pomegranate",
+    "avg_colour": "#954748",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/pomegranate.d204b1a39f.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/pomegranate.d1b232d4ac.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/pomegranate.5cbba12ee3.640.webp"
+     }
+    ]
+   },
+   "poppy seeds": {
+    "picture_id": "poppy_seeds",
+    "avg_colour": "#9d8f88",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/poppy_seeds.e23da93183.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/poppy_seeds.b2709201a4.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/poppy_seeds.f51c7b548f.640.webp"
+     }
+    ]
+   },
+   "potato": {
+    "picture_id": "potato",
+    "avg_colour": "#c48c52",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/potato.bcde4cdc0a.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/potato.a77fdf31b5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/potato.74d4416614.640.webp"
+     }
+    ]
+   },
+   "pumpkin": {
+    "picture_id": "pumpkin",
+    "avg_colour": "#bf8743",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/pumpkin.4eea5037b4.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/pumpkin.fa98b08848.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/pumpkin.76da3ac043.640.webp"
+     }
+    ]
+   },
+   "quinoa": {
+    "picture_id": "quinoa",
+    "avg_colour": "#b69c82",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/quinoa.412234b713.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/quinoa.d86d2086d3.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/quinoa.75ae270432.640.webp"
+     }
+    ]
+   },
+   "raddish": {
+    "picture_id": "radish",
+    "avg_colour": "#847143",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/radish.0ce894dc35.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/radish.b2b7136b78.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/radish.a49c0e34f3.640.webp"
+     }
+    ]
+   },
+   "ragi(finger millet)": {
+    "picture_id": "ragi_finger_millet",
+    "avg_colour": "#415a2c",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/ragi_finger_millet.981da4cade.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/ragi_finger_millet.52e6b4ede8.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/ragi_finger_millet.8c9039a577.640.webp"
+     }
+    ]
+   },
+   "ramphal": {
+    "picture_id": "ramphal",
+    "avg_colour": "#4d5b35",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/ramphal.c3a9d8e5ef.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/ramphal.beaef240e3.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/ramphal.4fe61e9d3e.640.webp"
+     }
+    ]
+   },
+   "rayee": {
+    "picture_id": "mustard_rai",
+    "avg_colour": "#847b7c",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/mustard_rai.b476858186.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/mustard_rai.8c8d82ac13.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/mustard_rai.9847dfd726.640.webp"
+     }
+    ]
+   },
+   "red gram split/arhar dal/tur dal": {
+    "picture_id": "red_gram_split_arhar_dal_tur_dal",
+    "avg_colour": "#9d866a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/red_gram_split_arhar_dal_tur_dal.679fa58b76.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/red_gram_split_arhar_dal_tur_dal.bbfdc097c5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/red_gram_split_arhar_dal_tur_dal.3759d75e02.640.webp"
+     }
+    ]
+   },
+   "rice": {
+    "picture_id": "rice_milled",
+    "avg_colour": "#726457",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/rice_milled.a5bb3b941a.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/rice_milled.bf074f82df.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/rice_milled.d5f3341317.640.webp"
+     }
+    ]
+   },
+   "ridgeguard(tori)": {
+    "picture_id": "ridge_gourd_turai",
+    "avg_colour": "#949e6b",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/ridge_gourd_turai.6ade56c274.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/ridge_gourd_turai.94d5a9251d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/ridge_gourd_turai.37036df005.640.webp"
+     }
+    ]
+   },
+   "round gourd": {
+    "picture_id": "round_gourd_tinda",
+    "avg_colour": "#758c4b",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/round_gourd_tinda.0daab98b51.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/round_gourd_tinda.94688811b4.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/round_gourd_tinda.139f8b42a0.640.webp"
+     }
+    ]
+   },
+   "safflower": {
+    "picture_id": "safflower",
+    "avg_colour": "#a69488",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/safflower.54f857a668.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/safflower.9bf9b05a24.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/safflower.d60613436b.640.webp"
+     }
+    ]
+   },
+   "seetapal": {
+    "picture_id": "custard_apple_sitaphal",
+    "avg_colour": "#707f45",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/custard_apple_sitaphal.e17ebc795e.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/custard_apple_sitaphal.39eb08f4ca.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/custard_apple_sitaphal.1acc2e109b.640.webp"
+     }
+    ]
+   },
+   "sesamum": {
+    "picture_id": "sesame_til",
+    "avg_colour": "#a9916e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/sesame_til.8b08838453.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/sesame_til.5ef2c388d9.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/sesame_til.14bd49d632.640.webp"
+     }
+    ]
+   },
+   "sesamum(sesame,gingelly,til)": {
+    "picture_id": "sesame_til",
+    "avg_colour": "#a9916e",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/sesame_til.8b08838453.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/sesame_til.5ef2c388d9.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/sesame_til.14bd49d632.640.webp"
+     }
+    ]
+   },
+   "snakeguard": {
+    "picture_id": "snake_gourd",
+    "avg_colour": "#68805f",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/snake_gourd.95c536514e.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/snake_gourd.b4da68a70f.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/snake_gourd.84c15fdedc.640.webp"
+     }
+    ]
+   },
+   "soanf": {
+    "picture_id": "soanf",
+    "avg_colour": "#b4b7b3",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/soanf.a972c2327d.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/soanf.0830d763da.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/soanf.43e14852df.640.webp"
+     }
+    ]
+   },
+   "soybean": {
+    "picture_id": "soybean",
+    "avg_colour": "#897581",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/soybean.966df5294b.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/soybean.dc2d855b10.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/soybean.2b5721f4bd.640.webp"
+     }
+    ]
+   },
+   "spinach": {
+    "picture_id": "spinach_palak",
+    "avg_colour": "#437c43",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/spinach_palak.a95a6b8da4.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/spinach_palak.d4f427b12d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/spinach_palak.e42b4a4316.640.webp"
+     }
+    ]
+   },
+   "sponge gourd": {
+    "picture_id": "sponge_gourd",
+    "avg_colour": "#3f6022",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/sponge_gourd.4b354cfd33.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/sponge_gourd.0ff7df8557.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/sponge_gourd.f942cf8dff.640.webp"
+     }
+    ]
+   },
+   "sugarcane": {
+    "picture_id": "sugarcane",
+    "avg_colour": "#827d7d",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/sugarcane.a480608c05.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/sugarcane.043f8e9902.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/sugarcane.41064c3654.640.webp"
+     }
+    ]
+   },
+   "sweet potato": {
+    "picture_id": "sweet_potato",
+    "avg_colour": "#94685c",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/sweet_potato.a8f6cf80e3.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/sweet_potato.513336ecd5.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/sweet_potato.2fd80c1a62.640.webp"
+     }
+    ]
+   },
+   "sweet pumpkin": {
+    "picture_id": "sweet_pumpkin",
+    "avg_colour": "#98641b",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/sweet_pumpkin.c7e45f73de.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/sweet_pumpkin.af3d1ec969.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/sweet_pumpkin.431f13e5d9.640.webp"
+     }
+    ]
+   },
+   "tamarind fruit": {
+    "picture_id": "tamarind",
+    "avg_colour": "#7c6a5d",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/tamarind.9b614ad880.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/tamarind.5101f9d41a.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/tamarind.44de633cbe.640.webp"
+     }
+    ]
+   },
+   "tender coconut": {
+    "picture_id": "tender_coconut",
+    "avg_colour": "#8b7d4a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/tender_coconut.91e0ff60fa.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/tender_coconut.f7bef74b4e.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/tender_coconut.b425e1c448.640.webp"
+     }
+    ]
+   },
+   "tinda": {
+    "picture_id": "round_gourd_tinda",
+    "avg_colour": "#758c4b",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/round_gourd_tinda.0daab98b51.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/round_gourd_tinda.94688811b4.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/round_gourd_tinda.139f8b42a0.640.webp"
+     }
+    ]
+   },
+   "tomato": {
+    "picture_id": "tomato",
+    "avg_colour": "#793637",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/tomato.8a67200778.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/tomato.f5da6a954a.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/tomato.8f83bbf193.640.webp"
+     }
+    ]
+   },
+   "turmeric": {
+    "picture_id": "turmeric",
+    "avg_colour": "#8b5c20",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/turmeric.e8d2c9ff76.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/turmeric.5177d7588d.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/turmeric.002f141564.640.webp"
+     }
+    ]
+   },
+   "urad": {
+    "picture_id": "black_gram_urad",
+    "avg_colour": "#86807a",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/black_gram_urad.ef7101fae8.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/black_gram_urad.db0634d0c4.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/black_gram_urad.2b3f490017.640.webp"
+     }
+    ]
+   },
+   "water chestnut": {
+    "picture_id": "water_chestnut_singhara",
+    "avg_colour": "#8a8061",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/water_chestnut_singhara.009a042e65.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/water_chestnut_singhara.d947d1bc3c.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/water_chestnut_singhara.c68e0ab113.640.webp"
+     }
+    ]
+   },
+   "water melon": {
+    "picture_id": "watermelon",
+    "avg_colour": "#748a64",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/watermelon.336aab033c.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/watermelon.ba2b5dec46.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/watermelon.6ae214eda8.640.webp"
+     }
+    ]
+   },
+   "wheat": {
+    "picture_id": "wheat",
+    "avg_colour": "#a1897d",
+    "files": [
+     {
+      "w": 160,
+      "h": 120,
+      "path": "/crop-pictures/files/wheat.2968343e91.160.webp"
+     },
+     {
+      "w": 320,
+      "h": 240,
+      "path": "/crop-pictures/files/wheat.64c9c3681f.320.webp"
+     },
+     {
+      "w": 640,
+      "h": 480,
+      "path": "/crop-pictures/files/wheat.ce67a997b2.640.webp"
+     }
+    ]
+   }
+  },
+  "none_held": [
+   "absinthe",
+   "akarkara",
+   "asalia",
+   "asgand",
+   "ashwagandha",
+   "asparagus",
+   "basil",
+   "cashewnuts",
+   "chena",
+   "cowpea(veg)",
+   "elephant yam(suran)/amorphophallus",
+   "gram raw(chholia)",
+   "green gram dal(moong dal)",
+   "gulli",
+   "isabgul(psyllium)",
+   "kodo millet(varagu)",
+   "kutki",
+   "lak(teora)",
+   "lentil",
+   "lentil(masur)(whole)",
+   "linseed",
+   "mataki",
+   "muesli",
+   "neem seed",
+   "nigella",
+   "paddy",
+   "paddy(common)",
+   "same/savi",
+   "taro (arvi) leaves",
+   "tur"
+  ],
+  "credits": [
+   {
+    "picture_id": "ajwan",
+    "title": "Trachyspermum ammi-1-xavier cottage-yercaud-salem-India.jpg",
+    "author": "Yercaud-elango",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Trachyspermum_ammi-1-xavier_cottage-yercaud-salem-India.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "almond_badam",
+    "title": "Almonds of india 1.jpg",
+    "author": "Swapnil.Karambelkar",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Almonds_of_india_1.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "ambrette_seed_muskmallow",
+    "title": "Fruits and seeds of Abelmoschus moschatus.jpg",
+    "author": "M108t",
+    "licence_name": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fruits_and_seeds_of_Abelmoschus_moschatus.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "amla",
+    "title": "Indian gooseberries (Phyllanthus emblica) in basket at market in Lucknow 01.jpg",
+    "author": "Gkm563",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Indian_gooseberries_(Phyllanthus_emblica)_in_basket_at_market_in_Lucknow_01.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "apple",
+    "title": "India - Koyambedu Market - Apples 01 (3986184795).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Apples_01_(3986184795).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "arecanut_supari",
+    "title": "Arcanut @ Betelnut.JPG",
+    "author": "Aruna at Malayalam Wikipedia",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Arcanut_@_Betelnut.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "baby_corn",
+    "title": "Baby corn 2.jpg",
+    "author": "missy",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Baby_corn_2.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "bajra",
+    "title": "Bajra.JPG",
+    "author": "Miansari66",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bajra.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "banana",
+    "title": "India - Koyambedu Market - Banana 02 (3986188141).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Banana_02_(3986188141).jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "banana_raw",
+    "title": "India - Koyambedu Market - Banana 01 (3986186559).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Banana_01_(3986186559).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "barley",
+    "title": "Barley Seeds.jpg",
+    "author": "Sanjay Acharya",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Barley_Seeds.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "beans",
+    "title": "Lablab purpureus fruit1 (10355202503).jpg",
+    "author": "Harry Rose from South West Rocks, Australia",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Lablab_purpureus_fruit1_(10355202503).jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "beetroot",
+    "title": "Juicy beet (5388041436).jpg",
+    "author": "pamsai, 200K views, thank you",
+    "licence_name": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Juicy_beet_(5388041436).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "behada",
+    "title": "Bahera (Terminalia bellirica) fruits.jpg",
+    "author": "Salil Kumar Mukherjee",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bahera_(Terminalia_bellirica)_fruits.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "bengal_gram_dal_chana_dal",
+    "title": "Bengal Gram Cicer arietinum JEG3355.jpg",
+    "author": "PJeganathan",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bengal_Gram_Cicer_arietinum_JEG3355.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "bitter_gourd_karela",
+    "title": "Bitter gourd at Hyderabad market.jpg",
+    "author": "Bhaskaranaidu",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bitter_gourd_at_Hyderabad_market.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "black_gram_dal_urd_dal",
+    "title": "உழுந்து 2.JPG",
+    "author": "AMALAN619",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:உழுந்து_2.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "black_gram_urad",
+    "title": "Urd beans.jpg",
+    "author": "(not named on the file page)",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Urd_beans.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "black_pepper",
+    "title": "Tellicherry Black Peppercorns.jpg",
+    "author": "Misterneedlemouse",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tellicherry_Black_Peppercorns.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "bottle_gourd",
+    "title": "India - Koyambedu Market - Gourds 01 (3986989108).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Gourds_01_(3986989108).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "brinjal",
+    "title": "Brinjals (violet) at Gara market, Srikakulam.jpg",
+    "author": "K.Venkataramana",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Brinjals_(violet)_at_Gara_market,_Srikakulam.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "cabbage",
+    "title": "India - Koyambedu Market - Cabbage 03 (3986948592).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Cabbage_03_(3986948592).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "capsicum",
+    "title": "Aesthetic bell peppers.jpg",
+    "author": "Thamizhpparithi Maari",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aesthetic_bell_peppers.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "cardamom",
+    "title": "Green Cardamom Pods.jpg",
+    "author": "Misterneedlemouse",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Green_Cardamom_Pods.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "carrot",
+    "title": "India - Koyambedu Market - Carrots 03 (3986950000).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Carrots_03_(3986950000).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "castor_seed",
+    "title": "Castor beans.jpg",
+    "author": "Unknown author Unknown author",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Castor_beans.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "cauliflower",
+    "title": "India - Koyambedu Market - Cauliflower 01 (3986199101).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Cauliflower_01_(3986199101).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "chiaseeds",
+    "title": "Chia Seeds macro 2.jpg",
+    "author": "Daniel Schwen",
+    "licence_name": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chia_Seeds_macro_2.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "chilli",
+    "title": "Capsicum - Kolkata 2011-04-12 2287.JPG",
+    "author": "Biswarup Ganguly",
+    "licence_name": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Capsicum_-_Kolkata_2011-04-12_2287.JPG",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "cinamon_dalchini",
+    "title": "Cinnamon sticks for sele, Old Kochi ,Kerala 2026-09-07.jpg",
+    "author": "Galib Tufan",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cinnamon_sticks_for_sele,_Old_Kochi_,Kerala_2026-09-07.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "cluster_beans_gavar",
+    "title": "Kothamara-002.jpg",
+    "author": "Caduser2003 at Malayalam Wikipedia",
+    "licence_name": "CC BY 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by/2.5",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kothamara-002.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "cluster_beans_guar",
+    "title": "Kothamara-002.jpg",
+    "author": "Caduser2003 at Malayalam Wikipedia",
+    "licence_name": "CC BY 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by/2.5",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kothamara-002.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "coconut",
+    "title": "Aesthetic Coconuts.jpg",
+    "author": "Thamizhpparithi Maari",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aesthetic_Coconuts.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "colocasia_arbi",
+    "title": "Arum (Indian Arum).jpg",
+    "author": "Maina Tudu",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Arum_(Indian_Arum).jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "coriander_leaves",
+    "title": "Coriander - Harbourside Market, Wellington, New Zealand - DSC09852.jpg",
+    "author": "Daderot",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Coriander_-_Harbourside_Market,_Wellington,_New_Zealand_-_DSC09852.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "coriander_seed",
+    "title": "Coriander whole.jpg",
+    "author": "Miansari66",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Coriander_whole.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "cotton",
+    "title": "COTTON open boll (48947824348).jpg",
+    "author": "Alabama Extension",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:COTTON_open_boll_(48947824348).jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "cowpea_lobia",
+    "title": "5 காராமணி-Vigna unguiculata.jpg",
+    "author": "Dr.S.Soundarapandian",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:5_காராமணி-Vigna_unguiculata.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "cucumber",
+    "title": "Bended cucumber.jpg",
+    "author": "Garitzko",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bended_cucumber.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "cummin_seed_jeera",
+    "title": "Cuminum cyminum-1-market-yercaud-salem-India.JPG",
+    "author": "Yercaud-elango",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cuminum_cyminum-1-market-yercaud-salem-India.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "custard_apple_sitaphal",
+    "title": "Annona squamosa (80730).jpg",
+    "author": "Dr. Chinchu C.",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Annona_squamosa_(80730).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "dhawai_flowers",
+    "title": "Woodfordia fruticosa P1140621 01.jpg",
+    "author": "Rohit Naniwadekar",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Woodfordia_fruticosa_P1140621_01.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "drumstick_moringa",
+    "title": "India - Koyambedu Market - Drumstick 06 (3986225505).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Drumstick_06_(3986225505).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "fenugreek_leaves_methi",
+    "title": "Aesthetic bunch of fenugreek greens.jpg",
+    "author": "Thamizhpparithi Maari",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aesthetic_bunch_of_fenugreek_greens.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "fenugreek_seeds_methi",
+    "title": "Fenugreek seeds(মেথি).JPG",
+    "author": "Atudu",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fenugreek_seeds(মেথি).JPG",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "french_beans",
+    "title": "Green beans in a pile.JPG",
+    "author": "Jeffery Martin",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Green_beans_in_a_pile.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "garlic",
+    "title": "A view of Garlic.jpg",
+    "author": "Parvathisri",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_view_of_Garlic.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "ginger_dry_sonth",
+    "title": "Dry Ginger 1.jpg",
+    "author": "Piyush Kothari",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dry_Ginger_1.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "ginger_fresh",
+    "title": "Ginger of Salem.jpg",
+    "author": "Thamizhpparithi Maari",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ginger_of_Salem.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "gram_chana",
+    "title": "Cicer arietinum - Kolkata 2003-10-31 00533.JPG",
+    "author": "Biswarup Ganguly",
+    "licence_name": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cicer_arietinum_-_Kolkata_2003-10-31_00533.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "grapes",
+    "title": "Fresh grapes.jpg",
+    "author": "Dr. Satish Upalkar",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fresh_grapes.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "green_gram_moong",
+    "title": "Pasulj mung.JPG",
+    "author": "Maduixa at Serbian Wikipedia",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pasulj_mung.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "green_peas",
+    "title": "A View of Green Peas.jpg",
+    "author": "Thamizhpparithi Maari",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_View_of_Green_Peas.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "groundnut",
+    "title": "Groundnut of Tamilnadu.jpg",
+    "author": "Thamizhpparithi Maari",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Groundnut_of_Tamilnadu.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "guava",
+    "title": "9th Malleshwaram Kadalekai Parishe, Bangalore (2025) 216.jpg",
+    "author": "Gpkp",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:9th_Malleshwaram_Kadalekai_Parishe,_Bangalore_(2025)_216.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "ivy_gourd_kundru",
+    "title": "Rythu Vegetables market, Hyderabad 04.jpg",
+    "author": "Rajasekhar1961",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rythu_Vegetables_market,_Hyderabad_04.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "jowar",
+    "title": "Millets of India for sale 03.jpg",
+    "author": "Rajasekhar1961",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Millets_of_India_for_sale_03.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "kabuli_chana",
+    "title": "Kabuli Chana.jpg",
+    "author": "Kuttykrishnan Photos",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kabuli_Chana.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "kiwi_fruit",
+    "title": "Actinidia deliciosa-1-yercaud-salem-India.jpg",
+    "author": "Yercaud-elango",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Actinidia_deliciosa-1-yercaud-salem-India.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "lemon",
+    "title": "Lemons on white.jpg",
+    "author": "Abhijit Tembhekar from Mumbai, INDIA",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Lemons_on_white.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "lime",
+    "title": "Limes Horticulture Agriculture product of India.jpg",
+    "author": "Sistak from Toyama-ken, Japan",
+    "licence_name": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Limes_Horticulture_Agriculture_product_of_India.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "mahua",
+    "title": "Madhuca longifolia var latifolia (Mahua) fruits Melghat Tiger Reserve Maharashtra 56 249.jpg",
+    "author": "Dr. Raju Kasambe",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Madhuca_longifolia_var_latifolia_(Mahua)_fruits_Melghat_Tiger_Reserve_Maharashtra_56_249.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "maize",
+    "title": "Corn grains.JPG",
+    "author": "Miansari66",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Corn_grains.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "mango",
+    "title": "Mango Langda Indian variety IMG 20230603 114803 (1).jpg",
+    "author": "Dr. Raju Kasambe",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mango_Langda_Indian_variety_IMG_20230603_114803_(1).jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "marigold",
+    "title": "(Tagetes erecta) Marigold flowers at Mudasarlova Park 03.JPG",
+    "author": "Adityamadhav83",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:(Tagetes_erecta)_Marigold_flowers_at_Mudasarlova_Park_03.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "masur_dal",
+    "title": "Red lentils.JPG",
+    "author": "No machine-readable author provided. Yuvalif assumed (based on copyright claims).",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Red_lentils.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "mint_pudina",
+    "title": "Fresh Mint leaves.jpg",
+    "author": "Mangosapiens",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fresh_Mint_leaves.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "muskmelon",
+    "title": "Cantaloupe cut and whole.jpg",
+    "author": "Atomicbre at English Wikipedia",
+    "licence_name": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cantaloupe_cut_and_whole.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "muskmelon_seeds",
+    "title": "Cucumis melo - Диня - Насінництво - Просушування насіння.jpg",
+    "author": "Zenon Sych",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cucumis_melo_-_Диня_-_Насінництво_-_Просушування_насіння.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "mustard",
+    "title": "Brown Mustard Seed (Close).jpg",
+    "author": "Dsaikia2015",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Brown_Mustard_Seed_(Close).jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "mustard_rai",
+    "title": "Mustard Seeds-1.jpg",
+    "author": "Sugeesh",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mustard_Seeds-1.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "nigella_seeds",
+    "title": "Czarnuszka - ziarna.jpg",
+    "author": "Schwarzkuemmel_samen.jpg : Kiwi42 . The original uploader was Kiwi42 at German Wikipedia .. Later version(s) were uploaded by EvaK at de.wikipedia . derivative work: Bobek",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Czarnuszka_-_ziarna.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "niger_seed_ramtil",
+    "title": "Guizotia abyssinica - Osaka Museum of Natural History - DSC07851.JPG",
+    "author": "Daderot",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Guizotia_abyssinica_-_Osaka_Museum_of_Natural_History_-_DSC07851.JPG",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "okra_bhindi",
+    "title": "Lady fingers at Gara market, Srikakulam.jpg",
+    "author": "K.Venkataramana",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Lady_fingers_at_Gara_market,_Srikakulam.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "onion",
+    "title": "India - Koyambedu Market - Onions 08 (3987045248).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Onions_08_(3987045248).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "orange",
+    "title": "Oranges at a market of West Bengal in morning.jpg",
+    "author": "Billjones94",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Oranges_at_a_market_of_West_Bengal_in_morning.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "papaya",
+    "title": "330Carica papaya seeds 01.jpg",
+    "author": "Judgefloro",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:330Carica_papaya_seeds_01.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "pear_marasebu",
+    "title": "Pear, പിയർപഴം.JPG",
+    "author": "കാക്കര",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pear,_പിയർപഴം.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "pineapple",
+    "title": "Mumbai (Bombay), RTW 2012 (8404833180).jpg",
+    "author": "Ana Raquel S. Hernandes from Sao Paulo, Brazil",
+    "licence_name": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mumbai_(Bombay),_RTW_2012_(8404833180).jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "pointed_gourd_parval",
+    "title": "Pointed gourds of Hooghly.jpg",
+    "author": "Billjones94",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pointed_gourds_of_Hooghly.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "pomegranate",
+    "title": "Indian Pomegranate fruits.jpg",
+    "author": "Davidindia",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Indian_Pomegranate_fruits.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "poppy_seeds",
+    "title": "2 poppies seeds.jpg",
+    "author": "keith ellwood",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2_poppies_seeds.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "potato",
+    "title": "Potato Bean Tomato Veg Stall Ooty Market Nilgiris Aug25 A7CR 07103.jpg",
+    "author": "Timothy A. Gonsalves",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Potato_Bean_Tomato_Veg_Stall_Ooty_Market_Nilgiris_Aug25_A7CR_07103.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "pumpkin",
+    "title": "Pumpkins found in Mangaluru.jpg",
+    "author": "Dishasshetty",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pumpkins_found_in_Mangaluru.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "quinoa",
+    "title": "Bolivian quinoa (1).jpg",
+    "author": "Fumikas Sagisavas",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bolivian_quinoa_(1).jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "radish",
+    "title": "India - Koyambedu Market - Radishes 01 (3986302317).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Radishes_01_(3986302317).jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "ragi_finger_millet",
+    "title": "Eleusine coracana (L.) Gaertn.jpg",
+    "author": "Shahid Nawaz Landge",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Eleusine_coracana_(L.)_Gaertn.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "raisins_dry_grapes",
+    "title": "Dried grapes.jpg",
+    "author": "Thamizhpparithi Maari",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dried_grapes.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "ramphal",
+    "title": "Annona reticulata 7.jpg",
+    "author": "Vengolis",
+    "licence_name": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Annona_reticulata_7.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "red_chilli_dry",
+    "title": "A aesthetic chilly.JPG",
+    "author": "Thamizhpparithi Maari",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_aesthetic_chilly.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "red_gram_split_arhar_dal_tur_dal",
+    "title": "Split pigeon peas.jpg",
+    "author": "BaluBFA12",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Split_pigeon_peas.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "rice_milled",
+    "title": "Tulaipanji rice at a Bengali household in India, photo taken on January 14, 2023.jpg",
+    "author": "Billjones94",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tulaipanji_rice_at_a_Bengali_household_in_India,_photo_taken_on_January_14,_2023.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "ridge_gourd_turai",
+    "title": "Beerakaayalu2.JPG",
+    "author": "Bhaskaranaidu",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Beerakaayalu2.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "round_gourd_tinda",
+    "title": "Tindas 2017 A1.jpg",
+    "author": "Fructibus",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tindas_2017_A1.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "safflower",
+    "title": "Carthamus tinctorius - Osaka Museum of Natural History - DSC07849.JPG",
+    "author": "Daderot",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Carthamus_tinctorius_-_Osaka_Museum_of_Natural_History_-_DSC07849.JPG",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "sapota_chikoo",
+    "title": "GNTsapota2.jpg",
+    "author": "Gpics at English Wikipedia",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_page": "https://commons.wikimedia.org/wiki/File:GNTsapota2.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "sesame_til",
+    "title": "Sesame seeds.JPG",
+    "author": "Jitender Kumar",
+    "licence_name": "Public domain",
+    "licence_url": null,
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sesame_seeds.JPG",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "snake_gourd",
+    "title": "Snake gourd 2.jpg",
+    "author": "Challiyan",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Snake_gourd_2.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "soanf",
+    "title": "Fennel Seeds - Kolkata 2011-11-15 7057.JPG",
+    "author": "Biswarup Ganguly",
+    "licence_name": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fennel_Seeds_-_Kolkata_2011-11-15_7057.JPG",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "soybean",
+    "title": "CSIRO ScienceImage 3272 Soybeans.jpg",
+    "author": "Amy Wilson, CSIRO",
+    "licence_name": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_3272_Soybeans.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "spinach_palak",
+    "title": "Palak 3.jpg",
+    "author": "Vijayanrajapuram",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Palak_3.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "sponge_gourd",
+    "title": "Luffa cylindrica (1426524877).jpg",
+    "author": "Dinesh Valke from Thane, India",
+    "licence_name": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Luffa_cylindrica_(1426524877).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "spring_onion",
+    "title": "6237Vegetables Fruits Baliuag Bulacan Philippines 18.jpg",
+    "author": "Judgefloro",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:6237Vegetables_Fruits_Baliuag_Bulacan_Philippines_18.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "sugarcane",
+    "title": "A image of Sugarcane cuts.JPG",
+    "author": "Thamizhpparithi Maari",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_image_of_Sugarcane_cuts.JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "sweet_lime_mosambi",
+    "title": "(Citrus limetta) Mosambi at a market in Seethammadhara.jpg",
+    "author": "Adityamadhav83",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:(Citrus_limetta)_Mosambi_at_a_market_in_Seethammadhara.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "sweet_potato",
+    "title": "Rythu Vegetables market, Hyderabad 17.jpg",
+    "author": "Rajasekhar1961",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rythu_Vegetables_market,_Hyderabad_17.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "sweet_pumpkin",
+    "title": "Cucurbita maxima x C. moschata (zapallo kabutia o japonés o grupo Tetsukabuto).JPG",
+    "author": "Patricia Zappia https://patoentusalsa.blogspot.com.ar/",
+    "licence_name": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cucurbita_maxima_x_C._moschata_(zapallo_kabutia_o_japonés_o_grupo_Tetsukabuto).JPG",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "tamarind",
+    "title": "Tamarind from a forest.jpg",
+    "author": "Krishna.p",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tamarind_from_a_forest.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "tender_coconut",
+    "title": "Coconuts, Andamans.jpg",
+    "author": "Vyacheslav Argenberg",
+    "licence_name": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Coconuts,_Andamans.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "tomato",
+    "title": "India - Koyambedu Market - Tomatoes 02 (3987058522).jpg",
+    "author": "McKay Savage from London, UK",
+    "licence_name": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:India_-_Koyambedu_Market_-_Tomatoes_02_(3987058522).jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "turmeric",
+    "title": "Rythu Vegetables market, Hyderabad 06.jpg",
+    "author": "Rajasekhar1961",
+    "licence_name": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rythu_Vegetables_market,_Hyderabad_06.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "water_chestnut_singhara",
+    "title": "Water caltrop 1.jpg",
+    "author": "Salil Kumar Mukherjee",
+    "licence_name": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Water_caltrop_1.jpg",
+    "changes": "cropped to 4:3 and resized to WebP"
+   },
+   {
+    "picture_id": "watermelon",
+    "title": "Juicy watermelons - panoramio.jpg",
+    "author": "rajaraman sundaram",
+    "licence_name": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Juicy_watermelons_-_panoramio.jpg",
+    "changes": "resized to WebP"
+   },
+   {
+    "picture_id": "wheat",
+    "title": "Wheatberries.jpg",
+    "author": "zandland",
+    "licence_name": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Wheatberries.jpg",
+    "changes": "resized to WebP"
+   }
+  ],
+  "marks": {
+   "sample": "नमूना चित्र",
+   "sample_legend": "नमूना चित्र दिखाता है कि फ़सल कैसी दिखती है; यह किसान की अपनी फ़सल नहीं है।",
+   "hers_to_others": "किसान की फ़ोटो",
+   "hers_to_her": "आपकी फ़ोटो",
+   "none_held": "चित्र उपलब्ध नहीं",
+   "credits_title": "चित्रों का श्रेय"
+  }
+ }
+}
