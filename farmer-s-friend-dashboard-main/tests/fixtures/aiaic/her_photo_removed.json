@@ -1,0 +1,22 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_listing_photo_answers.py",
+  "route": "DELETE /farmer/trade/listings/{listing_id}/photo",
+  "at": "2027-01-01T03:56:02+00:00",
+  "request": {},
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-store",
+   "vary": "Origin",
+   "x-content-type-options": "nosniff",
+   "idempotent-replay": "false"
+  },
+  "why": "her one lot's photo removed (Remove this photo); her consent kept",
+  "note": "A real answer of the real route on a *_test database, in a workspace of the recorder's own, with practice accounts and photos made by the recorder. Never edited by hand."
+ },
+ "answer": {
+  "listing_id": "lst_37eeea8b2bc4a85ea1f6",
+  "removed": true
+ }
+}

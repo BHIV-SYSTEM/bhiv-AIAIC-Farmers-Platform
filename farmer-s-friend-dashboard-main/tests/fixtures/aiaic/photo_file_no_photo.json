@@ -1,0 +1,25 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_listing_photo_answers.py",
+  "route": "GET /trade/photos/{photo_id}/{w}",
+  "at": "2027-01-01T03:56:02+00:00",
+  "request": {
+   "photo_id": "lph_00000000000000000000"
+  },
+  "status": 404,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "private, no-store",
+   "vary": "Authorization, Origin",
+   "x-content-type-options": "nosniff"
+  },
+  "why": "every refusal of a file: the one 404 no_photo, never stored",
+  "note": "A real answer of the real route on a *_test database, in a workspace of the recorder's own, with practice accounts and photos made by the recorder. Never edited by hand."
+ },
+ "answer": {
+  "detail": {
+   "reason_code": "no_photo",
+   "message": "No photo of that id can be shown to you."
+  }
+ }
+}

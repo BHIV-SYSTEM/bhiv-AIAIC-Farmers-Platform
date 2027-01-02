@@ -286,13 +286,15 @@ export function FieldError({
   );
 }
 
-/** One big choice (56 px), pressed when it is the one chosen: its colour, its mark and `aria-pressed`. */
+/** One big choice (56 px), pressed when it is the one chosen: its colour, its mark and `aria-pressed`. With a `picture`
+ *  (a crop's, push 13): the picture at its top, its mark under it, then the label, all in the one button. */
 export function ChoiceButton({
   label,
   pressed,
   onClick,
   testid,
   lang,
+  picture = null,
 }: {
   label: string;
   pressed: boolean;
@@ -301,7 +303,33 @@ export function ChoiceButton({
   /** the label's own language when it is not the page's (a name its source prints only in English, as WDRA's warehouse
    *  names): marked so, and never translated */
   lang?: string | undefined;
+  /** a crop's picture part (`CropPicture`), given only when it draws something */
+  picture?: ReactNode;
 }) {
+  if (picture)
+    return (
+      <button
+        type="button"
+        aria-pressed={pressed}
+        onClick={onClick}
+        data-testid={testid}
+        data-picture=""
+        className={cn(
+          "flex min-h-14 flex-col items-stretch gap-1.5 rounded-2xl border-2 p-2 text-left text-base font-bold transition-colors touch-manipulation sm:text-lg",
+          pressed
+            ? "border-primary bg-primary text-primary-foreground"
+            : "border-border bg-background text-foreground hover:bg-muted",
+        )}
+      >
+        {picture}
+        <span className="flex items-center justify-between gap-2 px-1.5">
+          <span className="min-w-0 break-words" lang={lang} translate={lang ? "no" : undefined}>
+            {label}
+          </span>
+          {pressed ? <Check aria-hidden className="size-5 shrink-0" /> : null}
+        </span>
+      </button>
+    );
   return (
     <button
       type="button"
@@ -335,7 +363,14 @@ export function ChoiceStep<T>({
   children = null,
 }: {
   label: string;
-  choices: readonly { value: T; label: string; testid?: string; lang?: string }[];
+  choices: readonly {
+    value: T;
+    label: string;
+    testid?: string;
+    lang?: string;
+    /** a crop's picture (push 13), only where one is drawn */
+    picture?: ReactNode;
+  }[];
   pressed: (value: T) => boolean;
   onChoose: (value: T) => void;
   testid?: string;
@@ -360,6 +395,7 @@ export function ChoiceStep<T>({
           onClick={() => void leave(() => onChoose(c.value))}
           testid={c.testid}
           lang={c.lang}
+          picture={c.picture ?? null}
         />
       ))}
       {children}

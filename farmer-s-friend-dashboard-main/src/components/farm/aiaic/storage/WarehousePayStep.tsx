@@ -5,6 +5,7 @@ import { ArrowRight, ChevronDown, Wallet } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { ProblemCard } from "@/components/farm/aiaic/AiaicBits";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
 import {
   BoxStep,
   CheckStep,
@@ -246,6 +247,14 @@ function PayBody({
         >
           {t("aiaic.wpay.not_open")}
         </p>
+      ) : null}
+      {/* the crop to store, as its sample picture beside its name (push 13, 2.4's A11), where warehouses follow: after
+          the practice line, which stays first; a step that says only its line draws none */}
+      {!got.fees_held && got.warehouses.length > 0 ? (
+        <div className="flex items-center gap-3" data-testid="store-wpay-crop">
+          <CropPicture crop={crop} size="header" testid="store-wpay-pic" />
+          <p className="min-w-0 break-words text-base font-bold text-foreground">{cropShown}</p>
+        </div>
       ) : null}
       {got.fees_held ? null : got.warehouses.length === 0 ? (
         <p className="text-base font-semibold text-foreground" data-testid="store-wpay-none">

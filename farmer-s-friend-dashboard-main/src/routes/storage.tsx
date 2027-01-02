@@ -39,6 +39,7 @@ import { problem, quintalWords } from "@/lib/aiaic-trade";
 import { getTripTalukas } from "@/lib/aiaic-trade.functions";
 import { loadFarm, saveFarm, sameName } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
 import { getPlacesCrops, getPlacesDistricts } from "@/lib/places.functions";
 
 /*
@@ -375,6 +376,13 @@ function StorageFlow() {
       ) : null}
       {step === "answer" && shown.show === "empty" ? (
         <PlanEmpty busy={plan.isFetching} onRetry={retry} advice={advice} />
+      ) : null}
+      {/* the answer's crop, as its sample picture, heading the answer (push 13) */}
+      {step === "answer" && answer ? (
+        <div className="flex items-center gap-3" data-testid="store-answer-crop">
+          <CropPicture crop={crop} size="header" priority testid="store-answer-pic" />
+          <p className="min-w-0 break-words text-base font-bold text-foreground">{cropLine}</p>
+        </div>
       ) : null}
       {step === "answer" && answer ? (
         <StorageAnswer

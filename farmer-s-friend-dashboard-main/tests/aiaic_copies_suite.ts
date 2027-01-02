@@ -13,6 +13,8 @@
  * - C3: every file of tests/fixtures/aiaic is a copy, one of her own recordings (named by its recorder's manifest), a
  *   file derived from one (said so), or a record; nothing else.
  * - C4: the folder's .gitattributes keeps byte for byte exactly the copies whose AIAIC blob holds CRLF.
+ * - C5 (push 13, A-PIC5): ONE LIBRARY, IN AIAIC: no crop picture file (a `.webp`) is anywhere in her tree, and the copies of
+ *   AIAIC's crop picture answers she reads (`crop_pictures_{en,mr,hi}.json`) are copies under her record, by blob id.
  *
  * WHAT IS READ: the copy record (tests/fixtures/aiaic/copied_from_aiaic.json), the files it names, her recordings'
  * manifests, the folder's .gitattributes; for C2 only, AIAIC's tree through git (no request leaves the machine).
@@ -238,6 +240,42 @@ test("C4 the folder's .gitattributes keeps byte for byte exactly the copies whos
   for (const name of named) {
     const raw = fs.readFileSync(path.join(FIXTURES, name));
     ok(raw.includes(Buffer.from("\r\n")), `${name}: its bytes hold CRLF, as AIAIC's blob does`);
+  }
+});
+
+test("C5 A-PIC5 one library, in AIAIC: no crop picture file (.webp) anywhere in her tree, and her copies of AIAIC's crop picture answers are copies under her record, by blob id", () => {
+  const root = path.join(HERE, "..", "..");
+  const found: string[] = [];
+  const walk = (dir: string): void => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (
+        e.name === "node_modules" ||
+        e.name === ".git" ||
+        e.name === ".output" ||
+        e.name === ".nitro"
+      )
+        continue;
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.webp$/i.test(e.name)) found.push(path.relative(root, p));
+    }
+  };
+  walk(root);
+  assert.deepEqual(found, [], "her tree holds no picture file: AIAIC serves its one library");
+  for (const lang of ["en", "mr", "hi"]) {
+    const name = `crop_pictures_${lang}.json`;
+    const copy = record.files[name];
+    ok(copy, `${name} is a copy under her record`);
+    assert.equal(
+      copy.from,
+      `aiaic-frontend/src/test/recorded_crop_pictures/${name}`,
+      `${name}: AIAIC's recording`,
+    );
+    assert.equal(blobId(storedBytes(name, copy)), copy.blob, `${name}: AIAIC's blob`);
+    ok(
+      name in (record.copied_new ?? {}) || !(name in record.copied_again),
+      `${name}: said as new, or equal already`,
+    );
   }
 });
 

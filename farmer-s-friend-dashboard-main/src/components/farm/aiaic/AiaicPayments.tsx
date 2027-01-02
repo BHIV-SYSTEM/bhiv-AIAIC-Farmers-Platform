@@ -18,6 +18,7 @@ import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { ModeChip, WithMine } from "./AiaicBits";
+import { CropPicture } from "./CropPicture";
 import { MyWarehousePayments } from "./WarehousePay";
 
 /** Her money across her sales, at a glance, then each sale's line (where AIAIC sends her money is given on her sale's
@@ -137,9 +138,19 @@ export function EachSale({ data }: { data: MineForScreen }) {
               className="space-y-1.5 rounded-3xl border-2 border-border bg-card p-4"
             >
               <div className="flex items-start justify-between gap-2">
-                <p className="min-w-0 break-words font-extrabold text-foreground">
-                  {cropName(data.cropNames, o.crop)} · {quintalWords(t, o.quantity_q)}
-                </p>
+                {/* the sale's picture (push 13): her photo of its lot where AIAIC says so, else the crop's sample */}
+                <div className="flex min-w-0 items-start gap-3">
+                  <CropPicture
+                    crop={o.crop}
+                    size="thumb"
+                    photo={o.photo ?? null}
+                    mark
+                    testid="payment-pic"
+                  />
+                  <p className="min-w-0 break-words font-extrabold text-foreground">
+                    {cropName(data.cropNames, o.crop)} · {quintalWords(t, o.quantity_q)}
+                  </p>
+                </div>
                 <p className="shrink-0 text-lg font-black text-foreground">
                   {rupees(o.amount_inr)}
                 </p>

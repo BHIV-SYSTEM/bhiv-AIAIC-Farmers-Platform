@@ -14,6 +14,7 @@ import {
 } from "react";
 
 import { useRaiseCrisis, usePress } from "@/lib/aiaic-crisis";
+import { useMySharing } from "@/lib/aiaic-hooks";
 import { plainNumber } from "@/lib/aiaic-heard";
 import { useMe } from "@/lib/aiaic-me";
 import { useScanBeforeRefusing } from "@/lib/aiaic-scan";
@@ -25,6 +26,7 @@ import {
   dayOf,
   districtName as districtNameOf,
   newPressKey,
+  photoChoice,
   pressKeyHolder,
   problem,
   quintalWords,
@@ -46,6 +48,7 @@ import {
   sellStillOpen,
   type SellAnswers,
 } from "@/lib/aiaic-today";
+import { dropCarriedPhoto, keepOnlyFor } from "@/lib/carried-photo";
 import { forgetSearches, readSearches, type Search } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import {
@@ -57,6 +60,18 @@ import {
 import { cn } from "@/lib/utils";
 
 import { Loading, ModeChip, ProblemCard, WithMine } from "./AiaicBits";
+import { CropPicture, SampleLegend, shownWith, useCropPictures } from "./CropPicture";
+import {
+  AddPhoto,
+  keepNotNow,
+  notNowRecently,
+  PhotoChoiceBlock,
+  SendingLine,
+  useCarriedEntry,
+  useCarriedPhoto,
+  useLotPhotoSender,
+  type ChoiceSaid,
+} from "./LotPhoto";
 import {
   BoxStep,
   CheckStep,
@@ -441,6 +456,24 @@ function SellForm({
   const [retry, setRetry] = useState(false);
   const [listed, setListed] = useState<string | null>(null);
   const [showTransport, setShowTransport] = useState(false);
+  // HER PHOTO WITH HER LOT (push 13): the photo carried from her identification for this crop (the page's memory only),
+  // or one she adds on the check step; "Don't add this one" leaves it off this lot. AIAIC's answer of her photo consent
+  // is read only once a photo of hers is on this sale, and decides whether it goes with her lot
+  const carriedNow = useCarriedPhoto(crop);
+  const carriedEntry = useCarriedEntry();
+  const [added, setAdded] = useState<string | null>(null);
+  const [skipped, setSkipped] = useState(false);
+  const photo = skipped ? null : (added ?? carriedNow);
+  const sharing = useMySharing(Boolean(photo));
+  const choice = sharing.data?.ok ? photoChoice(sharing.data.data) : null;
+  const photoNotice = sharing.data?.ok ? (sharing.data.data.photo_notice ?? null) : null;
+  const [choiceSaid, setChoiceSaid] = useState<ChoiceSaid>("none");
+  const [notNow, setNotNow] = useState(() => notNowRecently(who));
+  const sendsPhoto =
+    Boolean(photo) && choiceSaid !== "not_now" && (choiceSaid === "yes" || choice?.kind === "on");
+  const sender = useLotPhotoSender();
+  // the photo that went (or goes) with the listed lot, kept for its panel once the form's own photo is dropped
+  const [listedPhoto, setListedPhoto] = useState<string | null>(null);
 
   const districts = useQuery({
     queryKey: ["places-districts", estate, lang],
@@ -593,7 +626,13 @@ function SellForm({
     flow.hold("where");
   };
   const chooseCrop = (next: string) => {
-    if (next !== crop) priceAgain();
+    if (next !== crop) {
+      priceAgain();
+      // her photo is of the crop she confirmed: another crop chosen drops it (push 13)
+      keepOnlyFor(next);
+      setAdded(null);
+      setSkipped(false);
+    }
     setCrop(next);
     void flow.finish();
   };
@@ -665,6 +704,10 @@ function SellForm({
         setListed(r.data.listing_id);
         setAskBack(null);
         setPressKey(newPressKey());
+        // HER PHOTO GOES WITH HER LOT ONLY ON AIAIC'S YES (push 13): sent now, after the lot is listed; its failure is
+        // said on her lot with "Try again", never silent
+        setListedPhoto(sendsPhoto ? photo : null);
+        if (sendsPhoto && photo) void sender.send(r.data.listing_id, photo);
         if (mounted.current) flow.end();
       } else if (r.problem.code === "price_far_from_market" && !confirmed) {
         // AIAIC kept nothing and no key: the SAME press goes again once she says her price is right.
@@ -743,10 +786,35 @@ function SellForm({
           data-testid="sell-listed"
         >
           <DoneNote testid="sell-done" next={t("aiaic.sell.done")} />
-          <p className="text-base font-semibold text-foreground" data-testid="sell-listed-line">
-            {cropLabel} · {qty !== null ? quintalWords(t, qty) : ""} ·{" "}
-            {t("aiaic.lots.price", { price: rupees(price) })}
-          </p>
+          {/* her lot's picture (push 13): her photo once AIAIC kept it, hers in memory while it is on its way, else the
+              crop's sample; what happened to her photo said beside it, never silent */}
+          <div className="flex items-start gap-3" data-testid="sell-listed-picture">
+            <CropPicture
+              crop={crop}
+              size="thumb"
+              photo={sender.state.kind === "added" ? sender.state.photo : null}
+              carried={sender.state.kind === "sending" ? listedPhoto : null}
+              priority
+              testid="sell-listed-pic"
+            />
+            <div className="min-w-0 flex-1 space-y-1">
+              <p className="text-base font-semibold text-foreground" data-testid="sell-listed-line">
+                {cropLabel} · {qty !== null ? quintalWords(t, qty) : ""} ·{" "}
+                {t("aiaic.lots.price", { price: rupees(price) })}
+              </p>
+              {listedPhoto ? (
+                <SendingLine
+                  state={sender.state}
+                  onRetry={() => void sender.send(listed, listedPhoto)}
+                  testid="sell-photo-sending"
+                />
+              ) : (
+                <p className="text-sm text-muted-foreground" data-testid="sell-listed-sample">
+                  {t("aiaic.pic.line.sample")}
+                </p>
+              )}
+            </div>
+          </div>
           <div className="flex flex-col gap-2.5 sm:flex-row">
             <button
               type="button"
@@ -764,6 +832,11 @@ function SellForm({
                 setQtyText("");
                 setPrice(null);
                 setPriceTouched(false);
+                // another lot: no photo of the last one goes with it (she may add one)
+                setAdded(null);
+                setSkipped(false);
+                setListedPhoto(null);
+                sender.reset();
                 setListed(null);
               }}
               className="flex min-h-12 flex-1 items-center justify-center rounded-xl border-2 border-border bg-card px-4 text-base font-bold text-foreground"
@@ -860,6 +933,7 @@ function SellForm({
               firstPage={firstPage}
               chosen={crop}
               onChoose={chooseCrop}
+              carried={carriedEntry}
             />
           </>,
         )}
@@ -952,7 +1026,20 @@ function SellForm({
                 {
                   key: "crop",
                   label: t("aiaic.sell.crop"),
-                  value: cropLabel,
+                  // her photo or the crop's sample above its name (push 13)
+                  value: (
+                    <span className="flex flex-col gap-1.5">
+                      <CropPicture
+                        crop={crop}
+                        size="tile"
+                        carried={photo}
+                        priority
+                        className="max-w-[10rem]"
+                        testid="sell-check-pic"
+                      />
+                      <span>{cropLabel}</span>
+                    </span>
+                  ),
                   onChange: () => void flow.change("crop"),
                 },
                 {
@@ -991,6 +1078,53 @@ function SellForm({
                     : null
               }
             >
+              {/* HER PHOTO (push 13): her one choice once while AIAIC offers it, else where her photo goes; with none,
+                  "Add your photo" (optional: her sale lists without one) */}
+              <div className="space-y-2 px-1" data-testid="sell-photo">
+                {photo ? (
+                  <PhotoChoiceBlock
+                    choice={choice}
+                    notice={photoNotice}
+                    reading={sharing.isLoading}
+                    said={choiceSaid}
+                    notNow={notNow}
+                    onSaid={() => setChoiceSaid("yes")}
+                    onNotNow={() => {
+                      keepNotNow(who);
+                      setNotNow(true);
+                      setChoiceSaid("not_now");
+                    }}
+                    onDontAdd={() => {
+                      setSkipped(true);
+                      setAdded(null);
+                      dropCarriedPhoto();
+                    }}
+                  />
+                ) : (
+                  <>
+                    {skipped ? (
+                      <p
+                        className="text-sm font-semibold text-foreground"
+                        data-testid="sell-photo-left-off"
+                      >
+                        {t("aiaic.pic.dont_add_done")}
+                      </p>
+                    ) : (
+                      <p className="text-sm text-muted-foreground" data-testid="sell-photo-lead">
+                        {t("aiaic.pic.add_lead")}
+                      </p>
+                    )}
+                    <AddPhoto
+                      testid="sell-photo-add"
+                      label={t("aiaic.pic.add")}
+                      onPhoto={(p) => {
+                        setAdded(p);
+                        setSkipped(false);
+                      }}
+                    />
+                  </>
+                )}
+              </div>
               {changedTo ? (
                 <p
                   role="status"
@@ -1265,16 +1399,26 @@ function CropBody({
   firstPage,
   chosen,
   onChoose,
+  carried = null,
 }: {
   crops: ListRead<CropItem>;
   firstPage: readonly string[];
   chosen: string;
   onChoose: (crop: string) => void;
+  /** her carried photo and the crop it is of (push 13): drawn on that crop's button */
+  carried?: { crop: string; photo: string } | null;
 }) {
   const { t } = useI18n();
   const [all, setAll] = useState(false);
   const { first, more } = cropsOffered(crops.rows, firstPage, chosen);
   const shown = all ? [...first, ...more] : first;
+  // each crop's picture on its button (push 13): her carried photo on the crop she confirmed, else the crop's sample,
+  // else "No picture held"; none drawn while AIAIC's pictures are not read (the buttons as before)
+  const pics = useCropPictures();
+  const photoOf = (crop: string) => (carried && carried.crop === crop ? carried.photo : null);
+  const samples = shown.some(
+    (c) => shownWith(pics, c.crop, { carried: photoOf(c.crop) }).kind === "sample",
+  );
   return (
     <>
       <ListLine
@@ -1284,13 +1428,27 @@ function CropBody({
         empty={t("aiaic.store.crop.empty")}
         testid="sell-crops"
       />
+      {samples ? <SampleLegend testid="sell-crops-legend" /> : null}
       {shown.length ? (
         <ChoiceStep
           label={t("aiaic.sell.crop")}
-          choices={shown.map((c) => ({
+          choices={shown.map((c, i) => ({
             value: c.crop,
             label: c.name,
             testid: `sell-crop-${c.crop}`,
+            ...(shownWith(pics, c.crop, { carried: photoOf(c.crop) }).kind !== "nothing"
+              ? {
+                  picture: (
+                    <CropPicture
+                      crop={c.crop}
+                      size="tile"
+                      carried={photoOf(c.crop)}
+                      priority={i < 4}
+                      testid={`sell-crop-${c.crop}-pic`}
+                    />
+                  ),
+                }
+              : {}),
           }))}
           pressed={(c) => c === chosen}
           onChoose={onChoose}

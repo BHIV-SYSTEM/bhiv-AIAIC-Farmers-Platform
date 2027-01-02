@@ -1,0 +1,25 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_listing_photo_answers.py",
+  "route": "POST /farmer/trade/listings/{listing_id}/photo",
+  "at": "2027-01-01T03:56:02+00:00",
+  "request": {
+   "photo": "a GIF sent as photo.jpg"
+  },
+  "status": 415,
+  "headers": {
+   "content-type": "application/json",
+   "vary": "Origin",
+   "x-content-type-options": "nosniff"
+  },
+  "why": "a format not taken: 415 photo_type_not_taken, the format named",
+  "note": "A real answer of the real route on a *_test database, in a workspace of the recorder's own, with practice accounts and photos made by the recorder. Never edited by hand."
+ },
+ "answer": {
+  "detail": {
+   "reason_code": "photo_type_not_taken",
+   "message": "This kind of file is not taken: send a photo from the camera (JPEG, PNG or WebP). Nothing was kept.",
+   "kind": "GIF"
+  }
+ }
+}

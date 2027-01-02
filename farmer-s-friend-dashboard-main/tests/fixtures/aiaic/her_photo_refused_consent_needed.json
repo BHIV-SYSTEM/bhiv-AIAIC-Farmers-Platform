@@ -1,0 +1,61 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_listing_photo_answers.py",
+  "route": "POST /farmer/trade/listings/{listing_id}/photo",
+  "at": "2027-01-01T03:56:02+00:00",
+  "request": {
+   "photo": "a JPEG"
+  },
+  "status": 409,
+  "headers": {
+   "content-type": "application/json",
+   "vary": "Origin",
+   "x-content-type-options": "nosniff"
+  },
+  "why": "an upload before her yes: 409 photo_consent_needed, with the notice and why_not",
+  "note": "A real answer of the real route on a *_test database, in a workspace of the recorder's own, with practice accounts and photos made by the recorder. Never edited by hand."
+ },
+ "answer": {
+  "detail": {
+   "reason_code": "photo_consent_needed",
+   "message": "Say yes to showing your photos with your lots first: read the notice (it is in this answer, as `notice`), then send your choice. Nothing was kept.",
+   "notice": {
+    "version": "lpn-90f16087214e",
+    "en": [
+     "Show your crop photos with your lots: your choice",
+     "If you agree, AIAIC shows the photo you add of your crop with that lot, so that buyers see your crop.",
+     "Who sees it: you; AIAIC's staff, who look at each photo before buyers and partners see it while AIAIC's check is on; every buyer registered with AIAIC who looks at lots; the buyer of each offer and order made to you; and the partners AIAIC assigns to carry or handle your sale.",
+     "AIAIC never shows your phone number or your account, and never where the photo was taken: AIAIC removes the place and the camera's details, and keeps only smaller copies of the photo, never the photo you sent.",
+     "Saying no changes nothing else about your sales: buyers then see a sample picture of the crop.",
+     "To stop: press Stop here at any time. From then on no one sees your photos and AIAIC deletes them; a buyer who saw one before may remember it.",
+     "If you withdraw your consent to sell through AIAIC, or erase your account, this choice ends too and AIAIC deletes your photos.",
+     "How long: AIAIC keeps a photo while its lot is open, or sold and not yet delivered, and then for 30 days; then it deletes it.",
+     "Questions or a complaint: AIAIC grievance desk (test), grievance-test@example.invalid."
+    ],
+    "mr": [
+     "तुमच्या मालासोबत तुमच्या पिकाचे फोटो दाखवा: तुमची निवड",
+     "तुम्ही संमती दिल्यास, तुम्ही जोडलेला तुमच्या पिकाचा फोटो AIAIC त्या मालासोबत दाखवते, जेणेकरून खरेदीदारांना तुमचे पीक दिसेल.",
+     "कोण पाहतो: तुम्ही; AIAIC चे कर्मचारी, जे AIAIC ची तपासणी चालू असताना खरेदीदार व भागीदार पाहण्याआधी प्रत्येक फोटो पाहतात; माल पाहणारा AIAIC कडे नोंदणी केलेला प्रत्येक खरेदीदार; तुम्हाला आलेल्या प्रत्येक ऑफर व ऑर्डरचा खरेदीदार; आणि तुमचा माल वाहून नेण्यासाठी किंवा हाताळण्यासाठी AIAIC ने नेमलेले भागीदार.",
+     "AIAIC तुमचा फोन नंबर किंवा तुमचे खाते कधीही दाखवत नाही, आणि फोटो कुठे काढला तेही कधीही दाखवत नाही: AIAIC त्यातील ठिकाण आणि कॅमेऱ्याचे तपशील काढून टाकते, आणि फोटोच्या फक्त लहान प्रती ठेवते, तुम्ही पाठवलेला फोटो कधीही ठेवत नाही.",
+     "नकार दिल्यास तुमच्या विक्रीत दुसरे काहीही बदलत नाही: खरेदीदारांना मग पिकाचे नमुना चित्र दिसते.",
+     "थांबवण्यासाठी: इथे कधीही थांबवा दाबा. त्यानंतर तुमचे फोटो कोणालाही दिसत नाहीत आणि AIAIC ते पुसून टाकते; आधी ज्या खरेदीदाराने एखादा फोटो पाहिला, त्याच्या तो लक्षात राहू शकतो.",
+     "तुम्ही AIAIC मार्फत विक्री करण्याची तुमची संमती मागे घेतल्यास, किंवा तुमचे खाते पुसून टाकल्यास, ही निवडही संपते आणि AIAIC तुमचे फोटो पुसून टाकते.",
+     "किती काळ: माल विक्रीसाठी खुला असेपर्यंत, किंवा विकला गेला पण अजून पोहोचला नाही तोपर्यंत, आणि त्यानंतर 30 दिवस AIAIC फोटो ठेवते; मग तो पुसून टाकते.",
+     "प्रश्न किंवा तक्रार: AIAIC grievance desk (test), grievance-test@example.invalid."
+    ],
+    "hi": [
+     "अपने माल के साथ अपनी फ़सल की फ़ोटो दिखाएँ: आपकी पसंद",
+     "आपकी सहमति होने पर, आपकी जोड़ी हुई आपकी फ़सल की फ़ोटो AIAIC उस माल के साथ दिखाता है, ताकि खरीदारों को आपकी फ़सल दिखे।",
+     "कौन देखता है: आप; AIAIC के कर्मचारी, जो AIAIC की जाँच चालू रहने पर खरीदारों और साझेदारों के देखने से पहले हर फ़ोटो देखते हैं; माल देखने वाला AIAIC में पंजीकृत हर खरीदार; आपको मिले हर ऑफ़र और ऑर्डर का खरीदार; और आपका माल ढोने या सँभालने के लिए AIAIC द्वारा नियुक्त साझेदार।",
+     "AIAIC आपका फ़ोन नंबर या आपका खाता कभी नहीं दिखाता, और फ़ोटो कहाँ खींची गई यह भी कभी नहीं दिखाता: AIAIC उसमें से जगह और कैमरे का ब्योरा हटा देता है, और फ़ोटो की केवल छोटी प्रतियाँ रखता है, आपकी भेजी हुई फ़ोटो कभी नहीं रखता।",
+     "मना करने पर आपकी बिक्री में और कुछ नहीं बदलता: तब खरीदारों को फ़सल का नमूना चित्र दिखता है।",
+     "रोकने के लिए: यहाँ कभी भी रोकें दबाएँ। उसके बाद आपकी फ़ोटो किसी को नहीं दिखतीं और AIAIC उन्हें मिटा देता है; जिस खरीदार ने पहले कोई फ़ोटो देखी, उसे वह याद रह सकती है।",
+     "अगर आप AIAIC के ज़रिए बेचने की अपनी सहमति वापस लेते हैं, या अपना खाता मिटाते हैं, तो यह पसंद भी ख़त्म हो जाती है और AIAIC आपकी फ़ोटो मिटा देता है।",
+     "कितने समय तक: माल बिक्री के लिए खुला रहने तक, या बिक जाने पर पहुँचने तक, और उसके बाद 30 दिन तक AIAIC फ़ोटो रखता है; फिर उसे मिटा देता है।",
+     "प्रश्न या शिकायत: AIAIC grievance desk (test), grievance-test@example.invalid।"
+    ]
+   },
+   "why_not": null
+  }
+ }
+}

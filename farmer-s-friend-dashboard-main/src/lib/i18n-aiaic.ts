@@ -2257,6 +2257,89 @@ export const AIAIC_EN: Dict = {
   "aiaic.wpay.refused.cannot_cancel_paid":
     "The warehouse is already paid for this payment, so it cannot be cancelled here. Tell AIAIC's team on the Help tab.",
   "aiaic.wpay.refused.problem_kind_required": "Choose what the problem is.",
+  // PUSH 13 (1 Jan 2027): crop pictures, her own crop photo with her consent (reports/crop_images_2026-12-31/03_PLAN.md
+  // 2.5, 3.1 to 3.4). The marks are AIAIC's own served marks (GET /crop-pictures `marks`).
+  "aiaic.pic.sample": "Sample picture",
+  "aiaic.pic.sample_legend":
+    "A sample picture shows what the crop looks like; it is not your own crop.",
+  "aiaic.pic.yours": "Your photo",
+  "aiaic.pic.alt_yours": "Your photo of this crop",
+  "aiaic.pic.none_held": "No picture held",
+  "aiaic.pic.not_loaded": "The picture did not load",
+  "aiaic.pic.credits": "Picture credits ({n})",
+  "aiaic.pic.public_domain": "Public domain",
+  "aiaic.pic.author_unnamed": "(no author named on the picture's page)",
+  "aiaic.pic.change.resized": "made smaller",
+  "aiaic.pic.change.cropped": "cut to 4:3 and made smaller",
+  "aiaic.pic.add": "Add your photo",
+  "aiaic.pic.add_lead":
+    "If you like: a photo of your crop lets buyers see it. You can list without one.",
+  "aiaic.pic.q": "Show this photo with your lot so buyers see your crop?",
+  "aiaic.pic.yes": "Yes, show it",
+  "aiaic.pic.not_now": "Not now",
+  "aiaic.pic.what": "What this means",
+  "aiaic.pic.again":
+    "AIAIC's words about photos changed since you said yes: read them, and choose again.",
+  "aiaic.pic.not_now_done":
+    "Your lot will show a sample picture. This phone will not ask again for 30 days.",
+  "aiaic.pic.will_show": "Your photo will show with your lot.",
+  "aiaic.pic.dont_add": "Don't add this one",
+  "aiaic.pic.dont_add_done":
+    "This photo will not go with your lot: buyers will see a sample picture.",
+  "aiaic.pic.only_you": "Only you see this photo: it stays on your phone.",
+  "aiaic.pic.sending": "Adding your photo to your lot...",
+  "aiaic.pic.added": "Your photo was added to your lot.",
+  "aiaic.pic.failed":
+    "Your photo was not added to your lot. Your lot is listed, with a sample picture.",
+  "aiaic.pic.refused.photo_type_not_taken":
+    "This kind of photo cannot be used: take one with the camera button.",
+  "aiaic.pic.refused.photo_too_large":
+    "This photo is too large (more than 12 MB): take a new one with the camera button.",
+  "aiaic.pic.refused.photo_too_many_pixels":
+    "This photo is too large (more than 40 megapixels): take a new one with the camera button.",
+  "aiaic.pic.refused.photo_not_readable":
+    "This photo could not be read: take a new one with the camera button.",
+  "aiaic.pic.refused.photo_too_small":
+    "This photo is too small to show: take a new one with the camera button.",
+  "aiaic.pic.refused.photo_busy": "Many photos are being read right now: try again in a minute.",
+  "aiaic.pic.refused.photo_too_many":
+    "You have sent many photos in a short time: wait a few minutes, then try again.",
+  "aiaic.pic.refused.photo_consent_needed":
+    "Your yes to showing your photos is not in place now, so nothing was kept.",
+  "aiaic.pic.line.shown_both": "Buyers, and AIAIC's partners on your sale, see your photo.",
+  "aiaic.pic.line.shown_buyers": "Buyers see your photo.",
+  "aiaic.pic.line.shown_partners": "AIAIC's partners on your sale see your photo.",
+  "aiaic.pic.line.waiting": "Your photo is waiting for AIAIC's check before buyers see it.",
+  "aiaic.pic.line.team_only": "Only you and AIAIC's team see your photo now.",
+  "aiaic.pic.line.sample": "Buyers see a sample picture of the crop.",
+  "aiaic.pic.not_fit.shows_a_person":
+    "AIAIC's team took your photo off: it seems to show a person. You can add a photo of the crop alone.",
+  "aiaic.pic.not_fit.house_or_number":
+    "AIAIC's team took your photo off: it seems to show a house or a vehicle's number. You can add a photo of the crop alone.",
+  "aiaic.pic.not_fit.another_crop":
+    "AIAIC's team took your photo off: it seems to show another crop. You can add a photo of this lot's crop.",
+  "aiaic.pic.not_fit.not_clear":
+    "AIAIC's team took your photo off: the crop is not clear in it. You can add a clearer photo.",
+  "aiaic.pic.add_another": "Add another photo",
+  "aiaic.pic.remove": "Remove this photo",
+  "aiaic.pic.removed": "Your photo was removed from this lot. Buyers now see a sample picture.",
+  "aiaic.pic.stop": "Stop showing my photos",
+  "aiaic.pic.stopped":
+    "Your photos are no longer shown, and AIAIC deletes them. A buyer who saw one before may remember it.",
+  "aiaic.pic.on_phone_only": "Your photo from your crop check, held on this phone for this sale.",
+  "aiaic.share.photo.title": "Your crop photos with your lots",
+  "aiaic.share.photo.on": "Your crop photos: shown with your lots",
+  "aiaic.share.photo.off": "Your crop photos: not shown",
+  "aiaic.share.photo.how":
+    "You add a photo on your sell page; with your yes it shows with that lot.",
+  "aiaic.share.photo.q": "Show your crop photos with your lots?",
+  "aiaic.share.photo.yes": "Show my photos with my lots",
+  "aiaic.share.photo.done_on": "Your photos now show with your lots.",
+  "aiaic.share.photo.on_held": "You said yes, but your photos are not shown now:",
+  "aiaic.share.why.photo_switched_off":
+    "AIAIC's team has switched farmers' photos off for buyers and partners.",
+  "aiaic.share.why.photo_not_open_yet":
+    "Showing a farmer's photos is not open yet: AIAIC opens it once its words have been read by a lawyer and by native readers of Marathi and Hindi.",
 };
 
 export const AIAIC_MR: Dict = {
@@ -4481,6 +4564,87 @@ export const AIAIC_MR: Dict = {
   "aiaic.wpay.refused.cannot_cancel_paid":
     "या पैशांसाठी गोदामाला आधीच पैसे दिले आहेत, म्हणून इथे रद्द करता येत नाही. मदत टॅबवर AIAIC च्या टीमला सांगा.",
   "aiaic.wpay.refused.problem_kind_required": "अडचण कोणती ते निवडा.",
+  // PUSH 13 (1 Jan 2027): crop pictures and her own photo. Machine drafts for a native reader (D10); फोटो is a borrowed
+  // word (D10_borrowed_words_D2.md: छायाचित्र the native choice).
+  "aiaic.pic.sample": "नमुना चित्र",
+  "aiaic.pic.sample_legend": "नमुना चित्र पीक कसे दिसते ते दाखवते; ते तुमचे स्वतःचे पीक नाही.",
+  "aiaic.pic.yours": "तुमचा फोटो",
+  "aiaic.pic.alt_yours": "या पिकाचा तुमचा फोटो",
+  "aiaic.pic.none_held": "चित्र उपलब्ध नाही",
+  "aiaic.pic.not_loaded": "चित्र दिसले नाही",
+  "aiaic.pic.credits": "चित्रांचे श्रेय ({n})",
+  "aiaic.pic.public_domain": "सार्वजनिक मालकीचे",
+  "aiaic.pic.author_unnamed": "(चित्राच्या पानावर लेखकाचे नाव नाही)",
+  "aiaic.pic.change.resized": "आकार लहान केला",
+  "aiaic.pic.change.cropped": "4:3 मध्ये कापून आकार लहान केला",
+  "aiaic.pic.add": "तुमचा फोटो जोडा",
+  "aiaic.pic.add_lead":
+    "हवे असल्यास: तुमच्या पिकाचा फोटो खरेदीदारांना पीक दाखवतो. फोटोशिवायही माल विक्रीसाठी ठेवता येतो.",
+  "aiaic.pic.q": "हा फोटो तुमच्या मालासोबत दाखवायचा, म्हणजे खरेदीदारांना पीक दिसेल?",
+  "aiaic.pic.yes": "हो, दाखवा",
+  "aiaic.pic.not_now": "आत्ता नको",
+  "aiaic.pic.what": "याचा अर्थ काय",
+  "aiaic.pic.again":
+    "तुम्ही होय म्हटल्यानंतर फोटोबद्दलचे AIAIC चे शब्द बदलले: ते वाचा आणि पुन्हा निवडा.",
+  "aiaic.pic.not_now_done":
+    "तुमच्या मालासोबत नमुना चित्र दिसेल. हा फोन 30 दिवस पुन्हा विचारणार नाही.",
+  "aiaic.pic.will_show": "तुमचा फोटो तुमच्या मालासोबत दिसेल.",
+  "aiaic.pic.dont_add": "हा फोटो जोडू नका",
+  "aiaic.pic.dont_add_done": "हा फोटो तुमच्या मालासोबत जाणार नाही: खरेदीदारांना नमुना चित्र दिसेल.",
+  "aiaic.pic.only_you": "हा फोटो फक्त तुम्हाला दिसतो: तो तुमच्या फोनवरच राहतो.",
+  "aiaic.pic.sending": "तुमचा फोटो मालाला जोडत आहे...",
+  "aiaic.pic.added": "तुमचा फोटो मालाला जोडला.",
+  "aiaic.pic.failed":
+    "तुमचा फोटो मालाला जोडला गेला नाही. तुमचा माल नमुना चित्रासह विक्रीसाठी ठेवला आहे.",
+  "aiaic.pic.refused.photo_type_not_taken":
+    "या प्रकारचा फोटो वापरता येत नाही: कॅमेरा बटणाने फोटो काढा.",
+  "aiaic.pic.refused.photo_too_large":
+    "हा फोटो खूप मोठा आहे (12 एमबीपेक्षा जास्त): कॅमेरा बटणाने नवा फोटो काढा.",
+  "aiaic.pic.refused.photo_too_many_pixels":
+    "हा फोटो खूप मोठा आहे (40 मेगापिक्सेलपेक्षा जास्त): कॅमेरा बटणाने नवा फोटो काढा.",
+  "aiaic.pic.refused.photo_not_readable": "हा फोटो वाचता आला नाही: कॅमेरा बटणाने नवा फोटो काढा.",
+  "aiaic.pic.refused.photo_too_small":
+    "हा फोटो दाखवण्यासाठी खूप लहान आहे: कॅमेरा बटणाने नवा फोटो काढा.",
+  "aiaic.pic.refused.photo_busy": "आत्ता खूप फोटो वाचले जात आहेत: एका मिनिटाने पुन्हा प्रयत्न करा.",
+  "aiaic.pic.refused.photo_too_many":
+    "तुम्ही थोड्या वेळात खूप फोटो पाठवले आहेत: काही मिनिटे थांबा, मग पुन्हा प्रयत्न करा.",
+  "aiaic.pic.refused.photo_consent_needed":
+    "फोटो दाखवण्यासाठी तुमचे होय आत्ता नोंदलेले नाही, म्हणून काहीही ठेवले नाही.",
+  "aiaic.pic.line.shown_both":
+    "खरेदीदारांना, आणि तुमच्या विक्रीवरील AIAIC च्या भागीदारांना, तुमचा फोटो दिसतो.",
+  "aiaic.pic.line.shown_buyers": "खरेदीदारांना तुमचा फोटो दिसतो.",
+  "aiaic.pic.line.shown_partners": "तुमच्या विक्रीवरील AIAIC च्या भागीदारांना तुमचा फोटो दिसतो.",
+  "aiaic.pic.line.waiting": "खरेदीदारांना दिसण्याआधी तुमचा फोटो AIAIC च्या तपासणीची वाट पाहत आहे.",
+  "aiaic.pic.line.team_only": "तुमचा फोटो आत्ता फक्त तुम्हाला आणि AIAIC च्या टीमला दिसतो.",
+  "aiaic.pic.line.sample": "खरेदीदारांना पिकाचे नमुना चित्र दिसते.",
+  "aiaic.pic.not_fit.shows_a_person":
+    "AIAIC च्या टीमने तुमचा फोटो काढला: त्यात एखादी व्यक्ती दिसते असे वाटते. फक्त पिकाचा फोटो तुम्ही जोडू शकता.",
+  "aiaic.pic.not_fit.house_or_number":
+    "AIAIC च्या टीमने तुमचा फोटो काढला: त्यात घर किंवा वाहनाचा क्रमांक दिसतो असे वाटते. फक्त पिकाचा फोटो तुम्ही जोडू शकता.",
+  "aiaic.pic.not_fit.another_crop":
+    "AIAIC च्या टीमने तुमचा फोटो काढला: त्यात दुसरे पीक दिसते असे वाटते. या मालाच्या पिकाचा फोटो तुम्ही जोडू शकता.",
+  "aiaic.pic.not_fit.not_clear":
+    "AIAIC च्या टीमने तुमचा फोटो काढला: त्यात पीक स्पष्ट दिसत नाही. अधिक स्पष्ट फोटो तुम्ही जोडू शकता.",
+  "aiaic.pic.add_another": "दुसरा फोटो जोडा",
+  "aiaic.pic.remove": "हा फोटो काढा",
+  "aiaic.pic.removed": "तुमचा फोटो या मालावरून काढला. आता खरेदीदारांना नमुना चित्र दिसते.",
+  "aiaic.pic.stop": "माझे फोटो दाखवणे थांबवा",
+  "aiaic.pic.stopped":
+    "तुमचे फोटो आता दाखवले जात नाहीत, आणि AIAIC ते हटवते. आधी ज्या खरेदीदाराने एखादा पाहिला, त्याच्या तो लक्षात राहू शकतो.",
+  "aiaic.pic.on_phone_only": "पीक तपासणीतील तुमचा फोटो, या विक्रीसाठी या फोनवर ठेवलेला.",
+  "aiaic.share.photo.title": "तुमच्या मालासोबत तुमच्या पिकाचे फोटो",
+  "aiaic.share.photo.on": "तुमच्या पिकाचे फोटो: मालासोबत दाखवले जातात",
+  "aiaic.share.photo.off": "तुमच्या पिकाचे फोटो: दाखवले जात नाहीत",
+  "aiaic.share.photo.how":
+    "विक्रीच्या पानावर तुम्ही फोटो जोडता; तुमच्या होकाराने तो त्या मालासोबत दिसतो.",
+  "aiaic.share.photo.q": "तुमच्या पिकाचे फोटो मालासोबत दाखवायचे?",
+  "aiaic.share.photo.yes": "माझे फोटो माझ्या मालासोबत दाखवा",
+  "aiaic.share.photo.done_on": "तुमचे फोटो आता तुमच्या मालासोबत दिसतात.",
+  "aiaic.share.photo.on_held": "तुम्ही होय म्हटले, पण तुमचे फोटो आत्ता दाखवले जात नाहीत:",
+  "aiaic.share.why.photo_switched_off":
+    "AIAIC च्या टीमने खरेदीदार आणि भागीदारांसाठी शेतकऱ्यांचे फोटो बंद केले आहेत.",
+  "aiaic.share.why.photo_not_open_yet":
+    "शेतकऱ्याचे फोटो दाखवणे अजून सुरू झालेले नाही: वकील आणि मराठी व हिंदीचे मूळ वाचक यांनी हे शब्द वाचल्यावर AIAIC ते सुरू करते.",
 };
 
 export const AIAIC_HI: Dict = {
@@ -6692,4 +6856,87 @@ export const AIAIC_HI: Dict = {
   "aiaic.wpay.refused.cannot_cancel_paid":
     "इस भुगतान के लिए गोदाम को पहले ही भुगतान हो चुका है, इसलिए यहाँ रद्द नहीं हो सकता। मदद टैब पर AIAIC की टीम को बताएँ।",
   "aiaic.wpay.refused.problem_kind_required": "समस्या कौन-सी है, चुनें।",
+  // PUSH 13 (1 Jan 2027): crop pictures and her own photo. Machine drafts for a native reader (D10); फ़ोटो is a borrowed
+  // word (D10_borrowed_words_D2.md: तस्वीर or छायाचित्र the native choice).
+  "aiaic.pic.sample": "नमूना चित्र",
+  "aiaic.pic.sample_legend":
+    "नमूना चित्र दिखाता है कि फ़सल कैसी दिखती है; यह आपकी अपनी फ़सल नहीं है।",
+  "aiaic.pic.yours": "आपकी फ़ोटो",
+  "aiaic.pic.alt_yours": "इस फ़सल की आपकी फ़ोटो",
+  "aiaic.pic.none_held": "चित्र उपलब्ध नहीं",
+  "aiaic.pic.not_loaded": "चित्र नहीं दिखा",
+  "aiaic.pic.credits": "चित्रों का श्रेय ({n})",
+  "aiaic.pic.public_domain": "सार्वजनिक क्षेत्र",
+  "aiaic.pic.author_unnamed": "(चित्र के पन्ने पर लेखक का नाम नहीं)",
+  "aiaic.pic.change.resized": "आकार छोटा किया",
+  "aiaic.pic.change.cropped": "4:3 में काटकर आकार छोटा किया",
+  "aiaic.pic.add": "अपनी फ़ोटो जोड़ें",
+  "aiaic.pic.add_lead":
+    "चाहें तो: आपकी फ़सल की फ़ोटो खरीदारों को फ़सल दिखाती है। फ़ोटो के बिना भी माल बिक्री के लिए रखा जा सकता है।",
+  "aiaic.pic.q": "यह फ़ोटो आपके माल के साथ दिखाएँ, ताकि खरीदारों को फ़सल दिखे?",
+  "aiaic.pic.yes": "हाँ, दिखाएँ",
+  "aiaic.pic.not_now": "अभी नहीं",
+  "aiaic.pic.what": "इसका मतलब क्या है",
+  "aiaic.pic.again":
+    "आपके हाँ कहने के बाद फ़ोटो के बारे में AIAIC के शब्द बदले हैं: उन्हें पढ़ें और फिर से चुनें।",
+  "aiaic.pic.not_now_done": "आपके माल के साथ नमूना चित्र दिखेगा। यह फ़ोन 30 दिन फिर नहीं पूछेगा।",
+  "aiaic.pic.will_show": "आपकी फ़ोटो आपके माल के साथ दिखेगी।",
+  "aiaic.pic.dont_add": "यह फ़ोटो न जोड़ें",
+  "aiaic.pic.dont_add_done": "यह फ़ोटो आपके माल के साथ नहीं जाएगी: खरीदारों को नमूना चित्र दिखेगा।",
+  "aiaic.pic.only_you": "यह फ़ोटो सिर्फ़ आपको दिखती है: यह आपके फ़ोन पर ही रहती है।",
+  "aiaic.pic.sending": "आपकी फ़ोटो माल में जोड़ी जा रही है...",
+  "aiaic.pic.added": "आपकी फ़ोटो माल में जुड़ गई।",
+  "aiaic.pic.failed":
+    "आपकी फ़ोटो माल में नहीं जुड़ी। आपका माल नमूना चित्र के साथ बिक्री के लिए रखा गया है।",
+  "aiaic.pic.refused.photo_type_not_taken":
+    "इस तरह की फ़ोटो इस्तेमाल नहीं हो सकती: कैमरा बटन से फ़ोटो लें।",
+  "aiaic.pic.refused.photo_too_large":
+    "यह फ़ोटो बहुत बड़ी है (12 एमबी से ज़्यादा): कैमरा बटन से नई फ़ोटो लें।",
+  "aiaic.pic.refused.photo_too_many_pixels":
+    "यह फ़ोटो बहुत बड़ी है (40 मेगापिक्सेल से ज़्यादा): कैमरा बटन से नई फ़ोटो लें।",
+  "aiaic.pic.refused.photo_not_readable": "यह फ़ोटो पढ़ी नहीं जा सकी: कैमरा बटन से नई फ़ोटो लें।",
+  "aiaic.pic.refused.photo_too_small":
+    "यह फ़ोटो दिखाने के लिए बहुत छोटी है: कैमरा बटन से नई फ़ोटो लें।",
+  "aiaic.pic.refused.photo_busy":
+    "अभी बहुत सारी फ़ोटो पढ़ी जा रही हैं: एक मिनट बाद फिर कोशिश करें।",
+  "aiaic.pic.refused.photo_too_many":
+    "आपने थोड़े समय में बहुत सारी फ़ोटो भेजी हैं: कुछ मिनट रुकें, फिर कोशिश करें।",
+  "aiaic.pic.refused.photo_consent_needed":
+    "फ़ोटो दिखाने के लिए आपकी हाँ अभी दर्ज नहीं है, इसलिए कुछ नहीं रखा गया।",
+  "aiaic.pic.line.shown_both":
+    "खरीदारों को, और आपकी बिक्री पर AIAIC के साझेदारों को, आपकी फ़ोटो दिखती है।",
+  "aiaic.pic.line.shown_buyers": "खरीदारों को आपकी फ़ोटो दिखती है।",
+  "aiaic.pic.line.shown_partners": "आपकी बिक्री पर AIAIC के साझेदारों को आपकी फ़ोटो दिखती है।",
+  "aiaic.pic.line.waiting":
+    "खरीदारों को दिखने से पहले आपकी फ़ोटो AIAIC की जाँच का इंतज़ार कर रही है।",
+  "aiaic.pic.line.team_only": "आपकी फ़ोटो अभी सिर्फ़ आपको और AIAIC की टीम को दिखती है।",
+  "aiaic.pic.line.sample": "खरीदारों को फ़सल का नमूना चित्र दिखता है।",
+  "aiaic.pic.not_fit.shows_a_person":
+    "AIAIC की टीम ने आपकी फ़ोटो हटाई: इसमें कोई व्यक्ति दिखता लगता है। आप सिर्फ़ फ़सल की फ़ोटो जोड़ सकते हैं।",
+  "aiaic.pic.not_fit.house_or_number":
+    "AIAIC की टीम ने आपकी फ़ोटो हटाई: इसमें घर या गाड़ी का नंबर दिखता लगता है। आप सिर्फ़ फ़सल की फ़ोटो जोड़ सकते हैं।",
+  "aiaic.pic.not_fit.another_crop":
+    "AIAIC की टीम ने आपकी फ़ोटो हटाई: इसमें दूसरी फ़सल दिखती लगती है। आप इस माल की फ़सल की फ़ोटो जोड़ सकते हैं।",
+  "aiaic.pic.not_fit.not_clear":
+    "AIAIC की टीम ने आपकी फ़ोटो हटाई: इसमें फ़सल साफ़ नहीं दिखती। आप ज़्यादा साफ़ फ़ोटो जोड़ सकते हैं।",
+  "aiaic.pic.add_another": "दूसरी फ़ोटो जोड़ें",
+  "aiaic.pic.remove": "यह फ़ोटो हटाएँ",
+  "aiaic.pic.removed": "आपकी फ़ोटो इस माल से हटाई गई। अब खरीदारों को नमूना चित्र दिखता है।",
+  "aiaic.pic.stop": "मेरी फ़ोटो दिखाना बंद करें",
+  "aiaic.pic.stopped":
+    "आपकी फ़ोटो अब नहीं दिखाई जातीं, और AIAIC उन्हें मिटाता है। जिस खरीदार ने कोई पहले देखी, उसे वह याद रह सकती है।",
+  "aiaic.pic.on_phone_only": "फ़सल जाँच की आपकी फ़ोटो, इस बिक्री के लिए इस फ़ोन पर रखी गई।",
+  "aiaic.share.photo.title": "आपके माल के साथ आपकी फ़सल की फ़ोटो",
+  "aiaic.share.photo.on": "आपकी फ़सल की फ़ोटो: माल के साथ दिखाई जाती हैं",
+  "aiaic.share.photo.off": "आपकी फ़सल की फ़ोटो: नहीं दिखाई जातीं",
+  "aiaic.share.photo.how":
+    "बिक्री के पन्ने पर आप फ़ोटो जोड़ते हैं; आपकी हाँ से वह उस माल के साथ दिखती है।",
+  "aiaic.share.photo.q": "अपनी फ़सल की फ़ोटो माल के साथ दिखाएँ?",
+  "aiaic.share.photo.yes": "मेरी फ़ोटो मेरे माल के साथ दिखाएँ",
+  "aiaic.share.photo.done_on": "आपकी फ़ोटो अब आपके माल के साथ दिखती हैं।",
+  "aiaic.share.photo.on_held": "आपने हाँ कहा, पर आपकी फ़ोटो अभी नहीं दिखाई जातीं:",
+  "aiaic.share.why.photo_switched_off":
+    "AIAIC की टीम ने खरीदारों और साझेदारों के लिए किसानों की फ़ोटो बंद की हैं।",
+  "aiaic.share.why.photo_not_open_yet":
+    "किसान की फ़ोटो दिखाना अभी शुरू नहीं हुआ है: वकील और मराठी व हिंदी के मूल पाठकों के ये शब्द पढ़ लेने पर AIAIC इसे शुरू करता है।",
 };

@@ -22,6 +22,8 @@ import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { ModeChip, ProblemCard, WithMine } from "./AiaicBits";
+import { CropPicture, PictureMark, usePictureShown } from "./CropPicture";
+import { LotPhotoLine } from "./LotPhoto";
 import { BuyersLookingCard } from "./BuyersLookingCard";
 import { GroupPlanCard } from "./GroupPlanCard";
 import { PooledLine } from "./PooledLine";
@@ -110,6 +112,9 @@ export function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
   const sold = Math.max(lot.quantity_q - lot.quantity_left_q, 0);
   const soldPct = lot.quantity_q > 0 ? Math.round((sold / lot.quantity_q) * 100) : 0;
   const openOffers = lot.offers.filter((o) => o.status === "open" && !o.expired).length;
+  // HER LOT'S PICTURE (push 13): her photo where AIAIC's answer says so, else the crop's sample (marked), else none held
+  const shown = usePictureShown(lot.crop, { photo: lot.photo ?? null });
+  const saysPhoto = "photo" in lot || "photo_not_fit" in lot;
 
   const stop = async () => {
     setBusy(true);
@@ -127,34 +132,58 @@ export function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
   return (
     <article className="rounded-3xl border-2 border-border bg-card p-4 shadow-sm sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className={cn(
-                "rounded-full px-2.5 py-0.5 text-xs font-extrabold",
-                lot.status === "open"
-                  ? "border border-primary/30 bg-success-soft text-foreground"
-                  : "bg-muted text-muted-foreground",
-              )}
-            >
-              {t(`aiaic.lots.status.${lot.status}`)}
-            </span>
-            {lot.synthetic ? <ModeChip kind="practice" /> : null}
-          </div>
-          {/* the crop opens the listing in full (push 4: "make them clickable which will lead to more details") */}
-          <h2 className="mt-1.5 break-words text-xl font-extrabold text-foreground">
+        <div className="flex min-w-0 items-start gap-3">
+          {shown.kind !== "nothing" ? (
             <Link
               to="/listing/$listingId"
               params={{ listingId: lot.listing_id }}
-              className="underline-offset-4 hover:underline"
+              tabIndex={-1}
+              aria-hidden
+              className="shrink-0"
             >
-              {cropName(data.cropNames, lot.crop)}
+              <CropPicture
+                crop={lot.crop}
+                size="thumb"
+                photo={lot.photo ?? null}
+                mark={false}
+                testid="lot-pic"
+              />
             </Link>
-          </h2>
-          <p className="flex items-center gap-1 text-xs text-muted-foreground">
-            <MapPin className="size-3.5" aria-hidden />
-            {districtName(data.districtNames, lot.district)}
-          </p>
+          ) : null}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span
+                className={cn(
+                  "rounded-full px-2.5 py-0.5 text-xs font-extrabold",
+                  lot.status === "open"
+                    ? "border border-primary/30 bg-success-soft text-foreground"
+                    : "bg-muted text-muted-foreground",
+                )}
+              >
+                {t(`aiaic.lots.status.${lot.status}`)}
+              </span>
+              {lot.synthetic ? <ModeChip kind="practice" /> : null}
+            </div>
+            {/* the crop opens the listing in full (push 4: "make them clickable which will lead to more details") */}
+            <h2 className="mt-1.5 break-words text-xl font-extrabold text-foreground">
+              <Link
+                to="/listing/$listingId"
+                params={{ listingId: lot.listing_id }}
+                className="underline-offset-4 hover:underline"
+              >
+                {cropName(data.cropNames, lot.crop)}
+              </Link>
+            </h2>
+            <p className="flex items-center gap-1 text-xs text-muted-foreground">
+              <MapPin className="size-3.5" aria-hidden />
+              {districtName(data.districtNames, lot.district)}
+            </p>
+            {shown.kind !== "nothing" ? (
+              <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                <PictureMark shown={shown} testid="lot-pic-mark" />
+              </div>
+            ) : null}
+          </div>
         </div>
         <div className="text-right">
           <p className="text-lg font-black text-foreground">
@@ -183,6 +212,24 @@ export function Lot({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
           })}
         </p>
       </div>
+      {/* what her lot says of its photo (push 13): who sees it, the team's check, or kindly why it was taken off; an open
+          lot with none: "Add your photo" on its page */}
+      {saysPhoto ? (
+        <div className="mt-2 space-y-1" data-testid="lot-photo">
+          <LotPhotoLine photo={lot.photo ?? null} notFit={lot.photo_not_fit ?? null} />
+          {!lot.photo && lot.status === "open" ? (
+            <Link
+              to="/listing/$listingId"
+              params={{ listingId: lot.listing_id }}
+              className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline"
+              data-testid="lot-photo-add"
+            >
+              {t(lot.photo_not_fit ? "aiaic.pic.add_another" : "aiaic.pic.add")}
+              <ChevronRight className="size-4" aria-hidden />
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
       {lot.pooled_in ? <PooledLine pooled={lot.pooled_in} /> : null}
       {lot.group_plan ? <GroupPlanCard plan={lot.group_plan} data={data} /> : null}
 

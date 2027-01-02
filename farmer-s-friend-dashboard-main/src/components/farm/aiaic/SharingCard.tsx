@@ -29,7 +29,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ChevronDown, Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
+import { Camera, ChevronDown, Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 import { useMySharing } from "@/lib/aiaic-hooks";
@@ -39,6 +39,7 @@ import {
   dayOf,
   fieldsNotHeld,
   nameChoice,
+  photoChoice,
   pressKeyHolder,
   pressed,
   SEES_NOW,
@@ -47,7 +48,7 @@ import {
   type MySharing,
   type XNotice,
 } from "@/lib/aiaic-trade";
-import { shareMyName } from "@/lib/aiaic-trade.functions";
+import { shareMyName, shareMyPhoto } from "@/lib/aiaic-trade.functions";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -418,8 +419,214 @@ export function SharingCard({ page = false }: { page?: boolean }) {
           </div>
         ) : null}
       </div>
+      {/* HER CROP PHOTOS WITH HER LOTS (push 13): AIAIC's photo row, its own notice and its one Stop */}
+      <PhotoRow data={data} />
     </>,
     choice.kind,
+  );
+}
+
+/**
+ * HER CROP PHOTOS WITH HER LOTS, HER SECOND CHOICE (push 13; AIAIC's contract 17ah): the row AIAIC sends for the field
+ * `photo`, drawn as her name's is: the verdict first; her yes after AIAIC's own photo notice in her language (its version
+ * and the language sent back); her Stop in one press, no version asked (AIAIC then deletes her photos); a press AIAIC
+ * holds shut stays reachable with AIAIC's reason (a real farmer before the owner's go-live, AIAIC's switches off, no
+ * grievance contact named). Nothing when AIAIC sends no photo row (an AIAIC without it). Only AIAIC's answer says on.
+ */
+function PhotoRow({ data }: { data: MySharing }) {
+  const { t, lang } = useI18n();
+  const shownIn: Lang = lang === "mr" || lang === "hi" ? lang : "en";
+  const qc = useQueryClient();
+  const fn = useServerFn(shareMyPhoto);
+  const hid = useId();
+  const [holder] = useState(() => pressKeyHolder());
+  const inFlight = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const [lost, setLost] = useState<boolean | null>(null);
+  const [said, setSaid] = useState<{ text: string | null; problem: AiaicProblem | null } | null>(
+    null,
+  );
+  const [noticeNow, setNoticeNow] = useState<XNotice | null>(null);
+  const choice = photoChoice(data);
+  if (choice.kind === "unknown") return null;
+  const notice = noticeNow ?? data.photo_notice ?? null;
+  const why = (code: string) =>
+    (SHARE_WHY_NOT as readonly string[]).includes(code) || code === "no_notice"
+      ? t(`aiaic.share.why.${code}`)
+      : t("aiaic.share.why.other");
+  const shown = choice.kind === "on";
+  const press = async (share: boolean) => {
+    if (inFlight.current) return;
+    if (share && !notice) return;
+    inFlight.current = true;
+    setBusy(true);
+    const key = holder.take();
+    holder.sent(key);
+    const body = share
+      ? {
+          key,
+          field: "photo" as const,
+          share: true,
+          notice_version: (notice as XNotice).version,
+          shown_in: shownIn,
+        }
+      : { key, field: "photo" as const, share: false };
+    const r = await pressed(() => fn({ data: body }));
+    holder.answered(key, r);
+    inFlight.current = false;
+    setBusy(false);
+    if (r.ok) {
+      setLost(null);
+      setNoticeNow(null);
+      setSaid({
+        text: t(r.data.shared ? "aiaic.share.photo.done_on" : "aiaic.pic.stopped"),
+        problem: null,
+      });
+      await qc.invalidateQueries({ queryKey: ["aiaic-sharing"] });
+      await qc.invalidateQueries({ queryKey: ["aiaic-mine"] });
+      return;
+    }
+    setLost(answerLanded(r) ? null : share);
+    if (r.problem.code === "unknown_notice_version") {
+      const newer = noticeFrom(r.problem.facts?.["notice"]);
+      if (newer) setNoticeNow(newer);
+      setSaid({ text: t("aiaic.share.changed_now"), problem: null });
+      return;
+    }
+    if (r.problem.code === "field_not_offered")
+      return setSaid({
+        text: why(
+          typeof r.problem.facts?.["why"] === "string" ? String(r.problem.facts["why"]) : "other",
+        ),
+        problem: null,
+      });
+    setSaid({ text: null, problem: r.problem });
+  };
+  let block: ReactNode;
+  if (choice.kind === "on")
+    block = (
+      <CheckStep
+        testid="aiaic-share-photo-stop"
+        parts={[
+          {
+            key: "photo",
+            label: t("aiaic.share.see"),
+            value: (
+              <span>
+                {t("aiaic.share.photo.on")}
+                {choice.since ? (
+                  <span className="block text-sm font-semibold text-muted-foreground">
+                    {t("aiaic.share.on_since", { day: dayOf(choice.since) })}
+                  </span>
+                ) : null}
+              </span>
+            ),
+          },
+        ]}
+        action={t("aiaic.pic.stop")}
+        onPress={() => void press(false)}
+        pending={busy}
+        retry={lost === false}
+      />
+    );
+  else if (choice.kind === "on_held")
+    block = (
+      <>
+        <p
+          className="text-base font-semibold text-foreground"
+          data-testid="aiaic-share-photo-on-held"
+        >
+          {t("aiaic.share.photo.on_held")} {why(choice.why)}
+        </p>
+        <CheckStep
+          testid="aiaic-share-photo-stop"
+          parts={[{ key: "photo", label: t("aiaic.share.see"), value: t("aiaic.share.photo.off") }]}
+          action={t("aiaic.pic.stop")}
+          onPress={() => void press(false)}
+          pending={busy}
+          retry={lost === false}
+        />
+      </>
+    );
+  else if (choice.kind === "ask" && notice)
+    block = (
+      <>
+        <h4 className="text-base font-extrabold text-foreground" data-testid="aiaic-share-photo-q">
+          {t("aiaic.share.photo.q")}
+        </h4>
+        {choice.again && !noticeNow ? (
+          <p className="text-base font-bold text-foreground" data-testid="aiaic-share-photo-again">
+            {t("aiaic.pic.again")}
+          </p>
+        ) : null}
+        <ShareNotice notice={notice} lang={shownIn} />
+        <CheckStep
+          testid="aiaic-share-photo-give"
+          parts={[
+            { key: "photo", label: t("aiaic.share.would_see"), value: t("aiaic.share.photo.how") },
+          ]}
+          action={t("aiaic.share.photo.yes")}
+          onPress={() => void press(true)}
+          pending={busy}
+          retry={lost === true}
+        />
+      </>
+    );
+  else
+    block = (
+      <>
+        <h4 className="text-base font-extrabold text-foreground" data-testid="aiaic-share-photo-q">
+          {t("aiaic.share.photo.q")}
+        </h4>
+        <CheckStep
+          testid="aiaic-share-photo-give"
+          parts={[{ key: "photo", label: t("aiaic.share.see"), value: t("aiaic.share.photo.off") }]}
+          action={t("aiaic.share.photo.yes")}
+          onPress={() => undefined}
+          held={why(choice.kind === "held" ? choice.why : "other")}
+        />
+      </>
+    );
+  return (
+    <section
+      aria-labelledby={hid}
+      className="space-y-3 border-t-2 border-border pt-3"
+      data-testid="aiaic-share-photo"
+      data-choice={choice.kind}
+    >
+      <h3 id={hid} className="flex items-center gap-2 text-base font-extrabold text-foreground">
+        <Camera className="size-5 shrink-0 text-primary" aria-hidden />
+        {t("aiaic.share.photo.title")}
+      </h3>
+      <p
+        className={cn(
+          "flex items-center gap-2 rounded-xl px-3 py-2 text-base font-extrabold",
+          shown ? "bg-primary/10 text-foreground" : "bg-muted text-foreground",
+        )}
+        data-testid="aiaic-share-photo-verdict"
+        data-shown={shown ? "yes" : "no"}
+      >
+        {shown ? (
+          <Eye className="size-5 shrink-0 text-primary" aria-hidden />
+        ) : (
+          <EyeOff className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+        )}
+        {t(shown ? "aiaic.share.photo.on" : "aiaic.share.photo.off")}
+      </p>
+      <p className="text-sm text-muted-foreground" data-testid="aiaic-share-photo-how">
+        {t("aiaic.share.photo.how")}
+      </p>
+      {block}
+      <div role="status" data-testid="aiaic-share-photo-answer">
+        {said?.text ? (
+          <p className="rounded-2xl border-2 border-primary bg-card p-3 text-base font-bold text-foreground">
+            {said.text}
+          </p>
+        ) : said?.problem ? (
+          <ProblemCard problem={said.problem} />
+        ) : null}
+      </div>
+    </section>
   );
 }
 

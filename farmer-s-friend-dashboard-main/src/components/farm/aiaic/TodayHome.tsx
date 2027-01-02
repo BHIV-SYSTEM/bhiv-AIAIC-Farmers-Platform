@@ -32,6 +32,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 import { Loading } from "@/components/farm/aiaic/AiaicBits";
 import { TodayBrief } from "@/components/farm/aiaic/today/TodayBrief";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
 import { useRaiseCrisis } from "@/lib/aiaic-crisis";
 import { useMine, useProblemText } from "@/lib/aiaic-hooks";
 import { useMe } from "@/lib/aiaic-me";
@@ -277,6 +278,14 @@ function OfferCard({ item, data }: { item: OfferNow; data: MineForScreen }) {
       <div className="flex flex-wrap items-center gap-2">
         <NeedsYouChip />
         {item.practice ? <PracticeChip /> : null}
+        {/* her lot's picture (push 13): her photo where AIAIC says so, else the crop's sample, marked */}
+        <CropPicture
+          crop={item.listing.crop}
+          size="thumb"
+          photo={item.listing.photo ?? null}
+          className="ml-auto"
+          testid="today-pic"
+        />
       </div>
       <h3 className="mt-2 font-extrabold text-foreground" style={LEAD}>
         {t("aiaic.today.offer.title")}
@@ -322,7 +331,17 @@ function LotCard({ item, data }: { item: LotNow; data: MineForScreen }) {
       data-id={item.id}
       className="rounded-3xl border-2 border-border bg-card p-4"
     >
-      {item.practice ? <PracticeChip /> : null}
+      <div className="flex flex-wrap items-center gap-2">
+        {item.practice ? <PracticeChip /> : null}
+        {/* her lot's picture (push 13): her photo where AIAIC says so, else the crop's sample, marked */}
+        <CropPicture
+          crop={l.crop}
+          size="thumb"
+          photo={l.photo ?? null}
+          className="ml-auto"
+          testid="today-pic"
+        />
+      </div>
       <h3 className="mt-2 font-extrabold text-foreground" style={LEAD}>
         {t("aiaic.today.lot.title")}
       </h3>
@@ -365,6 +384,14 @@ function SaleCard({ item, data }: { item: SaleNow; data: MineForScreen }) {
       <div className="flex flex-wrap items-center gap-2">
         {item.needsHer ? <NeedsYouChip /> : null}
         {item.practice ? <PracticeChip /> : null}
+        {/* her sale's picture (push 13): her photo of its lot where AIAIC says so, else the crop's sample, marked */}
+        <CropPicture
+          crop={o.crop}
+          size="thumb"
+          photo={o.photo ?? null}
+          className="ml-auto"
+          testid="today-pic"
+        />
       </div>
       <h3 className="mt-2 break-words font-extrabold text-foreground" style={LEAD}>
         {t("aiaic.today.sale.title", {
@@ -790,6 +817,15 @@ export function TodayHome() {
                       })
                     : t("aiaic.today.resume.sell")}
                 </span>
+                {/* the crop of her sale she started, as its sample picture (push 13) */}
+                {resume.crop ? (
+                  <CropPicture
+                    crop={resume.crop}
+                    size="thumb"
+                    className="ml-auto"
+                    testid="today-resume-pic"
+                  />
+                ) : null}
               </p>
               {resume.answers && keptWords(t, resume.answers) ? (
                 <p

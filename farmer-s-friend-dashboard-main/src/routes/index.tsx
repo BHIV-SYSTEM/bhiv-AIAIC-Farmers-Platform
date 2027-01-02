@@ -15,6 +15,7 @@ import { useAddressNames } from "@/lib/aiaic-address";
 import { loadFarm, type SavedFarm } from "@/lib/farm-storage";
 import { useI18n } from "@/lib/i18n";
 import { usePhotoFirstOn } from "@/lib/photo-first";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -90,6 +91,10 @@ function Home() {
               {[place.crop, place.district].filter(Boolean).join(" • ")}
             </span>
           </span>
+          {/* her saved crop, as its sample picture (push 13) */}
+          {saved.crop && place.crop ? (
+            <CropPicture crop={saved.crop} size="thumb" testid="home-pic" />
+          ) : null}
         </Link>
       ) : null}
 

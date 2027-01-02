@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 
 import { useI18n } from "@/lib/i18n";
 
+import { PictureCredits } from "./aiaic/CropPicture";
+
 /** The six pages every page links to from its footer (About Us, Contact Us, Pricing Details and the three policies). */
 const FOOTER_LINKS = [
   { to: "/about", key: "footer.about" },
@@ -39,6 +41,8 @@ export function FooterNote() {
       </nav>
       <p className="mt-2">{t("footer.operated_by", { name: t("footer.company") })}</p>
       <p className="mt-1">{t("footer.note")}</p>
+      {/* the credits of the crop pictures on the screen now (push 13): a press away, on every page that shows one */}
+      <PictureCredits />
     </footer>
   );
 }

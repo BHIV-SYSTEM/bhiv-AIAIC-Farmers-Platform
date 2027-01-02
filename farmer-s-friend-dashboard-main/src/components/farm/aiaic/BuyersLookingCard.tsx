@@ -17,6 +17,7 @@ import {
 import { useI18n } from "@/lib/i18n";
 
 import { ModeChip, ProblemCard } from "./AiaicBits";
+import { CropPicture } from "./CropPicture";
 
 /**
  * BUYERS LOOKING FOR PRODUCE NEAR HER (AIAIC, 27 Oct 2026): the demand AIAIC's team chose to show farmers, for her
@@ -90,7 +91,11 @@ function Demand({ demand: b, data }: { demand: BuyerDemand; data: BuyersLooking 
   return (
     <li className="space-y-2 rounded-2xl border-2 border-border bg-card p-3.5">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <p className="min-w-0 break-words text-base font-extrabold text-foreground">{crops}</p>
+        {/* the crop a buyer looks for, as its sample picture (push 13: a buyer's demand is no lot of hers) */}
+        <div className="flex min-w-0 items-start gap-3">
+          {first ? <CropPicture crop={first} size="thumb" testid="demand-pic" /> : null}
+          <p className="min-w-0 break-words text-base font-extrabold text-foreground">{crops}</p>
+        </div>
         {b.synthetic ? <ModeChip kind="practice" /> : null}
       </div>
       <p className="text-sm text-foreground/85">
@@ -134,6 +139,8 @@ function NearbyGroupSale({ pool: p, data }: { pool: AiaicPool; data: BuyersLooki
       data-testid={`aiaic-group-near-${p.pool_id}`}
     >
       <div className="flex flex-wrap items-center gap-1.5">
+        {/* the group sale's crop, as its sample picture (push 13) */}
+        <CropPicture crop={p.crop} size="thumb" testid="group-near-pic" />
         <p className="text-base font-extrabold text-foreground">
           {cropName(data.cropNames, p.crop)} ·{" "}
           {t("aiaic.lots.price", { price: rupees(p.price_per_q) })}

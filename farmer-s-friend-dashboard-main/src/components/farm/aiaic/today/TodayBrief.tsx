@@ -17,6 +17,7 @@ import { getTodayBrief } from "@/lib/aiaic-trade.functions";
 import type { SavedFarm } from "@/lib/farm-storage";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
 
 /**
  * HER DAY AT A GLANCE ON HER GUIDED HOME (push 6, item 9; 25 Dec 2026): AIAIC's `GET /view/brief` for the district and
@@ -148,9 +149,13 @@ export function BriefShown({
   const { t } = useI18n();
   return (
     <div className="space-y-4" lang={brief.lang} data-testid="today-brief-shown">
-      <p className="font-bold text-foreground" style={LEAD} data-testid="today-brief-for">
-        {t("aiaic.brief.for", { crop: brief.crop_name, district: brief.district })}
-      </p>
+      {/* her crop, as its sample picture beside the brief's title (push 13) */}
+      <div className="flex items-center justify-between gap-3">
+        <p className="font-bold text-foreground" style={LEAD} data-testid="today-brief-for">
+          {t("aiaic.brief.for", { crop: brief.crop_name, district: brief.district })}
+        </p>
+        <CropPicture crop={farm.crop} size="header" priority testid="today-brief-pic" />
+      </div>
       <p className="break-words text-foreground" style={BODY} data-testid="today-brief-purpose">
         {t("aiaic.brief.purpose")}
       </p>

@@ -5,6 +5,8 @@ import { useId, useState } from "react";
 
 import { PhotoPick } from "@/components/farm/PhotoPick";
 import { CallButton, PlantCrisisCard, PlantFailed } from "@/components/farm/PlantCheck";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
+import { carryPhoto } from "@/lib/carried-photo";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { usePhotoFirstOn } from "@/lib/photo-first";
 import { photoToSend } from "@/lib/photo-shrink";
@@ -70,6 +72,9 @@ export function PhotoFirst({
     mutation.mutate(image);
   };
   const fill = (label: string) => {
+    // HER PHOTO GOES WITH HER TO HER SELL PAGE FOR THE CROP SHE CONFIRMED (push 13): held in this tab's memory only,
+    // never on her phone's storage (`lib/carried-photo.ts`)
+    carryPhoto(label, photo);
     onFill(label);
     close();
   };
@@ -252,6 +257,10 @@ export function PhotoFirstAnswer({
         <p className="break-words text-sm font-semibold sm:text-base" data-testid="pf-produce-line">
           {pf.produceLine}
         </p>
+      ) : null}
+      {/* the crop AIAIC names, as its sample picture, beside "Correct": she compares it with her own photo (push 13) */}
+      {fill ? (
+        <CropPicture crop={fill} size="tile" className="max-w-[10rem]" testid="pf-sample" />
       ) : null}
       {fill ? (
         <button

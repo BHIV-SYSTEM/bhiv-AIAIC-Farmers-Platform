@@ -1638,6 +1638,15 @@ function suite(app: App, window: Window & typeof globalThis) {
     "host.docker.internal": "a host name (lib/aiaic-base.server.ts)",
     "plant.jpg": "a file name (lib/plant.server.ts)",
     "transactions.json": "a file name (lib/transactions.server.ts)",
+    // push 13 (1 Jan 2027): her crop pictures and her own photo
+    "aiaic.photo.not_now":
+      "the browser storage's name for her 'Not now' to showing her photo (components/farm/aiaic/LotPhoto.tsx)",
+    "photo.jpg": "a file name: her lot's photo as her server sends it (lib/aiaic-trade.server.ts)",
+    "commons.wikimedia.org":
+      "a host name: a credit's source (components/farm/aiaic/CropPicture.tsx)",
+    "unsplash.com": "a host name: a credit's source (components/farm/aiaic/CropPicture.tsx)",
+    "www.pexels.com": "a host name: a credit's source (components/farm/aiaic/CropPicture.tsx)",
+    "pexels.com": "a host name: a credit's source (components/farm/aiaic/CropPicture.tsx)",
   };
   /** Key families: a prefix her code builds keys from (`${family}.${code}`, `${key}.title`); each must lead to keys. */
   const FAMILIES: Record<string, string[]> = {

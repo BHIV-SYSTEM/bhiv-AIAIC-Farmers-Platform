@@ -69,6 +69,7 @@ import {
   type XDestination,
   type MySharing,
   type ShareAnswer,
+  type LotPhotoAdded,
 } from "./aiaic-trade";
 import {
   herTripOf,
@@ -101,6 +102,8 @@ import {
 import { buildKind, demoStoreAllowed } from "./demo-store.server";
 import type { Lang } from "./i18n";
 import { isTimeout, outsideFetch } from "./outside-call.server";
+import { herPhotoOf, notFitOf } from "./crop-pictures";
+import { readPhoto } from "./plant.server";
 import {
   wpayMineOf,
   wpayOfferedOf,
@@ -188,6 +191,8 @@ type CallOpts = {
   method?: "GET" | "POST" | "PUT" | "DELETE";
   query?: Query;
   body?: unknown;
+  /** A multipart body (her lot's photo, push 13): sent as it is, its boundary set by the door's fetch. */
+  form?: FormData;
   /** The press's Idempotency-Key (writes). */
   key?: string;
   /** A POST that changes nothing of hers (her point in a body, never in an address: lane LOC-ANN): a lost answer is said as
@@ -224,16 +229,16 @@ function crisisOf(body: Record<string, unknown>): AiaicCrisis {
 export function refusalOf(status: number, body: unknown, refused?: string | null): AiaicProblem {
   if (status === 429) {
     // AIAIC's own limit on her contact choice (five choices on one sale in a day: `too_many_changes`, contract 17e; lane
-    // A4) is said as itself, never as AIAIC being busy; every other 429 as before
+    // A4) and on her photos (ten in ten minutes: `photo_too_many`, contract 17ah, push 13's fix round) are said as
+    // themselves, never as AIAIC being busy; every other 429 as before
     const busy =
       body && typeof body === "object" ? (body as Record<string, unknown>)["detail"] : undefined;
-    if (
-      refused !== "server_busy" &&
-      busy &&
-      typeof busy === "object" &&
-      (busy as Record<string, unknown>)["reason_code"] === "too_many_changes"
-    )
-      return problem("too_many_changes", { status });
+    const own =
+      busy && typeof busy === "object"
+        ? (busy as Record<string, unknown>)["reason_code"]
+        : undefined;
+    if (refused !== "server_busy" && (own === "too_many_changes" || own === "photo_too_many"))
+      return problem(own, { status });
     return problem(refused === "server_busy" ? "aiaic_server_busy" : "aiaic_busy", { status });
   }
   const detail =
@@ -250,7 +255,18 @@ export function refusalOf(status: number, body: unknown, refused?: string | null
         facts: Object.keys(facts).length ? facts : null,
       });
     }
-    if (typeof d["error"] === "string") return problem("refused", { status, message: d["error"] });
+    if (typeof d["error"] === "string") {
+      // AIAIC's refusal of a query parameter its route does not read (its contract's rule 2) names them (`unknown`):
+      // kept as a fact, so a read that asks a newer AIAIC's parameter can ask again without it (P13-3, push 13's check)
+      const unknown = Array.isArray(d["unknown"])
+        ? d["unknown"].filter((u): u is string => typeof u === "string")
+        : [];
+      return problem("refused", {
+        status,
+        message: d["error"],
+        facts: unknown.length ? { unknown } : null,
+      });
+    }
   }
   if (Array.isArray(detail)) return problem("invalid", { status });
   return problem(status >= 500 ? "aiaic_unavailable" : status === 404 ? "not_found" : "refused", {
@@ -284,7 +300,7 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
       const id = deviceId();
       if (id) Object.assign(headers, askerHeaders({ kind: "device", id }));
     }
-    if (opts.body !== undefined) headers["content-type"] = "application/json";
+    if (opts.body !== undefined && !opts.form) headers["content-type"] = "application/json";
     if (opts.key) headers["idempotency-key"] = opts.key;
     let res: Response;
     try {
@@ -292,7 +308,11 @@ async function call<T>(opts: CallOpts): Promise<AiaicResult<T>> {
       res = await outsideFetch("aiaic", url, {
         method: opts.method ?? "GET",
         headers,
-        ...(opts.body === undefined ? {} : { body: JSON.stringify(opts.body) }),
+        ...(opts.form
+          ? { body: opts.form }
+          : opts.body === undefined
+            ? {}
+            : { body: JSON.stringify(opts.body) }),
         limitMs: callLimitMs,
         // the same read, running now as the same asker, is shared (item 5); a write never is
         share: (opts.method ?? "GET") === "GET",
@@ -709,6 +729,10 @@ export function mineForBrowser(raw: unknown, lang: Lang = "en"): AiaicMine {
         : [];
       listing["pooled_in"] = pooledOf((l as Record<string, unknown>)["pooled_in"]);
       listing["group_plan"] = groupPlanOf((l as Record<string, unknown>)["group_plan"]);
+      // HER PHOTO OF THIS LOT (push 13; `photos=1`, contract 17ah), field by field, only where AIAIC says it
+      const src = l as Record<string, unknown>;
+      if ("photo" in src) listing["photo"] = herPhotoOf(src["photo"]);
+      if ("photo_not_fit" in src) listing["photo_not_fit"] = notFitOf(src["photo_not_fit"]);
       return listing as unknown as AiaicMine["listings"][number];
     }),
     orders: orders.map((o) => {
@@ -751,6 +775,8 @@ export function mineForBrowser(raw: unknown, lang: Lang = "en"): AiaicMine {
       // HER CONTACT CHOICE ON THIS SALE (lane A4; contract 17e), field by field: never her number (AIAIC sends none),
       // the buyer's business number only while her (A) is live, AIAIC's English words left here
       order["contact"] = herContactOf(src["contact"]);
+      // her photo of the sale's lot (push 13), field by field, only where AIAIC says it
+      if ("photo" in src) order["photo"] = herPhotoOf(src["photo"]);
       return order as unknown as AiaicMine["orders"][number];
     }),
   };
@@ -852,12 +878,24 @@ export async function everyCropName(lang: string): Promise<Record<string, string
 
 // ------------------------------------------------------------------------------------------------ her sale
 
+/** Whether AIAIC refused a read because its route does not read `param` (400, its `unknown` naming it). */
+function namesUnknown(p: AiaicProblem, param: string): boolean {
+  const unknown = p.facts?.["unknown"];
+  return p.status === 400 && Array.isArray(unknown) && unknown.includes(param);
+}
+
 /** GET /farmer/trade, kept small, with the names of her crops and districts in her language. A real farmer's
  * account is refused here, before anything of hers leaves this server. */
 export async function getMine(lang: string): Promise<AiaicResult<MineForScreen>> {
   // HER OWN SALE ONLY (28 Oct 2026; real payments): a guest is asked to sign in, never shown a shared account's records
   if (!herSession()) return { ok: false, problem: problem("sign_in_to_sell") };
-  const r = await call<unknown>({ path: "/farmer/trade", as: "trade" });
+  // with her photos (push 13): AIAIC's one rule says, at this read, which photo of hers it keeps on each lot and sale
+  let r = await call<unknown>({ path: "/farmer/trade", query: { photos: 1 }, as: "trade" });
+  // AN AIAIC WITHOUT HER PHOTOS YET (P13-3 of push 13's check: AIAIC at push 12, or one rolled back to it, refuses the
+  // parameter its route does not read, 400 naming `photos`): her lots are asked again as before, so they load, each with
+  // its crop's sample picture and no photo of hers. Any other refusal is said as it was, never asked again.
+  if (!r.ok && namesUnknown(r.problem, "photos"))
+    r = await call<unknown>({ path: "/farmer/trade", as: "trade" });
   if (!r.ok) return r;
   const mine = mineForBrowser(r.data, langOf(lang));
   const places = new Map<string, { state: string; district: string }>();
@@ -2180,7 +2218,7 @@ export function sharingForBrowser(raw: unknown): MySharing {
       since: text(f["since"]),
       version_given: text(f["version_given"]),
     }));
-  return {
+  const mine: MySharing = {
     practice: r["practice"] === true,
     real_names_open: r["real_names_open"] === true,
     notice: noticeOf(r["notice"]),
@@ -2189,6 +2227,10 @@ export function sharingForBrowser(raw: unknown): MySharing {
       (c): c is string => typeof c === "string",
     ),
   };
+  // HER PHOTO'S OWN NOTICE AND THE OWNER'S GO-LIVE (push 13, contract 17ah), only where AIAIC says them
+  if ("photo_notice" in r) mine.photo_notice = noticeOf(r["photo_notice"]);
+  if ("real_photos_open" in r) mine.real_photos_open = r["real_photos_open"] === true;
+  return mine;
 }
 
 /** GET /farmer/trade/sharing with HER OWN token: what buyers see of her, and her one choice (her name). */
@@ -2207,7 +2249,7 @@ export async function mySharing(): Promise<AiaicResult<MySharing>> {
 export async function shareMyField(
   key: string,
   body: {
-    field: "name";
+    field: "name" | "photo";
     share: boolean;
     notice_version?: string | undefined;
     shown_in?: string | undefined;
@@ -2235,4 +2277,60 @@ export async function shareMyField(
       unchanged: a["unchanged"] === true,
     },
   };
+}
+
+// ------------------------------------------------------------------ her photo of her lot (push 13, contract 17ah)
+
+/**
+ * HER PHOTO SENT WITH HER LOT, after "List it" (POST /farmer/trade/listings/{id}/photo, her own token, one key a press):
+ * the photo her phone made smaller, as a multipart file named `photo.jpg` (a name her phone gave it may say who she is),
+ * the same 12 MB bound as her plant photo's. Only AIAIC's answer says it is kept: under her photo consent, re-made by
+ * AIAIC with no hidden details, never her original.
+ */
+export async function addListingPhoto(
+  key: string,
+  listingId: string,
+  image: string,
+): Promise<AiaicResult<LotPhotoAdded>> {
+  const refused = await practiceFirst();
+  if (refused) return { ok: false, problem: refused };
+  const bytes = readPhoto(image);
+  if (bytes === "too_large") return { ok: false, problem: problem("photo_too_large") };
+  if (bytes === "not_readable") return { ok: false, problem: problem("photo_not_readable") };
+  const form = new FormData();
+  form.append("photo", new Blob([bytes], { type: "image/jpeg" }), "photo.jpg");
+  const r = await call<Record<string, unknown>>({
+    path: `/farmer/trade/listings/${encodeURIComponent(listingId)}/photo`,
+    method: "POST",
+    form,
+    key,
+    as: "trade",
+  });
+  if (!r.ok) return r;
+  const a = r.data && typeof r.data === "object" ? r.data : {};
+  return {
+    ok: true,
+    data: {
+      listing_id: typeof a["listing_id"] === "string" ? a["listing_id"] : listingId,
+      photo: herPhotoOf(a["photo"]),
+      replaced: a["replaced"] === true,
+    },
+  };
+}
+
+/** HER "REMOVE THIS PHOTO" (DELETE /farmer/trade/listings/{id}/photo): that lot's photo only; her consent stays. */
+export async function removeListingPhoto(
+  key: string,
+  listingId: string,
+): Promise<AiaicResult<{ removed: boolean }>> {
+  const refused = await practiceFirst();
+  if (refused) return { ok: false, problem: refused };
+  const r = await call<Record<string, unknown>>({
+    path: `/farmer/trade/listings/${encodeURIComponent(listingId)}/photo`,
+    method: "DELETE",
+    key,
+    as: "trade",
+  });
+  if (!r.ok) return r;
+  return { ok: true, data: { removed: r.data?.["removed"] === true } };
 }

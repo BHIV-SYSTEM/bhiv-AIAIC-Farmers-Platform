@@ -10,6 +10,7 @@ import {
   type HistoryErased,
   type HistoryPlan,
   type Json,
+  type LotPhotoAdded,
   type LotWarehouses,
   type MineForScreen,
   type MySharing,
@@ -783,4 +784,57 @@ export const endMyDestination = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { endDestination } = await import("./aiaic-trade.server");
     return endDestination(data.key);
+  });
+
+// --------------------------------------------------- her photo with her lot (push 13; AIAIC's contract 17ah)
+
+/** Her photo as her phone made it (a data URL of an image: her phone's redraw, or a kind it could not draw, which AIAIC
+ *  answers 415 for); at most 18,000,000 characters, as her plant photo. */
+const lotPhoto = z
+  .string()
+  .max(18_000_000)
+  .regex(/^data:image\/[a-z0-9.+-]{1,20};base64,[A-Za-z0-9+/]+={0,2}$/);
+
+/**
+ * HER ONE CHOICE FOR HER PHOTOS (AIAIC's route 5 with the field `photo`): her yes goes with the photo notice's version and
+ * the language it was shown in; her stop with neither (stopping is as easy as giving). Only AIAIC's answer says it is on.
+ */
+export const shareMyPhoto = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z
+      .object({
+        key: pressKey,
+        field: z.literal("photo"),
+        share: z.boolean(),
+        notice_version: z.string().trim().min(3).max(40).optional(),
+        shown_in: lang.optional(),
+      })
+      .strict()
+      .refine((v) => (v.share ? Boolean(v.notice_version && v.shown_in) : !v.notice_version), {
+        message: "a yes says the notice's version and language; a stop says neither",
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<ShareAnswer>> => {
+    const { shareMyField } = await import("./aiaic-trade.server");
+    const { key, ...body } = data;
+    return shareMyField(key, body);
+  });
+
+/** Her photo sent with her lot after "List it", or again from her lot's page (one key a press). */
+export const addLotPhoto = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z.object({ key: pressKey, listing_id: listingId, image: lotPhoto }).strict().parse(d),
+  )
+  .handler(async ({ data }): Promise<AiaicResult<LotPhotoAdded>> => {
+    const { addListingPhoto } = await import("./aiaic-trade.server");
+    return addListingPhoto(data.key, data.listing_id, data.image);
+  });
+
+/** Her "Remove this photo" on one lot (her photo consent stays for her next lots). */
+export const removeLotPhoto = createServerFn({ method: "POST" })
+  .validator((d: unknown) => z.object({ key: pressKey, listing_id: listingId }).strict().parse(d))
+  .handler(async ({ data }): Promise<AiaicResult<{ removed: boolean }>> => {
+    const { removeListingPhoto } = await import("./aiaic-trade.server");
+    return removeListingPhoto(data.key, data.listing_id);
   });

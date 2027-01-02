@@ -33,6 +33,9 @@ export type PickItem = {
 
 const PRESS =
   "flex min-h-14 w-full items-center justify-between gap-2 rounded-2xl border-2 px-3.5 py-2 text-left text-base font-bold transition-colors touch-manipulation sm:text-lg";
+/** A choice with a crop's picture at its top (push 13): the same box, its picture, then its words. */
+const PRESS_PICTURE =
+  "flex min-h-14 w-full flex-col items-stretch gap-1.5 rounded-2xl border-2 p-2 text-left text-base font-bold transition-colors touch-manipulation sm:text-lg";
 
 export function PickButtons({
   label,
@@ -45,6 +48,8 @@ export function PickButtons({
   lead = null,
   firstCount = null,
   moreKey = null,
+  picture = null,
+  legend = null,
   children = null,
 }: {
   label: string;
@@ -62,6 +67,10 @@ export function PickButtons({
   firstCount?: number | null;
   /** her words' key for "More ({n})" */
   moreKey?: string | null;
+  /** a crop's picture for a choice (push 13: her district's crops), or null where none is drawn */
+  picture?: ((value: string, index: number) => ReactNode | null) | null;
+  /** what the pictures are (push 13: the sample's line), after AIAIC's line, in the open list only */
+  legend?: ReactNode;
   /** a line of the page's own above the list (what the photo button could not fill) */
   children?: ReactNode;
 }) {
@@ -141,6 +150,7 @@ export function PickButtons({
           {lead}
         </p>
       ) : null}
+      {legend}
       {items.length > 8 ? (
         <input
           type="search"
@@ -158,8 +168,9 @@ export function PickButtons({
         className="mt-2 grid grid-cols-1 gap-2 min-[350px]:grid-cols-2"
         data-testid={`${testid}-buttons`}
       >
-        {shown.map((i) => {
+        {shown.map((i, index) => {
           const pressed = sameName(i.value, value);
+          const pic = picture ? picture(i.value, index) : null;
           return [
             i.lead && !q ? (
               <p
@@ -177,25 +188,30 @@ export function PickButtons({
               onClick={() => choose(i.value)}
               data-testid={`${testid}-choice`}
               data-value={i.value}
+              data-picture={pic ? "" : undefined}
               className={cn(
-                PRESS,
+                pic ? PRESS_PICTURE : PRESS,
                 pressed
                   ? "border-primary bg-primary/10 text-primary"
                   : "border-border bg-card text-foreground hover:bg-muted",
               )}
             >
-              <span className="min-w-0">
-                <span className="block break-words">{i.name}</span>
-                {i.line ? (
-                  <span
-                    className="block break-words text-sm font-semibold text-muted-foreground sm:text-base"
-                    data-testid={`${testid}-choice-line`}
-                  >
-                    {i.line}
+              {pic ? (
+                <>
+                  {pic}
+                  <span className="flex items-center justify-between gap-2 px-1.5">
+                    <ChoiceWords item={i} testid={testid} />
+                    {pressed ? (
+                      <Check aria-hidden className="size-6 shrink-0 text-primary" />
+                    ) : null}
                   </span>
-                ) : null}
-              </span>
-              {pressed ? <Check aria-hidden className="size-6 shrink-0 text-primary" /> : null}
+                </>
+              ) : (
+                <>
+                  <ChoiceWords item={i} testid={testid} />
+                  {pressed ? <Check aria-hidden className="size-6 shrink-0 text-primary" /> : null}
+                </>
+              )}
             </button>,
           ];
         })}
@@ -220,5 +236,22 @@ export function PickButtons({
         </button>
       ) : null}
     </div>
+  );
+}
+
+/** A choice's words: its name, and AIAIC's second line under it when there is one. */
+function ChoiceWords({ item: i, testid }: { item: PickItem; testid: string }) {
+  return (
+    <span className="min-w-0">
+      <span className="block break-words">{i.name}</span>
+      {i.line ? (
+        <span
+          className="block break-words text-sm font-semibold text-muted-foreground sm:text-base"
+          data-testid={`${testid}-choice-line`}
+        >
+          {i.line}
+        </span>
+      ) : null}
+    </span>
   );
 }

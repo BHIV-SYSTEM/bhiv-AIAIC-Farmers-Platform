@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { ModeChip, ProblemCard, WithMine } from "./AiaicBits";
 import { OfferRow, SaleRow } from "./AiaicOrders";
 import { GroupPlanCard } from "./GroupPlanCard";
+import { LotPhotoPanel } from "./LotPhoto";
 import { PooledLine } from "./PooledLine";
 import { LotTrip } from "./TripSteps";
 
@@ -100,6 +101,9 @@ function LotDetail({ lot, data }: { lot: AiaicListing; data: MineForScreen }) {
             {t("aiaic.lot.listed_on", { day: dayOf(lot.created_at) })}
           </span>
         </p>
+        {/* her lot's picture heading it (push 13): her photo where AIAIC says so, else the crop's sample; what she can
+            do with her photo */}
+        <LotPhotoPanel lot={lot} />
         <p className="mt-3 text-3xl font-black text-foreground">
           {t("aiaic.lots.price", { price: rupees(lot.ask_price_per_q) })}
         </p>

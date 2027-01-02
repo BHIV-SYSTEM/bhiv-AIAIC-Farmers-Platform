@@ -1,0 +1,37 @@
+{
+ "_recorded": {
+  "by": "reports/handover_tools/record_listing_photo_answers.py",
+  "route": "POST /farmer/trade/sharing",
+  "at": "2027-01-01T03:56:02+00:00",
+  "request": {
+   "field": "photo",
+   "share": true,
+   "notice_version": "lpn-90f16087214e",
+   "shown_in": "mr"
+  },
+  "status": 201,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-store",
+   "vary": "Origin",
+   "x-content-type-options": "nosniff",
+   "idempotent-replay": "false"
+  },
+  "why": "her one press, yes to showing her photos with her lots, under the photo notice's version",
+  "note": "A real answer of the real route on a *_test database, in a workspace of the recorder's own, with practice accounts and photos made by the recorder. Never edited by hand."
+ },
+ "answer": {
+  "field": "photo",
+  "shared": true,
+  "since": "2027-01-01T03:56:29.012960+00:00",
+  "notice_version": "lpn-90f16087214e",
+  "trace": {
+   "request_id": "78dd46d29c4a4e45be5f0049c2fd627c",
+   "decision_ids": [],
+   "price_day": "not held",
+   "price_from": "not held",
+   "datasets": "not held",
+   "build": "unknown"
+  }
+ }
+}

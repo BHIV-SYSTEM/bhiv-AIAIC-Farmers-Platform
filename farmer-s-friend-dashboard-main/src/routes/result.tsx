@@ -37,6 +37,7 @@ import {
   savePlantResult,
 } from "@/lib/farm-storage";
 import { useI18n, type Lang } from "@/lib/i18n";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
 
 export const Route = createFileRoute("/result")({
   validateSearch: farmSearchSchema,
@@ -282,12 +283,18 @@ function ResultAnswer() {
           {t("result.title")}
         </h1>
         {subject ? (
-          <p className="mt-2 break-words text-base text-foreground/75 sm:text-lg">
-            {t("result.for")}: <span className="font-bold">{subject}</span>
-            {held.land
-              ? ` • ${t(Number(held.land) === 1 ? "result.acres.one" : "result.acres", { n: held.land })}`
-              : ""}
-          </p>
+          <div className="mt-2 flex items-center gap-3">
+            {/* her answer's crop, as its sample picture beside its subject (push 13) */}
+            {held.crop ? (
+              <CropPicture crop={held.crop} size="header" priority testid="result-pic" />
+            ) : null}
+            <p className="min-w-0 break-words text-base text-foreground/75 sm:text-lg">
+              {t("result.for")}: <span className="font-bold">{subject}</span>
+              {held.land
+                ? ` • ${t(Number(held.land) === 1 ? "result.acres.one" : "result.acres", { n: held.land })}`
+                : ""}
+            </p>
+          </div>
         ) : null}
         <div className="mt-3 flex flex-wrap gap-2">
           <Link

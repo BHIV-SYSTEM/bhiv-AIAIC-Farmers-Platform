@@ -205,7 +205,32 @@ export function herSession(): HerSession | null {
   if (testSession !== undefined) return testSession;
   const req = thisRequest();
   if (req && droppedIn.has(req)) return null;
-  const raw = read(SESSION_COOKIE);
+  return sessionOfValue(read(SESSION_COOKIE));
+}
+
+/**
+ * HER SESSION FROM A REQUEST'S OWN COOKIE HEADER (push 13, 1 Jan 2027): for a route her server answers before TanStack
+ * Start's handler (`src/server.ts`, as its speech route), where no cookie helper of Start's can be used. The same rules
+ * as `herSession` read the same cookie (written by `keepHerSession`, its value escaped as h3 escapes it); her token is
+ * never returned to the browser, put in an address or written in a log line.
+ */
+export function herSessionOfCookieHeader(header: string | null | undefined): HerSession | null {
+  if (!header) return null;
+  for (const part of header.split(";")) {
+    const at = part.indexOf("=");
+    if (at < 0 || part.slice(0, at).trim() !== SESSION_COOKIE) continue;
+    const value = part.slice(at + 1).trim();
+    try {
+      return sessionOfValue(value.includes("%") ? decodeURIComponent(value) : value);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+/** Her session cookie's value read by its rules: her token, her username, her name and its expiry; else null. */
+function sessionOfValue(raw: string | undefined): HerSession | null {
   if (!raw) return null;
   let parsed: unknown;
   try {

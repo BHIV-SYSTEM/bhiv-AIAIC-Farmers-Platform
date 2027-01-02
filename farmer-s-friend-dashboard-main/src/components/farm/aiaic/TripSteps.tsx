@@ -94,6 +94,7 @@ import {
 import { useI18n } from "@/lib/i18n";
 
 import { ModeChip, NotRefreshedLine, ProblemCard } from "./AiaicBits";
+import { CropPicture } from "./CropPicture";
 import {
   BoxStep,
   CheckStep,
@@ -237,13 +238,17 @@ export function SaleTrip({ order, data }: { order: AiaicOrder; data: MineForScre
       data-testid="aiaic-sale-trip"
       aria-labelledby={`aiaic-trip-title-${order.order_id}`}
     >
-      <h2
-        id={`aiaic-trip-title-${order.order_id}`}
-        className="flex items-center gap-2 text-lg font-extrabold text-foreground"
-      >
-        <Truck className="size-5" aria-hidden />
-        {t("aiaic.trip.title")}
-      </h2>
+      {/* the load's picture beside the trip's title (push 13): her photo of its lot where AIAIC says so, else the sample */}
+      <div className="flex items-center justify-between gap-3">
+        <h2
+          id={`aiaic-trip-title-${order.order_id}`}
+          className="flex items-center gap-2 text-lg font-extrabold text-foreground"
+        >
+          <Truck className="size-5" aria-hidden />
+          {t("aiaic.trip.title")}
+        </h2>
+        <CropPicture crop={order.crop} size="thumb" photo={order.photo ?? null} testid="trip-pic" />
+      </div>
       {trip ? <TripCard trip={trip} names={data.districtNames} /> : null}
       {canAsk ? (
         asking ? (
@@ -1286,7 +1291,17 @@ export function LotTrip({ lot, data }: { lot: AiaicListing; data: MineForScreen 
   if (!trips.length && lot.status !== "open") return null;
   return (
     <section className="space-y-3" data-testid="aiaic-lot-trip">
-      <h2 className="text-lg font-bold text-foreground">{t("aiaic.trip.lot.title")}</h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-bold text-foreground">{t("aiaic.trip.lot.title")}</h2>
+        {trips.length ? (
+          <CropPicture
+            crop={lot.crop}
+            size="thumb"
+            photo={lot.photo ?? null}
+            testid="lot-trip-pic"
+          />
+        ) : null}
+      </div>
       {[...live, ...trips.filter((x) => !lotTripLive(x))].map((x) => (
         <TripCard key={x.trip_id} trip={x} names={data.districtNames} />
       ))}

@@ -15,6 +15,7 @@ import {
 import type { ReactNode } from "react";
 
 import { ProblemCard } from "@/components/farm/aiaic/AiaicBits";
+import { CropPicture } from "@/components/farm/aiaic/CropPicture";
 import { bandWord } from "@/lib/advice-text";
 import { summaryCasesOf } from "@/lib/aiaic-analysis";
 import { useProblemText } from "@/lib/aiaic-hooks";
@@ -209,11 +210,15 @@ function Board({
       data-testid="sell-board"
       aria-labelledby="sell-board-title"
     >
-      <p id="sell-board-title" className="text-sm font-bold text-muted-foreground">
-        {cropName
-          ? t("aiaic.sellwhere.board.title", { crop: cropName })
-          : t("aiaic.sellwhere.board.title_plain")}
-      </p>
+      {/* the board's crop, as its sample picture beside its title (push 13) */}
+      <div className="flex items-center justify-between gap-3">
+        <p id="sell-board-title" className="text-sm font-bold text-muted-foreground">
+          {cropName
+            ? t("aiaic.sellwhere.board.title", { crop: cropName })
+            : t("aiaic.sellwhere.board.title_plain")}
+        </p>
+        <CropPicture crop={crop} size="header" priority testid="sell-board-pic" />
+      </div>
       {action ? (
         <p
           data-testid="sell-verdict"
