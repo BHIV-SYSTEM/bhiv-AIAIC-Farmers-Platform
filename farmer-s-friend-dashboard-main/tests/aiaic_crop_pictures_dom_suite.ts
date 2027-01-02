@@ -1880,8 +1880,8 @@ function suite(app: App, window: Window & typeof globalThis) {
     ok(!shown.includes("FOR THE LAWYER"), "a note the page never shows");
     const business = fs.readFileSync(path.join(APP, "src", "lib", "business.ts"), "utf-8");
     ok(
-      business.includes('PAGE_UPDATED = { privacy: "1 January 2027" }'),
-      "its day moved with its words",
+      business.includes('PAGE_UPDATED = { privacy: "2 January 2027" }'),
+      "its day moved with its words, to the day they went live",
     );
   });
 

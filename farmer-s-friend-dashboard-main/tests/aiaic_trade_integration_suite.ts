@@ -8175,8 +8175,8 @@ test("A77 AE4-03-V3 her privacy page names the officers of an organisation worki
   // and RC-18), held by the location suite's L21; 17 Dec 2026, push 3's own day (its fix round, AUD-12): a guest's
   // searches kept nowhere, held by the location suite's L6; 1 Jan 2027 (push 13): her crop photo with her lot, the photo
   // carried for her sale in the tab's memory and her "Not now", held by the crop pictures suite's words and this page's
-  // own lines
-  assert.equal(PAGE_UPDATED.privacy, "1 January 2027");
+  // own lines, moved to 2 Jan 2027, the day those words went live
+  assert.equal(PAGE_UPDATED.privacy, "2 January 2027");
   // HER DEVICE LIST NAMES HER UNFINISHED WORK HER PHONE KEEPS (AUD-ANN-F1): the sale she started and did not finish, for
   // her account only and until when, and the registration's boxes, in this tab only; never her password
   const device =

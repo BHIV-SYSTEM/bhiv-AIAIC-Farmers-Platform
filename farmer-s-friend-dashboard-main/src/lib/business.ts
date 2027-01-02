@@ -54,8 +54,9 @@ export const BUSINESS = {
  * 1 Jan 2027, push 13's day (her crop photo with her lot, with her yes; the photo carried for her sale in the tab's
  * memory; her "Not now" kept 30 days on her phone): the words are drafts marked for the lawyer in the page's own text (an
  * HTML comment, which never reaches the page); move this day to the push's real day if it is merged later.
+ * 2 Jan 2027: moved to push 13's real day, India's day these words went live (her PR #37, after AIAIC's deploy).
  */
-export const PAGE_UPDATED = { privacy: "1 January 2027" } as const;
+export const PAGE_UPDATED = { privacy: "2 January 2027" } as const;
 
 /** Krishi Sampada (AIAIC), where real sales and their payments are made. Its home page links all its own policies. */
 export const AIAIC_SITE_URL = "https://krishisampada.blackholeinfiverse.com/";
